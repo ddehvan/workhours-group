@@ -90,6 +90,13 @@ var WGSupa = (function () {
           payroll_rules: payrollRules || {}, created_by: api.user() && api.user().id }) })
         .then(function (r) { return r.json(); });
     },
+    addMembership: function (orgId, userId, role, scope) {
+      return fetch(cfg.url + "/rest/v1/memberships", { method: "POST",
+        headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
+        body: JSON.stringify({ org_id: orgId, user_id: userId, role: role || "employee",
+          scope: scope || "self", active: true }) })
+        .then(function (r) { return r.json(); });
+    },
     branches: function (orgId) { return req("GET", "/rest/v1/branches?org_id=eq." + orgId + "&select=*&order=name"); },
     employees: function (orgId) {
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
