@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Hours Group (Supabase + Demo)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="titleRow">
+    <div>
+      <h1 id="appTitle">Work Hours Group</h1>
+      <div class="sub"><span id="versionLabel">Prototype 0.2</span> · <span id="orgNowLabel"></span></div>
+    </div>
+    <div class="comboWrap">
+      <button id="langBtn" class="comboBtn" type="button">🌐 <span id="langLabel">English (EN)</span> ▾</button>
+      <div id="langList" class="comboList" hidden></div>
+    </div>
+  </div>
+  <div id="demoBanner" class="demo"></div>
+  <div class="row">
+    <label id="userLabel"></label>
+    <select id="userSelect" class="bigSelect"></select>
+  </div>
+  <div class="row">
+    <label id="spaceLabel"></label>
+    <select id="orgSelect" class="bigSelect"></select>
+  </div>
+  <div id="pendingBar" class="pending" hidden></div>
+</header>
+
+<div id="authCard" style="padding:14px 16px 0;max-width:760px;margin:0 auto"></div>
+<main id="main"></main>
+
+<nav id="tabs">
+  <button data-tab="home" type="button"></button>
+  <button data-tab="add" type="button"></button>
+  <button data-tab="report" type="button"></button>
+  <button data-tab="people" type="button"></button>
+  <button data-tab="admin" type="button"></button>
+</nav>
+
+<script src="logic.js"></script>
+<script src="seed.js"></script>
+<script src="langnames.js"></script>
+<script src="app.js"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

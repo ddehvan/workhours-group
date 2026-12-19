@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f2fbf7;color:#12312b;padding-bottom:84px}
+header{background:linear-gradient(135deg,#d9f6e8,#d6f0fb);padding:14px 16px 10px;border-bottom:3px solid #19a37a;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:24px;color:#0b5560}
+.sub{font-size:14px;color:#33665c;margin-top:2px}
+.titleRow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.demo{background:#fff3cd;border:2px solid #e6b800;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:14px;font-weight:600}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row label{font-weight:700;min-width:92px}
+.bigSelect{flex:1;font-size:17px;padding:12px;border:2px solid #19a37a;border-radius:12px;background:#fff;color:#12312b}
+.comboWrap{position:relative}
+.comboBtn{font-size:16px;font-weight:700;padding:11px 14px;border:2px solid #0b5560;border-radius:999px;background:#fff;color:#0b5560;cursor:pointer;white-space:nowrap}
+.comboList{position:absolute;inset-inline-end:0;top:52px;background:#fff;border:2px solid #0b5560;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:230px;max-height:60vh;overflow:auto;z-index:20;padding:6px}
+.comboItem{display:flex;justify-content:space-between;width:100%;text-align:start;font-size:17px;padding:12px 14px;border:0;border-radius:10px;background:#fff;color:#12312b;cursor:pointer}
+.comboItem.sel{background:#0e7c86;color:#fff;font-weight:700}
+.pending{background:#ffe3e3;border:2px solid #d9534f;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:700}
+main{padding:14px 16px;max-width:760px;margin:0 auto}
+.card{background:#fff;border:2px solid #bfe6d8;border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px rgba(11,85,96,.07)}
+.card h2{margin:0 0 10px;font-size:20px;color:#0b5560}
+.bigBtn{display:block;width:100%;font-size:21px;font-weight:800;padding:18px;border:0;border-radius:16px;cursor:pointer;margin:8px 0}
+.green{background:#17a34a;color:#fff}.red{background:#d93636;color:#fff}
+.teal{background:#0e7c86;color:#fff}.light{background:#e6f6f0;color:#0b5560;border:2px solid #19a37a}
+input,select{font-size:17px;padding:12px;border:2px solid #9fd4c2;border-radius:12px;width:100%;margin:4px 0 10px;background:#fff;color:#12312b}
+label.f{display:block;font-weight:700;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid #dcefe7;text-align:start}
+th{color:#0b5560}
+.msg{border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700}
+.msg.ok{background:#d9f6e8;border:2px solid #17a34a}.msg.err{background:#ffe3e3;border:2px solid #d93636}
+.chip{display:inline-block;background:#e6f6f0;border:1.5px solid #19a37a;border-radius:999px;padding:3px 10px;margin:2px;font-size:14px;font-weight:600}
+.switchRow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eef6f2;font-size:16px}
+.switchRow input{width:26px;height:26px;margin:0}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:3px solid #19a37a;z-index:5}
+#tabs button{flex:1;font-size:15px;font-weight:800;padding:14px 2px;border:0;background:#fff;color:#33665c;cursor:pointer}
+#tabs button.sel{background:#0e7c86;color:#fff}
+.small{font-size:14px;color:#33665c}

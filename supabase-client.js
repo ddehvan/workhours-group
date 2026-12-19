@@ -1,0 +1,122 @@
+"use strict";
+/* Real Supabase data layer for Work Hours Group (fetch only, no CDN).
+   Auth: email sign up/in/out + session. Data: profiles, organizations,
+   branches, memberships/employees, records/report against supabase/setup.sql.
+   Until Davoud pastes setup.sql once, tablesReady() is false and the app
+   stays in clearly-labelled DEMO mode. Personal app v4.7 untouched. */
+var WGSupa = (function () {
+  var cfg = (typeof WGSupabaseConfig !== "undefined") ? WGSupabaseConfig : {};
+  var KEY = "wg-supa-session";
+  function session() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function saveSession(s) { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); }
+  function headers(auth) {
+    var h = { "apikey": cfg.publishableKey, "Content-Type": "application/json" };
+    var s = session();
+    h["Authorization"] = "Bearer " + (auth && s && s.access_token ? s.access_token : cfg.publishableKey);
+    return h;
+  }
+  function req(method, path, body, auth) {
+    return fetch(cfg.url + path, { method: method, headers: headers(auth !== false),
+      body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+        if (!r.ok) { var err = new Error((data && (data.msg || data.message || data.error_description)) || ("HTTP " + r.status));
+          err.status = r.status; err.data = data; throw err; }
+        return data;
+      });
+    });
+  }
+  function storeAuth(data) {
+    if (data && data.access_token) saveSession({ access_token: data.access_token,
+      refresh_token: data.refresh_token, expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+      user: data.user || null });
+    return data;
+  }
+  var api = {
+    configured: function () { return !!(cfg.url && cfg.publishableKey); },
+    session: session,
+    user: function () { var s = session(); return s ? s.user : null; },
+    /* Reachability + email-auth check, no secrets. */
+    health: function () { return req("GET", "/auth/v1/settings", null, false); },
+    /* false until setup.sql has been pasted once in SQL Editor. */
+    tablesReady: function () {
+      return req("GET", "/rest/v1/profiles?select=id&limit=1").then(function () { return true; })
+        .catch(function (e) { if (e.status === 404) return false; throw e; });
+    },
+    signUp: function (email, password, displayName) {
+      return req("POST", "/auth/v1/signup", { email: email, password: password,
+        data: { display_name: displayName || "" } }, false).then(storeAuth);
+    },
+    signIn: function (email, password) {
+      return req("POST", "/auth/v1/token?grant_type=password",
+        { email: email, password: password }, false).then(storeAuth);
+    },
+    signOut: function () {
+      return req("POST", "/auth/v1/logout", {}).catch(function () {}).then(function () { saveSession(null); });
+    },
+    refresh: function () {
+      var s = session(); if (!s || !s.refresh_token) return Promise.resolve(null);
+      return req("POST", "/auth/v1/token?grant_type=refresh_token",
+        { refresh_token: s.refresh_token }, false).then(storeAuth);
+    },
+    me: function () { return req("GET", "/auth/v1/user"); },
+    /* Create/refresh my profile + primary email row after sign-in. */
+    ensureProfile: function (displayName, language) {
+      var u = api.user(); if (!u) return Promise.reject(new Error("not signed in"));
+      var row = { id: u.id, display_name: displayName || (u.user_metadata && u.user_metadata.display_name) || "",
+        language: language || "en" };
+      return fetch(cfg.url + "/rest/v1/profiles?on_conflict=id", { method: "POST",
+        headers: Object.assign(headers(true), { "Prefer": "resolution=merge-duplicates,return=representation" }),
+        body: JSON.stringify(row) }).then(function (r) { return r.json(); })
+        .then(function (rows) {
+          return fetch(cfg.url + "/rest/v1/user_emails?on_conflict=email", { method: "POST",
+            headers: Object.assign(headers(true), { "Prefer": "resolution=ignore-duplicates" }),
+            body: JSON.stringify({ user_id: u.id, email: u.email, is_primary: true,
+              verified_at: u.email_confirmed_at || null }) }).then(function () { return rows && rows[0]; });
+        });
+    },
+    myProfile: function () { var u = api.user(); if (!u) return Promise.resolve(null);
+      return req("GET", "/rest/v1/profiles?id=eq." + u.id + "&select=*").then(function (r) { return r[0] || null; }); },
+    /* Organizations I belong to (RLS: only mine; owner sees all). */
+    myOrganizations: function () {
+      return req("GET", "/rest/v1/memberships?select=*,organizations(*)&active=eq.true")
+        .then(function (ms) { return ms.map(function (m) { return Object.assign({}, m.organizations, { myRole: m.role, membership: m }); }); });
+    },
+    allOrganizations: function () { return req("GET", "/rest/v1/organizations?select=*&order=name"); },
+    createOrganization: function (name, managerId, payrollRules) {
+      return fetch(cfg.url + "/rest/v1/organizations", { method: "POST",
+        headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
+        body: JSON.stringify({ name: name, manager_id: managerId || null,
+          payroll_rules: payrollRules || {}, created_by: api.user() && api.user().id }) })
+        .then(function (r) { return r.json(); });
+    },
+    branches: function (orgId) { return req("GET", "/rest/v1/branches?org_id=eq." + orgId + "&select=*&order=name"); },
+    employees: function (orgId) {
+      return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
+    invite: function (orgId, email, role, branchId) {
+      return fetch(cfg.url + "/rest/v1/invitations", { method: "POST",
+        headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
+        body: JSON.stringify({ org_id: orgId, email: email, role: role || "employee",
+          branch_id: branchId || null, invited_by: api.user() && api.user().id }) })
+        .then(function (r) { return r.json(); });
+    },
+    /* Manager report rows; RLS scope decides whose records come back. */
+    reportRecords: function (orgId, from, to, branchId, userId) {
+      var q = "/rest/v1/records?select=*&record_date=gte." + from + "&record_date=lte." + to + "&order=record_date";
+      q += orgId ? "&org_id=eq." + orgId : "&org_id=is.null";
+      if (branchId) q += "&branch_id=eq." + branchId;
+      if (userId) q += "&user_id=eq." + userId;
+      return req("GET", q);
+    },
+    insertRecord: function (rec) {
+      rec.user_id = api.user() && api.user().id;
+      return fetch(cfg.url + "/rest/v1/records", { method: "POST",
+        headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
+        body: JSON.stringify(rec) }).then(function (r) { return r.json(); });
+    },
+    rates: function (orgId, userId) {
+      return req("GET", "/rest/v1/rates?org_id=eq." + orgId + "&user_id=eq." + userId + "&select=*&order=effective_from"); }
+  };
+  return api;
+})();
+if (typeof module !== "undefined") module.exports = WGSupa;
