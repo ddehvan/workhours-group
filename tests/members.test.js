@@ -1,5 +1,5 @@
 "use strict";
-/* Prototype 1.9: program manager views/removes/blocks ONLY people he
+/* Prototype 2.0: program manager views/removes/blocks ONLY people he
    himself invited (invited_by = him). Org-manager invitees never appear. */
 const assert = require("assert");
 const fs = require("fs");
@@ -70,6 +70,6 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Prototype 1.9"), "version 1.9");
-ok(sw.includes("workhours-group-v34"), "cache v34");
+ok(index.includes("Prototype 2.0"), "version 2.0");
+ok(sw.includes("workhours-group-v35"), "cache v35");
 console.log("members tests passed:", n);

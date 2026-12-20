@@ -10,7 +10,7 @@ const auth = read("auth.js");
 const index = read("index.html");
 const sw = read("sw.js");
 
-// Prototype 1.9: public landing is sign-in only in wording too
+// Prototype 1.9/2.0: public landing is sign-in only in wording too
 ok(auth.includes('signInTitle: "ورود"'), "FA title is sign-in only");
 ok(auth.includes('signInTitle: "Giriş"'), "TR title is sign-in only");
 ok(auth.includes('signInTitle: "Sign in"'), "EN title is sign-in only");
@@ -32,6 +32,11 @@ ok(handler.startsWith('getElementById("supaResend"))) b.onclick = function () {\
 ok(handler.includes('var email = (keep.email || (canRegister() ? inviteLink.email : "")).trim();'),
    "resend falls back to kept/invite email");
 
-ok(index.includes("Prototype 1.9"), "version 1.9");
-ok(sw.includes("workhours-group-v34"), "cache v34");
+ok(index.includes("Prototype 2.0"), "version 2.0");
+ok(sw.includes("workhours-group-v35"), "cache v35");
+// Prototype 2.0: no button-like chips on the welcome card
+ok(!auth.includes("chips:"), "no chips strings in any language");
+ok(!auth.includes('t("chips")'), "welcome card does not render chips");
+ok(!auth.includes("ورود و خروج\", \"فروش و پورسانت"), "FA chips gone");
+ok(auth.includes('t("welcome")') && auth.includes('t("intro")'), "welcome title and intro kept");
 console.log("landing.test.js: " + n + " checks passed");
