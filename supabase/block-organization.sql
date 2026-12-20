@@ -529,3 +529,149 @@ grant execute on function
 public.delete_organization(uuid)
 to authenticated;
 commit;
+begin;
+drop policy if exists branches_insert on public.branches;
+drop policy if exists branches_update on public.branches;
+drop policy if exists branches_delete on public.branches;
+create policy branches_insert
+on public.branches
+for insert
+with check (
+public.is_owner()
+or (
+public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+)
+);
+create policy branches_update
+on public.branches
+for update
+using (
+public.is_owner()
+or (
+public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+)
+)
+with check (
+public.is_owner()
+or (
+public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+)
+);
+create policy branches_delete
+on public.branches
+for delete
+using (
+public.is_owner()
+or (
+public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+)
+);
+drop policy if exists invitations_manager on public.invitations;
+create policy invitations_manager
+on public.invitations
+for all
+using (
+public.is_owner()
+or (
+public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+and role <> 'manager'
+)
+)
+with check (
+public.is_owner()
+or (
+public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+and role <> 'manager'
+)
+);
+commit;
+begin;
+create or replace function public.accept_invitation(
+p_invitation uuid
+)
+returns uuid
+as $$
+declare
+inv public.invitations%rowtype;
+mid uuid;
+my_email text;
+begin
+my_email :=
+lower(coalesce(auth.jwt() ->> 'email', ''));
+select *
+into inv
+from public.invitations
+where id = p_invitation
+for update;
+if not found
+or inv.status <> 'pending'
+or inv.expires_at <= now()
+or public.is_org_blocked(inv.org_id)
+or lower(inv.email::text) <> my_email then
+raise exception 'Invitation unavailable';
+end if;
+insert into public.profiles
+(id, display_name)
+values (auth.uid(), '')
+on conflict (id) do nothing;
+if inv.role = 'manager' then
+update public.memberships m
+set role = 'assistant_manager',
+scope = 'all'
+where m.org_id = inv.org_id
+and m.role = 'manager'
+and m.user_id <> auth.uid()
+and not exists (
+select 1
+from public.profiles p
+where p.id = m.user_id
+and p.platform_owner
+);
+update public.organizations
+set manager_id = auth.uid()
+where id = inv.org_id;
+end if;
+insert into public.memberships
+(org_id, user_id, role, scope, active)
+values (
+inv.org_id,
+auth.uid(),
+inv.role,
+case
+when inv.role in ('manager', 'sales_manager', 'accountant') then 'all'
+when inv.branch_id is not null then 'branch'
+else 'self'
+end,
+true
+)
+on conflict (org_id, user_id)
+do update
+set role = excluded.role,
+scope = excluded.scope,
+active = true
+returning id into mid;
+if inv.branch_id is not null then
+insert into public.membership_branches
+(membership_id, branch_id)
+values (mid, inv.branch_id)
+on conflict do nothing;
+end if;
+update public.invitations
+set status = 'accepted'
+where id = inv.id;
+return inv.org_id;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.accept_invitation(uuid)
+to authenticated;
+commit;
