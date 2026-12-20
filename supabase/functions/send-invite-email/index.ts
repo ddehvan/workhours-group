@@ -1,15 +1,14 @@
-// Payroll invitation email sender.
+// Payroll invitation email sender via Brevo (free plan).
 // Deploy in Supabase Dashboard > Edge Functions as: send-invite-email
 // Secrets (Edge Functions > Secrets), never in the app or in chat:
-//   GMAIL_USER          david.dehvan@gmail.com
-//   GMAIL_APP_PASSWORD  the 16-character Google App Password (no spaces)
-//   MAIL_FROM_NAME      Davoud Dehvan   (optional)
+//   BREVO_API_KEY    API key from Brevo > Settings > SMTP & API
+//   MAIL_FROM_EMAIL  a verified sender address in Brevo
+//   MAIL_FROM_NAME   Davoud Dehvan   (optional)
 //
 // The recipient always comes from the pending invitation row in the
 // database, never from the request body. Only the platform owner
 // (Davoud) can trigger a send, and only for invitations he created
 // himself (invited_by = him). Organization managers cannot.
-import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -66,13 +65,10 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
 
-  const gmailUser = (Deno.env.get("GMAIL_USER") || "").trim();
-  const gmailPass = (Deno.env.get("GMAIL_APP_PASSWORD") || "").replace(
-    /\s+/g,
-    "",
-  );
+  const brevoKey = (Deno.env.get("BREVO_API_KEY") || "").trim();
+  const fromEmail = (Deno.env.get("MAIL_FROM_EMAIL") || "").trim();
   const fromName = Deno.env.get("MAIL_FROM_NAME") || "Davoud Dehvan";
-  if (!SUPABASE_URL || !SECRET_KEY || !gmailUser || !gmailPass) {
+  if (!SUPABASE_URL || !SECRET_KEY || !brevoKey || !fromEmail) {
     return json({ error: "Email sender is not set up yet" }, 503);
   }
 
@@ -114,37 +110,33 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Not allowed for this invitation" }, 403);
   }
 
-  const client = new SMTPClient({
-    connection: {
-      hostname: "smtp.gmail.com",
-      port: 465,
-      tls: true,
-      auth: { username: gmailUser, password: gmailPass },
+  const html =
+    `<div dir="auto" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#12312b">` +
+    text.split(/\n{2,}/).map((p) =>
+      `<p>${esc(p).replace(/\n/g, "<br>")}</p>`
+    ).join("") +
+    `</div>`;
+
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": brevoKey,
+      "accept": "application/json",
+      "content-type": "application/json",
     },
-  });
-  try {
-    await client.send({
-      from: `${fromName} <${gmailUser}>`,
-      to: String(invite.email),
-      replyTo: gmailUser,
+    body: JSON.stringify({
+      sender: { name: fromName, email: fromEmail },
+      to: [{ email: String(invite.email) }],
+      replyTo: { name: fromName, email: fromEmail },
       subject,
-      content: text,
-      html:
-        `<div dir="auto" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#12312b">` +
-        text.split(/\n{2,}/).map((p) =>
-          `<p>${esc(p).replace(/\n/g, "<br>")}</p>`
-        ).join("") +
-        `</div>`,
-    });
-  } catch (e) {
-    return json(
-      { error: `Gmail did not accept the email: ${String(e?.message || e)}` },
-      502,
-    );
-  } finally {
-    // denomailer close() returns undefined, not a promise. Never call
-    // .catch on it: that throws here and masks the send result as a 500.
-    try { await client.close(); } catch { /* already closed */ }
+      textContent: text,
+      htmlContent: html,
+    }),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    const detail = data?.message || data?.code || res.status;
+    return json({ error: `Brevo did not accept the email: ${detail}` }, 502);
   }
   return json({ ok: true, to: String(invite.email) });
 });

@@ -7,15 +7,17 @@ const auth = fs.readFileSync(path.join(root, "auth.js"), "utf8");
 const client = fs.readFileSync(path.join(root, "supabase-client.js"), "utf8");
 let n = 0;
 function has(s, m, src) { assert.ok((src || fn).includes(s), m); n++; }
-has('hostname: "smtp.gmail.com"', "Gmail SMTP host");
-has("port: 465", "TLS port that Edge Functions allow");
-has('Deno.env.get("GMAIL_APP_PASSWORD")', "app password only from secrets");
-has("to: String(invite.email)", "recipient comes from invitation row");
+has("https://api.brevo.com/v3/smtp/email", "Brevo transactional API");
+has('Deno.env.get("BREVO_API_KEY")', "api key only from secrets");
+has('Deno.env.get("MAIL_FROM_EMAIL")', "verified sender from secrets");
+has("to: [{ email: String(invite.email) }]", "recipient comes from invitation row");
+assert.ok(!fn.includes("smtp.gmail.com"), "no Gmail SMTP anymore"); n++;
+assert.ok(!fn.includes("GMAIL_"), "no Gmail secrets anymore"); n++;
 has('invite.status !== "pending"', "pending invitations only");
 has("platform_owner", "platform owner check");
 assert.ok(!fn.includes('role === "manager"'), "no manager send path (2.16)"); n++;
 assert.ok(!/body\.to\b/.test(fn), "request body cannot choose recipient"); n++;
-assert.ok(!/GMAIL_APP_PASSWORD\s*=\s*"/.test(fn), "no embedded password"); n++;
+assert.ok(!/BREVO_API_KEY\s*=\s*"/.test(fn), "no embedded api key"); n++;
 has("/functions/v1/send-invite-email", "client calls the function", client);
 has("canEmail=!!(spaces&&spaces.owner)&&i.invited_by===meId", "button only owner + own invitation", auth);
 has("!(spaces&&spaces.owner)||inv.invited_by!==", "handler guards owner + creator", auth);
@@ -24,21 +26,13 @@ has("Copy or share", "others copy/share", auth);
 has("data-email-invite", "owner can resend email", auth);
 has("inviteCopy", "copy message remains", auth);
 has("inviteShare", "share message remains", auth);
-// Regression Dec 20 2026: denomailer close() returns undefined, so
-// client.close().catch(...) threw in finally and masked the result as 500.
-assert.ok(!/client\.close\(\)\.catch/.test(fn),
-  "close() result must not be treated as a promise"); n++;
-has("try { await client.close(); } catch",
-  "close is guarded so it cannot mask the send result");
 has("data.error", "server JSON error text is surfaced", client);
 has("emailSending", "busy label exists", auth);
 has('disabled aria-busy="true"', "send button disables while sending", auth);
 has("inviteEmailStatus-", "result beside pending invitation", auth);
 has("scrollInviteEmailStatus", "result scrolled into view", auth);
-// Dec 20 2026 Gmail 535 hardening: stray spaces in the stored secrets
-// must not reach SMTP auth.
-has('.replace(\n    /\\s+/g,', "all whitespace stripped from app password");
-has('Deno.env.get("GMAIL_USER") || "").trim()', "gmail user trimmed");
+has('(Deno.env.get("BREVO_API_KEY") || "").trim()', "api key trimmed");
+has('(Deno.env.get("MAIL_FROM_EMAIL") || "").trim()', "sender trimmed");
 // Regression Dec 20 2026: an invitation created by one of Davoud's
 // accounts could not be emailed from his other (manager) account,
 // because permission also required invite.invited_by === me.id. Any
