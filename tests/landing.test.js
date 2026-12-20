@@ -24,8 +24,8 @@ ok(!auth.includes("E-postanızla kayıt olun"), "TR intro has no open registrati
 ok(!auth.includes("supaResend"), "no resend-confirmation button");
 ok(!auth.includes('t("resend")'), "no resend label rendered");
 
-ok(index.includes("Version 2.7"), "version 2.7");
-ok(sw.includes("workhours-group-v46"), "cache v46");
+ok(index.includes("Version 2.8"), "version 2.8");
+ok(sw.includes("workhours-group-v47"), "cache v47");
 // Prototype 2.0: no button-like chips on the welcome card
 ok(!auth.includes("chips:"), "no chips strings in any language");
 ok(!auth.includes('t("chips")'), "welcome card does not render chips");
@@ -33,9 +33,9 @@ ok(!auth.includes("ورود و خروج\", \"فروش و پورسانت"), "FA c
 ok(auth.includes('t("welcome")') && auth.includes('t("intro")'), "welcome title and intro kept");
 // version label says ورژن/Version, never نمونه/Prototype
 const appJs = read("app.js");
-ok(appJs.includes('version:"ورژن 2.7"'), "FA version label ورژن 2.7");
-ok(appJs.includes('version:"Version 2.7"'), "EN version label Version 2.7");
-ok(appJs.includes('version:"Versiyon 2.7"'), "TR version label Versiyon 2.7");
+ok(appJs.includes('version:"ورژن 2.8"'), "FA version label ورژن 2.8");
+ok(appJs.includes('version:"Version 2.8"'), "EN version label Version 2.8");
+ok(appJs.includes('version:"Versiyon 2.8"'), "TR version label Versiyon 2.8");
 ok(!appJs.includes('version:"نمونه') && !appJs.includes('version:"Prototype') && !appJs.includes('version:"Prototip'), "no prototype word in version label");
 console.log("landing.test.js: " + n + " checks passed");
 
@@ -51,7 +51,7 @@ ok(styles.includes("max-width:640px") && styles.includes("background:#e2f2f4;col
   "bottom nav matches Work Hours bar and active pill");
 ok(auth.includes("NAV_ICONS") && auth.includes('"on sel"'), "bottom nav has icons above labels");
 
-/* ورژن 2.7: demo removed entirely (Davoud) */
+/* ورژن 2.8: demo removed entirely (Davoud) */
 const fs2 = require("fs");
 ok(!index.includes("demoControls") && !index.includes("seed.js") && !index.includes("logic.js"), "no demo controls/scripts in index");
 ok(!auth.includes("demoToggle") && !auth.includes("WGDemo") && !auth.includes("demoOpen"), "no demo entry in auth");

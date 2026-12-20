@@ -15,15 +15,18 @@ const sw = read("sw.js");
 ok(auth.includes('new URLSearchParams(location.search).get("invite")'), "invite param parsed");
 ok(auth.includes('function canRegister(){ return !!(inviteLink && inviteLink.state==="valid"); }'),
    "registration only for valid invite link");
-ok(auth.includes('(canRegister() ?') && auth.includes('id="tabUp"'),
-   "create-account tab only inside canRegister branch");
+ok(!auth.includes('id="tabUp"') && !auth.includes('id="tabIn"'),
+   "no sign-in/create tabs at all (ورژن 2.8)");
+ok(auth.includes("var signupForm = canRegister();"),
+   "valid invite link = create-account form only");
 ok(!auth.includes(': \'<div class="authTabs">'), "no unconditional auth tabs");
 ok(auth.includes('if (signup && !canRegister())'), "signup blocked without valid link");
 ok(auth.includes('var email = signup ? inviteLink.email'), "signup email locked to invited email");
-ok(auth.includes("? ' readonly' : \"\")"), "invited email field read-only");
+ok(auth.includes('class="lockedEmail" readonly aria-readonly="true"'),
+   "invited email field locked and styled");
 ok(auth.includes('t("inviteLinkInvalid")'), "invalid link message");
 ok(auth.includes('t("inviteLinkSetup")'), "setup-pending message before SQL");
-ok(auth.includes('mode = "in"; keep.email = r.email;'), "valid link defaults to sign-in tab, email prefilled");
+ok(auth.includes('mode = "up"; keep.email = r.email;'), "valid link opens create form directly, email prefilled");
 ok(auth.includes('r.status === "pending" && r.email'), "only pending invitation is valid");
 
 // personal link in invitation text / {link} variable
@@ -51,7 +54,7 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v46"), "cache v46");
+ok(sw.includes("workhours-group-v47"), "cache v47");
 
 /* ورژن 2.4 regression: Davoud reopened the app and the create-account
    form was back for dehvan.davoud@gmail.com (account exists, Berre
@@ -72,18 +75,26 @@ ok(!auth.includes("supaResend"), "no resend-confirmation button anywhere");
 (function(){
   function landing(inviteState, mode){
     var canRegister = inviteState === "valid";
-    return {tabs: canRegister, createForm: canRegister && mode === "up",
-            signIn: true};
+    return {tabs: false, createForm: canRegister,
+            signIn: !canRegister};
   }
   var accepted = landing("invalid", "in");
   ok(!accepted.tabs && !accepted.createForm && accepted.signIn,
      "accepted invite link: sign-in only, no tabs");
   var none = landing(null, "in");
   ok(!none.tabs && !none.createForm && none.signIn, "no invite: sign-in only");
-  var pending = landing("valid", "in");
-  ok(pending.tabs && !pending.createForm,
-     "valid pending invite: tabs, sign-in tab default");
-  var pendingUp = landing("valid", "up");
-  ok(pendingUp.createForm, "valid pending invite + create tab: form");
+  var pending = landing("valid", "up");
+  ok(!pending.tabs && pending.createForm && !pending.signIn,
+     "valid pending invite: create form only, no sign-in");
 })();
+
+/* ورژن 2.8: email stability + locked styling */
+const css = read("styles.css");
+ok(auth.includes("if (canRegister()) keep.email = inviteLink.email;"),
+   "invited email never overwritten from DOM");
+ok(auth.includes("esc(signupForm ? inviteLink.email : keep.email)"),
+   "email value always from invite link on create form");
+ok(css.includes("input.lockedEmail") && css.includes("background:#e9eded"),
+   "locked email grey background");
+ok(read("index.html").includes("Version 2.8"), "version 2.8 label");
 console.log("invite-link.test.js: " + n + " checks passed");

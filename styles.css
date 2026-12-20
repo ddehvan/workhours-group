@@ -121,3 +121,6 @@ textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;b
 .pwRules li.ok{color:#137547;font-weight:600}
 .pwRules li.ok::before{content:"✓ "}
 .bigBtn:disabled{opacity:.45}
+
+/* Locked invited email: clearly read-only, still readable. */
+input.lockedEmail,input[readonly]{background:#e9eded;color:#5b6b72;border-color:#b9c4c4;border-style:dashed;cursor:not-allowed}

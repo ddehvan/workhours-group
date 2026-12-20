@@ -573,25 +573,27 @@
       document.getElementById("headerUserEmail").textContent=u.email||""; }
   }
   function render() {
+    saveKeep();
     var u = WGSupa.user();
+    var signupForm = canRegister();
     syncHeaderUser(u);
     host.innerHTML = (u ? "" : publicHtml()) +
-      (u && !msg ? "" : '<section class="card">') + (u ? "" : '<h2>' + t("signInTitle") + "</h2>") +
+      (u && !msg ? "" : '<section class="card">') + (u ? "" : '<h2>' + t(signupForm ? "signUp" : "signInTitle") + "</h2>") +
       (u ? "" : '<p class="small">' + esc(status) + "</p>") +
       (msg ? '<div id="globalMsg" class="msg ' + (msgErr ? "err" : "ok") + '" role="status">' + esc(msg) + "</div>" : "") +
       (u ? ""
          : (inviteLink && inviteLink.state==="invalid" ? '<p class="small">' + t("inviteLinkInvalid") + "</p>" : "") +
            (inviteLink && inviteLink.state==="setup" ? '<p class="small">' + t("inviteLinkSetup") + "</p>" : "") +
-           (canRegister() ? '<p class="small">' + esc(t("inviteLinkFor").replace("{org}", inviteLink.org||"")) + "</p>" +
-             '<div class="authTabs"><button type="button" id="tabIn" class="' + (mode === "in" ? "sel" : "") + '">' + t("signIn") + "</button>" +
-             '<button type="button" id="tabUp" class="' + (mode === "up" ? "sel" : "") + '">' + t("signUp") + "</button></div>" : "") +
-           (canRegister() && mode === "up" ? profileFieldsHtml("supa", {first_name:keep.first,last_name:keep.last,phone:keep.phone,gender:keep.gender}) : "") +
+           /* ورژن 2.8: a valid personal invite link opens ONLY the
+              create-account form. No sign-in tab/button at all. */
+           (signupForm ? '<p class="small">' + esc(t("inviteLinkFor").replace("{org}", inviteLink.org||"")) + "</p>" : "") +
+           (signupForm ? profileFieldsHtml("supa", {first_name:keep.first,last_name:keep.last,phone:keep.phone,gender:keep.gender}) : "") +
            '<label class="f">' + t("email") + '</label><input id="supaEmail" type="email" autocomplete="email" value="' +
-             esc(canRegister() && mode === "up" ? inviteLink.email : (keep.email || (canRegister() ? inviteLink.email : ""))) + '"' +
-             (canRegister() && mode === "up" ? ' readonly' : "") + '>' +
-           passwordField("supaPass", "password", canRegister() && mode === "up" ? "new-password" : "current-password") +
-           (canRegister() && mode === "up" ? passwordField("supaPass2", "confirmPassword", "new-password") + pwChecklistHtml("supaPwRules") : "") +
-           '<button class="bigBtn teal" id="' + (canRegister() && mode === "up" ? "supaUp" : "supaIn") + '" type="button">' + (canRegister() && mode === "up" ? t("signUp") : t("signIn")) + "</button>") +
+             esc(signupForm ? inviteLink.email : keep.email) + '"' +
+             (signupForm ? ' class="lockedEmail" readonly aria-readonly="true"' : "") + '>' +
+           passwordField("supaPass", "password", signupForm ? "new-password" : "current-password") +
+           (signupForm ? passwordField("supaPass2", "confirmPassword", "new-password") + pwChecklistHtml("supaPwRules") : "") +
+           '<button class="bigBtn teal" id="' + (signupForm ? "supaUp" : "supaIn") + '" type="button">' + (signupForm ? t("signUp") : t("signIn")) + "</button>") +
       (u && !msg ? "" : "</section>") + (u ? spacesHtml() : "");
     bind();
   }
@@ -623,8 +625,6 @@
         msg=t("profileSaved"); msgErr=false; render();
       }).catch(function(e){
         msg=(e&&e.profileSetup)?t("profileSetup"):friendly(e); msgErr=true; render(); }); };
-    if ((b = document.getElementById("tabIn"))) b.onclick = function () { saveKeep(); mode = "in"; msg = ""; render(); };
-    if ((b = document.getElementById("tabUp"))) b.onclick = function () { saveKeep(); mode = "up"; msg = ""; render(); };
     if ((b = document.getElementById("supaIn"))) b.onclick = function () { go(false); };
     if ((b = document.getElementById("supaUp"))) b.onclick = function () { go(true); };
     ["supaPass","supaPass2","pwCurrent","pwNew","pwNew2","supaFirst","supaLast","supaPhone"].forEach(function(id){
@@ -782,8 +782,13 @@
     };});
   }
   function saveKeep() {
-    var e = document.getElementById("supaEmail");
-    if (e) keep.email = e.value;
+    /* The invited email is fixed by the link; never let a re-render
+       or a blank DOM field make it disappear. */
+    if (canRegister()) keep.email = inviteLink.email;
+    else {
+      var e = document.getElementById("supaEmail");
+      if (e && e.value) keep.email = e.value;
+    }
     if (document.getElementById("supaFirst")) {
       var f = readProfileFields("supa");
       keep.first = f.first_name; keep.last = f.last_name;
@@ -1035,7 +1040,7 @@
       var r = Array.isArray(rows) ? rows[0] : rows;
       if (r && r.status === "pending" && r.email) {
         inviteLink = {state:"valid", email:r.email, org:r.org_name||""};
-        mode = "in"; keep.email = r.email;
+        mode = "up"; keep.email = r.email;
       } else { clearInviteParam(); inviteLink = {state:"invalid", email:"", org:""}; }
       render();
     }).catch(function (e) {
