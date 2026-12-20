@@ -1,5 +1,5 @@
 "use strict";
-var CACHE = "workhours-group-v4";
+var CACHE = "workhours-group-v5";
 var SHELL = ["./", "index.html", "styles.css", "logic.js", "seed.js",
   "langnames.js", "app.js", "supabase-config.js", "supabase-client.js",
   "auth.js", "manifest.webmanifest", "icon.svg", "icon-maskable.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];

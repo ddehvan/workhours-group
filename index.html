@@ -42,6 +42,9 @@
   </div>
 </header>
 
+<div style="padding:12px 16px 0;max-width:760px;margin:0 auto">
+  <button id="installBtn" type="button" hidden style="width:100%;padding:16px;border:0;border-radius:16px;background:#0b6b78;color:#fff;font-size:19px;font-weight:700">Install Payroll</button>
+</div>
 <!-- Public landing + sign up / sign in, prominent at the top. -->
 <div id="authCard" style="padding:14px 16px 0;max-width:760px;margin:0 auto"></div>
 <main id="main" hidden></main>
@@ -64,9 +67,29 @@
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (reg) {
+      if (reg.update) reg.update();
+    }).catch(function () {});
   });
 }
+var deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.getElementById("installBtn").hidden = false;
+});
+document.getElementById("installBtn").addEventListener("click", function () {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(function () {
+    deferredInstallPrompt = null;
+    document.getElementById("installBtn").hidden = true;
+  });
+});
+window.addEventListener("appinstalled", function () {
+  deferredInstallPrompt = null;
+  document.getElementById("installBtn").hidden = true;
+});
 </script>
 </body>
 </html>
