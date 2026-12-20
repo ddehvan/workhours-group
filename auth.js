@@ -19,7 +19,7 @@
       createOrg: "Create organization", orgName: "Organization name", currency: "Currency",
       timezone: "Timezone", managerEmail: "Manager invite email (optional)", create: "Create",
       created: "Organization created.", role: "Role",
-      demoOpen: "Open demo (sample data)", demoClose: "Close demo",
+      branches:"Branches & storage", selectOrg:"Select", selected:"Selected", addBranch:"Add branch / storage", editBranch:"Edit", branchName:"Name", branchType:"Type", branch:"Branch", storage:"Storage", address:"Address (optional)", latitude:"Latitude (optional)", longitude:"Longitude (optional)", radius:"Allowed radius (metres)", useLocation:"Use my current location", saveBranch:"Save branch", updateBranch:"Update branch", cancelEdit:"Cancel edit", deleteBranch:"Delete", noBranches:"No branches yet. Add the first branch below.", branchSaved:"Branch saved.", branchUpdated:"Branch updated.", branchDeleted:"Branch deleted.", confirmDeleteBranch:"Delete this branch/storage?", branchNameRequired:"Enter a name.", badCoords:"Enter both latitude and longitude, or leave both empty.", badRadius:"Radius must be a positive number.", addressNotSaved:"Branch saved, but address needs the one-time database update in supabase/invitations.sql.", locationFailed:"Location could not be read.", invites:"Invitations", inviteEmail:"Invite by email", inviteRole:"Role", inviteBranch:"Branch scope (optional)", allBranches:"All branches", sendInvite:"Send invitation", inviteSaved:"Invitation saved. Ask the person to register or sign in with this same email, then accept it here.", pendingInvites:"Pending invitations", noPending:"No pending invitations.", cancelInvite:"Cancel invitation", inviteCancelled:"Invitation cancelled.", myInvites:"Invitations for me", acceptInvite:"Accept invitation", inviteAccepted:"Invitation accepted.", manager:"Manager", sales_manager:"Sales manager", accountant:"Accountant", store_manager:"Store manager", supervisor:"Supervisor", assistant_manager:"Assistant manager", employee:"Employee", inviteSetup:"Invitation acceptance needs the one-time database update in supabase/invitations.sql.", transferNote:"Only one manager is kept: accepting a manager invitation transfers manager role to that person.", demoOpen: "Open demo (sample data)", demoClose: "Close demo",
       demoNote: "Demo uses sample data on this device only; it is not your real data." },
     fa: { welcome: "به ساعت کاری گروهی خوش آمدید",
       intro: "ورود و خروج، ثبت فروش و محاسبه‌ی حقوق تیم شما. با ایمیل خودتان ثبت‌نام کنید، یا اگر حساب دارید وارد شوید.",
@@ -34,7 +34,7 @@
       createOrg: "ساخت مجموعه", orgName: "نام مجموعه", currency: "ارز",
       timezone: "منطقه‌ی زمانی", managerEmail: "ایمیل دعوت مدیر (اختیاری)", create: "بساز",
       created: "مجموعه ساخته شد.", role: "نقش",
-      demoOpen: "باز کردن نمونه‌ی نمایشی (داده‌ی نمونه)", demoClose: "بستن نمونه‌ی نمایشی",
+      branches:"شعبه‌ها و انبارها", selectOrg:"انتخاب", selected:"انتخاب‌شده", addBranch:"افزودن شعبه / انبار", editBranch:"ویرایش", branchName:"نام", branchType:"نوع", branch:"شعبه", storage:"انبار", address:"آدرس (اختیاری)", latitude:"عرض جغرافیایی (اختیاری)", longitude:"طول جغرافیایی (اختیاری)", radius:"شعاع مجاز (متر)", useLocation:"استفاده از موقعیت فعلی من", saveBranch:"ذخیره شعبه", updateBranch:"به‌روزرسانی شعبه", cancelEdit:"لغو ویرایش", deleteBranch:"حذف", noBranches:"هنوز شعبه‌ای نیست. اولین شعبه را پایین اضافه کنید.", branchSaved:"شعبه ذخیره شد.", branchUpdated:"شعبه به‌روزرسانی شد.", branchDeleted:"شعبه حذف شد.", confirmDeleteBranch:"این شعبه/انبار حذف شود؟", branchNameRequired:"نام را وارد کنید.", badCoords:"هر دو مختصات را وارد کنید یا هر دو را خالی بگذارید.", badRadius:"شعاع باید عدد مثبت باشد.", addressNotSaved:"شعبه ذخیره شد، ولی آدرس به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", locationFailed:"موقعیت خوانده نشد.", invites:"دعوت‌ها", inviteEmail:"دعوت با ایمیل", inviteRole:"نقش", inviteBranch:"محدوده شعبه (اختیاری)", allBranches:"همه شعبه‌ها", sendInvite:"ارسال دعوت", inviteSaved:"دعوت ذخیره شد. از شخص بخواهید با همین ایمیل ثبت‌نام یا وارد شود و اینجا دعوت را بپذیرد.", pendingInvites:"دعوت‌های در انتظار", noPending:"دعوت در انتظاری نیست.", cancelInvite:"لغو دعوت", inviteCancelled:"دعوت لغو شد.", myInvites:"دعوت‌های من", acceptInvite:"پذیرفتن دعوت", inviteAccepted:"دعوت پذیرفته شد.", manager:"مدیر", sales_manager:"مدیر فروش", accountant:"حسابدار", store_manager:"مدیر فروشگاه", supervisor:"سرپرست", assistant_manager:"معاون مدیر", employee:"کارمند", inviteSetup:"پذیرش دعوت به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", transferNote:"فقط یک مدیر می‌ماند: پذیرفتن دعوت مدیر، نقش مدیریت را به آن شخص منتقل می‌کند.", demoOpen: "باز کردن نمونه‌ی نمایشی (داده‌ی نمونه)", demoClose: "بستن نمونه‌ی نمایشی",
       demoNote: "نمونه‌ی نمایشی فقط داده‌ی نمونه روی همین دستگاه است و اطلاعات واقعی شما نیست." },
     tr: { welcome: "Grup Çalışma Saatlerine hoş geldiniz",
       intro: "Giriş çıkış, satış kaydı ve ekibiniz için ücret hesaplama. E-postanızla kayıt olun veya hesabınız varsa giriş yapın.",
@@ -49,7 +49,7 @@
       createOrg: "Kuruluş oluştur", orgName: "Kuruluş adı", currency: "Para birimi",
       timezone: "Saat dilimi", managerEmail: "Yönetici davet e-postası (isteğe bağlı)", create: "Oluştur",
       created: "Kuruluş oluşturuldu.", role: "Rol",
-      demoOpen: "Demoyu aç (örnek veri)", demoClose: "Demoyu kapat",
+      branches:"Şubeler ve depolar", selectOrg:"Seç", selected:"Seçili", addBranch:"Şube / depo ekle", editBranch:"Düzenle", branchName:"Ad", branchType:"Tür", branch:"Şube", storage:"Depo", address:"Adres (isteğe bağlı)", latitude:"Enlem (isteğe bağlı)", longitude:"Boylam (isteğe bağlı)", radius:"İzin verilen yarıçap (metre)", useLocation:"Mevcut konumumu kullan", saveBranch:"Şubeyi kaydet", updateBranch:"Şubeyi güncelle", cancelEdit:"Düzenlemeyi iptal et", deleteBranch:"Sil", noBranches:"Henüz şube yok. İlk şubeyi aşağıdan ekleyin.", branchSaved:"Şube kaydedildi.", branchUpdated:"Şube güncellendi.", branchDeleted:"Şube silindi.", confirmDeleteBranch:"Bu şube/depo silinsin mi?", branchNameRequired:"Bir ad girin.", badCoords:"Enlem ve boylamın ikisini de girin veya ikisini de boş bırakın.", badRadius:"Yarıçap pozitif bir sayı olmalı.", addressNotSaved:"Şube kaydedildi ama adres için supabase/invitations.sql tek seferlik veritabanı güncellemesi gerekir.", locationFailed:"Konum okunamadı.", invites:"Davetler", inviteEmail:"E-posta ile davet et", inviteRole:"Rol", inviteBranch:"Şube kapsamı (isteğe bağlı)", allBranches:"Tüm şubeler", sendInvite:"Davet gönder", inviteSaved:"Davet kaydedildi. Kişiden aynı e-postayla kayıt/giriş yapıp daveti buradan kabul etmesini isteyin.", pendingInvites:"Bekleyen davetler", noPending:"Bekleyen davet yok.", cancelInvite:"Daveti iptal et", inviteCancelled:"Davet iptal edildi.", myInvites:"Bana gelen davetler", acceptInvite:"Daveti kabul et", inviteAccepted:"Davet kabul edildi.", manager:"Yönetici", sales_manager:"Satış yöneticisi", accountant:"Muhasebeci", store_manager:"Mağaza yöneticisi", supervisor:"Süpervizör", assistant_manager:"Yönetici yardımcısı", employee:"Çalışan", inviteSetup:"Davet kabulü için supabase/invitations.sql tek seferlik veritabanı güncellemesi gerekir.", transferNote:"Tek yönetici kalır: yönetici davetini kabul etmek yönetici rolünü o kişiye aktarır.", demoOpen: "Demoyu aç (örnek veri)", demoClose: "Demoyu kapat",
       demoNote: "Demo yalnızca bu cihazda örnek veri kullanır; gerçek veriniz değildir." }
   };
   function lang() { return document.documentElement.lang || "en"; }
@@ -57,6 +57,8 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {name:"",email:""};
+  var selectedOrgId = ""; try { selectedOrgId = localStorage.getItem("wg-selected-org") || ""; } catch(e) {}
+  var branchRows = [], inviteRows = [], myInviteRows = [], editingBranch = null, inviteSetupNeeded = false;
 
   function publicHtml() {
     return '<section class="hero"><h2>' + t("welcome") + "</h2><p>" + t("intro") + "</p><p>" +
@@ -65,10 +67,12 @@
   function spacesHtml() {
     if (!spaces) return '<p class="small">' + t("checking") + "</p>";
     var orgs = spaces.orgs || [];
+    if (!orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = orgs.length ? orgs[0].id : "";
     var rows = '<div class="spaceRow"><span>' + t("personal") + '</span><span class="chip">' + t("personal") + "</span></div>" +
       orgs.map(function (o) {
         return '<div class="spaceRow"><span>' + esc(o.name) + " (" + esc(o.currency || "CAD") + ')</span>' +
-          '<span class="chip">' + t("role") + ": " + esc(o.myRole || "") + "</span></div>"; }).join("");
+          '<span><span class="chip">' + t("role") + ": " + esc(t(o.myRole) || o.myRole || "") + '</span> ' +
+          '<button class="smallBtn" type="button" data-select-org="' + esc(o.id) + '">' + (o.id===selectedOrgId?t("selected"):t("selectOrg")) + "</button></span></div>"; }).join("");
     var empty = orgs.length ? "" : '<p class="small">' + (spaces.owner ? t("noOrgs") : t("noOrgsUser")) + "</p>";
     var create = spaces.owner ?
       '<h2 style="margin-top:16px">' + t("createOrg") + '</h2>' +
@@ -80,7 +84,44 @@
         .map(function (z) { return "<option" + (z === "America/Toronto" ? " selected" : "") + ">" + z + "</option>"; }).join("") + "</select>" +
       '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" type="email" autocomplete="email">' +
       '<button class="bigBtn teal" id="createOrgBtn" type="button">' + t("create") + "</button>" : "";
-    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + rows + empty + create + "</section>";
+    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + rows + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml();
+  }
+
+  function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
+  function canManageOrg(){ var o=selectedOrg(); return !!(spaces && (spaces.owner || (o && o.myRole==="manager"))); }
+  function roleOptions(sel){ return ["manager","sales_manager","accountant","store_manager","supervisor","assistant_manager","employee"].map(function(r){return '<option value="'+r+'"'+(r===sel?' selected':'')+'>'+esc(t(r))+'</option>';}).join(""); }
+  function myInvitesHtml(){
+    if(!myInviteRows.length && !inviteSetupNeeded) return "";
+    var rows=myInviteRows.map(function(inv){return '<div class="spaceRow"><span>'+esc(inv.org_name||"")+' · '+esc(t(inv.role)||inv.role)+'</span><button class="smallBtn" type="button" data-accept-invite="'+esc(inv.id)+'">'+t("acceptInvite")+'</button></div>';}).join("");
+    return '<section class="card"><h2>'+t("myInvites")+'</h2>'+rows+(inviteSetupNeeded?'<p class="small">'+t("inviteSetup")+'</p>':'')+'</section>';
+  }
+  function orgPanelsHtml(){
+    var o=selectedOrg(); if(!o) return "";
+    var manage=canManageOrg();
+    var list=branchRows.length?branchRows.map(function(b){
+      return '<div class="branchRow"><div><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(t(b.kind)||b.kind)+'</span><div class="small">'+esc(b.address||"")+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||300)+' m</div></div>'+
+      (manage?'<span><button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button> <button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button></span>':'')+'</div>';
+    }).join(""):'<p class="small">'+t("noBranches")+'</p>';
+    var e=editingBranch||{};
+    var form=manage?'<h2 style="margin-top:16px">'+(editingBranch?t("editBranch"):t("addBranch"))+'</h2>'+
+      '<label class="f">'+t("branchName")+'</label><input id="branchName" value="'+esc(e.name||"")+'">'+
+      '<label class="f">'+t("branchType")+'</label><select id="branchKind"><option value="branch"'+(e.kind!=="storage"?' selected':'')+'>'+t("branch")+'</option><option value="storage"'+(e.kind==="storage"?' selected':'')+'>'+t("storage")+'</option></select>'+
+      '<label class="f">'+t("address")+'</label><input id="branchAddress" value="'+esc(e.address||"")+'">'+
+      '<label class="f">'+t("latitude")+'</label><input id="branchLat" inputmode="decimal" value="'+esc(e.lat==null?"":e.lat)+'">'+
+      '<label class="f">'+t("longitude")+'</label><input id="branchLng" inputmode="decimal" value="'+esc(e.lng==null?"":e.lng)+'">'+
+      '<button class="bigBtn light" id="branchLocate" type="button">'+t("useLocation")+'</button>'+
+      '<label class="f">'+t("radius")+'</label><input id="branchRadius" type="number" min="1" step="1" value="'+esc(e.radius_m||300)+'">'+
+      '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
+      (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
+    var pending=inviteRows.filter(function(i){return i.status==="pending";});
+    var invList=pending.length?pending.map(function(i){return '<div class="branchRow"><div><strong>'+esc(i.email)+'</strong><div class="small">'+esc(t(i.role)||i.role)+'</div></div><button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'">'+t("cancelInvite")+'</button></div>';}).join(""):'<p class="small">'+t("noPending")+'</p>';
+    var inviteForm=manage?'<section class="card"><h2>'+t("invites")+' · '+esc(o.name)+'</h2><p class="small">'+t("transferNote")+'</p>'+
+      '<label class="f">'+t("inviteEmail")+'</label><input id="inviteEmail" type="email" autocomplete="email">'+
+      '<label class="f">'+t("inviteRole")+'</label><select id="inviteRole">'+roleOptions("employee")+'</select>'+
+      '<label class="f">'+t("inviteBranch")+'</label><select id="inviteBranch"><option value="">'+t("allBranches")+'</option>'+branchRows.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.name)+'</option>';}).join("")+'</select>'+
+      '<button class="bigBtn teal" id="inviteSend" type="button">'+t("sendInvite")+'</button>'+
+      '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2>'+invList+'</section>':'';
+    return '<section class="card"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>'+inviteForm;
   }
   var EYE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   var EYE_OFF = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -144,6 +185,17 @@
     if ((b = document.getElementById("demoToggle"))) b.onclick = function () {
       if (WGDemo.isOpen()) WGDemo.close(); else WGDemo.open(); render(); };
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-select-org]"),function(btn){btn.onclick=function(){selectedOrgId=btn.getAttribute("data-select-org");try{localStorage.setItem("wg-selected-org",selectedOrgId);}catch(e){} editingBranch=null; loadOrgData().then(render);};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteBranch(btn.getAttribute("data-delete-branch")).then(function(){msg=t("branchDeleted");msgErr=false;editingBranch=null;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){WGSupa.cancelInvitation(btn.getAttribute("data-cancel-invite")).then(function(){msg=t("inviteCancelled");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){WGSupa.acceptInvitation(btn.getAttribute("data-accept-invite")).then(function(){msg=t("inviteAccepted");msgErr=false;return loadSpaces();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):e.message;msgErr=true;render();});};});
+    if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
+    if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
+    if((b=document.getElementById("branchLocate")))b.onclick=function(){if(!navigator.geolocation){msg=t("locationFailed");msgErr=true;render();return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("branchLat").value=pos.coords.latitude.toFixed(6);document.getElementById("branchLng").value=pos.coords.longitude.toFixed(6);},function(){msg=t("locationFailed");msgErr=true;render();});};
+    if((b=document.getElementById("inviteSend")))b.onclick=sendInvite;
+
   }
   function saveKeep() {
     var e = document.getElementById("supaEmail"), n = document.getElementById("supaName");
@@ -165,13 +217,48 @@
       })
       .catch(function (e) { msg = e.message; msgErr = true; render(); });
   }
+
+  function loadOrgData(){
+    var o=selectedOrg(); branchRows=[]; inviteRows=[];
+    var jobs=[];
+    if(o){ jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){msg=e.message;msgErr=true;}));
+      if(canManageOrg()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){})); }
+    jobs.push(WGSupa.myInvitations().then(function(r){myInviteRows=r||[];inviteSetupNeeded=false;}).catch(function(){myInviteRows=[];inviteSetupNeeded=true;}));
+    return Promise.all(jobs);
+  }
+  function saveBranch(){
+    var o=selectedOrg(); if(!o)return;
+    var name=document.getElementById("branchName").value.trim();
+    var latRaw=document.getElementById("branchLat").value.trim(), lngRaw=document.getElementById("branchLng").value.trim();
+    var radius=parseInt(document.getElementById("branchRadius").value,10);
+    if(!name){msg=t("branchNameRequired");msgErr=true;render();return;}
+    if((!latRaw)!==(!lngRaw)){msg=t("badCoords");msgErr=true;render();return;}
+    var lat=latRaw?Number(latRaw):null, lng=lngRaw?Number(lngRaw):null;
+    if(latRaw&&(isNaN(lat)||isNaN(lng)||lat<-90||lat>90||lng<-180||lng>180)){msg=t("badCoords");msgErr=true;render();return;}
+    if(!radius||radius<1){msg=t("badRadius");msgErr=true;render();return;}
+    var row={org_id:o.id,name:name,kind:document.getElementById("branchKind").value,address:document.getElementById("branchAddress").value.trim()||null,lat:lat,lng:lng,radius_m:radius};
+    var wasEdit=!!editingBranch;
+    (wasEdit?WGSupa.updateBranch(editingBranch.id,row):WGSupa.createBranch(row)).then(function(rows){
+      var notSaved=rows&&rows[0]&&rows[0]._addressNotSaved;
+      msg=notSaved?t("addressNotSaved"):t(wasEdit?"branchUpdated":"branchSaved");msgErr=!!notSaved;editingBranch=null;return loadOrgData();
+    }).then(render).catch(function(e){msg=e.message;msgErr=true;render();});
+  }
+  function sendInvite(){
+    var o=selectedOrg(); if(!o)return;
+    var email=document.getElementById("inviteEmail").value.trim();
+    if(!email){msg=t("needEmail");msgErr=true;render();return;}
+    WGSupa.invite(o.id,email,document.getElementById("inviteRole").value,document.getElementById("inviteBranch").value||null)
+      .then(function(rows){if(rows&&rows.message)throw new Error(rows.message);msg=t("inviteSaved");msgErr=false;return loadOrgData();})
+      .then(render).catch(function(e){msg=e.message;msgErr=true;render();});
+  }
   function loadSpaces() {
     var u = WGSupa.user(); if (!u) return Promise.resolve();
     return WGSupa.ensureProfile("", lang()).catch(function () {})
       .then(function () { return Promise.all([WGSupa.myProfile(), WGSupa.myOrganizations()]); })
       .then(function (r) {
         spaces = { owner: !!(r[0] && r[0].platform_owner), orgs: r[1] || [] };
-        render();
+        if (!spaces.orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = spaces.orgs.length ? spaces.orgs[0].id : "";
+        return loadOrgData().then(render);
       })
       .catch(function (e) { spaces = { owner: false, orgs: [] }; msg = e.message; msgErr = true; render(); });
   }

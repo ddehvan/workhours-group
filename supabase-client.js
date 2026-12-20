@@ -32,6 +32,29 @@ var WGSupa = (function () {
       user: data.user || null });
     return data;
   }
+  function writeRow(method, path, row) {
+    function send(body) {
+      return fetch(cfg.url + path, { method: method,
+        headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
+        body: JSON.stringify(body) }).then(function (r) { return r.text().then(function (txt) {
+          var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+          if (!r.ok) { var err = new Error((data && (data.message || data.msg || data.hint)) || ("HTTP " + r.status));
+            err.status = r.status; err.data = data; throw err; }
+          return data;
+        }); });
+    }
+    return send(row).catch(function (e) {
+      var text = String((e.data && (e.data.message || e.data.hint || e.data.details)) || e.message || "");
+      if (row && Object.prototype.hasOwnProperty.call(row, "address") && /address|column|schema cache/i.test(text)) {
+        var copy = Object.assign({}, row); delete copy.address;
+        return send(copy).then(function (rows) {
+          if (Array.isArray(rows) && rows[0]) rows[0]._addressNotSaved = true;
+          return rows;
+        });
+      }
+      throw e;
+    });
+  }
   var api = {
     configured: function () { return !!(cfg.url && cfg.publishableKey); },
     session: session,
@@ -135,6 +158,14 @@ var WGSupa = (function () {
         .then(function (r) { return r.json(); });
     },
     branches: function (orgId) { return req("GET", "/rest/v1/branches?org_id=eq." + orgId + "&select=*&order=name"); },
+    createBranch: function (row) { return writeRow("POST", "/rest/v1/branches", row); },
+    updateBranch: function (id, row) { return writeRow("PATCH", "/rest/v1/branches?id=eq." + id, row); },
+    deleteBranch: function (id) { return req("DELETE", "/rest/v1/branches?id=eq." + id); },
+    invitations: function (orgId) { return req("GET", "/rest/v1/invitations?org_id=eq." + orgId + "&select=*&order=expires_at.desc"); },
+    cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, { status: "cancelled" }); },
+    myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
+    acceptInvitation: function (id) { return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id }); },
+    transferManager: function (orgId, userId) { return req("POST", "/rest/v1/rpc/transfer_manager", { p_org: orgId, p_new_manager: userId }); },
     employees: function (orgId) {
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
     invite: function (orgId, email, role, branchId) {
