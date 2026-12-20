@@ -127,11 +127,6 @@ var WGSupa = (function () {
         { email: email, password: password,
           data: { display_name: displayName || "" } }, false).then(storeAuth);
     },
-    resendConfirmation: function (email) {
-      var to = api.redirectTo();
-      return req("POST", "/auth/v1/resend" + (to ? "?redirect_to=" + encodeURIComponent(to) : ""),
-        { type: "signup", email: email }, false);
-    },
     /* Confirmation links land back here with tokens (or an error) in the
        URL hash. Store the session, clean the hash, fetch the user.
        Resolves to {signedIn:true}, {error:"..."} or null (nothing there). */

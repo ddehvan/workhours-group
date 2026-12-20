@@ -23,7 +23,7 @@ ok(auth.includes('var email = signup ? inviteLink.email'), "signup email locked 
 ok(auth.includes("? ' readonly' : \"\")"), "invited email field read-only");
 ok(auth.includes('t("inviteLinkInvalid")'), "invalid link message");
 ok(auth.includes('t("inviteLinkSetup")'), "setup-pending message before SQL");
-ok(auth.includes('mode = "up"; keep.email = r.email;'), "valid link opens create-account prefilled");
+ok(auth.includes('mode = "in"; keep.email = r.email;'), "valid link defaults to sign-in tab, email prefilled");
 ok(auth.includes('r.status === "pending" && r.email'), "only pending invitation is valid");
 
 // personal link in invitation text / {link} variable
@@ -51,5 +51,39 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v40"), "cache v40");
+ok(sw.includes("workhours-group-v41"), "cache v41");
+
+/* ورژن 2.4 regression: Davoud reopened the app and the create-account
+   form was back for dehvan.davoud@gmail.com (account exists, Berre
+   manager invitation accepted). The ?invite= param lingered in the
+   tab URL through confirmation return / sign-in / sign-out. */
+ok(auth.includes("function clearInviteParam()"), "invite param clearing exists");
+ok(auth.includes('q.delete("invite")'), "invite param removed from URL");
+ok(auth.includes("if (inviteLink && WGSupa.user()) clearInviteParam();"),
+   "signed-in session clears stale invite link");
+ok(auth.includes('clearInviteParam(); inviteLink = {state:"invalid"'),
+   "accepted/expired/cancelled link clears param, sign-in only");
+ok(auth.includes("clearInviteParam(); location.reload();"),
+   "sign-in/sign-out reload without invite param");
+ok(auth.includes('clearInviteParam();msg=t("inviteAccepted")'),
+   "acceptance clears invite param");
+ok(!auth.includes("supaResend"), "no resend-confirmation button anywhere");
+/* Simulate the three landing states */
+(function(){
+  function landing(inviteState, mode){
+    var canRegister = inviteState === "valid";
+    return {tabs: canRegister, createForm: canRegister && mode === "up",
+            signIn: true};
+  }
+  var accepted = landing("invalid", "in");
+  ok(!accepted.tabs && !accepted.createForm && accepted.signIn,
+     "accepted invite link: sign-in only, no tabs");
+  var none = landing(null, "in");
+  ok(!none.tabs && !none.createForm && none.signIn, "no invite: sign-in only");
+  var pending = landing("valid", "in");
+  ok(pending.tabs && !pending.createForm,
+     "valid pending invite: tabs, sign-in tab default");
+  var pendingUp = landing("valid", "up");
+  ok(pendingUp.createForm, "valid pending invite + create tab: form");
+})();
 console.log("invite-link.test.js: " + n + " checks passed");

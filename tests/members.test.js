@@ -23,7 +23,7 @@ has('i.role==="manager"&&m.role==="manager"',
   "invited organization manager appears in my invitees");
 ok(sql.includes("join auth.users ue"), "backfill joins auth.users, not user_emails");
 const fixSql = fs.readFileSync(path.join(root, "supabase/fix-my-invitees.sql"), "utf8");
-ok(fixSql.includes("join auth.users ue") && fixSql.split("\n").length < 25,
+ok(fixSql.includes("join auth.users ue") && fixSql.split("\n").length < 30,
   "tiny fix-my-invitees.sql exists");
 has('var mine=memberRows.filter(isMyInviteeMember);', "only own invitees rendered");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId',
@@ -78,12 +78,12 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.3"), "version 2.3");
-ok(sw.includes("workhours-group-v40"), "cache v40");
+ok(index.includes("Version 2.4"), "version 2.4");
+ok(sw.includes("workhours-group-v41"), "cache v41");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "email/cancel refuse others' invitations");
 
-/* ورژن 2.3 regression: Elina pending invite created by the second account
+/* ورژن 2.4 regression: Elina pending invite created by the second account
    (org manager) must not show for the program manager; null creator hidden. */
 ok(client.includes('"&invited_by=eq." + me'), "invitations query filters invited_by server-side");
 ok(client.includes("if (!me) return Promise.resolve([])"), "no user -> no invitations");

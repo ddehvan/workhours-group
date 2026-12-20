@@ -11,7 +11,7 @@
       signInTitle: "Sign in", checking: "Checking server...",
       connected: "Server connected.", sessionExpired: "Your session expired. Please sign in again.", tablesMissing: "Server reachable, but tables are not ready yet.",
       name: "Name", email: "Email", password: "Password", confirmPassword: "Confirm password", showPassword: "Show password", hidePassword: "Hide password", mismatch: "Passwords do not match.", signIn: "Sign in", signUp: "Create account",
-      signOut: "Sign out", userTab:"User", editProfile:"Edit profile", displayName:"Display name", saveProfile:"Save profile", profileSaved:"Profile saved.", resend: "Resend confirmation email", resent: "Confirmation email sent again; tap its link, then sign in.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
+      signOut: "Sign out", userTab:"User", editProfile:"Edit profile", displayName:"Display name", saveProfile:"Save profile", profileSaved:"Profile saved.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
       mySpaces: "My spaces", personal: "Personal space", searchOrg:"Search organizations by name", clearSearch:"Clear search", noOrgMatch:"No organization matches your search.", pinOrg:"Pin organization", unpinOrg:"Unpin organization", pinned:"Pinned", selectedOrg:"Selected organization", orgCount:"organizations", currentSpace:"Current space", chooseSpace:"Choose space", organizations:"Organizations", showCreateOrg:"＋ Create organization", hideCreateOrg:"Close create organization", allOrganizations:"All organizations",
       noOrgs: "You have no organization yet. Create your first organization below, or wait for an invitation from your manager.",
       noOrgsUser: "You have no organization yet. When your manager invites you, it will appear here.", inviteLinkInvalid:"This invitation link is not valid anymore. Sign in if you already have an account, or ask for a new invitation.", inviteLinkFor:"You are invited to {org}. Create your account with this email:", inviteLinkSetup:"The invitation link check is not set up on the server yet. Please ask the person who invited you to finish the setup, then open this link again.", noOrgNotice:"You are not a member of any organization yet. Please wait for an invitation sent to this email: {email}. When it arrives, it will appear here under \"Invitations for me\".",
@@ -25,7 +25,7 @@
       signInTitle: "ورود", checking: "در حال بررسی سرور...",
       connected: "سرور وصل است.", sessionExpired: "نشست شما تمام شده است. لطفاً دوباره وارد شوید.", tablesMissing: "سرور در دسترس است، ولی جدول‌ها هنوز آماده نیستند.",
       name: "نام", email: "ایمیل", password: "رمز", confirmPassword: "تکرار رمز", showPassword: "نمایش رمز", hidePassword: "پنهان کردن رمز", mismatch: "رمزها یکی نیستند.", signIn: "ورود", signUp: "ایجاد حساب",
-      signOut: "خروج", userTab:"کاربر", editProfile:"ویرایش پروفایل", displayName:"نام نمایشی", saveProfile:"ذخیره پروفایل", profileSaved:"پروفایل ذخیره شد.", resend: "ارسال دوباره ایمیل تأیید", resent: "ایمیل تأیید دوباره فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
+      signOut: "خروج", userTab:"کاربر", editProfile:"ویرایش پروفایل", displayName:"نام نمایشی", saveProfile:"ذخیره پروفایل", profileSaved:"پروفایل ذخیره شد.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
       mySpaces: "فضاهای من", personal: "فضای شخصی", searchOrg:"جستجوی مجموعه با نام", clearSearch:"پاک کردن جستجو", noOrgMatch:"مجموعه‌ای با این جستجو پیدا نشد.", pinOrg:"سنجاق کردن مجموعه", unpinOrg:"برداشتن سنجاق مجموعه", pinned:"سنجاق‌شده", selectedOrg:"مجموعه‌ی انتخاب‌شده", orgCount:"مجموعه", currentSpace:"فضای فعلی", chooseSpace:"انتخاب فضا", organizations:"مجموعه‌ها", showCreateOrg:"＋ ساخت مجموعه", hideCreateOrg:"بستن ساخت مجموعه", allOrganizations:"همه مجموعه‌ها",
       noOrgs: "هنوز مجموعه‌ای ندارید. اولین مجموعه‌ی خود را پایین بسازید، یا منتظر دعوت مدیرتان بمانید.",
       noOrgsUser: "هنوز مجموعه‌ای ندارید. وقتی مدیرتان دعوت کند، اینجا دیده می‌شود.", inviteLinkInvalid:"این لینک دعوت دیگر معتبر نیست. اگر حساب دارید وارد شوید، یا دعوت تازه بخواهید.", inviteLinkFor:"شما به {org} دعوت شده‌اید. حساب خود را با این ایمیل بسازید:", inviteLinkSetup:"بررسی لینک دعوت هنوز روی سرور راه‌اندازی نشده است. از کسی که شما را دعوت کرده بخواهید راه‌اندازی را تمام کند، بعد این لینک را دوباره باز کنید.", noOrgNotice:"هنوز عضو هیچ مجموعه‌ای نیستید. منتظر دعوتی بمانید که به این ایمیل فرستاده می‌شود: {email}. وقتی دعوت برسد، اینجا در بخش «دعوت‌های من» دیده می‌شود.",
@@ -39,7 +39,7 @@
       signInTitle: "Giriş", checking: "Sunucu kontrol ediliyor...",
       connected: "Sunucu bağlı.", sessionExpired: "Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.", tablesMissing: "Sunucuya ulaşılıyor ama tablolar hazır değil.",
       name: "Ad", email: "E-posta", password: "Şifre", confirmPassword: "Şifreyi tekrar girin", showPassword: "Şifreyi göster", hidePassword: "Şifreyi gizle", mismatch: "Şifreler uyuşmuyor.", signIn: "Giriş yap", signUp: "Hesap oluştur",
-      signOut: "Çıkış yap", userTab:"Kullanıcı", editProfile:"Profili düzenle", displayName:"Görünen ad", saveProfile:"Profili kaydet", profileSaved:"Profil kaydedildi.", resend: "Onay e-postasını yeniden gönder", resent: "Onay e-postası yeniden gönderildi; bağlantıya dokunup giriş yapın.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
+      signOut: "Çıkış yap", userTab:"Kullanıcı", editProfile:"Profili düzenle", displayName:"Görünen ad", saveProfile:"Profili kaydet", profileSaved:"Profil kaydedildi.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
       mySpaces: "Alanlarım", personal: "Kişisel alan", searchOrg:"Kuruluşları ada göre ara", clearSearch:"Aramayı temizle", noOrgMatch:"Aramanızla eşleşen kuruluş yok.", pinOrg:"Kuruluşu sabitle", unpinOrg:"Sabitlemeyi kaldır", pinned:"Sabitlendi", selectedOrg:"Seçili kuruluş", orgCount:"kuruluş", currentSpace:"Geçerli alan", chooseSpace:"Alan seç", organizations:"Kuruluşlar", showCreateOrg:"＋ Kuruluş oluştur", hideCreateOrg:"Kuruluş oluşturmayı kapat", allOrganizations:"Tüm kuruluşlar",
       noOrgs: "Henüz kuruluşunuz yok. İlk kuruluşunuzu aşağıda oluşturun veya yöneticinizin davetini bekleyin.",
       noOrgsUser: "Henüz kuruluşunuz yok. Yöneticiniz davet edince burada görünür.", inviteLinkInvalid:"Bu davet bağlantısı artık geçerli değil. Hesabınız varsa giriş yapın veya yeni davet isteyin.", inviteLinkFor:"{org} davetlisiniz. Hesabınızı bu e-posta ile oluşturun:", inviteLinkSetup:"Davet bağlantısı denetimi sunucuda henüz kurulmadı. Sizi davet eden kişiden kurulumu bitirmesini isteyin, sonra bu bağlantıyı tekrar açın.", noOrgNotice:"Henüz hiçbir kuruluşun üyesi değilsiniz. Bu e-postaya gönderilecek daveti bekleyin: {email}. Davet geldiğinde burada \"Bana gelen davetler\" bölümünde görünür.",
@@ -97,6 +97,18 @@
   var inviteLinkId=""; try{ inviteLinkId=new URLSearchParams(location.search).get("invite")||""; }catch(e){}
   var inviteLink = inviteLinkId ? {state:"checking",email:"",org:""} : null;
   function canRegister(){ return !!(inviteLink && inviteLink.state==="valid"); }
+  /* ورژن 2.4: the ?invite= link must not linger in the address bar/tab.
+     It survived confirmation return, sign-in and sign-out, so reopening
+     the tab showed the create-account form again for an existing account.
+     Clear it once the link is used, invalid, or a session exists. */
+  function clearInviteParam(){
+    inviteLinkId=""; inviteLink=null; mode="in";
+    try{
+      var q=new URLSearchParams(location.search);
+      if(q.has("invite")){ q.delete("invite");
+        history.replaceState(null,"",location.pathname+(q.toString()?"?"+q.toString():"")); }
+    }catch(e){}
+  }
   function personalInviteLink(id){
     var base=WGSupa.redirectTo()||location.href.split("?")[0];
     return id ? base+"?invite="+encodeURIComponent(id) : base;
@@ -467,8 +479,7 @@
              (canRegister() && mode === "up" ? ' readonly' : "") + '>' +
            passwordField("supaPass", "password", canRegister() && mode === "up" ? "new-password" : "current-password") +
            (canRegister() && mode === "up" ? passwordField("supaPass2", "confirmPassword", "new-password") : "") +
-           '<button class="bigBtn teal" id="' + (canRegister() && mode === "up" ? "supaUp" : "supaIn") + '" type="button">' + (canRegister() && mode === "up" ? t("signUp") : t("signIn")) + "</button>" +
-           (canRegister() ? '<button class="bigBtn light" id="supaResend" type="button">' + t("resend") + "</button>" : "")) +
+           '<button class="bigBtn teal" id="' + (canRegister() && mode === "up" ? "supaUp" : "supaIn") + '" type="button">' + (canRegister() && mode === "up" ? t("signUp") : t("signIn")) + "</button>") +
       "</section>" + (u ? spacesHtml() + demoBtn : "");
     bind();
   }
@@ -490,7 +501,7 @@
     });
     if ((b = document.getElementById("supaOut"))) b.onclick = function () {
       if (window.WGDemo) WGDemo.close();
-      WGSupa.signOut().then(function () { location.reload(); }); };
+      WGSupa.signOut().then(function () { clearInviteParam(); location.reload(); }); };
     if ((b = document.getElementById("profileSave"))) b.onclick = function () {
       var name=document.getElementById("profileName").value.trim();
       WGSupa.updateProfile(name).then(function(row){
@@ -501,15 +512,6 @@
     if ((b = document.getElementById("tabUp"))) b.onclick = function () { saveKeep(); mode = "up"; msg = ""; render(); };
     if ((b = document.getElementById("supaIn"))) b.onclick = function () { go(false); };
     if ((b = document.getElementById("supaUp"))) b.onclick = function () { go(true); };
-    if ((b = document.getElementById("supaResend"))) b.onclick = function () {
-      saveKeep();
-      var email = (keep.email || (canRegister() ? inviteLink.email : "")).trim();
-      keep.email = email;
-      if (!email) { msg = t("needEmail"); msgErr = true; render(); return; }
-      WGSupa.resendConfirmation(email).then(function () {
-        msg = t("resent"); msgErr = false; render();
-      }).catch(function (e) { msg = friendly(e); msgErr = true; render(); });
-    };
     if ((b = document.getElementById("demoToggle"))) b.onclick = function () {
       if (WGDemo.isOpen()) WGDemo.close(); else WGDemo.open(); render(); };
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
@@ -538,7 +540,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var o=selectedOrg();var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-remove-member");});if(!o||!m||!isMyInviteeMember(m))return;var u=WGSupa.user()||{};if(m.user_id===u.id){msg=t("cannotRemoveSelf");msgErr=true;render();return;}var name=memberName(m)||memberEmail(m);var text=t("confirmRemoveMember").replace("{name}",name).replace("{org}",o.name);if(m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;WGSupa.removeMember(m.id).then(function(rows){if(!rows||!rows.length)throw new Error("setup");msg=t("memberRemoved").replace("{name}",name).replace("{org}",o.name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/setup|policy|permission|row-level/i.test(e.message||"")?t("memberSetup"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var o=selectedOrg();var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-block-member");});if(!o||!m||!isMyInviteeMember(m))return;var u=WGSupa.user()||{};if(m.user_id===u.id){msg=t("cannotRemoveSelf");msgErr=true;render();return;}var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name).replace("{org}",o.name)))return;WGSupa.setMemberBlocked(m.id,blocked).then(function(rows){if(!rows||!rows.length)throw new Error("setup");msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",o.name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/setup|status|policy|permission|row-level|schema/i.test(e.message||"")?t("memberSetup"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||inv.invited_by!==(WGSupa.user()||{}).id||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.sendInvitationEmail(inv.id,inviteSubject(o),inviteTextFor(o,inv)).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+e.message+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){WGSupa.acceptInvitation(btn.getAttribute("data-accept-invite")).then(function(){msg=t("inviteAccepted");msgErr=false;return loadSpaces();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){WGSupa.acceptInvitation(btn.getAttribute("data-accept-invite")).then(function(){clearInviteParam();msg=t("inviteAccepted");msgErr=false;return loadSpaces();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
     if((b=document.getElementById("branchLocate")))b.onclick=function(){if(!navigator.geolocation){msg=t("locationFailed");msgErr=true;render();return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("branchLat").value=pos.coords.latitude.toFixed(6);document.getElementById("branchLng").value=pos.coords.longitude.toFixed(6);},function(){msg=t("locationFailed");msgErr=true;render();});};
@@ -664,7 +666,7 @@
     (signup ? WGSupa.signUp(email, pass, name, personalInviteLink(inviteLinkId)) : WGSupa.signIn(email, pass))
       .then(function (data) {
         if (signup && !data.access_token) { msg = t("confirm"); msgErr = false; render(); return; }
-        return WGSupa.ensureProfile(name, lang()).catch(function () {}).then(function () { location.reload(); });
+        return WGSupa.ensureProfile(name, lang()).catch(function () {}).then(function () { clearInviteParam(); location.reload(); });
       })
       .catch(function (e) { msg = friendly(e); msgErr = true; render(); });
   }
@@ -883,23 +885,25 @@
   }
   document.addEventListener("wg-lang-change", render);
   status = t("checking"); render();
-  if (inviteLink && !WGSupa.user()) {
+  if (inviteLink && WGSupa.user()) clearInviteParam();
+  else if (inviteLink) {
     WGSupa.inviteLinkInfo(inviteLinkId).then(function (rows) {
       var r = Array.isArray(rows) ? rows[0] : rows;
       if (r && r.status === "pending" && r.email) {
         inviteLink = {state:"valid", email:r.email, org:r.org_name||""};
-        mode = "up"; keep.email = r.email;
-      } else inviteLink = {state:"invalid", email:"", org:""};
+        mode = "in"; keep.email = r.email;
+      } else { clearInviteParam(); inviteLink = {state:"invalid", email:"", org:""}; }
       render();
     }).catch(function (e) {
-      inviteLink = {state: (e && (e.status===404 || /function|404|PGRST/i.test(e.message||""))) ? "setup" : "invalid", email:"", org:""};
+      var st = (e && (e.status===404 || /function|404|PGRST/i.test(e.message||""))) ? "setup" : "invalid";
+      clearInviteParam(); inviteLink = {state:st, email:"", org:""};
       render();
     });
   }
   /* Returning from a confirmation-email link signs the user in directly. */
   WGSupa.captureRedirect().then(function (r) {
     if (r && r.error) { msg = /jwt|expired|token/i.test(r.error) ? t("sessionExpired") : r.error; msgErr = true; render(); }
-    else if (r && r.signedIn) { render(); loadSpaces(); }
+    else if (r && r.signedIn) { clearInviteParam(); render(); loadSpaces(); }
   }).catch(function () {});
   WGSupa.health().then(function () { return WGSupa.tablesReady(); })
     .then(function (ready) {
