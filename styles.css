@@ -58,3 +58,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
 textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;border-radius:12px;width:100%;margin:4px 0 10px;background:#fff;color:#12312b;font-family:inherit}
 .previewBox{white-space:pre-wrap;word-break:break-word;font-size:17px;line-height:1.6;padding:14px;border:2px solid #19a37a;border-radius:14px;background:#f2fbf7;color:#12312b;margin:4px 0 10px}
 .varChip{cursor:pointer;background:#fff}
+
+.orgSearchWrap{position:relative;margin:4px 0 2px}
+.orgSearchWrap input{margin:0;padding-inline-start:48px;padding-inline-end:58px;font-size:18px}
+.orgSearchIcon{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);font-size:28px;color:#0b5560;pointer-events:none}
+.orgSearchClear{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:46px;height:44px;border:2px solid #19a37a;border-radius:10px;background:#e6f6f0;color:#0b5560;font-size:28px;line-height:1;cursor:pointer}
+.orgCount{margin:4px 2px 8px}
+.orgRow.isSelected{background:#e6f6f0;border-radius:12px;padding-inline:8px}
+.orgName{min-width:0;overflow-wrap:anywhere}
+.orgActions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px}
+.pinBtn{min-width:48px;font-size:24px;line-height:1;color:#b77900;background:#fff8dc}
+.selectedChip{background:#0e7c86;color:#fff;border-color:#0e7c86}
+.orgNoMatch{padding:12px 4px;font-weight:700}
+@media(max-width:560px){.spaceRow{align-items:flex-start}.orgActions{max-width:58%}}

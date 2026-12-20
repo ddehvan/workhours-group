@@ -13,7 +13,7 @@
       connected: "Server connected.", sessionExpired: "Your session expired. Please sign in again.", tablesMissing: "Server reachable, but tables are not ready yet.",
       name: "Name", email: "Email", password: "Password", confirmPassword: "Confirm password", showPassword: "Show password", hidePassword: "Hide password", mismatch: "Passwords do not match.", signIn: "Sign in", signUp: "Create account",
       signOut: "Sign out", resend: "Resend confirmation email", resent: "Confirmation email sent again; tap its link, then sign in.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
-      mySpaces: "My spaces", personal: "Personal space",
+      mySpaces: "My spaces", personal: "Personal space", searchOrg:"Search organizations by name", clearSearch:"Clear search", noOrgMatch:"No organization matches your search.", pinOrg:"Pin organization", unpinOrg:"Unpin organization", pinned:"Pinned", selectedOrg:"Selected organization", orgCount:"organizations",
       noOrgs: "You have no organization yet. Create your first organization below, or wait for an invitation from your manager.",
       noOrgsUser: "You have no organization yet. When your manager invites you, it will appear here.",
       createOrg: "Create organization", orgName: "Organization name", currency: "Currency",
@@ -28,7 +28,7 @@
       connected: "سرور وصل است.", sessionExpired: "نشست شما تمام شده است. لطفاً دوباره وارد شوید.", tablesMissing: "سرور در دسترس است، ولی جدول‌ها هنوز آماده نیستند.",
       name: "نام", email: "ایمیل", password: "رمز", confirmPassword: "تکرار رمز", showPassword: "نمایش رمز", hidePassword: "پنهان کردن رمز", mismatch: "رمزها یکی نیستند.", signIn: "ورود", signUp: "ایجاد حساب",
       signOut: "خروج", resend: "ارسال دوباره ایمیل تأیید", resent: "ایمیل تأیید دوباره فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
-      mySpaces: "فضاهای من", personal: "فضای شخصی",
+      mySpaces: "فضاهای من", personal: "فضای شخصی", searchOrg:"جستجوی مجموعه با نام", clearSearch:"پاک کردن جستجو", noOrgMatch:"مجموعه‌ای با این جستجو پیدا نشد.", pinOrg:"سنجاق کردن مجموعه", unpinOrg:"برداشتن سنجاق مجموعه", pinned:"سنجاق‌شده", selectedOrg:"مجموعه‌ی انتخاب‌شده", orgCount:"مجموعه",
       noOrgs: "هنوز مجموعه‌ای ندارید. اولین مجموعه‌ی خود را پایین بسازید، یا منتظر دعوت مدیرتان بمانید.",
       noOrgsUser: "هنوز مجموعه‌ای ندارید. وقتی مدیرتان دعوت کند، اینجا دیده می‌شود.",
       createOrg: "ساخت مجموعه", orgName: "نام مجموعه", currency: "ارز",
@@ -43,7 +43,7 @@
       connected: "Sunucu bağlı.", sessionExpired: "Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.", tablesMissing: "Sunucuya ulaşılıyor ama tablolar hazır değil.",
       name: "Ad", email: "E-posta", password: "Şifre", confirmPassword: "Şifreyi tekrar girin", showPassword: "Şifreyi göster", hidePassword: "Şifreyi gizle", mismatch: "Şifreler uyuşmuyor.", signIn: "Giriş yap", signUp: "Hesap oluştur",
       signOut: "Çıkış yap", resend: "Onay e-postasını yeniden gönder", resent: "Onay e-postası yeniden gönderildi; bağlantıya dokunup giriş yapın.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
-      mySpaces: "Alanlarım", personal: "Kişisel alan",
+      mySpaces: "Alanlarım", personal: "Kişisel alan", searchOrg:"Kuruluşları ada göre ara", clearSearch:"Aramayı temizle", noOrgMatch:"Aramanızla eşleşen kuruluş yok.", pinOrg:"Kuruluşu sabitle", unpinOrg:"Sabitlemeyi kaldır", pinned:"Sabitlendi", selectedOrg:"Seçili kuruluş", orgCount:"kuruluş",
       noOrgs: "Henüz kuruluşunuz yok. İlk kuruluşunuzu aşağıda oluşturun veya yöneticinizin davetini bekleyin.",
       noOrgsUser: "Henüz kuruluşunuz yok. Yöneticiniz davet edince burada görünür.",
       createOrg: "Kuruluş oluştur", orgName: "Kuruluş adı", currency: "Para birimi",
@@ -66,21 +66,56 @@
   var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {name:"",email:""};
   var selectedOrgId = ""; try { selectedOrgId = localStorage.getItem("wg-selected-org") || ""; } catch(e) {}
   var branchRows = [], inviteRows = [], myInviteRows = [], editingBranch = null, inviteSetupNeeded = false;
+  var orgSearch = "";
+  function storedIds(key){ try { var v=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(v)?v:[]; } catch(e){ return []; } }
+  var pinnedOrgIds = storedIds("wg-pinned-orgs");
+  var recentOrgIds = storedIds("wg-recent-orgs");
+  function saveOrgPrefs(){
+    try { localStorage.setItem("wg-pinned-orgs", JSON.stringify(pinnedOrgIds));
+      localStorage.setItem("wg-recent-orgs", JSON.stringify(recentOrgIds)); } catch(e) {}
+  }
   var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branch:"",lang:"",texts:{}};
 
   function publicHtml() {
     return '<section class="hero"><h2>' + t("welcome") + "</h2><p>" + t("intro") + "</p><p>" +
       t("chips").map(function (c) { return '<span class="chip">' + c + "</span>"; }).join("") + "</p></section>";
   }
+  function orgRowHtml(o, alwaysSelected) {
+    var pinned = pinnedOrgIds.indexOf(o.id) >= 0;
+    return '<div class="spaceRow orgRow' + (o.id===selectedOrgId ? ' isSelected' : '') + '">' +
+      '<span class="orgName">' + esc(o.name) + " (" + esc(o.currency || "CAD") + ")" +
+      (alwaysSelected ? ' <span class="chip selectedChip">' + t("selectedOrg") + "</span>" : "") +
+      (pinned ? ' <span class="chip">' + t("pinned") + "</span>" : "") + "</span>" +
+      '<span class="orgActions"><span class="chip">' + t("role") + ": " + esc(t(o.myRole) || o.myRole || "") + "</span> " +
+      '<button class="smallBtn pinBtn" type="button" data-pin-org="' + esc(o.id) + '" aria-pressed="' + pinned +
+      '" aria-label="' + esc(t(pinned ? "unpinOrg" : "pinOrg")) + '" title="' + esc(t(pinned ? "unpinOrg" : "pinOrg")) + '">' +
+      (pinned ? "★" : "☆") + "</button> " +
+      '<button class="smallBtn" type="button" data-select-org="' + esc(o.id) + '">' +
+      (o.id===selectedOrgId ? t("selected") : t("selectOrg")) + "</button></span></div>";
+  }
+  function orgRowsHtml() {
+    var orgs = (spaces && spaces.orgs) || [];
+    var result = WGOrgSearch.search(orgs, orgSearch, pinnedOrgIds, recentOrgIds, selectedOrgId);
+    var html = "";
+    if (result.selected && !result.selectedVisible) html += orgRowHtml(result.selected, true);
+    html += result.matches.map(function (o) { return orgRowHtml(o, false); }).join("");
+    if (orgs.length && !result.matches.length)
+      html += '<p class="small orgNoMatch">' + t("noOrgMatch") + "</p>";
+    return html;
+  }
   function spacesHtml() {
     if (!spaces) return '<p class="small">' + t("checking") + "</p>";
     var orgs = spaces.orgs || [];
     if (!orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = orgs.length ? orgs[0].id : "";
+    var search = orgs.length > 1 ?
+      '<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>' +
+      '<input id="orgSearch" type="search" autocomplete="off" value="' + esc(orgSearch) +
+      '" placeholder="' + esc(t("searchOrg")) + '" aria-label="' + esc(t("searchOrg")) + '">' +
+      '<button class="orgSearchClear" id="orgSearchClear" type="button" aria-label="' + esc(t("clearSearch")) +
+      '" title="' + esc(t("clearSearch")) + '"' + (orgSearch ? "" : " hidden") + '>×</button></div>' +
+      '<p class="small orgCount" id="orgCount"></p>' : "";
     var rows = '<div class="spaceRow"><span>' + t("personal") + '</span><span class="chip">' + t("personal") + "</span></div>" +
-      orgs.map(function (o) {
-        return '<div class="spaceRow"><span>' + esc(o.name) + " (" + esc(o.currency || "CAD") + ')</span>' +
-          '<span><span class="chip">' + t("role") + ": " + esc(t(o.myRole) || o.myRole || "") + '</span> ' +
-          '<button class="smallBtn" type="button" data-select-org="' + esc(o.id) + '">' + (o.id===selectedOrgId?t("selected"):t("selectOrg")) + "</button></span></div>"; }).join("");
+      '<div id="orgRows">' + orgRowsHtml() + "</div>";
     var empty = orgs.length ? "" : '<p class="small">' + (spaces.owner ? t("noOrgs") : t("noOrgsUser")) + "</p>";
     var create = spaces.owner ?
       '<h2 style="margin-top:16px">' + t("createOrg") + '</h2>' +
@@ -89,7 +124,7 @@
       '<label class="f">' + t("timezone") + '</label>' + choiceHtml("newOrgTz", TIMEZONES.map(function(z){return {value:z,label:z};}), "America/Toronto") +
       '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" type="email" autocomplete="email">' +
       '<button class="bigBtn teal" id="createOrgBtn" type="button">' + t("create") + "</button>" : "";
-    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + rows + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml();
+    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + search + rows + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml();
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
@@ -279,7 +314,7 @@
       if (WGDemo.isOpen()) WGDemo.close(); else WGDemo.open(); render(); };
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
 
-    Array.prototype.forEach.call(document.querySelectorAll("[data-select-org]"),function(btn){btn.onclick=function(){selectedOrgId=btn.getAttribute("data-select-org");try{localStorage.setItem("wg-selected-org",selectedOrgId);}catch(e){} editingBranch=null; loadOrgData().then(render);};});
+    bindOrgRows(); bindOrgSearch();
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteBranch(btn.getAttribute("data-delete-branch")).then(function(){msg=t("branchDeleted");msgErr=false;editingBranch=null;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){WGSupa.cancelInvitation(btn.getAttribute("data-cancel-invite")).then(function(){msg=t("inviteCancelled");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
@@ -329,6 +364,43 @@
     if((b=document.getElementById("editOrgSave")))b.onclick=saveOrgEdit;
 
 
+  }
+  function updateOrgCount(){
+    var el=document.getElementById("orgCount"); if(!el||!spaces) return;
+    var orgs=spaces.orgs||[];
+    var shown=WGOrgSearch.search(orgs,orgSearch,pinnedOrgIds,recentOrgIds,selectedOrgId).matches.length;
+    el.textContent=orgSearch ? shown+" / "+orgs.length+" "+t("orgCount") : orgs.length+" "+t("orgCount");
+  }
+  function refreshOrgRows(){
+    var rows=document.getElementById("orgRows");
+    if(rows) rows.innerHTML=orgRowsHtml();
+    var clear=document.getElementById("orgSearchClear");
+    if(clear) clear.hidden=!orgSearch;
+    updateOrgCount(); bindOrgRows();
+  }
+  function bindOrgSearch(){
+    var input=document.getElementById("orgSearch");
+    if(input) input.addEventListener("input",function(){ orgSearch=input.value; refreshOrgRows(); });
+    var clear=document.getElementById("orgSearchClear");
+    if(clear) clear.onclick=function(){
+      orgSearch="";
+      var el=document.getElementById("orgSearch");
+      if(el){ el.value=""; el.focus(); }
+      refreshOrgRows();
+    };
+    updateOrgCount();
+  }
+  function bindOrgRows(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-select-org]"),function(btn){btn.onclick=function(){
+      selectedOrgId=btn.getAttribute("data-select-org");
+      recentOrgIds=WGOrgSearch.touchRecent(recentOrgIds,selectedOrgId,8); saveOrgPrefs();
+      try{localStorage.setItem("wg-selected-org",selectedOrgId);}catch(e){}
+      editingBranch=null; loadOrgData().then(render);
+    };});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pin-org]"),function(btn){btn.onclick=function(){
+      pinnedOrgIds=WGOrgSearch.togglePinned(pinnedOrgIds,btn.getAttribute("data-pin-org"));
+      saveOrgPrefs(); refreshOrgRows();
+    };});
   }
   function saveKeep() {
     var e = document.getElementById("supaEmail"), n = document.getElementById("supaName");
@@ -451,6 +523,7 @@
       .then(function (r) {
         spaces = { owner: !!(r[0] && r[0].platform_owner), profile: r[0] || null, orgs: r[1] || [] };
         if (!spaces.orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = spaces.orgs.length ? spaces.orgs[0].id : "";
+        if (selectedOrgId) { recentOrgIds=WGOrgSearch.touchRecent(recentOrgIds,selectedOrgId,8); saveOrgPrefs(); }
         return loadOrgData().then(render);
       })
       .catch(function (e) {
