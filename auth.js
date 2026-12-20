@@ -20,7 +20,7 @@
       timezone: "Timezone", managerEmail: "Manager invite email (optional)", create: "Create",
       created: "Organization created.", role: "Role",
       branches:"Branches & storage", selectOrg:"Select", selected:"Selected", addBranch:"Add branch / storage", editBranch:"Edit", branchName:"Name", branchType:"Type", branch:"Branch", storage:"Storage", address:"Address (optional)", latitude:"Latitude (optional)", longitude:"Longitude (optional)", radius:"Allowed radius (metres)", useLocation:"Use my current location", saveBranch:"Save branch", updateBranch:"Update branch", cancelEdit:"Cancel edit", deleteBranch:"Delete", noBranches:"No branches yet. Add the first branch below.", branchSaved:"Branch saved.", branchUpdated:"Branch updated.", branchDeleted:"Branch deleted.", confirmDeleteBranch:"Delete this branch/storage?", branchNameRequired:"Enter a name.", badCoords:"Enter both latitude and longitude, or leave both empty.", badRadius:"Radius must be a positive number.", addressNotSaved:"Branch saved, but address needs the one-time database update in supabase/invitations.sql.", locationFailed:"Location could not be read.", invites:"Invitations", inviteEmail:"Invite by email", inviteRole:"Role", inviteBranch:"Branch scope (optional)", allBranches:"All branches", sendInvite:"Send invitation", inviteSaved:"Invitation saved. Ask the person to register or sign in with this same email, then accept it here.", pendingInvites:"Pending invitations", noPending:"No pending invitations.", cancelInvite:"Cancel invitation", inviteCancelled:"Invitation cancelled.", myInvites:"Invitations for me", acceptInvite:"Accept invitation", inviteAccepted:"Invitation accepted.", manager:"Manager", sales_manager:"Sales manager", accountant:"Accountant", store_manager:"Store manager", supervisor:"Supervisor", assistant_manager:"Assistant manager", employee:"Employee", inviteSetup:"Invitation acceptance needs the one-time database update in supabase/invitations.sql.", transferNote:"Only one manager is kept: accepting a manager invitation transfers manager role to that person.", demoOpen: "Open demo (sample data)", demoClose: "Close demo",
-      demoNote: "Demo uses sample data on this device only; it is not your real data." },
+      realInvites:"Real invitations", realInviteNote:"Use this real section for the actual manager and team. It saves to the server.", demoNote: "Demo uses sample data on this device only; it is not your real data." },
     fa: { welcome: "به ساعت کاری گروهی خوش آمدید",
       intro: "ورود و خروج، ثبت فروش و محاسبه‌ی حقوق تیم شما. با ایمیل خودتان ثبت‌نام کنید، یا اگر حساب دارید وارد شوید.",
       chips: ["ورود و خروج", "فروش و پورسانت", "حقوق انعطاف‌پذیر", "گزارش مدیر"],
@@ -35,7 +35,7 @@
       timezone: "منطقه‌ی زمانی", managerEmail: "ایمیل دعوت مدیر (اختیاری)", create: "بساز",
       created: "مجموعه ساخته شد.", role: "نقش",
       branches:"شعبه‌ها و انبارها", selectOrg:"انتخاب", selected:"انتخاب‌شده", addBranch:"افزودن شعبه / انبار", editBranch:"ویرایش", branchName:"نام", branchType:"نوع", branch:"شعبه", storage:"انبار", address:"آدرس (اختیاری)", latitude:"عرض جغرافیایی (اختیاری)", longitude:"طول جغرافیایی (اختیاری)", radius:"شعاع مجاز (متر)", useLocation:"استفاده از موقعیت فعلی من", saveBranch:"ذخیره شعبه", updateBranch:"به‌روزرسانی شعبه", cancelEdit:"لغو ویرایش", deleteBranch:"حذف", noBranches:"هنوز شعبه‌ای نیست. اولین شعبه را پایین اضافه کنید.", branchSaved:"شعبه ذخیره شد.", branchUpdated:"شعبه به‌روزرسانی شد.", branchDeleted:"شعبه حذف شد.", confirmDeleteBranch:"این شعبه/انبار حذف شود؟", branchNameRequired:"نام را وارد کنید.", badCoords:"هر دو مختصات را وارد کنید یا هر دو را خالی بگذارید.", badRadius:"شعاع باید عدد مثبت باشد.", addressNotSaved:"شعبه ذخیره شد، ولی آدرس به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", locationFailed:"موقعیت خوانده نشد.", invites:"دعوت‌ها", inviteEmail:"دعوت با ایمیل", inviteRole:"نقش", inviteBranch:"محدوده شعبه (اختیاری)", allBranches:"همه شعبه‌ها", sendInvite:"ارسال دعوت", inviteSaved:"دعوت ذخیره شد. از شخص بخواهید با همین ایمیل ثبت‌نام یا وارد شود و اینجا دعوت را بپذیرد.", pendingInvites:"دعوت‌های در انتظار", noPending:"دعوت در انتظاری نیست.", cancelInvite:"لغو دعوت", inviteCancelled:"دعوت لغو شد.", myInvites:"دعوت‌های من", acceptInvite:"پذیرفتن دعوت", inviteAccepted:"دعوت پذیرفته شد.", manager:"مدیر", sales_manager:"مدیر فروش", accountant:"حسابدار", store_manager:"مدیر فروشگاه", supervisor:"سرپرست", assistant_manager:"معاون مدیر", employee:"کارمند", inviteSetup:"پذیرش دعوت به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", transferNote:"فقط یک مدیر می‌ماند: پذیرفتن دعوت مدیر، نقش مدیریت را به آن شخص منتقل می‌کند.", demoOpen: "باز کردن نمونه‌ی نمایشی (داده‌ی نمونه)", demoClose: "بستن نمونه‌ی نمایشی",
-      demoNote: "نمونه‌ی نمایشی فقط داده‌ی نمونه روی همین دستگاه است و اطلاعات واقعی شما نیست." },
+      realInvites:"دعوت‌های واقعی", realInviteNote:"برای مدیر و تیم واقعی از همین بخش واقعی استفاده کنید؛ روی سرور ذخیره می‌شود.", demoNote: "نمونه‌ی نمایشی فقط داده‌ی نمونه روی همین دستگاه است و اطلاعات واقعی شما نیست." },
     tr: { welcome: "Grup Çalışma Saatlerine hoş geldiniz",
       intro: "Giriş çıkış, satış kaydı ve ekibiniz için ücret hesaplama. E-postanızla kayıt olun veya hesabınız varsa giriş yapın.",
       chips: ["Giriş / çıkış", "Satış ve komisyon", "Esnek ücret", "Yönetici raporları"],
@@ -50,7 +50,7 @@
       timezone: "Saat dilimi", managerEmail: "Yönetici davet e-postası (isteğe bağlı)", create: "Oluştur",
       created: "Kuruluş oluşturuldu.", role: "Rol",
       branches:"Şubeler ve depolar", selectOrg:"Seç", selected:"Seçili", addBranch:"Şube / depo ekle", editBranch:"Düzenle", branchName:"Ad", branchType:"Tür", branch:"Şube", storage:"Depo", address:"Adres (isteğe bağlı)", latitude:"Enlem (isteğe bağlı)", longitude:"Boylam (isteğe bağlı)", radius:"İzin verilen yarıçap (metre)", useLocation:"Mevcut konumumu kullan", saveBranch:"Şubeyi kaydet", updateBranch:"Şubeyi güncelle", cancelEdit:"Düzenlemeyi iptal et", deleteBranch:"Sil", noBranches:"Henüz şube yok. İlk şubeyi aşağıdan ekleyin.", branchSaved:"Şube kaydedildi.", branchUpdated:"Şube güncellendi.", branchDeleted:"Şube silindi.", confirmDeleteBranch:"Bu şube/depo silinsin mi?", branchNameRequired:"Bir ad girin.", badCoords:"Enlem ve boylamın ikisini de girin veya ikisini de boş bırakın.", badRadius:"Yarıçap pozitif bir sayı olmalı.", addressNotSaved:"Şube kaydedildi ama adres için supabase/invitations.sql tek seferlik veritabanı güncellemesi gerekir.", locationFailed:"Konum okunamadı.", invites:"Davetler", inviteEmail:"E-posta ile davet et", inviteRole:"Rol", inviteBranch:"Şube kapsamı (isteğe bağlı)", allBranches:"Tüm şubeler", sendInvite:"Davet gönder", inviteSaved:"Davet kaydedildi. Kişiden aynı e-postayla kayıt/giriş yapıp daveti buradan kabul etmesini isteyin.", pendingInvites:"Bekleyen davetler", noPending:"Bekleyen davet yok.", cancelInvite:"Daveti iptal et", inviteCancelled:"Davet iptal edildi.", myInvites:"Bana gelen davetler", acceptInvite:"Daveti kabul et", inviteAccepted:"Davet kabul edildi.", manager:"Yönetici", sales_manager:"Satış yöneticisi", accountant:"Muhasebeci", store_manager:"Mağaza yöneticisi", supervisor:"Süpervizör", assistant_manager:"Yönetici yardımcısı", employee:"Çalışan", inviteSetup:"Davet kabulü için supabase/invitations.sql tek seferlik veritabanı güncellemesi gerekir.", transferNote:"Tek yönetici kalır: yönetici davetini kabul etmek yönetici rolünü o kişiye aktarır.", demoOpen: "Demoyu aç (örnek veri)", demoClose: "Demoyu kapat",
-      demoNote: "Demo yalnızca bu cihazda örnek veri kullanır; gerçek veriniz değildir." }
+      realInvites:"Gerçek davetler", realInviteNote:"Gerçek yönetici ve ekip için bu gerçek bölümü kullanın; sunucuya kaydedilir.", demoNote: "Demo yalnızca bu cihazda örnek veri kullanır; gerçek veriniz değildir." }
   };
   function lang() { return document.documentElement.lang || "en"; }
   function t(k) { return (STR[lang()] && STR[lang()][k]) || STR.en[k] || k; }
@@ -89,7 +89,17 @@
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
   function canManageOrg(){ var o=selectedOrg(); return !!(spaces && (spaces.owner || (o && o.myRole==="manager"))); }
-  function roleOptions(sel){ return ["manager","sales_manager","accountant","store_manager","supervisor","assistant_manager","employee"].map(function(r){return '<option value="'+r+'"'+(r===sel?' selected':'')+'>'+esc(t(r))+'</option>';}).join(""); }
+  var ROLES=["manager","sales_manager","accountant","store_manager","supervisor","assistant_manager","employee"];
+  function choiceHtml(id, options, selected){
+    var cur=options.find(function(o){return o.value===selected;})||options[0];
+    return '<div class="choiceWrap"><input type="hidden" id="'+id+'" value="'+esc(cur.value)+'">'+
+      '<button class="choiceBtn" type="button" data-choice-btn="'+id+'" aria-haspopup="listbox" aria-expanded="false"><span data-choice-label="'+id+'">'+esc(cur.label)+'</span><span aria-hidden="true">▾</span></button>'+
+      '<div class="choiceList" data-choice-list="'+id+'" role="listbox" hidden>'+options.map(function(o){
+        return '<button class="choiceItem'+(o.value===cur.value?' sel':'')+'" type="button" role="option" aria-selected="'+(o.value===cur.value)+'" data-choice-id="'+id+'" data-choice-value="'+esc(o.value)+'" data-choice-text="'+esc(o.label)+'"><span>'+esc(o.label)+'</span><span>'+(o.value===cur.value?'✓':'')+'</span></button>';
+      }).join("")+'</div></div>';
+  }
+  function roleChoice(sel){ return choiceHtml("inviteRole", ROLES.map(function(r){return {value:r,label:t(r)};}), sel||"employee"); }
+  function branchChoice(){ return choiceHtml("inviteBranch", [{value:"",label:t("allBranches")}].concat(branchRows.map(function(b){return {value:b.id,label:b.name};})), ""); }
   function myInvitesHtml(){
     if(!myInviteRows.length && !inviteSetupNeeded) return "";
     var rows=myInviteRows.map(function(inv){return '<div class="spaceRow"><span>'+esc(inv.org_name||"")+' · '+esc(t(inv.role)||inv.role)+'</span><button class="smallBtn" type="button" data-accept-invite="'+esc(inv.id)+'">'+t("acceptInvite")+'</button></div>';}).join("");
@@ -115,13 +125,13 @@
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
     var pending=inviteRows.filter(function(i){return i.status==="pending";});
     var invList=pending.length?pending.map(function(i){return '<div class="branchRow"><div><strong>'+esc(i.email)+'</strong><div class="small">'+esc(t(i.role)||i.role)+'</div></div><button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'">'+t("cancelInvite")+'</button></div>';}).join(""):'<p class="small">'+t("noPending")+'</p>';
-    var inviteForm=manage?'<section class="card"><h2>'+t("invites")+' · '+esc(o.name)+'</h2><p class="small">'+t("transferNote")+'</p>'+
-      '<label class="f">'+t("inviteEmail")+'</label><input id="inviteEmail" type="email" autocomplete="email">'+
-      '<label class="f">'+t("inviteRole")+'</label><select id="inviteRole">'+roleOptions("employee")+'</select>'+
-      '<label class="f">'+t("inviteBranch")+'</label><select id="inviteBranch"><option value="">'+t("allBranches")+'</option>'+branchRows.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.name)+'</option>';}).join("")+'</select>'+
+    var inviteForm=manage?'<section class="card realInvite"><h2>'+t("realInvites")+' · '+esc(o.name)+'</h2><p class="realNote">'+t("realInviteNote")+'</p><p class="small">'+t("transferNote")+'</p>'+
+      '<label class="f" for="inviteEmail">'+t("inviteEmail")+'</label><input id="inviteEmail" type="email" autocomplete="email">'+
+      '<label class="f">'+t("inviteRole")+'</label>'+roleChoice("employee")+
+      '<label class="f">'+t("inviteBranch")+'</label>'+branchChoice()+
       '<button class="bigBtn teal" id="inviteSend" type="button">'+t("sendInvite")+'</button>'+
       '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2>'+invList+'</section>':'';
-    return '<section class="card"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>'+inviteForm;
+    return inviteForm+'<section class="card"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>';
   }
   var EYE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   var EYE_OFF = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -194,6 +204,19 @@
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
     if((b=document.getElementById("branchLocate")))b.onclick=function(){if(!navigator.geolocation){msg=t("locationFailed");msgErr=true;render();return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("branchLat").value=pos.coords.latitude.toFixed(6);document.getElementById("branchLng").value=pos.coords.longitude.toFixed(6);},function(){msg=t("locationFailed");msgErr=true;render();});};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-choice-btn]"),function(btn){btn.onclick=function(){
+      var id=btn.getAttribute("data-choice-btn"), list=document.querySelector('[data-choice-list="'+id+'"]');
+      Array.prototype.forEach.call(document.querySelectorAll("[data-choice-list]"),function(x){if(x!==list)x.hidden=true;});
+      if(list){list.hidden=!list.hidden;btn.setAttribute("aria-expanded",list.hidden?"false":"true");}
+    };});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-choice-id]"),function(item){item.onclick=function(){
+      var id=item.getAttribute("data-choice-id"), input=document.getElementById(id);
+      if(input)input.value=item.getAttribute("data-choice-value");
+      var label=document.querySelector('[data-choice-label="'+id+'"]'); if(label)label.textContent=item.getAttribute("data-choice-text");
+      var list=document.querySelector('[data-choice-list="'+id+'"]');
+      if(list){Array.prototype.forEach.call(list.querySelectorAll(".choiceItem"),function(x){var on=x===item;x.classList.toggle("sel",on);x.setAttribute("aria-selected",on?"true":"false");x.lastElementChild.textContent=on?"✓":"";});list.hidden=true;}
+      var btn=document.querySelector('[data-choice-btn="'+id+'"]'); if(btn)btn.setAttribute("aria-expanded","false");
+    };});
     if((b=document.getElementById("inviteSend")))b.onclick=sendInvite;
 
   }

@@ -44,3 +44,13 @@ th{color:#0b5560}
 .passWrap{position:relative;margin:4px 0 10px}.passWrap input{margin:0;padding-inline-end:64px}.passToggle{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:48px;height:44px;display:flex;align-items:center;justify-content:center;border:2px solid #19a37a;border-radius:10px;background:#e6f6f0;color:#0b5560;cursor:pointer;padding:0}.passToggle:hover{background:#d9f6e8}.passToggle:focus-visible{outline:3px solid #0e7c86;outline-offset:2px}
 
 .branchRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #dcefe7;font-size:17px}.smallBtn{font-size:16px;font-weight:800;padding:12px 14px;border:2px solid #19a37a;border-radius:12px;background:#e6f6f0;color:#0b5560;cursor:pointer;margin:2px}.smallBtn.danger{border-color:#d93636;background:#ffe3e3;color:#8b1a1a}
+
+.choiceWrap{position:relative;margin:4px 0 12px}
+.choiceBtn{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:18px;font-weight:800;padding:15px 16px;border:2px solid #0b5560;border-radius:14px;background:#fff;color:#0b5560;cursor:pointer;text-align:start}
+.choiceList{position:absolute;inset-inline:0;top:calc(100% + 6px);background:#fff;border:2px solid #0b5560;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:60vh;overflow:auto;z-index:30;padding:6px}
+.choiceItem{display:flex;justify-content:space-between;width:100%;text-align:start;font-size:18px;padding:14px;border:0;border-radius:10px;background:#fff;color:#12312b;cursor:pointer}
+.choiceItem.sel{background:#0e7c86;color:#fff;font-weight:800}
+.realInvite{border:3px solid #0e7c86;background:linear-gradient(135deg,#ffffff,#e6f6f0)}
+.realNote{background:#d9f6e8;border:2px solid #17a34a;border-radius:12px;padding:10px 12px;font-weight:800;color:#0b5560}
+.demoInviteCard{opacity:.92}
+button:disabled{opacity:.55;cursor:not-allowed}
