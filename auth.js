@@ -251,7 +251,9 @@
   }
   function inviteMessageHtml(o){
     var d=ensureInviteDraft(o);
-    var langOpts=[{value:"tr",label:"Türkçe (TR)"},{value:"en",label:"English (EN)"},{value:"fa",label:"فارسی (FA)"}];
+    var langOpts=["tr","en","fa"].map(function(code){
+      return {value:code,label:WGInvite.languageLabel(lang(),code,typeof WGLangNames!=="undefined"?WGLangNames:null)};
+    });
     var vars=WGInvite.VARIABLES.map(function(v){
       return '<button class="chip varChip" type="button" data-insert-var="'+v+'">{{'+v+'}}</button>';}).join("");
     return '<h2 style="margin-top:18px">'+t("inviteMsg")+'</h2><p class="small">'+t("sendNote")+'</p>'+
