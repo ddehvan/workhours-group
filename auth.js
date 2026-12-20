@@ -13,7 +13,7 @@
       connected: "Server connected.", sessionExpired: "Your session expired. Please sign in again.", tablesMissing: "Server reachable, but tables are not ready yet.",
       name: "Name", email: "Email", password: "Password", confirmPassword: "Confirm password", showPassword: "Show password", hidePassword: "Hide password", mismatch: "Passwords do not match.", signIn: "Sign in", signUp: "Create account",
       signOut: "Sign out", resend: "Resend confirmation email", resent: "Confirmation email sent again; tap its link, then sign in.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
-      mySpaces: "My spaces", personal: "Personal space", searchOrg:"Search organizations by name", clearSearch:"Clear search", noOrgMatch:"No organization matches your search.", pinOrg:"Pin organization", unpinOrg:"Unpin organization", pinned:"Pinned", selectedOrg:"Selected organization", orgCount:"organizations",
+      mySpaces: "My spaces", personal: "Personal space", searchOrg:"Search organizations by name", clearSearch:"Clear search", noOrgMatch:"No organization matches your search.", pinOrg:"Pin organization", unpinOrg:"Unpin organization", pinned:"Pinned", selectedOrg:"Selected organization", orgCount:"organizations", currentSpace:"Current space", chooseSpace:"Choose space", organizations:"Organizations", showCreateOrg:"＋ Create organization", hideCreateOrg:"Close create organization", allOrganizations:"All organizations",
       noOrgs: "You have no organization yet. Create your first organization below, or wait for an invitation from your manager.",
       noOrgsUser: "You have no organization yet. When your manager invites you, it will appear here.",
       createOrg: "Create organization", orgName: "Organization name", currency: "Currency",
@@ -28,7 +28,7 @@
       connected: "سرور وصل است.", sessionExpired: "نشست شما تمام شده است. لطفاً دوباره وارد شوید.", tablesMissing: "سرور در دسترس است، ولی جدول‌ها هنوز آماده نیستند.",
       name: "نام", email: "ایمیل", password: "رمز", confirmPassword: "تکرار رمز", showPassword: "نمایش رمز", hidePassword: "پنهان کردن رمز", mismatch: "رمزها یکی نیستند.", signIn: "ورود", signUp: "ایجاد حساب",
       signOut: "خروج", resend: "ارسال دوباره ایمیل تأیید", resent: "ایمیل تأیید دوباره فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
-      mySpaces: "فضاهای من", personal: "فضای شخصی", searchOrg:"جستجوی مجموعه با نام", clearSearch:"پاک کردن جستجو", noOrgMatch:"مجموعه‌ای با این جستجو پیدا نشد.", pinOrg:"سنجاق کردن مجموعه", unpinOrg:"برداشتن سنجاق مجموعه", pinned:"سنجاق‌شده", selectedOrg:"مجموعه‌ی انتخاب‌شده", orgCount:"مجموعه",
+      mySpaces: "فضاهای من", personal: "فضای شخصی", searchOrg:"جستجوی مجموعه با نام", clearSearch:"پاک کردن جستجو", noOrgMatch:"مجموعه‌ای با این جستجو پیدا نشد.", pinOrg:"سنجاق کردن مجموعه", unpinOrg:"برداشتن سنجاق مجموعه", pinned:"سنجاق‌شده", selectedOrg:"مجموعه‌ی انتخاب‌شده", orgCount:"مجموعه", currentSpace:"فضای فعلی", chooseSpace:"انتخاب فضا", organizations:"مجموعه‌ها", showCreateOrg:"＋ ساخت مجموعه", hideCreateOrg:"بستن ساخت مجموعه", allOrganizations:"همه مجموعه‌ها",
       noOrgs: "هنوز مجموعه‌ای ندارید. اولین مجموعه‌ی خود را پایین بسازید، یا منتظر دعوت مدیرتان بمانید.",
       noOrgsUser: "هنوز مجموعه‌ای ندارید. وقتی مدیرتان دعوت کند، اینجا دیده می‌شود.",
       createOrg: "ساخت مجموعه", orgName: "نام مجموعه", currency: "ارز",
@@ -43,7 +43,7 @@
       connected: "Sunucu bağlı.", sessionExpired: "Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.", tablesMissing: "Sunucuya ulaşılıyor ama tablolar hazır değil.",
       name: "Ad", email: "E-posta", password: "Şifre", confirmPassword: "Şifreyi tekrar girin", showPassword: "Şifreyi göster", hidePassword: "Şifreyi gizle", mismatch: "Şifreler uyuşmuyor.", signIn: "Giriş yap", signUp: "Hesap oluştur",
       signOut: "Çıkış yap", resend: "Onay e-postasını yeniden gönder", resent: "Onay e-postası yeniden gönderildi; bağlantıya dokunup giriş yapın.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
-      mySpaces: "Alanlarım", personal: "Kişisel alan", searchOrg:"Kuruluşları ada göre ara", clearSearch:"Aramayı temizle", noOrgMatch:"Aramanızla eşleşen kuruluş yok.", pinOrg:"Kuruluşu sabitle", unpinOrg:"Sabitlemeyi kaldır", pinned:"Sabitlendi", selectedOrg:"Seçili kuruluş", orgCount:"kuruluş",
+      mySpaces: "Alanlarım", personal: "Kişisel alan", searchOrg:"Kuruluşları ada göre ara", clearSearch:"Aramayı temizle", noOrgMatch:"Aramanızla eşleşen kuruluş yok.", pinOrg:"Kuruluşu sabitle", unpinOrg:"Sabitlemeyi kaldır", pinned:"Sabitlendi", selectedOrg:"Seçili kuruluş", orgCount:"kuruluş", currentSpace:"Geçerli alan", chooseSpace:"Alan seç", organizations:"Kuruluşlar", showCreateOrg:"＋ Kuruluş oluştur", hideCreateOrg:"Kuruluş oluşturmayı kapat", allOrganizations:"Tüm kuruluşlar",
       noOrgs: "Henüz kuruluşunuz yok. İlk kuruluşunuzu aşağıda oluşturun veya yöneticinizin davetini bekleyin.",
       noOrgsUser: "Henüz kuruluşunuz yok. Yöneticiniz davet edince burada görünür.",
       createOrg: "Kuruluş oluştur", orgName: "Kuruluş adı", currency: "Para birimi",
@@ -67,6 +67,8 @@
   var selectedOrgId = ""; try { selectedOrgId = localStorage.getItem("wg-selected-org") || ""; } catch(e) {}
   var branchRows = [], inviteRows = [], myInviteRows = [], editingBranch = null, inviteSetupNeeded = false;
   var orgSearch = "";
+  var selectedSpace = ""; try { selectedSpace = localStorage.getItem("wg-selected-space") || ""; } catch(e) {}
+  var orgPickerOpen = false, createOrgOpen = false;
   function storedIds(key){ try { var v=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(v)?v:[]; } catch(e){ return []; } }
   var pinnedOrgIds = storedIds("wg-pinned-orgs");
   var recentOrgIds = storedIds("wg-recent-orgs");
@@ -80,55 +82,93 @@
     return '<section class="hero"><h2>' + t("welcome") + "</h2><p>" + t("intro") + "</p><p>" +
       t("chips").map(function (c) { return '<span class="chip">' + c + "</span>"; }).join("") + "</p></section>";
   }
-  function orgRowHtml(o, alwaysSelected) {
+  function orgItemHtml(o) {
     var pinned = pinnedOrgIds.indexOf(o.id) >= 0;
-    return '<div class="spaceRow orgRow' + (o.id===selectedOrgId ? ' isSelected' : '') + '">' +
-      '<span class="orgName">' + esc(o.name) + " (" + esc(o.currency || "CAD") + ")" +
-      (alwaysSelected ? ' <span class="chip selectedChip">' + t("selectedOrg") + "</span>" : "") +
-      (pinned ? ' <span class="chip">' + t("pinned") + "</span>" : "") + "</span>" +
-      '<span class="orgActions"><span class="chip">' + t("role") + ": " + esc(t(o.myRole) || o.myRole || "") + "</span> " +
-      '<button class="smallBtn pinBtn" type="button" data-pin-org="' + esc(o.id) + '" aria-pressed="' + pinned +
-      '" aria-label="' + esc(t(pinned ? "unpinOrg" : "pinOrg")) + '" title="' + esc(t(pinned ? "unpinOrg" : "pinOrg")) + '">' +
-      (pinned ? "★" : "☆") + "</button> " +
-      '<button class="smallBtn" type="button" data-select-org="' + esc(o.id) + '">' +
-      (o.id===selectedOrgId ? t("selected") : t("selectOrg")) + "</button></span></div>";
+    var sel = selectedSpace !== "personal" && o.id === selectedOrgId;
+    return '<div class="orgItem' + (sel ? ' isSelected' : '') + '" role="option" aria-selected="' + sel + '">' +
+      '<button class="orgItemMain" type="button" data-select-org="' + esc(o.id) + '">' +
+      '<span class="orgItemText"><strong>' + esc(o.name) + '</strong>' +
+      '<span class="orgItemMeta">' + esc(o.currency || "CAD") + ' · ' + esc(t("role")) + ': ' +
+      esc(t(o.myRole) || o.myRole || "") + (pinned ? ' · ' + esc(t("pinned")) : '') + '</span></span>' +
+      '<span class="orgCheck" aria-hidden="true">' + (sel ? '✓' : '') + '</span></button>' +
+      '<button class="pinBtn" type="button" data-pin-org="' + esc(o.id) + '" aria-pressed="' + pinned +
+      '" aria-label="' + esc(t(pinned ? "unpinOrg" : "pinOrg")) + '" title="' +
+      esc(t(pinned ? "unpinOrg" : "pinOrg")) + '">' + (pinned ? "★" : "☆") + "</button></div>";
   }
-  function orgRowsHtml() {
+  function orgItemsHtml() {
     var orgs = (spaces && spaces.orgs) || [];
     var result = WGOrgSearch.search(orgs, orgSearch, pinnedOrgIds, recentOrgIds, selectedOrgId);
+    var pinned = result.matches.filter(function(o){ return pinnedOrgIds.indexOf(o.id) >= 0; });
+    var rest = result.matches.filter(function(o){ return pinnedOrgIds.indexOf(o.id) < 0; });
     var html = "";
-    if (result.selected && !result.selectedVisible) html += orgRowHtml(result.selected, true);
-    html += result.matches.map(function (o) { return orgRowHtml(o, false); }).join("");
+    if (pinned.length)
+      html += '<p class="orgGroupLabel pinnedLabel">★ ' + t("pinned") + '</p>' +
+        pinned.map(orgItemHtml).join("");
+    if (rest.length)
+      html += '<p class="orgGroupLabel">' + t(pinned.length ? "allOrganizations" : "organizations") + '</p>' +
+        rest.map(orgItemHtml).join("");
     if (orgs.length && !result.matches.length)
       html += '<p class="small orgNoMatch">' + t("noOrgMatch") + "</p>";
     return html;
   }
-  function spacesHtml() {
-    if (!spaces) return '<p class="small">' + t("checking") + "</p>";
-    var orgs = spaces.orgs || [];
-    if (!orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = orgs.length ? orgs[0].id : "";
-    var search = orgs.length > 1 ?
+  function currentSpaceLabel() {
+    var o = selectedOrg();
+    if (selectedSpace === "personal" || !o) return t("personal");
+    return o.name;
+  }
+  function currentSpaceMeta() {
+    var o = selectedOrg();
+    if (selectedSpace === "personal" || !o) return t("personal");
+    return (pinnedOrgIds.indexOf(o.id) >= 0 ? "★ " + t("pinned") + " · " : "") + (o.currency || "CAD") + " · " + t("role") + ": " + (t(o.myRole) || o.myRole || "");
+  }
+  function orgPickerHtml(orgs) {
+    var personalSel = selectedSpace === "personal" || !orgs.length;
+    return '<div class="orgPicker" id="orgPicker">' +
+      '<label class="f" for="orgPickerBtn">' + t("currentSpace") + '</label>' +
+      '<button class="orgPickerBtn" id="orgPickerBtn" type="button" aria-haspopup="listbox" aria-expanded="' + orgPickerOpen + '">' +
+      '<span class="orgPickerText"><strong>' + esc(currentSpaceLabel()) + '</strong>' +
+      '<span>' + esc(currentSpaceMeta()) + '</span></span>' +
+      '<span class="orgPickerChevron" aria-hidden="true">▾</span></button>' +
+      '<div class="orgPickerPanel" id="orgPickerPanel" role="listbox" aria-label="' + esc(t("chooseSpace")) + '"' +
+      (orgPickerOpen ? '' : ' hidden') + '>' +
       '<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>' +
       '<input id="orgSearch" type="search" autocomplete="off" value="' + esc(orgSearch) +
       '" placeholder="' + esc(t("searchOrg")) + '" aria-label="' + esc(t("searchOrg")) + '">' +
       '<button class="orgSearchClear" id="orgSearchClear" type="button" aria-label="' + esc(t("clearSearch")) +
       '" title="' + esc(t("clearSearch")) + '"' + (orgSearch ? "" : " hidden") + '>×</button></div>' +
-      '<p class="small orgCount" id="orgCount"></p>' : "";
-    var rows = '<div class="spaceRow"><span>' + t("personal") + '</span><span class="chip">' + t("personal") + "</span></div>" +
-      '<div id="orgRows">' + orgRowsHtml() + "</div>";
+      '<p class="small orgCount" id="orgCount"></p>' +
+      '<div class="orgItem personalItem' + (personalSel ? ' isSelected' : '') + '" role="option" aria-selected="' + personalSel + '">' +
+      '<button class="orgItemMain" type="button" data-select-personal="1">' +
+      '<span class="orgItemText"><strong>' + t("personal") + '</strong>' +
+      '<span class="orgItemMeta">' + t("personal") + '</span></span>' +
+      '<span class="orgCheck" aria-hidden="true">' + (personalSel ? '✓' : '') + '</span></button></div>' +
+      '<div class="orgItems" id="orgRows">' + orgItemsHtml() + '</div>' +
+      '</div></div>';
+  }
+  function spacesHtml() {
+    if (!spaces) return '<p class="small">' + t("checking") + "</p>";
+    var orgs = spaces.orgs || [];
+    if (!orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = orgs.length ? orgs[0].id : "";
+    if (selectedSpace !== "personal" && selectedOrgId) selectedSpace = selectedOrgId;
+    if (!orgs.length) selectedSpace = "personal";
     var empty = orgs.length ? "" : '<p class="small">' + (spaces.owner ? t("noOrgs") : t("noOrgsUser")) + "</p>";
-    var create = spaces.owner ?
-      '<h2 style="margin-top:16px">' + t("createOrg") + '</h2>' +
+    var createForm = spaces.owner ?
+      '<div id="createOrgForm"' + (createOrgOpen || !orgs.length ? '' : ' hidden') + '>' +
       '<label class="f">' + t("orgName") + '</label><input id="newOrgName" autocomplete="organization">' +
       '<label class="f">' + t("currency") + '</label>' + choiceHtml("newOrgCurrency", CURRENCIES.map(function(c){return {value:c,label:c};}), "CAD") +
       '<label class="f">' + t("timezone") + '</label>' + choiceHtml("newOrgTz", TIMEZONES.map(function(z){return {value:z,label:z};}), "America/Toronto") +
       '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" type="email" autocomplete="email">' +
-      '<button class="bigBtn teal" id="createOrgBtn" type="button">' + t("create") + "</button>" : "";
-    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + search + rows + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml();
+      '<button class="bigBtn teal" id="createOrgBtn" type="button">' + t("create") + "</button></div>" : "";
+    var create = spaces.owner ?
+      '<button class="bigBtn light createOrgToggle" id="createOrgToggle" type="button" aria-expanded="' +
+      (createOrgOpen || !orgs.length) + '">' + t(createOrgOpen || !orgs.length ? "hideCreateOrg" : "showCreateOrg") +
+      "</button>" + createForm : "";
+    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml();
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
-  function canManageOrg(){ var o=selectedOrg(); return !!(spaces && (spaces.owner || (o && o.myRole==="manager"))); }
+  function activeOrg(){ return selectedSpace==="personal" ? null : selectedOrg(); }
+  function canManageOrg(){ var o=activeOrg(); return !!(spaces && (spaces.owner || (o && o.myRole==="manager"))); }
   var CURRENCIES=["CAD","USD","EUR","GBP","TRY"];
   var TIMEZONES=["America/Toronto","America/Vancouver","America/New_York","America/Chicago","America/Los_Angeles","Europe/London","Asia/Tehran","Europe/Istanbul"];
   var ROLES=["manager","sales_manager","accountant","store_manager","supervisor","assistant_manager","employee"];
@@ -221,7 +261,7 @@
     return '<section class="card"><h2>'+t("myInvites")+'</h2>'+rows+(inviteSetupNeeded?'<p class="small">'+t("inviteSetup")+'</p>':'')+'</section>';
   }
   function orgPanelsHtml(){
-    var o=selectedOrg(); if(!o) return "";
+    var o=activeOrg(); if(!o) return "";
     var manage=canManageOrg();
     var list=branchRows.length?branchRows.map(function(b){
       return '<div class="branchRow"><div><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(t(b.kind)||b.kind)+'</span><div class="small">'+esc(b.address||"")+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||300)+' m</div></div>'+
@@ -313,6 +353,7 @@
     if ((b = document.getElementById("demoToggle"))) b.onclick = function () {
       if (WGDemo.isOpen()) WGDemo.close(); else WGDemo.open(); render(); };
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
+    if ((b = document.getElementById("createOrgToggle"))) b.onclick = function(){ createOrgOpen=!createOrgOpen; render(); };
 
     bindOrgRows(); bindOrgSearch();
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
@@ -391,10 +432,30 @@
     updateOrgCount();
   }
   function bindOrgRows(){
+    var pickerBtn=document.getElementById("orgPickerBtn");
+    if(pickerBtn) pickerBtn.onclick=function(ev){
+      ev.stopPropagation(); orgPickerOpen=!orgPickerOpen; render();
+      if(orgPickerOpen){ var si=document.getElementById("orgSearch"); if(si && (spaces.orgs||[]).length>6) si.focus(); }
+    };
+    var panel=document.getElementById("orgPickerPanel");
+    if(panel) panel.onclick=function(ev){ ev.stopPropagation(); };
+    document.onclick=function(ev){
+      if(orgPickerOpen && !ev.target.closest("#orgPicker")){ orgPickerOpen=false; render(); }
+    };
+    document.onkeydown=function(ev){
+      if(ev.key==="Escape" && orgPickerOpen){ orgPickerOpen=false; render(); }
+    };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-select-personal]"),function(btn){btn.onclick=function(){
+      selectedSpace="personal"; orgPickerOpen=false; orgSearch="";
+      try{localStorage.setItem("wg-selected-space","personal");}catch(e){}
+      editingBranch=null; render();
+    };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-select-org]"),function(btn){btn.onclick=function(){
-      selectedOrgId=btn.getAttribute("data-select-org");
+      selectedOrgId=btn.getAttribute("data-select-org"); selectedSpace=selectedOrgId;
+      orgPickerOpen=false; orgSearch="";
       recentOrgIds=WGOrgSearch.touchRecent(recentOrgIds,selectedOrgId,8); saveOrgPrefs();
-      try{localStorage.setItem("wg-selected-org",selectedOrgId);}catch(e){}
+      try{localStorage.setItem("wg-selected-org",selectedOrgId);
+        localStorage.setItem("wg-selected-space",selectedOrgId);}catch(e){}
       editingBranch=null; loadOrgData().then(render);
     };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-pin-org]"),function(btn){btn.onclick=function(){
@@ -523,6 +584,8 @@
       .then(function (r) {
         spaces = { owner: !!(r[0] && r[0].platform_owner), profile: r[0] || null, orgs: r[1] || [] };
         if (!spaces.orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = spaces.orgs.length ? spaces.orgs[0].id : "";
+        if (selectedSpace !== "personal" && selectedOrgId) selectedSpace = selectedOrgId;
+        if (!spaces.orgs.length) selectedSpace = "personal";
         if (selectedOrgId) { recentOrgIds=WGOrgSearch.touchRecent(recentOrgIds,selectedOrgId,8); saveOrgPrefs(); }
         return loadOrgData().then(render);
       })
@@ -546,6 +609,9 @@
       .then(function (rows) {
         var org = Array.isArray(rows) ? rows[0] : null;
         if (!org || !org.id) throw new Error((rows && (rows.message || rows.msg)) || "Create failed");
+        selectedOrgId = org.id; selectedSpace = org.id; createOrgOpen = false; orgPickerOpen = false;
+        try { localStorage.setItem("wg-selected-org", org.id);
+          localStorage.setItem("wg-selected-space", org.id); } catch(e) {}
         /* Owner joins as manager so the organization is visible under RLS,
            then currency/timezone are set, then the manager invite is sent. */
         return WGSupa.addMembership(org.id, u.id, "manager", "all").then(function () {
