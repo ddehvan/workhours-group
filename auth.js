@@ -554,7 +554,7 @@
     var list=rows.length?rows.map(function(r){
       return '<div class="branchRow"><div><strong>'+esc(r.org_name)+'</strong> <span class="chip">'+esc(t(r.status==="blocked"?"memberBlocked":"memberActive"))+'</span>'+
         '<div class="small">'+esc(t(r.role)||r.role)+'</div></div>'+
-    Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=memberRows.find(function(x){return x.id===btn.getAttribute("data-anchor-member");});if(!anchor||!isMyInviteeMember(anchor))return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;WGSupa.removeInviteeLinkOrg(anchor.id,btn.getAttribute("data-remove-org-member")).then(function(){msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData();}).then(function(){var m2=memberRows.find(function(x){return x.id===anchor.id;});if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msg=/remove_invitee_link_org|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
+        '<button class="smallBtn danger" type="button" data-remove-org-member="'+esc(r.membership_id)+'" data-anchor-member="'+esc(m.id)+'" data-member-name="'+esc(name)+'" data-org-name="'+esc(r.org_name)+'">'+t("removeFromOrg")+'</button></div>';
     }).join(""):'<p class="small">'+t("noMyInvitees")+'</p>';
     return '<label class="f">'+t("inviteeOrgs")+'</label>'+list;
   }
@@ -570,9 +570,9 @@
        email instead (prefilled, required). Name/role/بخش stay. */
     return '<div class="memberEditForm">'+
       '<label class="f" for="memberEditFirst">'+t("firstName")+'</label>'+
-      '<input id="memberEditFirst" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" value="'+esc(first)+'>'+
+      '<input id="memberEditFirst" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" value="'+esc(first)+'">'+
       '<label class="f" for="memberEditLast">'+t("lastName")+'</label>'+
-      '<input id="memberEditLast" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" value="'+esc(last)+'>'+
+      '<input id="memberEditLast" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" value="'+esc(last)+'">'+
       '<label class="f" for="memberEditEmail">'+t("memberEmail")+'</label>'+
       '<input id="memberEditEmail" name="member-email" type="email" inputmode="email" autocomplete="off" dir="ltr" required value="'+esc(memberEmail(m))+'">'+
       '<label class="f">'+t("inviteRole")+'</label>'+

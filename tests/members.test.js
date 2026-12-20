@@ -73,8 +73,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.27"), "version 2.27");
-ok(sw.includes("workhours-group-v66"), "cache v63");
+ok(index.includes("Version 2.28"), "version 2.28");
+ok(sw.includes("workhours-group-v67"), "cache v63");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
@@ -146,7 +146,7 @@ ok(editSql.includes("p_email") && editSql.includes("public.user_emails") && !edi
 ok(client.includes("p_email:"), "client sends p_email");
 console.log("members 2.19 tests passed:", n);
 
-/* ورژن 2.27: Davoud Dec 20 — delete removes the WHOLE user, block stops
+/* ورژن 2.28: Davoud Dec 20 — delete removes the WHOLE user, block stops
    sign-in with a message, organizations removable separately. */
 const delSql = fs.readFileSync(path.join(root, "supabase/delete-block-user.sql"), "utf8");
 has('WGSupa.deleteMyInviteeLink(m.id)', "delete button deletes whole user");
@@ -227,7 +227,7 @@ ok(!delNorm.includes("delete from public.records"),
  "reassignment keeps existing records");
 console.log("reassign existing invitee tests passed:",n);
 
-/* ورژن 2.27: invitees survive organization deletion. */
+/* ورژن 2.28: invitees survive organization deletion. */
 const allSql = fs.readFileSync(path.join(root, "supabase/my-invitees-all.sql"), "utf8");
 const allNorm = allSql.replace(/\s+/g, " ");
 ok(allNorm.includes("create table if not exists public.invitee_links"), "durable invitee links table");
@@ -245,4 +245,16 @@ has('orgs||t("inviteeNoOrg")', "organizations or no-organization shown");
 has('inviteePending:"در انتظار"', "pending chip FA");
 has('claimInviteeBtn', "claim button");
 ok(!auth.includes("myInviteesHtml(o)"), "title not selected organization");
-console.log("members 2.27 tests passed:", n);
+console.log("members 2.28 tests passed:", n);
+
+/* ورژن 2.28 regression: edit form value quote + remove-org button.
+   Screenshot Dec 20 17:51 showed value «=David><label class» (missing
+   closing quote) and «undefined» instead of حذف مجموعه button. */
+has(`value="'+esc(first)+'">'`, "first name value properly quoted");
+has(`value="'+esc(last)+'">'`, "last name value properly quoted");
+ok(!auth.includes(`esc(first)+'>'`), "no unquoted first value");
+ok(!auth.includes(`esc(last)+'>'`), "no unquoted last value");
+has(`data-remove-org-member="'+esc(r.membership_id)+'"`, "remove-org button carries membership id");
+has(`>'+t("removeFromOrg")+'</button>`, "remove-org button label rendered");
+ok(!/inviteeOrgsHtml[\s\S]{0,900}querySelectorAll/.test(auth), "no handler code inside inviteeOrgsHtml");
+console.log("members 2.28 regression tests passed:", n);
