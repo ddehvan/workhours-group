@@ -33,7 +33,7 @@ ok(handler.includes('var email = (keep.email || (canRegister() ? inviteLink.emai
    "resend falls back to kept/invite email");
 
 ok(index.includes("Prototype 2.0"), "version 2.0");
-ok(sw.includes("workhours-group-v35"), "cache v35");
+ok(sw.includes("workhours-group-v36"), "cache v36");
 // Prototype 2.0: no button-like chips on the welcome card
 ok(!auth.includes("chips:"), "no chips strings in any language");
 ok(!auth.includes('t("chips")'), "welcome card does not render chips");

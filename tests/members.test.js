@@ -71,5 +71,5 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
  });
 
 ok(index.includes("Prototype 2.0"), "version 2.0");
-ok(sw.includes("workhours-group-v35"), "cache v35");
+ok(sw.includes("workhours-group-v36"), "cache v36");
 console.log("members tests passed:", n);
