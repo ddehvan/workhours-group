@@ -9,6 +9,7 @@ function ok(cond, label) { n++; if (!cond) throw new Error("FAIL: " + label); }
 const auth = read("auth.js");
 const index = read("index.html");
 const sw = read("sw.js");
+const css = read("styles.css");
 
 // Prototype 1.9/2.0: public landing is sign-in only in wording too
 ok(auth.includes('signInTitle: "ورود"'), "FA title is sign-in only");
@@ -19,12 +20,12 @@ ok(!auth.includes("Giriş / Kayıt"), "no TR sign-up wording in title");
 ok(!auth.includes("با ایمیل خودتان ثبت‌نام کنید"), "FA intro has no open registration");
 ok(!auth.includes("E-postanızla kayıt olun"), "TR intro has no open registration");
 
-// ورژن 2.4: no resend-confirmation button anywhere (Davoud: user does not need it)
+// ورژن 2.5: no resend-confirmation button anywhere (Davoud: user does not need it)
 ok(!auth.includes("supaResend"), "no resend-confirmation button");
 ok(!auth.includes('t("resend")'), "no resend label rendered");
 
-ok(index.includes("Version 2.4"), "version 2.4");
-ok(sw.includes("workhours-group-v41"), "cache v41");
+ok(index.includes("Version 2.5"), "version 2.5");
+ok(sw.includes("workhours-group-v42"), "cache v42");
 // Prototype 2.0: no button-like chips on the welcome card
 ok(!auth.includes("chips:"), "no chips strings in any language");
 ok(!auth.includes('t("chips")'), "welcome card does not render chips");
@@ -32,14 +33,18 @@ ok(!auth.includes("ورود و خروج\", \"فروش و پورسانت"), "FA c
 ok(auth.includes('t("welcome")') && auth.includes('t("intro")'), "welcome title and intro kept");
 // version label says ورژن/Version, never نمونه/Prototype
 const appJs = read("app.js");
-ok(appJs.includes('version:"ورژن 2.4"'), "FA version label ورژن 2.4");
-ok(appJs.includes('version:"Version 2.4"'), "EN version label Version 2.4");
-ok(appJs.includes('version:"Versiyon 2.4"'), "TR version label Versiyon 2.4");
+ok(appJs.includes('version:"ورژن 2.5"'), "FA version label ورژن 2.5");
+ok(appJs.includes('version:"Version 2.5"'), "EN version label Version 2.5");
+ok(appJs.includes('version:"Versiyon 2.5"'), "TR version label Versiyon 2.5");
 ok(!appJs.includes('version:"نمونه') && !appJs.includes('version:"Prototype') && !appJs.includes('version:"Prototip'), "no prototype word in version label");
 console.log("landing.test.js: " + n + " checks passed");
 
-/* ورژن 2.4: name tap -> profile; bottom nav like Work Hours */
-ok(auth.includes('id="userNameBtn"'), "user name at top is tappable");
+/* ورژن 2.5: name tap -> profile; bottom nav like Work Hours */
+ok(index.includes('id="headerUser"'), "header user corner present");
+ok(auth.includes('document.getElementById("headerUser")'), "header user tap -> profile");
+ok(!auth.includes("userNameBtn"), "no big name button in card");
+ok(css.includes(".headerUser{") && css.includes("background:none;border:0"), "header user plain, no button styling");
+ok(css.includes("#headerUserName{font-size:12px") && css.includes("#headerUserEmail{font-size:10.5px"), "name small, email smaller under it");
 ok(auth.includes('orgTab="user"'), "name tap opens user/profile section");
 const styles = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 ok(styles.includes("max-width:640px") && styles.includes("background:#e2f2f4;color:#0b5560"),

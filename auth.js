@@ -458,13 +458,20 @@
     var el=document.getElementById("inviteEmailStatus-"+id);
     if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});
   }
+  function syncHeaderUser(u){
+    var el=document.getElementById("headerUser"); if(!el)return;
+    el.hidden=!u;
+    if(u){ document.getElementById("headerUserName").textContent=inviterName();
+      document.getElementById("headerUserEmail").textContent=u.email||""; }
+  }
   function render() {
     var u = WGSupa.user();
+    syncHeaderUser(u);
     var demoBtn = u ? '<section class="card"><button class="bigBtn light" id="demoToggle" type="button">' +
       (window.WGDemo && WGDemo.isOpen() ? t("demoClose") : t("demoOpen")) + '</button>' +
       '<p class="small">' + t("demoNote") + "</p></section>" : "";
     host.innerHTML = (u ? "" : publicHtml()) +
-      '<section class="card"><h2>' + (u ? '<button type="button" id="userNameBtn" class="userNameBtn">' + esc(inviterName()) + "</button>" : t("signInTitle")) + "</h2>" +
+      (u && !msg ? "" : '<section class="card">') + (u ? "" : '<h2>' + t("signInTitle") + "</h2>") +
       (u ? "" : '<p class="small">' + esc(status) + "</p>") +
       (msg ? '<div id="globalMsg" class="msg ' + (msgErr ? "err" : "ok") + '" role="status">' + esc(msg) + "</div>" : "") +
       (u ? ""
@@ -480,7 +487,7 @@
            passwordField("supaPass", "password", canRegister() && mode === "up" ? "new-password" : "current-password") +
            (canRegister() && mode === "up" ? passwordField("supaPass2", "confirmPassword", "new-password") : "") +
            '<button class="bigBtn teal" id="' + (canRegister() && mode === "up" ? "supaUp" : "supaIn") + '" type="button">' + (canRegister() && mode === "up" ? t("signUp") : t("signIn")) + "</button>") +
-      "</section>" + (u ? spacesHtml() + demoBtn : "");
+      (u && !msg ? "" : "</section>") + (u ? spacesHtml() + demoBtn : "");
     bind();
   }
   function bind() {
@@ -521,7 +528,7 @@
       try{localStorage.setItem("wg-org-tab",orgTab);}catch(e){}
       render(); window.scrollTo({top:0,behavior:"smooth"});
     };});
-    if((b=document.getElementById("userNameBtn")))b.onclick=function(){
+    if((b=document.getElementById("headerUser")))b.onclick=function(){
       orgTab="user"; try{localStorage.setItem("wg-org-tab",orgTab);}catch(e){}
       render(); window.scrollTo({top:0,behavior:"smooth"});
     };

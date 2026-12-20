@@ -3,12 +3,12 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 header{background:linear-gradient(135deg,#d9f6e8,#d6f0fb);padding:14px 16px 10px;border-bottom:3px solid #19a37a;position:sticky;top:0;z-index:5}
 h1{margin:0;font-size:24px;color:#0b5560}
 .sub{font-size:14px;color:#33665c;margin-top:2px}
-.titleRow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.titleRow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.titleRow>div:first-child{min-width:0}.comboWrap{flex:none}
 .demo{background:#fff3cd;border:2px solid #e6b800;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:14px;font-weight:600}
 .row{display:flex;align-items:center;gap:10px;margin:8px 0}
 .row label{font-weight:700;min-width:92px}
 .bigSelect{flex:1;font-size:17px;padding:12px;border:2px solid #19a37a;border-radius:12px;background:#fff;color:#12312b}
-.comboWrap{position:relative}
+.comboWrap{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .comboBtn{font-size:16px;font-weight:700;padding:11px 14px;border:2px solid #0b5560;border-radius:999px;background:#fff;color:#0b5560;cursor:pointer;white-space:nowrap}
 .langHelp{margin:2px 0 8px}
 .comboList{position:absolute;inset-inline-end:0;top:52px;background:#fff;border:2px solid #0b5560;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:230px;max-height:60vh;overflow:auto;z-index:20;padding:6px}
@@ -60,7 +60,10 @@ th{color:#0b5560}
 .orgTabs button.on,.orgTabs button.sel{background:#e2f2f4;color:#0b5560}
 .orgTabs button:active{transform:scale(.97)}
 @media (max-width:420px){.orgTabs button{font-size:12.5px}}
-.userNameBtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+.headerUser{display:flex;flex-direction:column;align-items:flex-end;gap:0;background:none;border:0;padding:2px 4px;margin:0;cursor:pointer;font-family:inherit;text-align:end;max-width:168px}
+.headerUser span{display:block;max-width:168px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#headerUserName{font-size:12px;font-weight:700;line-height:1.25;color:#0b5560}
+#headerUserEmail{font-size:10.5px;line-height:1.25;color:#33665c}
 .realInvite{border:3px solid #0e7c86;background:linear-gradient(135deg,#ffffff,#e6f6f0)}
 .realNote{background:#d9f6e8;border:2px solid #17a34a;border-radius:12px;padding:10px 12px;font-weight:800;color:#0b5560}
 .demoInviteCard{opacity:.92}

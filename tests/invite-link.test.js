@@ -51,9 +51,9 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v41"), "cache v41");
+ok(sw.includes("workhours-group-v42"), "cache v42");
 
-/* ورژن 2.4 regression: Davoud reopened the app and the create-account
+/* ورژن 2.5 regression: Davoud reopened the app and the create-account
    form was back for dehvan.davoud@gmail.com (account exists, Berre
    manager invitation accepted). The ?invite= param lingered in the
    tab URL through confirmation return / sign-in / sign-out. */

@@ -86,8 +86,8 @@ has('userTab:"کاربر", editProfile:"ویرایش پروفایل"', "FA user/
 has('id="profileName"', "edit display name field");
 has('WGSupa.updateProfile(name)', "profile saved to profiles");
 ok((auth.match(/id="supaOut"/g)||[]).length===1, "sign out only in user section, no duplicate");
-has("esc(inviterName())", "top shows user name only");
-ok(!auth.includes("esc(u.email) : t(\"signInTitle\")"), "top no longer shows email");
+has("headerUserName", "top corner shows small user name");
+has("headerUserEmail", "email under name in top corner");
 ["fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(function (code) {
   ok(auth.includes(code + ':{') && auth.includes('userTab:"') && auth.includes(',editProfile:"') && auth.includes(',signOut:"'),
     "user section labels " + code);
