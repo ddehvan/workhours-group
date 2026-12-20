@@ -35,7 +35,7 @@ create table if not exists public.branches (
   id uuid primary key default gen_random_uuid(),
   org_id uuid not null references public.organizations(id) on delete cascade,
   name text not null,
-  kind text not null check (kind in ('branch','storage')),
+  kind text not null check (char_length(btrim(kind)) between 1 and 60), -- 'branch' (store), 'storage' (warehouse), or a manager-defined custom type name
   address text,
   lat double precision, lng double precision,
   radius_m int not null default 300

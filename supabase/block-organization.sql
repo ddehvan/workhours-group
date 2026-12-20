@@ -675,3 +675,45 @@ grant execute on function
 public.accept_invitation(uuid)
 to authenticated;
 commit;
+
+-- Departments (بخش‌ها): one general term; each department has a type.
+-- Built-in types: 'branch' = store (مغازه), 'storage' = warehouse (انبار).
+-- The organization manager may also define a custom type name, stored in
+-- branches.kind. Departments are managed only by the organization manager,
+-- not by the program manager (platform owner). Idempotent: safe to re-run
+-- whether or not the earlier parts of this file were already applied.
+begin;
+alter table public.branches
+drop constraint if exists branches_kind_check;
+alter table public.branches
+add constraint branches_kind_check
+check (char_length(btrim(kind)) between 1 and 60);
+drop policy if exists branches_insert on public.branches;
+drop policy if exists branches_update on public.branches;
+drop policy if exists branches_delete on public.branches;
+create policy branches_insert
+on public.branches
+for insert
+with check (
+public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+);
+create policy branches_update
+on public.branches
+for update
+using (
+public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+)
+with check (
+public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+);
+create policy branches_delete
+on public.branches
+for delete
+using (
+public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+);
+commit;

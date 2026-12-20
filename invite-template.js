@@ -36,10 +36,10 @@ var WGInvite = (function () {
     uk: {manager:"Керівник",sales_manager:"Керівник продажів",accountant:"Бухгалтер",store_manager:"Директор магазину",supervisor:"Супервайзер",assistant_manager:"Заступник керівника",employee:"Працівник"}
   };
   var ALL_BRANCHES = {
-    en:"All branches", fr:"Toutes les succursales", tr:"Tüm şubeler", fa:"همه شعبه‌ها",
-    az:"Bütün filiallar", es:"Todas las sucursales", ru:"Все филиалы", ar:"جميع الفروع",
-    pa:"ਸਾਰੀਆਂ ਸ਼ਾਖਾਵਾਂ", hi:"सभी शाखाएँ", zh:"所有门店", it:"Tutte le sedi",
-    tl:"Lahat ng branch", uk:"Усі філії"
+    en:"All departments", fr:"Tous les départements", tr:"Tüm bölümler", fa:"همه بخش‌ها",
+    az:"Bütün bölmələr", es:"Todos los departamentos", ru:"Все отделы", ar:"جميع الأقسام",
+    pa:"ਸਾਰੇ ਵਿਭਾਗ", hi:"सभी विभाग", zh:"所有部门", it:"Tutti i reparti",
+    tl:"Lahat ng departamento", uk:"Усі відділи"
   };
   function defaultTemplate(lang) { return DEFAULTS[lang] || DEFAULTS.en; }
   function roleLabel(lang, role) {

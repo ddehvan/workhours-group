@@ -20,13 +20,13 @@ has('orgBlockedMsg:"این مجموعه توسط مدیر اصلی برنامه 
 has('isOrgBlocked(o) && !(spaces&&spaces.owner)',"blocked panels hidden for members/manager");
 has('not public.is_org_blocked(p_org)',"RLS member access closed when blocked");
 has('coalesce(o.blocked, false) = false',"pending invites hidden when blocked");
-has('canCreateBranch(){ return canCreateStorage(); }',"manager branch create UI");
+has('canCreateBranch(){ return canManageBranches(); }',"manager department create UI");
 has('o.myRole==="manager"',"manager storage UI");
 has("create policy branches_insert","RLS branch insert policy");
 has("public.my_role(org_id) = 'manager'","RLS manager branches and storage");
-has('مدیر مجموعه می‌تواند شعبه و انبار این مجموعه را بسازد، ویرایش و حذف کند.',"FA branch/storage note");
-has('Prototype 1.6',"version bump");
-has('workhours-group-v27',"cache bump");
+has('مدیر مجموعه می‌تواند بخش‌های این مجموعه را بسازد، ویرایش و حذف کند.',"FA departments note");
+has('Prototype 1.7',"version bump");
+has('workhours-group-v28',"cache bump");
 has('platformManager:"مدیر برنامه"',"FA platform manager label");
 has('manager:"مدیر مجموعه"',"FA organization manager label");
 has('delete_organization',"delete org RPC");
