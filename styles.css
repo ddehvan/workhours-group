@@ -103,3 +103,5 @@ textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;b
 .pinnedLabel{color:#8a5a00;background:#fff8dc;border:1.5px solid #e6c65c;border-radius:999px;padding:5px 12px;display:inline-block}
 
 .smallBtn:disabled{opacity:.55;cursor:wait}
+
+.bigBtn.danger{background:#b42318;color:#fff}.blockedOrg{border:2px solid #b42318;background:#fff1f0}

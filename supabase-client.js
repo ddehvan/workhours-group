@@ -217,6 +217,11 @@ var WGSupa = (function () {
           payroll_rules: payrollRules || {}, created_by: api.user() && api.user().id },
         true, { "Prefer": "return=representation" });
     },
+    setOrganizationBlocked: function (id, blocked) {
+      return req("POST", "/rest/v1/rpc/set_organization_blocked",
+        { p_org: id, p_blocked: !!blocked }, true,
+        { "Prefer": "return=representation" });
+    },
     updateOrganization: function (id, row) {
       return req("PATCH", "/rest/v1/organizations?id=eq." + id, row,
         true, { "Prefer": "return=representation" });

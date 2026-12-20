@@ -20,7 +20,7 @@
       timezone: "Timezone", managerEmail: "Manager invite email (optional)", create: "Create",
       created: "Organization created.", role: "Role",
       branches:"Branches & storage", selectOrg:"Select", selected:"Selected", addBranch:"Add branch / storage", editBranch:"Edit", branchName:"Name", branchType:"Type", branch:"Branch", storage:"Storage", address:"Address (optional)", latitude:"Latitude (optional)", longitude:"Longitude (optional)", radius:"Allowed radius (metres)", useLocation:"Use my current location", saveBranch:"Save branch", updateBranch:"Update branch", cancelEdit:"Cancel edit", deleteBranch:"Delete", noBranches:"No branches yet. Add the first branch below.", branchSaved:"Branch saved.", branchUpdated:"Branch updated.", branchDeleted:"Branch deleted.", confirmDeleteBranch:"Delete this branch/storage?", branchNameRequired:"Enter a name.", badCoords:"Enter both latitude and longitude, or leave both empty.", badRadius:"Radius must be a positive number.", addressNotSaved:"Branch saved, but address needs the one-time database update in supabase/invitations.sql.", locationFailed:"Location could not be read.", invites:"Invitations", inviteEmail:"Invite by email", inviteRole:"Role", inviteBranch:"Branch scope (optional)", allBranches:"All branches", sendInvite:"Send invitation", inviteSaved:"Invitation saved. Ask the person to register or sign in with this same email, then accept it here.", inviteEmailSent:"Invitation saved and emailed to {email}.", inviteEmailFailed:"Invitation saved, but the email was not sent. Copy or share the message, or finish the email setup.", emailInvite:"Send email", emailSending:"Sending email...", emailSentTo:"Email sent to {email}.", emailSendFailed:"Email was not sent. Copy or share the message instead.", pendingInvites:"Pending invitations", noPending:"No pending invitations.", cancelInvite:"Cancel invitation", inviteCancelled:"Invitation cancelled.", myInvites:"Invitations for me", acceptInvite:"Accept invitation", inviteAccepted:"Invitation accepted.", manager:"Manager", sales_manager:"Sales manager", accountant:"Accountant", store_manager:"Store manager", supervisor:"Supervisor", assistant_manager:"Assistant manager", employee:"Employee", inviteSetup:"Invitation acceptance needs the one-time database update in supabase/invitations.sql.", transferNote:"Only one manager is kept: accepting a manager invitation transfers manager role to that person.", editOrg:"Edit organization", saveOrg:"Save organization", orgSaved:"Organization saved.", orgNameRequired:"Enter the organization name.", inviteName:"Invitee name", inviteMsg:"Invitation message", templateLang:"Message language", templateText:"Message template (editable)", variables:"Automatic variables (tap to insert):", preview:"Preview", copyMsg:"Copy message", shareMsg:"Share message", saveTemplate:"Save template for this organization", resetTemplate:"Reset to default", templateSaved:"Template saved for this organization.", templateReset:"Template reset to default.", copied:"Message copied.", copyFailed:"Copy failed; select the preview text and copy it manually.", sendNote:"After the one-time email setup, this message is emailed automatically. Copy and share also work.", settings:"Settings", templateLangNote:"Message language: controls only the invitation email/message for this organization, not the app menus. Language can be changed from the Settings section.", editTemplateSettings:"Edit invitation message in Settings", templateInSettings:"The invitation message template is in the Settings tab.", demoOpen: "Open demo (sample data)", demoClose: "Close demo",
-      realInvites:"Real invitations", realInviteNote:"Use this real section for the actual manager and team. It saves to the server.", demoNote: "Demo uses sample data on this device only; it is not your real data." },
+      blockedOrg:"Blocked", blockOrg:"Block organization", unblockOrg:"Unblock organization", confirmBlockOrg:"Block this organization? Members and its manager will lose access until you unblock it. Data is preserved.", confirmUnblockOrg:"Unblock this organization and restore access?", orgBlockedMsg:"This organization is blocked by the platform owner. Access is closed; data is preserved.", orgNowBlocked:"Organization blocked. Members and its manager cannot access it; data is preserved.", orgUnblocked:"Organization unblocked. Access is restored.", blockSetup:"Blocking needs the one-time database update in supabase/block-organization.sql.", ownerOnlyOrg:"Only the platform owner can create or block organizations.", branchOwnerOnly:"Only the platform owner can create branches. The organization manager can create storage.", realInvites:"Real invitations", realInviteNote:"Use this real section for the actual manager and team. It saves to the server.", demoNote: "Demo uses sample data on this device only; it is not your real data." },
     fa: { welcome: "به ساعت کاری گروهی خوش آمدید",
       intro: "ورود و خروج، ثبت فروش و محاسبه‌ی حقوق تیم شما. با ایمیل خودتان ثبت‌نام کنید، یا اگر حساب دارید وارد شوید.",
       chips: ["ورود و خروج", "فروش و پورسانت", "حقوق انعطاف‌پذیر", "گزارش مدیر"],
@@ -35,7 +35,7 @@
       timezone: "منطقه‌ی زمانی", managerEmail: "ایمیل دعوت مدیر (اختیاری)", create: "بساز",
       created: "مجموعه ساخته شد.", role: "نقش",
       branches:"شعبه‌ها و انبارها", selectOrg:"انتخاب", selected:"انتخاب‌شده", addBranch:"افزودن شعبه / انبار", editBranch:"ویرایش", branchName:"نام", branchType:"نوع", branch:"شعبه", storage:"انبار", address:"آدرس (اختیاری)", latitude:"عرض جغرافیایی (اختیاری)", longitude:"طول جغرافیایی (اختیاری)", radius:"شعاع مجاز (متر)", useLocation:"استفاده از موقعیت فعلی من", saveBranch:"ذخیره شعبه", updateBranch:"به‌روزرسانی شعبه", cancelEdit:"لغو ویرایش", deleteBranch:"حذف", noBranches:"هنوز شعبه‌ای نیست. اولین شعبه را پایین اضافه کنید.", branchSaved:"شعبه ذخیره شد.", branchUpdated:"شعبه به‌روزرسانی شد.", branchDeleted:"شعبه حذف شد.", confirmDeleteBranch:"این شعبه/انبار حذف شود؟", branchNameRequired:"نام را وارد کنید.", badCoords:"هر دو مختصات را وارد کنید یا هر دو را خالی بگذارید.", badRadius:"شعاع باید عدد مثبت باشد.", addressNotSaved:"شعبه ذخیره شد، ولی آدرس به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", locationFailed:"موقعیت خوانده نشد.", invites:"دعوت‌ها", inviteEmail:"دعوت با ایمیل", inviteRole:"نقش", inviteBranch:"محدوده شعبه (اختیاری)", allBranches:"همه شعبه‌ها", sendInvite:"ارسال دعوت", inviteSaved:"دعوت ذخیره شد. از شخص بخواهید با همین ایمیل ثبت‌نام یا وارد شود و اینجا دعوت را بپذیرد.", inviteEmailSent:"دعوت ذخیره و به {email} ایمیل شد.", inviteEmailFailed:"دعوت ذخیره شد، ولی ایمیل فرستاده نشد. متن را کپی یا اشتراک‌گذاری کنید، یا راه‌اندازی ایمیل را کامل کنید.", emailInvite:"ارسال ایمیل", emailSending:"در حال ارسال ایمیل...", emailSentTo:"ایمیل به {email} فرستاده شد.", emailSendFailed:"ایمیل فرستاده نشد. متن را کپی یا اشتراک‌گذاری کنید.", pendingInvites:"دعوت‌های در انتظار", noPending:"دعوت در انتظاری نیست.", cancelInvite:"لغو دعوت", inviteCancelled:"دعوت لغو شد.", myInvites:"دعوت‌های من", acceptInvite:"پذیرفتن دعوت", inviteAccepted:"دعوت پذیرفته شد.", manager:"مدیر", sales_manager:"مدیر فروش", accountant:"حسابدار", store_manager:"مدیر فروشگاه", supervisor:"سرپرست", assistant_manager:"معاون مدیر", employee:"کارمند", inviteSetup:"پذیرش دعوت به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", transferNote:"فقط یک مدیر می‌ماند: پذیرفتن دعوت مدیر، نقش مدیریت را به آن شخص منتقل می‌کند.", editOrg:"ویرایش مجموعه", saveOrg:"ذخیره مجموعه", orgSaved:"مجموعه ذخیره شد.", orgNameRequired:"نام مجموعه را وارد کنید.", inviteName:"نام شخص دعوت‌شده", inviteMsg:"متن دعوت", templateLang:"زبان متن", templateText:"قالب متن (قابل ویرایش)", variables:"متغیرهای خودکار (برای درج بزنید):", preview:"پیش‌نمایش", copyMsg:"کپی متن", shareMsg:"اشتراک‌گذاری متن", saveTemplate:"ذخیره قالب برای این مجموعه", resetTemplate:"برگرداندن به حالت پیش‌فرض", templateSaved:"قالب برای این مجموعه ذخیره شد.", templateReset:"قالب به حالت پیش‌فرض برگشت.", copied:"متن کپی شد.", copyFailed:"کپی نشد؛ متن پیش‌نمایش را انتخاب و دستی کپی کنید.", sendNote:"بعد از راه‌اندازی یک‌باره‌ی ایمیل، این متن خودکار ایمیل می‌شود. کپی و اشتراک‌گذاری هم هست.", settings:"تنظیمات", templateLangNote:"زبان متن: فقط زبان ایمیل و متن دعوت این مجموعه را تغییر می‌دهد، نه منوهای برنامه را. زبان از بخش تنظیمات قابل تغییر است.", editTemplateSettings:"ویرایش متن دعوت در تنظیمات", templateInSettings:"قالب متن دعوت در زبانه‌ی تنظیمات است.", demoOpen: "باز کردن نمونه‌ی نمایشی (داده‌ی نمونه)", demoClose: "بستن نمونه‌ی نمایشی",
-      realInvites:"دعوت‌های واقعی", realInviteNote:"برای مدیر و تیم واقعی از همین بخش واقعی استفاده کنید؛ روی سرور ذخیره می‌شود.", demoNote: "نمونه‌ی نمایشی فقط داده‌ی نمونه روی همین دستگاه است و اطلاعات واقعی شما نیست." },
+      blockedOrg:"بلاک‌شده", blockOrg:"بلاک کردن مجموعه", unblockOrg:"رفع بلاک مجموعه", confirmBlockOrg:"این مجموعه بلاک شود؟ اعضا و مدیرش تا رفع بلاک دسترسی ندارند. اطلاعات حفظ می‌شود.", confirmUnblockOrg:"بلاک این مجموعه برداشته و دسترسی برگردد؟", orgBlockedMsg:"این مجموعه توسط مدیر اصلی برنامه بلاک شده است. دسترسی بسته است و اطلاعات حفظ شده.", orgNowBlocked:"مجموعه بلاک شد. اعضا و مدیرش دسترسی ندارند و اطلاعات حفظ شده است.", orgUnblocked:"بلاک مجموعه برداشته شد و دسترسی برگشت.", blockSetup:"بلاک مجموعه به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد.", ownerOnlyOrg:"ساخت و بلاک مجموعه فقط برای مدیر اصلی برنامه است.", branchOwnerOnly:"ساخت شعبه فقط برای مدیر اصلی برنامه است. مدیر مجموعه می‌تواند انبار بسازد.", realInvites:"دعوت‌های واقعی", realInviteNote:"برای مدیر و تیم واقعی از همین بخش واقعی استفاده کنید؛ روی سرور ذخیره می‌شود.", demoNote: "نمونه‌ی نمایشی فقط داده‌ی نمونه روی همین دستگاه است و اطلاعات واقعی شما نیست." },
     tr: { welcome: "Grup Çalışma Saatlerine hoş geldiniz",
       intro: "Giriş çıkış, satış kaydı ve ekibiniz için ücret hesaplama. E-postanızla kayıt olun veya hesabınız varsa giriş yapın.",
       chips: ["Giriş / çıkış", "Satış ve komisyon", "Esnek ücret", "Yönetici raporları"],
@@ -50,7 +50,7 @@
       timezone: "Saat dilimi", managerEmail: "Yönetici davet e-postası (isteğe bağlı)", create: "Oluştur",
       created: "Kuruluş oluşturuldu.", role: "Rol",
       branches:"Şubeler ve depolar", selectOrg:"Seç", selected:"Seçili", addBranch:"Şube / depo ekle", editBranch:"Düzenle", branchName:"Ad", branchType:"Tür", branch:"Şube", storage:"Depo", address:"Adres (isteğe bağlı)", latitude:"Enlem (isteğe bağlı)", longitude:"Boylam (isteğe bağlı)", radius:"İzin verilen yarıçap (metre)", useLocation:"Mevcut konumumu kullan", saveBranch:"Şubeyi kaydet", updateBranch:"Şubeyi güncelle", cancelEdit:"Düzenlemeyi iptal et", deleteBranch:"Sil", noBranches:"Henüz şube yok. İlk şubeyi aşağıdan ekleyin.", branchSaved:"Şube kaydedildi.", branchUpdated:"Şube güncellendi.", branchDeleted:"Şube silindi.", confirmDeleteBranch:"Bu şube/depo silinsin mi?", branchNameRequired:"Bir ad girin.", badCoords:"Enlem ve boylamın ikisini de girin veya ikisini de boş bırakın.", badRadius:"Yarıçap pozitif bir sayı olmalı.", addressNotSaved:"Şube kaydedildi ama adres için supabase/invitations.sql tek seferlik veritabanı güncellemesi gerekir.", locationFailed:"Konum okunamadı.", invites:"Davetler", inviteEmail:"E-posta ile davet et", inviteRole:"Rol", inviteBranch:"Şube kapsamı (isteğe bağlı)", allBranches:"Tüm şubeler", sendInvite:"Davet gönder", inviteSaved:"Davet kaydedildi. Kişiden aynı e-postayla kayıt/giriş yapıp daveti buradan kabul etmesini isteyin.", inviteEmailSent:"Davet kaydedildi ve {email} adresine e-posta gönderildi.", inviteEmailFailed:"Davet kaydedildi ama e-posta gönderilemedi. Mesajı kopyalayın veya paylaşın ya da e-posta kurulumunu tamamlayın.", emailInvite:"E-posta gönder", emailSending:"E-posta gönderiliyor...", emailSentTo:"E-posta {email} adresine gönderildi.", emailSendFailed:"E-posta gönderilemedi. Mesajı kopyalayın veya paylaşın.", pendingInvites:"Bekleyen davetler", noPending:"Bekleyen davet yok.", cancelInvite:"Daveti iptal et", inviteCancelled:"Davet iptal edildi.", myInvites:"Bana gelen davetler", acceptInvite:"Daveti kabul et", inviteAccepted:"Davet kabul edildi.", manager:"Yönetici", sales_manager:"Satış yöneticisi", accountant:"Muhasebeci", store_manager:"Mağaza yöneticisi", supervisor:"Süpervizör", assistant_manager:"Yönetici yardımcısı", employee:"Çalışan", inviteSetup:"Davet kabulü için supabase/invitations.sql tek seferlik veritabanı güncellemesi gerekir.", transferNote:"Tek yönetici kalır: yönetici davetini kabul etmek yönetici rolünü o kişiye aktarır.", editOrg:"Kuruluşu düzenle", saveOrg:"Kuruluşu kaydet", orgSaved:"Kuruluş kaydedildi.", orgNameRequired:"Kuruluş adını girin.", inviteName:"Davet edilenin adı", inviteMsg:"Davet mesajı", templateLang:"Mesaj dili", templateText:"Mesaj şablonu (düzenlenebilir)", variables:"Otomatik değişkenler (eklemek için dokunun):", preview:"Önizleme", copyMsg:"Mesajı kopyala", shareMsg:"Mesajı paylaş", saveTemplate:"Şablonu bu kuruluş için kaydet", resetTemplate:"Varsayılana döndür", templateSaved:"Şablon bu kuruluş için kaydedildi.", templateReset:"Şablon varsayılana döndürüldü.", copied:"Mesaj kopyalandı.", copyFailed:"Kopyalanamadı; önizleme metnini seçip elle kopyalayın.", sendNote:"Tek seferlik e-posta kurulumundan sonra bu mesaj otomatik gönderilir. Kopyalama ve paylaşma da çalışır.", settings:"Ayarlar", templateLangNote:"Mesaj dili: yalnızca bu kuruluşun davet e-postasını/mesajını değiştirir, uygulama menülerini değiştirmez. Dil, Ayarlar bölümünden değiştirilebilir.", editTemplateSettings:"Davet mesajını Ayarlar’da düzenle", templateInSettings:"Davet mesajı şablonu Ayarlar sekmesindedir.", demoOpen: "Demoyu aç (örnek veri)", demoClose: "Demoyu kapat",
-      realInvites:"Gerçek davetler", realInviteNote:"Gerçek yönetici ve ekip için bu gerçek bölümü kullanın; sunucuya kaydedilir.", demoNote: "Demo yalnızca bu cihazda örnek veri kullanır; gerçek veriniz değildir." }
+      blockedOrg:"Engellendi", blockOrg:"Kuruluşu engelle", unblockOrg:"Kuruluş engelini kaldır", confirmBlockOrg:"Bu kuruluş engellensin mi? Üyeler ve yöneticisi engel kaldırılana kadar erişemez. Veriler korunur.", confirmUnblockOrg:"Kuruluş engeli kaldırılıp erişim geri gelsin mi?", orgBlockedMsg:"Bu kuruluş platform sahibi tarafından engellendi. Erişim kapalı; veriler korunuyor.", orgNowBlocked:"Kuruluş engellendi. Üyeler ve yöneticisi erişemez; veriler korunuyor.", orgUnblocked:"Kuruluş engeli kaldırıldı. Erişim geri geldi.", blockSetup:"Engelleme için supabase/block-organization.sql tek seferlik veritabanı güncellemesi gerekir.", ownerOnlyOrg:"Kuruluş oluşturma ve engelleme yalnızca platform sahibine aittir.", branchOwnerOnly:"Şube oluşturma yalnızca platform sahibine aittir. Kuruluş yöneticisi depo oluşturabilir.", realInvites:"Gerçek davetler", realInviteNote:"Gerçek yönetici ve ekip için bu gerçek bölümü kullanın; sunucuya kaydedilir.", demoNote: "Demo yalnızca bu cihazda örnek veri kullanır; gerçek veriniz değildir." }
   };
   function lang() { return document.documentElement.lang || "en"; }
   function t(k) { return (STR[lang()] && STR[lang()][k]) || STR.en[k] || k; }
@@ -92,7 +92,7 @@
       '<button class="orgItemMain" type="button" data-select-org="' + esc(o.id) + '">' +
       '<span class="orgItemText"><strong>' + esc(o.name) + '</strong>' +
       '<span class="orgItemMeta">' + esc(o.currency || "CAD") + ' · ' + esc(t("role")) + ': ' +
-      esc(t(o.myRole) || o.myRole || "") + (pinned ? ' · ' + esc(t("pinned")) : '') + '</span></span>' +
+      esc(t(o.myRole) || o.myRole || "") + (o.blocked ? ' · ' + esc(t("blockedOrg")) : '') + (pinned ? ' · ' + esc(t("pinned")) : '') + '</span></span>' +
       '<span class="orgCheck" aria-hidden="true">' + (sel ? '✓' : '') + '</span></button>' +
       '<button class="pinBtn" type="button" data-pin-org="' + esc(o.id) + '" aria-pressed="' + pinned +
       '" aria-label="' + esc(t(pinned ? "unpinOrg" : "pinOrg")) + '" title="' +
@@ -122,7 +122,7 @@
   function currentSpaceMeta() {
     var o = selectedOrg();
     if (selectedSpace === "personal" || !o) return t("personal");
-    return (pinnedOrgIds.indexOf(o.id) >= 0 ? "★ " + t("pinned") + " · " : "") + (o.currency || "CAD") + " · " + t("role") + ": " + (t(o.myRole) || o.myRole || "");
+    return (o.blocked ? t("blockedOrg") + " · " : "") + (pinnedOrgIds.indexOf(o.id) >= 0 ? "★ " + t("pinned") + " · " : "") + (o.currency || "CAD") + " · " + t("role") + ": " + (t(o.myRole) || o.myRole || "");
   }
   function personalMatchesSearch() {
     var q = WGOrgSearch.normalize(orgSearch);
@@ -180,7 +180,12 @@
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
   function activeOrg(){ return selectedSpace==="personal" ? null : selectedOrg(); }
-  function canManageOrg(){ var o=activeOrg(); return !!(spaces && (spaces.owner || (o && o.myRole==="manager"))); }
+  function isOrgBlocked(o){ return !!(o && o.blocked); }
+  function canManageOrg(){ var o=activeOrg(); return !!(spaces && o && (spaces.owner || (!isOrgBlocked(o) && o.myRole==="manager"))); }
+  function canManageBranches(){ return canManageOrg(); }
+  function canCreateBranch(){ return !!(spaces&&spaces.owner&&activeOrg()); }
+  function canCreateStorage(){ var o=activeOrg(); return !!(spaces&&o&&(spaces.owner||(!isOrgBlocked(o)&&o.myRole==="manager"))); }
+  function canWriteBranchRow(b){ return !!(spaces&&(spaces.owner||(b&&b.kind==="storage"&&canCreateStorage()))); }
   var CURRENCIES=["CAD","USD","EUR","GBP","TRY"];
   var TIMEZONES=["America/Toronto","America/Vancouver","America/New_York","America/Chicago","America/Los_Angeles","Europe/London","Asia/Tehran","Europe/Istanbul"];
   var ROLES=["manager","sales_manager","accountant","store_manager","supervisor","assistant_manager","employee"];
@@ -249,7 +254,7 @@
       '<label class="f" for="editOrgName">'+t("orgName")+'</label><input id="editOrgName" value="'+esc(o.name||"")+'" autocomplete="organization">'+
       '<label class="f">'+t("currency")+'</label>'+choiceHtml("editOrgCurrency",CURRENCIES.map(function(c){return {value:c,label:c};}),o.currency||"CAD")+
       '<label class="f">'+t("timezone")+'</label>'+choiceHtml("editOrgTz",TIMEZONES.map(function(z){return {value:z,label:z};}),o.timezone||"America/Toronto")+
-      '<button class="bigBtn teal" id="editOrgSave" type="button">'+t("saveOrg")+'</button></section>';
+      '<button class="bigBtn teal" id="editOrgSave" type="button">'+t("saveOrg")+'</button>'+(spaces&&spaces.owner?'<p class="small">'+t("ownerOnlyOrg")+'</p><button class="bigBtn '+(o.blocked?'teal':'danger')+'" id="blockOrgToggle" type="button">'+t(o.blocked?"unblockOrg":"blockOrg")+'</button>':'')+'</section>';
   }
   function inviteMessageHtml(o){
     var d=ensureInviteDraft(o);
@@ -276,15 +281,18 @@
   }
   function orgPanelsHtml(){
     var o=activeOrg(); if(!o) return "";
-    var manage=canManageOrg();
+    if(isOrgBlocked(o) && !(spaces&&spaces.owner))
+      return '<section class="card blockedOrg"><h2>'+esc(o.name)+' · '+t("blockedOrg")+'</h2><p>'+t("orgBlockedMsg")+'</p></section>';
+    var manage=canManageBranches();
     var list=branchRows.length?branchRows.map(function(b){
       return '<div class="branchRow"><div><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(t(b.kind)||b.kind)+'</span><div class="small">'+esc(b.address||"")+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||300)+' m</div></div>'+
-      (manage?'<span><button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button> <button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button></span>':'')+'</div>';
+      (canWriteBranchRow(b)?'<span><button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button> <button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button></span>':'')+'</div>';
     }).join(""):'<p class="small">'+t("noBranches")+'</p>';
     var e=editingBranch||{};
-    var form=manage?'<h2 style="margin-top:16px">'+(editingBranch?t("editBranch"):t("addBranch"))+'</h2>'+
+    var kindOptions=(spaces&&spaces.owner?[{value:"branch",label:t("branch")},{value:"storage",label:t("storage")}]:[{value:"storage",label:t("storage")}]);
+    var form=(manage&&(!editingBranch||canWriteBranchRow(editingBranch)))?'<h2 style="margin-top:16px">'+(editingBranch?t("editBranch"):t("addBranch"))+'</h2><p class="small">'+t("branchOwnerOnly")+'</p>'+
       '<label class="f">'+t("branchName")+'</label><input id="branchName" value="'+esc(e.name||"")+'">'+
-      '<label class="f">'+t("branchType")+'</label>'+choiceHtml("branchKind",[{value:"branch",label:t("branch")},{value:"storage",label:t("storage")}],e.kind||"branch")+
+      '<label class="f">'+t("branchType")+'</label>'+choiceHtml("branchKind",kindOptions,(spaces&&spaces.owner)?(e.kind||"branch"):"storage")+
       '<label class="f">'+t("address")+'</label><input id="branchAddress" value="'+esc(e.address||"")+'">'+
       '<label class="f">'+t("latitude")+'</label><input id="branchLat" inputmode="decimal" value="'+esc(e.lat==null?"":e.lat)+'">'+
       '<label class="f">'+t("longitude")+'</label><input id="branchLng" inputmode="decimal" value="'+esc(e.lng==null?"":e.lng)+'">'+
@@ -395,7 +403,7 @@
 
     bindOrgRows(); bindOrgSearch();
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteBranch(btn.getAttribute("data-delete-branch")).then(function(){msg=t("branchDeleted");msgErr=false;editingBranch=null;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteBranch(btn.getAttribute("data-delete-branch")).then(function(){msg=t("branchDeleted");msgErr=false;editingBranch=null;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){WGSupa.cancelInvitation(btn.getAttribute("data-cancel-invite")).then(function(){msg=t("inviteCancelled");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.sendInvitationEmail(inv.id,inviteSubject(o),inviteTextFor(o,inv)).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+e.message+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){WGSupa.acceptInvitation(btn.getAttribute("data-accept-invite")).then(function(){msg=t("inviteAccepted");msgErr=false;return loadSpaces();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):friendly(e);msgErr=true;render();});};});
@@ -442,6 +450,7 @@
     if((b=document.getElementById("inviteTemplateSave")))b.onclick=function(){saveInviteTemplate(false);};
     if((b=document.getElementById("inviteTemplateReset")))b.onclick=function(){saveInviteTemplate(true);};
     if((b=document.getElementById("editOrgSave")))b.onclick=saveOrgEdit;
+    if((b=document.getElementById("blockOrgToggle")))b.onclick=toggleBlockOrg;
 
 
   }
@@ -528,13 +537,13 @@
   function loadOrgData(){
     var o=selectedOrg(); branchRows=[]; inviteRows=[];
     var jobs=[];
-    if(o){ jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){msg=e.message;msgErr=true;}));
+    if(o && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){ jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){msg=e.message;msgErr=true;}));
       if(canManageOrg()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){})); }
     jobs.push(WGSupa.myInvitations().then(function(r){myInviteRows=r||[];inviteSetupNeeded=false;}).catch(function(){myInviteRows=[];inviteSetupNeeded=true;}));
     return Promise.all(jobs);
   }
   function saveBranch(){
-    var o=selectedOrg(); if(!o)return;
+    var o=selectedOrg(); if(!o||!canManageBranches())return;
     var name=document.getElementById("branchName").value.trim();
     var latRaw=document.getElementById("branchLat").value.trim(), lngRaw=document.getElementById("branchLng").value.trim();
     var radius=parseInt(document.getElementById("branchRadius").value,10);
@@ -543,7 +552,10 @@
     var lat=latRaw?Number(latRaw):null, lng=lngRaw?Number(lngRaw):null;
     if(latRaw&&(isNaN(lat)||isNaN(lng)||lat<-90||lat>90||lng<-180||lng>180)){msg=t("badCoords");msgErr=true;render();return;}
     if(!radius||radius<1){msg=t("badRadius");msgErr=true;render();return;}
-    var row={org_id:o.id,name:name,kind:document.getElementById("branchKind").value,address:document.getElementById("branchAddress").value.trim()||null,lat:lat,lng:lng,radius_m:radius};
+    var kind=document.getElementById("branchKind").value;
+    if(kind==="branch"&&!canCreateBranch()){msg=t("branchOwnerOnly");msgErr=true;render();return;}
+    if(kind==="storage"&&!canCreateStorage()){msg=t("branchOwnerOnly");msgErr=true;render();return;}
+    var row={org_id:o.id,name:name,kind:kind,address:document.getElementById("branchAddress").value.trim()||null,lat:lat,lng:lng,radius_m:radius};
     var wasEdit=!!editingBranch;
     (wasEdit?WGSupa.updateBranch(editingBranch.id,row):WGSupa.createBranch(row)).then(function(rows){
       var notSaved=rows&&rows[0]&&rows[0]._addressNotSaved;
@@ -644,14 +656,35 @@
       .then(function(){render();var el=document.getElementById("globalMsg");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});})
       .catch(function(e){msg=e.message;msgErr=true;render();var el=document.getElementById("globalMsg");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});});
   }
+  function toggleBlockOrg(){
+    var o=selectedOrg(); if(!o||!(spaces&&spaces.owner))return;
+    var next=!o.blocked;
+    if(!confirm(t(next?"confirmBlockOrg":"confirmUnblockOrg")))return;
+    WGSupa.setOrganizationBlocked(o.id,next).then(function(rows){
+      var row=Array.isArray(rows)?rows[0]:rows;
+      if(row)Object.assign(o,row); else o.blocked=next;
+      msg=t(next?"orgNowBlocked":"orgUnblocked");msgErr=false;
+      return loadSpaces();
+    }).catch(function(e){
+      msg=/blocked|column|schema cache|function|404/i.test(e.message)?t("blockSetup"):friendly(e);
+      msgErr=true;render();
+    });
+  }
   function loadSpaces() {
     var u = WGSupa.user(); if (!u) { spaces = null; render(); return Promise.resolve(); }
     return WGSupa.ensureProfile("", lang()).catch(function (e) {
         if (e && e.sessionExpired) throw e;
       })
-      .then(function () { return Promise.all([WGSupa.myProfile(), WGSupa.myOrganizations()]); })
+      .then(function () { return WGSupa.myProfile().then(function(profile){
+          var owner=!!(profile&&profile.platform_owner);
+          return Promise.all([profile, WGSupa.myOrganizations(),
+            owner?WGSupa.allOrganizations().catch(function(){return [];}):Promise.resolve([])]);
+        }); })
       .then(function (r) {
-        spaces = { owner: !!(r[0] && r[0].platform_owner), profile: r[0] || null, orgs: r[1] || [] };
+        var mine=r[1]||[], byId={};
+        mine.forEach(function(o){byId[o.id]=o;});
+        (r[2]||[]).forEach(function(o){ if(byId[o.id])Object.assign(byId[o.id],o); else {o.myRole="";mine.push(o);byId[o.id]=o;} });
+        spaces = { owner: !!(r[0] && r[0].platform_owner), profile: r[0] || null, orgs: mine };
         if (!spaces.orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = spaces.orgs.length ? spaces.orgs[0].id : "";
         if (selectedSpace !== "personal" && selectedOrgId) selectedSpace = selectedOrgId;
         if (!spaces.orgs.length) selectedSpace = "personal";
@@ -668,6 +701,7 @@
       });
   }
   function createOrg() {
+    if(!(spaces&&spaces.owner)){ msg=t("ownerOnlyOrg"); msgErr=true; render(); return; }
     var name = document.getElementById("newOrgName").value.trim();
     var currency = document.getElementById("newOrgCurrency").value;
     var tz = document.getElementById("newOrgTz").value;
