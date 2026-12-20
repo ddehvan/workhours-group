@@ -1,4 +1,4 @@
-/* ورژن 2.29: after accepting an invitation the page refreshes into the
+/* ورژن 2.30: after accepting an invitation the page refreshes into the
    accepted organization so new role menus appear without reopening. */
 const fs = require("fs");
 const path = require("path");
@@ -12,6 +12,6 @@ ok(auth.includes('localStorage.setItem("wg-selected-space",inv.org_id)'), "accep
 ok(auth.includes('orgTab=inv.role==="manager"?"invites":"branches"'), "tab matches new role menus");
 ok(auth.includes("return loadSpaces();}).then(function(){renderTopMessage();})"),
    "state reloads and success message stays visible at top");
-ok(read("index.html").includes("Version 2.29"), "version 2.29");
-ok(read("sw.js").includes("workhours-group-v68"), "cache v68");
+ok(read("index.html").includes("Version 2.30"), "version 2.30");
+ok(read("sw.js").includes("workhours-group-v69"), "cache v68");
 console.log("accept-refresh tests passed:", n);
