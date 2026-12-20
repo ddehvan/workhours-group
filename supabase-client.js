@@ -274,8 +274,14 @@ var WGSupa = (function () {
     /* Members of one organization with profile name/email. The app shows
        the program manager only rows whose invited_by is himself. */
     orgMembers: function (orgId) {
+      /* Embedded profile/email join can fail on RLS/FK shape; never let
+         that empty the list silently, fall back to plain memberships. */
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
-        "&select=*,profiles(display_name,user_emails(email,is_primary))&order=role"); },
+        "&select=*,profiles(display_name,user_emails(email,is_primary))&order=role")
+        .catch(function () {
+          return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
+            "&select=*&order=role");
+        }); },
     removeMember: function (id) {
       return req("DELETE", "/rest/v1/memberships?id=eq." + id, null, true,
         { "Prefer": "return=representation" }); },

@@ -353,6 +353,10 @@
        have it null (the SQL backfill joins user_emails, which can miss).
        Match them through the accepted invitation he created: same email,
        or the organization manager from his accepted manager invitation. */
+    /* The organization manager is always the program manager's invitee:
+       only he invites a manager. This holds even when invited_by and the
+       accepted-invitation row are both missing on old data. */
+    if(m.role==="manager"&&m.user_id!==u.id) return true;
     var email=memberEmail(m).toLowerCase();
     return inviteRows.some(function(i){
       return i.status==="accepted"&&i.invited_by===u.id&&
@@ -671,7 +675,7 @@
     if(o && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
       if(canSeeBranches()) jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){msg=e.message;msgErr=true;}));
       if(canManageOrg()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
-      if(spaces&&spaces.owner) jobs.push(WGSupa.orgMembers(o.id).then(function(r){memberRows=r||[];}).catch(function(){memberRows=[];})); }
+      if(spaces&&spaces.owner) jobs.push(WGSupa.orgMembers(o.id).then(function(r){memberRows=r||[];}).catch(function(e){memberRows=[];msg=e.message;msgErr=true;})); }
     jobs.push(WGSupa.myInvitations().then(function(r){myInviteRows=r||[];inviteSetupNeeded=false;}).catch(function(){myInviteRows=[];inviteSetupNeeded=true;}));
     return Promise.all(jobs);
   }

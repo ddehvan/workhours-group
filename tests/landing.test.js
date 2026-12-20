@@ -32,8 +32,8 @@ ok(handler.startsWith('getElementById("supaResend"))) b.onclick = function () {\
 ok(handler.includes('var email = (keep.email || (canRegister() ? inviteLink.email : "")).trim();'),
    "resend falls back to kept/invite email");
 
-ok(index.includes("Version 2.2"), "version 2.2");
-ok(sw.includes("workhours-group-v39"), "cache v39");
+ok(index.includes("Version 2.3"), "version 2.3");
+ok(sw.includes("workhours-group-v40"), "cache v40");
 // Prototype 2.0: no button-like chips on the welcome card
 ok(!auth.includes("chips:"), "no chips strings in any language");
 ok(!auth.includes('t("chips")'), "welcome card does not render chips");
@@ -41,13 +41,13 @@ ok(!auth.includes("ورود و خروج\", \"فروش و پورسانت"), "FA c
 ok(auth.includes('t("welcome")') && auth.includes('t("intro")'), "welcome title and intro kept");
 // version label says ورژن/Version, never نمونه/Prototype
 const appJs = read("app.js");
-ok(appJs.includes('version:"ورژن 2.2"'), "FA version label ورژن 2.2");
-ok(appJs.includes('version:"Version 2.2"'), "EN version label Version 2.2");
-ok(appJs.includes('version:"Versiyon 2.2"'), "TR version label Versiyon 2.2");
+ok(appJs.includes('version:"ورژن 2.3"'), "FA version label ورژن 2.3");
+ok(appJs.includes('version:"Version 2.3"'), "EN version label Version 2.3");
+ok(appJs.includes('version:"Versiyon 2.3"'), "TR version label Versiyon 2.3");
 ok(!appJs.includes('version:"نمونه') && !appJs.includes('version:"Prototype') && !appJs.includes('version:"Prototip'), "no prototype word in version label");
 console.log("landing.test.js: " + n + " checks passed");
 
-/* ورژن 2.2: name tap -> profile; bottom nav like Work Hours */
+/* ورژن 2.3: name tap -> profile; bottom nav like Work Hours */
 ok(auth.includes('id="userNameBtn"'), "user name at top is tappable");
 ok(auth.includes('orgTab="user"'), "name tap opens user/profile section");
 const styles = fs.readFileSync(path.join(root, "styles.css"), "utf8");

@@ -78,12 +78,12 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.2"), "version 2.2");
-ok(sw.includes("workhours-group-v39"), "cache v39");
+ok(index.includes("Version 2.3"), "version 2.3");
+ok(sw.includes("workhours-group-v40"), "cache v40");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "email/cancel refuse others' invitations");
 
-/* ورژن 2.2 regression: Elina pending invite created by the second account
+/* ورژن 2.3 regression: Elina pending invite created by the second account
    (org manager) must not show for the program manager; null creator hidden. */
 ok(client.includes('"&invited_by=eq." + me'), "invitations query filters invited_by server-side");
 ok(client.includes("if (!me) return Promise.resolve([])"), "no user -> no invitations");
@@ -98,6 +98,28 @@ ok(sw.includes("network first"), "SW network-first for code, no mixed versions")
   var pending=rows.filter(function(i){return i.status==="pending"&&!!meId&&i.invited_by===meId;});
   ok(pending.length===1&&pending[0].email==="mine@example.com",
      "pending simulation: other-creator and null-creator hidden, own shown");
+})();
+
+/* Exact Davoud shape: owner, second account accepted Berre manager with
+   invited_by null, Elina pending created by that second account. */
+has('if(m.role==="manager"&&m.user_id!==u.id) return true;',
+  "org manager is always program manager invitee");
+ok(client.includes("fall back to plain memberships"), "orgMembers embed fallback");
+(function(){
+  var u={id:"owner-id"};
+  var inviteRows=[{email:"elinaabbasy@gmail.com",status:"pending",invited_by:"second-id",role:"employee"}];
+  var memberRows=[
+    {user_id:"owner-id",role:"assistant_manager",invited_by:null},
+    {user_id:"second-id",role:"manager",invited_by:null}];
+  function isMine(m){
+    if(m.invited_by&&m.invited_by===u.id) return true;
+    if(m.role==="manager"&&m.user_id!==u.id) return true;
+    return inviteRows.some(function(i){return i.status==="accepted"&&i.invited_by===u.id;});
+  }
+  var mine=memberRows.filter(isMine);
+  ok(mine.length===1&&mine[0].user_id==="second-id","second account shows in my invitees");
+  var pending=inviteRows.filter(function(i){return i.status==="pending"&&!!u.id&&i.invited_by===u.id;});
+  ok(pending.length===0,"Elina pending hidden from program manager");
 })();
 console.log("members tests passed:", n);
 
