@@ -20,9 +20,9 @@ has('function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spac
   "only org manager manages departments, owner excluded");
 has('function canSeeBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }',
   "program manager cannot see departments even as deputy");
-has('var tabs=[["invites",t("invites")]]+(showBranches?[["branches",t("branches")]]:[])+[["settings",t("settings")]];',
+has('.concat(canSeeBranches()?[["branches",t("branches")]]:[])',
   "departments tab only when visible");
-has('if(orgTab==="branches"&&!showBranches) orgTab="invites";',
+has('if(!tabs.some(function(tab){return tab[0]===orgTab;})) orgTab=tabs[0][0];',
   "stored branches tab falls back for program manager");
 has('if(canSeeBranches()) jobs.push(WGSupa.branches(o.id)',
   "department rows not loaded for program manager");
@@ -54,7 +54,7 @@ has('branches_kind_check|check constraint', "pre-migration save explains SQL ste
 
 /* All 14 languages carry departments/store/warehouse/custom strings */
 ["fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(function (code) {
-  ok(auth.includes(code + ':{invites:"') && auth.includes(',branches:"') && auth.includes(',otherType:"') && auth.includes(',customType:"'), "department strings " + code);
+  ok(auth.includes(code + ':{userTab:"') && auth.includes(',branches:"') && auth.includes(',otherType:"') && auth.includes(',customType:"'), "department strings " + code);
 });
 invite.LANGUAGES.forEach(function (code) {
   ok(invite.allBranchesLabel(code) && !/branch|succursale|şube|شعبه|filial|филиал|فروع|ਸ਼ਾਖਾ|शाखा|门店|sedi|філі/i.test(invite.allBranchesLabel(code)),
@@ -77,7 +77,20 @@ ok(css.includes(".orgTabs button.sel{background:#0e7c86"), "active bottom tab cl
 ok(css.includes("padding-bottom:calc(104px + env(safe-area-inset-bottom"), "content padded above bottom nav");
 ok(!css.includes(".orgTabs{position:sticky"), "no sticky top tab row");
 ["fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(function (code) {
-  ok(auth.includes(code + ':{invites:"') && auth.includes('",settings:"'), "bottom nav labels " + code);
+  ok(auth.includes(code + ':{userTab:"') && auth.includes(',invites:"') && auth.includes(',settings:"'), "bottom nav labels " + code);
+});
+
+/* User section in bottom nav; top shows name only */
+has('["user",t("userTab")]', "user tab in bottom nav");
+has('userTab:"کاربر", editProfile:"ویرایش پروفایل"', "FA user/edit profile");
+has('id="profileName"', "edit display name field");
+has('WGSupa.updateProfile(name)', "profile saved to profiles");
+ok((auth.match(/id="supaOut"/g)||[]).length===1, "sign out only in user section, no duplicate");
+has("esc(inviterName())", "top shows user name only");
+ok(!auth.includes("esc(u.email) : t(\"signInTitle\")"), "top no longer shows email");
+["fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(function (code) {
+  ok(auth.includes(code + ':{userTab:"') && auth.includes(',editProfile:"') && auth.includes(',signOut:"'),
+    "user section labels " + code);
 });
 
 console.log("departments tests passed:", n);

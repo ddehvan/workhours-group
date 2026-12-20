@@ -12,7 +12,7 @@
       signInTitle: "Sign in / Sign up", checking: "Checking server...",
       connected: "Server connected.", sessionExpired: "Your session expired. Please sign in again.", tablesMissing: "Server reachable, but tables are not ready yet.",
       name: "Name", email: "Email", password: "Password", confirmPassword: "Confirm password", showPassword: "Show password", hidePassword: "Hide password", mismatch: "Passwords do not match.", signIn: "Sign in", signUp: "Create account",
-      signOut: "Sign out", resend: "Resend confirmation email", resent: "Confirmation email sent again; tap its link, then sign in.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
+      signOut: "Sign out", userTab:"User", editProfile:"Edit profile", displayName:"Display name", saveProfile:"Save profile", profileSaved:"Profile saved.", resend: "Resend confirmation email", resent: "Confirmation email sent again; tap its link, then sign in.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
       mySpaces: "My spaces", personal: "Personal space", searchOrg:"Search organizations by name", clearSearch:"Clear search", noOrgMatch:"No organization matches your search.", pinOrg:"Pin organization", unpinOrg:"Unpin organization", pinned:"Pinned", selectedOrg:"Selected organization", orgCount:"organizations", currentSpace:"Current space", chooseSpace:"Choose space", organizations:"Organizations", showCreateOrg:"＋ Create organization", hideCreateOrg:"Close create organization", allOrganizations:"All organizations",
       noOrgs: "You have no organization yet. Create your first organization below, or wait for an invitation from your manager.",
       noOrgsUser: "You have no organization yet. When your manager invites you, it will appear here.",
@@ -27,7 +27,7 @@
       signInTitle: "ورود / ثبت‌نام", checking: "در حال بررسی سرور...",
       connected: "سرور وصل است.", sessionExpired: "نشست شما تمام شده است. لطفاً دوباره وارد شوید.", tablesMissing: "سرور در دسترس است، ولی جدول‌ها هنوز آماده نیستند.",
       name: "نام", email: "ایمیل", password: "رمز", confirmPassword: "تکرار رمز", showPassword: "نمایش رمز", hidePassword: "پنهان کردن رمز", mismatch: "رمزها یکی نیستند.", signIn: "ورود", signUp: "ایجاد حساب",
-      signOut: "خروج", resend: "ارسال دوباره ایمیل تأیید", resent: "ایمیل تأیید دوباره فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
+      signOut: "خروج", userTab:"کاربر", editProfile:"ویرایش پروفایل", displayName:"نام نمایشی", saveProfile:"ذخیره پروفایل", profileSaved:"پروفایل ذخیره شد.", resend: "ارسال دوباره ایمیل تأیید", resent: "ایمیل تأیید دوباره فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
       mySpaces: "فضاهای من", personal: "فضای شخصی", searchOrg:"جستجوی مجموعه با نام", clearSearch:"پاک کردن جستجو", noOrgMatch:"مجموعه‌ای با این جستجو پیدا نشد.", pinOrg:"سنجاق کردن مجموعه", unpinOrg:"برداشتن سنجاق مجموعه", pinned:"سنجاق‌شده", selectedOrg:"مجموعه‌ی انتخاب‌شده", orgCount:"مجموعه", currentSpace:"فضای فعلی", chooseSpace:"انتخاب فضا", organizations:"مجموعه‌ها", showCreateOrg:"＋ ساخت مجموعه", hideCreateOrg:"بستن ساخت مجموعه", allOrganizations:"همه مجموعه‌ها",
       noOrgs: "هنوز مجموعه‌ای ندارید. اولین مجموعه‌ی خود را پایین بسازید، یا منتظر دعوت مدیرتان بمانید.",
       noOrgsUser: "هنوز مجموعه‌ای ندارید. وقتی مدیرتان دعوت کند، اینجا دیده می‌شود.",
@@ -42,7 +42,7 @@
       signInTitle: "Giriş / Kayıt", checking: "Sunucu kontrol ediliyor...",
       connected: "Sunucu bağlı.", sessionExpired: "Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.", tablesMissing: "Sunucuya ulaşılıyor ama tablolar hazır değil.",
       name: "Ad", email: "E-posta", password: "Şifre", confirmPassword: "Şifreyi tekrar girin", showPassword: "Şifreyi göster", hidePassword: "Şifreyi gizle", mismatch: "Şifreler uyuşmuyor.", signIn: "Giriş yap", signUp: "Hesap oluştur",
-      signOut: "Çıkış yap", resend: "Onay e-postasını yeniden gönder", resent: "Onay e-postası yeniden gönderildi; bağlantıya dokunup giriş yapın.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
+      signOut: "Çıkış yap", userTab:"Kullanıcı", editProfile:"Profili düzenle", displayName:"Görünen ad", saveProfile:"Profili kaydet", profileSaved:"Profil kaydedildi.", resend: "Onay e-postasını yeniden gönder", resent: "Onay e-postası yeniden gönderildi; bağlantıya dokunup giriş yapın.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
       mySpaces: "Alanlarım", personal: "Kişisel alan", searchOrg:"Kuruluşları ada göre ara", clearSearch:"Aramayı temizle", noOrgMatch:"Aramanızla eşleşen kuruluş yok.", pinOrg:"Kuruluşu sabitle", unpinOrg:"Sabitlemeyi kaldır", pinned:"Sabitlendi", selectedOrg:"Seçili kuruluş", orgCount:"kuruluş", currentSpace:"Geçerli alan", chooseSpace:"Alan seç", organizations:"Kuruluşlar", showCreateOrg:"＋ Kuruluş oluştur", hideCreateOrg:"Kuruluş oluşturmayı kapat", allOrganizations:"Tüm kuruluşlar",
       noOrgs: "Henüz kuruluşunuz yok. İlk kuruluşunuzu aşağıda oluşturun veya yöneticinizin davetini bekleyin.",
       noOrgsUser: "Henüz kuruluşunuz yok. Yöneticiniz davet edince burada görünür.",
@@ -55,17 +55,17 @@
 
   /* Department strings for the other 11 app languages (EN/FA/TR live in STR). */
   var DEPT_STR = {
-    fr:{invites:"Invitations",settings:"Paramètres",branches:"Départements",branch:"Magasin",storage:"Entrepôt",otherType:"Autre type",customType:"Nom du type personnalisé",customTypeRequired:"Entrez le nom du type personnalisé.",addBranch:"Ajouter un département",saveBranch:"Enregistrer le département",updateBranch:"Mettre à jour le département",noBranches:"Aucun département pour le moment. Ajoutez le premier ci-dessous.",inviteBranch:"Portée du département (facultatif)",allBranches:"Tous les départements"},
-    az:{invites:"Dəvətlər",settings:"Parametrlər",branches:"Bölmələr",branch:"Mağaza",storage:"Anbar",otherType:"Digər növ",customType:"Xüsusi növ adı",customTypeRequired:"Xüsusi növ adını daxil edin.",addBranch:"Bölmə əlavə et",saveBranch:"Bölməni yadda saxla",updateBranch:"Bölməni yenilə",noBranches:"Hələ bölmə yoxdur. Birinci bölməni aşağıdan əlavə edin.",inviteBranch:"Bölmə əhatəsi (istəyə bağlı)",allBranches:"Bütün bölmələr"},
-    es:{invites:"Invitaciones",settings:"Configuración",branches:"Departamentos",branch:"Tienda",storage:"Almacén",otherType:"Otro tipo",customType:"Nombre del tipo personalizado",customTypeRequired:"Ingrese el nombre del tipo personalizado.",addBranch:"Agregar departamento",saveBranch:"Guardar departamento",updateBranch:"Actualizar departamento",noBranches:"Aún no hay departamentos. Agregue el primero abajo.",inviteBranch:"Alcance del departamento (opcional)",allBranches:"Todos los departamentos"},
-    ru:{invites:"Приглашения",settings:"Настройки",branches:"Отделы",branch:"Магазин",storage:"Склад",otherType:"Другой тип",customType:"Название своего типа",customTypeRequired:"Введите название своего типа.",addBranch:"Добавить отдел",saveBranch:"Сохранить отдел",updateBranch:"Обновить отдел",noBranches:"Отделов пока нет. Добавьте первый отдел ниже.",inviteBranch:"Отдел (необязательно)",allBranches:"Все отделы"},
-    ar:{invites:"الدعوات",settings:"الإعدادات",branches:"الأقسام",branch:"متجر",storage:"مستودع",otherType:"نوع آخر",customType:"اسم النوع المخصص",customTypeRequired:"أدخل اسم النوع المخصص.",addBranch:"إضافة قسم",saveBranch:"حفظ القسم",updateBranch:"تحديث القسم",noBranches:"لا توجد أقسام بعد. أضف القسم الأول أدناه.",inviteBranch:"نطاق القسم (اختياري)",allBranches:"جميع الأقسام"},
-    pa:{invites:"ਸੱਦੇ",settings:"ਸੈਟਿੰਗਾਂ",branches:"ਵਿਭਾਗ",branch:"ਦੁਕਾਨ",storage:"ਗੋਦਾਮ",otherType:"ਹੋਰ ਕਿਸਮ",customType:"ਕਸਟਮ ਕਿਸਮ ਦਾ ਨਾਮ",customTypeRequired:"ਕਸਟਮ ਕਿਸਮ ਦਾ ਨਾਮ ਦਰਜ ਕਰੋ।",addBranch:"ਵਿਭਾਗ ਸ਼ਾਮਲ ਕਰੋ",saveBranch:"ਵਿਭਾਗ ਸੰਭਾਲੋ",updateBranch:"ਵਿਭਾਗ ਅਪਡੇਟ ਕਰੋ",noBranches:"ਅਜੇ ਕੋਈ ਵਿਭਾਗ ਨਹੀਂ। ਪਹਿਲਾ ਵਿਭਾਗ ਹੇਠਾਂ ਸ਼ਾਮਲ ਕਰੋ।",inviteBranch:"ਵਿਭਾਗ ਦਾ ਦਾਇਰਾ (ਵਿਕਲਪਿਕ)",allBranches:"ਸਾਰੇ ਵਿਭਾਗ"},
-    hi:{invites:"निमंत्रण",settings:"सेटिंग्स",branches:"विभाग",branch:"दुकान",storage:"गोदाम",otherType:"अन्य प्रकार",customType:"कस्टम प्रकार का नाम",customTypeRequired:"कस्टम प्रकार का नाम दर्ज करें।",addBranch:"विभाग जोड़ें",saveBranch:"विभाग सहेजें",updateBranch:"विभाग अपडेट करें",noBranches:"अभी कोई विभाग नहीं है। पहला विभाग नीचे जोड़ें।",inviteBranch:"विभाग का दायरा (वैकल्पिक)",allBranches:"सभी विभाग"},
-    zh:{invites:"邀请",settings:"设置",branches:"部门",branch:"商店",storage:"仓库",otherType:"其他类型",customType:"自定义类型名称",customTypeRequired:"请输入自定义类型名称。",addBranch:"添加部门",saveBranch:"保存部门",updateBranch:"更新部门",noBranches:"尚无部门。请在下方添加第一个部门。",inviteBranch:"部门范围（可选）",allBranches:"所有部门"},
-    it:{invites:"Inviti",settings:"Impostazioni",branches:"Reparti",branch:"Negozio",storage:"Magazzino",otherType:"Altro tipo",customType:"Nome del tipo personalizzato",customTypeRequired:"Inserisci il nome del tipo personalizzato.",addBranch:"Aggiungi reparto",saveBranch:"Salva reparto",updateBranch:"Aggiorna reparto",noBranches:"Nessun reparto ancora. Aggiungi il primo reparto qui sotto.",inviteBranch:"Ambito reparto (facoltativo)",allBranches:"Tutti i reparti"},
-    tl:{invites:"Mga imbitasyon",settings:"Mga setting",branches:"Mga departamento",branch:"Tindahan",storage:"Bodega",otherType:"Ibang uri",customType:"Pangalan ng custom na uri",customTypeRequired:"Ilagay ang pangalan ng custom na uri.",addBranch:"Magdagdag ng departamento",saveBranch:"I-save ang departamento",updateBranch:"I-update ang departamento",noBranches:"Wala pang departamento. Idagdag ang una sa ibaba.",inviteBranch:"Saklaw ng departamento (opsyonal)",allBranches:"Lahat ng departamento"},
-    uk:{invites:"Запрошення",settings:"Налаштування",branches:"Відділи",branch:"Магазин",storage:"Склад",otherType:"Інший тип",customType:"Назва власного типу",customTypeRequired:"Введіть назву власного типу.",addBranch:"Додати відділ",saveBranch:"Зберегти відділ",updateBranch:"Оновити відділ",noBranches:"Відділів ще немає. Додайте перший відділ нижче.",inviteBranch:"Відділ (необов’язково)",allBranches:"Усі відділи"}
+    fr:{userTab:"Utilisateur",editProfile:"Modifier le profil",displayName:"Nom affiché",saveProfile:"Enregistrer le profil",profileSaved:"Profil enregistré.",signOut:"Se déconnecter",invites:"Invitations",settings:"Paramètres",branches:"Départements",branch:"Magasin",storage:"Entrepôt",otherType:"Autre type",customType:"Nom du type personnalisé",customTypeRequired:"Entrez le nom du type personnalisé.",addBranch:"Ajouter un département",saveBranch:"Enregistrer le département",updateBranch:"Mettre à jour le département",noBranches:"Aucun département pour le moment. Ajoutez le premier ci-dessous.",inviteBranch:"Portée du département (facultatif)",allBranches:"Tous les départements"},
+    az:{userTab:"İstifadəçi",editProfile:"Profili redaktə et",displayName:"Göstərilən ad",saveProfile:"Profili yadda saxla",profileSaved:"Profil yadda saxlanıldı.",signOut:"Çıxış",invites:"Dəvətlər",settings:"Parametrlər",branches:"Bölmələr",branch:"Mağaza",storage:"Anbar",otherType:"Digər növ",customType:"Xüsusi növ adı",customTypeRequired:"Xüsusi növ adını daxil edin.",addBranch:"Bölmə əlavə et",saveBranch:"Bölməni yadda saxla",updateBranch:"Bölməni yenilə",noBranches:"Hələ bölmə yoxdur. Birinci bölməni aşağıdan əlavə edin.",inviteBranch:"Bölmə əhatəsi (istəyə bağlı)",allBranches:"Bütün bölmələr"},
+    es:{userTab:"Usuario",editProfile:"Editar perfil",displayName:"Nombre para mostrar",saveProfile:"Guardar perfil",profileSaved:"Perfil guardado.",signOut:"Cerrar sesión",invites:"Invitaciones",settings:"Configuración",branches:"Departamentos",branch:"Tienda",storage:"Almacén",otherType:"Otro tipo",customType:"Nombre del tipo personalizado",customTypeRequired:"Ingrese el nombre del tipo personalizado.",addBranch:"Agregar departamento",saveBranch:"Guardar departamento",updateBranch:"Actualizar departamento",noBranches:"Aún no hay departamentos. Agregue el primero abajo.",inviteBranch:"Alcance del departamento (opcional)",allBranches:"Todos los departamentos"},
+    ru:{userTab:"Пользователь",editProfile:"Редактировать профиль",displayName:"Отображаемое имя",saveProfile:"Сохранить профиль",profileSaved:"Профиль сохранён.",signOut:"Выйти",invites:"Приглашения",settings:"Настройки",branches:"Отделы",branch:"Магазин",storage:"Склад",otherType:"Другой тип",customType:"Название своего типа",customTypeRequired:"Введите название своего типа.",addBranch:"Добавить отдел",saveBranch:"Сохранить отдел",updateBranch:"Обновить отдел",noBranches:"Отделов пока нет. Добавьте первый отдел ниже.",inviteBranch:"Отдел (необязательно)",allBranches:"Все отделы"},
+    ar:{userTab:"المستخدم",editProfile:"تعديل الملف الشخصي",displayName:"الاسم المعروض",saveProfile:"حفظ الملف الشخصي",profileSaved:"تم حفظ الملف الشخصي.",signOut:"تسجيل الخروج",invites:"الدعوات",settings:"الإعدادات",branches:"الأقسام",branch:"متجر",storage:"مستودع",otherType:"نوع آخر",customType:"اسم النوع المخصص",customTypeRequired:"أدخل اسم النوع المخصص.",addBranch:"إضافة قسم",saveBranch:"حفظ القسم",updateBranch:"تحديث القسم",noBranches:"لا توجد أقسام بعد. أضف القسم الأول أدناه.",inviteBranch:"نطاق القسم (اختياري)",allBranches:"جميع الأقسام"},
+    pa:{userTab:"ਉਪਭੋਗਤਾ",editProfile:"ਪ੍ਰੋਫ਼ਾਈਲ ਸੋਧੋ",displayName:"ਦਿਖਾਇਆ ਜਾਣ ਵਾਲਾ ਨਾਮ",saveProfile:"ਪ੍ਰੋਫ਼ਾਈਲ ਸੰਭਾਲੋ",profileSaved:"ਪ੍ਰੋਫ਼ਾਈਲ ਸੰਭਾਲੀ ਗਈ।",signOut:"ਸਾਈਨ ਆਉਟ",invites:"ਸੱਦੇ",settings:"ਸੈਟਿੰਗਾਂ",branches:"ਵਿਭਾਗ",branch:"ਦੁਕਾਨ",storage:"ਗੋਦਾਮ",otherType:"ਹੋਰ ਕਿਸਮ",customType:"ਕਸਟਮ ਕਿਸਮ ਦਾ ਨਾਮ",customTypeRequired:"ਕਸਟਮ ਕਿਸਮ ਦਾ ਨਾਮ ਦਰਜ ਕਰੋ।",addBranch:"ਵਿਭਾਗ ਸ਼ਾਮਲ ਕਰੋ",saveBranch:"ਵਿਭਾਗ ਸੰਭਾਲੋ",updateBranch:"ਵਿਭਾਗ ਅਪਡੇਟ ਕਰੋ",noBranches:"ਅਜੇ ਕੋਈ ਵਿਭਾਗ ਨਹੀਂ। ਪਹਿਲਾ ਵਿਭਾਗ ਹੇਠਾਂ ਸ਼ਾਮਲ ਕਰੋ।",inviteBranch:"ਵਿਭਾਗ ਦਾ ਦਾਇਰਾ (ਵਿਕਲਪਿਕ)",allBranches:"ਸਾਰੇ ਵਿਭਾਗ"},
+    hi:{userTab:"उपयोगकर्ता",editProfile:"प्रोफ़ाइल संपादित करें",displayName:"प्रदर्शित नाम",saveProfile:"प्रोफ़ाइल सहेजें",profileSaved:"प्रोफ़ाइल सहेजी गई।",signOut:"साइन आउट",invites:"निमंत्रण",settings:"सेटिंग्स",branches:"विभाग",branch:"दुकान",storage:"गोदाम",otherType:"अन्य प्रकार",customType:"कस्टम प्रकार का नाम",customTypeRequired:"कस्टम प्रकार का नाम दर्ज करें।",addBranch:"विभाग जोड़ें",saveBranch:"विभाग सहेजें",updateBranch:"विभाग अपडेट करें",noBranches:"अभी कोई विभाग नहीं है। पहला विभाग नीचे जोड़ें।",inviteBranch:"विभाग का दायरा (वैकल्पिक)",allBranches:"सभी विभाग"},
+    zh:{userTab:"用户",editProfile:"编辑个人资料",displayName:"显示名称",saveProfile:"保存个人资料",profileSaved:"个人资料已保存。",signOut:"退出登录",invites:"邀请",settings:"设置",branches:"部门",branch:"商店",storage:"仓库",otherType:"其他类型",customType:"自定义类型名称",customTypeRequired:"请输入自定义类型名称。",addBranch:"添加部门",saveBranch:"保存部门",updateBranch:"更新部门",noBranches:"尚无部门。请在下方添加第一个部门。",inviteBranch:"部门范围（可选）",allBranches:"所有部门"},
+    it:{userTab:"Utente",editProfile:"Modifica profilo",displayName:"Nome visualizzato",saveProfile:"Salva profilo",profileSaved:"Profilo salvato.",signOut:"Esci",invites:"Inviti",settings:"Impostazioni",branches:"Reparti",branch:"Negozio",storage:"Magazzino",otherType:"Altro tipo",customType:"Nome del tipo personalizzato",customTypeRequired:"Inserisci il nome del tipo personalizzato.",addBranch:"Aggiungi reparto",saveBranch:"Salva reparto",updateBranch:"Aggiorna reparto",noBranches:"Nessun reparto ancora. Aggiungi il primo reparto qui sotto.",inviteBranch:"Ambito reparto (facoltativo)",allBranches:"Tutti i reparti"},
+    tl:{userTab:"User",editProfile:"I-edit ang profile",displayName:"Display name",saveProfile:"I-save ang profile",profileSaved:"Na-save ang profile.",signOut:"Mag-sign out",invites:"Mga imbitasyon",settings:"Mga setting",branches:"Mga departamento",branch:"Tindahan",storage:"Bodega",otherType:"Ibang uri",customType:"Pangalan ng custom na uri",customTypeRequired:"Ilagay ang pangalan ng custom na uri.",addBranch:"Magdagdag ng departamento",saveBranch:"I-save ang departamento",updateBranch:"I-update ang departamento",noBranches:"Wala pang departamento. Idagdag ang una sa ibaba.",inviteBranch:"Saklaw ng departamento (opsyonal)",allBranches:"Lahat ng departamento"},
+    uk:{userTab:"Користувач",editProfile:"Редагувати профіль",displayName:"Ім’я для показу",saveProfile:"Зберегти профіль",profileSaved:"Профіль збережено.",signOut:"Вийти",invites:"Запрошення",settings:"Налаштування",branches:"Відділи",branch:"Магазин",storage:"Склад",otherType:"Інший тип",customType:"Назва власного типу",customTypeRequired:"Введіть назву власного типу.",addBranch:"Додати відділ",saveBranch:"Зберегти відділ",updateBranch:"Оновити відділ",noBranches:"Відділів ще немає. Додайте перший відділ нижче.",inviteBranch:"Відділ (необов’язково)",allBranches:"Усі відділи"}
   };
   function lang() { return document.documentElement.lang || "en"; }
   function t(k) { return (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || STR.en[k] || k; }
@@ -86,7 +86,7 @@
   var selectedSpace = ""; try { selectedSpace = localStorage.getItem("wg-selected-space") || ""; } catch(e) {}
   var orgPickerOpen = false, createOrgOpen = false;
   var orgTab = "invites"; try { orgTab = localStorage.getItem("wg-org-tab") || "invites"; } catch(e) {}
-  if(["invites","branches","settings"].indexOf(orgTab)<0) orgTab="invites";
+  if(["invites","branches","settings","user"].indexOf(orgTab)<0) orgTab="invites";
   function storedIds(key){ try { var v=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(v)?v:[]; } catch(e){ return []; } }
   var pinnedOrgIds = storedIds("wg-pinned-orgs");
   var recentOrgIds = storedIds("wg-recent-orgs");
@@ -190,7 +190,8 @@
       '<button class="bigBtn light createOrgToggle" id="createOrgToggle" type="button" aria-expanded="' +
       (createOrgOpen || !orgs.length) + '">' + t(createOrgOpen || !orgs.length ? "hideCreateOrg" : "showCreateOrg") +
       "</button>" + createForm : "";
-    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml();
+    var nav=bottomNavHtml();
+    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml() + nav;
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
@@ -301,7 +302,32 @@
     var rows=myInviteRows.map(function(inv){return '<div class="spaceRow"><span>'+esc(inv.org_name||"")+' · '+esc(t(inv.role)||inv.role)+'</span><button class="smallBtn" type="button" data-accept-invite="'+esc(inv.id)+'">'+t("acceptInvite")+'</button></div>';}).join("");
     return '<section class="card"><h2>'+t("myInvites")+'</h2>'+rows+(inviteSetupNeeded?'<p class="small">'+t("inviteSetup")+'</p>':'')+'</section>';
   }
+  function bottomTabs(){
+    if(!spaces) return [["user",t("userTab")]];
+    if(canManageOrg()) return [["invites",t("invites")]].concat(canSeeBranches()?[["branches",t("branches")]]:[]).concat([["settings",t("settings")],["user",t("userTab")]]);
+    if(canSeeBranches()) return [["branches",t("branches")],["user",t("userTab")]];
+    return [["user",t("userTab")]];
+  }
+  function bottomNavHtml(){
+    var tabs=bottomTabs();
+    if(!tabs.some(function(tab){return tab[0]===orgTab;})) orgTab=tabs[0][0];
+    return '<nav class="orgTabs bottomNav" role="tablist" aria-label="'+esc(t("userTab"))+'">'+tabs.map(function(tab){
+      return '<button type="button" role="tab" aria-selected="'+(orgTab===tab[0])+'" class="'+(orgTab===tab[0]?"sel":"")+'" data-org-tab="'+tab[0]+'">'+esc(tab[1])+'</button>';
+    }).join("")+'</nav>';
+  }
+  function userPanelHtml(){
+    var u=WGSupa.user()||{};
+    var name=(spaces&&spaces.profile&&spaces.profile.display_name)||(u.user_metadata&&u.user_metadata.display_name)||"";
+    return '<section class="card"><h2>'+t("userTab")+'</h2>'+
+      '<p class="small">'+esc(u.email||"")+'</p>'+
+      '<h2 style="margin-top:16px">'+t("editProfile")+'</h2>'+
+      '<label class="f" for="profileName">'+t("displayName")+'</label>'+
+      '<input id="profileName" autocomplete="name" value="'+esc(name)+'">'+
+      '<button class="bigBtn teal" id="profileSave" type="button">'+t("saveProfile")+'</button>'+
+      '<button class="bigBtn light" id="supaOut" type="button">'+t("signOut")+'</button></section>';
+  }
   function orgPanelsHtml(){
+    if(orgTab==="user") return userPanelHtml();
     var o=activeOrg(); if(!o) return "";
     if(isOrgBlocked(o) && !(spaces&&spaces.owner))
       return '<section class="card blockedOrg"><h2>'+esc(o.name)+' · '+t("blockedOrg")+'</h2><p>'+t("orgBlockedMsg")+'</p></section>';
@@ -339,13 +365,8 @@
       '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2>'+invList+'</section>':'';
     var branchesPanel=showBranches?'<section class="card"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>':"";
     if(!manage) return branchesPanel;
-    var tabs=[["invites",t("invites")]]+(showBranches?[["branches",t("branches")]]:[])+[["settings",t("settings")]];
-    if(orgTab==="branches"&&!showBranches) orgTab="invites";
-    var tabsHtml='<nav class="orgTabs bottomNav" role="tablist" aria-label="'+esc(o.name)+'">'+tabs.map(function(tab){
-      return '<button type="button" role="tab" aria-selected="'+(orgTab===tab[0])+'" class="'+(orgTab===tab[0]?"sel":"")+'" data-org-tab="'+tab[0]+'">'+esc(tab[1])+'</button>';
-    }).join("")+'</nav>';
     var settingsPanel=orgEditHtml(o,manage)+'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
-    return tabsHtml+(orgTab==="branches"?branchesPanel:orgTab==="settings"?settingsPanel:inviteForm);
+    return orgTab==="branches"?branchesPanel:orgTab==="settings"?settingsPanel:inviteForm;
   }
   var EYE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   var EYE_OFF = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -365,10 +386,10 @@
       (window.WGDemo && WGDemo.isOpen() ? t("demoClose") : t("demoOpen")) + '</button>' +
       '<p class="small">' + t("demoNote") + "</p></section>" : "";
     host.innerHTML = (u ? "" : publicHtml()) +
-      '<section class="card"><h2>' + (u ? esc(u.email) : t("signInTitle")) + "</h2>" +
-      '<p class="small">' + esc(status) + "</p>" +
+      '<section class="card"><h2>' + (u ? esc(inviterName()) : t("signInTitle")) + "</h2>" +
+      (u ? "" : '<p class="small">' + esc(status) + "</p>") +
       (msg ? '<div id="globalMsg" class="msg ' + (msgErr ? "err" : "ok") + '" role="status">' + esc(msg) + "</div>" : "") +
-      (u ? '<button class="bigBtn light" id="supaOut" type="button">' + t("signOut") + "</button>"
+      (u ? ""
          : '<div class="authTabs"><button type="button" id="tabIn" class="' + (mode === "in" ? "sel" : "") + '">' + t("signIn") + "</button>" +
            '<button type="button" id="tabUp" class="' + (mode === "up" ? "sel" : "") + '">' + t("signUp") + "</button></div>" +
            (mode === "up" ? '<label class="f">' + t("name") + '</label><input id="supaName" autocomplete="name" value="' + esc(keep.name) + '">' : "") +
@@ -399,6 +420,12 @@
     if ((b = document.getElementById("supaOut"))) b.onclick = function () {
       if (window.WGDemo) WGDemo.close();
       WGSupa.signOut().then(function () { location.reload(); }); };
+    if ((b = document.getElementById("profileSave"))) b.onclick = function () {
+      var name=document.getElementById("profileName").value.trim();
+      WGSupa.updateProfile(name).then(function(row){
+        if(spaces) spaces.profile=Object.assign({},spaces.profile||{},row||{display_name:name});
+        msg=t("profileSaved"); msgErr=false; render();
+      }).catch(function(e){ msg=friendly(e); msgErr=true; render(); }); };
     if ((b = document.getElementById("tabIn"))) b.onclick = function () { saveKeep(); mode = "in"; msg = ""; render(); };
     if ((b = document.getElementById("tabUp"))) b.onclick = function () { saveKeep(); mode = "up"; msg = ""; render(); };
     if ((b = document.getElementById("supaIn"))) b.onclick = function () { go(false); };

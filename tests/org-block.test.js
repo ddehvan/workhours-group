@@ -26,7 +26,7 @@ has("create policy branches_insert","RLS branch insert policy");
 has("public.my_role(org_id) = 'manager'","RLS manager branches and storage");
 has('مدیر مجموعه می‌تواند بخش‌های این مجموعه را بسازد، ویرایش و حذف کند.',"FA departments note");
 has('Prototype 1.7',"version bump");
-has('workhours-group-v29',"cache bump");
+has('workhours-group-v30',"cache bump");
 has('platformManager:"مدیر برنامه"',"FA platform manager label");
 has('manager:"مدیر مجموعه"',"FA organization manager label");
 has('delete_organization',"delete org RPC");

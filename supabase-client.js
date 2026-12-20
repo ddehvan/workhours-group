@@ -184,6 +184,13 @@ var WGSupa = (function () {
             .then(function () { return rows && rows[0]; });
         });
     },
+    updateProfile: function (displayName) {
+      var u = api.user(); if (!u) return Promise.reject(new Error("not signed in"));
+      return req("PATCH", "/rest/v1/profiles?id=eq." + u.id,
+        { display_name: String(displayName || "").trim() }, true,
+        { "Prefer": "return=representation" })
+        .then(function (rows) { return rows && rows[0]; });
+    },
     myProfile: function () { var u = api.user(); if (!u) return Promise.resolve(null);
       return req("GET", "/rest/v1/profiles?id=eq." + u.id + "&select=*").then(function (r) { return r[0] || null; }); },
     /* Organizations I belong to: only MY memberships. The user_id filter
