@@ -188,18 +188,24 @@ var WGSupa = (function () {
       var u = api.user(); if (!u) return Promise.reject(new Error("not signed in"));
       var meta = u.user_metadata || {};
       var p = (profile && typeof profile === "object") ? profile : {};
-      var row = { id: u.id,
-        display_name: [p.first_name, p.last_name].filter(Boolean).join(" ") ||
-          (typeof profile === "string" && profile) || meta.display_name || "",
-        language: language || "en" };
-      /* ورژن 2.7 fields: from the registration form or auth metadata.
-         If the profile-fields.sql columns are not there yet, retry with
-         the base row so sign-in never breaks. */
-      var full = Object.assign({}, row, {
-        first_name: p.first_name || meta.first_name || "",
-        last_name: p.last_name || meta.last_name || "",
-        phone: p.phone || meta.phone || "",
-        gender: p.gender || meta.gender || "" });
+      var row = { id: u.id, language: language || "en" };
+      var displayName = [p.first_name, p.last_name].filter(Boolean).join(" ") ||
+        (typeof profile === "string" && profile) || meta.display_name || "";
+      if (displayName) row.display_name = displayName;
+      /* ورژن 2.9: ensureProfile runs on every load (loadSpaces) with no
+         profile argument. It must NEVER overwrite saved fields with
+         empty strings: users registered before ورژن 2.7 have no
+         phone/gender in auth metadata, so writing "" here wiped the
+         phone/gender they had just saved in the profile tab (Davoud
+         Dec 20 11:36: success message, nothing persisted). Only
+         non-empty values are upserted. If the profile-fields.sql
+         columns are not there yet, retry with the base row so sign-in
+         never breaks. */
+      var full = Object.assign({}, row);
+      ["first_name", "last_name", "phone", "gender"].forEach(function (k) {
+        var v = p[k] || meta[k] || "";
+        if (v) full[k] = v;
+      });
       var upsert = function (r) {
         return req("POST", "/rest/v1/profiles?on_conflict=id", r, true,
           { "Prefer": "resolution=merge-duplicates,return=representation" });
@@ -228,7 +234,28 @@ var WGSupa = (function () {
         gender: p.gender || "" };
       return req("PATCH", "/rest/v1/profiles?id=eq." + u.id, row, true,
         { "Prefer": "return=representation" })
-        .then(function (rows) { return rows && rows[0]; })
+        .then(function (rows) {
+          /* ورژن 2.9 verify-after-save: a PATCH that matches 0 rows
+             (RLS/id mismatch) returns [] with HTTP 200 and used to be
+             reported as success. Re-read the row and only succeed if
+             phone/gender/name really persisted. */
+          if (!rows || !rows[0]) {
+            var err0 = new Error("profile not saved");
+            err0.profileNotSaved = true; throw err0;
+          }
+          return api.myProfile().then(function (saved) {
+            var ok = saved &&
+              String(saved.phone || "").trim() === row.phone &&
+              (saved.gender || "") === row.gender &&
+              String(saved.first_name || "").trim() === row.first_name &&
+              String(saved.last_name || "").trim() === row.last_name;
+            if (!ok) {
+              var err = new Error("profile not saved");
+              err.profileNotSaved = true; throw err;
+            }
+            return saved;
+          });
+        })
         .catch(function (e) {
           /* Columns missing: keep display_name saved, flag the one-time
              supabase/profile-fields.sql step for a clear message. */
