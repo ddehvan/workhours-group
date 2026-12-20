@@ -25,7 +25,7 @@ has('.concat(canSeeBranches()?[["branches",t("branches")]]:[])',
 has('if(!tabs.some(function(tab){return tab[0]===orgTab;})) orgTab=tabs[0][0];',
   "stored branches tab falls back for program manager");
 has('if(canSeeBranches()||(spaces&&spaces.owner)) jobs.push(WGSupa.branches(o.id)',
-  "2.18: branch rows loaded read-only for owner invitee-edit scope, no بخش‌ها tab");
+  "2.19: branch rows loaded read-only for owner invitee-edit scope, no بخش‌ها tab");
 has('var branchesPanel=showBranches?', "no departments panel for program manager");
 lacks('function canManageBranches(){ return canManageOrg(); }', "old owner-inclusive gating gone");
 

@@ -75,8 +75,8 @@ assert.ok(auth.includes('el.addEventListener("change", fmt)'), "autofill change 
 assert.ok(auth.includes("phone:WGProfile.formatPhone"), "stored formatted"); n++;
 assert.ok(auth.includes("WGProfile.formatPhone(f.phone"), "existing value shown formatted"); n++;
 const index = fs.readFileSync(__dirname + "/../index.html", "utf8");
-assert.ok(index.includes("Version 2.17"), "version 2.17"); n++;
+assert.ok(index.includes("Version 2.19"), "version 2.19"); n++;
 const sw = fs.readFileSync(__dirname + "/../sw.js", "utf8");
-assert.ok(sw.includes("workhours-group-v56"), "cache v56"); n++;
+assert.ok(sw.includes("workhours-group-v58"), "cache v58"); n++;
 
 console.log("phone-format.test.js: " + n + " checks passed");

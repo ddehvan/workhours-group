@@ -32,7 +32,7 @@ ok(auth.includes('r.status === "pending" && r.email'), "only pending invitation 
 // personal link in invitation text / {link} variable
 ok(auth.includes('base+"?invite="+encodeURIComponent(id)'), "personal link built with invitation id");
 ok(auth.includes("id?personalInviteLink(id)"), "{link} variable is the personal link");
-ok(auth.includes("return WGSupa.sendInvitationEmail(row.id"), "auto email owner or manager (2.18)");
+ok(auth.includes("return WGSupa.sendInvitationEmail(row.id"), "auto email owner or manager (2.19)");
 ok(auth.includes('d.inviteId=inv.id||""'), "resend email carries invitation id");
 ok(!auth.includes('link:WGSupa.redirectTo()||location.href'), "bare app link no longer used for {link}");
 
@@ -54,7 +54,7 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v57"), "cache v57");
+ok(sw.includes("workhours-group-v58"), "cache v58");
 
 /* ورژن 2.4 regression: Davoud reopened the app and the create-account
    form was back for dehvan.davoud@gmail.com (account exists, Berre
@@ -96,5 +96,5 @@ ok(auth.includes("esc(signupForm ? inviteLink.email : keep.email)"),
    "email value always from invite link on create form");
 ok(css.includes("input.lockedEmail") && css.includes("background:#e9eded"),
    "locked email grey background");
-ok(read("index.html").includes("Version 2.18"), "version 2.18 label");
+ok(read("index.html").includes("Version 2.19"), "version 2.19 label");
 console.log("invite-link.test.js: " + n + " checks passed");

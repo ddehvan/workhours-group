@@ -78,8 +78,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.18"), "version 2.18");
-ok(sw.includes("workhours-group-v57"), "cache v57");
+ok(index.includes("Version 2.19"), "version 2.19");
+ok(sw.includes("workhours-group-v58"), "cache v58");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
@@ -124,12 +124,16 @@ ok(client.includes("fall back to plain memberships"), "orgMembers embed fallback
 console.log("members tests passed:", n);
 
 
-/* ورژن 2.18: invitee name/email shown (fallback to accepted invitation
+/* ورژن 2.19: invitee name/email shown (fallback to accepted invitation
    when profile/user_emails empty) and ویرایش for own invitee. */
 has('data-edit-member', "edit button on invitee row");
 has('editMember:"ویرایش"', "FA edit label");
 has('function memberEditFormHtml(m)', "edit form");
-has('profileFieldsHtml("memberEdit"', "edit name/phone/gender fields");
+ok(!auth.includes('profileFieldsHtml("memberEdit"'), "no phone/gender in invitee edit (2.19)");
+has('id="memberEditEmail"', "edit email field");
+has('memberEmail:"ایمیل"', "FA email label");
+ok((auth.match(/memberEmail:"/g)||[]).length===14, "memberEmail in 14 languages");
+has('errInvalidEmail', "email validated");
 has('choiceHtml("memberEditRole"', "edit role");
 has('choiceHtml("memberEditBranch"', "edit branch scope");
 has('WGSupa.updateMyInvitee(m.id,f', "save via RPC");
@@ -145,4 +149,6 @@ ok(editSql.includes("update_my_invitee") && editSql.includes("is_owner()") &&
   const count=(auth.match(new RegExp("(^|[,{ ])"+k+":","g"))||[]).length;
   ok(count===14,k+" in 14 languages (got "+count+")");
 });
-console.log("members 2.18 tests passed:", n);
+ok(editSql.includes("p_email") && editSql.includes("public.user_emails") && !editSql.includes("p_phone") && !editSql.includes("p_gender"), "edit SQL email, no phone/gender");
+ok(client.includes("p_email:"), "client sends p_email");
+console.log("members 2.19 tests passed:", n);

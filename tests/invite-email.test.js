@@ -16,7 +16,7 @@ assert.ok(!fn.includes("api.brevo.com"), "no Brevo anymore"); n++;
 assert.ok(!fn.includes("BREVO_"), "no Brevo secrets anymore"); n++;
 has('invite.status !== "pending"', "pending invitations only");
 has("platform_owner", "platform owner check");
-has('m.role === "manager"', "manager send path restored (2.18)");
+has('m.role === "manager"', "manager send path restored (2.19)");
 assert.ok(!/body\.to\b/.test(fn), "request body cannot choose recipient"); n++;
 assert.ok(!/GMAIL_APP_PASSWORD\s*=\s*"/.test(fn), "no embedded app password"); n++;
 has("/functions/v1/send-invite-email", "client calls the function", client);
@@ -34,15 +34,15 @@ has("inviteEmailStatus-", "result beside pending invitation", auth);
 has("scrollInviteEmailStatus", "result scrolled into view", auth);
 has('(Deno.env.get("GMAIL_USER") || "").trim()', "gmail user trimmed");
 has('|| "Payroll"', "sender name defaults to Payroll");
-// ورژن 2.18: Davoud reverted the 2.16 owner-only restriction once
+// ورژن 2.19: Davoud reverted the 2.16 owner-only restriction once
 // the dedicated Payroll Gmail was set up. Platform owner OR active
 // manager of the invitation's organization may send (pre-2.16
 // behavior); assistant_manager/deputy cannot, matching canManageOrg.
 has("if (!isOwner && !isManager) {",
-  "platform owner or org manager (2.18)");
+  "platform owner or org manager (2.19)");
 has("m.status !== \"blocked\" && m.active !== false",
   "blocked/inactive manager cannot send");
 assert.ok(!fn.includes("invite.invited_by !== me.id"),
-  "creator restriction reverted (2.18)"); n++;
+  "creator restriction reverted (2.19)"); n++;
 has('o.myRole==="manager"', "UI gates invitations to owner/manager", auth);
 console.log("invite-email tests passed:", n);

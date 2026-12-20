@@ -24,8 +24,8 @@ ok(!auth.includes("E-postanızla kayıt olun"), "TR intro has no open registrati
 ok(!auth.includes("supaResend"), "no resend-confirmation button");
 ok(!auth.includes('t("resend")'), "no resend label rendered");
 
-ok(index.includes("Version 2.18"), "version 2.18");
-ok(sw.includes("workhours-group-v57"), "cache v57");
+ok(index.includes("Version 2.19"), "version 2.19");
+ok(sw.includes("workhours-group-v58"), "cache v58");
 // Prototype 2.0: no button-like chips on the welcome card
 ok(!auth.includes("chips:"), "no chips strings in any language");
 ok(!auth.includes('t("chips")'), "welcome card does not render chips");
@@ -33,9 +33,9 @@ ok(!auth.includes("ورود و خروج\", \"فروش و پورسانت"), "FA c
 ok(auth.includes('t("welcome")') && auth.includes('t("intro")'), "welcome title and intro kept");
 // version label says ورژن/Version, never نمونه/Prototype
 const appJs = read("app.js");
-ok(appJs.includes('version:"ورژن 2.18"'), "FA version label ورژن 2.18");
-ok(appJs.includes('version:"Version 2.18"'), "EN version label Version 2.18");
-ok(appJs.includes('version:"Versiyon 2.18"'), "TR version label Versiyon 2.18");
+ok(appJs.includes('version:"ورژن 2.19"'), "FA version label ورژن 2.19");
+ok(appJs.includes('version:"Version 2.19"'), "EN version label Version 2.19");
+ok(appJs.includes('version:"Versiyon 2.19"'), "TR version label Versiyon 2.19");
 ok(!appJs.includes('version:"نمونه') && !appJs.includes('version:"Prototype') && !appJs.includes('version:"Prototip'), "no prototype word in version label");
 console.log("landing.test.js: " + n + " checks passed");
 

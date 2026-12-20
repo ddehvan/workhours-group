@@ -359,16 +359,16 @@ var WGSupa = (function () {
           return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
             "&select=*&order=role");
         }); },
-    /* ورژن 2.18: edit own invitee (name/phone/gender + role/بخش) via
-       security-definer RPC; see supabase/edit-my-invitee.sql. */
+    /* ورژن 2.19: edit own invitee (name/email + role/بخش; no phone,
+       no gender) via security-definer RPC; see
+       supabase/edit-my-invitee.sql. */
     updateMyInvitee: function (membershipId, profile, role, branchId) {
       var f = profile || {};
       return req("POST", "/rest/v1/rpc/update_my_invitee", {
         p_membership: membershipId,
         p_first_name: String(f.first_name || "").trim(),
         p_last_name: String(f.last_name || "").trim(),
-        p_phone: String(f.phone || "").trim(),
-        p_gender: f.gender || "",
+        p_email: String(f.email || "").trim().toLowerCase(),
         p_role: role || "employee",
         p_branch: branchId || null
       });
