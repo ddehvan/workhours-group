@@ -194,6 +194,10 @@ var WGSupa = (function () {
           payroll_rules: payrollRules || {}, created_by: api.user() && api.user().id },
         true, { "Prefer": "return=representation" });
     },
+    updateOrganization: function (id, row) {
+      return req("PATCH", "/rest/v1/organizations?id=eq." + id, row,
+        true, { "Prefer": "return=representation" });
+    },
     addMembership: function (orgId, userId, role, scope) {
       return req("POST", "/rest/v1/memberships",
         { org_id: orgId, user_id: userId, role: role || "employee",
