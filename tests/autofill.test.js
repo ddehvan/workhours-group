@@ -17,7 +17,7 @@ function hasnt(s, m) { assert.ok(!auth.includes(s), m); n++; }
 /* Profile fields: exact semantics, shared by registration and profile tab. */
 has('name="given-name" type="text" autocomplete="given-name"', "first name semantics");
 has('name="family-name" type="text" autocomplete="family-name"', "last name semantics");
-has('name="phone" type="tel" autocomplete="tel" inputmode="tel"', "phone semantics");
+has('name="tel" type="tel" autocomplete="tel" inputmode="tel"', "phone semantics, never username");
 has("'name=\"sex\" autocomplete=\"sex\"'", "gender semantics");
 hasnt('autocomplete="given-name" value=', "old nameless first-name field gone");
 
@@ -45,9 +45,13 @@ has('name="\' + autocomplete + \'" type="password" autocomplete="\' + autocomple
   "password name matches autocomplete token");
 
 /* Sign-in vs registration email semantics. */
-has('<form id="authForm" autocomplete="off"', "auth form present");
-has('name="\' + (signupForm ? "email" : "username") + \'" type="email" inputmode="email" autocomplete="\' + (signupForm ? "email" : "username") + \'"',
-  "sign-in username / registration email");
+has('<form id="authForm" autocomplete="on"', "auth form opts in to credential saving");
+has('name="username" type="email" inputmode="email" autocomplete="username"',
+  "email is the username in sign-in AND registration");
+hasnt('autocomplete="email"', "no field marked plain email (phone was picked as username)");
+has("saveEmailCredential(email, pass, profile)", "signup stores credential id=email");
+has("saveEmailCredential(email, pass, null)", "login stores credential id=email");
+has("id: email, name: name || email, password: pass", "credential id is email, not phone");
 has('passwordField("supaPass", "password", signupForm ? "new-password" : "current-password")',
   "sign-in current / registration new password");
 has('passwordField("supaPass2", "confirmPassword", "new-password")',
@@ -61,8 +65,8 @@ has('id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomp
 has('id="inviteName" name="invite-name" autocomplete="off"', "invitee name no autofill");
 
 /* Version + cache bump. */
-assert.ok(index.includes("Version 2.14"), "index version 2.14"); n++;
-assert.ok(app.includes('version:"ورژن 2.14"'), "FA ورژن 2.14"); n++;
-assert.ok(sw.includes("workhours-group-v53"), "cache v51"); n++;
+assert.ok(index.includes("Version 2.15"), "index version 2.15"); n++;
+assert.ok(app.includes('version:"ورژن 2.15"'), "FA ورژن 2.15"); n++;
+assert.ok(sw.includes("workhours-group-v54"), "cache v51"); n++;
 
 console.log("autofill tests passed:", n);

@@ -81,7 +81,7 @@
     uk:{pwMismatch:"Паролі не збігаються.",changePassword:"Змінити пароль",currentPassword:"Поточний пароль",newPassword:"Новий пароль",confirmNewPassword:"Повторіть новий пароль",pwMin:"Щонайменше 8 символів",pwLower:"Мала літера (a-z)",pwUpper:"Велика літера (A-Z)",pwDigit:"Цифра (0-9)",pwSpecial:"Спеціальний символ (наприклад ! @ # $)",pwWeak:"Пароль недостатньо надійний: щонайменше 8 символів із малою та великою літерою, цифрою і спеціальним символом.",pwChanged:"Пароль змінено.",pwCurrentWrong:"Поточний пароль неправильний.",pwSame:"Новий пароль має відрізнятися від поточного."}
   };
 
-  /* ورژن 2.14: after creating the account, go to the login page
+  /* ورژن 2.15: after creating the account, go to the login page
      (Davoud Dec 20 11:53). Success + confirmation messages, 14 languages. */
   var SIGNUP_STR = {
     en:{accountCreated:"Account created. Please sign in.",accountCreatedConfirm:"Account created. Tap the confirmation link in your email, then sign in."},
@@ -333,7 +333,7 @@
       '<label class="f" for="'+prefix+'Last">'+t("lastName")+'</label>'+
       '<input id="'+prefix+'Last" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" value="'+esc(f.last_name||"")+'">'+
       '<label class="f" for="'+prefix+'Phone">'+t("phone")+'</label>'+
-      '<input id="'+prefix+'Phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+1 416-555-0123" value="'+esc(WGProfile.formatPhone(f.phone||""))+'">'+
+      '<input id="'+prefix+'Phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+1 416-555-0123" value="'+esc(WGProfile.formatPhone(f.phone||""))+'">'+
       '<label class="f" for="'+prefix+'Gender">'+t("gender")+'</label>'+genderChoice(prefix+"Gender", f.gender||"");
   }
   function readProfileFields(prefix){
@@ -642,9 +642,9 @@
            /* ورژن 2.8: a valid personal invite link opens ONLY the
               create-account form. No sign-in tab/button at all. */
            (signupForm ? '<p class="small">' + esc(t("inviteLinkFor").replace("{org}", inviteLink.org||"")) + "</p>" : "") +
-           '<form id="authForm" autocomplete="off" novalidate onsubmit="return false">' +
+           '<form id="authForm" autocomplete="on" novalidate onsubmit="return false">' +
            (signupForm ? profileFieldsHtml("supa", {first_name:keep.first,last_name:keep.last,phone:keep.phone,gender:keep.gender}) : "") +
-           '<label class="f" for="supaEmail">' + t("email") + '</label><input id="supaEmail" name="' + (signupForm ? "email" : "username") + '" type="email" inputmode="email" autocomplete="' + (signupForm ? "email" : "username") + '" value="' +
+           '<label class="f" for="supaEmail">' + t("email") + '</label><input id="supaEmail" name="username" type="email" inputmode="email" autocomplete="username" value="' +
              esc(signupForm ? inviteLink.email : keep.email) + '"' +
              (signupForm ? ' class="lockedEmail" readonly aria-readonly="true"' : "") + '>' +
            passwordField("supaPass", "password", signupForm ? "new-password" : "current-password") +
@@ -867,6 +867,24 @@
       keep.phone = f.phone; keep.gender = f.gender;
     }
   }
+  /* ورژن 2.15: the saved username must be the email, never the phone
+     number (Davoud Dec 20 11:56). Registration previously marked the
+     locked email as plain email, so Android's password manager
+     picked the phone field as the username. The email field is now
+     name/autocomplete="username" in both forms, the phone field is
+     name/autocomplete="tel", and where supported we also store the
+     credential explicitly with id=email. Best-effort only: a refusal
+     or unsupported browser never blocks sign-in/registration. */
+  function saveEmailCredential(email, pass, profile) {
+    try {
+      if (!email || !pass || !navigator.credentials ||
+          typeof window.PasswordCredential !== "function") return Promise.resolve();
+      var name = profile ? WGProfile.composeName(profile.first_name, profile.last_name) : "";
+      var cred = new window.PasswordCredential({
+        id: email, name: name || email, password: pass });
+      return navigator.credentials.store(cred).catch(function () {});
+    } catch (e) { return Promise.resolve(); }
+  }
   function go(signup) {
     if (signup && !canRegister()) { mode = "in"; render(); return; }
     saveKeep();
@@ -888,8 +906,10 @@
     (signup ? WGSupa.signUp(email, pass, profile, personalInviteLink(inviteLinkId)) : WGSupa.signIn(email, pass))
       .then(function (data) {
         if (!signup)
-          return WGSupa.ensureProfile(profile, lang()).catch(function () {}).then(function () { clearInviteParam(); location.reload(); });
-        /* ورژن 2.14: account created -> login page (Davoud Dec 20
+          return saveEmailCredential(email, pass, null)
+            .then(function () { return WGSupa.ensureProfile(profile, lang()).catch(function () {}); })
+            .then(function () { clearInviteParam(); location.reload(); });
+        /* ورژن 2.15: account created -> login page (Davoud Dec 20
            11:53). Save the profile while the auto-session exists,
            then sign out so the login form shows, email prefilled
            and password empty. Confirmation-required signups land
@@ -902,8 +922,10 @@
           msgErr = false;
           renderTopMessage();
         };
-        if (!data.access_token) { finish(true); return; }
-        return WGSupa.ensureProfile(profile, lang()).catch(function () {})
+        if (!data.access_token)
+          return saveEmailCredential(email, pass, profile).then(function () { finish(true); });
+        return saveEmailCredential(email, pass, profile)
+          .then(function () { return WGSupa.ensureProfile(profile, lang()).catch(function () {}); })
           .then(function () { return WGSupa.signOut().catch(function () {}); })
           .then(function () { finish(false); });
       })

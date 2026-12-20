@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.14: after creating the account, go to the login page
+/* ورژن 2.15: after creating the account, go to the login page
    (Davoud Dec 20 11:53 «بعد از ایجاد حساب به صفحه لاگین منتقل شود»). */
 const fs = require("fs");
 const path = require("path");
@@ -12,9 +12,9 @@ const auth = read("auth.js");
 const index = read("index.html");
 const sw = read("sw.js");
 
-ok(index.includes("Version 2.14"), "version 2.14");
-ok(auth.includes('version:"ورژن 2.14"') || read("app.js").includes('version:"ورژن 2.14"'), "FA ورژن 2.14");
-ok(sw.includes("workhours-group-v53"), "cache v53");
+ok(index.includes("Version 2.15"), "version 2.15");
+ok(auth.includes('version:"ورژن 2.15"') || read("app.js").includes('version:"ورژن 2.15"'), "FA ورژن 2.15");
+ok(sw.includes("workhours-group-v54"), "cache v53");
 
 // success + confirmation messages in all 14 languages
 for (const key of ["accountCreated:", "accountCreatedConfirm:"]) {
@@ -24,9 +24,9 @@ for (const key of ["accountCreated:", "accountCreatedConfirm:"]) {
 ok(auth.includes('accountCreated:"حساب ساخته شد، وارد شوید."'), "FA success message exact");
 
 // auto-session path: profile saved, then sign out, then login page
-ok(auth.includes("return WGSupa.ensureProfile(profile, lang()).catch(function () {})\n          .then(function () { return WGSupa.signOut().catch(function () {}); })\n          .then(function () { finish(false); });"),
-   "auto-session: ensureProfile then signOut then finish");
-ok(auth.includes('if (!data.access_token) { finish(true); return; }'),
+ok(auth.includes("return saveEmailCredential(email, pass, profile)\n          .then(function () { return WGSupa.ensureProfile(profile, lang()).catch(function () {}); })\n          .then(function () { return WGSupa.signOut().catch(function () {}); })\n          .then(function () { finish(false); });"),
+   "auto-session: store email credential, ensureProfile, signOut, finish");
+ok(auth.includes('return saveEmailCredential(email, pass, profile).then(function () { finish(true); });'),
    "confirmation-required also goes to login page");
 ok(auth.includes('msg = t(needsConfirm ? "accountCreatedConfirm" : "accountCreated");'),
    "right message per case");
@@ -40,8 +40,9 @@ ok(!/id="supaPass"[^>]*value=/.test(auth) && auth.includes('passwordField("supaP
    "password field has no prefilled value");
 
 // sign-in flow unchanged
-ok(auth.includes("if (!signup)\n          return WGSupa.ensureProfile(profile, lang()).catch(function () {}).then(function () { clearInviteParam(); location.reload(); });"),
-   "sign-in still reloads into the app");
+ok(auth.includes("return saveEmailCredential(email, pass, null)") &&
+   auth.includes(".then(function () { clearInviteParam(); location.reload(); });"),
+   "sign-in stores email credential then reloads into the app");
 
 /* Simulate the post-signup landing state */
 (function () {

@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.14: after profile save, move to top to show message
+/* ورژن 2.15: after profile save, move to top to show message
    (Davoud Dec 20 11:46: «بعد از ذخیره تغییرات پروفایل با بالای صفحه
    منتقل شود برای نمایش پیغام»). Same for change-password result. */
 const assert = require("assert");
@@ -24,8 +24,8 @@ assert.ok(auth.includes('msg=t("mismatch"); msgErr=true; renderTopMessage()'), "
 assert.ok(auth.includes('msg=t("pwSame"); msgErr=true; renderTopMessage()'), "pw same to top"); n++;
 assert.ok(auth.includes('msg=t("pwChanged"); msgErr=false; renderTopMessage()'), "pw success to top"); n++;
 assert.ok((auth.match(/renderTopMessage\(\)/g) || []).length >= 10, "helper used for all results"); n++;
-assert.ok(index.includes("Version 2.14"), "version 2.14"); n++;
-assert.ok(app.includes('version:"ورژن 2.14"'), "FA ورژن 2.14"); n++;
-assert.ok(sw.includes("workhours-group-v53"), "cache v51"); n++;
+assert.ok(index.includes("Version 2.15"), "version 2.15"); n++;
+assert.ok(app.includes('version:"ورژن 2.15"'), "FA ورژن 2.15"); n++;
+assert.ok(sw.includes("workhours-group-v54"), "cache v51"); n++;
 
 console.log("profile-scroll.test.js: " + n + " checks passed");
