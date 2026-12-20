@@ -18,10 +18,10 @@
     }
   ],
   "lang": "en",
-  "name": "Work Hours Group",
+  "name": "Payroll",
   "orientation": "portrait",
   "scope": "./",
-  "short_name": "Work Hours",
+  "short_name": "Payroll",
   "start_url": "./",
   "theme_color": "#174889"
 }
