@@ -35,4 +35,8 @@ for (const key of ["emailSending", "emailSentTo", "emailSendFailed"]) {
   assert.strictEqual(auth.split(key + ":").length - 1, 3,
     key + " translated in EN/FA/TR"); n++;
 }
+// Dec 20 2026 Gmail 535 hardening: stray spaces in the stored secrets
+// must not reach SMTP auth.
+has('.replace(\n    /\\s+/g,', "all whitespace stripped from app password");
+has('Deno.env.get("GMAIL_USER") || "").trim()', "gmail user trimmed");
 console.log("invite-email tests passed:", n);

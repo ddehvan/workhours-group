@@ -65,7 +65,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
 
-  const gmailUser = Deno.env.get("GMAIL_USER") || "";
+  const gmailUser = (Deno.env.get("GMAIL_USER") || "").trim();
   const gmailPass = (Deno.env.get("GMAIL_APP_PASSWORD") || "").replace(
     /\s+/g,
     "",

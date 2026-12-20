@@ -63,6 +63,31 @@ function session(expiresAt) {
     t("refresh failure clears session", !("wg-supa-session" in store) && api.user() === null);
     t("no raw JWT text in error", !!err && !/jwt/i.test(err.message));
   }
+  // 4) myOrganizations: own memberships only, deduped by org.
+  // Regression Dec 20 2026: owner RLS returned both accounts' Berre
+  // memberships, so Berre showed twice (assistant_manager + manager).
+  {
+    const store = { "wg-supa-session": session(Date.now() + 3600000) };
+    let seenUrl = "";
+    const api = loadClient(store, (url) => {
+      seenUrl = url;
+      return resp(true, 200, [
+        { org_id: "berre", user_id: "other", role: "manager",
+          organizations: { id: "berre", name: "Berre Furniture" } },
+        { org_id: "berre", user_id: "u1", role: "assistant_manager",
+          organizations: { id: "berre", name: "Berre Furniture" } },
+        { org_id: "wooddale", user_id: "u1", role: "manager",
+          organizations: { id: "wooddale", name: "Wood Dale Furniture" } }
+      ]);
+    });
+    const orgs = await api.myOrganizations();
+    t("myOrganizations filters by own user_id", seenUrl.includes("user_id=eq.u1"));
+    t("duplicate org deduped", orgs.length === 2 &&
+      orgs.filter(o => o.id === "berre").length === 1);
+    t("own role wins in dedupe",
+      orgs.find(o => o.id === "berre").myRole === "assistant_manager");
+    t("other org kept", orgs.some(o => o.id === "wooddale" && o.myRole === "manager"));
+  }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

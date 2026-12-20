@@ -186,10 +186,29 @@ var WGSupa = (function () {
     },
     myProfile: function () { var u = api.user(); if (!u) return Promise.resolve(null);
       return req("GET", "/rest/v1/profiles?id=eq." + u.id + "&select=*").then(function (r) { return r[0] || null; }); },
-    /* Organizations I belong to (RLS: only mine; owner sees all). */
+    /* Organizations I belong to: only MY memberships. The user_id filter
+       is required because RLS lets the platform owner (and managers with
+       scope all) read other members' memberships too; without it the same
+       organization appears once per visible member, with their roles
+       (Dec 20 2026: Berre twice, معاون مدیر + مدیر). Dedupe by org id as
+       a safety net, preferring my own membership. */
     myOrganizations: function () {
-      return req("GET", "/rest/v1/memberships?select=*,organizations(*)&active=eq.true")
-        .then(function (ms) { return ms.map(function (m) { return Object.assign({}, m.organizations, { myRole: m.role, membership: m }); }); });
+      var u = api.user(); if (!u) return Promise.resolve([]);
+      return req("GET", "/rest/v1/memberships?select=*,organizations(*)&active=eq.true&user_id=eq." + u.id)
+        .then(function (ms) {
+          var byOrg = {}, order = [];
+          (ms || []).forEach(function (m) {
+            var orgId = m.org_id || (m.organizations && m.organizations.id);
+            if (!orgId) return;
+            var prev = byOrg[orgId];
+            if (!prev) { byOrg[orgId] = m; order.push(orgId); }
+            else if (prev.user_id !== u.id && m.user_id === u.id) byOrg[orgId] = m;
+          });
+          return order.map(function (orgId) {
+            var m = byOrg[orgId];
+            return Object.assign({}, m.organizations, { myRole: m.role, membership: m });
+          });
+        });
     },
     allOrganizations: function () { return req("GET", "/rest/v1/organizations?select=*&order=name"); },
     createOrganization: function (name, managerId, payrollRules) {
