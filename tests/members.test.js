@@ -78,8 +78,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.6"), "version 2.6");
-ok(sw.includes("workhours-group-v45"), "cache v45");
+ok(index.includes("Version 2.7"), "version 2.7");
+ok(sw.includes("workhours-group-v46"), "cache v46");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "email/cancel refuse others' invitations");
 

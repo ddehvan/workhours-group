@@ -9,6 +9,10 @@ create extension if not exists citext;
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   display_name text not null default '',
+  first_name text not null default '',
+  last_name text not null default '',
+  phone text not null default '',
+  gender text not null default '' check (gender in ('', 'female', 'male', 'prefer_not_to_say')),
   platform_owner boolean not null default false,  -- Davoud only
   language text not null default 'en',
   created_at timestamptz not null default now()

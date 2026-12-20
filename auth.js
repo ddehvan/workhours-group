@@ -80,8 +80,26 @@
     tl:{changePassword:"Palitan ang password",currentPassword:"Kasalukuyang password",newPassword:"Bagong password",confirmNewPassword:"Ulitin ang bagong password",pwMin:"Hindi bababa sa 8 character",pwLower:"Isang maliit na letra (a-z)",pwUpper:"Isang malaking letra (A-Z)",pwDigit:"Isang numero (0-9)",pwSpecial:"Isang special character (tulad ng ! @ # $)",pwWeak:"Hindi sapat ang lakas ng password: hindi bababa sa 8 character na may maliit na letra, malaking letra, numero at special character.",pwChanged:"Napalitan ang password.",pwCurrentWrong:"Mali ang kasalukuyang password.",pwSame:"Dapat iba ang bagong password sa kasalukuyan."},
     uk:{changePassword:"Змінити пароль",currentPassword:"Поточний пароль",newPassword:"Новий пароль",confirmNewPassword:"Повторіть новий пароль",pwMin:"Щонайменше 8 символів",pwLower:"Мала літера (a-z)",pwUpper:"Велика літера (A-Z)",pwDigit:"Цифра (0-9)",pwSpecial:"Спеціальний символ (наприклад ! @ # $)",pwWeak:"Пароль недостатньо надійний: щонайменше 8 символів із малою та великою літерою, цифрою і спеціальним символом.",pwChanged:"Пароль змінено.",pwCurrentWrong:"Поточний пароль неправильний.",pwSame:"Новий пароль має відрізнятися від поточного."}
   };
+
+  /* Profile field strings, all 14 app languages (ورژن 2.7). */
+  var PF_STR = {
+    en:{firstName:"First name",lastName:"Last name",phone:"Phone number",gender:"Gender",genderFemale:"Female",genderMale:"Male",genderSkip:"Prefer not to say",selectGender:"Select",profileIncomplete:"Please complete your profile: first name, last name, phone number and gender.",profileSetup:"Profile fields need the one-time database update in supabase/profile-fields.sql. Run that file once in Supabase SQL Editor, then save again.",phoneInvalid:"Enter a valid phone number (with country code if you like, for example +1 416 555 0123).",fieldsRequired:"First name, last name, phone number and gender are required."},
+    fr:{firstName:"Prénom",lastName:"Nom de famille",phone:"Numéro de téléphone",gender:"Genre",genderFemale:"Femme",genderMale:"Homme",genderSkip:"Je préfère ne pas le dire",selectGender:"Choisir",profileIncomplete:"Veuillez compléter votre profil : prénom, nom de famille, téléphone et genre.",profileSetup:"Les champs du profil demandent la mise à jour unique de la base dans supabase/profile-fields.sql. Exécutez ce fichier une fois dans Supabase SQL Editor, puis enregistrez à nouveau.",phoneInvalid:"Entrez un numéro de téléphone valide (avec indicatif si vous voulez, par exemple +1 416 555 0123).",fieldsRequired:"Prénom, nom de famille, téléphone et genre sont requis."},
+    tr:{firstName:"Ad",lastName:"Soyad",phone:"Telefon numarası",gender:"Cinsiyet",genderFemale:"Kadın",genderMale:"Erkek",genderSkip:"Belirtmek istemiyorum",selectGender:"Seçin",profileIncomplete:"Lütfen profilinizi tamamlayın: ad, soyad, telefon ve cinsiyet.",profileSetup:"Profil alanları için supabase/profile-fields.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar kaydedin.",phoneInvalid:"Geçerli bir telefon numarası girin (isterseniz ülke koduyla, örneğin +1 416 555 0123).",fieldsRequired:"Ad, soyad, telefon ve cinsiyet zorunludur."},
+    fa:{firstName:"نام",lastName:"نام خانوادگی",phone:"شماره تلفن",gender:"جنسیت",genderFemale:"زن",genderMale:"مرد",genderSkip:"ترجیح می‌دهم نگویم",selectGender:"انتخاب کنید",profileIncomplete:"لطفاً پروفایل خود را کامل کنید: نام، نام خانوادگی، شماره تلفن و جنسیت.",profileSetup:"فیلدهای پروفایل به به‌روزرسانی یک‌باره دیتابیس در supabase/profile-fields.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.",phoneInvalid:"شماره تلفن معتبر وارد کنید (با کد کشور هم می‌شود، مثلاً +1 416 555 0123).",fieldsRequired:"نام، نام خانوادگی، شماره تلفن و جنسیت لازم است."},
+    az:{firstName:"Ad",lastName:"Soyad",phone:"Telefon nömrəsi",gender:"Cins",genderFemale:"Qadın",genderMale:"Kişi",genderSkip:"Demək istəmirəm",selectGender:"Seçin",profileIncomplete:"Zəhmət olmasa profilinizi tamamlayın: ad, soyad, telefon və cins.",profileSetup:"Profil sahələri üçün supabase/profile-fields.sql birdəfəlik verilənlər bazası yeniləməsi lazımdır. Faylı Supabase SQL Editor-da bir dəfə işlədib yenidən yadda saxlayın.",phoneInvalid:"Düzgün telefon nömrəsi daxil edin (istəsəniz ölkə kodu ilə, məsələn +1 416 555 0123).",fieldsRequired:"Ad, soyad, telefon və cins tələb olunur."},
+    es:{firstName:"Nombre",lastName:"Apellido",phone:"Número de teléfono",gender:"Género",genderFemale:"Mujer",genderMale:"Hombre",genderSkip:"Prefiero no decirlo",selectGender:"Seleccionar",profileIncomplete:"Complete su perfil: nombre, apellido, teléfono y género.",profileSetup:"Los campos del perfil necesitan la actualización única de la base en supabase/profile-fields.sql. Ejecute ese archivo una vez en Supabase SQL Editor y vuelva a guardar.",phoneInvalid:"Ingrese un número de teléfono válido (con código de país si quiere, por ejemplo +1 416 555 0123).",fieldsRequired:"Nombre, apellido, teléfono y género son obligatorios."},
+    ru:{firstName:"Имя",lastName:"Фамилия",phone:"Номер телефона",gender:"Пол",genderFemale:"Женский",genderMale:"Мужской",genderSkip:"Предпочитаю не указывать",selectGender:"Выбрать",profileIncomplete:"Пожалуйста, заполните профиль: имя, фамилию, телефон и пол.",profileSetup:"Для полей профиля нужно одноразовое обновление базы в supabase/profile-fields.sql. Выполните файл один раз в Supabase SQL Editor и сохраните снова.",phoneInvalid:"Введите правильный номер телефона (можно с кодом страны, например +1 416 555 0123).",fieldsRequired:"Имя, фамилия, телефон и пол обязательны."},
+    ar:{firstName:"الاسم الأول",lastName:"اسم العائلة",phone:"رقم الهاتف",gender:"الجنس",genderFemale:"أنثى",genderMale:"ذكر",genderSkip:"أفضل عدم القول",selectGender:"اختر",profileIncomplete:"يرجى إكمال ملفك الشخصي: الاسم الأول واسم العائلة ورقم الهاتف والجنس.",profileSetup:"حقول الملف الشخصي تحتاج إلى تحديث قاعدة البيانات مرة واحدة في supabase/profile-fields.sql. شغل الملف مرة في Supabase SQL Editor ثم احفظ مجددا.",phoneInvalid:"أدخل رقم هاتف صحيحا (مع رمز الدولة إن أردت، مثلا +1 416 555 0123).",fieldsRequired:"الاسم الأول واسم العائلة ورقم الهاتف والجنس مطلوبة."},
+    pa:{firstName:"ਪਹਿਲਾ ਨਾਮ",lastName:"ਆਖਰੀ ਨਾਮ",phone:"ਫ਼ੋਨ ਨੰਬਰ",gender:"ਲਿੰਗ",genderFemale:"ਔਰਤ",genderMale:"ਮਰਦ",genderSkip:"ਨਹੀਂ ਦੱਸਣਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ",selectGender:"ਚੁਣੋ",profileIncomplete:"ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਪ੍ਰੋਫ਼ਾਈਲ ਪੂਰੀ ਕਰੋ: ਪਹਿਲਾ ਨਾਮ, ਆਖਰੀ ਨਾਮ, ਫ਼ੋਨ ਅਤੇ ਲਿੰਗ।",profileSetup:"ਪ੍ਰੋਫ਼ਾਈਲ ਫੀਲਡਾਂ ਲਈ supabase/profile-fields.sql ਇੱਕ ਵਾਰ ਡਾਟਾਬੇਸ ਅੱਪਡੇਟ ਚਾਹੀਦਾ ਹੈ। ਫਾਈਲ Supabase SQL Editor ਵਿੱਚ ਇੱਕ ਵਾਰ ਚਲਾਓ ਅਤੇ ਫਿਰ ਸੰਭਾਲੋ।",phoneInvalid:"ਸਹੀ ਫ਼ੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ (ਚਾਹੋ ਤਾਂ ਦੇਸ਼ ਕੋਡ ਨਾਲ, ਉਦਾਹਰਨ +1 416 555 0123)।",fieldsRequired:"ਪਹਿਲਾ ਨਾਮ, ਆਖਰੀ ਨਾਮ, ਫ਼ੋਨ ਅਤੇ ਲਿੰਗ ਜ਼ਰੂਰੀ ਹਨ।"},
+    hi:{firstName:"पहला नाम",lastName:"अंतिम नाम",phone:"फ़ोन नंबर",gender:"लिंग",genderFemale:"महिला",genderMale:"पुरुष",genderSkip:"बताना नहीं चाहता/चाहती",selectGender:"चुनें",profileIncomplete:"कृपया अपनी प्रोफ़ाइल पूरी करें: पहला नाम, अंतिम नाम, फ़ोन और लिंग।",profileSetup:"प्रोफ़ाइल फ़ील्ड के लिए supabase/profile-fields.sql एक बार डेटाबेस अपडेट चाहिए। फ़ाइल Supabase SQL Editor में एक बार चलाएँ और फिर सहेजें।",phoneInvalid:"सही फ़ोन नंबर दर्ज करें (चाहें तो देश कोड के साथ, उदाहरण +1 416 555 0123)।",fieldsRequired:"पहला नाम, अंतिम नाम, फ़ोन और लिंग आवश्यक हैं।"},
+    zh:{firstName:"名",lastName:"姓",phone:"电话号码",gender:"性别",genderFemale:"女",genderMale:"男",genderSkip:"不愿透露",selectGender:"请选择",profileIncomplete:"请完善您的个人资料：名、姓、电话号码和性别。",profileSetup:"个人资料字段需要 supabase/profile-fields.sql 的一次性数据库更新。在 Supabase SQL Editor 中运行该文件一次，然后重新保存。",phoneInvalid:"请输入有效的电话号码（可带国家代码，例如 +1 416 555 0123）。",fieldsRequired:"名、姓、电话号码和性别为必填项。"},
+    it:{firstName:"Nome",lastName:"Cognome",phone:"Numero di telefono",gender:"Genere",genderFemale:"Donna",genderMale:"Uomo",genderSkip:"Preferisco non dirlo",selectGender:"Seleziona",profileIncomplete:"Completa il tuo profilo: nome, cognome, telefono e genere.",profileSetup:"I campi del profilo richiedono l’aggiornamento unico del database in supabase/profile-fields.sql. Esegui il file una volta in Supabase SQL Editor e salva di nuovo.",phoneInvalid:"Inserisci un numero di telefono valido (con prefisso internazionale se vuoi, ad esempio +1 416 555 0123).",fieldsRequired:"Nome, cognome, telefono e genere sono obbligatori."},
+    tl:{firstName:"Pangalan",lastName:"Apelyido",phone:"Numero ng telepono",gender:"Kasarian",genderFemale:"Babae",genderMale:"Lalaki",genderSkip:"Ayaw kong sabihin",selectGender:"Pumili",profileIncomplete:"Pakikumpleto ang profile mo: pangalan, apelyido, telepono at kasarian.",profileSetup:"Kailangan ng profile fields ang one-time database update sa supabase/profile-fields.sql. Patakbuhin ang file nang isang beses sa Supabase SQL Editor, tapos i-save ulit.",phoneInvalid:"Maglagay ng wastong numero ng telepono (may country code kung gusto, halimbawa +1 416 555 0123).",fieldsRequired:"Kinakailangan ang pangalan, apelyido, telepono at kasarian."},
+    uk:{firstName:"Ім’я",lastName:"Прізвище",phone:"Номер телефону",gender:"Стать",genderFemale:"Жінка",genderMale:"Чоловік",genderSkip:"Не хочу вказувати",selectGender:"Вибрати",profileIncomplete:"Будь ласка, заповніть профіль: ім’я, прізвище, телефон і стать.",profileSetup:"Для полів профілю потрібне одноразове оновлення бази в supabase/profile-fields.sql. Виконайте файл один раз у Supabase SQL Editor і збережіть знову.",phoneInvalid:"Введіть правильний номер телефону (можна з кодом країни, наприклад +1 416 555 0123).",fieldsRequired:"Ім’я, прізвище, телефон і стать обов’язкові."}
+  };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (PF_STR[lang()] && PF_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || PF_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     if (e && (e.sessionExpired || e.code === "SESSION_EXPIRED" ||
         (typeof WGSupa.isSessionExpired === "function" && WGSupa.isSessionExpired(e)) ||
@@ -91,7 +109,7 @@
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {name:"",email:""};
+  var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {first:"",last:"",phone:"",gender:"",email:""};
   var selectedOrgId = ""; try { selectedOrgId = localStorage.getItem("wg-selected-org") || ""; } catch(e) {}
   var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], editingBranch = null, inviteSetupNeeded = false;
   var inviteEmailState = {};
@@ -275,9 +293,40 @@
       inviteDraft.texts[inviteDraft.lang]=savedTemplates(o)[inviteDraft.lang] || WGInvite.defaultTemplate(inviteDraft.lang);
     return inviteDraft;
   }
+  /* ورژن 2.7 profile fields: first/last name, phone, gender. */
+  function myProfileFields(){
+    var u=WGSupa.user()||{};
+    return WGProfile.fieldsOf(spaces&&spaces.profile, u.user_metadata);
+  }
+  function profileMissing(){
+    var u=WGSupa.user()||{};
+    return WGProfile.missing(spaces&&spaces.profile, u.user_metadata);
+  }
+  function genderChoice(id, selected){
+    return choiceHtml(id, [{value:"",label:t("selectGender")},
+      {value:"female",label:t("genderFemale")},
+      {value:"male",label:t("genderMale")},
+      {value:"prefer_not_to_say",label:t("genderSkip")}], selected||"");
+  }
+  function profileFieldsHtml(prefix, f){
+    return '<label class="f" for="'+prefix+'First">'+t("firstName")+'</label>'+
+      '<input id="'+prefix+'First" autocomplete="given-name" value="'+esc(f.first_name||"")+'">'+
+      '<label class="f" for="'+prefix+'Last">'+t("lastName")+'</label>'+
+      '<input id="'+prefix+'Last" autocomplete="family-name" value="'+esc(f.last_name||"")+'">'+
+      '<label class="f" for="'+prefix+'Phone">'+t("phone")+'</label>'+
+      '<input id="'+prefix+'Phone" type="tel" autocomplete="tel" dir="ltr" value="'+esc(f.phone||"")+'">'+
+      '<label class="f">'+t("gender")+'</label>'+genderChoice(prefix+"Gender", f.gender||"");
+  }
+  function readProfileFields(prefix){
+    function v(id){ var el=document.getElementById(id); return el?el.value.trim():""; }
+    return { first_name:v(prefix+"First"), last_name:v(prefix+"Last"),
+      phone:v(prefix+"Phone"), gender:v(prefix+"Gender") };
+  }
   function inviterName(){
     var u=WGSupa.user()||{};
-    return (spaces && spaces.profile && spaces.profile.display_name) ||
+    var f=myProfileFields();
+    return WGProfile.composeName(f.first_name, f.last_name) ||
+      (spaces && spaces.profile && spaces.profile.display_name) ||
       (u.user_metadata && u.user_metadata.display_name) ||
       String(u.email||"").split("@")[0] || "";
   }
@@ -365,12 +414,12 @@
   }
   function userPanelHtml(){
     var u=WGSupa.user()||{};
-    var name=(spaces&&spaces.profile&&spaces.profile.display_name)||(u.user_metadata&&u.user_metadata.display_name)||"";
+    var f=myProfileFields();
     return '<section class="card"><h2>'+t("userTab")+'</h2>'+
       '<p class="small">'+esc(u.email||"")+'</p>'+
+      (profileMissing().length?'<div class="msg err" role="status">'+esc(t("profileIncomplete"))+'</div>':'')+
       '<h2 style="margin-top:16px">'+t("editProfile")+'</h2>'+
-      '<label class="f" for="profileName">'+t("displayName")+'</label>'+
-      '<input id="profileName" autocomplete="name" value="'+esc(name)+'">'+
+      profileFieldsHtml("profile", f)+
       '<button class="bigBtn teal" id="profileSave" type="button">'+t("saveProfile")+'</button>'+
       '<h2 style="margin-top:16px">'+t("changePassword")+'</h2>'+
       passwordField("pwCurrent","currentPassword","current-password")+
@@ -408,7 +457,7 @@
     var p=m.profiles||{};
     var emails=p.user_emails||[];
     var primary=emails.find(function(e){return e.is_primary;})||emails[0]||{};
-    return p.display_name||primary.email||"";
+    return WGProfile.composeName(p.first_name,p.last_name)||p.display_name||primary.email||"";
   }
   function memberEmail(m){
     var emails=(m.profiles&&m.profiles.user_emails)||[];
@@ -503,7 +552,8 @@
     if(up){
       var strong=updatePwChecklist("supaPass","supaPwRules");
       var p2=document.getElementById("supaPass2");
-      up.disabled=!(strong && p2 && document.getElementById("supaPass").value===p2.value);
+      up.disabled=!(strong && p2 && document.getElementById("supaPass").value===p2.value &&
+        WGProfile.complete(readProfileFields("supa")));
     }
     var btn=document.getElementById("pwChangeBtn");
     if(btn){
@@ -535,7 +585,7 @@
            (canRegister() ? '<p class="small">' + esc(t("inviteLinkFor").replace("{org}", inviteLink.org||"")) + "</p>" +
              '<div class="authTabs"><button type="button" id="tabIn" class="' + (mode === "in" ? "sel" : "") + '">' + t("signIn") + "</button>" +
              '<button type="button" id="tabUp" class="' + (mode === "up" ? "sel" : "") + '">' + t("signUp") + "</button></div>" : "") +
-           (canRegister() && mode === "up" ? '<label class="f">' + t("name") + '</label><input id="supaName" autocomplete="name" value="' + esc(keep.name) + '">' : "") +
+           (canRegister() && mode === "up" ? profileFieldsHtml("supa", {first_name:keep.first,last_name:keep.last,phone:keep.phone,gender:keep.gender}) : "") +
            '<label class="f">' + t("email") + '</label><input id="supaEmail" type="email" autocomplete="email" value="' +
              esc(canRegister() && mode === "up" ? inviteLink.email : (keep.email || (canRegister() ? inviteLink.email : ""))) + '"' +
              (canRegister() && mode === "up" ? ' readonly' : "") + '>' +
@@ -564,16 +614,20 @@
     if ((b = document.getElementById("supaOut"))) b.onclick = function () {
       WGSupa.signOut().then(function () { clearInviteParam(); location.reload(); }); };
     if ((b = document.getElementById("profileSave"))) b.onclick = function () {
-      var name=document.getElementById("profileName").value.trim();
-      WGSupa.updateProfile(name).then(function(row){
-        if(spaces) spaces.profile=Object.assign({},spaces.profile||{},row||{display_name:name});
+      var f=readProfileFields("profile");
+      if(!f.first_name||!f.last_name||!f.gender){ msg=t("fieldsRequired"); msgErr=true; render(); return; }
+      if(!WGProfile.validPhone(f.phone)){ msg=t("phoneInvalid"); msgErr=true; render(); return; }
+      WGSupa.updateProfile(f).then(function(row){
+        if(spaces) spaces.profile=Object.assign({},spaces.profile||{},row||f,
+          {display_name:WGProfile.composeName(f.first_name,f.last_name)});
         msg=t("profileSaved"); msgErr=false; render();
-      }).catch(function(e){ msg=friendly(e); msgErr=true; render(); }); };
+      }).catch(function(e){
+        msg=(e&&e.profileSetup)?t("profileSetup"):friendly(e); msgErr=true; render(); }); };
     if ((b = document.getElementById("tabIn"))) b.onclick = function () { saveKeep(); mode = "in"; msg = ""; render(); };
     if ((b = document.getElementById("tabUp"))) b.onclick = function () { saveKeep(); mode = "up"; msg = ""; render(); };
     if ((b = document.getElementById("supaIn"))) b.onclick = function () { go(false); };
     if ((b = document.getElementById("supaUp"))) b.onclick = function () { go(true); };
-    ["supaPass","supaPass2","pwCurrent","pwNew","pwNew2"].forEach(function(id){
+    ["supaPass","supaPass2","pwCurrent","pwNew","pwNew2","supaFirst","supaLast","supaPhone"].forEach(function(id){
       var el=document.getElementById(id);
       if(el) el.addEventListener("input", updatePwState);
     });
@@ -642,6 +696,7 @@
       }
       if(id==="branchKind"){ var w=document.getElementById("branchCustomWrap"); if(w) w.hidden=item.getAttribute("data-choice-value")!=="custom"; }
       if(id==="inviteRole"||id==="inviteBranch") updateInvitePreview();
+      if(id==="supaGender") updatePwState();
     };});
     if((b=document.getElementById("inviteSend")))b.onclick=sendInvite;
     ["inviteName","inviteEmail","inviteTemplate"].forEach(function(id){
@@ -727,26 +782,36 @@
     };});
   }
   function saveKeep() {
-    var e = document.getElementById("supaEmail"), n = document.getElementById("supaName");
-    if (e) keep.email = e.value; if (n) keep.name = n.value;
+    var e = document.getElementById("supaEmail");
+    if (e) keep.email = e.value;
+    if (document.getElementById("supaFirst")) {
+      var f = readProfileFields("supa");
+      keep.first = f.first_name; keep.last = f.last_name;
+      keep.phone = f.phone; keep.gender = f.gender;
+    }
   }
   function go(signup) {
     if (signup && !canRegister()) { mode = "in"; render(); return; }
     saveKeep();
     var email = signup ? inviteLink.email : document.getElementById("supaEmail").value.trim();
     var pass = document.getElementById("supaPass").value;
-    var nameEl = document.getElementById("supaName");
-    var name = nameEl ? nameEl.value.trim() : "";
+    var profile = signup ? readProfileFields("supa") : null;
+    if (signup && (!profile.first_name || !profile.last_name || !profile.gender)) {
+      msg = t("fieldsRequired"); msgErr = true; render(); return;
+    }
+    if (signup && !WGProfile.validPhone(profile.phone)) {
+      msg = t("phoneInvalid"); msgErr = true; render(); return;
+    }
     if (signup && pass !== document.getElementById("supaPass2").value) {
       msg = t("mismatch"); msgErr = true; render(); return;
     }
     if (signup && (typeof WGPassword==="undefined" || !WGPassword.strong(pass))) {
       msg = t("pwWeak"); msgErr = true; render(); return;
     }
-    (signup ? WGSupa.signUp(email, pass, name, personalInviteLink(inviteLinkId)) : WGSupa.signIn(email, pass))
+    (signup ? WGSupa.signUp(email, pass, profile, personalInviteLink(inviteLinkId)) : WGSupa.signIn(email, pass))
       .then(function (data) {
         if (signup && !data.access_token) { msg = t("confirm"); msgErr = false; render(); return; }
-        return WGSupa.ensureProfile(name, lang()).catch(function () {}).then(function () { clearInviteParam(); location.reload(); });
+        return WGSupa.ensureProfile(profile, lang()).catch(function () {}).then(function () { clearInviteParam(); location.reload(); });
       })
       .catch(function (e) { msg = friendly(e); msgErr = true; render(); });
   }
@@ -907,7 +972,7 @@
   }
   function loadSpaces() {
     var u = WGSupa.user(); if (!u) { spaces = null; render(); return Promise.resolve(); }
-    return WGSupa.ensureProfile("", lang()).catch(function (e) {
+    return WGSupa.ensureProfile(null, lang()).catch(function (e) {
         if (e && e.sessionExpired) throw e;
       })
       .then(function () { return WGSupa.myProfile().then(function(profile){

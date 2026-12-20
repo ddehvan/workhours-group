@@ -83,8 +83,8 @@ ok(!css.includes(".orgTabs{position:sticky"), "no sticky top tab row");
 /* User section in bottom nav; top shows name only */
 has('["user",t("userTab")]', "user tab in bottom nav");
 has('userTab:"کاربر", editProfile:"ویرایش پروفایل"', "FA user/edit profile");
-has('id="profileName"', "edit display name field");
-has('WGSupa.updateProfile(name)', "profile saved to profiles");
+has('profileFieldsHtml("profile"', "edit profile fields");
+has('WGSupa.updateProfile(f)', "profile saved to profiles");
 ok((auth.match(/id="supaOut"/g)||[]).length===1, "sign out only in user section, no duplicate");
 has("headerUserName", "top corner shows small user name");
 has("headerUserEmail", "email under name in top corner");

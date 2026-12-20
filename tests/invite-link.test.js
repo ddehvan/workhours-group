@@ -35,7 +35,7 @@ ok(!auth.includes('link:WGSupa.redirectTo()||location.href'), "bare app link no 
 
 // client RPC + signup redirect keeps the personal link
 ok(client.includes('/rest/v1/rpc/invite_link_info'), "anon RPC called");
-ok(client.includes('signUp: function (email, password, displayName, redirect)'), "signup redirect param");
+ok(client.includes('signUp: function (email, password, profile, redirect)'), "signup redirect param");
 ok(auth.includes('personalInviteLink(inviteLinkId)'), "confirmation returns to personal link");
 
 // SQL: anon-safe, pending+unexpired only, idempotent, in the one file
@@ -51,9 +51,9 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v45"), "cache v45");
+ok(sw.includes("workhours-group-v46"), "cache v46");
 
-/* ورژن 2.6 regression: Davoud reopened the app and the create-account
+/* ورژن 2.4 regression: Davoud reopened the app and the create-account
    form was back for dehvan.davoud@gmail.com (account exists, Berre
    manager invitation accepted). The ?invite= param lingered in the
    tab URL through confirmation return / sign-in / sign-out. */

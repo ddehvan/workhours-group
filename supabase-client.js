@@ -121,11 +121,15 @@ var WGSupa = (function () {
       if (typeof location === "undefined" || !/^https?:$/.test(location.protocol)) return "";
       return location.origin + location.pathname;
     },
-    signUp: function (email, password, displayName, redirect) {
+    signUp: function (email, password, profile, redirect) {
       var to = redirect || api.redirectTo();
+      var p = (profile && typeof profile === "object") ? profile : {};
+      var data = { display_name: [p.first_name, p.last_name].filter(Boolean).join(" ") ||
+          (typeof profile === "string" ? profile : ""),
+        first_name: p.first_name || "", last_name: p.last_name || "",
+        phone: p.phone || "", gender: p.gender || "" };
       return req("POST", "/auth/v1/signup" + (to ? "?redirect_to=" + encodeURIComponent(to) : ""),
-        { email: email, password: password,
-          data: { display_name: displayName || "" } }, false).then(storeAuth);
+        { email: email, password: password, data: data }, false).then(storeAuth);
     },
     /* Confirmation links land back here with tokens (or an error) in the
        URL hash. Store the session, clean the hash, fetch the user.
@@ -180,12 +184,31 @@ var WGSupa = (function () {
     isSessionExpired: function (e) { return !!(e && (e.sessionExpired || isAuthExpired(e))); },
     me: function () { return req("GET", "/auth/v1/user"); },
     /* Create/refresh my profile + primary email row after sign-in. */
-    ensureProfile: function (displayName, language) {
+    ensureProfile: function (profile, language) {
       var u = api.user(); if (!u) return Promise.reject(new Error("not signed in"));
-      var row = { id: u.id, display_name: displayName || (u.user_metadata && u.user_metadata.display_name) || "",
+      var meta = u.user_metadata || {};
+      var p = (profile && typeof profile === "object") ? profile : {};
+      var row = { id: u.id,
+        display_name: [p.first_name, p.last_name].filter(Boolean).join(" ") ||
+          (typeof profile === "string" && profile) || meta.display_name || "",
         language: language || "en" };
-      return req("POST", "/rest/v1/profiles?on_conflict=id", row, true,
-        { "Prefer": "resolution=merge-duplicates,return=representation" })
+      /* ورژن 2.7 fields: from the registration form or auth metadata.
+         If the profile-fields.sql columns are not there yet, retry with
+         the base row so sign-in never breaks. */
+      var full = Object.assign({}, row, {
+        first_name: p.first_name || meta.first_name || "",
+        last_name: p.last_name || meta.last_name || "",
+        phone: p.phone || meta.phone || "",
+        gender: p.gender || meta.gender || "" });
+      var upsert = function (r) {
+        return req("POST", "/rest/v1/profiles?on_conflict=id", r, true,
+          { "Prefer": "resolution=merge-duplicates,return=representation" });
+      };
+      return upsert(full).catch(function (e) {
+        if (/first_name|last_name|phone|gender|column|schema cache/i.test(e.message || ""))
+          return upsert(row);
+        throw e;
+      })
         .then(function (rows) {
           return req("POST", "/rest/v1/user_emails?on_conflict=email",
             { user_id: u.id, email: u.email, is_primary: true,
@@ -194,12 +217,29 @@ var WGSupa = (function () {
             .then(function () { return rows && rows[0]; });
         });
     },
-    updateProfile: function (displayName) {
+    updateProfile: function (profile) {
       var u = api.user(); if (!u) return Promise.reject(new Error("not signed in"));
-      return req("PATCH", "/rest/v1/profiles?id=eq." + u.id,
-        { display_name: String(displayName || "").trim() }, true,
+      var p = (profile && typeof profile === "object") ? profile : {};
+      var row = { display_name: [p.first_name, p.last_name].filter(Boolean).join(" ") ||
+          (typeof profile === "string" ? profile.trim() : ""),
+        first_name: String(p.first_name || "").trim(),
+        last_name: String(p.last_name || "").trim(),
+        phone: String(p.phone || "").trim(),
+        gender: p.gender || "" };
+      return req("PATCH", "/rest/v1/profiles?id=eq." + u.id, row, true,
         { "Prefer": "return=representation" })
-        .then(function (rows) { return rows && rows[0]; });
+        .then(function (rows) { return rows && rows[0]; })
+        .catch(function (e) {
+          /* Columns missing: keep display_name saved, flag the one-time
+             supabase/profile-fields.sql step for a clear message. */
+          if (/first_name|last_name|phone|gender|column|schema cache/i.test(e.message || ""))
+            return req("PATCH", "/rest/v1/profiles?id=eq." + u.id,
+              { display_name: row.display_name }, true,
+              { "Prefer": "return=representation" })
+              .then(function () { var err = new Error("profile setup");
+                err.profileSetup = true; throw err; });
+          throw e;
+        });
     },
     myProfile: function () { var u = api.user(); if (!u) return Promise.resolve(null);
       return req("GET", "/rest/v1/profiles?id=eq." + u.id + "&select=*").then(function (r) { return r[0] || null; }); },
@@ -282,7 +322,12 @@ var WGSupa = (function () {
       /* Embedded profile/email join can fail on RLS/FK shape; never let
          that empty the list silently, fall back to plain memberships. */
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
-        "&select=*,profiles(display_name,user_emails(email,is_primary))&order=role")
+        "&select=*,profiles(display_name,first_name,last_name,user_emails(email,is_primary))&order=role")
+        .catch(function () {
+          /* Before profile-fields.sql the name columns do not exist yet. */
+          return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
+            "&select=*,profiles(display_name,user_emails(email,is_primary))&order=role");
+        })
         .catch(function () {
           return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
             "&select=*&order=role");
