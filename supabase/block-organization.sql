@@ -717,3 +717,30 @@ public.is_member(org_id)
 and public.my_role(org_id) = 'manager'
 );
 commit;
+
+-- Personal invitation link check (Prototype 1.7): registration is shown only
+-- to someone opening their own ?invite=<uuid> link. Anon-safe: returns the
+-- invited email/org/role only while that invitation is pending and unexpired.
+begin;
+create or replace function public.invite_link_info(p_invitation uuid)
+returns table (email text, org_name text, role text, status text)
+language sql
+security definer
+set search_path = public
+as $$
+  select
+    case when i.status = 'pending' and i.expires_at > now()
+         then i.email::text end,
+    case when i.status = 'pending' and i.expires_at > now()
+         then o.name end,
+    case when i.status = 'pending' and i.expires_at > now()
+         then i.role end,
+    case when i.status = 'pending' and i.expires_at <= now()
+         then 'expired' else i.status end
+  from public.invitations i
+  join public.organizations o on o.id = i.org_id
+  where i.id = p_invitation;
+$$;
+revoke all on function public.invite_link_info(uuid) from public;
+grant execute on function public.invite_link_info(uuid) to anon, authenticated;
+commit;

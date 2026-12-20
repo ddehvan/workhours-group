@@ -121,8 +121,8 @@ var WGSupa = (function () {
       if (typeof location === "undefined" || !/^https?:$/.test(location.protocol)) return "";
       return location.origin + location.pathname;
     },
-    signUp: function (email, password, displayName) {
-      var to = api.redirectTo();
+    signUp: function (email, password, displayName, redirect) {
+      var to = redirect || api.redirectTo();
       return req("POST", "/auth/v1/signup" + (to ? "?redirect_to=" + encodeURIComponent(to) : ""),
         { email: email, password: password,
           data: { display_name: displayName || "" } }, false).then(storeAuth);
@@ -154,6 +154,11 @@ var WGSupa = (function () {
         var s = session(); if (s) { s.user = u; saveSession(s); }
         return { signedIn: true, user: u };
       }).catch(function (e) { saveSession(null); return { error: e.message }; });
+    },
+    /* Anon-safe check of a personal invitation link (invite_link_info RPC):
+       returns invited email/org/role only while the invitation is pending. */
+    inviteLinkInfo: function (id) {
+      return req("POST", "/rest/v1/rpc/invite_link_info", { p_invitation: id }, false);
     },
     signIn: function (email, password) {
       return req("POST", "/auth/v1/token?grant_type=password",

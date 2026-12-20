@@ -7,15 +7,15 @@
   if (!host || typeof WGSupa === "undefined") return;
   var STR = {
     en: { welcome: "Welcome to Work Hours Group",
-      intro: "Clock in and out, record sales, and calculate pay for your team. Sign up with your email, or sign in if you already have an account.",
+      intro: "Clock in and out, record sales, and calculate pay for your team. Sign in with your email. New team members join with their personal invitation link.",
       chips: ["Clock in / out", "Sales & commission", "Flexible payroll", "Manager reports"],
-      signInTitle: "Sign in / Sign up", checking: "Checking server...",
+      signInTitle: "Sign in", checking: "Checking server...",
       connected: "Server connected.", sessionExpired: "Your session expired. Please sign in again.", tablesMissing: "Server reachable, but tables are not ready yet.",
       name: "Name", email: "Email", password: "Password", confirmPassword: "Confirm password", showPassword: "Show password", hidePassword: "Hide password", mismatch: "Passwords do not match.", signIn: "Sign in", signUp: "Create account",
       signOut: "Sign out", userTab:"User", editProfile:"Edit profile", displayName:"Display name", saveProfile:"Save profile", profileSaved:"Profile saved.", resend: "Resend confirmation email", resent: "Confirmation email sent again; tap its link, then sign in.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
       mySpaces: "My spaces", personal: "Personal space", searchOrg:"Search organizations by name", clearSearch:"Clear search", noOrgMatch:"No organization matches your search.", pinOrg:"Pin organization", unpinOrg:"Unpin organization", pinned:"Pinned", selectedOrg:"Selected organization", orgCount:"organizations", currentSpace:"Current space", chooseSpace:"Choose space", organizations:"Organizations", showCreateOrg:"＋ Create organization", hideCreateOrg:"Close create organization", allOrganizations:"All organizations",
       noOrgs: "You have no organization yet. Create your first organization below, or wait for an invitation from your manager.",
-      noOrgsUser: "You have no organization yet. When your manager invites you, it will appear here.", noOrgNotice:"You are not a member of any organization yet. Please wait for an invitation sent to this email: {email}. When it arrives, it will appear here under \"Invitations for me\".",
+      noOrgsUser: "You have no organization yet. When your manager invites you, it will appear here.", inviteLinkInvalid:"This invitation link is not valid anymore. Sign in if you already have an account, or ask for a new invitation.", inviteLinkFor:"You are invited to {org}. Create your account with this email:", inviteLinkSetup:"The invitation link check is not set up on the server yet. Please ask the person who invited you to finish the setup, then open this link again.", noOrgNotice:"You are not a member of any organization yet. Please wait for an invitation sent to this email: {email}. When it arrives, it will appear here under \"Invitations for me\".",
       createOrg: "Create organization", orgName: "Organization name", currency: "Currency",
       timezone: "Timezone", managerEmail: "Manager invite email (optional)", create: "Create",
       created: "Organization created.", role: "Role",
@@ -30,7 +30,7 @@
       signOut: "خروج", userTab:"کاربر", editProfile:"ویرایش پروفایل", displayName:"نام نمایشی", saveProfile:"ذخیره پروفایل", profileSaved:"پروفایل ذخیره شد.", resend: "ارسال دوباره ایمیل تأیید", resent: "ایمیل تأیید دوباره فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
       mySpaces: "فضاهای من", personal: "فضای شخصی", searchOrg:"جستجوی مجموعه با نام", clearSearch:"پاک کردن جستجو", noOrgMatch:"مجموعه‌ای با این جستجو پیدا نشد.", pinOrg:"سنجاق کردن مجموعه", unpinOrg:"برداشتن سنجاق مجموعه", pinned:"سنجاق‌شده", selectedOrg:"مجموعه‌ی انتخاب‌شده", orgCount:"مجموعه", currentSpace:"فضای فعلی", chooseSpace:"انتخاب فضا", organizations:"مجموعه‌ها", showCreateOrg:"＋ ساخت مجموعه", hideCreateOrg:"بستن ساخت مجموعه", allOrganizations:"همه مجموعه‌ها",
       noOrgs: "هنوز مجموعه‌ای ندارید. اولین مجموعه‌ی خود را پایین بسازید، یا منتظر دعوت مدیرتان بمانید.",
-      noOrgsUser: "هنوز مجموعه‌ای ندارید. وقتی مدیرتان دعوت کند، اینجا دیده می‌شود.", noOrgNotice:"هنوز عضو هیچ مجموعه‌ای نیستید. منتظر دعوتی بمانید که به این ایمیل فرستاده می‌شود: {email}. وقتی دعوت برسد، اینجا در بخش «دعوت‌های من» دیده می‌شود.",
+      noOrgsUser: "هنوز مجموعه‌ای ندارید. وقتی مدیرتان دعوت کند، اینجا دیده می‌شود.", inviteLinkInvalid:"این لینک دعوت دیگر معتبر نیست. اگر حساب دارید وارد شوید، یا دعوت تازه بخواهید.", inviteLinkFor:"شما به {org} دعوت شده‌اید. حساب خود را با این ایمیل بسازید:", inviteLinkSetup:"بررسی لینک دعوت هنوز روی سرور راه‌اندازی نشده است. از کسی که شما را دعوت کرده بخواهید راه‌اندازی را تمام کند، بعد این لینک را دوباره باز کنید.", noOrgNotice:"هنوز عضو هیچ مجموعه‌ای نیستید. منتظر دعوتی بمانید که به این ایمیل فرستاده می‌شود: {email}. وقتی دعوت برسد، اینجا در بخش «دعوت‌های من» دیده می‌شود.",
       createOrg: "ساخت مجموعه", orgName: "نام مجموعه", currency: "ارز",
       timezone: "منطقه‌ی زمانی", managerEmail: "ایمیل دعوت مدیر (اختیاری)", create: "بساز",
       created: "مجموعه ساخته شد.", role: "نقش",
@@ -45,7 +45,7 @@
       signOut: "Çıkış yap", userTab:"Kullanıcı", editProfile:"Profili düzenle", displayName:"Görünen ad", saveProfile:"Profili kaydet", profileSaved:"Profil kaydedildi.", resend: "Onay e-postasını yeniden gönder", resent: "Onay e-postası yeniden gönderildi; bağlantıya dokunup giriş yapın.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
       mySpaces: "Alanlarım", personal: "Kişisel alan", searchOrg:"Kuruluşları ada göre ara", clearSearch:"Aramayı temizle", noOrgMatch:"Aramanızla eşleşen kuruluş yok.", pinOrg:"Kuruluşu sabitle", unpinOrg:"Sabitlemeyi kaldır", pinned:"Sabitlendi", selectedOrg:"Seçili kuruluş", orgCount:"kuruluş", currentSpace:"Geçerli alan", chooseSpace:"Alan seç", organizations:"Kuruluşlar", showCreateOrg:"＋ Kuruluş oluştur", hideCreateOrg:"Kuruluş oluşturmayı kapat", allOrganizations:"Tüm kuruluşlar",
       noOrgs: "Henüz kuruluşunuz yok. İlk kuruluşunuzu aşağıda oluşturun veya yöneticinizin davetini bekleyin.",
-      noOrgsUser: "Henüz kuruluşunuz yok. Yöneticiniz davet edince burada görünür.", noOrgNotice:"Henüz hiçbir kuruluşun üyesi değilsiniz. Bu e-postaya gönderilecek daveti bekleyin: {email}. Davet geldiğinde burada \"Bana gelen davetler\" bölümünde görünür.",
+      noOrgsUser: "Henüz kuruluşunuz yok. Yöneticiniz davet edince burada görünür.", inviteLinkInvalid:"Bu davet bağlantısı artık geçerli değil. Hesabınız varsa giriş yapın veya yeni davet isteyin.", inviteLinkFor:"{org} davetlisiniz. Hesabınızı bu e-posta ile oluşturun:", inviteLinkSetup:"Davet bağlantısı denetimi sunucuda henüz kurulmadı. Sizi davet eden kişiden kurulumu bitirmesini isteyin, sonra bu bağlantıyı tekrar açın.", noOrgNotice:"Henüz hiçbir kuruluşun üyesi değilsiniz. Bu e-postaya gönderilecek daveti bekleyin: {email}. Davet geldiğinde burada \"Bana gelen davetler\" bölümünde görünür.",
       createOrg: "Kuruluş oluştur", orgName: "Kuruluş adı", currency: "Para birimi",
       timezone: "Saat dilimi", managerEmail: "Yönetici davet e-postası (isteğe bağlı)", create: "Oluştur",
       created: "Kuruluş oluşturuldu.", role: "Rol",
@@ -55,17 +55,17 @@
 
   /* Department strings for the other 11 app languages (EN/FA/TR live in STR). */
   var DEPT_STR = {
-    fr:{noOrgNotice:"Vous n’êtes encore membre d’aucune organisation. Veuillez attendre une invitation envoyée à ce courriel : {email}. Lorsqu’elle arrivera, elle apparaîtra ici sous « Invitations pour moi ».",userTab:"Utilisateur",editProfile:"Modifier le profil",displayName:"Nom affiché",saveProfile:"Enregistrer le profil",profileSaved:"Profil enregistré.",signOut:"Se déconnecter",invites:"Invitations",settings:"Paramètres",branches:"Départements",branch:"Magasin",storage:"Entrepôt",otherType:"Autre type",customType:"Nom du type personnalisé",customTypeRequired:"Entrez le nom du type personnalisé.",addBranch:"Ajouter un département",saveBranch:"Enregistrer le département",updateBranch:"Mettre à jour le département",noBranches:"Aucun département pour le moment. Ajoutez le premier ci-dessous.",inviteBranch:"Portée du département (facultatif)",allBranches:"Tous les départements"},
-    az:{noOrgNotice:"Hələ heç bir təşkilatın üzvü deyilsiniz. Bu e-poçta göndəriləcək dəvəti gözləyin: {email}. Dəvət gələndə burada «Mənə gələn dəvətlər» bölməsində görünəcək.",userTab:"İstifadəçi",editProfile:"Profili redaktə et",displayName:"Göstərilən ad",saveProfile:"Profili yadda saxla",profileSaved:"Profil yadda saxlanıldı.",signOut:"Çıxış",invites:"Dəvətlər",settings:"Parametrlər",branches:"Bölmələr",branch:"Mağaza",storage:"Anbar",otherType:"Digər növ",customType:"Xüsusi növ adı",customTypeRequired:"Xüsusi növ adını daxil edin.",addBranch:"Bölmə əlavə et",saveBranch:"Bölməni yadda saxla",updateBranch:"Bölməni yenilə",noBranches:"Hələ bölmə yoxdur. Birinci bölməni aşağıdan əlavə edin.",inviteBranch:"Bölmə əhatəsi (istəyə bağlı)",allBranches:"Bütün bölmələr"},
-    es:{noOrgNotice:"Aún no es miembro de ninguna organización. Espere una invitación enviada a este correo: {email}. Cuando llegue, aparecerá aquí en «Invitaciones para mí».",userTab:"Usuario",editProfile:"Editar perfil",displayName:"Nombre para mostrar",saveProfile:"Guardar perfil",profileSaved:"Perfil guardado.",signOut:"Cerrar sesión",invites:"Invitaciones",settings:"Configuración",branches:"Departamentos",branch:"Tienda",storage:"Almacén",otherType:"Otro tipo",customType:"Nombre del tipo personalizado",customTypeRequired:"Ingrese el nombre del tipo personalizado.",addBranch:"Agregar departamento",saveBranch:"Guardar departamento",updateBranch:"Actualizar departamento",noBranches:"Aún no hay departamentos. Agregue el primero abajo.",inviteBranch:"Alcance del departamento (opcional)",allBranches:"Todos los departamentos"},
-    ru:{noOrgNotice:"Вы пока не состоите ни в одной организации. Дождитесь приглашения на этот адрес: {email}. Когда оно придёт, оно появится здесь в разделе «Приглашения для меня».",userTab:"Пользователь",editProfile:"Редактировать профиль",displayName:"Отображаемое имя",saveProfile:"Сохранить профиль",profileSaved:"Профиль сохранён.",signOut:"Выйти",invites:"Приглашения",settings:"Настройки",branches:"Отделы",branch:"Магазин",storage:"Склад",otherType:"Другой тип",customType:"Название своего типа",customTypeRequired:"Введите название своего типа.",addBranch:"Добавить отдел",saveBranch:"Сохранить отдел",updateBranch:"Обновить отдел",noBranches:"Отделов пока нет. Добавьте первый отдел ниже.",inviteBranch:"Отдел (необязательно)",allBranches:"Все отделы"},
-    ar:{noOrgNotice:"لست عضواً في أي منظمة بعد. يُرجى انتظار دعوة تُرسل إلى هذا البريد: {email}. عند وصولها ستظهر هنا في قسم «الدعوات الموجّهة إليّ».",userTab:"المستخدم",editProfile:"تعديل الملف الشخصي",displayName:"الاسم المعروض",saveProfile:"حفظ الملف الشخصي",profileSaved:"تم حفظ الملف الشخصي.",signOut:"تسجيل الخروج",invites:"الدعوات",settings:"الإعدادات",branches:"الأقسام",branch:"متجر",storage:"مستودع",otherType:"نوع آخر",customType:"اسم النوع المخصص",customTypeRequired:"أدخل اسم النوع المخصص.",addBranch:"إضافة قسم",saveBranch:"حفظ القسم",updateBranch:"تحديث القسم",noBranches:"لا توجد أقسام بعد. أضف القسم الأول أدناه.",inviteBranch:"نطاق القسم (اختياري)",allBranches:"جميع الأقسام"},
-    pa:{noOrgNotice:"ਤੁਸੀਂ ਅਜੇ ਕਿਸੇ ਸੰਸਥਾ ਦੇ ਮੈਂਬਰ ਨਹੀਂ ਹੋ। ਇਸ ਈਮੇਲ ’ਤੇ ਭੇਜੇ ਜਾਣ ਵਾਲੇ ਸੱਦੇ ਦੀ ਉਡੀਕ ਕਰੋ: {email}। ਜਦੋਂ ਸੱਦਾ ਆਵੇਗਾ, ਇਹ ਇੱਥੇ «ਮੇਰੇ ਲਈ ਸੱਦੇ» ਵਿੱਚ ਦਿਖੇਗਾ।",userTab:"ਉਪਭੋਗਤਾ",editProfile:"ਪ੍ਰੋਫ਼ਾਈਲ ਸੋਧੋ",displayName:"ਦਿਖਾਇਆ ਜਾਣ ਵਾਲਾ ਨਾਮ",saveProfile:"ਪ੍ਰੋਫ਼ਾਈਲ ਸੰਭਾਲੋ",profileSaved:"ਪ੍ਰੋਫ਼ਾਈਲ ਸੰਭਾਲੀ ਗਈ।",signOut:"ਸਾਈਨ ਆਉਟ",invites:"ਸੱਦੇ",settings:"ਸੈਟਿੰਗਾਂ",branches:"ਵਿਭਾਗ",branch:"ਦੁਕਾਨ",storage:"ਗੋਦਾਮ",otherType:"ਹੋਰ ਕਿਸਮ",customType:"ਕਸਟਮ ਕਿਸਮ ਦਾ ਨਾਮ",customTypeRequired:"ਕਸਟਮ ਕਿਸਮ ਦਾ ਨਾਮ ਦਰਜ ਕਰੋ।",addBranch:"ਵਿਭਾਗ ਸ਼ਾਮਲ ਕਰੋ",saveBranch:"ਵਿਭਾਗ ਸੰਭਾਲੋ",updateBranch:"ਵਿਭਾਗ ਅਪਡੇਟ ਕਰੋ",noBranches:"ਅਜੇ ਕੋਈ ਵਿਭਾਗ ਨਹੀਂ। ਪਹਿਲਾ ਵਿਭਾਗ ਹੇਠਾਂ ਸ਼ਾਮਲ ਕਰੋ।",inviteBranch:"ਵਿਭਾਗ ਦਾ ਦਾਇਰਾ (ਵਿਕਲਪਿਕ)",allBranches:"ਸਾਰੇ ਵਿਭਾਗ"},
-    hi:{noOrgNotice:"आप अभी किसी संगठन के सदस्य नहीं हैं। इस ईमेल पर भेजे जाने वाले निमंत्रण की प्रतीक्षा करें: {email}। जब निमंत्रण आएगा, तो वह यहाँ «मेरे लिए निमंत्रण» में दिखेगा।",userTab:"उपयोगकर्ता",editProfile:"प्रोफ़ाइल संपादित करें",displayName:"प्रदर्शित नाम",saveProfile:"प्रोफ़ाइल सहेजें",profileSaved:"प्रोफ़ाइल सहेजी गई।",signOut:"साइन आउट",invites:"निमंत्रण",settings:"सेटिंग्स",branches:"विभाग",branch:"दुकान",storage:"गोदाम",otherType:"अन्य प्रकार",customType:"कस्टम प्रकार का नाम",customTypeRequired:"कस्टम प्रकार का नाम दर्ज करें।",addBranch:"विभाग जोड़ें",saveBranch:"विभाग सहेजें",updateBranch:"विभाग अपडेट करें",noBranches:"अभी कोई विभाग नहीं है। पहला विभाग नीचे जोड़ें।",inviteBranch:"विभाग का दायरा (वैकल्पिक)",allBranches:"सभी विभाग"},
-    zh:{noOrgNotice:"您尚不是任何组织的成员。请等待发送到此邮箱的邀请：{email}。邀请到达后，会显示在这里的「给我的邀请」中。",userTab:"用户",editProfile:"编辑个人资料",displayName:"显示名称",saveProfile:"保存个人资料",profileSaved:"个人资料已保存。",signOut:"退出登录",invites:"邀请",settings:"设置",branches:"部门",branch:"商店",storage:"仓库",otherType:"其他类型",customType:"自定义类型名称",customTypeRequired:"请输入自定义类型名称。",addBranch:"添加部门",saveBranch:"保存部门",updateBranch:"更新部门",noBranches:"尚无部门。请在下方添加第一个部门。",inviteBranch:"部门范围（可选）",allBranches:"所有部门"},
-    it:{noOrgNotice:"Non sei ancora membro di nessuna organizzazione. Attendi un invito inviato a questa e-mail: {email}. Quando arriverà, apparirà qui in «Inviti per me».",userTab:"Utente",editProfile:"Modifica profilo",displayName:"Nome visualizzato",saveProfile:"Salva profilo",profileSaved:"Profilo salvato.",signOut:"Esci",invites:"Inviti",settings:"Impostazioni",branches:"Reparti",branch:"Negozio",storage:"Magazzino",otherType:"Altro tipo",customType:"Nome del tipo personalizzato",customTypeRequired:"Inserisci il nome del tipo personalizzato.",addBranch:"Aggiungi reparto",saveBranch:"Salva reparto",updateBranch:"Aggiorna reparto",noBranches:"Nessun reparto ancora. Aggiungi il primo reparto qui sotto.",inviteBranch:"Ambito reparto (facoltativo)",allBranches:"Tutti i reparti"},
-    tl:{noOrgNotice:"Hindi ka pa miyembro ng anumang organisasyon. Mangyaring hintayin ang imbitasyong ipapadala sa email na ito: {email}. Kapag dumating ito, lalabas ito rito sa «Mga imbitasyon para sa akin».",userTab:"User",editProfile:"I-edit ang profile",displayName:"Display name",saveProfile:"I-save ang profile",profileSaved:"Na-save ang profile.",signOut:"Mag-sign out",invites:"Mga imbitasyon",settings:"Mga setting",branches:"Mga departamento",branch:"Tindahan",storage:"Bodega",otherType:"Ibang uri",customType:"Pangalan ng custom na uri",customTypeRequired:"Ilagay ang pangalan ng custom na uri.",addBranch:"Magdagdag ng departamento",saveBranch:"I-save ang departamento",updateBranch:"I-update ang departamento",noBranches:"Wala pang departamento. Idagdag ang una sa ibaba.",inviteBranch:"Saklaw ng departamento (opsyonal)",allBranches:"Lahat ng departamento"},
-    uk:{noOrgNotice:"Ви ще не є учасником жодної організації. Дочекайтеся запрошення на цю адресу: {email}. Коли воно надійде, воно з’явиться тут у розділі «Запрошення для мене».",userTab:"Користувач",editProfile:"Редагувати профіль",displayName:"Ім’я для показу",saveProfile:"Зберегти профіль",profileSaved:"Профіль збережено.",signOut:"Вийти",invites:"Запрошення",settings:"Налаштування",branches:"Відділи",branch:"Магазин",storage:"Склад",otherType:"Інший тип",customType:"Назва власного типу",customTypeRequired:"Введіть назву власного типу.",addBranch:"Додати відділ",saveBranch:"Зберегти відділ",updateBranch:"Оновити відділ",noBranches:"Відділів ще немає. Додайте перший відділ нижче.",inviteBranch:"Відділ (необов’язково)",allBranches:"Усі відділи"}
+    fr:{inviteLinkInvalid:"Ce lien d’invitation n’est plus valable. Connectez-vous si vous avez déjà un compte ou demandez une nouvelle invitation.", inviteLinkFor:"Vous êtes invité à {org}. Créez votre compte avec cet e-mail :", inviteLinkSetup:"La vérification du lien d’invitation n’est pas encore configurée sur le serveur. Demandez à la personne qui vous a invité de terminer la configuration, puis rouvrez ce lien.", noOrgNotice:"Vous n’êtes encore membre d’aucune organisation. Veuillez attendre une invitation envoyée à ce courriel : {email}. Lorsqu’elle arrivera, elle apparaîtra ici sous « Invitations pour moi ».",userTab:"Utilisateur",editProfile:"Modifier le profil",displayName:"Nom affiché",saveProfile:"Enregistrer le profil",profileSaved:"Profil enregistré.",signOut:"Se déconnecter",invites:"Invitations",settings:"Paramètres",branches:"Départements",branch:"Magasin",storage:"Entrepôt",otherType:"Autre type",customType:"Nom du type personnalisé",customTypeRequired:"Entrez le nom du type personnalisé.",addBranch:"Ajouter un département",saveBranch:"Enregistrer le département",updateBranch:"Mettre à jour le département",noBranches:"Aucun département pour le moment. Ajoutez le premier ci-dessous.",inviteBranch:"Portée du département (facultatif)",allBranches:"Tous les départements"},
+    az:{inviteLinkInvalid:"Bu dəvət linki artıq keçərli deyil. Hesabınız varsa daxil olun və ya yeni dəvət istəyin.", inviteLinkFor:"{org} dəvətlisiniz. Hesabınızı bu e-poçtla yaradın:", inviteLinkSetup:"Dəvət linki yoxlaması serverdə hələ qurulmayıb. Sizi dəvət edən şəxsdən qurulumu bitirməsini istəyin, sonra bu linki yenidən açın.", noOrgNotice:"Hələ heç bir təşkilatın üzvü deyilsiniz. Bu e-poçta göndəriləcək dəvəti gözləyin: {email}. Dəvət gələndə burada «Mənə gələn dəvətlər» bölməsində görünəcək.",userTab:"İstifadəçi",editProfile:"Profili redaktə et",displayName:"Göstərilən ad",saveProfile:"Profili yadda saxla",profileSaved:"Profil yadda saxlanıldı.",signOut:"Çıxış",invites:"Dəvətlər",settings:"Parametrlər",branches:"Bölmələr",branch:"Mağaza",storage:"Anbar",otherType:"Digər növ",customType:"Xüsusi növ adı",customTypeRequired:"Xüsusi növ adını daxil edin.",addBranch:"Bölmə əlavə et",saveBranch:"Bölməni yadda saxla",updateBranch:"Bölməni yenilə",noBranches:"Hələ bölmə yoxdur. Birinci bölməni aşağıdan əlavə edin.",inviteBranch:"Bölmə əhatəsi (istəyə bağlı)",allBranches:"Bütün bölmələr"},
+    es:{inviteLinkInvalid:"Este enlace de invitación ya no es válido. Inicia sesión si ya tienes una cuenta o pide una nueva invitación.", inviteLinkFor:"Estás invitado a {org}. Crea tu cuenta con este correo:", inviteLinkSetup:"La comprobación del enlace de invitación aún no está configurada en el servidor. Pide a quien te invitó que termine la configuración y vuelve a abrir este enlace.", noOrgNotice:"Aún no es miembro de ninguna organización. Espere una invitación enviada a este correo: {email}. Cuando llegue, aparecerá aquí en «Invitaciones para mí».",userTab:"Usuario",editProfile:"Editar perfil",displayName:"Nombre para mostrar",saveProfile:"Guardar perfil",profileSaved:"Perfil guardado.",signOut:"Cerrar sesión",invites:"Invitaciones",settings:"Configuración",branches:"Departamentos",branch:"Tienda",storage:"Almacén",otherType:"Otro tipo",customType:"Nombre del tipo personalizado",customTypeRequired:"Ingrese el nombre del tipo personalizado.",addBranch:"Agregar departamento",saveBranch:"Guardar departamento",updateBranch:"Actualizar departamento",noBranches:"Aún no hay departamentos. Agregue el primero abajo.",inviteBranch:"Alcance del departamento (opcional)",allBranches:"Todos los departamentos"},
+    ru:{inviteLinkInvalid:"Эта ссылка-приглашение больше не действительна. Войдите, если у вас уже есть аккаунт, или попросите новое приглашение.", inviteLinkFor:"Вы приглашены в {org}. Создайте аккаунт с этой почтой:", inviteLinkSetup:"Проверка ссылки-приглашения ещё не настроена на сервере. Попросите пригласившего завершить настройку и откройте ссылку снова.", noOrgNotice:"Вы пока не состоите ни в одной организации. Дождитесь приглашения на этот адрес: {email}. Когда оно придёт, оно появится здесь в разделе «Приглашения для меня».",userTab:"Пользователь",editProfile:"Редактировать профиль",displayName:"Отображаемое имя",saveProfile:"Сохранить профиль",profileSaved:"Профиль сохранён.",signOut:"Выйти",invites:"Приглашения",settings:"Настройки",branches:"Отделы",branch:"Магазин",storage:"Склад",otherType:"Другой тип",customType:"Название своего типа",customTypeRequired:"Введите название своего типа.",addBranch:"Добавить отдел",saveBranch:"Сохранить отдел",updateBranch:"Обновить отдел",noBranches:"Отделов пока нет. Добавьте первый отдел ниже.",inviteBranch:"Отдел (необязательно)",allBranches:"Все отделы"},
+    ar:{inviteLinkInvalid:"رابط الدعوة هذا لم يعد صالحا. سجل الدخول إذا كان لديك حساب أو اطلب دعوة جديدة.", inviteLinkFor:"أنت مدعو إلى {org}. أنشئ حسابك بهذا البريد:", inviteLinkSetup:"فحص رابط الدعوة غير معد بعد على الخادم. اطلب ممن دعاك إكمال الإعداد ثم افتح هذا الرابط مجددا.", noOrgNotice:"لست عضواً في أي منظمة بعد. يُرجى انتظار دعوة تُرسل إلى هذا البريد: {email}. عند وصولها ستظهر هنا في قسم «الدعوات الموجّهة إليّ».",userTab:"المستخدم",editProfile:"تعديل الملف الشخصي",displayName:"الاسم المعروض",saveProfile:"حفظ الملف الشخصي",profileSaved:"تم حفظ الملف الشخصي.",signOut:"تسجيل الخروج",invites:"الدعوات",settings:"الإعدادات",branches:"الأقسام",branch:"متجر",storage:"مستودع",otherType:"نوع آخر",customType:"اسم النوع المخصص",customTypeRequired:"أدخل اسم النوع المخصص.",addBranch:"إضافة قسم",saveBranch:"حفظ القسم",updateBranch:"تحديث القسم",noBranches:"لا توجد أقسام بعد. أضف القسم الأول أدناه.",inviteBranch:"نطاق القسم (اختياري)",allBranches:"جميع الأقسام"},
+    pa:{inviteLinkInvalid:"ਇਹ ਸੱਦਾ ਲਿੰਕ ਹੁਣ ਠੀਕ ਨਹੀਂ ਹੈ। ਜੇ ਖਾਤਾ ਹੈ ਤਾਂ ਲਾਗਇਨ ਕਰੋ ਜਾਂ ਨਵਾਂ ਸੱਦਾ ਮੰਗੋ।", inviteLinkFor:"ਤੁਹਾਨੂੰ {org} ਵਿੱਚ ਸੱਦਿਆ ਗਿਆ ਹੈ। ਇਸ ਈਮੇਲ ਨਾਲ ਖਾਤਾ ਬਣਾਓ:", inviteLinkSetup:"ਸੱਦਾ ਲਿੰਕ ਜਾਂਚ ਅਜੇ ਸਰਵਰ ਉੱਤੇ ਨਹੀਂ ਲੱਗੀ। ਸੱਦਣ ਵਾਲੇ ਨੂੰ ਸੈੱਟਅੱਪ ਪੂਰਾ ਕਰਨ ਲਈ ਕਹੋ, ਫਿਰ ਲਿੰਕ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।", noOrgNotice:"ਤੁਸੀਂ ਅਜੇ ਕਿਸੇ ਸੰਸਥਾ ਦੇ ਮੈਂਬਰ ਨਹੀਂ ਹੋ। ਇਸ ਈਮੇਲ ’ਤੇ ਭੇਜੇ ਜਾਣ ਵਾਲੇ ਸੱਦੇ ਦੀ ਉਡੀਕ ਕਰੋ: {email}। ਜਦੋਂ ਸੱਦਾ ਆਵੇਗਾ, ਇਹ ਇੱਥੇ «ਮੇਰੇ ਲਈ ਸੱਦੇ» ਵਿੱਚ ਦਿਖੇਗਾ।",userTab:"ਉਪਭੋਗਤਾ",editProfile:"ਪ੍ਰੋਫ਼ਾਈਲ ਸੋਧੋ",displayName:"ਦਿਖਾਇਆ ਜਾਣ ਵਾਲਾ ਨਾਮ",saveProfile:"ਪ੍ਰੋਫ਼ਾਈਲ ਸੰਭਾਲੋ",profileSaved:"ਪ੍ਰੋਫ਼ਾਈਲ ਸੰਭਾਲੀ ਗਈ।",signOut:"ਸਾਈਨ ਆਉਟ",invites:"ਸੱਦੇ",settings:"ਸੈਟਿੰਗਾਂ",branches:"ਵਿਭਾਗ",branch:"ਦੁਕਾਨ",storage:"ਗੋਦਾਮ",otherType:"ਹੋਰ ਕਿਸਮ",customType:"ਕਸਟਮ ਕਿਸਮ ਦਾ ਨਾਮ",customTypeRequired:"ਕਸਟਮ ਕਿਸਮ ਦਾ ਨਾਮ ਦਰਜ ਕਰੋ।",addBranch:"ਵਿਭਾਗ ਸ਼ਾਮਲ ਕਰੋ",saveBranch:"ਵਿਭਾਗ ਸੰਭਾਲੋ",updateBranch:"ਵਿਭਾਗ ਅਪਡੇਟ ਕਰੋ",noBranches:"ਅਜੇ ਕੋਈ ਵਿਭਾਗ ਨਹੀਂ। ਪਹਿਲਾ ਵਿਭਾਗ ਹੇਠਾਂ ਸ਼ਾਮਲ ਕਰੋ।",inviteBranch:"ਵਿਭਾਗ ਦਾ ਦਾਇਰਾ (ਵਿਕਲਪਿਕ)",allBranches:"ਸਾਰੇ ਵਿਭਾਗ"},
+    hi:{inviteLinkInvalid:"यह निमंत्रण लिंक अब मान्य नहीं है। खाता है तो लॉगिन करें या नया निमंत्रण मांगें।", inviteLinkFor:"आपको {org} में आमंत्रित किया गया है। इस ईमेल से खाता बनाएं:", inviteLinkSetup:"निमंत्रण लिंक जांच अभी सर्वर पर तैयार नहीं है। आमंत्रित करने वाले से सेटअप पूरा करने को कहें, फिर लिंक फिर खोलें।", noOrgNotice:"आप अभी किसी संगठन के सदस्य नहीं हैं। इस ईमेल पर भेजे जाने वाले निमंत्रण की प्रतीक्षा करें: {email}। जब निमंत्रण आएगा, तो वह यहाँ «मेरे लिए निमंत्रण» में दिखेगा।",userTab:"उपयोगकर्ता",editProfile:"प्रोफ़ाइल संपादित करें",displayName:"प्रदर्शित नाम",saveProfile:"प्रोफ़ाइल सहेजें",profileSaved:"प्रोफ़ाइल सहेजी गई।",signOut:"साइन आउट",invites:"निमंत्रण",settings:"सेटिंग्स",branches:"विभाग",branch:"दुकान",storage:"गोदाम",otherType:"अन्य प्रकार",customType:"कस्टम प्रकार का नाम",customTypeRequired:"कस्टम प्रकार का नाम दर्ज करें।",addBranch:"विभाग जोड़ें",saveBranch:"विभाग सहेजें",updateBranch:"विभाग अपडेट करें",noBranches:"अभी कोई विभाग नहीं है। पहला विभाग नीचे जोड़ें।",inviteBranch:"विभाग का दायरा (वैकल्पिक)",allBranches:"सभी विभाग"},
+    zh:{inviteLinkInvalid:"此邀请链接已失效。如已有帐户请登录，或索取新邀请。", inviteLinkFor:"您被邀请加入 {org}。请用此邮箱创建帐户：", inviteLinkSetup:"服务器尚未设置邀请链接验证。请让邀请您的人完成设置，然后重新打开此链接。", noOrgNotice:"您尚不是任何组织的成员。请等待发送到此邮箱的邀请：{email}。邀请到达后，会显示在这里的「给我的邀请」中。",userTab:"用户",editProfile:"编辑个人资料",displayName:"显示名称",saveProfile:"保存个人资料",profileSaved:"个人资料已保存。",signOut:"退出登录",invites:"邀请",settings:"设置",branches:"部门",branch:"商店",storage:"仓库",otherType:"其他类型",customType:"自定义类型名称",customTypeRequired:"请输入自定义类型名称。",addBranch:"添加部门",saveBranch:"保存部门",updateBranch:"更新部门",noBranches:"尚无部门。请在下方添加第一个部门。",inviteBranch:"部门范围（可选）",allBranches:"所有部门"},
+    it:{inviteLinkInvalid:"Questo link di invito non è più valido. Accedi se hai già un account o chiedi un nuovo invito.", inviteLinkFor:"Sei invitato a {org}. Crea il tuo account con questa e-mail:", inviteLinkSetup:"Il controllo del link di invito non è ancora configurato sul server. Chiedi a chi ti ha invitato di completare la configurazione e riapri il link.", noOrgNotice:"Non sei ancora membro di nessuna organizzazione. Attendi un invito inviato a questa e-mail: {email}. Quando arriverà, apparirà qui in «Inviti per me».",userTab:"Utente",editProfile:"Modifica profilo",displayName:"Nome visualizzato",saveProfile:"Salva profilo",profileSaved:"Profilo salvato.",signOut:"Esci",invites:"Inviti",settings:"Impostazioni",branches:"Reparti",branch:"Negozio",storage:"Magazzino",otherType:"Altro tipo",customType:"Nome del tipo personalizzato",customTypeRequired:"Inserisci il nome del tipo personalizzato.",addBranch:"Aggiungi reparto",saveBranch:"Salva reparto",updateBranch:"Aggiorna reparto",noBranches:"Nessun reparto ancora. Aggiungi il primo reparto qui sotto.",inviteBranch:"Ambito reparto (facoltativo)",allBranches:"Tutti i reparti"},
+    tl:{inviteLinkInvalid:"Hindi na balido ang link ng imbitasyong ito. Mag-sign in kung may account ka na, o humingi ng bagong imbitasyon.", inviteLinkFor:"Inimbitahan ka sa {org}. Gawin ang account mo gamit ang email na ito:", inviteLinkSetup:"Hindi pa naka-setup sa server ang pagsuri ng link ng imbitasyon. Pakisabi sa nag-imbita na tapusin ang setup, tapos buksan ulit ang link.", noOrgNotice:"Hindi ka pa miyembro ng anumang organisasyon. Mangyaring hintayin ang imbitasyong ipapadala sa email na ito: {email}. Kapag dumating ito, lalabas ito rito sa «Mga imbitasyon para sa akin».",userTab:"User",editProfile:"I-edit ang profile",displayName:"Display name",saveProfile:"I-save ang profile",profileSaved:"Na-save ang profile.",signOut:"Mag-sign out",invites:"Mga imbitasyon",settings:"Mga setting",branches:"Mga departamento",branch:"Tindahan",storage:"Bodega",otherType:"Ibang uri",customType:"Pangalan ng custom na uri",customTypeRequired:"Ilagay ang pangalan ng custom na uri.",addBranch:"Magdagdag ng departamento",saveBranch:"I-save ang departamento",updateBranch:"I-update ang departamento",noBranches:"Wala pang departamento. Idagdag ang una sa ibaba.",inviteBranch:"Saklaw ng departamento (opsyonal)",allBranches:"Lahat ng departamento"},
+    uk:{inviteLinkInvalid:"Це посилання-запрошення більше не дійсне. Увійдіть, якщо вже маєте акаунт, або попросіть нове запрошення.", inviteLinkFor:"Вас запрошено до {org}. Створіть акаунт із цією поштою:", inviteLinkSetup:"Перевірку посилання-запрошення ще не налаштовано на сервері. Попросіть того, хто запросив, завершити налаштування і відкрийте посилання знову.", noOrgNotice:"Ви ще не є учасником жодної організації. Дочекайтеся запрошення на цю адресу: {email}. Коли воно надійде, воно з’явиться тут у розділі «Запрошення для мене».",userTab:"Користувач",editProfile:"Редагувати профіль",displayName:"Ім’я для показу",saveProfile:"Зберегти профіль",profileSaved:"Профіль збережено.",signOut:"Вийти",invites:"Запрошення",settings:"Налаштування",branches:"Відділи",branch:"Магазин",storage:"Склад",otherType:"Інший тип",customType:"Назва власного типу",customTypeRequired:"Введіть назву власного типу.",addBranch:"Додати відділ",saveBranch:"Зберегти відділ",updateBranch:"Оновити відділ",noBranches:"Відділів ще немає. Додайте перший відділ нижче.",inviteBranch:"Відділ (необов’язково)",allBranches:"Усі відділи"}
   };
   function lang() { return document.documentElement.lang || "en"; }
   function t(k) { return (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || STR.en[k] || k; }
@@ -94,7 +94,16 @@
     try { localStorage.setItem("wg-pinned-orgs", JSON.stringify(pinnedOrgIds));
       localStorage.setItem("wg-recent-orgs", JSON.stringify(recentOrgIds)); } catch(e) {}
   }
-  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branch:"",lang:"",texts:{}};
+  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branch:"",lang:"",texts:{},inviteId:""};
+  /* Personal invitation link (?invite=<uuid>): registration shows only for
+     a valid pending invitation; public landing is sign-in only. */
+  var inviteLinkId=""; try{ inviteLinkId=new URLSearchParams(location.search).get("invite")||""; }catch(e){}
+  var inviteLink = inviteLinkId ? {state:"checking",email:"",org:""} : null;
+  function canRegister(){ return !!(inviteLink && inviteLink.state==="valid"); }
+  function personalInviteLink(id){
+    var base=WGSupa.redirectTo()||location.href.split("?")[0];
+    return id ? base+"?invite="+encodeURIComponent(id) : base;
+  }
 
   function publicHtml() {
     return '<section class="hero"><h2>' + t("welcome") + "</h2><p>" + t("intro") + "</p><p>" +
@@ -253,7 +262,8 @@
     var branchName=d.branch ? ((branchRows.find(function(b){return b.id===d.branch;})||{}).name||"") : "";
     return { name:d.name||"", organization:o?o.name:"", role:WGInvite.roleLabel(L,d.role),
       branch:branchName||WGInvite.allBranchesLabel(L),
-      link:WGSupa.redirectTo()||location.href, inviter:inviterName(), email:d.email||"" };
+      link:personalInviteLink(d.inviteId || ((inviteRows.find(function(x){return x.status==="pending"&&String(x.email).toLowerCase()===String(d.email||"").toLowerCase();})||{}).id) || ""),
+      inviter:inviterName(), email:d.email||"" };
   }
   function invitePreviewText(o){
     var d=ensureInviteDraft(o);
@@ -392,13 +402,18 @@
       (u ? "" : '<p class="small">' + esc(status) + "</p>") +
       (msg ? '<div id="globalMsg" class="msg ' + (msgErr ? "err" : "ok") + '" role="status">' + esc(msg) + "</div>" : "") +
       (u ? ""
-         : '<div class="authTabs"><button type="button" id="tabIn" class="' + (mode === "in" ? "sel" : "") + '">' + t("signIn") + "</button>" +
-           '<button type="button" id="tabUp" class="' + (mode === "up" ? "sel" : "") + '">' + t("signUp") + "</button></div>" +
-           (mode === "up" ? '<label class="f">' + t("name") + '</label><input id="supaName" autocomplete="name" value="' + esc(keep.name) + '">' : "") +
-           '<label class="f">' + t("email") + '</label><input id="supaEmail" type="email" autocomplete="email" value="' + esc(keep.email) + '">' +
-           passwordField("supaPass", "password", mode === "up" ? "new-password" : "current-password") +
-           (mode === "up" ? passwordField("supaPass2", "confirmPassword", "new-password") : "") +
-           '<button class="bigBtn teal" id="' + (mode === "up" ? "supaUp" : "supaIn") + '" type="button">' + (mode === "up" ? t("signUp") : t("signIn")) + "</button>" +
+         : (inviteLink && inviteLink.state==="invalid" ? '<p class="small">' + t("inviteLinkInvalid") + "</p>" : "") +
+           (inviteLink && inviteLink.state==="setup" ? '<p class="small">' + t("inviteLinkSetup") + "</p>" : "") +
+           (canRegister() ? '<p class="small">' + esc(t("inviteLinkFor").replace("{org}", inviteLink.org||"")) + "</p>" +
+             '<div class="authTabs"><button type="button" id="tabIn" class="' + (mode === "in" ? "sel" : "") + '">' + t("signIn") + "</button>" +
+             '<button type="button" id="tabUp" class="' + (mode === "up" ? "sel" : "") + '">' + t("signUp") + "</button></div>" : "") +
+           (canRegister() && mode === "up" ? '<label class="f">' + t("name") + '</label><input id="supaName" autocomplete="name" value="' + esc(keep.name) + '">' : "") +
+           '<label class="f">' + t("email") + '</label><input id="supaEmail" type="email" autocomplete="email" value="' +
+             esc(canRegister() && mode === "up" ? inviteLink.email : (keep.email || (canRegister() ? inviteLink.email : ""))) + '"' +
+             (canRegister() && mode === "up" ? ' readonly' : "") + '>' +
+           passwordField("supaPass", "password", canRegister() && mode === "up" ? "new-password" : "current-password") +
+           (canRegister() && mode === "up" ? passwordField("supaPass2", "confirmPassword", "new-password") : "") +
+           '<button class="bigBtn teal" id="' + (canRegister() && mode === "up" ? "supaUp" : "supaIn") + '" type="button">' + (canRegister() && mode === "up" ? t("signUp") : t("signIn")) + "</button>" +
            '<button class="bigBtn light" id="supaResend" type="button">' + t("resend") + "</button>") +
       "</section>" + (u ? spacesHtml() + demoBtn : "");
     bind();
@@ -575,15 +590,16 @@
     if (e) keep.email = e.value; if (n) keep.name = n.value;
   }
   function go(signup) {
+    if (signup && !canRegister()) { mode = "in"; render(); return; }
     saveKeep();
-    var email = document.getElementById("supaEmail").value.trim();
+    var email = signup ? inviteLink.email : document.getElementById("supaEmail").value.trim();
     var pass = document.getElementById("supaPass").value;
     var nameEl = document.getElementById("supaName");
     var name = nameEl ? nameEl.value.trim() : "";
     if (signup && pass !== document.getElementById("supaPass2").value) {
       msg = t("mismatch"); msgErr = true; render(); return;
     }
-    (signup ? WGSupa.signUp(email, pass, name) : WGSupa.signIn(email, pass))
+    (signup ? WGSupa.signUp(email, pass, name, personalInviteLink(inviteLinkId)) : WGSupa.signIn(email, pass))
       .then(function (data) {
         if (signup && !data.access_token) { msg = t("confirm"); msgErr = false; render(); return; }
         return WGSupa.ensureProfile(name, lang()).catch(function () {}).then(function () { location.reload(); });
@@ -687,11 +703,11 @@
   function inviteTextFor(o,inv){
     syncInviteDraftFromDom();
     var d=ensureInviteDraft(o);
-    var old={name:d.name,email:d.email,role:d.role,branch:d.branch};
-    d.email=inv.email; d.role=inv.role; d.branch=inv.branch_id||"";
+    var old={name:d.name,email:d.email,role:d.role,branch:d.branch,inviteId:d.inviteId};
+    d.email=inv.email; d.role=inv.role; d.branch=inv.branch_id||""; d.inviteId=inv.id||"";
     if(String(old.email).toLowerCase()!==String(inv.email).toLowerCase()) d.name="";
     var text=invitePreviewText(o);
-    d.name=old.name; d.email=old.email; d.role=old.role; d.branch=old.branch;
+    d.name=old.name; d.email=old.email; d.role=old.role; d.branch=old.branch; d.inviteId=old.inviteId;
     return text;
   }
   function sendInvite(){
@@ -708,7 +724,7 @@
         var row=Array.isArray(rows)?rows[0]:rows;
         if(!row||!row.id)throw new Error(t("inviteSaved"));
         return WGSupa.sendInvitationEmail(row.id,inviteSubject(o),
-          inviteTextFor(o,{email:email,role:role,branch_id:branch}))
+          inviteTextFor(o,{id:row.id,email:email,role:role,branch_id:branch}))
           .then(function(){msg=t("inviteEmailSent").replace("{email}",email);msgErr=false;},
                 function(e){msg=t("inviteEmailFailed")+" ("+e.message+")";msgErr=true;});
       })
@@ -804,6 +820,19 @@
   }
   document.addEventListener("wg-lang-change", render);
   status = t("checking"); render();
+  if (inviteLink && !WGSupa.user()) {
+    WGSupa.inviteLinkInfo(inviteLinkId).then(function (rows) {
+      var r = Array.isArray(rows) ? rows[0] : rows;
+      if (r && r.status === "pending" && r.email) {
+        inviteLink = {state:"valid", email:r.email, org:r.org_name||""};
+        mode = "up"; keep.email = r.email;
+      } else inviteLink = {state:"invalid", email:"", org:""};
+      render();
+    }).catch(function (e) {
+      inviteLink = {state: (e && (e.status===404 || /function|404|PGRST/i.test(e.message||""))) ? "setup" : "invalid", email:"", org:""};
+      render();
+    });
+  }
   /* Returning from a confirmation-email link signs the user in directly. */
   WGSupa.captureRedirect().then(function (r) {
     if (r && r.error) { msg = /jwt|expired|token/i.test(r.error) ? t("sessionExpired") : r.error; msgErr = true; render(); }

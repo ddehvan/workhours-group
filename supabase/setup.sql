@@ -2628,3 +2628,28 @@ grant execute on function
 public.accept_invitation(uuid)
 to authenticated;
 commit;
+
+-- Personal invitation link check: anon-safe, pending invitations only.
+begin;
+create or replace function public.invite_link_info(p_invitation uuid)
+returns table (email text, org_name text, role text, status text)
+language sql
+security definer
+set search_path = public
+as $$
+  select
+    case when i.status = 'pending' and i.expires_at > now()
+         then i.email::text end,
+    case when i.status = 'pending' and i.expires_at > now()
+         then o.name end,
+    case when i.status = 'pending' and i.expires_at > now()
+         then i.role end,
+    case when i.status = 'pending' and i.expires_at <= now()
+         then 'expired' else i.status end
+  from public.invitations i
+  join public.organizations o on o.id = i.org_id
+  where i.id = p_invitation;
+$$;
+revoke all on function public.invite_link_info(uuid) from public;
+grant execute on function public.invite_link_info(uuid) to anon, authenticated;
+commit;
