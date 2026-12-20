@@ -20,12 +20,12 @@ ok(!auth.includes("Giriş / Kayıt"), "no TR sign-up wording in title");
 ok(!auth.includes("با ایمیل خودتان ثبت‌نام کنید"), "FA intro has no open registration");
 ok(!auth.includes("E-postanızla kayıt olun"), "TR intro has no open registration");
 
-// ورژن 2.5: no resend-confirmation button anywhere (Davoud: user does not need it)
+// ورژن 2.6: no resend-confirmation button anywhere (Davoud: user does not need it)
 ok(!auth.includes("supaResend"), "no resend-confirmation button");
 ok(!auth.includes('t("resend")'), "no resend label rendered");
 
-ok(index.includes("Version 2.5"), "version 2.5");
-ok(sw.includes("workhours-group-v42"), "cache v42");
+ok(index.includes("Version 2.6"), "version 2.6");
+ok(sw.includes("workhours-group-v43"), "cache v43");
 // Prototype 2.0: no button-like chips on the welcome card
 ok(!auth.includes("chips:"), "no chips strings in any language");
 ok(!auth.includes('t("chips")'), "welcome card does not render chips");
@@ -33,13 +33,13 @@ ok(!auth.includes("ورود و خروج\", \"فروش و پورسانت"), "FA c
 ok(auth.includes('t("welcome")') && auth.includes('t("intro")'), "welcome title and intro kept");
 // version label says ورژن/Version, never نمونه/Prototype
 const appJs = read("app.js");
-ok(appJs.includes('version:"ورژن 2.5"'), "FA version label ورژن 2.5");
-ok(appJs.includes('version:"Version 2.5"'), "EN version label Version 2.5");
-ok(appJs.includes('version:"Versiyon 2.5"'), "TR version label Versiyon 2.5");
+ok(appJs.includes('version:"ورژن 2.6"'), "FA version label ورژن 2.6");
+ok(appJs.includes('version:"Version 2.6"'), "EN version label Version 2.6");
+ok(appJs.includes('version:"Versiyon 2.6"'), "TR version label Versiyon 2.6");
 ok(!appJs.includes('version:"نمونه') && !appJs.includes('version:"Prototype') && !appJs.includes('version:"Prototip'), "no prototype word in version label");
 console.log("landing.test.js: " + n + " checks passed");
 
-/* ورژن 2.5: name tap -> profile; bottom nav like Work Hours */
+/* ورژن 2.6: name tap -> profile; bottom nav like Work Hours */
 ok(index.includes('id="headerUser"'), "header user corner present");
 ok(auth.includes('document.getElementById("headerUser")'), "header user tap -> profile");
 ok(!auth.includes("userNameBtn"), "no big name button in card");

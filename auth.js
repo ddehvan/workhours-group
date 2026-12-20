@@ -270,7 +270,7 @@
     var branchName=d.branch ? ((branchRows.find(function(b){return b.id===d.branch;})||{}).name||"") : "";
     return { name:d.name||"", organization:o?o.name:"", role:WGInvite.roleLabel(L,d.role),
       branch:branchName||WGInvite.allBranchesLabel(L),
-      link:personalInviteLink(d.inviteId || ((inviteRows.find(function(x){return x.status==="pending"&&String(x.email).toLowerCase()===String(d.email||"").toLowerCase();})||{}).id) || ""),
+      link:(function(){var id=d.inviteId||((inviteRows.find(function(x){return x.status==="pending"&&String(x.email).toLowerCase()===String(d.email||"").toLowerCase();})||{}).id);return id?personalInviteLink(id):personalInviteLink("")+"?invite=...";})(),
       inviter:inviterName(), email:d.email||"" };
   }
   function invitePreviewText(o){
@@ -288,8 +288,11 @@
   }
   function updateInvitePreview(){
     syncInviteDraftFromDom();
-    var o=selectedOrg(), el=document.getElementById("invitePreview");
-    if(o&&el) el.textContent=invitePreviewText(o);
+    var o=selectedOrg(); if(!o) return;
+    var text=invitePreviewText(o);
+    ["invitePreview","inviteSendPreview"].forEach(function(id){
+      var el=document.getElementById(id); if(el) el.textContent=text;
+    });
   }
   function orgEditHtml(o, manage){
     if(!(spaces&&spaces.owner)) return "";
@@ -299,11 +302,14 @@
       '<label class="f">'+t("timezone")+'</label>'+choiceHtml("editOrgTz",TIMEZONES.map(function(z){return {value:z,label:z};}),o.timezone||"America/Toronto")+
       '<button class="bigBtn teal" id="editOrgSave" type="button">'+t("saveOrg")+'</button>'+(spaces&&spaces.owner?'<p class="small">'+t("ownerOnlyOrg")+'</p><button class="bigBtn '+(o.blocked?'teal':'danger')+'" id="blockOrgToggle" type="button">'+t(o.blocked?"unblockOrg":"blockOrg")+'</button><button class="bigBtn danger" id="deleteOrgBtn" type="button">'+t("deleteOrg")+'</button>':'')+'</section>';
   }
-  function inviteMessageHtml(o){
-    var d=ensureInviteDraft(o);
-    var langOpts=WGInvite.LANGUAGES.map(function(code){
+  function inviteLangOptions(){
+    return WGInvite.LANGUAGES.map(function(code){
       return {value:code,label:WGInvite.languageLabel(lang(),code,typeof WGLangNames!=="undefined"?WGLangNames:null)};
     });
+  }
+  function inviteMessageHtml(o){
+    var d=ensureInviteDraft(o);
+    var langOpts=inviteLangOptions();
     var vars=WGInvite.VARIABLES.map(function(v){
       return '<button class="chip varChip" type="button" data-insert-var="'+v+'">{{'+v+'}}</button>';}).join("");
     return '<h2 style="margin-top:18px">'+t("inviteMsg")+'</h2><p class="small">'+t("sendNote")+'</p>'+
@@ -437,6 +443,8 @@
       '<label class="f" for="inviteEmail">'+t("inviteEmail")+'</label><input id="inviteEmail" type="email" autocomplete="email" value="'+esc(d.email)+'">'+
       '<label class="f">'+t("inviteRole")+'</label>'+roleChoice(d.role)+
       '<label class="f">'+t("inviteBranch")+'</label>'+branchChoice()+
+      '<label class="f">'+t("templateLang")+'</label>'+choiceHtml("inviteSendLang",inviteLangOptions(),d.lang)+
+      '<label class="f">'+t("preview")+'</label><div id="inviteSendPreview" class="previewBox" dir="auto">'+esc(invitePreviewText(o))+'</div>'+
       '<button class="bigBtn teal" id="inviteSend" type="button">'+t("sendInvite")+'</button>'+
       '<p class="small">'+t("templateInSettings")+'</p>'+
       '<button class="bigBtn light" id="openTemplateSettings" type="button">'+t("editTemplateSettings")+'</button>'+
@@ -563,7 +571,7 @@
       var list=document.querySelector('[data-choice-list="'+id+'"]');
       if(list){Array.prototype.forEach.call(list.querySelectorAll(".choiceItem"),function(x){var on=x===item;x.classList.toggle("sel",on);x.setAttribute("aria-selected",on?"true":"false");x.lastElementChild.textContent=on?"✓":"";});list.hidden=true;}
       var btn=document.querySelector('[data-choice-btn="'+id+'"]'); if(btn)btn.setAttribute("aria-expanded","false");
-      if(id==="inviteTemplateLang"){
+      if(id==="inviteTemplateLang"||id==="inviteSendLang"){
         syncInviteDraftFromDom();
         var o=selectedOrg(), d=ensureInviteDraft(o);
         d.lang=item.getAttribute("data-choice-value");

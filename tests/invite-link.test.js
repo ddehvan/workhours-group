@@ -28,7 +28,7 @@ ok(auth.includes('r.status === "pending" && r.email'), "only pending invitation 
 
 // personal link in invitation text / {link} variable
 ok(auth.includes('base+"?invite="+encodeURIComponent(id)'), "personal link built with invitation id");
-ok(auth.includes('link:personalInviteLink(d.inviteId'), "{link} variable is the personal link");
+ok(auth.includes("id?personalInviteLink(id)"), "{link} variable is the personal link");
 ok(auth.includes('inviteTextFor(o,{id:row.id,'), "auto email uses created invitation id");
 ok(auth.includes('d.inviteId=inv.id||""'), "resend email carries invitation id");
 ok(!auth.includes('link:WGSupa.redirectTo()||location.href'), "bare app link no longer used for {link}");
@@ -51,9 +51,9 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v42"), "cache v42");
+ok(sw.includes("workhours-group-v43"), "cache v43");
 
-/* ورژن 2.5 regression: Davoud reopened the app and the create-account
+/* ورژن 2.6 regression: Davoud reopened the app and the create-account
    form was back for dehvan.davoud@gmail.com (account exists, Berre
    manager invitation accepted). The ?invite= param lingered in the
    tab URL through confirmation return / sign-in / sign-out. */
