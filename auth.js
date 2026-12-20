@@ -314,13 +314,13 @@
       '<label class="f" for="'+prefix+'Last">'+t("lastName")+'</label>'+
       '<input id="'+prefix+'Last" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" value="'+esc(f.last_name||"")+'">'+
       '<label class="f" for="'+prefix+'Phone">'+t("phone")+'</label>'+
-      '<input id="'+prefix+'Phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" value="'+esc(f.phone||"")+'">'+
+      '<input id="'+prefix+'Phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+1 416-555-0123" value="'+esc(WGProfile.formatPhone(f.phone||""))+'">'+
       '<label class="f" for="'+prefix+'Gender">'+t("gender")+'</label>'+genderChoice(prefix+"Gender", f.gender||"");
   }
   function readProfileFields(prefix){
     function v(id){ var el=document.getElementById(id); return el?el.value.trim():""; }
     return { first_name:v(prefix+"First"), last_name:v(prefix+"Last"),
-      phone:v(prefix+"Phone"), gender:v(prefix+"Gender") };
+      phone:WGProfile.formatPhone(v(prefix+"Phone")), gender:v(prefix+"Gender") };
   }
   function inviterName(){
     var u=WGSupa.user()||{};
@@ -652,6 +652,22 @@
         msgErr=true; render();
       });
     };
+    /* ورژن 2.11: live phone formatting in profile + invite
+       registration, on typing, paste and autofill. */
+    ["profilePhone","supaPhone"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el || el.dataset.phoneFormat) return;
+      el.dataset.phoneFormat="1";
+      var prev=el.value;
+      function fmt(e){
+        var r=WGProfile.applyPhoneEdit(prev, el.value,
+          el.selectionStart, e && e.inputType);
+        el.value=r.value; prev=r.value;
+        try{ el.setSelectionRange(r.cursor, r.cursor); }catch(err){}
+      }
+      el.addEventListener("input", fmt);
+      el.addEventListener("change", fmt);
+    });
     updatePwState();
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
     if ((b = document.getElementById("createOrgToggle"))) b.onclick = function(){ createOrgOpen=!createOrgOpen; render(); };
