@@ -78,10 +78,10 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.16"), "version 2.16");
-ok(sw.includes("workhours-group-v55"), "cache v55");
+ok(index.includes("Version 2.17"), "version 2.17");
+ok(sw.includes("workhours-group-v56"), "cache v56");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
-has('inv.invited_by!==(WGSupa.user()||{}).id', "email/cancel refuse others' invitations");
+has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
 /* ورژن 2.6 regression: Elina pending invite created by the second account
    (org manager) must not show for the program manager; null creator hidden. */

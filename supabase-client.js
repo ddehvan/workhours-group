@@ -335,10 +335,9 @@ var WGSupa = (function () {
     cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, { status: "cancelled" }); },
     myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
     acceptInvitation: function (id) { return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id }); },
-    /* ورژن 2.16: invitation email only for Davoud himself (platform
-       owner, invitation created by him) from his Gmail. The UI hides
-       this from organization managers/everyone else (copy/share only)
-       and the Edge Function enforces owner-only server-side. */
+    /* ورژن 2.17: invitation email for the platform owner and the
+       organization manager, from the dedicated Payroll Gmail. The
+       Edge Function enforces owner-or-manager server-side. */
     sendInvitationEmail: function (invitationId, subject, text) {
       return req("POST", "/functions/v1/send-invite-email",
         { invitation_id: invitationId, subject: subject, text: text });

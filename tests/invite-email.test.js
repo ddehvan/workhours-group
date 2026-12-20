@@ -16,15 +16,15 @@ assert.ok(!fn.includes("api.brevo.com"), "no Brevo anymore"); n++;
 assert.ok(!fn.includes("BREVO_"), "no Brevo secrets anymore"); n++;
 has('invite.status !== "pending"', "pending invitations only");
 has("platform_owner", "platform owner check");
-assert.ok(!fn.includes('role === "manager"'), "no manager send path (2.16)"); n++;
+has('m.role === "manager"', "manager send path restored (2.17)");
 assert.ok(!/body\.to\b/.test(fn), "request body cannot choose recipient"); n++;
 assert.ok(!/GMAIL_APP_PASSWORD\s*=\s*"/.test(fn), "no embedded app password"); n++;
 has("/functions/v1/send-invite-email", "client calls the function", client);
-has("canEmail=!!(spaces&&spaces.owner)&&i.invited_by===meId", "button only owner + own invitation", auth);
-has("!(spaces&&spaces.owner)||inv.invited_by!==", "handler guards owner + creator", auth);
-has("if(spaces&&spaces.owner){", "auto email only for owner", auth);
+has("var canEmail=manage;", "button for owner or org manager", auth);
+has("!canManageOrg()||(inviteEmailState", "handler guards owner-or-manager", auth);
+has("return WGSupa.sendInvitationEmail(row.id", "auto email on creation for owner/manager", auth);
 has("Copy or share", "others copy/share", auth);
-has("data-email-invite", "owner can resend email", auth);
+has("data-email-invite", "owner/manager can resend email", auth);
 has("inviteCopy", "copy message remains", auth);
 has("inviteShare", "share message remains", auth);
 has("data.error", "server JSON error text is surfaced", client);
@@ -34,15 +34,15 @@ has("inviteEmailStatus-", "result beside pending invitation", auth);
 has("scrollInviteEmailStatus", "result scrolled into view", auth);
 has('(Deno.env.get("GMAIL_USER") || "").trim()', "gmail user trimmed");
 has('|| "Payroll"', "sender name defaults to Payroll");
-// Regression Dec 20 2026: an invitation created by one of Davoud's
-// accounts could not be emailed from his other (manager) account,
-// because permission also required invite.invited_by === me.id. Any
-// active manager of the organization may send, matching the app UI
-// (canManageOrg: platform owner or manager; assistant_manager cannot
-// manage invitations there either).
-has("if (!isOwner || invite.invited_by !== me.id) {",
-  "platform owner only, own invitations only (2.16)");
-has("invite.invited_by !== me.id", "creator must be Davoud himself");
-assert.ok(!fn.includes("isManager"), "org managers cannot send (2.16)"); n++;
+// ورژن 2.17: Davoud reverted the 2.16 owner-only restriction once
+// the dedicated Payroll Gmail was set up. Platform owner OR active
+// manager of the invitation's organization may send (pre-2.16
+// behavior); assistant_manager/deputy cannot, matching canManageOrg.
+has("if (!isOwner && !isManager) {",
+  "platform owner or org manager (2.17)");
+has("m.status !== \"blocked\" && m.active !== false",
+  "blocked/inactive manager cannot send");
+assert.ok(!fn.includes("invite.invited_by !== me.id"),
+  "creator restriction reverted (2.17)"); n++;
 has('o.myRole==="manager"', "UI gates invitations to owner/manager", auth);
 console.log("invite-email tests passed:", n);
