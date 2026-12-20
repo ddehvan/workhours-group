@@ -1,0 +1,890 @@
+begin;
+alter table public.profiles
+add column if not exists
+first_name text
+not null default '';
+alter table public.profiles
+add column if not exists
+last_name text
+not null default '';
+alter table public.profiles
+add column if not exists
+blocked boolean
+not null default false;
+alter table public.profiles
+add column if not exists
+blocked_at timestamptz;
+alter table public.profiles
+add column if not exists
+blocked_by uuid;
+alter table public.memberships
+add column if not exists
+status text
+not null default 'active';
+alter table public.memberships
+add column if not exists
+invited_by uuid;
+create extension if not exists
+pgcrypto;
+create table if not exists
+public.invitee_links (
+id uuid primary key
+default gen_random_uuid(),
+inviter_id uuid not null
+references public.profiles(id)
+on delete cascade,
+invitee_id uuid
+references public.profiles(id)
+on delete cascade,
+email text not null,
+invitee_name text
+not null default '',
+role text not null
+default 'employee',
+org_name text
+not null default '',
+status text not null
+default 'pending',
+invitation_id uuid,
+created_at timestamptz
+not null default now(),
+updated_at timestamptz
+not null default now()
+);
+create unique index
+if not exists
+invitee_links_email_key
+on public.invitee_links
+(inviter_id, lower(email));
+create unique index
+if not exists
+invitee_links_user_key
+on public.invitee_links
+(inviter_id, invitee_id)
+where invitee_id is not null;
+alter table public.invitee_links
+enable row level security;
+drop policy if exists
+invitee_links_own
+on public.invitee_links;
+create policy invitee_links_own
+on public.invitee_links
+for all
+using (inviter_id = auth.uid())
+with check (
+inviter_id = auth.uid());
+create or replace function
+public.sync_invitee_link(
+p_inviter uuid,
+p_invitee uuid,
+p_email text,
+p_name text,
+p_role text,
+p_org text,
+p_status text,
+p_invitation uuid)
+returns void
+as $$
+declare
+v_email text :=
+lower(btrim(coalesce(
+p_email, '')));
+v_user uuid := p_invitee;
+begin
+if p_inviter is null
+or v_email = '' then
+return;
+end if;
+if v_user is null then
+select id into v_user
+from auth.users
+where lower(email) = v_email
+limit 1;
+end if;
+if v_user = p_inviter then
+return;
+end if;
+insert into
+public.invitee_links (
+inviter_id, invitee_id,
+email, invitee_name,
+role, org_name, status,
+invitation_id)
+values (
+p_inviter, v_user,
+v_email,
+coalesce(p_name, ''),
+coalesce(p_role, ''),
+coalesce(p_org, ''),
+coalesce(p_status,
+'pending'),
+p_invitation)
+on conflict (
+inviter_id, lower(email))
+do update set
+invitee_id = coalesce(
+excluded.invitee_id,
+public.invitee_links.
+invitee_id),
+invitee_name = case
+when excluded.
+invitee_name <> ''
+then excluded.invitee_name
+else public.invitee_links.
+invitee_name end,
+role = case
+when excluded.role = ''
+then public.invitee_links.
+role
+else excluded.role end,
+org_name = case
+when excluded.org_name <> ''
+then excluded.org_name
+else public.invitee_links.
+org_name end,
+status = case
+when excluded.status =
+'accepted'
+or public.invitee_links.
+status = 'accepted'
+then 'accepted'
+else excluded.status end,
+invitation_id = coalesce(
+excluded.invitation_id,
+public.invitee_links.
+invitation_id),
+updated_at = now();
+exception
+when unique_violation then
+update public.invitee_links
+set email = v_email,
+role = coalesce(p_role, ''),
+org_name = case
+when coalesce(p_org, '')
+<> '' then p_org
+else org_name end,
+status = case
+when p_status = 'accepted'
+or status = 'accepted'
+then 'accepted'
+else coalesce(p_status,
+status) end,
+invitation_id = coalesce(
+p_invitation,
+invitation_id),
+updated_at = now()
+where inviter_id = p_inviter
+and invitee_id = v_user;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+revoke all on function
+public.sync_invitee_link(
+uuid, uuid, text, text,
+text, text, text, uuid)
+from public, anon,
+authenticated;
+create or replace function
+public.invitation_link_sync()
+returns trigger
+as $$
+declare
+v_org text;
+begin
+select name into v_org
+from public.organizations
+where id = new.org_id;
+perform
+public.sync_invitee_link(
+new.invited_by, null,
+new.email::text, '',
+new.role, v_org,
+new.status, new.id);
+return new;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+drop trigger if exists
+invitation_link_sync
+on public.invitations;
+create trigger
+invitation_link_sync
+after insert or update of
+email, role, status,
+invited_by, org_id
+on public.invitations
+for each row execute
+function
+public.invitation_link_sync();
+create or replace function
+public.membership_link_sync()
+returns trigger
+as $$
+declare
+v_org text;
+v_email text;
+v_name text;
+begin
+if new.invited_by is null
+then
+return new;
+end if;
+select name into v_org
+from public.organizations
+where id = new.org_id;
+select email into v_email
+from auth.users
+where id = new.user_id;
+select btrim(
+coalesce(first_name, '')
+|| ' ' ||
+coalesce(last_name, ''))
+into v_name
+from public.profiles
+where id = new.user_id;
+perform
+public.sync_invitee_link(
+new.invited_by,
+new.user_id, v_email,
+v_name, new.role,
+v_org, 'accepted', null);
+return new;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+drop trigger if exists
+membership_link_sync
+on public.memberships;
+create trigger
+membership_link_sync
+after insert or update of
+invited_by, user_id,
+role, org_id
+on public.memberships
+for each row execute
+function
+public.membership_link_sync();
+select public.sync_invitee_link(
+i.invited_by, null,
+i.email::text, '',
+i.role, o.name,
+i.status, i.id)
+from public.invitations i
+join public.organizations o
+on o.id = i.org_id
+where i.invited_by
+is not null
+and i.status in (
+'pending', 'accepted');
+select public.sync_invitee_link(
+m.invited_by, m.user_id,
+u.email,
+btrim(coalesce(
+p.first_name, '')
+|| ' ' || coalesce(
+p.last_name, '')),
+m.role, o.name,
+'accepted', null)
+from public.memberships m
+join public.organizations o
+on o.id = m.org_id
+join auth.users u
+on u.id = m.user_id
+left join public.profiles p
+on p.id = m.user_id
+where m.invited_by
+is not null;
+select public.sync_invitee_link(
+o.created_by,
+o.manager_id, u.email,
+btrim(coalesce(
+p.first_name, '')
+|| ' ' || coalesce(
+p.last_name, '')),
+'manager', o.name,
+'accepted', null)
+from public.organizations o
+join auth.users u
+on u.id = o.manager_id
+left join public.profiles p
+on p.id = o.manager_id
+where o.created_by
+is not null
+and o.manager_id
+is not null;
+select public.sync_invitee_link(
+o.created_by, m.user_id,
+u.email,
+btrim(coalesce(
+p.first_name, '')
+|| ' ' || coalesce(
+p.last_name, '')),
+m.role, o.name,
+'accepted', null)
+from public.memberships m
+join public.organizations o
+on o.id = m.org_id
+join auth.users u
+on u.id = m.user_id
+left join public.profiles p
+on p.id = m.user_id
+where m.role = 'manager'
+and o.created_by
+is not null;
+create or replace function
+public.my_all_invitees()
+returns table (
+id uuid,
+user_id uuid,
+email text,
+first_name text,
+last_name text,
+display_name text,
+invitee_name text,
+role text,
+status text,
+blocked boolean,
+org_names text,
+last_org_name text,
+membership_id uuid,
+membership_org_id uuid,
+branch_id uuid,
+pending_count bigint)
+as $$
+select l.id,
+l.invitee_id,
+coalesce(
+(select e.email::text
+from public.user_emails e
+where e.user_id =
+l.invitee_id
+order by e.is_primary desc
+limit 1),
+u.email, l.email),
+coalesce(p.first_name, ''),
+coalesce(p.last_name, ''),
+coalesce(p.display_name,
+''),
+l.invitee_name,
+coalesce((
+select m.role
+from public.memberships m
+where m.user_id =
+l.invitee_id
+order by case
+when m.invited_by =
+auth.uid() then 0
+else 1 end, m.role
+limit 1), l.role),
+case
+when l.invitee_id
+is not null
+or l.status = 'accepted'
+then 'accepted'
+else 'pending' end,
+coalesce(p.blocked, false),
+coalesce((
+select string_agg(
+distinct o.name, ', ')
+from public.memberships m
+join public.organizations o
+on o.id = m.org_id
+where m.user_id =
+l.invitee_id), ''),
+l.org_name,
+(select m.id
+from public.memberships m
+where m.user_id =
+l.invitee_id
+order by case
+when m.invited_by =
+auth.uid() then 0
+else 1 end, m.role
+limit 1),
+(select m.org_id
+from public.memberships m
+where m.user_id =
+l.invitee_id
+order by case
+when m.invited_by =
+auth.uid() then 0
+else 1 end, m.role
+limit 1),
+(select mb.branch_id
+from public.memberships m
+join
+public.membership_branches
+mb on mb.membership_id =
+m.id
+where m.user_id =
+l.invitee_id
+limit 1),
+(select count(*)
+from public.invitations i
+where i.invited_by =
+auth.uid()
+and lower(i.email::text) =
+lower(l.email)
+and i.status = 'pending')
+from public.invitee_links l
+left join public.profiles p
+on p.id = l.invitee_id
+left join auth.users u
+on u.id = l.invitee_id
+where l.inviter_id =
+auth.uid()
+and l.invitee_id
+is distinct from auth.uid()
+and (
+l.status in (
+'pending', 'accepted')
+or l.invitee_id
+is not null)
+order by lower(coalesce(
+p.display_name,
+l.invitee_name, l.email));
+$$
+language sql
+stable
+security definer
+set search_path = public;
+grant execute on function
+public.my_all_invitees()
+to authenticated;
+create or replace function
+public.my_invitee_link(
+p_link uuid)
+returns public.invitee_links
+as $$
+declare
+l public.invitee_links%rowtype;
+begin
+select * into l
+from public.invitee_links
+where id = p_link
+and inviter_id = auth.uid();
+if not found then
+raise exception 'Not found';
+end if;
+if l.invitee_id = auth.uid()
+then
+raise exception 'Not allowed';
+end if;
+if exists (
+select 1
+from public.profiles p
+where p.id = l.invitee_id
+and p.platform_owner) then
+raise exception 'Not allowed';
+end if;
+return l;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+revoke all on function
+public.my_invitee_link(uuid)
+from public, anon,
+authenticated;
+create or replace function
+public.claim_my_invitee(
+p_email text)
+returns uuid
+as $$
+declare
+v_email text :=
+lower(btrim(coalesce(
+p_email, '')));
+v_user uuid;
+v_name text;
+v_id uuid;
+begin
+if not public.is_owner() then
+raise exception 'Not allowed';
+end if;
+select id into v_user
+from auth.users
+where lower(email) =
+v_email limit 1;
+if v_user is null
+or v_user = auth.uid() then
+raise exception 'Not found';
+end if;
+if exists (
+select 1
+from public.profiles p
+where p.id = v_user
+and p.platform_owner) then
+raise exception 'Not allowed';
+end if;
+select btrim(
+coalesce(first_name, '')
+|| ' ' ||
+coalesce(last_name, ''))
+into v_name
+from public.profiles
+where id = v_user;
+perform
+public.sync_invitee_link(
+auth.uid(), v_user,
+v_email, v_name,
+'', '',
+'accepted', null);
+select id into v_id
+from public.invitee_links
+where inviter_id = auth.uid()
+and invitee_id = v_user;
+return v_id;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.claim_my_invitee(text)
+to authenticated;
+create or replace function
+public.update_my_invitee_link(
+p_link uuid,
+p_first_name text,
+p_last_name text,
+p_email text,
+p_role text,
+p_branch uuid,
+p_branch_set boolean)
+returns void
+as $$
+declare
+l public.invitee_links%rowtype;
+v_email text :=
+lower(btrim(coalesce(
+p_email, '')));
+m public.memberships%rowtype;
+begin
+l := public.my_invitee_link(
+p_link);
+if p_role not in (
+'manager',
+'sales_manager',
+'accountant',
+'store_manager',
+'supervisor',
+'assistant_manager',
+'employee') then
+raise exception 'Bad role';
+end if;
+if p_role = 'manager'
+and not public.is_owner()
+then
+raise exception 'Not allowed';
+end if;
+if v_email !~
+'^[^@\s]+@[^@\s]+\.[^@\s]+$'
+then
+raise exception 'Bad email';
+end if;
+if exists (
+select 1
+from public.invitee_links x
+where x.inviter_id =
+auth.uid()
+and x.id <> l.id
+and lower(x.email) =
+v_email) then
+raise exception 'Duplicate';
+end if;
+update public.invitee_links
+set email = v_email,
+invitee_name = btrim(
+coalesce(p_first_name, '')
+|| ' ' ||
+coalesce(p_last_name, '')),
+role = p_role,
+updated_at = now()
+where id = l.id;
+update public.invitations
+set email = v_email::citext,
+role = p_role
+where invited_by = auth.uid()
+and lower(email::text) =
+lower(l.email)
+and status = 'pending';
+if l.invitee_id is null then
+return;
+end if;
+if exists (
+select 1
+from public.user_emails e
+where e.email =
+v_email::citext
+and e.user_id <>
+l.invitee_id) then
+raise exception 'Duplicate';
+end if;
+insert into public.profiles (
+id, first_name,
+last_name, display_name)
+values (
+l.invitee_id,
+coalesce(p_first_name, ''),
+coalesce(p_last_name, ''),
+btrim(coalesce(
+p_first_name, '')
+|| ' ' || coalesce(
+p_last_name, '')))
+on conflict (id) do update
+set first_name =
+excluded.first_name,
+last_name =
+excluded.last_name,
+display_name =
+excluded.display_name;
+update public.user_emails
+set is_primary = false
+where user_id =
+l.invitee_id
+and email <>
+v_email::citext;
+insert into
+public.user_emails (
+user_id, email,
+is_primary)
+values (
+l.invitee_id,
+v_email::citext, true)
+on conflict (email)
+do update set
+is_primary = true;
+select * into m
+from public.memberships
+where user_id =
+l.invitee_id
+order by case
+when invited_by =
+auth.uid() then 0
+else 1 end, role
+limit 1;
+if found then
+if p_branch is not null
+and not exists (
+select 1
+from public.branches b
+where b.id = p_branch
+and b.org_id = m.org_id)
+then
+raise exception 'Bad branch';
+end if;
+update public.memberships
+set role = p_role,
+scope = case
+when p_role in (
+'manager',
+'sales_manager',
+'accountant')
+then 'all'
+when p_branch_set
+and p_branch is not null
+then 'branch'
+when p_branch_set
+then 'self'
+else scope end
+where id = m.id;
+if p_branch_set then
+delete from
+public.membership_branches
+where membership_id = m.id;
+end if;
+if p_branch_set
+and p_branch is not null then
+insert into
+public.membership_branches
+(membership_id, branch_id)
+values (m.id, p_branch)
+on conflict do nothing;
+end if;
+if p_role = 'manager' then
+update
+public.organizations
+set manager_id =
+l.invitee_id
+where id = m.org_id;
+elsif m.role = 'manager'
+then
+update
+public.organizations
+set manager_id = null
+where id = m.org_id
+and manager_id =
+l.invitee_id;
+end if;
+end if;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.update_my_invitee_link(
+uuid, text, text,
+text, text, uuid,
+boolean)
+to authenticated;
+create or replace function
+public.delete_my_invitee_link(
+p_link uuid)
+returns void
+as $$
+declare
+l public.invitee_links%rowtype;
+begin
+l := public.my_invitee_link(
+p_link);
+if l.invitee_id is null then
+delete from
+public.invitations
+where invited_by =
+auth.uid()
+and lower(email::text) =
+lower(l.email)
+and status = 'pending';
+delete from
+public.invitee_links
+where id = l.id;
+return;
+end if;
+delete from auth.users
+where id = l.invitee_id;
+delete from public.profiles
+where id = l.invitee_id;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.delete_my_invitee_link(
+uuid)
+to authenticated;
+create or replace function
+public.set_invitee_link_blocked(
+p_link uuid,
+p_blocked boolean)
+returns void
+as $$
+declare
+l public.invitee_links%rowtype;
+begin
+l := public.my_invitee_link(
+p_link);
+if l.invitee_id is null then
+raise exception 'No account';
+end if;
+update public.profiles
+set blocked = p_blocked,
+blocked_at = case
+when p_blocked then now()
+else null end,
+blocked_by = case
+when p_blocked
+then auth.uid()
+else null end
+where id = l.invitee_id;
+update public.memberships
+set status = case
+when p_blocked
+then 'blocked'
+else 'active' end,
+active = not p_blocked
+where user_id =
+l.invitee_id;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.set_invitee_link_blocked(
+uuid, boolean)
+to authenticated;
+create or replace function
+public.my_invitee_link_orgs(
+p_link uuid)
+returns table (
+membership_id uuid,
+org_id uuid,
+org_name text,
+role text,
+status text)
+as $$
+declare
+l public.invitee_links%rowtype;
+begin
+l := public.my_invitee_link(
+p_link);
+return query
+select m.id, o.id, o.name,
+m.role, m.status
+from public.memberships m
+join public.organizations o
+on o.id = m.org_id
+where m.user_id =
+l.invitee_id
+order by o.name;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.my_invitee_link_orgs(
+uuid)
+to authenticated;
+create or replace function
+public.remove_invitee_link_org(
+p_link uuid,
+p_target_membership uuid)
+returns void
+as $$
+declare
+l public.invitee_links%rowtype;
+t public.memberships%rowtype;
+begin
+l := public.my_invitee_link(
+p_link);
+select * into t
+from public.memberships
+where id =
+p_target_membership;
+if not found
+or t.user_id <>
+l.invitee_id then
+raise exception 'Not found';
+end if;
+if t.role = 'manager' then
+update
+public.organizations
+set manager_id = null
+where id = t.org_id
+and manager_id =
+l.invitee_id;
+end if;
+delete from
+public.memberships
+where id = t.id;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.remove_invitee_link_org(
+uuid, uuid)
+to authenticated;
+commit;

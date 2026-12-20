@@ -15,12 +15,9 @@ function ok(c, m) { assert.ok(c, m); n++; }
 function has(s, m) { ok(auth.includes(s), m); }
 
 /* Scope: own invitees only */
-has('if(m.invited_by&&m.invited_by===u.id) return true;',
-  "member list scoped to invited_by = program manager");
-has('i.status==="accepted"&&i.invited_by===u.id',
-  "accepted invitees matched even when invited_by backfill missed");
-has('i.role==="manager"&&m.role==="manager"',
-  "invited organization manager appears in my invitees");
+has('WGSupa.myAllInvitees()', "inviter-based list loaded across organizations");
+ok(client.includes('my_all_invitees'), "accepted and pending invitees from server link list");
+has('inviteeAllNote', "all-organizations note shown");
 ok(sql.includes("join auth.users ue"), "backfill joins auth.users, not user_emails");
 const fixSql = fs.readFileSync(path.join(root, "supabase/fix-my-invitees.sql"), "utf8");
 ok(fixSql.includes("join auth.users ue") && fixSql.split("\n").length < 30,
@@ -28,27 +25,25 @@ ok(fixSql.includes("join auth.users ue") && fixSql.split("\n").length < 30,
 has('var mine=memberRows.filter(isMyInviteeMember);', "only own invitees rendered");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId',
   "pending list for program manager scoped to his own invitations");
-has('if(spaces&&spaces.owner) jobs.push(WGSupa.orgMembers(o.id)',
-  "members loaded only for program manager");
-has('function myInviteesHtml(o){\n    if(!(spaces&&spaces.owner)) return "";',
-  "section hidden from other roles");
-has('inviteForm+myInviteesHtml(o)', "section in invitations tab, bottom nav unchanged");
+has('jobs.push(WGSupa.myAllInvitees()', "invitees loaded without selected organization filter");
+has('function myInviteesHtml(){', "section not tied to selected organization");
+has('(orgTab==="invites"?myInviteesHtml():"")', "section in invitations tab even without organization");
 ok(!auth.includes('canSeeBranches()?[[\"members\"'), "no extra tab, بخش‌ها still hidden from owner");
 
 /* View: name/email/role/status, blocked visible */
 has('myInvitees:"کسانی که من دعوت کرده‌ام"', "FA title");
 has('memberBlocked:"بلاک‌شده"', "FA blocked chip");
 has('unblockMember:"رفع بلاک"', "FA unblock");
-has('t(blocked?"unblockMember":"blockMember")', "block/unblock toggle");
-has('memberBlocked(m){ return m.status==="blocked"||m.active===false||!!(m.profiles&&m.profiles.blocked); }', "blocked state read incl account block");
+has('blocked?"unblockMember":"blockMember"', "block/unblock toggle");
+has('memberBlocked(m){ return !!m.blocked', "blocked state read incl account block");
 
 /* Remove/block guards */
-has('if(m.user_id===u.id){msg=t("cannotRemoveSelf")', "self remove/block blocked in UI");
-has('if(!o||!m||!isMyInviteeMember(m))return;', "actions refuse non-own invitees");
+has('return !!(m&&m.user_id!==u.id);', "self excluded from invitees");
+has('if(!m||!isMyInviteeMember(m))return;', "actions use inviter link, not selected org");
 has('confirmRemoveMember:"{name} از {org} حذف شود؟', "confirm names person and organization");
-has('if(m.role==="manager")text+=t("confirmRemoveManager")', "manager removal warning");
+has('if(!pending&&m.role==="manager")text+=t("confirmRemoveManager")', "manager removal warning");
 has('confirmBlockMember:"{name} بلاک شود؟ کل حسابش بلاک می‌شود', "account block confirm");
-has('t("memberAccountSetup")', "setup message when SQL not run");
+has('t("inviteeSetupAll")', "setup message when SQL not run");
 
 /* Client calls */
 ok(client.includes('orgMembers: function (orgId)'), "orgMembers client");
@@ -78,8 +73,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.26"), "version 2.26");
-ok(sw.includes("workhours-group-v65"), "cache v63");
+ok(index.includes("Version 2.27"), "version 2.27");
+ok(sw.includes("workhours-group-v66"), "cache v63");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
@@ -102,8 +97,7 @@ ok(sw.includes("network first"), "SW network-first for code, no mixed versions")
 
 /* Exact Davoud shape: owner, second account accepted Berre manager with
    invited_by null, Elina pending created by that second account. */
-has('if(m.role==="manager"&&m.user_id!==u.id) return true;',
-  "org manager is always program manager invitee");
+ok(client.includes('myInviteesFallback'), "pre-SQL fallback across organizations");
 ok(client.includes("fall back to plain memberships"), "orgMembers embed fallback");
 (function(){
   var u={id:"owner-id"};
@@ -136,9 +130,8 @@ ok((auth.match(/memberEmail:"/g)||[]).length===14, "memberEmail in 14 languages"
 has('errInvalidEmail', "email validated");
 has('choiceHtml("memberEditRole"', "edit role");
 has('choiceHtml("memberEditBranch"', "edit branch scope");
-has('WGSupa.updateMyInvitee(m.id,f', "save via RPC");
-has('i.status==="accepted"&&i.invited_by===u.id&&\n        (i.role===m.role||m.invited_by===u.id)',
-  "email fallback from accepted invitation");
+has('WGSupa.updateMyInviteeLink(m.id,f', "save via link RPC");
+has('if(m.email) return m.email;', "email from invitee link");
 ok(client.includes('updateMyInvitee: function'), "client updateMyInvitee");
 ok(client.includes('first_name,last_name,phone,gender'), "orgMembers loads profile fields");
 const editSql = fs.readFileSync(path.join(root, "supabase/edit-my-invitee.sql"), "utf8");
@@ -153,21 +146,21 @@ ok(editSql.includes("p_email") && editSql.includes("public.user_emails") && !edi
 ok(client.includes("p_email:"), "client sends p_email");
 console.log("members 2.19 tests passed:", n);
 
-/* ورژن 2.26: Davoud Dec 20 — delete removes the WHOLE user, block stops
+/* ورژن 2.27: Davoud Dec 20 — delete removes the WHOLE user, block stops
    sign-in with a message, organizations removable separately. */
 const delSql = fs.readFileSync(path.join(root, "supabase/delete-block-user.sql"), "utf8");
-has('WGSupa.deleteMyInvitee(m.id)', "delete button deletes whole user");
+has('WGSupa.deleteMyInviteeLink(m.id)', "delete button deletes whole user");
 has('t("confirmDeleteUser")', "confirm says whole account deleted");
 has('confirmDeleteUser:"{name} به‌طور کامل حذف شود؟ کل حسابش', "FA whole-account confirm");
-has('WGSupa.setMyInviteeBlocked(m.id,blocked)', "block is account-level RPC");
+has('WGSupa.setInviteeLinkBlocked(m.id,blocked)', "block is account-level RPC");
 has('WGSupa.myBlocked()', "blocked checked on session load");
 has('msg = t("blockedLoginMsg")', "blocked message shown");
 has('blockedLoginMsg:"حساب شما بلاک شده است و نمی‌توانید وارد شوید', "FA blocked login message");
 has('data-remove-org-member', "per-organization remove button");
 has('removeFromOrg:"حذف مجموعه"', "FA remove organization label");
-has('WGSupa.removeMyInviteeOrg(anchor.id', "per-org removal RPC");
+has('WGSupa.removeInviteeLinkOrg(anchor.id', "per-org removal RPC");
 has('inviteeOrgsHtml(m)', "invitee organizations listed in edit form");
-ok(client.includes('"/rest/v1/rpc/delete_my_invitee"'), "delete RPC client");
+ok(client.includes('"/rest/v1/rpc/delete_my_invitee_link"'), "delete RPC client");
 ok(client.includes('"/rest/v1/rpc/my_blocked"'), "my_blocked client");
 const delNorm = delSql.replace(/\s+/g, " ");
 ok(delNorm.includes("delete from auth.users where id = v_user"), "auth user deleted");
@@ -233,3 +226,23 @@ ok(delNorm.includes("supervisor_id = excluded.supervisor_id"),
 ok(!delNorm.includes("delete from public.records"),
  "reassignment keeps existing records");
 console.log("reassign existing invitee tests passed:",n);
+
+/* ورژن 2.27: invitees survive organization deletion. */
+const allSql = fs.readFileSync(path.join(root, "supabase/my-invitees-all.sql"), "utf8");
+const allNorm = allSql.replace(/\s+/g, " ");
+ok(allNorm.includes("create table if not exists public.invitee_links"), "durable invitee links table");
+ok(allNorm.includes("where l.inviter_id = auth.uid()"), "list scoped to inviter");
+ok(allNorm.includes("invitation_link_sync"), "invitation trigger keeps link");
+ok(allNorm.includes("membership_link_sync"), "membership trigger keeps link");
+ok(allNorm.includes("o.created_by, o.manager_id"), "org manager backfilled");
+ok(allNorm.includes("claim_my_invitee"), "older invitee claim by email");
+ok(allNorm.includes("delete_my_invitee_link"), "delete by link");
+ok(allNorm.includes("set_invitee_link_blocked"), "block by link");
+ok(allNorm.includes("update_my_invitee_link"), "edit by link");
+ok(!allSql.includes("--") && !allSql.includes('"'), "all-invitees SQL copy-safe");
+ok(allSql.split("\n").every(function(l){return l.length<=40;}), "all-invitees SQL short lines");
+has('orgs||t("inviteeNoOrg")', "organizations or no-organization shown");
+has('inviteePending:"در انتظار"', "pending chip FA");
+has('claimInviteeBtn', "claim button");
+ok(!auth.includes("myInviteesHtml(o)"), "title not selected organization");
+console.log("members 2.27 tests passed:", n);

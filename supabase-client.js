@@ -395,6 +395,111 @@ var WGSupa = (function () {
         .then(function (r) { return r === true; })
         .catch(function () { return false; });
     },
+    /* ورژن 2.27: every person the signed-in user invited, across
+       all organizations and after an organization is deleted.
+       Durable invitee_links rows are the anchor, not memberships
+       in the currently selected organization. */
+    myAllInvitees: function () {
+      return req("POST", "/rest/v1/rpc/my_all_invitees", {});
+    },
+    claimMyInvitee: function (email) {
+      return req("POST", "/rest/v1/rpc/claim_my_invitee",
+        { p_email: String(email || "").trim().toLowerCase() });
+    },
+    updateMyInviteeLink: function (linkId, profile, role, branchId, branchSet) {
+      var f = profile || {};
+      return req("POST", "/rest/v1/rpc/update_my_invitee_link", {
+        p_link: linkId,
+        p_first_name: String(f.first_name || "").trim(),
+        p_last_name: String(f.last_name || "").trim(),
+        p_email: String(f.email || "").trim().toLowerCase(),
+        p_role: role || "employee",
+        p_branch: branchId || null,
+        p_branch_set: !!branchSet
+      });
+    },
+    deleteMyInviteeLink: function (linkId) {
+      return req("POST", "/rest/v1/rpc/delete_my_invitee_link",
+        { p_link: linkId });
+    },
+    setInviteeLinkBlocked: function (linkId, blocked) {
+      return req("POST", "/rest/v1/rpc/set_invitee_link_blocked",
+        { p_link: linkId, p_blocked: !!blocked });
+    },
+    myInviteeLinkOrgs: function (linkId) {
+      return req("POST", "/rest/v1/rpc/my_invitee_link_orgs",
+        { p_link: linkId });
+    },
+    removeInviteeLinkOrg: function (linkId, targetMembershipId) {
+      return req("POST", "/rest/v1/rpc/remove_invitee_link_org",
+        { p_link: linkId, p_target_membership: targetMembershipId });
+    },
+    /* Pre-SQL fallback: my invitations and memberships in every
+       organization, never only the selected organization. */
+    myInviteesFallback: function () {
+      var me = api.user() && api.user().id;
+      if (!me) return Promise.resolve([]);
+      var inv = req("GET", "/rest/v1/invitations?invited_by=eq." + me +
+        "&status=in.(pending,accepted)&select=*,organizations(name)&order=expires_at.desc")
+        .catch(function () { return []; });
+      var mem = req("GET", "/rest/v1/memberships?invited_by=eq." + me +
+        "&select=*,organizations(name),profiles(display_name,first_name,last_name,blocked,user_emails(email,is_primary)),membership_branches(branch_id)")
+        .catch(function () { return []; });
+      return Promise.all([inv, mem]).then(function (all) {
+        var byEmail = {};
+        (all[0] || []).forEach(function (i) {
+          var email = String(i.email || "").toLowerCase();
+          if (!email) return;
+          var r = byEmail[email] || (byEmail[email] = {
+            id: "invite:" + i.id, user_id: null, email: email,
+            first_name: "", last_name: "", display_name: "",
+            invitee_name: "", role: i.role, status: i.status,
+            blocked: false, org_names: "", last_org_name: "",
+            membership_id: null, membership_org_id: i.org_id || null, branch_id: i.branch_id || null,
+            pending_count: 0, _orgs: {}
+          });
+          r.role = i.role || r.role;
+          if (i.status === "accepted") r.status = "accepted";
+          if (i.status === "pending") r.pending_count++;
+          var org = i.organizations && i.organizations.name;
+          if (org) { r._orgs[org] = 1; r.last_org_name = org; }
+        });
+        (all[1] || []).forEach(function (m) {
+          var p = m.profiles || {};
+          var emails = p.user_emails || [];
+          var primary = emails.find(function (e) { return e.is_primary; }) || emails[0] || {};
+          var email = String(primary.email || "").toLowerCase();
+          var key = email || ("user:" + m.user_id);
+          var r = byEmail[key] || (byEmail[key] = {
+            id: "member:" + m.id, user_id: m.user_id, email: email,
+            first_name: "", last_name: "", display_name: "",
+            invitee_name: "", role: m.role, status: "accepted",
+            blocked: false, org_names: "", last_org_name: "",
+            membership_id: m.id, membership_org_id: m.org_id || null, branch_id: null,
+            pending_count: 0, _orgs: {}
+          });
+          r.user_id = m.user_id;
+          r.first_name = p.first_name || r.first_name;
+          r.last_name = p.last_name || r.last_name;
+          r.display_name = p.display_name || r.display_name;
+          r.role = m.role || r.role;
+          r.status = "accepted";
+          r.blocked = !!p.blocked || m.status === "blocked";
+          r.membership_id = r.membership_id || m.id;
+          r.membership_org_id = r.membership_org_id || m.org_id;
+          var mb = (m.membership_branches || [])[0];
+          if (mb) r.branch_id = mb.branch_id;
+          var org = m.organizations && m.organizations.name;
+          if (org) { r._orgs[org] = 1; r.last_org_name = org; }
+        });
+        return Object.keys(byEmail).map(function (k) {
+          var r = byEmail[k];
+          r.org_names = Object.keys(r._orgs).join(", ");
+          delete r._orgs;
+          return r;
+        });
+      });
+    },
     myInviteeOrgs: function (membershipId) {
       return req("POST", "/rest/v1/rpc/my_invitee_orgs",
         { p_membership: membershipId });

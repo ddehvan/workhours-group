@@ -161,8 +161,13 @@
     tl:{errEmailNotConfirmed:"Hindi pa kumpirmado ang email. Kumpirmahin muna ang email mo, tapos mag-sign in.",errInvalidCredentials:"Mali ang email o password.",errUserExists:"May account na sa email na ito. Mag-sign in.",errWeakPassword:"Hindi sapat ang lakas ng password.",errInvalidEmail:"Maglagay ng wastong email.",errRateLimit:"Masyadong maraming subok. Maghintay sandali at subukan ulit.",errSignupsDisabled:"Sarado muna ang bagong registration.",errNetwork:"Hindi maabot ang server. Suriin ang connection at subukan ulit.",errAuthGeneric:"May nangyaring mali. Subukan ulit."},
     uk:{errEmailNotConfirmed:"Пошту не підтверджено. Спочатку підтвердьте пошту, потім увійдіть.",errInvalidCredentials:"Неправильна пошта або пароль.",errUserExists:"Обліковий запис із цією поштою вже існує. Увійдіть.",errWeakPassword:"Пароль недостатньо надійний.",errInvalidEmail:"Введіть правильну пошту.",errRateLimit:"Забагато спроб. Зачекайте трохи і спробуйте ще раз.",errSignupsDisabled:"Нову реєстрацію зараз вимкнено.",errNetwork:"Не вдалося зв’язатися з сервером. Перевірте з’єднання і спробуйте ще раз.",errAuthGeneric:"Щось пішло не так. Спробуйте ще раз."}
   };
+  var INVITEE_ALL_STR = {
+    en:{inviteePending:"Pending",inviteeNoOrg:"No organization now",inviteeAllNote:"Everyone you invited, in every organization, even if their organization was deleted.",claimInvitee:"Add an existing invitee by email",claimInviteeNote:"If an older invitee is missing because their organization was deleted, enter their account email to bring them back into this list.",claimInviteeBtn:"Add to my invitees",inviteeSetupAll:"To keep invitees after an organization is deleted, run supabase/my-invitees-all.sql once in Supabase SQL Editor."},
+    fa:{inviteePending:"در انتظار",inviteeNoOrg:"فعلاً مجموعه‌ای ندارد",inviteeAllNote:"همه‌ی کسانی که شما دعوت کرده‌اید، در همه‌ی مجموعه‌ها، حتی اگر مجموعه‌شان حذف شده باشد.",claimInvitee:"افزودن دعوت‌شده‌ی موجود با ایمیل",claimInviteeNote:"اگر دعوت‌شده‌ی قدیمی به‌علت حذف مجموعه در فهرست نیست، ایمیل حسابش را بنویسید تا به این فهرست برگردد.",claimInviteeBtn:"افزودن به دعوت‌شده‌های من",inviteeSetupAll:"برای ماندن دعوت‌شده‌ها بعد از حذف مجموعه، فایل supabase/my-invitees-all.sql را یک بار در Supabase SQL Editor اجرا کنید."},
+    tr:{inviteePending:"Bekliyor",inviteeNoOrg:"Şu anda kuruluşu yok",inviteeAllNote:"Davet ettiğiniz herkes, her kuruluşta, kuruluşu silinmiş olsa bile.",claimInvitee:"Var olan davetliyi e-postayla ekle",claimInviteeNote:"Eski bir davetli kuruluşu silindiği için listede yoksa, hesabının e-postasını yazın; listeye geri gelsin.",claimInviteeBtn:"Davetlilerime ekle",inviteeSetupAll:"Davetlilerin kuruluş silindikten sonra da kalması için supabase/my-invitees-all.sql dosyasını Supabase SQL Editor’da bir kez çalıştırın."}
+  };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || AUTH_ERR_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || AUTH_ERR_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -185,7 +190,7 @@
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {first:"",last:"",phone:"",gender:"",email:""};
   var selectedOrgId = ""; try { selectedOrgId = localStorage.getItem("wg-selected-org") || ""; } catch(e) {}
-  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], editingBranch = null, editingMemberId = null, inviteSetupNeeded = false, inviteeOrgRows = {};
+  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], editingBranch = null, editingMemberId = null, inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeSetupNeeded = false;
   var inviteEmailState = {};
   var orgSearch = "";
   var selectedSpace = ""; try { selectedSpace = localStorage.getItem("wg-selected-space") || ""; } catch(e) {}
@@ -319,7 +324,7 @@
       (createOrgOpen || !orgs.length) + '">' + t(createOrgOpen || !orgs.length ? "hideCreateOrg" : "showCreateOrg") +
       "</button>" + createForm : "";
     var nav=bottomNavHtml();
-    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml() + nav;
+    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml():"") + nav;
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
@@ -476,6 +481,7 @@
   function bottomTabs(){
     if(!spaces) return [["user",t("userTab")]];
     if(canManageOrg()) return [["invites",t("invites")]].concat(canSeeBranches()?[["branches",t("branches")]]:[]).concat([["settings",t("settings")],["user",t("userTab")]]);
+    if((spaces&&spaces.owner)||memberRows.length) return [["invites",t("invites")],["user",t("userTab")]];
     if(canSeeBranches()) return [["branches",t("branches")],["user",t("userTab")]];
     return [["user",t("userTab")]];
   }
@@ -523,43 +529,21 @@
      invited never appear here and cannot be removed/blocked by him. */
   function isMyInviteeMember(m){
     var u=WGSupa.user()||{};
-    if(!(spaces&&spaces.owner&&m)) return false;
-    if(m.invited_by&&m.invited_by===u.id) return true;
-    /* Backfill gap: memberships accepted before invited_by existed may
-       have it null (the SQL backfill joins user_emails, which can miss).
-       Match them through the accepted invitation he created: same email,
-       or the organization manager from his accepted manager invitation. */
-    /* The organization manager is always the program manager's invitee:
-       only he invites a manager. This holds even when invited_by and the
-       accepted-invitation row are both missing on old data. */
-    if(m.role==="manager"&&m.user_id!==u.id) return true;
-    var email=memberEmail(m).toLowerCase();
-    return inviteRows.some(function(i){
-      return i.status==="accepted"&&i.invited_by===u.id&&
-        ((email&&String(i.email||"").toLowerCase()===email)||
-         (i.role==="manager"&&m.role==="manager"));
-    });
+    return !!(m&&m.user_id!==u.id);
   }
   function memberName(m){
     var p=m.profiles||{};
     var emails=p.user_emails||[];
     var primary=emails.find(function(e){return e.is_primary;})||emails[0]||{};
-    return WGProfile.composeName(p.first_name,p.last_name)||p.display_name||primary.email||"";
+    return WGProfile.composeName(m.first_name||p.first_name,m.last_name||p.last_name)||m.display_name||p.display_name||m.invitee_name||primary.email||m.email||"";
   }
   function memberEmail(m){
+    if(m.email) return m.email;
     var emails=(m.profiles&&m.profiles.user_emails)||[];
     var primary=emails.find(function(e){return e.is_primary;})||emails[0]||{};
-    if(primary.email) return primary.email;
-    /* ورژن 2.19: old accounts may have no user_emails row and an empty
-       profile (Davoud screenshot Dec 20: manager row with no name/email).
-       Fall back to the accepted invitation he created for this member. */
-    var u=WGSupa.user()||{};
-    var inv=inviteRows.find(function(i){
-      return i.status==="accepted"&&i.invited_by===u.id&&
-        (i.role===m.role||m.invited_by===u.id);});
-    return (inv&&inv.email)||"";
+    return primary.email||"";
   }
-  function memberBlocked(m){ return m.status==="blocked"||m.active===false||!!(m.profiles&&m.profiles.blocked); }
+  function memberBlocked(m){ return !!m.blocked||m.status==="blocked"||m.active===false||!!(m.profiles&&m.profiles.blocked); }
   /* ورژن 2.23: the invitee's organizations, each removable on its own
      (حذف مجموعه) without deleting the whole user. Loaded when the edit
      form opens; see supabase/delete-block-user.sql. */
@@ -570,48 +554,51 @@
     var list=rows.length?rows.map(function(r){
       return '<div class="branchRow"><div><strong>'+esc(r.org_name)+'</strong> <span class="chip">'+esc(t(r.status==="blocked"?"memberBlocked":"memberActive"))+'</span>'+
         '<div class="small">'+esc(t(r.role)||r.role)+'</div></div>'+
-        '<span><button class="smallBtn danger" type="button" data-remove-org-member="'+esc(r.membership_id)+'" data-anchor-member="'+esc(m.id)+'" data-org-name="'+esc(r.org_name)+'" data-member-name="'+esc(name)+'">'+t("removeFromOrg")+'</button></span></div>';
+    Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=memberRows.find(function(x){return x.id===btn.getAttribute("data-anchor-member");});if(!anchor||!isMyInviteeMember(anchor))return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;WGSupa.removeInviteeLinkOrg(anchor.id,btn.getAttribute("data-remove-org-member")).then(function(){msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData();}).then(function(){var m2=memberRows.find(function(x){return x.id===anchor.id;});if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msg=/remove_invitee_link_org|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     }).join(""):'<p class="small">'+t("noMyInvitees")+'</p>';
     return '<label class="f">'+t("inviteeOrgs")+'</label>'+list;
   }
   function loadInviteeOrgs(m){
-    return WGSupa.myInviteeOrgs(m.id).then(function(r){
+    return (String(m.id).indexOf(":")>=0?Promise.resolve([]):WGSupa.myInviteeLinkOrgs(m.id)).then(function(r){
       inviteeOrgRows[m.id]=r||[]; render();
     }).catch(function(){ inviteeOrgRows[m.id]=[]; });
   }
   function memberEditFormHtml(m){
     var p=m.profiles||{};
-    var branchId=((m.membership_branches||[])[0]||{}).branch_id||"";
+    var branchId=m.branch_id||((m.membership_branches||[])[0]||{}).branch_id||""; var nameParts=String(m.invitee_name||"").trim().split(/\s+/); var first=m.first_name||p.first_name||nameParts[0]||""; var last=m.last_name||p.last_name||nameParts.slice(1).join(" "); var showBranch=!!(m.membership_id&&selectedOrg()&&m.membership_org_id===selectedOrg().id);
     /* ورژن 2.19: Davoud Dec 20 — no gender, no phone in invitee edit;
        email instead (prefilled, required). Name/role/بخش stay. */
     return '<div class="memberEditForm">'+
       '<label class="f" for="memberEditFirst">'+t("firstName")+'</label>'+
-      '<input id="memberEditFirst" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" value="'+esc(p.first_name||"")+'">'+
+      '<input id="memberEditFirst" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" value="'+esc(first)+'>'+
       '<label class="f" for="memberEditLast">'+t("lastName")+'</label>'+
-      '<input id="memberEditLast" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" value="'+esc(p.last_name||"")+'">'+
+      '<input id="memberEditLast" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" value="'+esc(last)+'>'+
       '<label class="f" for="memberEditEmail">'+t("memberEmail")+'</label>'+
       '<input id="memberEditEmail" name="member-email" type="email" inputmode="email" autocomplete="off" dir="ltr" required value="'+esc(memberEmail(m))+'">'+
       '<label class="f">'+t("inviteRole")+'</label>'+
       choiceHtml("memberEditRole",ROLES.map(function(r){return {value:r,label:t(r)};}),m.role)+
-      '<label class="f">'+t("inviteBranch")+'</label>'+
-      choiceHtml("memberEditBranch",[{value:"",label:t("allBranches")}].concat(branchRows.map(function(b){return {value:b.id,label:b.name};})),branchId)+
+      (showBranch?'<label class="f">'+t("inviteBranch")+'</label>'+
+      choiceHtml("memberEditBranch",[{value:"",label:t("allBranches")}].concat(branchRows.map(function(b){return {value:b.id,label:b.name};})),branchId):'')+
       inviteeOrgsHtml(m)+
       '<button class="bigBtn teal" type="button" data-save-member="'+esc(m.id)+'">'+t("saveMember")+'</button>'+
       '<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button></div>';
   }
-  function myInviteesHtml(o){
-    if(!(spaces&&spaces.owner)) return "";
+  function myInviteesHtml(){
+    if(!(spaces&&(spaces.owner||canManageOrg()||memberRows.length))) return "";
     var u=WGSupa.user()||{};
     var mine=memberRows.filter(isMyInviteeMember);
     var rows=mine.length?mine.map(function(m){
-      var name=memberName(m), email=memberEmail(m), blocked=memberBlocked(m), self=m.user_id===u.id;
+      var name=memberName(m), email=memberEmail(m), blocked=memberBlocked(m), pending=m.status==="pending"||!m.user_id;
       var shown=name||email;
-      return '<div class="branchRow"><div><strong>'+esc(shown)+'</strong>'+(blocked?' <span class="chip">'+t("memberBlocked")+'</span>':' <span class="chip">'+t("memberActive")+'</span>')+
-        '<div class="small">'+esc(email)+(email?' · ':'')+esc(t(m.role)||m.role)+'</div></div>'+
-        (self?'':'<span><button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> <button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> <button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span>')+'</div>'+
+      var orgs=m.org_names||"";
+      return '<div class="branchRow"><div><strong>'+esc(shown)+'</strong> <span class="chip">'+t(pending?"inviteePending":blocked?"memberBlocked":"memberActive")+'</span>'+(m.pending_count&&!pending?' <span class="chip">'+t("inviteePending")+'</span>':'')+
+        '<div class="small">'+esc(email)+(email?' · ':'')+esc(t(m.role)||m.role||"")+'</div>'+
+        '<div class="small">'+esc(orgs||t("inviteeNoOrg"))+'</div></div>'+
+        '<span><button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+(pending?'':'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> ')+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span></div>'+
         (editingMemberId===m.id?memberEditFormHtml(m):'');
     }).join(""):'<p class="small">'+t("noMyInvitees")+'</p>';
-    return '<section class="card"><h2>'+t("myInvitees")+' · '+esc(o.name)+'</h2>'+rows+'</section>';
+    var claim=(spaces&&spaces.owner)?'<h2 style="margin-top:16px">'+t("claimInvitee")+'</h2><p class="small">'+t("claimInviteeNote")+'</p><label class="f" for="claimInviteeEmail">'+t("memberEmail")+'</label><input id="claimInviteeEmail" name="claim-invitee-email" type="email" inputmode="email" autocomplete="off" dir="ltr"><button class="bigBtn light" id="claimInviteeBtn" type="button">'+t("claimInviteeBtn")+'</button>':'';
+    return '<section class="card"><h2>'+t("myInvitees")+'</h2><p class="small">'+t("inviteeAllNote")+'</p>'+(inviteeSetupNeeded?'<p class="small">'+t("inviteeSetupAll")+'</p>':'')+rows+claim+'</section>';
   }
   function orgPanelsHtml(){
     if(orgTab==="user") return userPanelHtml();
@@ -657,9 +644,9 @@
       '<button class="bigBtn light" id="openTemplateSettings" type="button">'+t("editTemplateSettings")+'</button>'+
       '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2>'+invList+'</section>':'';
     var branchesPanel=showBranches?'<section class="card"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>':"";
-    if(!manage) return branchesPanel;
+    if(!manage) return orgTab==="invites"?"":branchesPanel;
     var settingsPanel=orgEditHtml(o,manage)+'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
-    return orgTab==="branches"?branchesPanel:orgTab==="settings"?settingsPanel:inviteForm+myInviteesHtml(o);
+    return orgTab==="branches"?branchesPanel:orgTab==="settings"?settingsPanel:inviteForm;
   }
   var EYE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   var EYE_OFF = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -852,13 +839,14 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteBranch(btn.getAttribute("data-delete-branch")).then(function(){msg=t("branchDeleted");msgErr=false;editingBranch=null;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-cancel-invite");});if(!inv||inv.invited_by!==(WGSupa.user()||{}).id)return;WGSupa.cancelInvitation(btn.getAttribute("data-cancel-invite")).then(function(){msg=t("inviteCancelled");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var o=selectedOrg();var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-remove-member");});if(!o||!m||!isMyInviteeMember(m))return;var u=WGSupa.user()||{};if(m.user_id===u.id){msg=t("cannotRemoveSelf");msgErr=true;render();return;}var name=memberName(m)||memberEmail(m);var text=t("confirmDeleteUser").replace("{name}",name);if(m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;WGSupa.deleteMyInvitee(m.id).then(function(){editingMemberId=null;msg=t("userDeleted").replace("{name}",name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/delete_my_invitee|function|schema cache|not found/i.test(e.message||"")?t("memberAccountSetup"):e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=memberRows.find(function(x){return x.id===btn.getAttribute("data-anchor-member");});if(!anchor||!isMyInviteeMember(anchor))return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;WGSupa.removeMyInviteeOrg(anchor.id,btn.getAttribute("data-remove-org-member")).then(function(){msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData();}).then(function(){var m2=memberRows.find(function(x){return x.id===anchor.id;});if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msg=/remove_my_invitee_org|function|schema cache|not found/i.test(e.message||"")?t("memberAccountSetup"):e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var o=selectedOrg();var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-block-member");});if(!o||!m||!isMyInviteeMember(m))return;var u=WGSupa.user()||{};if(m.user_id===u.id){msg=t("cannotRemoveSelf");msgErr=true;render();return;}var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name)))return;WGSupa.setMyInviteeBlocked(m.id,blocked).then(function(){msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",o.name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/set_my_invitee_blocked|function|schema cache|not found/i.test(e.message||"")?t("memberAccountSetup"):e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-remove-member");});if(!m||!isMyInviteeMember(m))return;var name=memberName(m)||memberEmail(m);var pending=m.status==="pending"||!m.user_id;var text=pending?t("confirmRemoveMember").replace("{name}",name).replace("{org}",m.org_names||m.last_org_name||""):t("confirmDeleteUser").replace("{name}",name);if(!pending&&m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;WGSupa.deleteMyInviteeLink(m.id).then(function(){editingMemberId=null;msg=t("userDeleted").replace("{name}",name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/delete_my_invitee_link|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=memberRows.find(function(x){return x.id===btn.getAttribute("data-anchor-member");});if(!anchor||!isMyInviteeMember(anchor))return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;WGSupa.removeInviteeLinkOrg(anchor.id,btn.getAttribute("data-remove-org-member")).then(function(){msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData();}).then(function(){var m2=memberRows.find(function(x){return x.id===anchor.id;});if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msg=/remove_invitee_link_org|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-block-member");});if(!m||!isMyInviteeMember(m)||!m.user_id)return;var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name)))return;WGSupa.setInviteeLinkBlocked(m.id,blocked).then(function(){msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",m.org_names||"");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/set_invitee_link_blocked|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-member]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-member");editingMemberId=editingMemberId===id?null:id;render();if(editingMemberId){var m=memberRows.find(function(x){return x.id===id;});if(m)loadInviteeOrgs(m);}};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-save-member");});if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){msg=t("errInvalidEmail");msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchEl=document.getElementById("memberEditBranch");WGSupa.updateMyInvitee(m.id,f,roleEl?roleEl.value:m.role,branchEl?branchEl.value:"").then(function(){editingMemberId=null;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/update_my_invitee|function|schema cache|not found/i.test(e.message||"")?t("memberEditSetup"):e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-save-member");});if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){msg=t("errInvalidEmail");msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchEl=document.getElementById("memberEditBranch");WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchEl?branchEl.value:"",!!branchEl).then(function(){editingMemberId=null;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/update_my_invitee_link|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||!canManageOrg()||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.sendInvitationEmail(inv.id,inviteSubject(o),inviteTextFor(o,inv)).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+friendly(e)+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
+    if((b=document.getElementById("claimInviteeBtn")))b.onclick=function(){var email=((document.getElementById("claimInviteeEmail")||{}).value||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg=t("errInvalidEmail");msgErr=true;render();return;}WGSupa.claimMyInvitee(email).then(function(){msg=t("memberSaved").replace("{name}",email);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/claim_my_invitee|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){WGSupa.acceptInvitation(btn.getAttribute("data-accept-invite")).then(function(){clearInviteParam();msg=t("inviteAccepted");msgErr=false;return loadSpaces();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
@@ -1052,7 +1040,8 @@
     if(o && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
       if(canSeeBranches()||(spaces&&spaces.owner)) jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){msg=e.message;msgErr=true;}));
       if(canManageOrg()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
-      if(spaces&&spaces.owner) jobs.push(WGSupa.orgMembers(o.id).then(function(r){memberRows=r||[];}).catch(function(e){memberRows=[];msg=e.message;msgErr=true;})); }
+    }
+    jobs.push(WGSupa.myAllInvitees().then(function(r){memberRows=r||[];inviteeSetupNeeded=false;}).catch(function(){return WGSupa.myInviteesFallback().then(function(r){memberRows=r||[];inviteeSetupNeeded=true;}).catch(function(){memberRows=[];inviteeSetupNeeded=true;});}));
     jobs.push(WGSupa.myInvitations().then(function(r){myInviteRows=r||[];inviteSetupNeeded=false;}).catch(function(){myInviteRows=[];inviteSetupNeeded=true;}));
     return Promise.all(jobs);
   }
