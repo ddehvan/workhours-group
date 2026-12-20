@@ -39,8 +39,8 @@ assert.ok(!auth.includes("supaName"), "single name field replaced"); n++;
 assert.ok(client.includes("first_name: p.first_name"), "client saves first name"); n++;
 assert.ok(client.includes("profileSetup"), "graceful fallback before SQL"); n++;
 assert.ok(index.includes("profile-fields.js"), "profile script loaded"); n++;
-assert.ok(index.includes("Version 2.11"), "version 2.11"); n++;
-assert.ok(sw.includes("workhours-group-v50"), "cache v50"); n++;
+assert.ok(index.includes("Version 2.12"), "version 2.12"); n++;
+assert.ok(sw.includes("workhours-group-v51"), "cache v51"); n++;
 ["first_name","last_name","phone","gender"].forEach(function(col){
   assert.ok(sql.includes("add column if not exists " + col), "sql adds " + col); n++;
 });

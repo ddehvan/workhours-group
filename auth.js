@@ -573,6 +573,15 @@
     var el=document.getElementById("inviteEmailStatus-"+id);
     if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});
   }
+  /* ورژن 2.12: after saving the profile (or changing the password),
+     move to the top of the page so the result message is visible
+     (Davoud Dec 20 11:46). The message card renders at the top. */
+  function renderTopMessage(){
+    render();
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    var go=function(){window.scrollTo({top:0,behavior:"smooth"});};
+    if(window.requestAnimationFrame)window.requestAnimationFrame(go); else setTimeout(go,0);
+  }
   function syncHeaderUser(u){
     var el=document.getElementById("headerUser"); if(!el)return;
     el.hidden=!u;
@@ -625,14 +634,14 @@
       WGSupa.signOut().then(function () { clearInviteParam(); location.reload(); }); };
     if ((b = document.getElementById("profileSave"))) b.onclick = function () {
       var f=readProfileFields("profile");
-      if(!f.first_name||!f.last_name||!f.gender){ msg=t("fieldsRequired"); msgErr=true; render(); return; }
-      if(!WGProfile.validPhone(f.phone)){ msg=t("phoneInvalid"); msgErr=true; render(); return; }
+      if(!f.first_name||!f.last_name||!f.gender){ msg=t("fieldsRequired"); msgErr=true; renderTopMessage(); return; }
+      if(!WGProfile.validPhone(f.phone)){ msg=t("phoneInvalid"); msgErr=true; renderTopMessage(); return; }
       WGSupa.updateProfile(f).then(function(row){
         if(spaces) spaces.profile=Object.assign({},spaces.profile||{},row||f,
           {display_name:WGProfile.composeName(f.first_name,f.last_name)});
-        msg=t("profileSaved"); msgErr=false; render();
+        msg=t("profileSaved"); msgErr=false; renderTopMessage();
       }).catch(function(e){
-        msg=(e&&e.profileSetup)?t("profileSetup"):(e&&e.profileNotSaved)?t("profileNotSaved"):friendly(e); msgErr=true; render(); }); };
+        msg=(e&&e.profileSetup)?t("profileSetup"):(e&&e.profileNotSaved)?t("profileNotSaved"):friendly(e); msgErr=true; renderTopMessage(); }); };
     if ((b = document.getElementById("supaIn"))) b.onclick = function () { go(false); };
     if ((b = document.getElementById("supaUp"))) b.onclick = function () { go(true); };
     ["supaPass","supaPass2","pwCurrent","pwNew","pwNew2","supaFirst","supaLast","supaPhone"].forEach(function(id){
@@ -642,14 +651,14 @@
     if ((b = document.getElementById("pwChangeBtn"))) b.onclick = function(){
       var cur=document.getElementById("pwCurrent").value;
       var nw=document.getElementById("pwNew").value;
-      if(typeof WGPassword==="undefined" || !WGPassword.strong(nw)){ msg=t("pwWeak"); msgErr=true; render(); return; }
-      if(nw!==document.getElementById("pwNew2").value){ msg=t("mismatch"); msgErr=true; render(); return; }
-      if(nw===cur){ msg=t("pwSame"); msgErr=true; render(); return; }
+      if(typeof WGPassword==="undefined" || !WGPassword.strong(nw)){ msg=t("pwWeak"); msgErr=true; renderTopMessage(); return; }
+      if(nw!==document.getElementById("pwNew2").value){ msg=t("mismatch"); msgErr=true; renderTopMessage(); return; }
+      if(nw===cur){ msg=t("pwSame"); msgErr=true; renderTopMessage(); return; }
       WGSupa.changePassword(cur,nw).then(function(){
-        msg=t("pwChanged"); msgErr=false; render();
+        msg=t("pwChanged"); msgErr=false; renderTopMessage();
       }).catch(function(e){
         msg=(e && e.currentPasswordWrong) ? t("pwCurrentWrong") : friendly(e);
-        msgErr=true; render();
+        msgErr=true; renderTopMessage();
       });
     };
     /* ورژن 2.11: live phone formatting in profile + invite
