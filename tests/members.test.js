@@ -40,15 +40,15 @@ has('myInvitees:"کسانی که من دعوت کرده‌ام"', "FA title");
 has('memberBlocked:"بلاک‌شده"', "FA blocked chip");
 has('unblockMember:"رفع بلاک"', "FA unblock");
 has('t(blocked?"unblockMember":"blockMember")', "block/unblock toggle");
-has('memberBlocked(m){ return m.status==="blocked"||m.active===false; }', "blocked state read");
+has('memberBlocked(m){ return m.status==="blocked"||m.active===false||!!(m.profiles&&m.profiles.blocked); }', "blocked state read incl account block");
 
 /* Remove/block guards */
 has('if(m.user_id===u.id){msg=t("cannotRemoveSelf")', "self remove/block blocked in UI");
 has('if(!o||!m||!isMyInviteeMember(m))return;', "actions refuse non-own invitees");
 has('confirmRemoveMember:"{name} از {org} حذف شود؟', "confirm names person and organization");
 has('if(m.role==="manager")text+=t("confirmRemoveManager")', "manager removal warning");
-has('confirmBlockMember:"{name} در {org} بلاک شود؟', "block confirm");
-has('t("memberSetup")', "setup message when SQL not run");
+has('confirmBlockMember:"{name} بلاک شود؟ کل حسابش بلاک می‌شود', "account block confirm");
+has('t("memberAccountSetup")', "setup message when SQL not run");
 
 /* Client calls */
 ok(client.includes('orgMembers: function (orgId)'), "orgMembers client");
@@ -78,8 +78,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.22"), "version 2.22");
-ok(sw.includes("workhours-group-v61"), "cache v61");
+ok(index.includes("Version 2.23"), "version 2.23");
+ok(sw.includes("workhours-group-v62"), "cache v62");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
@@ -152,3 +152,33 @@ ok(editSql.includes("update_my_invitee") && editSql.includes("is_owner()") &&
 ok(editSql.includes("p_email") && editSql.includes("public.user_emails") && !editSql.includes("p_phone") && !editSql.includes("p_gender"), "edit SQL email, no phone/gender");
 ok(client.includes("p_email:"), "client sends p_email");
 console.log("members 2.19 tests passed:", n);
+
+/* ورژن 2.23: Davoud Dec 20 — delete removes the WHOLE user, block stops
+   sign-in with a message, organizations removable separately. */
+const delSql = fs.readFileSync(path.join(root, "supabase/delete-block-user.sql"), "utf8");
+has('WGSupa.deleteMyInvitee(m.id)', "delete button deletes whole user");
+has('t("confirmDeleteUser")', "confirm says whole account deleted");
+has('confirmDeleteUser:"{name} به‌طور کامل حذف شود؟ کل حسابش', "FA whole-account confirm");
+has('WGSupa.setMyInviteeBlocked(m.id,blocked)', "block is account-level RPC");
+has('WGSupa.myBlocked()', "blocked checked on session load");
+has('msg = t("blockedLoginMsg")', "blocked message shown");
+has('blockedLoginMsg:"حساب شما بلاک شده است و نمی‌توانید وارد شوید', "FA blocked login message");
+has('data-remove-org-member', "per-organization remove button");
+has('removeFromOrg:"حذف مجموعه"', "FA remove organization label");
+has('WGSupa.removeMyInviteeOrg(anchor.id', "per-org removal RPC");
+has('inviteeOrgsHtml(m)', "invitee organizations listed in edit form");
+ok(client.includes('"/rest/v1/rpc/delete_my_invitee"'), "delete RPC client");
+ok(client.includes('"/rest/v1/rpc/my_blocked"'), "my_blocked client");
+ok(delSql.includes("delete from auth.users where id = v_user"), "auth user deleted");
+ok(delSql.includes("add column if not exists blocked boolean"), "profile blocked column");
+ok(delSql.includes("create or replace function public.my_blocked()"), "my_blocked RPC");
+ok(delSql.includes("create or replace function public.remove_my_invitee_org"), "per-org remove RPC");
+ok(delSql.includes("m.invited_by = auth.uid() or m.role = 'manager'"), "inviter-only guard");
+ok(delSql.includes("m.user_id = auth.uid()"), "never self guard");
+["confirmDeleteUser","userDeleted","blockedLoginMsg","inviteeOrgs","removeFromOrg",
+ "confirmRemoveFromOrg","memberAccountSetup"]
+ .forEach(function (k) {
+   const count = (auth.match(new RegExp("(^|[,{ ])" + k + ":", "g")) || []).length;
+   ok(count === 14, k + " in 14 languages (got " + count + ")");
+ });
+console.log("members 2.23 tests passed:", n);

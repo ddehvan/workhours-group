@@ -349,7 +349,7 @@ var WGSupa = (function () {
       /* Embedded profile/email join can fail on RLS/FK shape; never let
          that empty the list silently, fall back to plain memberships. */
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
-        "&select=*,profiles(display_name,first_name,last_name,phone,gender,user_emails(email,is_primary)),membership_branches(branch_id)&order=role")
+        "&select=*,profiles(display_name,first_name,last_name,phone,gender,blocked,user_emails(email,is_primary)),membership_branches(branch_id)&order=role")
         .catch(function () {
           /* Before profile-fields.sql the name columns do not exist yet. */
           return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
@@ -376,6 +376,33 @@ var WGSupa = (function () {
     removeMember: function (id) {
       return req("DELETE", "/rest/v1/memberships?id=eq." + id, null, true,
         { "Prefer": "return=representation" }); },
+    /* ورژن 2.23 (Davoud Dec 20): حذف in «کسانی که من دعوت کرده‌ام»
+       deletes the WHOLE user account, block stops sign-in, and each
+       organization membership can be removed separately. Server-side
+       RPCs in supabase/delete-block-user.sql enforce inviter-only. */
+    deleteMyInvitee: function (membershipId) {
+      return req("POST", "/rest/v1/rpc/delete_my_invitee",
+        { p_membership: membershipId });
+    },
+    setMyInviteeBlocked: function (membershipId, blocked) {
+      return req("POST", "/rest/v1/rpc/set_my_invitee_blocked",
+        { p_membership: membershipId, p_blocked: !!blocked });
+    },
+    /* True when my account is blocked. Missing RPC (SQL not run yet)
+       must never lock everyone out, so errors resolve to false. */
+    myBlocked: function () {
+      return req("POST", "/rest/v1/rpc/my_blocked", {})
+        .then(function (r) { return r === true; })
+        .catch(function () { return false; });
+    },
+    myInviteeOrgs: function (membershipId) {
+      return req("POST", "/rest/v1/rpc/my_invitee_orgs",
+        { p_membership: membershipId });
+    },
+    removeMyInviteeOrg: function (membershipId, targetMembershipId) {
+      return req("POST", "/rest/v1/rpc/remove_my_invitee_org",
+        { p_membership: membershipId, p_target_membership: targetMembershipId });
+    },
     /* Block = status blocked + active false (RLS everywhere keys on active);
        unblock reverses both. Only this organization's membership. */
     setMemberBlocked: function (id, blocked) {
