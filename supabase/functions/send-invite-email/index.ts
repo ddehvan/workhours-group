@@ -149,7 +149,9 @@ Deno.serve(async (req: Request) => {
       502,
     );
   } finally {
-    await client.close().catch(() => {});
+    // denomailer close() returns undefined, not a promise. Never call
+    // .catch on it: that throws here and masks the send result as a 500.
+    try { await client.close(); } catch { /* already closed */ }
   }
   return json({ ok: true, to: String(invite.email) });
 });

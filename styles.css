@@ -99,3 +99,5 @@ textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;b
 @media(max-width:560px){.orgPickerText strong{font-size:19px}.orgItems{max-height:52vh}}
 
 .pinnedLabel{color:#8a5a00;background:#fff8dc;border:1.5px solid #e6c65c;border-radius:999px;padding:5px 12px;display:inline-block}
+
+.smallBtn:disabled{opacity:.55;cursor:wait}

@@ -16,7 +16,11 @@ var WGSupa = (function () {
     return Object.assign(h, extra || {});
   }
   function errorText(data, status) {
-    return (data && (data.msg || data.message || data.error_description || data.hint)) || ("HTTP " + status);
+    var detail = data && (data.error || data.msg || data.message ||
+      data.error_description || data.hint);
+    if (detail && typeof detail === "object")
+      detail = detail.message || detail.msg || detail.error_description || "";
+    return detail || ("HTTP " + status);
   }
   function isAuthExpired(e) {
     if (!e) return false;
