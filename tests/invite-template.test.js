@@ -18,4 +18,20 @@ eq(WGInvite.languageLabel("fa", "fa", WGLangNames), "فارسی (FA)", "Persian 
 eq(WGInvite.languageLabel("en", "tr", WGLangNames), "Turkish (TR)", "English UI Turkish label");
 eq(WGInvite.languageLabel("tr", "fa", WGLangNames), "Farsça (FA)", "Turkish UI Persian label");
 eq(WGInvite.languageLabel("tr", "en", WGLangNames), "İngilizce (EN)", "Turkish UI English label");
+eq(WGInvite.LANGUAGES.join(","), "en,fr,tr,fa,az,es,ru,ar,pa,hi,zh,it,tl,uk", "all app languages in order");
+WGInvite.LANGUAGES.forEach(function(code){
+  const text = WGInvite.defaultTemplate(code);
+  assert.ok(text && text !== WGInvite.defaultTemplate("zz") || code === "en", code + " translated default"); n++;
+  WGInvite.VARIABLES.forEach(function(v){
+    assert.ok(text.includes("{{" + v + "}}"), code + " has {{" + v + "}}"); n++;
+  });
+  ["fa","en","tr"].forEach(function(appLang){
+    const label = WGInvite.languageLabel(appLang, code, WGLangNames);
+    assert.ok(label.endsWith("(" + code.toUpperCase() + ")"), appLang + " UI label for " + code); n++;
+  });
+  assert.ok(WGInvite.roleLabel(code, "manager"), code + " manager label"); n++;
+  assert.ok(WGInvite.allBranchesLabel(code), code + " all branches label"); n++;
+});
+eq(WGInvite.languageLabel("fa", "fr", WGLangNames), "فرانسه (FR)", "Persian UI French label");
+eq(WGInvite.languageLabel("fa", "uk", WGLangNames), "اوکراینی (UK)", "Persian UI Ukrainian label");
 console.log("invite-template tests passed:", n);

@@ -50,6 +50,7 @@ th{color:#0b5560}
 .choiceList{position:absolute;inset-inline:0;top:calc(100% + 6px);background:#fff;border:2px solid #0b5560;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:60vh;overflow:auto;z-index:30;padding:6px}
 .choiceItem{display:flex;justify-content:space-between;width:100%;text-align:start;font-size:18px;padding:14px;border:0;border-radius:10px;background:#fff;color:#12312b;cursor:pointer}
 .choiceItem.sel{background:#0e7c86;color:#fff;font-weight:800}
+.orgTabs{position:sticky;top:8px;z-index:20;background:#e8f7f5;padding:6px;border-radius:16px}.orgTabs button{font-size:17px;padding:14px 4px}
 .realInvite{border:3px solid #0e7c86;background:linear-gradient(135deg,#ffffff,#e6f6f0)}
 .realNote{background:#d9f6e8;border:2px solid #17a34a;border-radius:12px;padding:10px 12px;font-weight:800;color:#0b5560}
 .demoInviteCard{opacity:.92}
