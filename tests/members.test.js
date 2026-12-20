@@ -26,7 +26,7 @@ const fixSql = fs.readFileSync(path.join(root, "supabase/fix-my-invitees.sql"), 
 ok(fixSql.includes("join auth.users ue") && fixSql.split("\n").length < 25,
   "tiny fix-my-invitees.sql exists");
 has('var mine=memberRows.filter(isMyInviteeMember);', "only own invitees rendered");
-has('i.status==="pending"&&i.invited_by===meId',
+has('i.status==="pending"&&!!meId&&i.invited_by===meId',
   "pending list for program manager scoped to his own invitations");
 has('if(spaces&&spaces.owner) jobs.push(WGSupa.orgMembers(o.id)',
   "members loaded only for program manager");
@@ -78,9 +78,26 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.1"), "version 2.1");
-ok(sw.includes("workhours-group-v38"), "cache v38");
-has('i.status==="pending"&&i.invited_by===meId', "pending list scoped to own invitations only");
+ok(index.includes("Version 2.2"), "version 2.2");
+ok(sw.includes("workhours-group-v39"), "cache v39");
+has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "email/cancel refuse others' invitations");
+
+/* ورژن 2.2 regression: Elina pending invite created by the second account
+   (org manager) must not show for the program manager; null creator hidden. */
+ok(client.includes('"&invited_by=eq." + me'), "invitations query filters invited_by server-side");
+ok(client.includes("if (!me) return Promise.resolve([])"), "no user -> no invitations");
+ok(sw.includes("network first"), "SW network-first for code, no mixed versions");
+(function(){
+  var meId="owner-id";
+  var rows=[
+    {email:"elinaabbasy@gmail.com",status:"pending",invited_by:"manager-id"},
+    {email:"null-creator@example.com",status:"pending",invited_by:null},
+    {email:"mine@example.com",status:"pending",invited_by:"owner-id"},
+    {email:"accepted@example.com",status:"accepted",invited_by:"owner-id"}];
+  var pending=rows.filter(function(i){return i.status==="pending"&&!!meId&&i.invited_by===meId;});
+  ok(pending.length===1&&pending[0].email==="mine@example.com",
+     "pending simulation: other-creator and null-creator hidden, own shown");
+})();
 console.log("members tests passed:", n);
 

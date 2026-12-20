@@ -1,5 +1,5 @@
 "use strict";
-var CACHE = "workhours-group-v38";
+var CACHE = "workhours-group-v39";
 var SHELL = ["./", "index.html", "styles.css", "logic.js", "seed.js",
   "langnames.js", "app.js", "supabase-config.js", "supabase-client.js",
   "auth.js", "invite-template.js", "org-search.js", "manifest.webmanifest", "icon.svg", "icon-maskable.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
@@ -23,6 +23,19 @@ self.addEventListener("fetch", function (e) {
       caches.open(CACHE).then(function (c) { c.put("index.html", copy); });
       return r;
     }).catch(function () { return caches.match("index.html"); }));
+    return;
+  }
+  /* Code/styles/manifest: network first, cache only as offline fallback.
+     Stale-while-revalidate mixed versions on the phone (new version label
+     with old auth.js), which hid fixes like the pending-invite scoping. */
+  if (/\.(js|css|html|webmanifest)$/.test(url.pathname)) {
+    e.respondWith(fetch(e.request).then(function (r) {
+      if (r && r.ok) {
+        var copy = r.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      }
+      return r;
+    }).catch(function () { return caches.match(e.request); }));
     return;
   }
   e.respondWith(caches.match(e.request).then(function (hit) {

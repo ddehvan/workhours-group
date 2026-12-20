@@ -413,7 +413,7 @@
     /* Pending list is scoped to invitations the signed-in user created:
        the program manager does not see the org manager's invitees (e.g.
        Elina, invited by the second account), and vice versa. */
-    var pending=inviteRows.filter(function(i){return i.status==="pending"&&i.invited_by===meId;});
+    var pending=inviteRows.filter(function(i){return i.status==="pending"&&!!meId&&i.invited_by===meId;});
     var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;return '<div class="branchRow"><div><strong>'+esc(i.email)+'</strong><div class="small">'+esc(t(i.role)||i.role)+'</div></div><span><button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> <button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
     var d=ensureInviteDraft(o);
     var inviteForm=manage?'<section class="card realInvite"><h2>'+t("realInvites")+' · '+esc(o.name)+'</h2><p class="realNote">'+t("realInviteNote")+'</p><p class="small">'+t("transferNote")+'</p>'+

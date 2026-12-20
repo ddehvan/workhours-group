@@ -251,7 +251,15 @@ var WGSupa = (function () {
     createBranch: function (row) { return writeRow("POST", "/rest/v1/branches", row); },
     updateBranch: function (id, row) { return writeRow("PATCH", "/rest/v1/branches?id=eq." + id, row); },
     deleteBranch: function (id) { return req("DELETE", "/rest/v1/branches?id=eq." + id); },
-    invitations: function (orgId) { return req("GET", "/rest/v1/invitations?org_id=eq." + orgId + "&select=*&order=expires_at.desc"); },
+    invitations: function (orgId) {
+      /* Only invitations the signed-in user created ever come back:
+         the program manager must not see the org manager's invitees
+         (e.g. Elina) and vice versa. Null-creator rows match nobody. */
+      var me = api.user() && api.user().id;
+      if (!me) return Promise.resolve([]);
+      return req("GET", "/rest/v1/invitations?org_id=eq." + orgId +
+        "&invited_by=eq." + me + "&select=*&order=expires_at.desc");
+    },
     cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, { status: "cancelled" }); },
     myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
     acceptInvitation: function (id) { return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id }); },
