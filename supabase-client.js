@@ -222,6 +222,9 @@ var WGSupa = (function () {
         { p_org: id, p_blocked: !!blocked }, true,
         { "Prefer": "return=representation" });
     },
+    deleteOrganization: function (id) {
+      return req("POST", "/rest/v1/rpc/delete_organization", { p_org: id });
+    },
     updateOrganization: function (id, row) {
       return req("PATCH", "/rest/v1/organizations?id=eq." + id, row,
         true, { "Prefer": "return=representation" });

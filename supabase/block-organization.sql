@@ -495,3 +495,37 @@ grant execute on function
 public.transfer_manager(uuid, uuid)
 to authenticated;
 commit;
+begin;
+drop policy if exists orgs_manager_update on public.organizations;
+create policy orgs_manager_update
+on public.organizations
+for update
+using (public.is_owner())
+with check (public.is_owner());
+drop policy if exists invitations_manager on public.invitations;
+create policy invitations_manager
+on public.invitations
+for all
+using (public.is_owner())
+with check (public.is_owner());
+create or replace function public.delete_organization(p_org uuid)
+returns void
+as $$
+begin
+if not public.is_owner() then
+raise exception 'Only platform owner can delete organizations';
+end if;
+delete from public.organizations
+where id = p_org;
+if not found then
+raise exception 'Organization not found';
+end if;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.delete_organization(uuid)
+to authenticated;
+commit;
