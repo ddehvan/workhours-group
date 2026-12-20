@@ -30,9 +30,9 @@ create table if not exists public.organizations (
   name text not null,
   currency text not null default 'CAD',
   timezone text not null default 'America/Toronto',
-  manager_id uuid references public.profiles(id),
+  manager_id uuid references public.profiles(id) on delete set null,
   payroll_rules jsonb not null default '{}',  -- flexible payroll engine rules per org
-  created_by uuid references public.profiles(id),  -- platform owner only (policy below)
+  created_by uuid references public.profiles(id) on delete set null,  -- platform owner only (policy below)
   created_at timestamptz not null default now()
 );
 create table if not exists public.branches (
@@ -51,7 +51,7 @@ create table if not exists public.memberships (
   role text not null check (role in ('manager','sales_manager','accountant','store_manager','supervisor','assistant_manager','employee')),
   employee_code text,
   scope text not null default 'self' check (scope in ('self','branch','reports','all')),
-  supervisor_id uuid references public.profiles(id),
+  supervisor_id uuid references public.profiles(id) on delete set null,
   perms jsonb,  -- null = role defaults; else explicit category list
   payroll_rules jsonb,  -- per-person overrides: cashPayPercent, commissionBase, overtime, rounding...
   photo_policy text not null default 'optional' check (photo_policy in ('required','optional','off')),
@@ -72,19 +72,19 @@ create table if not exists public.invitations (
   org_id uuid not null references public.organizations(id) on delete cascade,
   email citext not null,
   role text not null default 'employee',
-  branch_id uuid references public.branches(id),
+  branch_id uuid references public.branches(id) on delete set null,
   status text not null default 'pending' check (status in ('pending','accepted','cancelled','expired')),
   expires_at timestamptz not null default now() + interval '7 days',
-  invited_by uuid references public.profiles(id)
+  invited_by uuid references public.profiles(id) on delete set null
 );
 create table if not exists public.rates (
   id uuid primary key default gen_random_uuid(),
   org_id uuid not null references public.organizations(id) on delete cascade,
-  user_id uuid not null references public.profiles(id),
+  user_id uuid not null references public.profiles(id) on delete cascade,
   hourly numeric not null default 0,
   commission_pct numeric not null default 0,
   effective_from date not null,
-  changed_by uuid references public.profiles(id),
+  changed_by uuid references public.profiles(id) on delete set null,
   created_at timestamptz not null default now()
 );
 -- org_id null = personal space (only the owner sees it).
@@ -92,8 +92,8 @@ create table if not exists public.records (
   id uuid primary key default gen_random_uuid(),
   client_id text unique,  -- offline idempotency key from phone
   org_id uuid references public.organizations(id) on delete cascade,
-  user_id uuid not null references public.profiles(id),
-  branch_id uuid references public.branches(id),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  branch_id uuid references public.branches(id) on delete set null,
   type text not null check (type in ('shift','sale','deduction','addition')),
   record_date date not null,
   hours numeric, amount numeric, cash boolean, invoice text, title text,
@@ -106,7 +106,7 @@ create table if not exists public.records (
 create table if not exists public.closed_months (
   org_id uuid references public.organizations(id) on delete cascade,
   month text not null,  -- YYYY-MM
-  closed_by uuid references public.profiles(id),
+  closed_by uuid references public.profiles(id) on delete set null,
   primary key (org_id, month)
 );
 create table if not exists public.audit_log (
@@ -340,7 +340,7 @@ add column if not exists blocked boolean not null default false;
 alter table public.organizations
 add column if not exists blocked_at timestamptz;
 alter table public.organizations
-add column if not exists blocked_by uuid references public.profiles(id);
+add column if not exists blocked_by uuid references public.profiles(id) on delete set null;
 create or replace function public.is_org_blocked(p_org uuid)
 returns boolean
 as $$
@@ -837,7 +837,7 @@ add column if not exists blocked boolean not null default false;
 alter table public.organizations
 add column if not exists blocked_at timestamptz;
 alter table public.organizations
-add column if not exists blocked_by uuid references public.profiles(id);
+add column if not exists blocked_by uuid references public.profiles(id) on delete set null;
 create or replace function public.is_org_blocked(p_org uuid)
 returns boolean
 as $$
@@ -1368,7 +1368,7 @@ add column if not exists blocked boolean not null default false;
 alter table public.organizations
 add column if not exists blocked_at timestamptz;
 alter table public.organizations
-add column if not exists blocked_by uuid references public.profiles(id);
+add column if not exists blocked_by uuid references public.profiles(id) on delete set null;
 create or replace function public.is_org_blocked(p_org uuid)
 returns boolean
 as $$
@@ -1961,7 +1961,7 @@ add column if not exists blocked boolean not null default false;
 alter table public.organizations
 add column if not exists blocked_at timestamptz;
 alter table public.organizations
-add column if not exists blocked_by uuid references public.profiles(id);
+add column if not exists blocked_by uuid references public.profiles(id) on delete set null;
 create or replace function public.is_org_blocked(p_org uuid)
 returns boolean
 as $$

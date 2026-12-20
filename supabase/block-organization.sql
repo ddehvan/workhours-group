@@ -4,7 +4,7 @@ add column if not exists blocked boolean not null default false;
 alter table public.organizations
 add column if not exists blocked_at timestamptz;
 alter table public.organizations
-add column if not exists blocked_by uuid references public.profiles(id);
+add column if not exists blocked_by uuid references public.profiles(id) on delete set null;
 create or replace function public.is_org_blocked(p_org uuid)
 returns boolean
 as $$
@@ -762,7 +762,7 @@ alter table public.memberships
 add constraint memberships_status_check
 check (status in ('active', 'blocked'));
 alter table public.memberships
-add column if not exists invited_by uuid references public.profiles(id);
+add column if not exists invited_by uuid references public.profiles(id) on delete set null;
 update public.memberships
 set status = case when active then 'active' else 'blocked' end
 where status is distinct from case when active then 'active' else 'blocked' end;

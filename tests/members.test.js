@@ -60,7 +60,7 @@ ok(client.includes('{ status: blocked ? "blocked" : "active", active: !blocked }
 /* SQL: columns, backfill, acceptance, policies */
 ok(sql.includes("add column if not exists status text not null default 'active'"), "status column");
 ok(sql.includes("check (status in ('active', 'blocked'))"), "status constraint");
-ok(sql.includes("add column if not exists invited_by uuid references public.profiles(id)"), "invited_by column");
+ok(sql.includes("add column if not exists invited_by uuid references public.profiles(id) on delete set null"), "invited_by column");
 ok(sql.includes("and i.status = 'accepted'"), "backfill from accepted invitations");
 ok(sql.includes("inv.invited_by\n)"), "acceptance stores invited_by");
 ok(sql.includes("memberships_owner_own_invitees_delete"), "owner delete policy own invitees");
@@ -78,8 +78,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.24"), "version 2.24");
-ok(sw.includes("workhours-group-v63"), "cache v63");
+ok(index.includes("Version 2.25"), "version 2.25");
+ok(sw.includes("workhours-group-v64"), "cache v63");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
@@ -153,7 +153,7 @@ ok(editSql.includes("p_email") && editSql.includes("public.user_emails") && !edi
 ok(client.includes("p_email:"), "client sends p_email");
 console.log("members 2.19 tests passed:", n);
 
-/* ورژن 2.24: Davoud Dec 20 — delete removes the WHOLE user, block stops
+/* ورژن 2.25: Davoud Dec 20 — delete removes the WHOLE user, block stops
    sign-in with a message, organizations removable separately. */
 const delSql = fs.readFileSync(path.join(root, "supabase/delete-block-user.sql"), "utf8");
 has('WGSupa.deleteMyInvitee(m.id)', "delete button deletes whole user");
@@ -169,12 +169,12 @@ has('WGSupa.removeMyInviteeOrg(anchor.id', "per-org removal RPC");
 has('inviteeOrgsHtml(m)', "invitee organizations listed in edit form");
 ok(client.includes('"/rest/v1/rpc/delete_my_invitee"'), "delete RPC client");
 ok(client.includes('"/rest/v1/rpc/my_blocked"'), "my_blocked client");
-ok(delSql.includes("delete from auth.users where id = v_user"), "auth user deleted");
+ok(delSql.includes("delete from auth.users where id=v_user"), "auth user deleted");
 ok(delSql.includes("add column if not exists blocked boolean"), "profile blocked column");
 ok(delSql.includes("create or replace function public.my_blocked()"), "my_blocked RPC");
 ok(delSql.includes("create or replace function public.remove_my_invitee_org"), "per-org remove RPC");
-ok(delSql.includes("m.invited_by = auth.uid() or m.role = 'manager'"), "inviter-only guard");
-ok(delSql.includes("m.user_id = auth.uid()"), "never self guard");
+ok(delSql.includes("m.invited_by=auth.uid()"), "inviter-only guard");
+ok(delSql.includes("m.user_id=auth.uid()"), "never self guard");
 ["confirmDeleteUser","userDeleted","blockedLoginMsg","inviteeOrgs","removeFromOrg",
  "confirmRemoveFromOrg","memberAccountSetup"]
  .forEach(function (k) {
@@ -182,3 +182,34 @@ ok(delSql.includes("m.user_id = auth.uid()"), "never self guard");
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 console.log("members 2.23 tests passed:", n);
+
+/* 2.25 FK fix: dashboard auth deletion must not be blocked. */
+["organizations','manager_id","organizations','created_by",
+ "organizations','blocked_by","memberships','supervisor_id",
+ "memberships','invited_by","invitations','invited_by",
+ "rates','changed_by","closed_months','closed_by",
+ "profiles','blocked_by"].forEach(function(k){
+ ok(delSql.includes("array['"+k+"','public','profiles','set null']"),
+    k+" set null");
+});
+["user_emails','user_id","memberships','user_id",
+ "rates','user_id","records','user_id"].forEach(function(k){
+ ok(delSql.includes("array['"+k+"','public','profiles','cascade']"),
+    k+" cascade");
+});
+ok(delSql.includes(
+ "array['profiles','id','auth','users','cascade']"),
+ "profile cascades from auth user");
+ok(!delSql.includes("--"),"delete SQL copy-safe, no comments");
+ok(delSql.split("\n").every(function(l){return l.length<=80;}),
+ "delete SQL short lines");
+console.log("members FK tests passed:",n);
+
+ok(!delSql.includes("delete from public.memberships where invited_by"),
+ "deleting inviter never deletes invitee memberships");
+ok(!delSql.includes("delete from public.invitations where invited_by"),
+ "deleting inviter never deletes invitee invitations");
+ok(delSql.includes(
+ "array['memberships','invited_by','public','profiles','set null']"),
+ "invitee membership survives inviter deletion");
+console.log("invitee survival tests passed:",n);
