@@ -81,6 +81,25 @@
     uk:{pwMismatch:"Паролі не збігаються.",changePassword:"Змінити пароль",currentPassword:"Поточний пароль",newPassword:"Новий пароль",confirmNewPassword:"Повторіть новий пароль",pwMin:"Щонайменше 8 символів",pwLower:"Мала літера (a-z)",pwUpper:"Велика літера (A-Z)",pwDigit:"Цифра (0-9)",pwSpecial:"Спеціальний символ (наприклад ! @ # $)",pwWeak:"Пароль недостатньо надійний: щонайменше 8 символів із малою та великою літерою, цифрою і спеціальним символом.",pwChanged:"Пароль змінено.",pwCurrentWrong:"Поточний пароль неправильний.",pwSame:"Новий пароль має відрізнятися від поточного."}
   };
 
+  /* ورژن 2.14: after creating the account, go to the login page
+     (Davoud Dec 20 11:53). Success + confirmation messages, 14 languages. */
+  var SIGNUP_STR = {
+    en:{accountCreated:"Account created. Please sign in.",accountCreatedConfirm:"Account created. Tap the confirmation link in your email, then sign in."},
+    fr:{accountCreated:"Compte créé. Veuillez vous connecter.",accountCreatedConfirm:"Compte créé. Touchez le lien de confirmation dans votre e-mail, puis connectez-vous."},
+    tr:{accountCreated:"Hesap oluşturuldu. Lütfen giriş yapın.",accountCreatedConfirm:"Hesap oluşturuldu. E-postanızdaki onay bağlantısına dokunup giriş yapın."},
+    fa:{accountCreated:"حساب ساخته شد، وارد شوید.",accountCreatedConfirm:"حساب ساخته شد. روی لینک تأیید در ایمیل‌تان بزنید، بعد وارد شوید."},
+    az:{accountCreated:"Hesab yaradıldı. Daxil olun.",accountCreatedConfirm:"Hesab yaradıldı. E-poçtunuzdakı təsdiq linkinə toxunun, sonra daxil olun."},
+    es:{accountCreated:"Cuenta creada. Inicie sesión.",accountCreatedConfirm:"Cuenta creada. Toque el enlace de confirmación en su correo y luego inicie sesión."},
+    ru:{accountCreated:"Аккаунт создан. Войдите.",accountCreatedConfirm:"Аккаунт создан. Нажмите ссылку подтверждения в письме, затем войдите."},
+    ar:{accountCreated:"تم إنشاء الحساب. سجل الدخول.",accountCreatedConfirm:"تم إنشاء الحساب. اضغط رابط التأكيد في بريدك ثم سجل الدخول."},
+    pa:{accountCreated:"ਖਾਤਾ ਬਣ ਗਿਆ। ਲਾਗਇਨ ਕਰੋ।",accountCreatedConfirm:"ਖਾਤਾ ਬਣ ਗਿਆ। ਆਪਣੀ ਈਮੇਲ ਵਿੱਚ ਪੁਸ਼ਟੀ ਲਿੰਕ ’ਤੇ ਟੈਪ ਕਰੋ, ਫਿਰ ਲਾਗਇਨ ਕਰੋ।"},
+    hi:{accountCreated:"खाता बन गया। लॉगिन करें।",accountCreatedConfirm:"खाता बन गया। अपने ईमेल में पुष्टि लिंक पर टैप करें, फिर लॉगिन करें।"},
+    zh:{accountCreated:"账户已创建，请登录。",accountCreatedConfirm:"账户已创建。请点击电子邮件中的确认链接，然后登录。"},
+    it:{accountCreated:"Account creato. Accedi.",accountCreatedConfirm:"Account creato. Tocca il link di conferma nella tua e-mail, poi accedi."},
+    tl:{accountCreated:"Nagawa na ang account. Mag-sign in.",accountCreatedConfirm:"Nagawa na ang account. I-tap ang confirmation link sa email mo, tapos mag-sign in."},
+    uk:{accountCreated:"Обліковий запис створено. Увійдіть.",accountCreatedConfirm:"Обліковий запис створено. Натисніть посилання підтвердження в листі, потім увійдіть."}
+  };
+
   /* Profile field strings, all 14 app languages (ورژن 2.7). */
   var PF_STR = {
     en:{firstName:"First name",lastName:"Last name",phone:"Phone number",gender:"Gender",genderFemale:"Female",genderMale:"Male",genderSkip:"Prefer not to say",selectGender:"Select",profileIncomplete:"Please complete your profile: first name, last name, phone number and gender.",profileSetup:"Profile fields need the one-time database update in supabase/profile-fields.sql. Run that file once in Supabase SQL Editor, then save again.",profileNotSaved:"Saving failed: the profile was not stored on the server. Please try again.",phoneInvalid:"Enter a valid phone number (with country code if you like, for example +1 416 555 0123).",fieldsRequired:"First name, last name, phone number and gender are required."},
@@ -99,7 +118,7 @@
     uk:{firstName:"Ім’я",lastName:"Прізвище",phone:"Номер телефону",gender:"Стать",genderFemale:"Жінка",genderMale:"Чоловік",genderSkip:"Не хочу вказувати",selectGender:"Вибрати",profileIncomplete:"Будь ласка, заповніть профіль: ім’я, прізвище, телефон і стать.",profileSetup:"Для полів профілю потрібне одноразове оновлення бази в supabase/profile-fields.sql. Виконайте файл один раз у Supabase SQL Editor і збережіть знову.",profileNotSaved:"Не збережено: профіль не записано на сервері. Спробуйте ще раз.",phoneInvalid:"Введіть правильний номер телефону (можна з кодом країни, наприклад +1 416 555 0123).",fieldsRequired:"Ім’я, прізвище, телефон і стать обов’язкові."}
   };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (PF_STR[lang()] && PF_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || PF_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || SIGNUP_STR.en[k] || PF_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     if (e && (e.sessionExpired || e.code === "SESSION_EXPIRED" ||
         (typeof WGSupa.isSessionExpired === "function" && WGSupa.isSessionExpired(e)) ||
@@ -868,8 +887,25 @@
     }
     (signup ? WGSupa.signUp(email, pass, profile, personalInviteLink(inviteLinkId)) : WGSupa.signIn(email, pass))
       .then(function (data) {
-        if (signup && !data.access_token) { msg = t("confirm"); msgErr = false; render(); return; }
-        return WGSupa.ensureProfile(profile, lang()).catch(function () {}).then(function () { clearInviteParam(); location.reload(); });
+        if (!signup)
+          return WGSupa.ensureProfile(profile, lang()).catch(function () {}).then(function () { clearInviteParam(); location.reload(); });
+        /* ورژن 2.14: account created -> login page (Davoud Dec 20
+           11:53). Save the profile while the auto-session exists,
+           then sign out so the login form shows, email prefilled
+           and password empty. Confirmation-required signups land
+           on the same login page with the confirmation message. */
+        var finish = function (needsConfirm) {
+          keep.email = email;
+          clearInviteParam();
+          spaces = null;
+          msg = t(needsConfirm ? "accountCreatedConfirm" : "accountCreated");
+          msgErr = false;
+          renderTopMessage();
+        };
+        if (!data.access_token) { finish(true); return; }
+        return WGSupa.ensureProfile(profile, lang()).catch(function () {})
+          .then(function () { return WGSupa.signOut().catch(function () {}); })
+          .then(function () { finish(false); });
       })
       .catch(function (e) { msg = friendly(e); msgErr = true; render(); });
   }
