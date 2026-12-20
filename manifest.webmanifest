@@ -13,15 +13,14 @@
     {
       "purpose": "maskable",
       "sizes": "any",
-      "src": "icon-maskable.svg",
+      "src": "icon.svg",
       "type": "image/svg+xml"
     }
   ],
   "lang": "en",
   "name": "Payroll",
-  "orientation": "portrait",
-  "scope": "./",
+  "scope": ".",
   "short_name": "Payroll",
-  "start_url": "./",
+  "start_url": ".",
   "theme_color": "#174889"
 }
