@@ -15,7 +15,7 @@ const auth = fs.readFileSync(__dirname + "/../auth.js", "utf8");
 const client = fs.readFileSync(__dirname + "/../supabase-client.js", "utf8");
 const index = fs.readFileSync(__dirname + "/../index.html", "utf8");
 ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(function(code){
-  assert.ok(auth.includes(code + ":{changePassword:"), code + " password strings"); n++;
+  assert.ok(auth.includes(code + ":{pwMismatch:"), code + " password strings"); n++;
 });
 assert.ok(auth.includes('id="pwChangeBtn"'), "change password button in user section"); n++;
 assert.ok(auth.includes("pwChecklistHtml"), "live requirements checklist"); n++;
