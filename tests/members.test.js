@@ -169,12 +169,13 @@ has('WGSupa.removeMyInviteeOrg(anchor.id', "per-org removal RPC");
 has('inviteeOrgsHtml(m)', "invitee organizations listed in edit form");
 ok(client.includes('"/rest/v1/rpc/delete_my_invitee"'), "delete RPC client");
 ok(client.includes('"/rest/v1/rpc/my_blocked"'), "my_blocked client");
-ok(delSql.includes("delete from auth.users where id=v_user"), "auth user deleted");
-ok(delSql.includes("add column if not exists blocked boolean"), "profile blocked column");
-ok(delSql.includes("create or replace function public.my_blocked()"), "my_blocked RPC");
-ok(delSql.includes("create or replace function public.remove_my_invitee_org"), "per-org remove RPC");
-ok(delSql.includes("m.invited_by=auth.uid()"), "inviter-only guard");
-ok(delSql.includes("m.user_id=auth.uid()"), "never self guard");
+const delNorm = delSql.replace(/\s+/g, " ");
+ok(delNorm.includes("delete from auth.users where id = v_user"), "auth user deleted");
+ok(delNorm.includes("add column if not exists blocked boolean"), "profile blocked column");
+ok(delNorm.includes("create or replace function public.my_blocked()"), "my_blocked RPC");
+ok(delNorm.includes("create or replace function public.remove_my_invitee_org"), "per-org remove RPC");
+ok(delNorm.includes("m.invited_by = auth.uid()"), "inviter-only guard");
+ok(delNorm.includes("m.user_id = auth.uid()"), "never self guard");
 ["confirmDeleteUser","userDeleted","blockedLoginMsg","inviteeOrgs","removeFromOrg",
  "confirmRemoveFromOrg","memberAccountSetup"]
  .forEach(function (k) {
@@ -183,43 +184,52 @@ ok(delSql.includes("m.user_id=auth.uid()"), "never self guard");
  });
 console.log("members 2.23 tests passed:", n);
 
-/* 2.26 FK fix: dashboard auth deletion must not be blocked. */
-["organizations','manager_id","organizations','created_by",
- "organizations','blocked_by","memberships','supervisor_id",
- "memberships','invited_by","invitations','invited_by",
- "rates','changed_by","closed_months','closed_by",
- "profiles','blocked_by"].forEach(function(k){
- ok(delSql.includes("array['"+k+"','public','profiles','set null']"),
-    k+" set null");
+/* FK fix: dashboard auth deletion must not be blocked.
+   Explicit unquoted ALTERs only: mobile copy broke the old
+   dynamic format(%I) form by splitting 'profiles' in a string. */
+[["organizations","manager_id"],["organizations","created_by"],
+ ["organizations","blocked_by"],["memberships","supervisor_id"],
+ ["memberships","invited_by"],["invitations","invited_by"],
+ ["rates","changed_by"],["closed_months","closed_by"],
+ ["profiles","blocked_by"]].forEach(function(pair){
+ ok(delNorm.includes("alter table public."+pair[0]+" add constraint "+
+    pair[0]+"_"+pair[1]+"_fkey foreign key ("+pair[1]+
+    ") references public.profiles(id) on delete set null"),
+    pair[0]+"."+pair[1]+" set null");
 });
-["user_emails','user_id","memberships','user_id",
- "rates','user_id","records','user_id"].forEach(function(k){
- ok(delSql.includes("array['"+k+"','public','profiles','cascade']"),
-    k+" cascade");
+[["user_emails","user_id"],["memberships","user_id"],
+ ["rates","user_id"],["records","user_id"]].forEach(function(pair){
+ ok(delNorm.includes("alter table public."+pair[0]+" add constraint "+
+    pair[0]+"_"+pair[1]+"_fkey foreign key ("+pair[1]+
+    ") references public.profiles(id) on delete cascade"),
+    pair[0]+"."+pair[1]+" cascade");
 });
-ok(delSql.includes(
- "array['profiles','id','auth','users','cascade']"),
+ok(delNorm.includes("alter table public.profiles add constraint "+
+  "profiles_id_fkey foreign key (id) "+
+  "references auth.users(id) on delete cascade"),
  "profile cascades from auth user");
 ok(!delSql.includes("--"),"delete SQL copy-safe, no comments");
-ok(delSql.split("\n").every(function(l){return l.length<=80;}),
+ok(!delSql.includes('"'),"delete SQL no quoted identifiers");
+ok(!delSql.includes("format("),"delete SQL no dynamic format");
+ok(delSql.split("\n").every(function(l){return l.length<=40;}),
  "delete SQL short lines");
 console.log("members FK tests passed:",n);
 
-ok(!delSql.includes("delete from public.memberships where invited_by"),
+ok(!delNorm.includes("delete from public.memberships where invited_by"),
  "deleting inviter never deletes invitee memberships");
-ok(!delSql.includes("delete from public.invitations where invited_by"),
+ok(!delNorm.includes("delete from public.invitations where invited_by"),
  "deleting inviter never deletes invitee invitations");
-ok(delSql.includes(
- "array['memberships','invited_by','public','profiles','set null']"),
+ok(delNorm.includes("memberships_invited_by_fkey foreign key (invited_by) "+
+  "references public.profiles(id) on delete set null"),
  "invitee membership survives inviter deletion");
 console.log("invitee survival tests passed:",n);
 
-ok(delSql.includes("on conflict(org_id,user_id) do update"),
+ok(delNorm.includes("on conflict (org_id, user_id) do update"),
  "existing user membership reused on re-invite");
-ok(delSql.includes("invited_by=excluded.invited_by"),
+ok(delNorm.includes("invited_by = excluded.invited_by"),
  "existing invitee reassigned to recreated inviter");
-ok(delSql.includes("supervisor_id=excluded.supervisor_id"),
+ok(delNorm.includes("supervisor_id = excluded.supervisor_id"),
  "existing invitee placed under recreated manager");
-ok(!delSql.includes("delete from public.records"),
+ok(!delNorm.includes("delete from public.records"),
  "reassignment keeps existing records");
 console.log("reassign existing invitee tests passed:",n);
