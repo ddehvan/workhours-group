@@ -10,6 +10,7 @@ h1{margin:0;font-size:24px;color:#0b5560}
 .bigSelect{flex:1;font-size:17px;padding:12px;border:2px solid #19a37a;border-radius:12px;background:#fff;color:#12312b}
 .comboWrap{position:relative}
 .comboBtn{font-size:16px;font-weight:700;padding:11px 14px;border:2px solid #0b5560;border-radius:999px;background:#fff;color:#0b5560;cursor:pointer;white-space:nowrap}
+.langNote{font-size:12px;line-height:1.35;color:#33665c;max-width:230px;margin-top:6px;text-align:end}.langHelp{margin:2px 0 8px}
 .comboList{position:absolute;inset-inline-end:0;top:52px;background:#fff;border:2px solid #0b5560;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:230px;max-height:60vh;overflow:auto;z-index:20;padding:6px}
 .comboItem{display:flex;justify-content:space-between;width:100%;text-align:start;font-size:17px;padding:12px 14px;border:0;border-radius:10px;background:#fff;color:#12312b;cursor:pointer}
 .comboItem.sel{background:#0e7c86;color:#fff;font-weight:700}
