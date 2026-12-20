@@ -11,7 +11,7 @@
       chips: ["Clock in / out", "Sales & commission", "Flexible payroll", "Manager reports"],
       signInTitle: "Sign in / Sign up", checking: "Checking server...",
       connected: "Server connected.", tablesMissing: "Server reachable, but tables are not ready yet.",
-      name: "Name", email: "Email", password: "Password", confirmPassword: "Confirm password", mismatch: "Passwords do not match.", signIn: "Sign in", signUp: "Create account",
+      name: "Name", email: "Email", password: "Password", confirmPassword: "Confirm password", showPassword: "Show password", hidePassword: "Hide password", mismatch: "Passwords do not match.", signIn: "Sign in", signUp: "Create account",
       signOut: "Sign out", resend: "Resend confirmation email", resent: "Confirmation email sent again; tap its link, then sign in.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
       mySpaces: "My spaces", personal: "Personal space",
       noOrgs: "You have no organization yet. Create your first organization below, or wait for an invitation from your manager.",
@@ -26,7 +26,7 @@
       chips: ["ورود و خروج", "فروش و پورسانت", "حقوق انعطاف‌پذیر", "گزارش مدیر"],
       signInTitle: "ورود / ثبت‌نام", checking: "در حال بررسی سرور...",
       connected: "سرور وصل است.", tablesMissing: "سرور در دسترس است، ولی جدول‌ها هنوز آماده نیستند.",
-      name: "نام", email: "ایمیل", password: "رمز", confirmPassword: "تکرار رمز", mismatch: "رمزها یکی نیستند.", signIn: "ورود", signUp: "ایجاد حساب",
+      name: "نام", email: "ایمیل", password: "رمز", confirmPassword: "تکرار رمز", showPassword: "نمایش رمز", hidePassword: "پنهان کردن رمز", mismatch: "رمزها یکی نیستند.", signIn: "ورود", signUp: "ایجاد حساب",
       signOut: "خروج", resend: "ارسال دوباره ایمیل تأیید", resent: "ایمیل تأیید دوباره فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
       mySpaces: "فضاهای من", personal: "فضای شخصی",
       noOrgs: "هنوز مجموعه‌ای ندارید. اولین مجموعه‌ی خود را پایین بسازید، یا منتظر دعوت مدیرتان بمانید.",
@@ -41,7 +41,7 @@
       chips: ["Giriş / çıkış", "Satış ve komisyon", "Esnek ücret", "Yönetici raporları"],
       signInTitle: "Giriş / Kayıt", checking: "Sunucu kontrol ediliyor...",
       connected: "Sunucu bağlı.", tablesMissing: "Sunucuya ulaşılıyor ama tablolar hazır değil.",
-      name: "Ad", email: "E-posta", password: "Şifre", confirmPassword: "Şifreyi tekrar girin", mismatch: "Şifreler uyuşmuyor.", signIn: "Giriş yap", signUp: "Hesap oluştur",
+      name: "Ad", email: "E-posta", password: "Şifre", confirmPassword: "Şifreyi tekrar girin", showPassword: "Şifreyi göster", hidePassword: "Şifreyi gizle", mismatch: "Şifreler uyuşmuyor.", signIn: "Giriş yap", signUp: "Hesap oluştur",
       signOut: "Çıkış yap", resend: "Onay e-postasını yeniden gönder", resent: "Onay e-postası yeniden gönderildi; bağlantıya dokunup giriş yapın.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
       mySpaces: "Alanlarım", personal: "Kişisel alan",
       noOrgs: "Henüz kuruluşunuz yok. İlk kuruluşunuzu aşağıda oluşturun veya yöneticinizin davetini bekleyin.",
@@ -82,6 +82,14 @@
       '<button class="bigBtn teal" id="createOrgBtn" type="button">' + t("create") + "</button>" : "";
     return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + rows + empty + create + "</section>";
   }
+  var EYE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function passwordField(id, labelKey, autocomplete) {
+    return '<label class="f" for="' + id + '">' + t(labelKey) + '</label>' +
+      '<div class="passWrap"><input id="' + id + '" type="password" autocomplete="' + autocomplete + '">' +
+      '<button class="passToggle" type="button" data-target="' + id + '" aria-label="' + esc(t("showPassword")) +
+      '" title="' + esc(t("showPassword")) + '" aria-pressed="false">' + EYE + "</button></div>";
+  }
   function render() {
     var u = WGSupa.user();
     var demoBtn = u ? '<section class="card"><button class="bigBtn light" id="demoToggle" type="button">' +
@@ -96,8 +104,8 @@
            '<button type="button" id="tabUp" class="' + (mode === "up" ? "sel" : "") + '">' + t("signUp") + "</button></div>" +
            (mode === "up" ? '<label class="f">' + t("name") + '</label><input id="supaName" autocomplete="name" value="' + esc(keep.name) + '">' : "") +
            '<label class="f">' + t("email") + '</label><input id="supaEmail" type="email" autocomplete="email" value="' + esc(keep.email) + '">' +
-           '<label class="f">' + t("password") + '</label><input id="supaPass" type="password" autocomplete="' + (mode === "up" ? "new-password" : "current-password") + '">' +
-           (mode === "up" ? '<label class="f">' + t("confirmPassword") + '</label><input id="supaPass2" type="password" autocomplete="new-password">' : "") +
+           passwordField("supaPass", "password", mode === "up" ? "new-password" : "current-password") +
+           (mode === "up" ? passwordField("supaPass2", "confirmPassword", "new-password") : "") +
            '<button class="bigBtn teal" id="' + (mode === "up" ? "supaUp" : "supaIn") + '" type="button">' + (mode === "up" ? t("signUp") : t("signIn")) + "</button>" +
            '<button class="bigBtn light" id="supaResend" type="button">' + t("resend") + "</button>") +
       "</section>" + (u ? spacesHtml() + demoBtn : "");
@@ -105,6 +113,20 @@
   }
   function bind() {
     var b;
+    Array.prototype.forEach.call(document.querySelectorAll(".passToggle"), function (btn) {
+      btn.onclick = function () {
+        var input = document.getElementById(btn.getAttribute("data-target"));
+        if (!input) return;
+        var show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.innerHTML = show ? EYE_OFF : EYE;
+        btn.setAttribute("aria-pressed", show ? "true" : "false");
+        btn.setAttribute("aria-label", t(show ? "hidePassword" : "showPassword"));
+        btn.setAttribute("title", t(show ? "hidePassword" : "showPassword"));
+        input.focus();
+        try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
+      };
+    });
     if ((b = document.getElementById("supaOut"))) b.onclick = function () {
       if (window.WGDemo) WGDemo.close();
       WGSupa.signOut().then(function () { location.reload(); }); };
