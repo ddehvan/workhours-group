@@ -335,9 +335,10 @@ var WGSupa = (function () {
     cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, { status: "cancelled" }); },
     myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
     acceptInvitation: function (id) { return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id }); },
-    /* Ask the send-invite-email Edge Function to email the pending
-       invitation from Davoud's Gmail. The function reads the recipient
-       from the invitation row; see supabase/EMAIL-SETUP-FA.md. */
+    /* ورژن 2.16: invitation email only for Davoud himself (platform
+       owner, invitation created by him) from his Gmail. The UI hides
+       this from organization managers/everyone else (copy/share only)
+       and the Edge Function enforces owner-only server-side. */
     sendInvitationEmail: function (invitationId, subject, text) {
       return req("POST", "/functions/v1/send-invite-email",
         { invitation_id: invitationId, subject: subject, text: text });

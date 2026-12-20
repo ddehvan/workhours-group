@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.15: after creating the account, go to the login page
+/* ورژن 2.16: after creating the account, go to the login page
    (Davoud Dec 20 11:53 «بعد از ایجاد حساب به صفحه لاگین منتقل شود»). */
 const fs = require("fs");
 const path = require("path");
@@ -12,9 +12,9 @@ const auth = read("auth.js");
 const index = read("index.html");
 const sw = read("sw.js");
 
-ok(index.includes("Version 2.15"), "version 2.15");
-ok(auth.includes('version:"ورژن 2.15"') || read("app.js").includes('version:"ورژن 2.15"'), "FA ورژن 2.15");
-ok(sw.includes("workhours-group-v54"), "cache v53");
+ok(index.includes("Version 2.16"), "version 2.16");
+ok(auth.includes('version:"ورژن 2.16"') || read("app.js").includes('version:"ورژن 2.16"'), "FA ورژن 2.16");
+ok(sw.includes("workhours-group-v55"), "cache v55");
 
 // success + confirmation messages in all 14 languages
 for (const key of ["accountCreated:", "accountCreatedConfirm:"]) {
