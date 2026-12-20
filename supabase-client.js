@@ -340,7 +340,7 @@ var WGSupa = (function () {
        Edge Function enforces owner-or-manager server-side. */
     sendInvitationEmail: function (invitationId, subject, text) {
       return req("POST", "/functions/v1/send-invite-email",
-        { invitation_id: invitationId, subject: subject, text: text });
+        { invitation_id: invitationId, invitationId: invitationId, subject: subject, text: text });
     },
     transferManager: function (orgId, userId) { return req("POST", "/rest/v1/rpc/transfer_manager", { p_org: orgId, p_new_manager: userId }); },
     /* Members of one organization with profile name/email. The app shows

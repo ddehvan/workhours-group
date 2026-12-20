@@ -3,9 +3,9 @@
    (Supabase). */
 var WG_LANG_ORDER = ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"];
 var WG_HEADER = {
-  en:{title:"Work Hours Group",version:"Version 2.19"},
-  fa:{title:"ساعت کاری گروهی",version:"ورژن 2.19"},
-  tr:{title:"Grup Çalışma Saatleri",version:"Versiyon 2.19"}
+  en:{title:"Work Hours Group",version:"Version 2.20"},
+  fa:{title:"ساعت کاری گروهی",version:"ورژن 2.20"},
+  tr:{title:"Grup Çalışma Saatleri",version:"Versiyon 2.20"}
 };
 var wgLang = localStorage.getItem("wg-lang") || "en";
 if (WG_LANG_ORDER.indexOf(wgLang) < 0) wgLang = "en";

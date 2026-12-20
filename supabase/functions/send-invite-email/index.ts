@@ -85,7 +85,7 @@ Deno.serve(async (req: Request) => {
   if (!meRes.ok || !me?.id) return json({ error: "Sign in first" }, 401);
 
   const body = await req.json().catch(() => ({}));
-  const invitationId = String(body.invitation_id || "");
+  const invitationId = String(body.invitation_id || body.invitationId || "");
   if (!/^[0-9a-f-]{36}$/i.test(invitationId)) {
     return json({ error: "Missing invitation" }, 400);
   }

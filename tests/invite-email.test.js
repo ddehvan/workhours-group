@@ -46,3 +46,15 @@ assert.ok(!fn.includes("invite.invited_by !== me.id"),
   "creator restriction reverted (2.19)"); n++;
 has('o.myRole==="manager"', "UI gates invitations to owner/manager", auth);
 console.log("invite-email tests passed:", n);
+
+// ورژن 2.20 regression: deployed function expected body.invitationId
+// while client sent invitation_id, so auto-send failed with
+// "invitationId required". Client now sends both names and the
+// function accepts both; resend uses the same sendInvitationEmail.
+has("{ invitation_id: invitationId, invitationId: invitationId,",
+  "client sends both invitation id field names (2.20)", client);
+has("body.invitation_id || body.invitationId",
+  "function accepts both invitation id field names (2.20)");
+has("WGSupa.sendInvitationEmail(inv.id",
+  "resend passes pending invitation id (2.20)", auth);
+console.log("invite-email 2.20 regression ok");
