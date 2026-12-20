@@ -10,7 +10,7 @@
       intro: "Clock in and out, record sales, and calculate pay for your team. Sign up with your email, or sign in if you already have an account.",
       chips: ["Clock in / out", "Sales & commission", "Flexible payroll", "Manager reports"],
       signInTitle: "Sign in / Sign up", checking: "Checking server...",
-      connected: "Server connected.", tablesMissing: "Server reachable, but tables are not ready yet.",
+      connected: "Server connected.", sessionExpired: "Your session expired. Please sign in again.", tablesMissing: "Server reachable, but tables are not ready yet.",
       name: "Name", email: "Email", password: "Password", confirmPassword: "Confirm password", showPassword: "Show password", hidePassword: "Hide password", mismatch: "Passwords do not match.", signIn: "Sign in", signUp: "Create account",
       signOut: "Sign out", resend: "Resend confirmation email", resent: "Confirmation email sent again; tap its link, then sign in.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
       mySpaces: "My spaces", personal: "Personal space",
@@ -25,7 +25,7 @@
       intro: "ورود و خروج، ثبت فروش و محاسبه‌ی حقوق تیم شما. با ایمیل خودتان ثبت‌نام کنید، یا اگر حساب دارید وارد شوید.",
       chips: ["ورود و خروج", "فروش و پورسانت", "حقوق انعطاف‌پذیر", "گزارش مدیر"],
       signInTitle: "ورود / ثبت‌نام", checking: "در حال بررسی سرور...",
-      connected: "سرور وصل است.", tablesMissing: "سرور در دسترس است، ولی جدول‌ها هنوز آماده نیستند.",
+      connected: "سرور وصل است.", sessionExpired: "نشست شما تمام شده است. لطفاً دوباره وارد شوید.", tablesMissing: "سرور در دسترس است، ولی جدول‌ها هنوز آماده نیستند.",
       name: "نام", email: "ایمیل", password: "رمز", confirmPassword: "تکرار رمز", showPassword: "نمایش رمز", hidePassword: "پنهان کردن رمز", mismatch: "رمزها یکی نیستند.", signIn: "ورود", signUp: "ایجاد حساب",
       signOut: "خروج", resend: "ارسال دوباره ایمیل تأیید", resent: "ایمیل تأیید دوباره فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
       mySpaces: "فضاهای من", personal: "فضای شخصی",
@@ -40,7 +40,7 @@
       intro: "Giriş çıkış, satış kaydı ve ekibiniz için ücret hesaplama. E-postanızla kayıt olun veya hesabınız varsa giriş yapın.",
       chips: ["Giriş / çıkış", "Satış ve komisyon", "Esnek ücret", "Yönetici raporları"],
       signInTitle: "Giriş / Kayıt", checking: "Sunucu kontrol ediliyor...",
-      connected: "Sunucu bağlı.", tablesMissing: "Sunucuya ulaşılıyor ama tablolar hazır değil.",
+      connected: "Sunucu bağlı.", sessionExpired: "Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.", tablesMissing: "Sunucuya ulaşılıyor ama tablolar hazır değil.",
       name: "Ad", email: "E-posta", password: "Şifre", confirmPassword: "Şifreyi tekrar girin", showPassword: "Şifreyi göster", hidePassword: "Şifreyi gizle", mismatch: "Şifreler uyuşmuyor.", signIn: "Giriş yap", signUp: "Hesap oluştur",
       signOut: "Çıkış yap", resend: "Onay e-postasını yeniden gönder", resent: "Onay e-postası yeniden gönderildi; bağlantıya dokunup giriş yapın.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
       mySpaces: "Alanlarım", personal: "Kişisel alan",
@@ -54,6 +54,13 @@
   };
   function lang() { return document.documentElement.lang || "en"; }
   function t(k) { return (STR[lang()] && STR[lang()][k]) || STR.en[k] || k; }
+  function friendly(e) {
+    if (e && (e.sessionExpired || e.code === "SESSION_EXPIRED" ||
+        (typeof WGSupa.isSessionExpired === "function" && WGSupa.isSessionExpired(e)) ||
+        /jwt expired|invalid jwt|token.*expired|expired.*token/i.test(String(e.message || ""))))
+      return t("sessionExpired");
+    return String((e && e.message) || e || "");
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {name:"",email:""};
@@ -190,7 +197,7 @@
       if (!email) { msg = t("needEmail"); msgErr = true; render(); return; }
       WGSupa.resendConfirmation(email).then(function () {
         msg = t("resent"); msgErr = false; render();
-      }).catch(function (e) { msg = e.message; msgErr = true; render(); });
+      }).catch(function (e) { msg = friendly(e); msgErr = true; render(); });
     };
     if ((b = document.getElementById("demoToggle"))) b.onclick = function () {
       if (WGDemo.isOpen()) WGDemo.close(); else WGDemo.open(); render(); };
@@ -200,7 +207,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteBranch(btn.getAttribute("data-delete-branch")).then(function(){msg=t("branchDeleted");msgErr=false;editingBranch=null;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){WGSupa.cancelInvitation(btn.getAttribute("data-cancel-invite")).then(function(){msg=t("inviteCancelled");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){WGSupa.acceptInvitation(btn.getAttribute("data-accept-invite")).then(function(){msg=t("inviteAccepted");msgErr=false;return loadSpaces();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){WGSupa.acceptInvitation(btn.getAttribute("data-accept-invite")).then(function(){msg=t("inviteAccepted");msgErr=false;return loadSpaces();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
     if((b=document.getElementById("branchLocate")))b.onclick=function(){if(!navigator.geolocation){msg=t("locationFailed");msgErr=true;render();return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("branchLat").value=pos.coords.latitude.toFixed(6);document.getElementById("branchLng").value=pos.coords.longitude.toFixed(6);},function(){msg=t("locationFailed");msgErr=true;render();});};
@@ -238,7 +245,7 @@
         if (signup && !data.access_token) { msg = t("confirm"); msgErr = false; render(); return; }
         return WGSupa.ensureProfile(name, lang()).catch(function () {}).then(function () { location.reload(); });
       })
-      .catch(function (e) { msg = e.message; msgErr = true; render(); });
+      .catch(function (e) { msg = friendly(e); msgErr = true; render(); });
   }
 
   function loadOrgData(){
@@ -275,15 +282,24 @@
       .then(render).catch(function(e){msg=e.message;msgErr=true;render();});
   }
   function loadSpaces() {
-    var u = WGSupa.user(); if (!u) return Promise.resolve();
-    return WGSupa.ensureProfile("", lang()).catch(function () {})
+    var u = WGSupa.user(); if (!u) { spaces = null; render(); return Promise.resolve(); }
+    return WGSupa.ensureProfile("", lang()).catch(function (e) {
+        if (e && e.sessionExpired) throw e;
+      })
       .then(function () { return Promise.all([WGSupa.myProfile(), WGSupa.myOrganizations()]); })
       .then(function (r) {
         spaces = { owner: !!(r[0] && r[0].platform_owner), orgs: r[1] || [] };
         if (!spaces.orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = spaces.orgs.length ? spaces.orgs[0].id : "";
         return loadOrgData().then(render);
       })
-      .catch(function (e) { spaces = { owner: false, orgs: [] }; msg = e.message; msgErr = true; render(); });
+      .catch(function (e) {
+        if (e && e.sessionExpired) {
+          spaces = null; branchRows = []; inviteRows = []; myInviteRows = [];
+          if (window.WGDemo) WGDemo.close();
+          status = t("connected"); msg = t("sessionExpired"); msgErr = true; render(); return;
+        }
+        spaces = { owner: false, orgs: [] }; msg = friendly(e); msgErr = true; render();
+      });
   }
   function createOrg() {
     var name = document.getElementById("newOrgName").value.trim();
@@ -299,25 +315,21 @@
         /* Owner joins as manager so the organization is visible under RLS,
            then currency/timezone are set, then the manager invite is sent. */
         return WGSupa.addMembership(org.id, u.id, "manager", "all").then(function () {
-          return fetch(WGSupabaseConfig.url + "/rest/v1/organizations?id=eq." + org.id, {
-            method: "PATCH",
-            headers: { "apikey": WGSupabaseConfig.publishableKey,
-              "Authorization": "Bearer " + WGSupa.session().access_token,
-              "Content-Type": "application/json", "Prefer": "return=minimal" },
-            body: JSON.stringify({ currency: currency, timezone: tz }) });
+          return WGSupa.request("PATCH", "/rest/v1/organizations?id=eq." + org.id,
+            { currency: currency, timezone: tz }, { "Prefer": "return=minimal" });
         }).then(function () {
           if (mgr && mgr.toLowerCase() !== String(u.email).toLowerCase())
             return WGSupa.invite(org.id, mgr, "manager", null);
         });
       })
       .then(function () { msg = t("created"); msgErr = false; return loadSpaces(); })
-      .catch(function (e) { msg = e.message; msgErr = true; render(); });
+      .catch(function (e) { msg = friendly(e); msgErr = true; render(); });
   }
   document.addEventListener("wg-lang-change", render);
   status = t("checking"); render();
   /* Returning from a confirmation-email link signs the user in directly. */
   WGSupa.captureRedirect().then(function (r) {
-    if (r && r.error) { msg = r.error; msgErr = true; render(); }
+    if (r && r.error) { msg = /jwt|expired|token/i.test(r.error) ? t("sessionExpired") : r.error; msgErr = true; render(); }
     else if (r && r.signedIn) { render(); loadSpaces(); }
   }).catch(function () {});
   WGSupa.health().then(function () { return WGSupa.tablesReady(); })
@@ -325,5 +337,11 @@
       status = ready ? t("connected") : t("tablesMissing"); render();
       if (ready) return loadSpaces();
     })
-    .catch(function (e) { status = e.message; render(); });
+    .catch(function (e) {
+      if (e && e.sessionExpired) {
+        spaces = null; status = t("connected");
+        msg = t("sessionExpired"); msgErr = true; render(); return;
+      }
+      status = friendly(e); render();
+    });
 })();

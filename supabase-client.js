@@ -9,39 +9,83 @@ var WGSupa = (function () {
   var KEY = "wg-supa-session";
   function session() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
   function saveSession(s) { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); }
-  function headers(auth) {
+  function headers(auth, extra) {
     var h = { "apikey": cfg.publishableKey, "Content-Type": "application/json" };
     var s = session();
     h["Authorization"] = "Bearer " + (auth && s && s.access_token ? s.access_token : cfg.publishableKey);
-    return h;
+    return Object.assign(h, extra || {});
   }
-  function req(method, path, body, auth) {
-    return fetch(cfg.url + path, { method: method, headers: headers(auth !== false),
+  function errorText(data, status) {
+    return (data && (data.msg || data.message || data.error_description || data.hint)) || ("HTTP " + status);
+  }
+  function isAuthExpired(e) {
+    if (!e) return false;
+    var text = String((e.data && (e.data.code || e.data.message || e.data.msg || e.data.error_description)) || e.message || "");
+    return e.status === 401 || /PGRST303|jwt expired|invalid jwt|token.*expired|expired.*token/i.test(text);
+  }
+  function sessionExpiredError() {
+    var err = new Error("SESSION_EXPIRED");
+    err.code = "SESSION_EXPIRED"; err.sessionExpired = true; err.status = 401;
+    return err;
+  }
+  function rawReq(method, path, body, auth, extraHeaders) {
+    return fetch(cfg.url + path, { method: method, headers: headers(auth !== false, extraHeaders),
       body: body ? JSON.stringify(body) : undefined }).then(function (r) {
       return r.text().then(function (txt) {
         var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
-        if (!r.ok) { var err = new Error((data && (data.msg || data.message || data.error_description)) || ("HTTP " + r.status));
+        if (!r.ok) { var err = new Error(errorText(data, r.status));
           err.status = r.status; err.data = data; throw err; }
         return data;
       });
     });
   }
   function storeAuth(data) {
-    if (data && data.access_token) saveSession({ access_token: data.access_token,
-      refresh_token: data.refresh_token, expires_at: Date.now() + (data.expires_in || 3600) * 1000,
-      user: data.user || null });
+    if (data && data.access_token) {
+      var old = session();
+      saveSession({ access_token: data.access_token,
+        refresh_token: data.refresh_token || (old && old.refresh_token) || null,
+        expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+        user: data.user || (old && old.user) || null });
+    }
     return data;
+  }
+  var refreshPromise = null;
+  function refreshSession() {
+    if (refreshPromise) return refreshPromise;
+    var s = session();
+    if (!s || !s.refresh_token) { saveSession(null); return Promise.reject(sessionExpiredError()); }
+    refreshPromise = rawReq("POST", "/auth/v1/token?grant_type=refresh_token",
+      { refresh_token: s.refresh_token }, false).then(storeAuth)
+      .catch(function () { saveSession(null); throw sessionExpiredError(); })
+      .then(function (data) { refreshPromise = null; return data; },
+            function (e) { refreshPromise = null; throw e; });
+    return refreshPromise;
+  }
+  function ensureFreshSession(force) {
+    var s = session();
+    if (!s || !s.access_token) return Promise.resolve(null);
+    var expiring = !s.expires_at || s.expires_at <= Date.now() + 60000;
+    if (!force && !expiring) return Promise.resolve(s);
+    return refreshSession();
+  }
+  function req(method, path, body, auth, extraHeaders, retried) {
+    var useAuth = auth !== false;
+    var before = useAuth && session() ? ensureFreshSession(false) : Promise.resolve(null);
+    return before.then(function () {
+      return rawReq(method, path, body, auth, extraHeaders);
+    }).catch(function (e) {
+      if (e && e.sessionExpired) throw e;
+      if (useAuth && !retried && session() && isAuthExpired(e)) {
+        return ensureFreshSession(true).then(function () {
+          return req(method, path, body, auth, extraHeaders, true);
+        });
+      }
+      throw e;
+    });
   }
   function writeRow(method, path, row) {
     function send(body) {
-      return fetch(cfg.url + path, { method: method,
-        headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
-        body: JSON.stringify(body) }).then(function (r) { return r.text().then(function (txt) {
-          var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
-          if (!r.ok) { var err = new Error((data && (data.message || data.msg || data.hint)) || ("HTTP " + r.status));
-            err.status = r.status; err.data = data; throw err; }
-          return data;
-        }); });
+      return req(method, path, body, true, { "Prefer": "return=representation" });
     }
     return send(row).catch(function (e) {
       var text = String((e.data && (e.data.message || e.data.hint || e.data.details)) || e.message || "");
@@ -112,27 +156,28 @@ var WGSupa = (function () {
         { email: email, password: password }, false).then(storeAuth);
     },
     signOut: function () {
-      return req("POST", "/auth/v1/logout", {}).catch(function () {}).then(function () { saveSession(null); });
+      return rawReq("POST", "/auth/v1/logout", {}).catch(function () {})
+        .then(function () { saveSession(null); });
     },
-    refresh: function () {
-      var s = session(); if (!s || !s.refresh_token) return Promise.resolve(null);
-      return req("POST", "/auth/v1/token?grant_type=refresh_token",
-        { refresh_token: s.refresh_token }, false).then(storeAuth);
+    refresh: function () { return refreshSession(); },
+    request: function (method, path, body, extraHeaders) {
+      return req(method, path, body, true, extraHeaders);
     },
+    isSessionExpired: function (e) { return !!(e && (e.sessionExpired || isAuthExpired(e))); },
     me: function () { return req("GET", "/auth/v1/user"); },
     /* Create/refresh my profile + primary email row after sign-in. */
     ensureProfile: function (displayName, language) {
       var u = api.user(); if (!u) return Promise.reject(new Error("not signed in"));
       var row = { id: u.id, display_name: displayName || (u.user_metadata && u.user_metadata.display_name) || "",
         language: language || "en" };
-      return fetch(cfg.url + "/rest/v1/profiles?on_conflict=id", { method: "POST",
-        headers: Object.assign(headers(true), { "Prefer": "resolution=merge-duplicates,return=representation" }),
-        body: JSON.stringify(row) }).then(function (r) { return r.json(); })
+      return req("POST", "/rest/v1/profiles?on_conflict=id", row, true,
+        { "Prefer": "resolution=merge-duplicates,return=representation" })
         .then(function (rows) {
-          return fetch(cfg.url + "/rest/v1/user_emails?on_conflict=email", { method: "POST",
-            headers: Object.assign(headers(true), { "Prefer": "resolution=ignore-duplicates" }),
-            body: JSON.stringify({ user_id: u.id, email: u.email, is_primary: true,
-              verified_at: u.email_confirmed_at || null }) }).then(function () { return rows && rows[0]; });
+          return req("POST", "/rest/v1/user_emails?on_conflict=email",
+            { user_id: u.id, email: u.email, is_primary: true,
+              verified_at: u.email_confirmed_at || null }, true,
+            { "Prefer": "resolution=ignore-duplicates" })
+            .then(function () { return rows && rows[0]; });
         });
     },
     myProfile: function () { var u = api.user(); if (!u) return Promise.resolve(null);
@@ -144,18 +189,16 @@ var WGSupa = (function () {
     },
     allOrganizations: function () { return req("GET", "/rest/v1/organizations?select=*&order=name"); },
     createOrganization: function (name, managerId, payrollRules) {
-      return fetch(cfg.url + "/rest/v1/organizations", { method: "POST",
-        headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
-        body: JSON.stringify({ name: name, manager_id: managerId || null,
-          payroll_rules: payrollRules || {}, created_by: api.user() && api.user().id }) })
-        .then(function (r) { return r.json(); });
+      return req("POST", "/rest/v1/organizations",
+        { name: name, manager_id: managerId || null,
+          payroll_rules: payrollRules || {}, created_by: api.user() && api.user().id },
+        true, { "Prefer": "return=representation" });
     },
     addMembership: function (orgId, userId, role, scope) {
-      return fetch(cfg.url + "/rest/v1/memberships", { method: "POST",
-        headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
-        body: JSON.stringify({ org_id: orgId, user_id: userId, role: role || "employee",
-          scope: scope || "self", active: true }) })
-        .then(function (r) { return r.json(); });
+      return req("POST", "/rest/v1/memberships",
+        { org_id: orgId, user_id: userId, role: role || "employee",
+          scope: scope || "self", active: true },
+        true, { "Prefer": "return=representation" });
     },
     branches: function (orgId) { return req("GET", "/rest/v1/branches?org_id=eq." + orgId + "&select=*&order=name"); },
     createBranch: function (row) { return writeRow("POST", "/rest/v1/branches", row); },
@@ -169,11 +212,10 @@ var WGSupa = (function () {
     employees: function (orgId) {
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
     invite: function (orgId, email, role, branchId) {
-      return fetch(cfg.url + "/rest/v1/invitations", { method: "POST",
-        headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
-        body: JSON.stringify({ org_id: orgId, email: email, role: role || "employee",
-          branch_id: branchId || null, invited_by: api.user() && api.user().id }) })
-        .then(function (r) { return r.json(); });
+      return req("POST", "/rest/v1/invitations",
+        { org_id: orgId, email: email, role: role || "employee",
+          branch_id: branchId || null, invited_by: api.user() && api.user().id },
+        true, { "Prefer": "return=representation" });
     },
     /* Manager report rows; RLS scope decides whose records come back. */
     reportRecords: function (orgId, from, to, branchId, userId) {
@@ -185,9 +227,8 @@ var WGSupa = (function () {
     },
     insertRecord: function (rec) {
       rec.user_id = api.user() && api.user().id;
-      return fetch(cfg.url + "/rest/v1/records", { method: "POST",
-        headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
-        body: JSON.stringify(rec) }).then(function (r) { return r.json(); });
+      return req("POST", "/rest/v1/records", rec, true,
+        { "Prefer": "return=representation" });
     },
     rates: function (orgId, userId) {
       return req("GET", "/rest/v1/rates?org_id=eq." + orgId + "&user_id=eq." + userId + "&select=*&order=effective_from"); }
