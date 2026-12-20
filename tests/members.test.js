@@ -79,7 +79,7 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
  });
 
 ok(index.includes("Version 2.6"), "version 2.6");
-ok(sw.includes("workhours-group-v43"), "cache v43");
+ok(sw.includes("workhours-group-v44"), "cache v44");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "email/cancel refuse others' invitations");
 

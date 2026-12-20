@@ -25,7 +25,7 @@ ok(!auth.includes("supaResend"), "no resend-confirmation button");
 ok(!auth.includes('t("resend")'), "no resend label rendered");
 
 ok(index.includes("Version 2.6"), "version 2.6");
-ok(sw.includes("workhours-group-v43"), "cache v43");
+ok(sw.includes("workhours-group-v44"), "cache v44");
 // Prototype 2.0: no button-like chips on the welcome card
 ok(!auth.includes("chips:"), "no chips strings in any language");
 ok(!auth.includes('t("chips")'), "welcome card does not render chips");
@@ -50,3 +50,11 @@ const styles = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 ok(styles.includes("max-width:640px") && styles.includes("background:#e2f2f4;color:#0b5560"),
   "bottom nav matches Work Hours bar and active pill");
 ok(auth.includes("NAV_ICONS") && auth.includes('"on sel"'), "bottom nav has icons above labels");
+
+/* ورژن 2.6: demo removed entirely (Davoud) */
+const fs2 = require("fs");
+ok(!index.includes("demoControls") && !index.includes("seed.js") && !index.includes("logic.js"), "no demo controls/scripts in index");
+ok(!auth.includes("demoToggle") && !auth.includes("WGDemo") && !auth.includes("demoOpen"), "no demo entry in auth");
+ok(!appJs.includes("WGDemo") && !appJs.includes("WGSeed"), "app.js is header/language only");
+ok(!fs2.existsSync(__dirname + "/../seed.js") && !fs2.existsSync(__dirname + "/../logic.js"), "demo data/logic files deleted");
+console.log("no-demo tests passed");

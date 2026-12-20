@@ -3,7 +3,7 @@
    Auth: email sign up/in/out + session. Data: profiles, organizations,
    branches, memberships/employees, records/report against supabase/setup.sql.
    Until Davoud pastes setup.sql once, tablesReady() is false and the app
-   stays in clearly-labelled DEMO mode. Personal app v4.7 untouched. */
+   stays signed out. Personal app v4.7 untouched. */
 var WGSupa = (function () {
   var cfg = (typeof WGSupabaseConfig !== "undefined") ? WGSupabaseConfig : {};
   var KEY = "wg-supa-session";

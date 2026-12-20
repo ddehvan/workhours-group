@@ -4,7 +4,6 @@ header{background:linear-gradient(135deg,#d9f6e8,#d6f0fb);padding:14px 16px 10px
 h1{margin:0;font-size:24px;color:#0b5560}
 .sub{font-size:14px;color:#33665c;margin-top:2px}
 .titleRow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.titleRow>div:first-child{min-width:0}.comboWrap{flex:none}
-.demo{background:#fff3cd;border:2px solid #e6b800;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:14px;font-weight:600}
 .row{display:flex;align-items:center;gap:10px;margin:8px 0}
 .row label{font-weight:700;min-width:92px}
 .bigSelect{flex:1;font-size:17px;padding:12px;border:2px solid #19a37a;border-radius:12px;background:#fff;color:#12312b}
@@ -66,7 +65,6 @@ th{color:#0b5560}
 #headerUserEmail{font-size:10.5px;line-height:1.25;color:#33665c}
 .realInvite{border:3px solid #0e7c86;background:linear-gradient(135deg,#ffffff,#e6f6f0)}
 .realNote{background:#d9f6e8;border:2px solid #17a34a;border-radius:12px;padding:10px 12px;font-weight:800;color:#0b5560}
-.demoInviteCard{opacity:.92}
 button:disabled{opacity:.55;cursor:not-allowed}
 
 textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;border-radius:12px;width:100%;margin:4px 0 10px;background:#fff;color:#12312b;font-family:inherit}
