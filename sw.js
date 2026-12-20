@@ -1,7 +1,7 @@
 "use strict";
-var CACHE = "workhours-group-v44";
+var CACHE = "workhours-group-v45";
 var SHELL = ["./", "index.html", "styles.css", "langnames.js", "app.js", "supabase-config.js", "supabase-client.js",
-  "auth.js", "invite-template.js", "org-search.js", "manifest.webmanifest", "icon.svg", "icon-maskable.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
+  "auth.js", "password-policy.js", "invite-template.js", "org-search.js", "manifest.webmanifest", "icon.svg", "icon-maskable.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); })
     .then(function () { return self.skipWaiting(); }));

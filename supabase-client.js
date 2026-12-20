@@ -159,6 +159,16 @@ var WGSupa = (function () {
       return req("POST", "/auth/v1/token?grant_type=password",
         { email: email, password: password }, false).then(storeAuth);
     },
+    /* Change password: re-authenticate with the current password first,
+       then update it on the server. Wrong current password is flagged. */
+    changePassword: function (currentPassword, newPassword) {
+      var u = api.user(); if (!u || !u.email) return Promise.reject(new Error("not signed in"));
+      return api.signIn(u.email, currentPassword).catch(function (e) {
+        e.currentPasswordWrong = true; throw e;
+      }).then(function () {
+        return req("PUT", "/auth/v1/user", { password: newPassword });
+      });
+    },
     signOut: function () {
       return rawReq("POST", "/auth/v1/logout", {}).catch(function () {})
         .then(function () { saveSession(null); });

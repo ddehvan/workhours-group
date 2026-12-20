@@ -25,7 +25,7 @@ ok(!auth.includes("supaResend"), "no resend-confirmation button");
 ok(!auth.includes('t("resend")'), "no resend label rendered");
 
 ok(index.includes("Version 2.6"), "version 2.6");
-ok(sw.includes("workhours-group-v44"), "cache v44");
+ok(sw.includes("workhours-group-v45"), "cache v45");
 // Prototype 2.0: no button-like chips on the welcome card
 ok(!auth.includes("chips:"), "no chips strings in any language");
 ok(!auth.includes('t("chips")'), "welcome card does not render chips");

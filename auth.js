@@ -63,8 +63,25 @@
     tl:{myInvitees:"Mga inimbitahan ko", noMyInvitees:"Wala ka pang inimbitahan sa organisasyong ito.", memberActive:"Aktibo", memberBlocked:"Naka-block", removeMember:"Alisin", blockMember:"I-block", unblockMember:"I-unblock", confirmRemoveMember:"Alisin si {name} sa {org}? Ang membership lang na ito ang mabubura; mananatili ang account at ibang organisasyon niya.", confirmRemoveManager:" Si {name} ang manager ng organisasyon. Pagkatapos alisin, walang manager hanggang mag-imbita ka ng bago.", confirmBlockMember:"I-block si {name} sa {org}? Mawawala lang ang access niya sa organisasyong ito; maaari mong i-unblock mamaya.", memberRemoved:"Inalis si {name} sa {org}.", memberBlockedMsg:"Naka-block si {name} sa {org}.", memberUnblockedMsg:"Na-unblock si {name} sa {org}.", cannotRemoveSelf:"Hindi mo maaaring alisin o i-block ang sarili mo.", memberSetup:"Kailangan nito ang one-time database update sa supabase/block-organization.sql. Patakbuhin ang file nang isang beses sa Supabase SQL Editor, tapos subukan ulit.", inviteLinkInvalid:"Hindi na balido ang link ng imbitasyong ito. Mag-sign in kung may account ka na, o humingi ng bagong imbitasyon.", inviteLinkFor:"Inimbitahan ka sa {org}. Gawin ang account mo gamit ang email na ito:", inviteLinkSetup:"Hindi pa naka-setup sa server ang pagsuri ng link ng imbitasyon. Pakisabi sa nag-imbita na tapusin ang setup, tapos buksan ulit ang link.", noOrgNotice:"Hindi ka pa miyembro ng anumang organisasyon. Mangyaring hintayin ang imbitasyong ipapadala sa email na ito: {email}. Kapag dumating ito, lalabas ito rito sa «Mga imbitasyon para sa akin».",userTab:"User",editProfile:"I-edit ang profile",displayName:"Display name",saveProfile:"I-save ang profile",profileSaved:"Na-save ang profile.",signOut:"Mag-sign out",invites:"Mga imbitasyon",settings:"Mga setting",branches:"Mga departamento",branch:"Tindahan",storage:"Bodega",otherType:"Ibang uri",customType:"Pangalan ng custom na uri",customTypeRequired:"Ilagay ang pangalan ng custom na uri.",addBranch:"Magdagdag ng departamento",saveBranch:"I-save ang departamento",updateBranch:"I-update ang departamento",noBranches:"Wala pang departamento. Idagdag ang una sa ibaba.",inviteBranch:"Saklaw ng departamento (opsyonal)",allBranches:"Lahat ng departamento"},
     uk:{myInvitees:"Кого я запросив", noMyInvitees:"Ви ще нікого не запрошували до цієї організації.", memberActive:"Активний", memberBlocked:"Заблокований", removeMember:"Видалити", blockMember:"Заблокувати", unblockMember:"Розблокувати", confirmRemoveMember:"Видалити {name} з {org}? Видаляється лише це членство; акаунт та інші організації залишаються.", confirmRemoveManager:" {name} — менеджер організації. Після видалення менеджера не буде, доки ви не запросите нового.", confirmBlockMember:"Заблокувати {name} в {org}? Доступ зникне лише до цієї організації; пізніше можна розблокувати.", memberRemoved:"{name} видалено з {org}.", memberBlockedMsg:"{name} заблоковано в {org}.", memberUnblockedMsg:"{name} розблоковано в {org}.", cannotRemoveSelf:"Не можна видалити або заблокувати себе.", memberSetup:"Потрібне одноразове оновлення бази в supabase/block-organization.sql. Виконайте файл один раз у Supabase SQL Editor і спробуйте знову.", inviteLinkInvalid:"Це посилання-запрошення більше не дійсне. Увійдіть, якщо вже маєте акаунт, або попросіть нове запрошення.", inviteLinkFor:"Вас запрошено до {org}. Створіть акаунт із цією поштою:", inviteLinkSetup:"Перевірку посилання-запрошення ще не налаштовано на сервері. Попросіть того, хто запросив, завершити налаштування і відкрийте посилання знову.", noOrgNotice:"Ви ще не є учасником жодної організації. Дочекайтеся запрошення на цю адресу: {email}. Коли воно надійде, воно з’явиться тут у розділі «Запрошення для мене».",userTab:"Користувач",editProfile:"Редагувати профіль",displayName:"Ім’я для показу",saveProfile:"Зберегти профіль",profileSaved:"Профіль збережено.",signOut:"Вийти",invites:"Запрошення",settings:"Налаштування",branches:"Відділи",branch:"Магазин",storage:"Склад",otherType:"Інший тип",customType:"Назва власного типу",customTypeRequired:"Введіть назву власного типу.",addBranch:"Додати відділ",saveBranch:"Зберегти відділ",updateBranch:"Оновити відділ",noBranches:"Відділів ще немає. Додайте перший відділ нижче.",inviteBranch:"Відділ (необов’язково)",allBranches:"Усі відділи"}
   };
+  /* Password strings, all 14 app languages. */
+  var PW_STR = {
+    en:{changePassword:"Change password",currentPassword:"Current password",newPassword:"New password",confirmNewPassword:"Repeat new password",pwMin:"At least 8 characters",pwLower:"A lowercase letter (a-z)",pwUpper:"An uppercase letter (A-Z)",pwDigit:"A number (0-9)",pwSpecial:"A special character (like ! @ # $)",pwWeak:"Password is not strong enough. It needs at least 8 characters with a lowercase letter, an uppercase letter, a number and a special character.",pwChanged:"Password changed.",pwCurrentWrong:"Current password is wrong.",pwSame:"New password must be different from the current one."},
+    fr:{changePassword:"Changer le mot de passe",currentPassword:"Mot de passe actuel",newPassword:"Nouveau mot de passe",confirmNewPassword:"Répéter le nouveau mot de passe",pwMin:"Au moins 8 caractères",pwLower:"Une minuscule (a-z)",pwUpper:"Une majuscule (A-Z)",pwDigit:"Un chiffre (0-9)",pwSpecial:"Un caractère spécial (comme ! @ # $)",pwWeak:"Le mot de passe n’est pas assez fort : au moins 8 caractères avec minuscule, majuscule, chiffre et caractère spécial.",pwChanged:"Mot de passe changé.",pwCurrentWrong:"Le mot de passe actuel est incorrect.",pwSame:"Le nouveau mot de passe doit différer de l’actuel."},
+    tr:{changePassword:"Şifreyi değiştir",currentPassword:"Mevcut şifre",newPassword:"Yeni şifre",confirmNewPassword:"Yeni şifreyi tekrarla",pwMin:"En az 8 karakter",pwLower:"Bir küçük harf (a-z)",pwUpper:"Bir büyük harf (A-Z)",pwDigit:"Bir rakam (0-9)",pwSpecial:"Bir özel karakter (! @ # $ gibi)",pwWeak:"Şifre yeterince güçlü değil: en az 8 karakter, küçük harf, büyük harf, rakam ve özel karakter gerekir.",pwChanged:"Şifre değiştirildi.",pwCurrentWrong:"Mevcut şifre yanlış.",pwSame:"Yeni şifre mevcut şifreden farklı olmalı."},
+    fa:{changePassword:"تغییر رمز",currentPassword:"رمز فعلی",newPassword:"رمز جدید",confirmNewPassword:"تکرار رمز جدید",pwMin:"حداقل ۸ کاراکتر",pwLower:"یک حرف کوچک انگلیسی (a-z)",pwUpper:"یک حرف بزرگ انگلیسی (A-Z)",pwDigit:"یک عدد (0-9)",pwSpecial:"یک کاراکتر خاص (مثل ! @ # $)",pwWeak:"رمز قوی نیست. باید حداقل ۸ کاراکتر باشد و حرف کوچک، حرف بزرگ، عدد و کاراکتر خاص داشته باشد.",pwChanged:"رمز تغییر کرد.",pwCurrentWrong:"رمز فعلی اشتباه است.",pwSame:"رمز جدید باید با رمز فعلی فرق داشته باشد."},
+    az:{changePassword:"Şifrəni dəyiş",currentPassword:"Cari şifrə",newPassword:"Yeni şifrə",confirmNewPassword:"Yeni şifrəni təkrarla",pwMin:"Ən azı 8 simvol",pwLower:"Bir kiçik hərf (a-z)",pwUpper:"Bir böyük hərf (A-Z)",pwDigit:"Bir rəqəm (0-9)",pwSpecial:"Bir xüsusi simvol (! @ # $ kimi)",pwWeak:"Şifrə kifayət qədər güclü deyil: ən azı 8 simvol, kiçik hərf, böyük hərf, rəqəm və xüsusi simvol lazımdır.",pwChanged:"Şifrə dəyişdirildi.",pwCurrentWrong:"Cari şifrə yanlışdır.",pwSame:"Yeni şifrə cari şifrədən fərqli olmalıdır."},
+    es:{changePassword:"Cambiar contraseña",currentPassword:"Contraseña actual",newPassword:"Nueva contraseña",confirmNewPassword:"Repetir nueva contraseña",pwMin:"Al menos 8 caracteres",pwLower:"Una minúscula (a-z)",pwUpper:"Una mayúscula (A-Z)",pwDigit:"Un número (0-9)",pwSpecial:"Un carácter especial (como ! @ # $)",pwWeak:"La contraseña no es suficientemente fuerte: al menos 8 caracteres con minúscula, mayúscula, número y carácter especial.",pwChanged:"Contraseña cambiada.",pwCurrentWrong:"La contraseña actual es incorrecta.",pwSame:"La nueva contraseña debe ser distinta de la actual."},
+    ru:{changePassword:"Изменить пароль",currentPassword:"Текущий пароль",newPassword:"Новый пароль",confirmNewPassword:"Повторите новый пароль",pwMin:"Минимум 8 символов",pwLower:"Строчная буква (a-z)",pwUpper:"Заглавная буква (A-Z)",pwDigit:"Цифра (0-9)",pwSpecial:"Специальный символ (например ! @ # $)",pwWeak:"Пароль недостаточно надёжный: минимум 8 символов со строчной и заглавной буквой, цифрой и специальным символом.",pwChanged:"Пароль изменён.",pwCurrentWrong:"Текущий пароль неверный.",pwSame:"Новый пароль должен отличаться от текущего."},
+    ar:{changePassword:"تغيير كلمة المرور",currentPassword:"كلمة المرور الحالية",newPassword:"كلمة المرور الجديدة",confirmNewPassword:"تكرار كلمة المرور الجديدة",pwMin:"٨ أحرف على الأقل",pwLower:"حرف صغير (a-z)",pwUpper:"حرف كبير (A-Z)",pwDigit:"رقم (0-9)",pwSpecial:"رمز خاص (مثل ! @ # $)",pwWeak:"كلمة المرور ليست قوية بما يكفي: ٨ أحرف على الأقل مع حرف صغير وكبير ورقم ورمز خاص.",pwChanged:"تم تغيير كلمة المرور.",pwCurrentWrong:"كلمة المرور الحالية خاطئة.",pwSame:"يجب أن تختلف كلمة المرور الجديدة عن الحالية."},
+    pa:{changePassword:"ਪਾਸਵਰਡ ਬਦਲੋ",currentPassword:"ਮੌਜੂਦਾ ਪਾਸਵਰਡ",newPassword:"ਨਵਾਂ ਪਾਸਵਰਡ",confirmNewPassword:"ਨਵਾਂ ਪਾਸਵਰਡ ਦੁਹਰਾਓ",pwMin:"ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰ",pwLower:"ਇੱਕ ਛੋਟਾ ਅੱਖਰ (a-z)",pwUpper:"ਇੱਕ ਵੱਡਾ ਅੱਖਰ (A-Z)",pwDigit:"ਇੱਕ ਅੰਕ (0-9)",pwSpecial:"ਇੱਕ ਖਾਸ ਅੱਖਰ (! @ # $ ਵਰਗਾ)",pwWeak:"ਪਾਸਵਰਡ ਮਜ਼ਬੂਤ ਨਹੀਂ ਹੈ: ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰ, ਛੋਟਾ ਅੱਖਰ, ਵੱਡਾ ਅੱਖਰ, ਅੰਕ ਅਤੇ ਖਾਸ ਅੱਖਰ ਚਾਹੀਦਾ ਹੈ।",pwChanged:"ਪਾਸਵਰਡ ਬਦਲ ਗਿਆ।",pwCurrentWrong:"ਮੌਜੂਦਾ ਪਾਸਵਰਡ ਗਲਤ ਹੈ।",pwSame:"ਨਵਾਂ ਪਾਸਵਰਡ ਮੌਜੂਦਾ ਤੋਂ ਵੱਖਰਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।"},
+    hi:{changePassword:"पासवर्ड बदलें",currentPassword:"वर्तमान पासवर्ड",newPassword:"नया पासवर्ड",confirmNewPassword:"नया पासवर्ड दोहराएँ",pwMin:"कम से कम 8 अक्षर",pwLower:"एक छोटा अक्षर (a-z)",pwUpper:"एक बड़ा अक्षर (A-Z)",pwDigit:"एक अंक (0-9)",pwSpecial:"एक विशेष चिह्न (! @ # $ जैसा)",pwWeak:"पासवर्ड पर्याप्त मज़बूत नहीं है: कम से कम 8 अक्षर, छोटा अक्षर, बड़ा अक्षर, अंक और विशेष चिह्न चाहिए।",pwChanged:"पासवर्ड बदल गया।",pwCurrentWrong:"वर्तमान पासवर्ड गलत है।",pwSame:"नया पासवर्ड वर्तमान से अलग होना चाहिए।"},
+    zh:{changePassword:"更改密码",currentPassword:"当前密码",newPassword:"新密码",confirmNewPassword:"重复新密码",pwMin:"至少 8 个字符",pwLower:"一个小写字母 (a-z)",pwUpper:"一个大写字母 (A-Z)",pwDigit:"一个数字 (0-9)",pwSpecial:"一个特殊字符（如 ! @ # $）",pwWeak:"密码不够强：至少 8 个字符，并包含小写字母、大写字母、数字和特殊字符。",pwChanged:"密码已更改。",pwCurrentWrong:"当前密码不正确。",pwSame:"新密码必须与当前密码不同。"},
+    it:{changePassword:"Cambia password",currentPassword:"Password attuale",newPassword:"Nuova password",confirmNewPassword:"Ripeti la nuova password",pwMin:"Almeno 8 caratteri",pwLower:"Una minuscola (a-z)",pwUpper:"Una maiuscola (A-Z)",pwDigit:"Un numero (0-9)",pwSpecial:"Un carattere speciale (come ! @ # $)",pwWeak:"La password non è abbastanza forte: almeno 8 caratteri con minuscola, maiuscola, numero e carattere speciale.",pwChanged:"Password cambiata.",pwCurrentWrong:"La password attuale è errata.",pwSame:"La nuova password deve essere diversa da quella attuale."},
+    tl:{changePassword:"Palitan ang password",currentPassword:"Kasalukuyang password",newPassword:"Bagong password",confirmNewPassword:"Ulitin ang bagong password",pwMin:"Hindi bababa sa 8 character",pwLower:"Isang maliit na letra (a-z)",pwUpper:"Isang malaking letra (A-Z)",pwDigit:"Isang numero (0-9)",pwSpecial:"Isang special character (tulad ng ! @ # $)",pwWeak:"Hindi sapat ang lakas ng password: hindi bababa sa 8 character na may maliit na letra, malaking letra, numero at special character.",pwChanged:"Napalitan ang password.",pwCurrentWrong:"Mali ang kasalukuyang password.",pwSame:"Dapat iba ang bagong password sa kasalukuyan."},
+    uk:{changePassword:"Змінити пароль",currentPassword:"Поточний пароль",newPassword:"Новий пароль",confirmNewPassword:"Повторіть новий пароль",pwMin:"Щонайменше 8 символів",pwLower:"Мала літера (a-z)",pwUpper:"Велика літера (A-Z)",pwDigit:"Цифра (0-9)",pwSpecial:"Спеціальний символ (наприклад ! @ # $)",pwWeak:"Пароль недостатньо надійний: щонайменше 8 символів із малою та великою літерою, цифрою і спеціальним символом.",pwChanged:"Пароль змінено.",pwCurrentWrong:"Поточний пароль неправильний.",pwSame:"Новий пароль має відрізнятися від поточного."}
+  };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || STR.en[k] || k; }
+  function t(k) { return (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     if (e && (e.sessionExpired || e.code === "SESSION_EXPIRED" ||
         (typeof WGSupa.isSessionExpired === "function" && WGSupa.isSessionExpired(e)) ||
@@ -355,6 +372,12 @@
       '<label class="f" for="profileName">'+t("displayName")+'</label>'+
       '<input id="profileName" autocomplete="name" value="'+esc(name)+'">'+
       '<button class="bigBtn teal" id="profileSave" type="button">'+t("saveProfile")+'</button>'+
+      '<h2 style="margin-top:16px">'+t("changePassword")+'</h2>'+
+      passwordField("pwCurrent","currentPassword","current-password")+
+      passwordField("pwNew","newPassword","new-password")+
+      pwChecklistHtml("pwRules")+
+      passwordField("pwNew2","confirmNewPassword","new-password")+
+      '<button class="bigBtn teal" id="pwChangeBtn" type="button" disabled>'+t("changePassword")+'</button>'+
       '<button class="bigBtn light" id="supaOut" type="button">'+t("signOut")+'</button></section>';
   }
 
@@ -461,6 +484,34 @@
       '<button class="passToggle" type="button" data-target="' + id + '" aria-label="' + esc(t("showPassword")) +
       '" title="' + esc(t("showPassword")) + '" aria-pressed="false">' + EYE + "</button></div>";
   }
+  function pwChecklistHtml(listId){
+    var rules=[["min","pwMin"],["lower","pwLower"],["upper","pwUpper"],["digit","pwDigit"],["special","pwSpecial"]];
+    return '<ul class="pwRules" id="'+listId+'">'+rules.map(function(r){
+      return '<li data-pw-rule="'+r[0]+'">'+esc(t(r[1]))+'</li>';}).join("")+'</ul>';
+  }
+  function updatePwChecklist(inputId,listId){
+    var input=document.getElementById(inputId), list=document.getElementById(listId);
+    if(!input||!list||typeof WGPassword==="undefined") return false;
+    var c=WGPassword.checks(input.value);
+    Array.prototype.forEach.call(list.querySelectorAll("[data-pw-rule]"),function(li){
+      li.classList.toggle("ok", !!c[li.getAttribute("data-pw-rule")]);
+    });
+    return WGPassword.strong(input.value);
+  }
+  function updatePwState(){
+    var up=document.getElementById("supaUp");
+    if(up){
+      var strong=updatePwChecklist("supaPass","supaPwRules");
+      var p2=document.getElementById("supaPass2");
+      up.disabled=!(strong && p2 && document.getElementById("supaPass").value===p2.value);
+    }
+    var btn=document.getElementById("pwChangeBtn");
+    if(btn){
+      var ok=updatePwChecklist("pwNew","pwRules");
+      var cur=document.getElementById("pwCurrent"), nw=document.getElementById("pwNew"), nw2=document.getElementById("pwNew2");
+      btn.disabled=!(ok && cur && cur.value && nw && nw2 && nw.value===nw2.value && nw.value!==cur.value);
+    }
+  }
   function scrollInviteEmailStatus(id){
     var el=document.getElementById("inviteEmailStatus-"+id);
     if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});
@@ -489,7 +540,7 @@
              esc(canRegister() && mode === "up" ? inviteLink.email : (keep.email || (canRegister() ? inviteLink.email : ""))) + '"' +
              (canRegister() && mode === "up" ? ' readonly' : "") + '>' +
            passwordField("supaPass", "password", canRegister() && mode === "up" ? "new-password" : "current-password") +
-           (canRegister() && mode === "up" ? passwordField("supaPass2", "confirmPassword", "new-password") : "") +
+           (canRegister() && mode === "up" ? passwordField("supaPass2", "confirmPassword", "new-password") + pwChecklistHtml("supaPwRules") : "") +
            '<button class="bigBtn teal" id="' + (canRegister() && mode === "up" ? "supaUp" : "supaIn") + '" type="button">' + (canRegister() && mode === "up" ? t("signUp") : t("signIn")) + "</button>") +
       (u && !msg ? "" : "</section>") + (u ? spacesHtml() : "");
     bind();
@@ -522,6 +573,24 @@
     if ((b = document.getElementById("tabUp"))) b.onclick = function () { saveKeep(); mode = "up"; msg = ""; render(); };
     if ((b = document.getElementById("supaIn"))) b.onclick = function () { go(false); };
     if ((b = document.getElementById("supaUp"))) b.onclick = function () { go(true); };
+    ["supaPass","supaPass2","pwCurrent","pwNew","pwNew2"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.addEventListener("input", updatePwState);
+    });
+    if ((b = document.getElementById("pwChangeBtn"))) b.onclick = function(){
+      var cur=document.getElementById("pwCurrent").value;
+      var nw=document.getElementById("pwNew").value;
+      if(typeof WGPassword==="undefined" || !WGPassword.strong(nw)){ msg=t("pwWeak"); msgErr=true; render(); return; }
+      if(nw!==document.getElementById("pwNew2").value){ msg=t("mismatch"); msgErr=true; render(); return; }
+      if(nw===cur){ msg=t("pwSame"); msgErr=true; render(); return; }
+      WGSupa.changePassword(cur,nw).then(function(){
+        msg=t("pwChanged"); msgErr=false; render();
+      }).catch(function(e){
+        msg=(e && e.currentPasswordWrong) ? t("pwCurrentWrong") : friendly(e);
+        msgErr=true; render();
+      });
+    };
+    updatePwState();
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
     if ((b = document.getElementById("createOrgToggle"))) b.onclick = function(){ createOrgOpen=!createOrgOpen; render(); };
     Array.prototype.forEach.call(document.querySelectorAll("[data-org-tab]"),function(btn){btn.onclick=function(){
@@ -670,6 +739,9 @@
     var name = nameEl ? nameEl.value.trim() : "";
     if (signup && pass !== document.getElementById("supaPass2").value) {
       msg = t("mismatch"); msgErr = true; render(); return;
+    }
+    if (signup && (typeof WGPassword==="undefined" || !WGPassword.strong(pass))) {
+      msg = t("pwWeak"); msgErr = true; render(); return;
     }
     (signup ? WGSupa.signUp(email, pass, name, personalInviteLink(inviteLinkId)) : WGSupa.signIn(email, pass))
       .then(function (data) {
