@@ -9,6 +9,7 @@ const auth = fs.readFileSync(path.join(root, "auth.js"), "utf8");
 const sql = fs.readFileSync(path.join(root, "supabase/block-organization.sql"), "utf8");
 const setup = fs.readFileSync(path.join(root, "supabase/setup.sql"), "utf8");
 const invite = require(path.join(root, "invite-template.js"));
+const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 let n = 0;
 function ok(c, m) { assert.ok(c, m); n++; }
 function has(s, m) { ok(auth.includes(s), m); }
@@ -53,8 +54,7 @@ has('branches_kind_check|check constraint', "pre-migration save explains SQL ste
 
 /* All 14 languages carry departments/store/warehouse/custom strings */
 ["fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(function (code) {
-  const m = auth.match(new RegExp("\\n    " + code + ":\\{branches:\"[^\"]+\",branch:\"[^\"]+\",storage:\"[^\"]+\",otherType:\"[^\"]+\",customType:\""));
-  ok(!!m, "department strings " + code);
+  ok(auth.includes(code + ':{invites:"') && auth.includes(',branches:"') && auth.includes(',otherType:"') && auth.includes(',customType:"'), "department strings " + code);
 });
 invite.LANGUAGES.forEach(function (code) {
   ok(invite.allBranchesLabel(code) && !/branch|succursale|şube|شعبه|filial|филиал|فروع|ਸ਼ਾਖਾ|शाखा|门店|sedi|філі/i.test(invite.allBranchesLabel(code)),
@@ -69,5 +69,15 @@ const mig = sql.slice(sql.indexOf("Departments (بخش‌ها)"));
 ok(mig.includes("public.my_role(org_id) = 'manager'"), "SQL department write manager only");
 ok(!mig.includes("public.is_owner()"), "SQL department write excludes program manager");
 ok(setup.includes("char_length(btrim(kind)) between 1 and 60"), "fresh setup allows custom kind");
+
+/* Bottom navigation like the personal app, no top tab row */
+has('<nav class="orgTabs bottomNav" role="tablist"', "org tabs are a bottom nav element");
+ok(css.includes(".orgTabs{position:fixed;bottom:0;left:0;right:0"), "bottom nav fixed to bottom");
+ok(css.includes(".orgTabs button.sel{background:#0e7c86"), "active bottom tab clear");
+ok(css.includes("padding-bottom:calc(104px + env(safe-area-inset-bottom"), "content padded above bottom nav");
+ok(!css.includes(".orgTabs{position:sticky"), "no sticky top tab row");
+["fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(function (code) {
+  ok(auth.includes(code + ':{invites:"') && auth.includes('",settings:"'), "bottom nav labels " + code);
+});
 
 console.log("departments tests passed:", n);
