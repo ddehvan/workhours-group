@@ -121,6 +121,15 @@
     if (selectedSpace === "personal" || !o) return t("personal");
     return (pinnedOrgIds.indexOf(o.id) >= 0 ? "★ " + t("pinned") + " · " : "") + (o.currency || "CAD") + " · " + t("role") + ": " + (t(o.myRole) || o.myRole || "");
   }
+  function personalMatchesSearch() {
+    var q = WGOrgSearch.normalize(orgSearch);
+    if (!q) return true;
+    return [STR.en.personal, STR.fa.personal, STR.tr.personal].some(function (label) {
+      var name = WGOrgSearch.normalize(label);
+      return name.indexOf(q) >= 0 ||
+        WGOrgSearch.squeeze(name).indexOf(WGOrgSearch.squeeze(q)) >= 0;
+    });
+  }
   function orgPickerHtml(orgs) {
     var personalSel = selectedSpace === "personal" || !orgs.length;
     return '<div class="orgPicker" id="orgPicker">' +
@@ -137,7 +146,7 @@
       '<button class="orgSearchClear" id="orgSearchClear" type="button" aria-label="' + esc(t("clearSearch")) +
       '" title="' + esc(t("clearSearch")) + '"' + (orgSearch ? "" : " hidden") + '>×</button></div>' +
       '<p class="small orgCount" id="orgCount"></p>' +
-      '<div class="orgItem personalItem' + (personalSel ? ' isSelected' : '') + '" role="option" aria-selected="' + personalSel + '">' +
+      '<div class="orgItem personalItem' + (personalSel ? ' isSelected' : '') + '" id="personalSpaceItem" role="option" aria-selected="' + personalSel + '"' + (personalMatchesSearch() ? '' : ' hidden') + '>' +
       '<button class="orgItemMain" type="button" data-select-personal="1">' +
       '<span class="orgItemText"><strong>' + t("personal") + '</strong>' +
       '<span class="orgItemMeta">' + t("personal") + '</span></span>' +
@@ -414,7 +423,9 @@
   }
   function refreshOrgRows(){
     var rows=document.getElementById("orgRows");
-    if(rows) rows.innerHTML=orgRowsHtml();
+    if(rows) rows.innerHTML=orgItemsHtml();
+    var personal=document.getElementById("personalSpaceItem");
+    if(personal) personal.hidden=!personalMatchesSearch();
     var clear=document.getElementById("orgSearchClear");
     if(clear) clear.hidden=!orgSearch;
     updateOrgCount(); bindOrgRows();

@@ -8,6 +8,9 @@ const orgs = [
   {id:"4",name:"Çelik Mobilya"}, {id:"5",name:"مجموعه یک"}
 ];
 eq(S.search(orgs,"ber",[],[],"2").matches.map(o=>o.id), ["1","3"], "prefix search");
+eq(S.search([{id:"1",name:"Berre Furniture"},{id:"2",name:"Wood Dale Furniture"}],
+  "berrre",[],[],"").matches.map(o=>o.id), ["1"], "repeated-letter typo finds only Berre");
+eq(S.search(orgs,"bere",[],[],"").matches.map(o=>o.id), ["1","3"], "missing doubled letter");
 eq(S.search(orgs,"celik",[],[],"").matches.map(o=>o.id), ["4"], "accent-insensitive");
 eq(S.search(orgs,"يك",[],[],"").matches.map(o=>o.id), ["5"], "Arabic/Persian variants");
 let r = S.search(orgs,"wood",[],[],"1");

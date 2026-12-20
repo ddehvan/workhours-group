@@ -9,13 +9,19 @@ var WGOrgSearch = (function () {
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/\s+/g, " ").trim();
   }
+  function squeeze(value) {
+    return String(value == null ? "" : value).replace(/(.)\1+/g, "$1");
+  }
   function rank(org, query) {
     var name = normalize(org && org.name);
     if (!query) return 0;
     if (name === query) return 0;
     if (name.indexOf(query) === 0) return 1;
     if (name.split(" ").some(function (w) { return w.indexOf(query) === 0; })) return 2;
-    return name.indexOf(query) >= 0 ? 3 : -1;
+    if (name.indexOf(query) >= 0) return 3;
+    /* Forgive a repeated or missing doubled letter, e.g. "berrre" or
+       "bere" still finds "Berre", without bringing in other names. */
+    return squeeze(name).indexOf(squeeze(query)) >= 0 ? 4 : -1;
   }
   function search(orgs, query, pinnedIds, recentIds, selectedId) {
     var q = normalize(query);
@@ -51,7 +57,7 @@ var WGOrgSearch = (function () {
     list.unshift(id);
     return list.slice(0, limit || 8);
   }
-  return { normalize: normalize, search: search,
+  return { normalize: normalize, squeeze: squeeze, search: search,
     togglePinned: togglePinned, touchRecent: touchRecent };
 })();
 if (typeof module !== "undefined") module.exports = WGOrgSearch;
