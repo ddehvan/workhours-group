@@ -78,8 +78,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.17"), "version 2.17");
-ok(sw.includes("workhours-group-v56"), "cache v56");
+ok(index.includes("Version 2.18"), "version 2.18");
+ok(sw.includes("workhours-group-v57"), "cache v57");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
@@ -123,3 +123,26 @@ ok(client.includes("fall back to plain memberships"), "orgMembers embed fallback
 })();
 console.log("members tests passed:", n);
 
+
+/* ورژن 2.18: invitee name/email shown (fallback to accepted invitation
+   when profile/user_emails empty) and ویرایش for own invitee. */
+has('data-edit-member', "edit button on invitee row");
+has('editMember:"ویرایش"', "FA edit label");
+has('function memberEditFormHtml(m)', "edit form");
+has('profileFieldsHtml("memberEdit"', "edit name/phone/gender fields");
+has('choiceHtml("memberEditRole"', "edit role");
+has('choiceHtml("memberEditBranch"', "edit branch scope");
+has('WGSupa.updateMyInvitee(m.id,f', "save via RPC");
+has('i.status==="accepted"&&i.invited_by===u.id&&\n        (i.role===m.role||m.invited_by===u.id)',
+  "email fallback from accepted invitation");
+ok(client.includes('updateMyInvitee: function'), "client updateMyInvitee");
+ok(client.includes('first_name,last_name,phone,gender'), "orgMembers loads profile fields");
+const editSql = fs.readFileSync(path.join(root, "supabase/edit-my-invitee.sql"), "utf8");
+ok(editSql.includes("update_my_invitee") && editSql.includes("is_owner()") &&
+   editSql.includes("m.invited_by = auth.uid() or m.role = 'manager'"),
+   "edit SQL owner + own invitee only");
+["editMember","saveMember","memberSaved","memberEditSetup"].forEach(function(k){
+  const count=(auth.match(new RegExp("(^|[,{ ])"+k+":","g"))||[]).length;
+  ok(count===14,k+" in 14 languages (got "+count+")");
+});
+console.log("members 2.18 tests passed:", n);

@@ -43,7 +43,7 @@ th{color:#0b5560}
 
 .passWrap{position:relative;margin:4px 0 10px}.passWrap input{margin:0;padding-inline-end:64px}.passToggle{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:48px;height:44px;display:flex;align-items:center;justify-content:center;border:2px solid #19a37a;border-radius:10px;background:#e6f6f0;color:#0b5560;cursor:pointer;padding:0}.passToggle:hover{background:#d9f6e8}.passToggle:focus-visible{outline:3px solid #0e7c86;outline-offset:2px}
 
-.branchRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #dcefe7;font-size:17px}.smallBtn{font-size:16px;font-weight:800;padding:12px 14px;border:2px solid #19a37a;border-radius:12px;background:#e6f6f0;color:#0b5560;cursor:pointer;margin:2px}.smallBtn.danger{border-color:#d93636;background:#ffe3e3;color:#8b1a1a}
+.branchRow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #dcefe7;font-size:17px}.smallBtn{font-size:16px;font-weight:800;padding:12px 14px;border:2px solid #19a37a;border-radius:12px;background:#e6f6f0;color:#0b5560;cursor:pointer;margin:2px}.smallBtn.danger{border-color:#d93636;background:#ffe3e3;color:#8b1a1a}
 
 .choiceWrap{position:relative;margin:4px 0 12px}
 .choiceBtn{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:18px;font-weight:800;padding:15px 16px;border:2px solid #0b5560;border-radius:14px;background:#fff;color:#0b5560;cursor:pointer;text-align:start}
@@ -128,3 +128,5 @@ input.lockedEmail,input[readonly]{background:#e9eded;color:#5b6b72;border-color:
 input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 .passWrap.pwBad .passToggle{border-color:#d93636;background:#ffe3e3;color:#b91c1c}
 .pwMismatch{color:#b91c1c;font-weight:700;margin:2px 0 10px}
+
+.memberEditForm{padding:8px 4px 16px;border-bottom:1px solid #dcefe7}

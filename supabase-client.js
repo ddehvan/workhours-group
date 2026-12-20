@@ -349,7 +349,7 @@ var WGSupa = (function () {
       /* Embedded profile/email join can fail on RLS/FK shape; never let
          that empty the list silently, fall back to plain memberships. */
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
-        "&select=*,profiles(display_name,first_name,last_name,user_emails(email,is_primary))&order=role")
+        "&select=*,profiles(display_name,first_name,last_name,phone,gender,user_emails(email,is_primary)),membership_branches(branch_id)&order=role")
         .catch(function () {
           /* Before profile-fields.sql the name columns do not exist yet. */
           return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
@@ -359,6 +359,20 @@ var WGSupa = (function () {
           return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
             "&select=*&order=role");
         }); },
+    /* ورژن 2.18: edit own invitee (name/phone/gender + role/بخش) via
+       security-definer RPC; see supabase/edit-my-invitee.sql. */
+    updateMyInvitee: function (membershipId, profile, role, branchId) {
+      var f = profile || {};
+      return req("POST", "/rest/v1/rpc/update_my_invitee", {
+        p_membership: membershipId,
+        p_first_name: String(f.first_name || "").trim(),
+        p_last_name: String(f.last_name || "").trim(),
+        p_phone: String(f.phone || "").trim(),
+        p_gender: f.gender || "",
+        p_role: role || "employee",
+        p_branch: branchId || null
+      });
+    },
     removeMember: function (id) {
       return req("DELETE", "/rest/v1/memberships?id=eq." + id, null, true,
         { "Prefer": "return=representation" }); },
