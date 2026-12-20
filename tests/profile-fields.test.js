@@ -17,9 +17,9 @@ eq(WGProfile.composeName("Davoud", "Dehvan"), "Davoud Dehvan", "composed display
 deep(WGProfile.splitName("David Dehvan"), {first:"David",last:"Dehvan"}, "split old name");
 deep(WGProfile.splitName(""), {first:"",last:""}, "split empty");
 eq(WGProfile.complete({first_name:"A",last_name:"B",phone:"+1 416 555 0123",gender:"female"}), true, "complete profile");
-eq(WGProfile.complete({first_name:"A",last_name:"B",phone:"+1 416 555 0123",gender:""}), false, "gender required");
+eq(WGProfile.complete({first_name:"A",last_name:"B"}), true, "2.21 names only, no phone/gender");
 eq(WGProfile.complete({first_name:"A",last_name:"",phone:"+1 416 555 0123",gender:"male"}), false, "last name required");
-deep(WGProfile.missing({display_name:"David Dehvan"}, {}), ["phone","gender"], "existing user prompted for phone+gender");
+deep(WGProfile.missing({display_name:"David Dehvan"}, {}), ["phone","gender"], "2.21 phone/gender completed inside account, prompt stays");
 deep(WGProfile.missing({}, {first_name:"A",last_name:"B",phone:"4165550123",gender:"prefer_not_to_say"}), [], "metadata fallback before SQL");
 deep(WGProfile.missing({first_name:"A",last_name:"B",phone:"4165550123",gender:"male"}, {}), [], "columns after SQL");
 
@@ -31,7 +31,9 @@ const sql = fs.readFileSync(__dirname + "/../supabase/profile-fields.sql", "utf8
 ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(function(code){
   assert.ok(auth.includes(code + ":{firstName:"), code + " profile strings"); n++;
 });
-assert.ok(auth.includes('profileFieldsHtml("supa"'), "registration collects profile fields"); n++;
+assert.ok(auth.includes('profileFieldsHtml("supa", {first_name:keep.first,last_name:keep.last}, true)'), "2.21 registration names only, no phone/gender"); n++;
+assert.ok(!auth.includes("!profile.gender") && !auth.includes("validPhone(profile.phone)"), "2.21 registration not blocked by phone/gender"); n++;
+assert.ok(auth.includes("if(f.phone&&!WGProfile.validPhone(f.phone))"), "2.21 profile phone optional"); n++;
 assert.ok(auth.includes('profileFieldsHtml("profile"'), "profile edit collects fields"); n++;
 assert.ok(auth.includes("profileIncomplete"), "existing users prompted, not blocked"); n++;
 assert.ok(auth.includes("WGProfile.complete(readProfileFields"), "signup blocked until fields complete"); n++;
@@ -39,8 +41,8 @@ assert.ok(!auth.includes("supaName"), "single name field replaced"); n++;
 assert.ok(client.includes("first_name: p.first_name"), "client saves first name"); n++;
 assert.ok(client.includes("profileSetup"), "graceful fallback before SQL"); n++;
 assert.ok(index.includes("profile-fields.js"), "profile script loaded"); n++;
-assert.ok(index.includes("Version 2.20"), "version 2.20"); n++;
-assert.ok(sw.includes("workhours-group-v59"), "cache v59"); n++;
+assert.ok(index.includes("Version 2.21"), "version 2.21"); n++;
+assert.ok(sw.includes("workhours-group-v60"), "cache v60"); n++;
 ["first_name","last_name","phone","gender"].forEach(function(col){
   assert.ok(sql.includes("add column if not exists " + col), "sql adds " + col); n++;
 });

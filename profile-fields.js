@@ -1,7 +1,8 @@
 "use strict";
-/* User profile fields (Davoud, Dec 20 2026): first name, last name,
-   phone number and gender are recorded for every user. Required at
-   invite registration; existing users complete them in the profile. */
+/* User profile fields (Davoud, Dec 20 2026): first/last name required
+   at invite registration (ورژن 2.21: no phone, no gender there —
+   «جنسیت لازم نیست و ایمیل لازم است نه شماره تلفن»). Phone/gender
+   remain optional in the profile; existing values are kept. */
 var WGProfile = (function () {
   var GENDERS = ["female", "male", "prefer_not_to_say"];
   /* Basic phone check: optional leading +, digits with spaces, dashes,
@@ -115,6 +116,9 @@ var WGProfile = (function () {
     var f = fieldsOf(profile, meta), out = [];
     if (!f.first_name) out.push("first_name");
     if (!f.last_name) out.push("last_name");
+    /* Inside the account these are completed in ویرایش پروفایل
+       (Davoud Dec 20: «داخل اکانت که رفت اینها را کامل میکند»);
+       prompt only, never blocks registration or sign-in. */
     if (!validPhone(f.phone)) out.push("phone");
     if (!validGender(f.gender)) out.push("gender");
     return out;
@@ -122,8 +126,7 @@ var WGProfile = (function () {
   function complete(fields) {
     fields = fields || {};
     return !!(String(fields.first_name || "").trim() &&
-      String(fields.last_name || "").trim() &&
-      validPhone(fields.phone) && validGender(fields.gender));
+      String(fields.last_name || "").trim());
   }
   return { GENDERS: GENDERS, validPhone: validPhone, formatPhone: formatPhone,
     applyPhoneEdit: applyPhoneEdit, composeName: composeName,
