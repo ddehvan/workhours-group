@@ -39,4 +39,17 @@ for (const key of ["emailSending", "emailSentTo", "emailSendFailed"]) {
 // must not reach SMTP auth.
 has('.replace(\n    /\\s+/g,', "all whitespace stripped from app password");
 has('Deno.env.get("GMAIL_USER") || "").trim()', "gmail user trimmed");
+// Regression Dec 20 2026: an invitation created by one of Davoud's
+// accounts could not be emailed from his other (manager) account,
+// because permission also required invite.invited_by === me.id. Any
+// active manager of the organization may send, matching the app UI
+// (canManageOrg: platform owner or manager; assistant_manager cannot
+// manage invitations there either).
+has("if (!isOwner && !isManager) {",
+  "owner or any active org manager may send");
+assert.ok(!/invited_by/.test(fn),
+  "sender need not be the invitation creator"); n++;
+has("&active=eq.true&select=role",
+  "manager membership must be active");
+has('o.myRole==="manager"', "UI gates invitations to owner/manager", auth);
 console.log("invite-email tests passed:", n);

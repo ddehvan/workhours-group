@@ -6,8 +6,9 @@
 //   MAIL_FROM_NAME      Davoud Dehvan   (optional)
 //
 // The recipient always comes from the pending invitation row in the
-// database, never from the request body. Only the platform owner or the
-// organization's manager who created the invitation can trigger a send.
+// database, never from the request body. Only the platform owner or an
+// active manager of the invitation's organization can trigger a send,
+// whoever created the invitation.
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
 const cors = {
@@ -117,7 +118,7 @@ Deno.serve(async (req: Request) => {
     );
     isManager = rows?.[0]?.role === "manager";
   }
-  if (!isOwner && !(isManager && invite.invited_by === me.id)) {
+  if (!isOwner && !isManager) {
     return json({ error: "Not allowed for this invitation" }, 403);
   }
 
