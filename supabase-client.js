@@ -212,6 +212,13 @@ var WGSupa = (function () {
     cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, { status: "cancelled" }); },
     myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
     acceptInvitation: function (id) { return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id }); },
+    /* Ask the send-invite-email Edge Function to email the pending
+       invitation from Davoud's Gmail. The function reads the recipient
+       from the invitation row; see supabase/EMAIL-SETUP-FA.md. */
+    sendInvitationEmail: function (invitationId, subject, text) {
+      return req("POST", "/functions/v1/send-invite-email",
+        { invitation_id: invitationId, subject: subject, text: text });
+    },
     transferManager: function (orgId, userId) { return req("POST", "/rest/v1/rpc/transfer_manager", { p_org: orgId, p_new_manager: userId }); },
     employees: function (orgId) {
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
