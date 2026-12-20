@@ -744,3 +744,223 @@ $$;
 revoke all on function public.invite_link_info(uuid) from public;
 grant execute on function public.invite_link_info(uuid) to anon, authenticated;
 commit;
+
+-- My invitees only (Prototype 1.8): the program manager can view, remove
+-- and block ONLY people he himself invited into an organization
+-- (invitations.invited_by = him). People the organization manager invited
+-- are not his to remove/block. invited_by is carried onto the membership
+-- at acceptance; existing accepted invitations are backfilled (including
+-- his second account accepted as Berre manager from his own invitation).
+-- Block = memberships.status 'blocked' + active false, so every existing
+-- RLS check on active cuts that person's access to this organization only.
+begin;
+alter table public.memberships
+add column if not exists status text not null default 'active';
+alter table public.memberships
+drop constraint if exists memberships_status_check;
+alter table public.memberships
+add constraint memberships_status_check
+check (status in ('active', 'blocked'));
+alter table public.memberships
+add column if not exists invited_by uuid references public.profiles(id);
+update public.memberships
+set status = case when active then 'active' else 'blocked' end
+where status is distinct from case when active then 'active' else 'blocked' end;
+update public.memberships m
+set invited_by = i.invited_by
+from public.invitations i
+join public.user_emails ue
+on lower(ue.email::text) = lower(i.email::text)
+where i.org_id = m.org_id
+and ue.user_id = m.user_id
+and i.status = 'accepted'
+and i.invited_by is not null
+and m.invited_by is null;
+create or replace function public.accept_invitation(
+p_invitation uuid
+)
+returns uuid
+as $$
+declare
+inv public.invitations%rowtype;
+mid uuid;
+my_email text;
+begin
+my_email :=
+lower(coalesce(auth.jwt() ->> 'email', ''));
+select *
+into inv
+from public.invitations
+where id = p_invitation
+for update;
+if not found
+or inv.status <> 'pending'
+or inv.expires_at <= now()
+or public.is_org_blocked(inv.org_id)
+or lower(inv.email::text) <> my_email then
+raise exception 'Invitation unavailable';
+end if;
+insert into public.profiles
+(id, display_name)
+values (auth.uid(), '')
+on conflict (id) do nothing;
+if inv.role = 'manager' then
+update public.memberships m
+set role = 'assistant_manager',
+scope = 'all'
+where m.org_id = inv.org_id
+and m.role = 'manager'
+and m.user_id <> auth.uid()
+and not exists (
+select 1
+from public.profiles p
+where p.id = m.user_id
+and p.platform_owner
+);
+update public.organizations
+set manager_id = auth.uid()
+where id = inv.org_id;
+end if;
+insert into public.memberships
+(org_id, user_id, role, scope, active, status, invited_by)
+values (
+inv.org_id,
+auth.uid(),
+inv.role,
+case
+when inv.role in ('manager', 'sales_manager', 'accountant') then 'all'
+when inv.branch_id is not null then 'branch'
+else 'self'
+end,
+true,
+'active',
+inv.invited_by
+)
+on conflict (org_id, user_id)
+do update
+set role = excluded.role,
+scope = excluded.scope,
+active = true,
+status = 'active',
+invited_by = excluded.invited_by
+returning id into mid;
+if inv.branch_id is not null then
+insert into public.membership_branches
+(membership_id, branch_id)
+values (mid, inv.branch_id)
+on conflict do nothing;
+end if;
+update public.invitations
+set status = 'accepted'
+where id = inv.id;
+return inv.org_id;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.accept_invitation(uuid)
+to authenticated;
+drop policy if exists memberships_manager_write on public.memberships;
+create policy memberships_manager_write
+on public.memberships
+for all
+using (
+not public.is_owner()
+and public.is_member(org_id)
+and public.my_role(org_id) in ('manager', 'sales_manager', 'accountant')
+)
+with check (
+not public.is_owner()
+and public.is_member(org_id)
+and public.my_role(org_id) in ('manager', 'sales_manager', 'accountant')
+);
+drop policy if exists memberships_owner_insert_self on public.memberships;
+create policy memberships_owner_insert_self
+on public.memberships
+for insert
+with check (
+public.is_owner()
+and user_id = auth.uid()
+);
+drop policy if exists memberships_owner_own_invitees_update on public.memberships;
+create policy memberships_owner_own_invitees_update
+on public.memberships
+for update
+using (
+public.is_owner()
+and invited_by = auth.uid()
+and user_id <> auth.uid()
+)
+with check (
+public.is_owner()
+and invited_by = auth.uid()
+and user_id <> auth.uid()
+);
+drop policy if exists memberships_owner_own_invitees_delete on public.memberships;
+create policy memberships_owner_own_invitees_delete
+on public.memberships
+for delete
+using (
+public.is_owner()
+and invited_by = auth.uid()
+and user_id <> auth.uid()
+);
+drop policy if exists invitations_manager on public.invitations;
+create policy invitations_manager
+on public.invitations
+for all
+using (
+(public.is_owner() and invited_by = auth.uid())
+or (
+not public.is_owner()
+and public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+and role <> 'manager'
+)
+)
+with check (
+(public.is_owner() and invited_by = auth.uid())
+or (
+not public.is_owner()
+and public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+and role <> 'manager'
+)
+);
+drop policy if exists mb_write on public.membership_branches;
+create policy mb_write
+on public.membership_branches
+for all
+using (
+exists (
+select 1
+from public.memberships m
+where m.id = membership_id
+and (
+(public.is_owner() and m.invited_by = auth.uid())
+or (
+not public.is_owner()
+and public.is_member(m.org_id)
+and public.my_role(m.org_id) in ('manager', 'sales_manager', 'accountant')
+)
+)
+)
+)
+with check (
+exists (
+select 1
+from public.memberships m
+where m.id = membership_id
+and (
+(public.is_owner() and m.invited_by = auth.uid())
+or (
+not public.is_owner()
+and public.is_member(m.org_id)
+and public.my_role(m.org_id) in ('manager', 'sales_manager', 'accountant')
+)
+)
+)
+);
+commit;

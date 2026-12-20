@@ -263,6 +263,20 @@ var WGSupa = (function () {
         { invitation_id: invitationId, subject: subject, text: text });
     },
     transferManager: function (orgId, userId) { return req("POST", "/rest/v1/rpc/transfer_manager", { p_org: orgId, p_new_manager: userId }); },
+    /* Members of one organization with profile name/email. The app shows
+       the program manager only rows whose invited_by is himself. */
+    orgMembers: function (orgId) {
+      return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
+        "&select=*,profiles(display_name,user_emails(email,is_primary))&order=role"); },
+    removeMember: function (id) {
+      return req("DELETE", "/rest/v1/memberships?id=eq." + id, null, true,
+        { "Prefer": "return=representation" }); },
+    /* Block = status blocked + active false (RLS everywhere keys on active);
+       unblock reverses both. Only this organization's membership. */
+    setMemberBlocked: function (id, blocked) {
+      return req("PATCH", "/rest/v1/memberships?id=eq." + id,
+        { status: blocked ? "blocked" : "active", active: !blocked }, true,
+        { "Prefer": "return=representation" }); },
     employees: function (orgId) {
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
     invite: function (orgId, email, role, branchId) {

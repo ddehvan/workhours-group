@@ -51,5 +51,5 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v32"), "cache v32");
+ok(sw.includes("workhours-group-v33"), "cache v33");
 console.log("invite-link.test.js: " + n + " checks passed");

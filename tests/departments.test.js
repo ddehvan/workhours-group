@@ -65,7 +65,7 @@ invite.LANGUAGES.forEach(function (code) {
 ok(sql.includes("drop constraint if exists branches_kind_check"), "SQL drops old kind check");
 ok(sql.includes("check (char_length(btrim(kind)) between 1 and 60)"), "SQL allows custom kind");
 ok((sql.match(/create policy branches_insert/g) || []).length >= 2, "SQL recreates branch policies");
-const mig = sql.slice(sql.indexOf("Departments (بخش‌ها)"));
+const mig = sql.slice(sql.indexOf("Departments (بخش‌ها)"), sql.indexOf("Personal invitation link check"));
 ok(mig.includes("public.my_role(org_id) = 'manager'"), "SQL department write manager only");
 ok(!mig.includes("public.is_owner()"), "SQL department write excludes program manager");
 ok(setup.includes("char_length(btrim(kind)) between 1 and 60"), "fresh setup allows custom kind");
