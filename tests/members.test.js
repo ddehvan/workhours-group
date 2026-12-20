@@ -78,8 +78,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.25"), "version 2.25");
-ok(sw.includes("workhours-group-v64"), "cache v63");
+ok(index.includes("Version 2.26"), "version 2.26");
+ok(sw.includes("workhours-group-v65"), "cache v63");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
@@ -153,7 +153,7 @@ ok(editSql.includes("p_email") && editSql.includes("public.user_emails") && !edi
 ok(client.includes("p_email:"), "client sends p_email");
 console.log("members 2.19 tests passed:", n);
 
-/* ورژن 2.25: Davoud Dec 20 — delete removes the WHOLE user, block stops
+/* ورژن 2.26: Davoud Dec 20 — delete removes the WHOLE user, block stops
    sign-in with a message, organizations removable separately. */
 const delSql = fs.readFileSync(path.join(root, "supabase/delete-block-user.sql"), "utf8");
 has('WGSupa.deleteMyInvitee(m.id)', "delete button deletes whole user");
@@ -183,7 +183,7 @@ ok(delSql.includes("m.user_id=auth.uid()"), "never self guard");
  });
 console.log("members 2.23 tests passed:", n);
 
-/* 2.25 FK fix: dashboard auth deletion must not be blocked. */
+/* 2.26 FK fix: dashboard auth deletion must not be blocked. */
 ["organizations','manager_id","organizations','created_by",
  "organizations','blocked_by","memberships','supervisor_id",
  "memberships','invited_by","invitations','invited_by",
@@ -213,3 +213,13 @@ ok(delSql.includes(
  "array['memberships','invited_by','public','profiles','set null']"),
  "invitee membership survives inviter deletion");
 console.log("invitee survival tests passed:",n);
+
+ok(delSql.includes("on conflict(org_id,user_id) do update"),
+ "existing user membership reused on re-invite");
+ok(delSql.includes("invited_by=excluded.invited_by"),
+ "existing invitee reassigned to recreated inviter");
+ok(delSql.includes("supervisor_id=excluded.supervisor_id"),
+ "existing invitee placed under recreated manager");
+ok(!delSql.includes("delete from public.records"),
+ "reassignment keeps existing records");
+console.log("reassign existing invitee tests passed:",n);

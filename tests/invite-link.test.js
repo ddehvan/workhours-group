@@ -18,7 +18,7 @@ ok(auth.includes('function canRegister(){ return !!(inviteLink && inviteLink.sta
 ok(!auth.includes('id="tabUp"') && !auth.includes('id="tabIn"'),
    "no sign-in/create tabs at all (ورژن 2.8)");
 ok(auth.includes("var signupForm = canRegister() && !inviteLogin;"),
-   "valid invite link = create-account form first, login on request (2.25)");
+   "valid invite link = create-account form first, login on request (2.26)");
 ok(!auth.includes(': \'<div class="authTabs">'), "no unconditional auth tabs");
 ok(auth.includes('if (signup && !canRegister())'), "signup blocked without valid link");
 ok(auth.includes('var email = signup ? inviteLink.email'), "signup email locked to invited email");
@@ -54,7 +54,7 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v64"), "cache v63");
+ok(sw.includes("workhours-group-v65"), "cache v63");
 
 /* ورژن 2.4 regression: Davoud reopened the app and the create-account
    form was back for dehvan.davoud@gmail.com (account exists, Berre
@@ -96,10 +96,10 @@ ok(auth.includes("esc(signupForm ? inviteLink.email : keep.email)"),
    "email value always from invite link on create form");
 ok(css.includes("input.lockedEmail") && css.includes("background:#e9eded"),
    "locked email grey background");
-ok(read("index.html").includes("Version 2.25"), "version 2.25 label");
+ok(read("index.html").includes("Version 2.26"), "version 2.26 label");
 console.log("invite-link.test.js: " + n + " checks passed");
 
-/* ورژن 2.25: go-to-login from invite registration */
+/* ورژن 2.26: go-to-login from invite registration */
 ok(auth.includes('id="supaGoLogin"') && auth.includes('t("goToLogin")'), "go-to-login button on register page");
 ok(auth.includes('id="supaBackRegister"'), "back-to-register button on login page");
 ok(auth.includes("keep.email = inviteLink ? inviteLink.email : keep.email;"), "login email prefilled with invited email");

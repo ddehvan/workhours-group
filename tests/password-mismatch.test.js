@@ -3,8 +3,8 @@ const fs=require("fs"),assert=require("assert");
 const auth=fs.readFileSync("auth.js","utf8"),css=fs.readFileSync("styles.css","utf8"),
       index=fs.readFileSync("index.html","utf8"),sw=fs.readFileSync("sw.js","utf8");
 let n=0;const ok=(c,m)=>{assert.ok(c,m);n++;};
-ok(index.includes("Version 2.25"),"version 2.25");
-ok(sw.includes("workhours-group-v64"),"cache v63");
+ok(index.includes("Version 2.26"),"version 2.26");
+ok(sw.includes("workhours-group-v65"),"cache v63");
 ok(auth.includes('pwMismatch:"رمزها مطابقت ندارند."'),"FA warning text");
 ok((auth.match(/pwMismatch:"/g)||[]).length===14,"warning in all 14 languages");
 ok(auth.includes('pwMismatchHtml("supaPwMismatch")'),"registration warning element");
