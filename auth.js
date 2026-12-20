@@ -210,7 +210,7 @@
       '<div class="orgPickerPanel" id="orgPickerPanel" role="listbox" aria-label="' + esc(t("chooseSpace")) + '"' +
       (orgPickerOpen ? '' : ' hidden') + '>' +
       '<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>' +
-      '<input id="orgSearch" type="search" autocomplete="off" value="' + esc(orgSearch) +
+      '<input id="orgSearch" name="org-search" type="search" autocomplete="off" value="' + esc(orgSearch) +
       '" placeholder="' + esc(t("searchOrg")) + '" aria-label="' + esc(t("searchOrg")) + '">' +
       '<button class="orgSearchClear" id="orgSearchClear" type="button" aria-label="' + esc(t("clearSearch")) +
       '" title="' + esc(t("clearSearch")) + '"' + (orgSearch ? "" : " hidden") + '>×</button></div>' +
@@ -234,10 +234,10 @@
       : '<div class="msg ok" role="status">' + esc(t("noOrgNotice").replace("{email}", (WGSupa.user()||{}).email || "")) + "</div>");
     var createForm = spaces.owner ?
       '<div id="createOrgForm"' + (createOrgOpen || !orgs.length ? '' : ' hidden') + '>' +
-      '<label class="f">' + t("orgName") + '</label><input id="newOrgName" autocomplete="organization">' +
+      '<label class="f">' + t("orgName") + '</label><input id="newOrgName" name="organization" autocomplete="organization">' +
       '<label class="f">' + t("currency") + '</label>' + choiceHtml("newOrgCurrency", CURRENCIES.map(function(c){return {value:c,label:c};}), "CAD") +
       '<label class="f">' + t("timezone") + '</label>' + choiceHtml("newOrgTz", TIMEZONES.map(function(z){return {value:z,label:z};}), "America/Toronto") +
-      '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" type="email" autocomplete="email">' +
+      '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomplete="off">' +
       '<button class="bigBtn teal" id="createOrgBtn" type="button">' + t("create") + "</button></div>" : "";
     var create = spaces.owner ?
       '<button class="bigBtn light createOrgToggle" id="createOrgToggle" type="button" aria-expanded="' +
@@ -263,9 +263,9 @@
   var CURRENCIES=["CAD","USD","EUR","GBP","TRY"];
   var TIMEZONES=["America/Toronto","America/Vancouver","America/New_York","America/Chicago","America/Los_Angeles","Europe/London","Asia/Tehran","Europe/Istanbul"];
   var ROLES=["manager","sales_manager","accountant","store_manager","supervisor","assistant_manager","employee"];
-  function choiceHtml(id, options, selected){
+  function choiceHtml(id, options, selected, fieldAttrs){
     var cur=options.find(function(o){return o.value===selected;})||options[0];
-    return '<div class="choiceWrap"><input type="hidden" id="'+id+'" value="'+esc(cur.value)+'">'+
+    return '<div class="choiceWrap"><input type="hidden" id="'+id+'" '+(fieldAttrs||('name="'+esc(id)+'" autocomplete="off"'))+' value="'+esc(cur.value)+'">'+
       '<button class="choiceBtn" type="button" data-choice-btn="'+id+'" aria-haspopup="listbox" aria-expanded="false"><span data-choice-label="'+id+'">'+esc(cur.label)+'</span><span aria-hidden="true">▾</span></button>'+
       '<div class="choiceList" data-choice-list="'+id+'" role="listbox" hidden>'+options.map(function(o){
         return '<button class="choiceItem'+(o.value===cur.value?' sel':'')+'" type="button" role="option" aria-selected="'+(o.value===cur.value)+'" data-choice-id="'+id+'" data-choice-value="'+esc(o.value)+'" data-choice-text="'+esc(o.label)+'"><span>'+esc(o.label)+'</span><span>'+(o.value===cur.value?'✓':'')+'</span></button>';
@@ -306,16 +306,16 @@
     return choiceHtml(id, [{value:"",label:t("selectGender")},
       {value:"female",label:t("genderFemale")},
       {value:"male",label:t("genderMale")},
-      {value:"prefer_not_to_say",label:t("genderSkip")}], selected||"");
+      {value:"prefer_not_to_say",label:t("genderSkip")}], selected||"", 'name="sex" autocomplete="sex"');
   }
   function profileFieldsHtml(prefix, f){
     return '<label class="f" for="'+prefix+'First">'+t("firstName")+'</label>'+
-      '<input id="'+prefix+'First" autocomplete="given-name" value="'+esc(f.first_name||"")+'">'+
+      '<input id="'+prefix+'First" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" value="'+esc(f.first_name||"")+'">'+
       '<label class="f" for="'+prefix+'Last">'+t("lastName")+'</label>'+
-      '<input id="'+prefix+'Last" autocomplete="family-name" value="'+esc(f.last_name||"")+'">'+
+      '<input id="'+prefix+'Last" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" value="'+esc(f.last_name||"")+'">'+
       '<label class="f" for="'+prefix+'Phone">'+t("phone")+'</label>'+
-      '<input id="'+prefix+'Phone" type="tel" autocomplete="tel" dir="ltr" value="'+esc(f.phone||"")+'">'+
-      '<label class="f">'+t("gender")+'</label>'+genderChoice(prefix+"Gender", f.gender||"");
+      '<input id="'+prefix+'Phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" value="'+esc(f.phone||"")+'">'+
+      '<label class="f" for="'+prefix+'Gender">'+t("gender")+'</label>'+genderChoice(prefix+"Gender", f.gender||"");
   }
   function readProfileFields(prefix){
     function v(id){ var el=document.getElementById(id); return el?el.value.trim():""; }
@@ -362,7 +362,7 @@
   function orgEditHtml(o, manage){
     if(!(spaces&&spaces.owner)) return "";
     return '<section class="card"><h2>'+t("editOrg")+' · '+esc(o.name)+'</h2>'+
-      '<label class="f" for="editOrgName">'+t("orgName")+'</label><input id="editOrgName" value="'+esc(o.name||"")+'" autocomplete="organization">'+
+      '<label class="f" for="editOrgName">'+t("orgName")+'</label><input id="editOrgName" name="organization" value="'+esc(o.name||"")+'" autocomplete="organization">'+
       '<label class="f">'+t("currency")+'</label>'+choiceHtml("editOrgCurrency",CURRENCIES.map(function(c){return {value:c,label:c};}),o.currency||"CAD")+
       '<label class="f">'+t("timezone")+'</label>'+choiceHtml("editOrgTz",TIMEZONES.map(function(z){return {value:z,label:z};}),o.timezone||"America/Toronto")+
       '<button class="bigBtn teal" id="editOrgSave" type="button">'+t("saveOrg")+'</button>'+(spaces&&spaces.owner?'<p class="small">'+t("ownerOnlyOrg")+'</p><button class="bigBtn '+(o.blocked?'teal':'danger')+'" id="blockOrgToggle" type="button">'+t(o.blocked?"unblockOrg":"blockOrg")+'</button><button class="bigBtn danger" id="deleteOrgBtn" type="button">'+t("deleteOrg")+'</button>':'')+'</section>';
@@ -380,7 +380,7 @@
     return '<h2 style="margin-top:18px">'+t("inviteMsg")+'</h2><p class="small">'+t("sendNote")+'</p>'+
       '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("templateLangNote")+'</p>'+choiceHtml("inviteTemplateLang",langOpts,d.lang)+
       '<label class="f" for="inviteTemplate">'+t("templateText")+'</label>'+
-      '<textarea id="inviteTemplate" rows="9" dir="auto">'+esc(d.texts[d.lang])+'</textarea>'+
+      '<textarea id="inviteTemplate" name="invite-template" autocomplete="off" rows="9" dir="auto">'+esc(d.texts[d.lang])+'</textarea>'+
       '<p class="small">'+t("variables")+'</p><p>'+vars+'</p>'+
       '<label class="f">'+t("preview")+'</label><div id="invitePreview" class="previewBox" dir="auto">'+esc(invitePreviewText(o))+'</div>'+
       '<button class="bigBtn teal" id="inviteCopy" type="button">'+t("copyMsg")+'</button>'+
@@ -419,14 +419,21 @@
       '<p class="small">'+esc(u.email||"")+'</p>'+
       (profileMissing().length?'<div class="msg err" role="status">'+esc(t("profileIncomplete"))+'</div>':'')+
       '<h2 style="margin-top:16px">'+t("editProfile")+'</h2>'+
+      /* ورژن 2.10: profile fields live in their own autocomplete=off
+         form, separate from the password fields below. Sharing one
+         non-form section made Android offer saved username/password
+         credentials on the phone field (Davoud Dec 20 11:40). */
+      '<form id="profileForm" autocomplete="off" novalidate onsubmit="return false">'+
       profileFieldsHtml("profile", f)+
-      '<button class="bigBtn teal" id="profileSave" type="button">'+t("saveProfile")+'</button>'+
+      '<button class="bigBtn teal" id="profileSave" type="button">'+t("saveProfile")+'</button></form>'+
       '<h2 style="margin-top:16px">'+t("changePassword")+'</h2>'+
+      '<form id="passwordForm" autocomplete="off" novalidate onsubmit="return false">'+
+      '<input type="hidden" name="username" autocomplete="username" value="'+esc(u.email||"")+'">'+
       passwordField("pwCurrent","currentPassword","current-password")+
       passwordField("pwNew","newPassword","new-password")+
       pwChecklistHtml("pwRules")+
       passwordField("pwNew2","confirmNewPassword","new-password")+
-      '<button class="bigBtn teal" id="pwChangeBtn" type="button" disabled>'+t("changePassword")+'</button>'+
+      '<button class="bigBtn teal" id="pwChangeBtn" type="button" disabled>'+t("changePassword")+'</button></form>'+
       '<button class="bigBtn light" id="supaOut" type="button">'+t("signOut")+'</button></section>';
   }
 
@@ -492,14 +499,14 @@
     var kindOptions=[{value:"branch",label:t("branch")},{value:"storage",label:t("storage")},{value:"custom",label:t("otherType")}];
     var kindSel=(e.kind==="branch"||e.kind==="storage")?e.kind:(e.kind?"custom":"branch");
     var form=(canManageBranches()&&(!editingBranch||canWriteBranchRow(editingBranch)))?'<h2 style="margin-top:16px">'+(editingBranch?t("editBranch"):t("addBranch"))+'</h2><p class="small">'+t("branchOwnerOnly")+'</p>'+
-      '<label class="f">'+t("branchName")+'</label><input id="branchName" value="'+esc(e.name||"")+'">'+
+      '<label class="f">'+t("branchName")+'</label><input id="branchName" name="branch-name" autocomplete="off" value="'+esc(e.name||"")+'">'+
       '<label class="f">'+t("branchType")+'</label>'+choiceHtml("branchKind",kindOptions,kindSel)+
-      '<div id="branchCustomWrap"'+(kindSel==="custom"?'':' hidden')+'><label class="f" for="branchCustomKind">'+t("customType")+'</label><input id="branchCustomKind" maxlength="60" value="'+esc(kindSel==="custom"?e.kind:"")+'"></div>'+
-      '<label class="f">'+t("address")+'</label><input id="branchAddress" value="'+esc(e.address||"")+'">'+
-      '<label class="f">'+t("latitude")+'</label><input id="branchLat" inputmode="decimal" value="'+esc(e.lat==null?"":e.lat)+'">'+
-      '<label class="f">'+t("longitude")+'</label><input id="branchLng" inputmode="decimal" value="'+esc(e.lng==null?"":e.lng)+'">'+
+      '<div id="branchCustomWrap"'+(kindSel==="custom"?'':' hidden')+'><label class="f" for="branchCustomKind">'+t("customType")+'</label><input id="branchCustomKind" name="branch-type" autocomplete="off" maxlength="60" value="'+esc(kindSel==="custom"?e.kind:"")+'"></div>'+
+      '<label class="f">'+t("address")+'</label><input id="branchAddress" name="branch-address" autocomplete="off" value="'+esc(e.address||"")+'">'+
+      '<label class="f">'+t("latitude")+'</label><input id="branchLat" name="latitude" autocomplete="off" inputmode="decimal" value="'+esc(e.lat==null?"":e.lat)+'">'+
+      '<label class="f">'+t("longitude")+'</label><input id="branchLng" name="longitude" autocomplete="off" inputmode="decimal" value="'+esc(e.lng==null?"":e.lng)+'">'+
       '<button class="bigBtn light" id="branchLocate" type="button">'+t("useLocation")+'</button>'+
-      '<label class="f">'+t("radius")+'</label><input id="branchRadius" type="number" min="1" step="1" value="'+esc(e.radius_m||300)+'">'+
+      '<label class="f">'+t("radius")+'</label><input id="branchRadius" name="radius" autocomplete="off" type="number" min="1" step="1" value="'+esc(e.radius_m||300)+'">'+
       '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
     var meId=(WGSupa.user()||{}).id;
@@ -510,8 +517,8 @@
     var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;return '<div class="branchRow"><div><strong>'+esc(i.email)+'</strong><div class="small">'+esc(t(i.role)||i.role)+'</div></div><span><button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> <button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
     var d=ensureInviteDraft(o);
     var inviteForm=manage?'<section class="card realInvite"><h2>'+t("realInvites")+' · '+esc(o.name)+'</h2><p class="realNote">'+t("realInviteNote")+'</p><p class="small">'+t("transferNote")+'</p>'+
-      '<label class="f" for="inviteName">'+t("inviteName")+'</label><input id="inviteName" autocomplete="name" value="'+esc(d.name)+'">'+
-      '<label class="f" for="inviteEmail">'+t("inviteEmail")+'</label><input id="inviteEmail" type="email" autocomplete="email" value="'+esc(d.email)+'">'+
+      '<label class="f" for="inviteName">'+t("inviteName")+'</label><input id="inviteName" name="invite-name" autocomplete="off" value="'+esc(d.name)+'">'+
+      '<label class="f" for="inviteEmail">'+t("inviteEmail")+'</label><input id="inviteEmail" name="invite-email" type="email" inputmode="email" autocomplete="off" value="'+esc(d.email)+'">'+
       '<label class="f">'+t("inviteRole")+'</label>'+roleChoice(d.role)+
       '<label class="f">'+t("inviteBranch")+'</label>'+branchChoice()+
       '<label class="f">'+t("templateLang")+'</label>'+choiceHtml("inviteSendLang",inviteLangOptions(),d.lang)+
@@ -529,7 +536,7 @@
   var EYE_OFF = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
   function passwordField(id, labelKey, autocomplete) {
     return '<label class="f" for="' + id + '">' + t(labelKey) + '</label>' +
-      '<div class="passWrap"><input id="' + id + '" type="password" autocomplete="' + autocomplete + '">' +
+      '<div class="passWrap"><input id="' + id + '" name="' + autocomplete + '" type="password" autocomplete="' + autocomplete + '">' +
       '<button class="passToggle" type="button" data-target="' + id + '" aria-label="' + esc(t("showPassword")) +
       '" title="' + esc(t("showPassword")) + '" aria-pressed="false">' + EYE + "</button></div>";
   }
@@ -587,13 +594,14 @@
            /* ورژن 2.8: a valid personal invite link opens ONLY the
               create-account form. No sign-in tab/button at all. */
            (signupForm ? '<p class="small">' + esc(t("inviteLinkFor").replace("{org}", inviteLink.org||"")) + "</p>" : "") +
+           '<form id="authForm" autocomplete="off" novalidate onsubmit="return false">' +
            (signupForm ? profileFieldsHtml("supa", {first_name:keep.first,last_name:keep.last,phone:keep.phone,gender:keep.gender}) : "") +
-           '<label class="f">' + t("email") + '</label><input id="supaEmail" type="email" autocomplete="email" value="' +
+           '<label class="f" for="supaEmail">' + t("email") + '</label><input id="supaEmail" name="' + (signupForm ? "email" : "username") + '" type="email" inputmode="email" autocomplete="' + (signupForm ? "email" : "username") + '" value="' +
              esc(signupForm ? inviteLink.email : keep.email) + '"' +
              (signupForm ? ' class="lockedEmail" readonly aria-readonly="true"' : "") + '>' +
            passwordField("supaPass", "password", signupForm ? "new-password" : "current-password") +
            (signupForm ? passwordField("supaPass2", "confirmPassword", "new-password") + pwChecklistHtml("supaPwRules") : "") +
-           '<button class="bigBtn teal" id="' + (signupForm ? "supaUp" : "supaIn") + '" type="button">' + (signupForm ? t("signUp") : t("signIn")) + "</button>") +
+           '<button class="bigBtn teal" id="' + (signupForm ? "supaUp" : "supaIn") + '" type="button">' + (signupForm ? t("signUp") : t("signIn")) + "</button></form>") +
       (u && !msg ? "" : "</section>") + (u ? spacesHtml() : "");
     bind();
   }

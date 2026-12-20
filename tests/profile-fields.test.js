@@ -39,15 +39,15 @@ assert.ok(!auth.includes("supaName"), "single name field replaced"); n++;
 assert.ok(client.includes("first_name: p.first_name"), "client saves first name"); n++;
 assert.ok(client.includes("profileSetup"), "graceful fallback before SQL"); n++;
 assert.ok(index.includes("profile-fields.js"), "profile script loaded"); n++;
-assert.ok(index.includes("Version 2.9"), "version 2.9"); n++;
-assert.ok(sw.includes("workhours-group-v48"), "cache v48"); n++;
+assert.ok(index.includes("Version 2.10"), "version 2.10"); n++;
+assert.ok(sw.includes("workhours-group-v49"), "cache v49"); n++;
 ["first_name","last_name","phone","gender"].forEach(function(col){
   assert.ok(sql.includes("add column if not exists " + col), "sql adds " + col); n++;
 });
 assert.ok(sql.includes("profiles_gender_check"), "sql gender constraint"); n++;
 
 
-/* ورژن 2.9 regression (Davoud Dec 20 11:36): phone/gender saved with a
+/* ورژن 2.10 regression (Davoud Dec 20 11:36): phone/gender saved with a
    success message but not persisted. Cause: ensureProfile(null) on every
    load upserted phone/gender="" from empty auth metadata, wiping them;
    and a 0-row PATCH was treated as success. */
