@@ -769,10 +769,10 @@ where status is distinct from case when active then 'active' else 'blocked' end;
 update public.memberships m
 set invited_by = i.invited_by
 from public.invitations i
-join public.user_emails ue
+join auth.users ue
 on lower(ue.email::text) = lower(i.email::text)
 where i.org_id = m.org_id
-and ue.user_id = m.user_id
+and ue.id = m.user_id
 and i.status = 'accepted'
 and i.invited_by is not null
 and m.invited_by is null;

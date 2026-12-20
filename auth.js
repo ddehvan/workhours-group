@@ -316,11 +316,17 @@
     if(canSeeBranches()) return [["branches",t("branches")],["user",t("userTab")]];
     return [["user",t("userTab")]];
   }
+  var NAV_ICONS={
+    invites:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4 7 8 6 8-6"/></svg>',
+    branches:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 5.5 4h13L20 10.5"/><path d="M4 10.5a2.8 2.8 0 0 0 5.3 0 2.8 2.8 0 0 0 5.4 0 2.8 2.8 0 0 0 5.3 0"/><path d="M5.5 14v6h13v-6"/><path d="M9.5 20v-4h5v4"/></svg>',
+    settings:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg>',
+    user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>'
+  };
   function bottomNavHtml(){
     var tabs=bottomTabs();
     if(!tabs.some(function(tab){return tab[0]===orgTab;})) orgTab=tabs[0][0];
     return '<nav class="orgTabs bottomNav" role="tablist" aria-label="'+esc(t("userTab"))+'">'+tabs.map(function(tab){
-      return '<button type="button" role="tab" aria-selected="'+(orgTab===tab[0])+'" class="'+(orgTab===tab[0]?"sel":"")+'" data-org-tab="'+tab[0]+'">'+esc(tab[1])+'</button>';
+      return '<button type="button" role="tab" aria-selected="'+(orgTab===tab[0])+'" class="'+(orgTab===tab[0]?"on sel":"")+'" data-org-tab="'+tab[0]+'">'+(NAV_ICONS[tab[0]]||"")+'<span>'+esc(tab[1])+'</span></button>';
     }).join("")+'</nav>';
   }
   function userPanelHtml(){
@@ -339,7 +345,21 @@
      pending invitations he created (invited_by = him) and members whose
      membership came from his invitation. People the organization manager
      invited never appear here and cannot be removed/blocked by him. */
-  function isMyInviteeMember(m){ var u=WGSupa.user()||{}; return !!(spaces&&spaces.owner&&m&&m.invited_by&&m.invited_by===u.id); }
+  function isMyInviteeMember(m){
+    var u=WGSupa.user()||{};
+    if(!(spaces&&spaces.owner&&m)) return false;
+    if(m.invited_by&&m.invited_by===u.id) return true;
+    /* Backfill gap: memberships accepted before invited_by existed may
+       have it null (the SQL backfill joins user_emails, which can miss).
+       Match them through the accepted invitation he created: same email,
+       or the organization manager from his accepted manager invitation. */
+    var email=memberEmail(m).toLowerCase();
+    return inviteRows.some(function(i){
+      return i.status==="accepted"&&i.invited_by===u.id&&
+        ((email&&String(i.email||"").toLowerCase()===email)||
+         (i.role==="manager"&&m.role==="manager"));
+    });
+  }
   function memberName(m){
     var p=m.profiles||{};
     var emails=p.user_emails||[];
@@ -390,7 +410,10 @@
       '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
     var meId=(WGSupa.user()||{}).id;
-    var pending=inviteRows.filter(function(i){return i.status==="pending"&&(!(spaces&&spaces.owner)||i.invited_by===meId);});
+    /* Pending list is scoped to invitations the signed-in user created:
+       the program manager does not see the org manager's invitees (e.g.
+       Elina, invited by the second account), and vice versa. */
+    var pending=inviteRows.filter(function(i){return i.status==="pending"&&i.invited_by===meId;});
     var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;return '<div class="branchRow"><div><strong>'+esc(i.email)+'</strong><div class="small">'+esc(t(i.role)||i.role)+'</div></div><span><button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> <button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
     var d=ensureInviteDraft(o);
     var inviteForm=manage?'<section class="card realInvite"><h2>'+t("realInvites")+' · '+esc(o.name)+'</h2><p class="realNote">'+t("realInviteNote")+'</p><p class="small">'+t("transferNote")+'</p>'+
@@ -425,7 +448,7 @@
       (window.WGDemo && WGDemo.isOpen() ? t("demoClose") : t("demoOpen")) + '</button>' +
       '<p class="small">' + t("demoNote") + "</p></section>" : "";
     host.innerHTML = (u ? "" : publicHtml()) +
-      '<section class="card"><h2>' + (u ? esc(inviterName()) : t("signInTitle")) + "</h2>" +
+      '<section class="card"><h2>' + (u ? '<button type="button" id="userNameBtn" class="userNameBtn">' + esc(inviterName()) + "</button>" : t("signInTitle")) + "</h2>" +
       (u ? "" : '<p class="small">' + esc(status) + "</p>") +
       (msg ? '<div id="globalMsg" class="msg ' + (msgErr ? "err" : "ok") + '" role="status">' + esc(msg) + "</div>" : "") +
       (u ? ""
@@ -492,6 +515,10 @@
       try{localStorage.setItem("wg-org-tab",orgTab);}catch(e){}
       render(); window.scrollTo({top:0,behavior:"smooth"});
     };});
+    if((b=document.getElementById("userNameBtn")))b.onclick=function(){
+      orgTab="user"; try{localStorage.setItem("wg-org-tab",orgTab);}catch(e){}
+      render(); window.scrollTo({top:0,behavior:"smooth"});
+    };
     if((b=document.getElementById("openTemplateSettings")))b.onclick=function(){
       syncInviteDraftFromDom(); orgTab="settings";
       try{localStorage.setItem("wg-org-tab",orgTab);}catch(e){}
@@ -503,10 +530,10 @@
     bindOrgRows(); bindOrgSearch();
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteBranch(btn.getAttribute("data-delete-branch")).then(function(){msg=t("branchDeleted");msgErr=false;editingBranch=null;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){WGSupa.cancelInvitation(btn.getAttribute("data-cancel-invite")).then(function(){msg=t("inviteCancelled");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-cancel-invite");});if(!inv||inv.invited_by!==(WGSupa.user()||{}).id)return;WGSupa.cancelInvitation(btn.getAttribute("data-cancel-invite")).then(function(){msg=t("inviteCancelled");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var o=selectedOrg();var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-remove-member");});if(!o||!m||!isMyInviteeMember(m))return;var u=WGSupa.user()||{};if(m.user_id===u.id){msg=t("cannotRemoveSelf");msgErr=true;render();return;}var name=memberName(m)||memberEmail(m);var text=t("confirmRemoveMember").replace("{name}",name).replace("{org}",o.name);if(m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;WGSupa.removeMember(m.id).then(function(rows){if(!rows||!rows.length)throw new Error("setup");msg=t("memberRemoved").replace("{name}",name).replace("{org}",o.name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/setup|policy|permission|row-level/i.test(e.message||"")?t("memberSetup"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var o=selectedOrg();var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-block-member");});if(!o||!m||!isMyInviteeMember(m))return;var u=WGSupa.user()||{};if(m.user_id===u.id){msg=t("cannotRemoveSelf");msgErr=true;render();return;}var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name).replace("{org}",o.name)))return;WGSupa.setMemberBlocked(m.id,blocked).then(function(rows){if(!rows||!rows.length)throw new Error("setup");msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",o.name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/setup|status|policy|permission|row-level|schema/i.test(e.message||"")?t("memberSetup"):e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.sendInvitationEmail(inv.id,inviteSubject(o),inviteTextFor(o,inv)).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+e.message+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||inv.invited_by!==(WGSupa.user()||{}).id||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.sendInvitationEmail(inv.id,inviteSubject(o),inviteTextFor(o,inv)).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+e.message+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){WGSupa.acceptInvitation(btn.getAttribute("data-accept-invite")).then(function(){msg=t("inviteAccepted");msgErr=false;return loadSpaces();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};

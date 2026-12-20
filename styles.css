@@ -52,9 +52,15 @@ th{color:#0b5560}
 .choiceItem{display:flex;justify-content:space-between;width:100%;text-align:start;font-size:18px;padding:14px;border:0;border-radius:10px;background:#fff;color:#12312b;cursor:pointer}
 .choiceItem.sel{background:#0e7c86;color:#fff;font-weight:800}
 /* Organization menus: fixed bottom navigation, like the personal app. */
-.orgTabs{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;gap:0;margin:0;background:#fff;border-top:3px solid #19a37a;box-shadow:0 -4px 18px rgba(11,85,96,.14);padding:0 0 env(safe-area-inset-bottom,0px)}
-.orgTabs button{flex:1;font-size:17px;font-weight:800;padding:16px 4px;border:0;border-top:4px solid transparent;border-radius:0;background:#fff;color:#33665c;cursor:pointer}
-.orgTabs button.sel{background:#0e7c86;color:#fff;border-top-color:#19a37a}
+/* Bottom menu exactly like the Work Hours personal app: light bar,
+   icon above label, soft teal active pill. */
+.orgTabs{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:640px;margin:0 auto;display:flex;background:#ffffff;border-top:1px solid #cfe4e8;box-shadow:0 -3px 14px rgba(11,85,96,.14);padding:6px 4px calc(env(safe-area-inset-bottom,0px) + 6px)}
+.orgTabs button{flex:1 1 0;min-width:0;min-height:58px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:bold;line-height:1.25;border:0;border-radius:14px;background:transparent;color:#5b7d86;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 1px;overflow-wrap:anywhere}
+.orgTabs button svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.orgTabs button.on,.orgTabs button.sel{background:#e2f2f4;color:#0b5560}
+.orgTabs button:active{transform:scale(.97)}
+@media (max-width:420px){.orgTabs button{font-size:12.5px}}
+.userNameBtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .realInvite{border:3px solid #0e7c86;background:linear-gradient(135deg,#ffffff,#e6f6f0)}
 .realNote{background:#d9f6e8;border:2px solid #17a34a;border-radius:12px;padding:10px 12px;font-weight:800;color:#0b5560}
 .demoInviteCard{opacity:.92}

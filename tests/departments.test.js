@@ -72,8 +72,8 @@ ok(setup.includes("char_length(btrim(kind)) between 1 and 60"), "fresh setup all
 
 /* Bottom navigation like the personal app, no top tab row */
 has('<nav class="orgTabs bottomNav" role="tablist"', "org tabs are a bottom nav element");
-ok(css.includes(".orgTabs{position:fixed;bottom:0;left:0;right:0"), "bottom nav fixed to bottom");
-ok(css.includes(".orgTabs button.sel{background:#0e7c86"), "active bottom tab clear");
+ok(css.includes(".orgTabs{position:fixed;left:0;right:0;bottom:0"), "bottom nav fixed to bottom");
+ok(css.includes(".orgTabs button.on,.orgTabs button.sel{background:#e2f2f4;color:#0b5560}"), "active bottom tab like Work Hours");
 ok(css.includes("padding-bottom:calc(104px + env(safe-area-inset-bottom"), "content padded above bottom nav");
 ok(!css.includes(".orgTabs{position:sticky"), "no sticky top tab row");
 ["fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(function (code) {

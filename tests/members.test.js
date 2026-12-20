@@ -15,10 +15,18 @@ function ok(c, m) { assert.ok(c, m); n++; }
 function has(s, m) { ok(auth.includes(s), m); }
 
 /* Scope: own invitees only */
-has('function isMyInviteeMember(m){ var u=WGSupa.user()||{}; return !!(spaces&&spaces.owner&&m&&m.invited_by&&m.invited_by===u.id); }',
+has('if(m.invited_by&&m.invited_by===u.id) return true;',
   "member list scoped to invited_by = program manager");
+has('i.status==="accepted"&&i.invited_by===u.id',
+  "accepted invitees matched even when invited_by backfill missed");
+has('i.role==="manager"&&m.role==="manager"',
+  "invited organization manager appears in my invitees");
+ok(sql.includes("join auth.users ue"), "backfill joins auth.users, not user_emails");
+const fixSql = fs.readFileSync(path.join(root, "supabase/fix-my-invitees.sql"), "utf8");
+ok(fixSql.includes("join auth.users ue") && fixSql.split("\n").length < 25,
+  "tiny fix-my-invitees.sql exists");
 has('var mine=memberRows.filter(isMyInviteeMember);', "only own invitees rendered");
-has('i.status==="pending"&&(!(spaces&&spaces.owner)||i.invited_by===meId)',
+has('i.status==="pending"&&i.invited_by===meId',
   "pending list for program manager scoped to his own invitations");
 has('if(spaces&&spaces.owner) jobs.push(WGSupa.orgMembers(o.id)',
   "members loaded only for program manager");
@@ -70,6 +78,9 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.0"), "version 2.0");
-ok(sw.includes("workhours-group-v37"), "cache v37");
+ok(index.includes("Version 2.1"), "version 2.1");
+ok(sw.includes("workhours-group-v38"), "cache v38");
+has('i.status==="pending"&&i.invited_by===meId', "pending list scoped to own invitations only");
+has('inv.invited_by!==(WGSupa.user()||{}).id', "email/cancel refuse others' invitations");
 console.log("members tests passed:", n);
+
