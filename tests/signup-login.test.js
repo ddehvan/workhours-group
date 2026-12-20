@@ -12,9 +12,9 @@ const auth = read("auth.js");
 const index = read("index.html");
 const sw = read("sw.js");
 
-ok(index.includes("Version 2.21"), "version 2.21");
-ok(auth.includes('version:"ورژن 2.21"') || read("app.js").includes('version:"ورژن 2.21"'), "FA ورژن 2.21");
-ok(sw.includes("workhours-group-v60"), "cache v60");
+ok(index.includes("Version 2.22"), "version 2.22");
+ok(auth.includes('version:"ورژن 2.22"') || read("app.js").includes('version:"ورژن 2.22"'), "FA ورژن 2.22");
+ok(sw.includes("workhours-group-v61"), "cache v61");
 
 // success + confirmation messages in all 14 languages
 for (const key of ["accountCreated:", "accountCreatedConfirm:"]) {

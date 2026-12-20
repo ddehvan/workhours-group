@@ -364,19 +364,19 @@
       {value:"male",label:t("genderMale")},
       {value:"prefer_not_to_say",label:t("genderSkip")}], selected||"", 'name="sex" autocomplete="sex"');
   }
-  /* ورژن 2.21: Davoud Dec 20 — «جنسیت لازم نیست و ایمیل لازم است نه
-     شماره تلفن» applies to invite registration too: names only there
-     (email is the locked invited email). Phone/gender stay optional
-     in ویرایش پروفایل, existing values kept. */
-  function profileFieldsHtml(prefix, f, namesOnly){
+  /* ورژن 2.22: Davoud Dec 20 — «ولی برای ثبت نام پسورد و ایمیل کافی
+     است»: invite registration is ONLY locked email + password.
+     Name/phone/gender are completed inside the account in
+     ویرایش پروفایل («داخل اکانت که رفت اینها را کامل میکند»);
+     existing values kept, prompt stays until complete. */
+  function profileFieldsHtml(prefix, f){
     return '<label class="f" for="'+prefix+'First">'+t("firstName")+'</label>'+
       '<input id="'+prefix+'First" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" value="'+esc(f.first_name||"")+'">'+
       '<label class="f" for="'+prefix+'Last">'+t("lastName")+'</label>'+
       '<input id="'+prefix+'Last" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" value="'+esc(f.last_name||"")+'">'+
-      (namesOnly ? "" :
       '<label class="f" for="'+prefix+'Phone">'+t("phone")+'</label>'+
       '<input id="'+prefix+'Phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+1 416-555-0123" value="'+esc(WGProfile.formatPhone(f.phone||""))+'">'+
-      '<label class="f" for="'+prefix+'Gender">'+t("gender")+'</label>'+genderChoice(prefix+"Gender", f.gender||""));
+      '<label class="f" for="'+prefix+'Gender">'+t("gender")+'</label>'+genderChoice(prefix+"Gender", f.gender||"");
   }
   function readProfileFields(prefix){
     function v(id){ var el=document.getElementById(id); return el?el.value.trim():""; }
@@ -669,8 +669,7 @@
     if(up){
       var strong=updatePwChecklist("supaPass","supaPwRules");
       var p2=document.getElementById("supaPass2");
-      up.disabled=!(strong && p2 && document.getElementById("supaPass").value===p2.value &&
-        WGProfile.complete(readProfileFields("supa")));
+      up.disabled=!(strong && p2 && document.getElementById("supaPass").value===p2.value);
     }
     var btn=document.getElementById("pwChangeBtn");
     if(btn){
@@ -710,7 +709,6 @@
               create-account form. No sign-in tab/button at all. */
            (signupForm ? '<p class="small">' + esc(t("inviteLinkFor").replace("{org}", inviteLink.org||"")) + "</p>" : "") +
            '<form id="authForm" autocomplete="on" novalidate onsubmit="return false">' +
-           (signupForm ? profileFieldsHtml("supa", {first_name:keep.first,last_name:keep.last}, true) : "") +
            '<label class="f" for="supaEmail">' + t("email") + '</label><input id="supaEmail" name="username" type="email" inputmode="email" autocomplete="username" value="' +
              esc(signupForm ? inviteLink.email : keep.email) + '"' +
              (signupForm ? ' class="lockedEmail" readonly aria-readonly="true"' : "") + '>' +
@@ -965,9 +963,6 @@
     var email = signup ? inviteLink.email : document.getElementById("supaEmail").value.trim();
     var pass = document.getElementById("supaPass").value;
     var profile = signup ? readProfileFields("supa") : null;
-    if (signup && (!profile.first_name || !profile.last_name)) {
-      msg = t("fieldsRequired"); msgErr = true; render(); return;
-    }
     if (signup && pass !== document.getElementById("supaPass2").value) {
       msg = t("mismatch"); msgErr = true; render(); return;
     }
