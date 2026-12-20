@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Work Hours Group pay envelope icon">
+<circle cx="512" cy="512" r="484" fill="#174889"/>
+<rect x="275" y="263" width="474" height="270" rx="36" fill="#ffffff"/>
+<circle cx="512" cy="392" r="94" fill="#0b6b78"/>
+<text x="512" y="442" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="138" font-weight="700" fill="#ffffff">$</text>
+<rect x="170" y="460" width="684" height="342" rx="36" fill="#f2a81d"/>
+<path d="M170 496 L512 712 L854 496 L854 460 L170 460 Z" fill="#ffc440"/>
+<path d="M170 496 L512 712 L854 496" fill="none" stroke="#ffffff" stroke-width="26" stroke-linejoin="round"/>
+</svg>

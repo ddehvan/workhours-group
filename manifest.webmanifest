@@ -1,0 +1,27 @@
+{
+  "background_color": "#e8f7f5",
+  "description": "Shared work hours, sales and flexible payroll for teams.",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icon-maskable.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "en",
+  "name": "Work Hours Group",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Work Hours",
+  "start_url": "./",
+  "theme_color": "#174889"
+}
