@@ -7,17 +7,18 @@ const auth = fs.readFileSync(path.join(root, "auth.js"), "utf8");
 const client = fs.readFileSync(path.join(root, "supabase-client.js"), "utf8");
 let n = 0;
 function has(s, m, src) { assert.ok((src || fn).includes(s), m); n++; }
-has("https://api.brevo.com/v3/smtp/email", "Brevo transactional API");
-has('Deno.env.get("BREVO_API_KEY")', "api key only from secrets");
-has('Deno.env.get("MAIL_FROM_EMAIL")', "verified sender from secrets");
-has("to: [{ email: String(invite.email) }]", "recipient comes from invitation row");
-assert.ok(!fn.includes("smtp.gmail.com"), "no Gmail SMTP anymore"); n++;
-assert.ok(!fn.includes("GMAIL_"), "no Gmail secrets anymore"); n++;
+has('hostname: "smtp.gmail.com"', "sends from Gmail itself (Dec 20 decision)");
+has('Deno.env.get("GMAIL_USER")', "gmail user only from secrets");
+has('Deno.env.get("GMAIL_APP_PASSWORD")', "app password only from secrets");
+has("payroll.elda.register@gmail.com", "dedicated Payroll gmail is the sender");
+has("to: String(invite.email)", "recipient comes from invitation row");
+assert.ok(!fn.includes("api.brevo.com"), "no Brevo anymore"); n++;
+assert.ok(!fn.includes("BREVO_"), "no Brevo secrets anymore"); n++;
 has('invite.status !== "pending"', "pending invitations only");
 has("platform_owner", "platform owner check");
 assert.ok(!fn.includes('role === "manager"'), "no manager send path (2.16)"); n++;
 assert.ok(!/body\.to\b/.test(fn), "request body cannot choose recipient"); n++;
-assert.ok(!/BREVO_API_KEY\s*=\s*"/.test(fn), "no embedded api key"); n++;
+assert.ok(!/GMAIL_APP_PASSWORD\s*=\s*"/.test(fn), "no embedded app password"); n++;
 has("/functions/v1/send-invite-email", "client calls the function", client);
 has("canEmail=!!(spaces&&spaces.owner)&&i.invited_by===meId", "button only owner + own invitation", auth);
 has("!(spaces&&spaces.owner)||inv.invited_by!==", "handler guards owner + creator", auth);
@@ -31,8 +32,8 @@ has("emailSending", "busy label exists", auth);
 has('disabled aria-busy="true"', "send button disables while sending", auth);
 has("inviteEmailStatus-", "result beside pending invitation", auth);
 has("scrollInviteEmailStatus", "result scrolled into view", auth);
-has('(Deno.env.get("BREVO_API_KEY") || "").trim()', "api key trimmed");
-has('(Deno.env.get("MAIL_FROM_EMAIL") || "").trim()', "sender trimmed");
+has('(Deno.env.get("GMAIL_USER") || "").trim()', "gmail user trimmed");
+has('|| "Payroll"', "sender name defaults to Payroll");
 // Regression Dec 20 2026: an invitation created by one of Davoud's
 // accounts could not be emailed from his other (manager) account,
 // because permission also required invite.invited_by === me.id. Any
