@@ -78,8 +78,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.23"), "version 2.23");
-ok(sw.includes("workhours-group-v62"), "cache v62");
+ok(index.includes("Version 2.24"), "version 2.24");
+ok(sw.includes("workhours-group-v63"), "cache v63");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
@@ -153,7 +153,7 @@ ok(editSql.includes("p_email") && editSql.includes("public.user_emails") && !edi
 ok(client.includes("p_email:"), "client sends p_email");
 console.log("members 2.19 tests passed:", n);
 
-/* ورژن 2.23: Davoud Dec 20 — delete removes the WHOLE user, block stops
+/* ورژن 2.24: Davoud Dec 20 — delete removes the WHOLE user, block stops
    sign-in with a message, organizations removable separately. */
 const delSql = fs.readFileSync(path.join(root, "supabase/delete-block-user.sql"), "utf8");
 has('WGSupa.deleteMyInvitee(m.id)', "delete button deletes whole user");

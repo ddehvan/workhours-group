@@ -107,6 +107,24 @@
     uk:{accountCreated:"Обліковий запис створено. Увійдіть.",accountCreatedConfirm:"Обліковий запис створено. Натисніть посилання підтвердження в листі, потім увійдіть."}
   };
 
+  /* ورژن 2.24: from invite registration, go to login (Davoud Dec 20
+     «اینجا بشود به صفحه لاگین منتقل شد»), 14 languages. */
+  var LOGIN_LINK_STR = {
+    en:{goToLogin:"Already have an account? Sign in",backToRegister:"Back to create account"},
+    fr:{goToLogin:"Vous avez déjà un compte ? Se connecter",backToRegister:"Retour à la création de compte"},
+    tr:{goToLogin:"Zaten hesabınız var mı? Giriş yapın",backToRegister:"Hesap oluşturmaya dön"},
+    fa:{goToLogin:"حساب دارید؟ وارد شوید",backToRegister:"بازگشت به ایجاد حساب"},
+    az:{goToLogin:"Artıq hesabınız var? Daxil olun",backToRegister:"Hesab yaratmağa qayıt"},
+    es:{goToLogin:"¿Ya tiene una cuenta? Inicie sesión",backToRegister:"Volver a crear cuenta"},
+    ru:{goToLogin:"Уже есть аккаунт? Войдите",backToRegister:"Назад к созданию аккаунта"},
+    ar:{goToLogin:"لديك حساب؟ سجل الدخول",backToRegister:"العودة إلى إنشاء الحساب"},
+    pa:{goToLogin:"ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ? ਲਾਗਇਨ ਕਰੋ",backToRegister:"ਖਾਤਾ ਬਣਾਉਣ ’ਤੇ ਵਾਪਸ ਜਾਓ"},
+    hi:{goToLogin:"पहले से खाता है? लॉगिन करें",backToRegister:"खाता बनाने पर वापस जाएँ"},
+    zh:{goToLogin:"已有账户？登录",backToRegister:"返回创建账户"},
+    it:{goToLogin:"Hai già un account? Accedi",backToRegister:"Torna a crea account"},
+    tl:{goToLogin:"May account na? Mag-sign in",backToRegister:"Bumalik sa paggawa ng account"},
+    uk:{goToLogin:"Вже маєте обліковий запис? Увійдіть",backToRegister:"Назад до створення облікового запису"}
+  };
   /* Profile field strings, all 14 app languages (ورژن 2.7). */
   var PF_STR = {
     en:{firstName:"First name",lastName:"Last name",phone:"Phone number",gender:"Gender",genderFemale:"Female",genderMale:"Male",genderSkip:"Prefer not to say",selectGender:"Select",profileIncomplete:"Please complete your profile: first name, last name, phone number and gender.",profileSetup:"Profile fields need the one-time database update in supabase/profile-fields.sql. Run that file once in Supabase SQL Editor, then save again.",profileNotSaved:"Saving failed: the profile was not stored on the server. Please try again.",phoneInvalid:"Enter a valid phone number (with country code if you like, for example +1 416 555 0123).",fieldsRequired:"First name and last name are required."},
@@ -144,7 +162,7 @@
     uk:{errEmailNotConfirmed:"Пошту не підтверджено. Спочатку підтвердьте пошту, потім увійдіть.",errInvalidCredentials:"Неправильна пошта або пароль.",errUserExists:"Обліковий запис із цією поштою вже існує. Увійдіть.",errWeakPassword:"Пароль недостатньо надійний.",errInvalidEmail:"Введіть правильну пошту.",errRateLimit:"Забагато спроб. Зачекайте трохи і спробуйте ще раз.",errSignupsDisabled:"Нову реєстрацію зараз вимкнено.",errNetwork:"Не вдалося зв’язатися з сервером. Перевірте з’єднання і спробуйте ще раз.",errAuthGeneric:"Щось пішло не так. Спробуйте ще раз."}
   };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || AUTH_ERR_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || AUTH_ERR_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -186,13 +204,14 @@
      a valid pending invitation; public landing is sign-in only. */
   var inviteLinkId=""; try{ inviteLinkId=new URLSearchParams(location.search).get("invite")||""; }catch(e){}
   var inviteLink = inviteLinkId ? {state:"checking",email:"",org:""} : null;
+  var inviteLogin = false; /* 2.24: chose login from invite registration; invite param stays, so reopening the link shows registration again */
   function canRegister(){ return !!(inviteLink && inviteLink.state==="valid"); }
   /* ورژن 2.4: the ?invite= link must not linger in the address bar/tab.
      It survived confirmation return, sign-in and sign-out, so reopening
      the tab showed the create-account form again for an existing account.
      Clear it once the link is used, invalid, or a session exists. */
   function clearInviteParam(){
-    inviteLinkId=""; inviteLink=null; mode="in";
+    inviteLinkId=""; inviteLink=null; inviteLogin=false; mode="in";
     try{
       var q=new URLSearchParams(location.search);
       if(q.has("invite")){ q.delete("invite");
@@ -716,7 +735,7 @@
   function render() {
     saveKeep();
     var u = WGSupa.user();
-    var signupForm = canRegister();
+    var signupForm = canRegister() && !inviteLogin;
     syncHeaderUser(u);
     host.innerHTML = (u ? "" : publicHtml()) +
       (u && !msg ? "" : '<section class="card">') + (u ? "" : '<h2>' + t(signupForm ? "signUp" : "signInTitle") + "</h2>") +
@@ -725,8 +744,8 @@
       (u ? ""
          : (inviteLink && inviteLink.state==="invalid" ? '<p class="small">' + t("inviteLinkInvalid") + "</p>" : "") +
            (inviteLink && inviteLink.state==="setup" ? '<p class="small">' + t("inviteLinkSetup") + "</p>" : "") +
-           /* ورژن 2.8: a valid personal invite link opens ONLY the
-              create-account form. No sign-in tab/button at all. */
+           /* ورژن 2.24: valid invite opens create-account first, with a
+              clear go-to-login button (Davoud Dec 20). */
            (signupForm ? '<p class="small">' + esc(t("inviteLinkFor").replace("{org}", inviteLink.org||"")) + "</p>" : "") +
            '<form id="authForm" autocomplete="on" novalidate onsubmit="return false">' +
            '<label class="f" for="supaEmail">' + t("email") + '</label><input id="supaEmail" name="username" type="email" inputmode="email" autocomplete="username" value="' +
@@ -734,7 +753,10 @@
              (signupForm ? ' class="lockedEmail" readonly aria-readonly="true"' : "") + '>' +
            passwordField("supaPass", "password", signupForm ? "new-password" : "current-password") +
            (signupForm ? passwordField("supaPass2", "confirmPassword", "new-password") + pwMismatchHtml("supaPwMismatch") + pwChecklistHtml("supaPwRules") : "") +
-           '<button class="bigBtn teal" id="' + (signupForm ? "supaUp" : "supaIn") + '" type="button">' + (signupForm ? t("signUp") : t("signIn")) + "</button></form>") +
+           '<button class="bigBtn teal" id="' + (signupForm ? "supaUp" : "supaIn") + '" type="button">' + (signupForm ? t("signUp") : t("signIn")) + "</button>" +
+           (signupForm ? '<button class="bigBtn" id="supaGoLogin" type="button">' + t("goToLogin") + "</button>"
+                       : (canRegister() ? '<button class="bigBtn" id="supaBackRegister" type="button">' + t("backToRegister") + "</button>" : "")) +
+           "</form>") +
       (u && !msg ? "" : "</section>") + (u ? spacesHtml() : "");
     bind();
   }
@@ -768,6 +790,11 @@
         msg=(e&&e.profileSetup)?t("profileSetup"):(e&&e.profileNotSaved)?t("profileNotSaved"):friendly(e); msgErr=true; renderTopMessage(); }); };
     if ((b = document.getElementById("supaIn"))) b.onclick = function () { go(false); };
     if ((b = document.getElementById("supaUp"))) b.onclick = function () { go(true); };
+    if ((b = document.getElementById("supaGoLogin"))) b.onclick = function () {
+      keep.email = inviteLink ? inviteLink.email : keep.email;
+      inviteLogin = true; msg = ""; msgErr = false; render(); };
+    if ((b = document.getElementById("supaBackRegister"))) b.onclick = function () {
+      inviteLogin = false; msg = ""; msgErr = false; render(); };
     ["supaPass","supaPass2","pwCurrent","pwNew","pwNew2","supaFirst","supaLast","supaPhone","supaGender"].forEach(function(id){
       var el=document.getElementById(id);
       if(el){ el.addEventListener("input", updatePwState); el.addEventListener("change", updatePwState); }

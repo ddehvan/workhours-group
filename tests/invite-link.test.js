@@ -17,8 +17,8 @@ ok(auth.includes('function canRegister(){ return !!(inviteLink && inviteLink.sta
    "registration only for valid invite link");
 ok(!auth.includes('id="tabUp"') && !auth.includes('id="tabIn"'),
    "no sign-in/create tabs at all (ورژن 2.8)");
-ok(auth.includes("var signupForm = canRegister();"),
-   "valid invite link = create-account form only");
+ok(auth.includes("var signupForm = canRegister() && !inviteLogin;"),
+   "valid invite link = create-account form first, login on request (2.24)");
 ok(!auth.includes(': \'<div class="authTabs">'), "no unconditional auth tabs");
 ok(auth.includes('if (signup && !canRegister())'), "signup blocked without valid link");
 ok(auth.includes('var email = signup ? inviteLink.email'), "signup email locked to invited email");
@@ -54,7 +54,7 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v62"), "cache v62");
+ok(sw.includes("workhours-group-v63"), "cache v63");
 
 /* ورژن 2.4 regression: Davoud reopened the app and the create-account
    form was back for dehvan.davoud@gmail.com (account exists, Berre
@@ -85,7 +85,7 @@ ok(!auth.includes("supaResend"), "no resend-confirmation button anywhere");
   ok(!none.tabs && !none.createForm && none.signIn, "no invite: sign-in only");
   var pending = landing("valid", "up");
   ok(!pending.tabs && pending.createForm && !pending.signIn,
-     "valid pending invite: create form only, no sign-in");
+     "valid pending invite: create form first");
 })();
 
 /* ورژن 2.8: email stability + locked styling */
@@ -96,5 +96,16 @@ ok(auth.includes("esc(signupForm ? inviteLink.email : keep.email)"),
    "email value always from invite link on create form");
 ok(css.includes("input.lockedEmail") && css.includes("background:#e9eded"),
    "locked email grey background");
-ok(read("index.html").includes("Version 2.23"), "version 2.23 label");
+ok(read("index.html").includes("Version 2.24"), "version 2.24 label");
 console.log("invite-link.test.js: " + n + " checks passed");
+
+/* ورژن 2.24: go-to-login from invite registration */
+ok(auth.includes('id="supaGoLogin"') && auth.includes('t("goToLogin")'), "go-to-login button on register page");
+ok(auth.includes('id="supaBackRegister"'), "back-to-register button on login page");
+ok(auth.includes("keep.email = inviteLink ? inviteLink.email : keep.email;"), "login email prefilled with invited email");
+ok(auth.includes("inviteLogin = true;"), "login choice state");
+for (const key of ["goToLogin:", "backToRegister:"]) {
+  const count = auth.split(key).length - 1;
+  ok(count === 14, key + " in 14 languages (got " + count + ")");
+}
+ok(auth.includes('goToLogin:"حساب دارید؟ وارد شوید"'), "FA go-to-login exact");
