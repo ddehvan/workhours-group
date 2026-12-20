@@ -39,3 +39,4 @@ th{color:#0b5560}
 .hero h2{margin:0 0 8px;font-size:26px;color:#0b5560}
 .hero p{font-size:17px;line-height:1.55;margin:0 0 10px}
 .spaceRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #dcefe7;font-size:17px;font-weight:700}
+.authTabs{display:flex;gap:8px;margin:10px 0}.authTabs button{flex:1;font-size:19px;font-weight:800;padding:14px;border:2px solid #19a37a;border-radius:14px;background:#e6f6f0;color:#0b5560;cursor:pointer}.authTabs button.sel{background:#0e7c86;color:#fff;border-color:#0e7c86}

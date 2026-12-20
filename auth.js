@@ -11,8 +11,8 @@
       chips: ["Clock in / out", "Sales & commission", "Flexible payroll", "Manager reports"],
       signInTitle: "Sign in / Sign up", checking: "Checking server...",
       connected: "Server connected.", tablesMissing: "Server reachable, but tables are not ready yet.",
-      name: "Name", email: "Email", password: "Password", signIn: "Sign in", signUp: "Sign up",
-      signOut: "Sign out", confirm: "Confirmation email sent; tap its link, then sign in.",
+      name: "Name", email: "Email", password: "Password", confirmPassword: "Confirm password", mismatch: "Passwords do not match.", signIn: "Sign in", signUp: "Create account",
+      signOut: "Sign out", resend: "Resend confirmation email", resent: "Confirmation email sent again; tap its link, then sign in.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
       mySpaces: "My spaces", personal: "Personal space",
       noOrgs: "You have no organization yet. Create your first organization below, or wait for an invitation from your manager.",
       noOrgsUser: "You have no organization yet. When your manager invites you, it will appear here.",
@@ -26,8 +26,8 @@
       chips: ["ورود و خروج", "فروش و پورسانت", "حقوق انعطاف‌پذیر", "گزارش مدیر"],
       signInTitle: "ورود / ثبت‌نام", checking: "در حال بررسی سرور...",
       connected: "سرور وصل است.", tablesMissing: "سرور در دسترس است، ولی جدول‌ها هنوز آماده نیستند.",
-      name: "نام", email: "ایمیل", password: "رمز", signIn: "ورود", signUp: "ثبت‌نام",
-      signOut: "خروج", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
+      name: "نام", email: "ایمیل", password: "رمز", confirmPassword: "تکرار رمز", mismatch: "رمزها یکی نیستند.", signIn: "ورود", signUp: "ایجاد حساب",
+      signOut: "خروج", resend: "ارسال دوباره ایمیل تأیید", resent: "ایمیل تأیید دوباره فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
       mySpaces: "فضاهای من", personal: "فضای شخصی",
       noOrgs: "هنوز مجموعه‌ای ندارید. اولین مجموعه‌ی خود را پایین بسازید، یا منتظر دعوت مدیرتان بمانید.",
       noOrgsUser: "هنوز مجموعه‌ای ندارید. وقتی مدیرتان دعوت کند، اینجا دیده می‌شود.",
@@ -41,8 +41,8 @@
       chips: ["Giriş / çıkış", "Satış ve komisyon", "Esnek ücret", "Yönetici raporları"],
       signInTitle: "Giriş / Kayıt", checking: "Sunucu kontrol ediliyor...",
       connected: "Sunucu bağlı.", tablesMissing: "Sunucuya ulaşılıyor ama tablolar hazır değil.",
-      name: "Ad", email: "E-posta", password: "Şifre", signIn: "Giriş yap", signUp: "Kayıt ol",
-      signOut: "Çıkış yap", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
+      name: "Ad", email: "E-posta", password: "Şifre", confirmPassword: "Şifreyi tekrar girin", mismatch: "Şifreler uyuşmuyor.", signIn: "Giriş yap", signUp: "Hesap oluştur",
+      signOut: "Çıkış yap", resend: "Onay e-postasını yeniden gönder", resent: "Onay e-postası yeniden gönderildi; bağlantıya dokunup giriş yapın.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
       mySpaces: "Alanlarım", personal: "Kişisel alan",
       noOrgs: "Henüz kuruluşunuz yok. İlk kuruluşunuzu aşağıda oluşturun veya yöneticinizin davetini bekleyin.",
       noOrgsUser: "Henüz kuruluşunuz yok. Yöneticiniz davet edince burada görünür.",
@@ -56,7 +56,7 @@
   function t(k) { return (STR[lang()] && STR[lang()][k]) || STR.en[k] || k; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var status = "", msg = "", msgErr = false, spaces = null;
+  var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {name:"",email:""};
 
   function publicHtml() {
     return '<section class="hero"><h2>' + t("welcome") + "</h2><p>" + t("intro") + "</p><p>" +
@@ -92,11 +92,14 @@
       '<p class="small">' + esc(status) + "</p>" +
       (msg ? '<div class="msg ' + (msgErr ? "err" : "ok") + '">' + esc(msg) + "</div>" : "") +
       (u ? '<button class="bigBtn light" id="supaOut" type="button">' + t("signOut") + "</button>"
-         : '<label class="f">' + t("name") + '</label><input id="supaName" autocomplete="name">' +
-           '<label class="f">' + t("email") + '</label><input id="supaEmail" type="email" autocomplete="email">' +
-           '<label class="f">' + t("password") + '</label><input id="supaPass" type="password" autocomplete="current-password">' +
-           '<button class="bigBtn teal" id="supaIn" type="button">' + t("signIn") + "</button>" +
-           '<button class="bigBtn light" id="supaUp" type="button">' + t("signUp") + "</button>") +
+         : '<div class="authTabs"><button type="button" id="tabIn" class="' + (mode === "in" ? "sel" : "") + '">' + t("signIn") + "</button>" +
+           '<button type="button" id="tabUp" class="' + (mode === "up" ? "sel" : "") + '">' + t("signUp") + "</button></div>" +
+           (mode === "up" ? '<label class="f">' + t("name") + '</label><input id="supaName" autocomplete="name" value="' + esc(keep.name) + '">' : "") +
+           '<label class="f">' + t("email") + '</label><input id="supaEmail" type="email" autocomplete="email" value="' + esc(keep.email) + '">' +
+           '<label class="f">' + t("password") + '</label><input id="supaPass" type="password" autocomplete="' + (mode === "up" ? "new-password" : "current-password") + '">' +
+           (mode === "up" ? '<label class="f">' + t("confirmPassword") + '</label><input id="supaPass2" type="password" autocomplete="new-password">' : "") +
+           '<button class="bigBtn teal" id="' + (mode === "up" ? "supaUp" : "supaIn") + '" type="button">' + (mode === "up" ? t("signUp") : t("signIn")) + "</button>" +
+           '<button class="bigBtn light" id="supaResend" type="button">' + t("resend") + "</button>") +
       "</section>" + (u ? spacesHtml() + demoBtn : "");
     bind();
   }
@@ -105,16 +108,34 @@
     if ((b = document.getElementById("supaOut"))) b.onclick = function () {
       if (window.WGDemo) WGDemo.close();
       WGSupa.signOut().then(function () { location.reload(); }); };
+    if ((b = document.getElementById("tabIn"))) b.onclick = function () { saveKeep(); mode = "in"; msg = ""; render(); };
+    if ((b = document.getElementById("tabUp"))) b.onclick = function () { saveKeep(); mode = "up"; msg = ""; render(); };
     if ((b = document.getElementById("supaIn"))) b.onclick = function () { go(false); };
     if ((b = document.getElementById("supaUp"))) b.onclick = function () { go(true); };
+    if ((b = document.getElementById("supaResend"))) b.onclick = function () {
+      var email = document.getElementById("supaEmail").value.trim();
+      if (!email) { msg = t("needEmail"); msgErr = true; render(); return; }
+      WGSupa.resendConfirmation(email).then(function () {
+        msg = t("resent"); msgErr = false; render();
+      }).catch(function (e) { msg = e.message; msgErr = true; render(); });
+    };
     if ((b = document.getElementById("demoToggle"))) b.onclick = function () {
       if (WGDemo.isOpen()) WGDemo.close(); else WGDemo.open(); render(); };
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
   }
+  function saveKeep() {
+    var e = document.getElementById("supaEmail"), n = document.getElementById("supaName");
+    if (e) keep.email = e.value; if (n) keep.name = n.value;
+  }
   function go(signup) {
+    saveKeep();
     var email = document.getElementById("supaEmail").value.trim();
     var pass = document.getElementById("supaPass").value;
-    var name = document.getElementById("supaName").value.trim();
+    var nameEl = document.getElementById("supaName");
+    var name = nameEl ? nameEl.value.trim() : "";
+    if (signup && pass !== document.getElementById("supaPass2").value) {
+      msg = t("mismatch"); msgErr = true; render(); return;
+    }
     (signup ? WGSupa.signUp(email, pass, name) : WGSupa.signIn(email, pass))
       .then(function (data) {
         if (signup && !data.access_token) { msg = t("confirm"); msgErr = false; render(); return; }
@@ -162,6 +183,11 @@
   }
   document.addEventListener("wg-lang-change", render);
   status = t("checking"); render();
+  /* Returning from a confirmation-email link signs the user in directly. */
+  WGSupa.captureRedirect().then(function (r) {
+    if (r && r.error) { msg = r.error; msgErr = true; render(); }
+    else if (r && r.signedIn) { render(); loadSpaces(); }
+  }).catch(function () {});
   WGSupa.health().then(function () { return WGSupa.tablesReady(); })
     .then(function (ready) {
       status = ready ? t("connected") : t("tablesMissing"); render();

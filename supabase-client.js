@@ -43,9 +43,46 @@ var WGSupa = (function () {
       return req("GET", "/rest/v1/profiles?select=id&limit=1").then(function () { return true; })
         .catch(function (e) { if (e.status === 404) return false; throw e; });
     },
+    /* Where confirmation links should return to: this app's own address.
+       Supabase only honours it when the same address is also set as the
+       project's Site URL / Redirect URL; otherwise it falls back there. */
+    redirectTo: function () {
+      if (typeof location === "undefined" || !/^https?:$/.test(location.protocol)) return "";
+      return location.origin + location.pathname;
+    },
     signUp: function (email, password, displayName) {
-      return req("POST", "/auth/v1/signup", { email: email, password: password,
-        data: { display_name: displayName || "" } }, false).then(storeAuth);
+      var to = api.redirectTo();
+      return req("POST", "/auth/v1/signup" + (to ? "?redirect_to=" + encodeURIComponent(to) : ""),
+        { email: email, password: password,
+          data: { display_name: displayName || "" } }, false).then(storeAuth);
+    },
+    resendConfirmation: function (email) {
+      var to = api.redirectTo();
+      return req("POST", "/auth/v1/resend" + (to ? "?redirect_to=" + encodeURIComponent(to) : ""),
+        { type: "signup", email: email }, false);
+    },
+    /* Confirmation links land back here with tokens (or an error) in the
+       URL hash. Store the session, clean the hash, fetch the user.
+       Resolves to {signedIn:true}, {error:"..."} or null (nothing there). */
+    captureRedirect: function () {
+      if (typeof location === "undefined" || !location.hash) return Promise.resolve(null);
+      var p = {};
+      location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
+        var i = kv.indexOf("=");
+        if (i > 0) p[decodeURIComponent(kv.slice(0, i))] =
+          decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
+      });
+      if (!p.access_token && !p.error && !p.error_description) return Promise.resolve(null);
+      if (typeof history !== "undefined" && history.replaceState)
+        history.replaceState(null, "", location.pathname + location.search);
+      if (!p.access_token)
+        return Promise.resolve({ error: p.error_description || p.error || "Confirmation link failed" });
+      saveSession({ access_token: p.access_token, refresh_token: p.refresh_token || null,
+        expires_at: Date.now() + (parseInt(p.expires_in, 10) || 3600) * 1000, user: null });
+      return api.me().then(function (u) {
+        var s = session(); if (s) { s.user = u; saveSession(s); }
+        return { signedIn: true, user: u };
+      }).catch(function (e) { saveSession(null); return { error: e.message }; });
     },
     signIn: function (email, password) {
       return req("POST", "/auth/v1/token?grant_type=password",
