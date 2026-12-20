@@ -70,6 +70,6 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Prototype 2.0"), "version 2.0");
-ok(sw.includes("workhours-group-v36"), "cache v36");
+ok(index.includes("Version 2.0"), "version 2.0");
+ok(sw.includes("workhours-group-v37"), "cache v37");
 console.log("members tests passed:", n);

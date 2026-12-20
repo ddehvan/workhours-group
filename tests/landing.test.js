@@ -32,11 +32,17 @@ ok(handler.startsWith('getElementById("supaResend"))) b.onclick = function () {\
 ok(handler.includes('var email = (keep.email || (canRegister() ? inviteLink.email : "")).trim();'),
    "resend falls back to kept/invite email");
 
-ok(index.includes("Prototype 2.0"), "version 2.0");
-ok(sw.includes("workhours-group-v36"), "cache v36");
+ok(index.includes("Version 2.0"), "version 2.0");
+ok(sw.includes("workhours-group-v37"), "cache v37");
 // Prototype 2.0: no button-like chips on the welcome card
 ok(!auth.includes("chips:"), "no chips strings in any language");
 ok(!auth.includes('t("chips")'), "welcome card does not render chips");
 ok(!auth.includes("ورود و خروج\", \"فروش و پورسانت"), "FA chips gone");
 ok(auth.includes('t("welcome")') && auth.includes('t("intro")'), "welcome title and intro kept");
+// version label says ورژن/Version, never نمونه/Prototype
+const appJs = read("app.js");
+ok(appJs.includes('version:"ورژن 2.0"'), "FA version label ورژن 2.0");
+ok(appJs.includes('version:"Version 2.0"'), "EN version label Version 2.0");
+ok(appJs.includes('version:"Versiyon 2.0"'), "TR version label Versiyon 2.0");
+ok(!appJs.includes('version:"نمونه') && !appJs.includes('version:"Prototype') && !appJs.includes('version:"Prototip'), "no prototype word in version label");
 console.log("landing.test.js: " + n + " checks passed");
