@@ -19,6 +19,10 @@ const cors = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+function fail(step: string, code: string, message: string, status: number, details?: unknown): Response {
+  console.error(JSON.stringify({ step, code, message, status, details: details ?? null }));
+  return json({ error: message, code, step, details: details ?? null }, status);
+}
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -53,7 +57,10 @@ async function rest(path: string): Promise<any> {
   }
   const res = await fetch(`${SUPABASE_URL}/rest/v1${path}`, { headers });
   const data = await res.json().catch(() => null);
-  if (!res.ok) throw new Error(`Database read failed (${res.status})`);
+  if (!res.ok) {
+    const e = new Error(`Database read failed (${res.status}): ${JSON.stringify(data)}`) as Error & { status?: number; data?: unknown };
+    e.status = res.status; e.data = data; throw e;
+  }
   return data;
 }
 
@@ -64,6 +71,11 @@ function esc(s: string): string {
 }
 
 Deno.serve(async (req: Request) => {
+  let step = "start";
+  try { return await handle(req, (v: string) => { step = v; }); }
+  catch (e) { return fail(step, "SEND_INVITE_UNHANDLED", String((e as Error)?.message || e), 500, (e as { data?: unknown })?.data ?? null); }
+});
+async function handle(req: Request, setStep: (v: string) => void): Promise<Response> {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
 
@@ -74,39 +86,42 @@ Deno.serve(async (req: Request) => {
   );
   const fromName = Deno.env.get("MAIL_FROM_NAME") || "Payroll";
   if (!SUPABASE_URL || !SECRET_KEY || !gmailUser || !gmailPass) {
-    return json({ error: "Email sender is not set up yet" }, 503);
+    return fail("config", "EMAIL_NOT_CONFIGURED", "Email sender is not set up yet", 503, { supabase_url: !!SUPABASE_URL, secret_key: !!SECRET_KEY, gmail_user: !!gmailUser, gmail_password: !!gmailPass });
   }
 
   const auth = req.headers.get("Authorization") || "";
-  if (!auth.startsWith("Bearer ")) return json({ error: "Sign in first" }, 401);
+  setStep("auth_user");
+  if (!auth.startsWith("Bearer ")) return fail("auth_user", "NO_BEARER", "Sign in first", 401);
   const meRes = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
     headers: { apikey: PUBLISHABLE_KEY, Authorization: auth },
   });
   const me = await meRes.json().catch(() => null);
-  if (!meRes.ok || !me?.id) return json({ error: "Sign in first" }, 401);
+  if (!meRes.ok || !me?.id) return fail("auth_user", "AUTH_USER_FAILED", "Sign in first", 401, { status: meRes.status, body: me });
 
   const body = await req.json().catch(() => ({}));
   const invitationId = String(body.invitation_id || body.invitationId || "");
   if (!/^[0-9a-f-]{36}$/i.test(invitationId)) {
-    return json({ error: "Missing invitation" }, 400);
+    return fail("request_body", "MISSING_INVITATION", "Missing invitation", 400);
   }
   const subject = String(body.subject || "Payroll invitation")
     .replace(/[\r\n]+/g, " ")
     .slice(0, 160);
   const text = String(body.text || "").slice(0, 8000);
-  if (!text.trim()) return json({ error: "Missing message text" }, 400);
+  if (!text.trim()) return fail("request_body", "MISSING_TEXT", "Missing message text", 400);
 
+  setStep("load_invitation");
   const invites = await rest(
     `/invitations?id=eq.${invitationId}&select=*`,
   );
   const invite = Array.isArray(invites) ? invites[0] : null;
   if (
     !invite || invite.status !== "pending" ||
-    new Date(invite.expires_at).getTime() <= Date.now()
+    (invite.expires_at && new Date(invite.expires_at).getTime() <= Date.now())
   ) {
-    return json({ error: "Invitation is not pending" }, 404);
+    return fail("load_invitation", "INVITATION_NOT_PENDING", "Invitation is not pending", 404, invite ? { status: invite.status, expires_at: invite.expires_at } : null);
   }
 
+  setStep("permission");
   const profiles = await rest(
     `/profiles?id=eq.${me.id}&select=platform_owner,display_name`,
   );
@@ -155,10 +170,15 @@ Deno.serve(async (req: Request) => {
     isManager = !!m && roleMayInvite &&
       m.status !== "blocked" && m.active !== false;
   }
-  if (!isOwner && !isManager) {
-    return json({ error: "Not allowed for this invitation" }, 403);
+  const isInviter = invite.invited_by === me.id ||
+    String(invite.invited_by_email || "").toLowerCase() ===
+      String(me.email || "").toLowerCase();
+  if (!isOwner && !isManager && !isInviter) {
+    return fail("permission", "NOT_ALLOWED", "Not allowed for this invitation", 403,
+      { is_owner: isOwner, is_manager: isManager, is_inviter: isInviter });
   }
 
+  setStep("smtp_send");
   const client = new SMTPClient({
     connection: {
       hostname: "smtp.gmail.com",
@@ -182,10 +202,8 @@ Deno.serve(async (req: Request) => {
         `</div>`,
     });
   } catch (e) {
-    return json(
-      { error: `Gmail did not accept the email: ${String(e?.message || e)}` },
-      502,
-    );
+    return fail("smtp_send", "GMAIL_REJECTED",
+      `Gmail did not accept the email: ${String((e as Error)?.message || e)}`, 502);
   } finally {
     // denomailer close() returns undefined, not a promise. Never call
     // .catch on it: that throws here and masks the send result as a 500.

@@ -16,18 +16,19 @@ ok(canon.includes("exception\nwhen others then"),"claim cannot rollback accept")
 ok(!canon.includes("--"),"copy-safe no comments");
 ok(Math.max.apply(null,canon.split("\n").map(x=>x.length))<=38,"short SQL lines");
 ok(client.includes("return call().catch(function(){return call();})"),"accept retried once");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.87"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v126"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.88"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v127"),"cache");
+const draftCanon=fs.readFileSync(path.join(root,"supabase/delete-user-draft-invitations.sql"),"utf8").trimEnd();
 const memberCanon=fs.readFileSync(path.join(root,"supabase/platform-manager-member-list-fix.sql"),"utf8").trimEnd();
 const dir=path.join(root,"supabase");
 const bundleStart=canon.lastIndexOf("alter table public.organizations\nadd column if not exists\nblocked");
-const bundle=canon.slice(bundleStart).trimEnd();
+const bundle=canon.slice(bundleStart).trimEnd().replace("\n"+draftCanon,"");
 fs.readdirSync(dir).filter(f=>f.endsWith(".sql")).forEach(f=>{
   const body=fs.readFileSync(path.join(dir,f),"utf8");
   if(/create (or replace )?function\s+public\.(sync_invitee_link_org|claim_my_invitee_links|invitation_link_sync|my_all_invitees)/.test(body)){
-    ok(body.trimEnd().endsWith(canon.trimEnd())||body.trimEnd().endsWith(canon.trimEnd()+"\n\n"+memberCanon),f+" ends canonical accept fix");
+    ok(body.includes(bundle)&&body.trimEnd().endsWith(draftCanon),f+" ends canonical accept+draft fix");
   }else if(/accept_invitation/.test(body)){
-    ok(body.trimEnd().endsWith(bundle)||body.trimEnd().endsWith(bundle+"\n\n"+memberCanon),f+" ends canonical accept bundle");
+    ok(body.includes(bundle)&&body.trimEnd().endsWith(draftCanon),f+" ends canonical accept bundle");
   }
 });
 const auth=fs.readFileSync(path.join(root,"dev/auth.js"),"utf8");
