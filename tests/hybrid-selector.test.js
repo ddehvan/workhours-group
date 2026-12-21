@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.79: Davoud approved hybrid selector for ALL combos,
+/* ورژن 2.80: Davoud approved hybrid selector for ALL combos,
    with reduced closed-field height. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const root=path.join(__dirname,"..");
@@ -31,6 +31,6 @@ ok(auth.includes("data-pin-org"),"organization pin kept");
 ok(auth.includes('id="orgSearch"'),"organization search kept");
 ok(css.includes(".hybridChoiceBtn{min-height:58px"),"reduced closed height");
 ok(css.includes("min-height:56px"),"reduced mobile height");
-ok(index.includes("Version 2.79"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v118"),"cache");
+ok(index.includes("Version 2.80"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v119"),"cache");
 console.log("hybrid-selector tests passed:",n);

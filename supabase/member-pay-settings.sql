@@ -1570,6 +1570,20 @@ coalesce(l.inviter_email, '') <> ''
 and lower(l.inviter_email) =
 lower(x.inviter_email)
 )
+or exists (
+select 1
+from auth.users u
+where (
+u.id = l.inviter_id
+and lower(u.email) =
+lower(x.inviter_email)
+)
+or (
+u.id = x.inviter_id
+and lower(u.email) =
+lower(l.inviter_email)
+)
+)
 )
 and (
 x.updated_at > l.updated_at
@@ -1752,6 +1766,22 @@ limit 1;
 end;
 end if;
 if v_id is not null then
+delete from public.invitee_links l
+where l.id <> v_id
+and lower(l.email) = v_email
+and (
+l.inviter_id = p_inviter
+or (
+coalesce(v_parent, '') <> ''
+and lower(l.inviter_email) =
+v_parent
+)
+)
+and (
+l.org_id is not distinct
+from p_org_id
+or l.org_id is null
+);
 update public.invitee_links
 set
 inviter_id = p_inviter,
@@ -1795,22 +1825,6 @@ invitation_id =
 coalesce(p_invitation, invitation_id),
 updated_at = now()
 where id = v_id;
-delete from public.invitee_links l
-where l.id <> v_id
-and lower(l.email) = v_email
-and (
-l.inviter_id = p_inviter
-or (
-coalesce(v_parent, '') <> ''
-and lower(l.inviter_email) =
-v_parent
-)
-)
-and (
-l.org_id is not distinct
-from p_org_id
-or l.org_id is null
-);
 end if;
 end;
 $$;
