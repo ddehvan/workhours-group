@@ -985,15 +985,13 @@
       '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomplete="off">' +
       '<button class="bigBtn teal" id="createOrgBtn" type="button">' + t("create") + "</button></div>";
   }
+  /* ورژن 2.63: جستجوی تب مجموعه‌ها هنگام تایپ فیلتر می‌کند
+     (Davoud Dec 21: «جستجو کار نمیکند», wobd showed both).
+     Same matcher as the space selector. */
   function organizationsHtml(){
     if(!(spaces&&spaces.owner)) return "";
     var orgs=dedupeOrgs(spaces.orgs||[]);
-    var q=WGOrgSearch.normalize(orgListSearch);
-    var filtered=orgs.filter(function(o){
-      if(!q) return true;
-      var name=WGOrgSearch.normalize(o.name);
-      return name.indexOf(q)>=0||WGOrgSearch.squeeze(name).indexOf(WGOrgSearch.squeeze(q))>=0;
-    });
+    var filtered=WGOrgSearch.search(orgs,orgListSearch,pinnedOrgIds,recentOrgIds,selectedOrgId).matches;
     var pg=WGMemberSearch.page(filtered,orgListShown);
     var rows=pg.rows.length?pg.rows.map(function(o){
       return '<div class="branchRow"><div><strong>'+esc(o.name)+'</strong>'+
@@ -1006,9 +1004,11 @@
     }).join(""):'<p class="small">'+t("orgListNoMatch")+'</p>';
     return '<section class="card" id="organizationsCard"><h2>'+t("orgsTab")+'</h2>'+createOrgHtml()+
       '<label class="f" for="orgListSearch">'+t("orgListSearch")+'</label>'+
-      '<input id="orgListSearch" name="org-list-search" type="search" autocomplete="off" value="'+esc(orgListSearch)+'" placeholder="'+esc(t("orgListSearch"))+'">'+
+      '<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>'+
+      '<input id="orgListSearch" name="org-list-search" type="search" autocomplete="off" value="'+esc(orgListSearch)+'" placeholder="'+esc(t("orgListSearch"))+'" aria-label="'+esc(t("orgListSearch"))+'">'+
+      '<button class="orgSearchClear" id="orgListSearchClear" type="button" aria-label="'+esc(t("clearSearch"))+'" title="'+esc(t("clearSearch"))+'"'+(orgListSearch?"":" hidden")+'>×</button></div>'+
       rows+
-      '<p class="small">'+t("memberCount").replace("{shown}",pg.rows.length).replace("{total}",pg.total)+'</p>'+
+      '<p class="small">'+t("memberCount").replace("{shown}",filtered.length).replace("{total}",orgs.length)+'</p>'+
       (pg.hasMore?'<button class="bigBtn light" type="button" id="orgListMore">'+t("showMore")+'</button>':'')+
       '</section>';
   }
@@ -1974,7 +1974,21 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-org]"),function(btn){btn.onclick=function(){saveOrgEdit(btn.getAttribute("data-save-org"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-org]"),function(btn){btn.onclick=function(){toggleBlockOrg(btn.getAttribute("data-block-org"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-org]"),function(btn){btn.onclick=function(){deleteOrg(btn.getAttribute("data-delete-org"));};});
-    if((b=document.getElementById("orgListSearch")))b.addEventListener("input",function(){orgListSearch=b.value;orgListShown=WGMemberSearch.PAGE;var pos=b.selectionStart;render();var again=document.getElementById("orgListSearch");if(again){again.focus();try{again.setSelectionRange(pos,pos);}catch(e){}}});
+    /* ورژن 2.63: capture this input itself. The shared b variable is
+       reassigned by later bindings, so b.value was another field's
+       value and the typed query was lost (both orgs stayed shown). */
+    var orgListInput=document.getElementById("orgListSearch");
+    if(orgListInput)orgListInput.addEventListener("input",function(ev){
+      orgListSearch=ev.target.value;orgListShown=WGMemberSearch.PAGE;
+      var pos=ev.target.selectionStart;render();
+      var again=document.getElementById("orgListSearch");
+      if(again){again.focus();try{again.setSelectionRange(pos,pos);}catch(e){}}
+    });
+    var orgListClear=document.getElementById("orgListSearchClear");
+    if(orgListClear)orgListClear.onclick=function(){
+      orgListSearch="";orgListShown=WGMemberSearch.PAGE;render();
+      var again=document.getElementById("orgListSearch");if(again)again.focus();
+    };
     if((b=document.getElementById("orgListMore")))b.onclick=function(){orgListShown+=WGMemberSearch.PAGE;render();};
     if((b=document.getElementById("ownerTimezoneSave")))b.onclick=saveOwnerTimezone;
     if((b=document.getElementById("inviteRolesSave")))b.onclick=saveInviteRoles;

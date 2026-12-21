@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.62: manager invitation created with the organization must
+/* ورژن 2.63: manager invitation created with the organization must
    show in دعوت‌ها pending (Davoud Dec 21: «مجموعه را ایجاد کردم ولی
    در تب دعوت ها چیزی نشان نمیدهد»). */
 const assert=require("assert"),fs=require("fs"),path=require("path");
@@ -30,7 +30,7 @@ ok(client.includes("invited_by_email: String((api.user()"),"invite row stores in
   const m=auth.match(new RegExp(l+":\\{managerInviteSelf:"));
   ok(!!m,"managerInviteSelf in "+l);
 });
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.62"),"version");
-ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 2.62"'),"FA ورژن");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v101"),"cache v100");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.63"),"version");
+ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 2.63"'),"FA ورژن");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v102"),"cache v100");
 console.log("create-org-manager-invite tests passed:",n);

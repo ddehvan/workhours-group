@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.62: مدیر برنامه شعبه‌ها را اصلا نمی‌بیند (Davoud Dec 21:
+/* ورژن 2.63: مدیر برنامه شعبه‌ها را اصلا نمی‌بیند (Davoud Dec 21:
    «پس نباید شعبه ها را هم ببینم»). No محدوده بخش checklist in
    invite/edit forms, no branch names anywhere for him; inviting
    مدیر مجموعه = all branches implicitly. Other roles unchanged. */
@@ -7,8 +7,8 @@ const assert = require("assert"), fs = require("fs"), path = require("path");
 const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const auth = read("auth.js");
 let n = 0; function ok(c, m) { assert.ok(c, m); n++; }
-ok(read("index.html").includes("Version 2.62"), "version 2.62");
-ok(read("sw.js").includes("workhours-group-v101"), "cache v97");
+ok(read("index.html").includes("Version 2.63"), "version 2.63");
+ok(read("sw.js").includes("workhours-group-v102"), "cache v97");
 ok(auth.includes("function isProgramManager(){ return !!(spaces&&spaces.owner); }"), "helper");
 ok(auth.includes("(isProgramManager()?'':'<label class=\"f\">'+t(\"inviteBranch\")+'</label>'+branchChoice())"),
    "invite form hides branch checklist for owner");

@@ -62,6 +62,6 @@ ok(sql.includes("blocked boolean"), "members rpc returns blocked");
 ok(!sql.includes("public.shifts") && !sql.includes("group_members") &&
    !sql.includes("workspace_id") && !sql.includes("group_invites"),
   "no dropped table names");
-ok(fs.readFileSync("index.html", "utf8").includes("Version 2.62"), "version");
-ok(fs.readFileSync("sw.js", "utf8").includes("workhours-group-v101"), "cache");
+ok(fs.readFileSync("index.html", "utf8").includes("Version 2.63"), "version");
+ok(fs.readFileSync("sw.js", "utf8").includes("workhours-group-v102"), "cache");
 console.log("descendant-actions", n, "ok");
