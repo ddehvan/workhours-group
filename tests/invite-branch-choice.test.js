@@ -27,7 +27,7 @@ ok(!/inviteBranch:"[^"]*[（(]/.test(auth), "no optional in any language title")
 ok(auth.includes("function readBranchChecklist(prefix)"), "read checked ids");
 ok(auth.includes("function memberBranchIds(m)"), "member branch ids");
 ok(auth.includes("branchNamesOf(memberBranchIds(i))"), "pending list shows بخش‌ها");
-ok(auth.includes('var branches=readBranchChecklist("inviteBranch");'), "selected branches read on send");
+ok(auth.includes('var branches=isProgramManager()?null:readBranchChecklist("inviteBranch");'), "selected branches read on send, owner scope null");
 ok(auth.includes("WGSupa.invite(o.id,email,role,branches,"), "branches passed to invite");
 ok(client.includes("branch_ids: ids"), "branch_ids saved on invitation");
 ok(client.includes("branch_id: ids ? ids[0] : null"), "first branch kept for compat");
@@ -40,6 +40,6 @@ ok((auth.match(/allBranches:"/g) || []).length === 14, "all-departments in 14 la
 ok((auth.match(/inviteBranch:"/g) || []).length === 14, "scope label in 14 languages");
 ok((auth.match(/branchPickOne:"/g) || []).length === 14, "pick-one in 14 languages");
 ok((auth.match(/branchScopeSetup:"/g) || []).length === 14, "setup note in 14 languages");
-ok(read("index.html").includes("Version 2.57"), "version 2.50");
-ok(read("sw.js").includes("workhours-group-v96"), "cache v89");
+ok(read("index.html").includes("Version 2.58"), "version 2.50");
+ok(read("sw.js").includes("workhours-group-v97"), "cache v89");
 console.log("invite-branch-choice.test.js: " + n + " checks passed");
