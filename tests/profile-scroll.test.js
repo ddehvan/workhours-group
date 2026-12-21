@@ -24,8 +24,8 @@ assert.ok(auth.includes('msg=t("mismatch"); msgErr=true; renderTopMessage()'), "
 assert.ok(auth.includes('msg=t("pwSame"); msgErr=true; renderTopMessage()'), "pw same to top"); n++;
 assert.ok(auth.includes('msg=t("pwChanged"); msgErr=false; renderTopMessage()'), "pw success to top"); n++;
 assert.ok((auth.match(/renderTopMessage\(\)/g) || []).length >= 10, "helper used for all results"); n++;
-assert.ok(index.includes("Version 2.31"), "version 2.31"); n++;
-assert.ok(app.includes('version:"ورژن 2.31"'), "FA ورژن 2.31"); n++;
-assert.ok(sw.includes("workhours-group-v70"), "cache v63"); n++;
+assert.ok(index.includes("Version 2.32"), "version 2.32"); n++;
+assert.ok(app.includes('version:"ورژن 2.32"'), "FA ورژن 2.32"); n++;
+assert.ok(sw.includes("workhours-group-v71"), "cache v63"); n++;
 
 console.log("profile-scroll.test.js: " + n + " checks passed");

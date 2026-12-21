@@ -1,5 +1,5 @@
 "use strict";
-/* Real Supabase data layer for Work Hours Group (fetch only, no CDN).
+/* Supabase data layer for Work Hours Group (fetch only, no CDN).
    Auth: email sign up/in/out + session. Data: profiles, organizations,
    branches, memberships/employees, records/report against supabase/setup.sql.
    Until Davoud pastes setup.sql once, tablesReady() is false and the app

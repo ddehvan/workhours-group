@@ -63,8 +63,6 @@ th{color:#0b5560}
 .headerUser span{display:block;max-width:168px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #headerUserName{font-size:12px;font-weight:700;line-height:1.25;color:#0b5560}
 #headerUserEmail{font-size:10.5px;line-height:1.25;color:#33665c}
-.realInvite{border:3px solid #0e7c86;background:linear-gradient(135deg,#ffffff,#e6f6f0)}
-.realNote{background:#d9f6e8;border:2px solid #17a34a;border-radius:12px;padding:10px 12px;font-weight:800;color:#0b5560}
 button:disabled{opacity:.55;cursor:not-allowed}
 
 textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;border-radius:12px;width:100%;margin:4px 0 10px;background:#fff;color:#12312b;font-family:inherit}

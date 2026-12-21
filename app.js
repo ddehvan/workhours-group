@@ -1,11 +1,11 @@
 "use strict";
-/* Header title/version + app language selector. Real data lives in auth.js
+/* Header title/version + app language selector. Data lives in auth.js
    (Supabase). */
 var WG_LANG_ORDER = ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"];
 var WG_HEADER = {
-  en:{title:"Work Hours Group",version:"Version 2.31"},
-  fa:{title:"ساعت کاری گروهی",version:"ورژن 2.31"},
-  tr:{title:"Grup Çalışma Saatleri",version:"Versiyon 2.31"}
+  en:{title:"Work Hours Group",version:"Version 2.32"},
+  fa:{title:"ساعت کاری گروهی",version:"ورژن 2.32"},
+  tr:{title:"Grup Çalışma Saatleri",version:"Versiyon 2.32"}
 };
 var wgLang = localStorage.getItem("wg-lang") || "en";
 if (WG_LANG_ORDER.indexOf(wgLang) < 0) wgLang = "en";
