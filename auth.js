@@ -459,6 +459,7 @@
       return t("sessionExpired");
     if (/email_not_confirmed|email not confirmed|confirm your email/.test(hay)) return t("errEmailNotConfirmed");
     if (/invalid_credentials|invalid login credentials|invalid grant/.test(hay)) return t("errInvalidCredentials");
+    if (/invitee_links|duplicate key value violates unique constraint/.test(hay)) return t("inviteeLoadRetry");
     if (/user_already_exists|email_exists|already registered|already exists|user already/.test(hay)) return t("errUserExists");
     if (/weak_password|password.*(weak|too short|at least|should be)/.test(hay)) return t("errWeakPassword");
     if (/email_address_invalid|invalid email|unable to validate email|invalid format/.test(hay)) return t("errInvalidEmail");

@@ -139,6 +139,111 @@ grant select, insert,
 update, delete
 on public.invitee_links
 to authenticated;
+alter table public.invitee_links
+alter column inviter_id
+drop not null;
+do $$
+declare r record;
+begin
+for r in
+select conname
+from pg_constraint
+where conrelid =
+'public.invitee_links'::regclass
+and contype = 'f'
+and (
+conkey @> array[
+(
+select attnum
+from pg_attribute
+where attrelid =
+'public.invitee_links'::regclass
+and attname = 'inviter_id'
+)
+]
+or conkey @> array[
+(
+select attnum
+from pg_attribute
+where attrelid =
+'public.invitee_links'::regclass
+and attname = 'invitee_id'
+)
+]
+)
+loop
+execute format(
+'alter table ' ||
+'public.invitee_links ' ||
+'drop constraint %I',
+r.conname
+);
+end loop;
+end;
+$$;
+alter table public.invitee_links
+drop constraint if exists
+invitee_links_inviter_id_fkey;
+alter table public.invitee_links
+add constraint
+invitee_links_inviter_id_fkey
+foreign key (inviter_id)
+references public.profiles(id)
+on delete set null;
+alter table public.invitee_links
+drop constraint if exists
+invitee_links_invitee_id_fkey;
+alter table public.invitee_links
+add constraint
+invitee_links_invitee_id_fkey
+foreign key (invitee_id)
+references public.profiles(id)
+on delete set null;
+drop index if exists
+public.invitee_links_email_key;
+drop index if exists
+public.invitee_links_user_key;
+delete from public.invitee_links l
+using public.invitee_links x
+where l.id <> x.id
+and l.org_id is not distinct
+from x.org_id
+and lower(l.email) = lower(x.email)
+and (
+l.inviter_id = x.inviter_id
+or (
+coalesce(l.inviter_email, '') <> ''
+and lower(l.inviter_email) =
+lower(x.inviter_email)
+)
+)
+and (
+x.updated_at > l.updated_at
+or (
+x.updated_at = l.updated_at
+and x.id > l.id
+)
+);
+create unique index if not exists
+invitee_links_parent_org_child_key
+on public.invitee_links
+(
+lower(inviter_email),
+org_id,
+lower(email)
+)
+where inviter_email <> ''
+and org_id is not null;
+create unique index if not exists
+invitee_links_inviter_org_child_key
+on public.invitee_links
+(
+inviter_id,
+org_id,
+lower(email)
+)
+where inviter_id is not null
+and org_id is not null;
 create or replace function
 public.sync_invitee_link_org(
 p_inviter uuid,
@@ -216,19 +321,29 @@ end if;
 select l.id into v_id
 from public.invitee_links l
 where lower(l.email) = v_email
-and l.org_id is not distinct
+and (
+l.org_id is not distinct
 from p_org_id
+or l.org_id is null
+)
 and (
 l.inviter_id = p_inviter
 or (
-l.inviter_id is null
-and coalesce(v_parent, '') <> ''
-and lower(l.inviter_email) = v_parent
+coalesce(v_parent, '') <> ''
+and lower(l.inviter_email) =
+v_parent
 )
 )
-order by l.updated_at desc
+order by
+case
+when l.org_id is not distinct
+from p_org_id then 0
+else 1
+end,
+l.updated_at desc
 limit 1;
 if v_id is null then
+begin
 insert into public.invitee_links (
 inviter_id,
 inviter_email,
@@ -252,8 +367,37 @@ coalesce(p_org, ''),
 p_org_id,
 coalesce(p_status, 'pending'),
 p_invitation
-);
-else
+)
+returning id into v_id;
+exception
+when unique_violation then
+select l.id into v_id
+from public.invitee_links l
+where lower(l.email) = v_email
+and (
+l.org_id is not distinct
+from p_org_id
+or l.org_id is null
+)
+and (
+l.inviter_id = p_inviter
+or (
+coalesce(v_parent, '') <> ''
+and lower(l.inviter_email) =
+v_parent
+)
+)
+order by
+case
+when l.org_id is not distinct
+from p_org_id then 0
+else 1
+end,
+l.updated_at desc
+limit 1;
+end;
+end if;
+if v_id is not null then
 update public.invitee_links
 set
 inviter_id = p_inviter,
@@ -262,8 +406,12 @@ when coalesce(v_parent, '') <> ''
 then v_parent
 else inviter_email
 end,
-invitee_id =
-coalesce(v_user, invitee_id),
+invitee_id = case
+when p_status = 'pending'
+then v_user
+else coalesce(v_user, invitee_id)
+end,
+email = v_email,
 invitee_name = case
 when coalesce(p_name, '') <> ''
 then p_name
@@ -275,9 +423,17 @@ when coalesce(p_org, '') <> ''
 then p_org
 else org_name
 end,
+org_id = p_org_id,
 status = case
+when p_status = 'pending'
+and not exists (
+select 1
+from public.memberships m
+where m.user_id = v_user
+and m.org_id = p_org_id
+)
+then 'pending'
 when p_status = 'accepted'
-or status = 'accepted'
 then 'accepted'
 else coalesce(p_status, status)
 end,
@@ -285,6 +441,22 @@ invitation_id =
 coalesce(p_invitation, invitation_id),
 updated_at = now()
 where id = v_id;
+delete from public.invitee_links l
+where l.id <> v_id
+and lower(l.email) = v_email
+and (
+l.inviter_id = p_inviter
+or (
+coalesce(v_parent, '') <> ''
+and lower(l.inviter_email) =
+v_parent
+)
+)
+and (
+l.org_id is not distinct
+from p_org_id
+or l.org_id is null
+);
 end if;
 end;
 $$;
@@ -330,10 +502,22 @@ and lower(l.inviter_email) = v_email
 and exists (
 select 1
 from public.invitee_links x
-where x.inviter_id = auth.uid()
+where x.id <> l.id
+and (
+x.inviter_id = auth.uid()
+or lower(x.inviter_email) = v_email
+)
 and x.org_id is not distinct
 from l.org_id
 and lower(x.email) = lower(l.email)
+and (
+x.inviter_id = auth.uid()
+or x.updated_at > l.updated_at
+or (
+x.updated_at = l.updated_at
+and x.id > l.id
+)
+)
 );
 update public.invitee_links l
 set inviter_id = auth.uid(),
@@ -411,6 +595,43 @@ from auth.users
 where id = new.invited_by;
 new.invited_by_email :=
 coalesce(new.invited_by_email, '');
+end if;
+if new.status = 'draft' then
+return new;
+end if;
+if new.status = 'pending'
+and new.invited_by is not null
+and not exists (
+select 1
+from public.memberships m
+join auth.users u
+on u.id = m.user_id
+where m.org_id = new.org_id
+and lower(u.email) =
+lower(new.email::text)
+) then
+update public.invitations i
+set status = 'cancelled'
+where i.id <> new.id
+and i.invited_by = new.invited_by
+and i.org_id = new.org_id
+and lower(i.email::text) =
+lower(new.email::text)
+and i.status in (
+'draft', 'pending'
+);
+delete from public.invitations i
+where i.id <> new.id
+and i.invited_by = new.invited_by
+and i.org_id = new.org_id
+and lower(i.email::text) =
+lower(new.email::text)
+and i.status in (
+'draft',
+'cancelled',
+'expired',
+'accepted'
+);
 end if;
 perform public.sync_invitee_link_org(
 new.invited_by,
@@ -914,6 +1135,77 @@ end;
 $$;
 grant execute on function
 public.ensure_my_invitee_link(uuid)
+to authenticated;
+
+create or replace function
+public.delete_my_invitee_link(
+p_link uuid
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+l public.invitee_links%rowtype;
+begin
+select * into l
+from public.invitee_links
+where id = p_link
+and inviter_id = auth.uid();
+if not found then
+raise exception 'Not found';
+end if;
+if l.invitee_id = auth.uid() then
+raise exception 'Not allowed';
+end if;
+if exists (
+select 1
+from public.profiles p
+where p.id = l.invitee_id
+and p.platform_owner
+) then
+raise exception 'Not allowed';
+end if;
+update public.invitations i
+set status = 'cancelled'
+where i.invited_by = auth.uid()
+and lower(i.email::text) =
+lower(l.email)
+and i.status in (
+'draft', 'pending'
+);
+delete from public.invitations i
+where i.invited_by = auth.uid()
+and lower(i.email::text) =
+lower(l.email);
+delete from public.invitee_links x
+where x.inviter_id = auth.uid()
+and (
+x.id = l.id
+or (
+l.invitee_id is not null
+and x.invitee_id = l.invitee_id
+)
+or lower(x.email) = lower(l.email)
+);
+if l.invitee_id is not null then
+update public.invitations i
+set status = 'cancelled'
+where lower(i.email::text) =
+lower(l.email)
+and i.status in (
+'draft', 'pending'
+);
+delete from auth.users
+where id = l.invitee_id;
+delete from public.profiles
+where id = l.invitee_id;
+end if;
+end;
+$$;
+grant execute on function
+public.delete_my_invitee_link(uuid)
 to authenticated;
 
 commit;
