@@ -440,6 +440,27 @@
      it to whoever loads first would keep the leak). Language is
      handled the same way in app.js. */
   var selectedOrgId = "", selectedSpace = "", orgTab = "invites";
+  /* ورژن 2.68: فضای شخصی موقتا حذف شد (Davoud Dec 21: «فضای
+     شخصی را موقتا حذف کن»). UI/selection/recording are hidden and
+     organizations only are used; the personal data model/code stays
+     intact behind this flag so restoring it later is one change. */
+  var PERSONAL_SPACE_ENABLED = false;
+  function normalizeSelectedSpace(orgs){
+    orgs=orgs||((spaces&&spaces.orgs)||[]);
+    if(!orgs.some(function(o){return o.id===selectedOrgId;}))
+      selectedOrgId=orgs.length?orgs[0].id:"";
+    if(!PERSONAL_SPACE_ENABLED){
+      selectedSpace=selectedOrgId||"";
+      if(selectedSpace) savePref("selected-space",selectedSpace);
+      else removePref("selected-space");
+      if(selectedOrgId) savePref("selected-org",selectedOrgId);
+      else removePref("selected-org");
+    } else if(selectedSpace!=="personal"&&selectedOrgId){
+      selectedSpace=selectedOrgId;
+    } else if(!orgs.length){
+      selectedSpace="personal";
+    }
+  }
   var pinnedOrgIds = [], recentOrgIds = [], prefsUserId = null;
   function storedIds(key){ try { var v=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(v)?v:[]; } catch(e){ return []; } }
   function prefKey(name){ var u=WGSupa.user(); return (u && u.id) ? "wg-" + name + ":" + u.id : null; }
@@ -472,6 +493,7 @@
     if(uid){
       try { selectedOrgId=localStorage.getItem(prefKey("selected-org"))||"";
         selectedSpace=localStorage.getItem(prefKey("selected-space"))||"";
+        if(!PERSONAL_SPACE_ENABLED&&selectedSpace==="personal") selectedSpace="";
         orgTab=localStorage.getItem(prefKey("org-tab"))||"invites"; } catch(e) {}
       if(["invites","branches","orgs","settings","backup","user"].indexOf(orgTab)<0) orgTab="invites";
       pinnedOrgIds=storedIds(prefKey("pinned-orgs"));
@@ -525,7 +547,7 @@
   }
   function orgItemHtml(o) {
     var pinned = pinnedOrgIds.indexOf(o.id) >= 0;
-    var sel = selectedSpace !== "personal" && o.id === selectedOrgId;
+    var sel = o.id === selectedOrgId && (PERSONAL_SPACE_ENABLED ? selectedSpace !== "personal" : true);
     return '<div class="orgItem' + (sel ? ' isSelected' : '') + '" role="option" aria-selected="' + sel + '">' +
       '<button class="orgItemMain" type="button" data-select-org="' + esc(o.id) + '">' +
       '<span class="orgItemText"><strong>' + esc(o.name) + '</strong>' +
@@ -553,12 +575,14 @@
   }
   function currentSpaceLabel() {
     var o = selectedOrg();
-    if (selectedSpace === "personal" || !o) return t("personal");
+    if (!o) return t("organizations");
+    if (PERSONAL_SPACE_ENABLED && selectedSpace === "personal") return t("personal");
     return o.name;
   }
   function currentSpaceMeta() {
     var o = selectedOrg();
-    if (selectedSpace === "personal" || !o) return t("personal");
+    if (!o) return t("noOrgsUser");
+    if (PERSONAL_SPACE_ENABLED && selectedSpace === "personal") return t("personal");
     return (o.blocked ? t("blockedOrg") + " · " : "") + (pinnedOrgIds.indexOf(o.id) >= 0 ? "★ " + t("pinned") + " · " : "") + (o.currency || "CAD") + " · " + myRoleLabel(o);
   }
   function personalMatchesSearch() {
@@ -577,7 +601,7 @@
      organizations, star pin, selected check, close button and
      smooth touch scroll. No stuck dropdown overlay. */
   function orgPickerHtml(orgs) {
-    var personalSel = selectedSpace === "personal" || !orgs.length;
+    var personalSel = PERSONAL_SPACE_ENABLED && (selectedSpace === "personal" || !orgs.length);
     var sheet = !orgPickerOpen ? "" :
       '<div class="orgSheetBackdrop" id="orgPickerPanel" role="dialog" aria-modal="true" aria-label="' + esc(t("chooseSpace")) + '">' +
       '<div class="orgSheet" role="listbox" aria-label="' + esc(t("chooseSpace")) + '">' +
@@ -590,11 +614,12 @@
       '" title="' + esc(t("clearSearch")) + '"' + (orgSearch ? "" : " hidden") + '>×</button></div>' +
       '<p class="small orgCount" id="orgCount"></p>' +
       '<div class="orgSheetList">' +
+      (PERSONAL_SPACE_ENABLED ?
       '<div class="orgItem personalItem' + (personalSel ? ' isSelected' : '') + '" id="personalSpaceItem" role="option" aria-selected="' + personalSel + '"' + (personalMatchesSearch() ? '' : ' hidden') + '>' +
       '<button class="orgItemMain" type="button" data-select-personal="1">' +
       '<span class="orgItemText"><strong>' + t("personal") + '</strong>' +
       '<span class="orgItemMeta">' + t("personal") + '</span></span>' +
-      '<span class="orgCheck" aria-hidden="true">' + (personalSel ? '✓' : '') + '</span></button></div>' +
+      '<span class="orgCheck" aria-hidden="true">' + (personalSel ? '✓' : '') + '</span></button></div>' : '') +
       '<div class="orgItems" id="orgRows">' + orgItemsHtml() + '</div>' +
       '</div></div></div>';
     return '<div class="orgPicker" id="orgPicker">' +
@@ -607,9 +632,7 @@
   function spacesHtml() {
     if (!spaces) return '<p class="small">' + t("checking") + "</p>";
     var orgs = spaces.orgs || [];
-    if (!orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = orgs.length ? orgs[0].id : "";
-    if (selectedSpace !== "personal" && selectedOrgId) selectedSpace = selectedOrgId;
-    if (!orgs.length) selectedSpace = "personal";
+    normalizeSelectedSpace(orgs);
     var empty = orgs.length ? "" : (spaces.owner
       ? '<p class="small">' + t("noOrgs") + "</p>"
       : '<div class="msg ok" role="status">' + esc(t("noOrgNotice").replace("{email}", (WGSupa.user()||{}).email || "")) + "</div>");
@@ -621,7 +644,7 @@
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
-  function activeOrg(){ return selectedSpace==="personal" ? null : selectedOrg(); }
+  function activeOrg(){ return (PERSONAL_SPACE_ENABLED&&selectedSpace==="personal") ? null : selectedOrg(); }
   function isOrgBlocked(o){ return !!(o && o.blocked); }
   function canManageOrg(){ var o=activeOrg(); return !!(spaces && o && (spaces.owner || (!isOrgBlocked(o) && o.myRole==="manager"))); }
   /* ورژن 2.39: مدیر فروش هم امکان دعوت دارد (Davoud Dec 20:
@@ -1127,12 +1150,13 @@
      تنها اضافه: انتخاب فضا/بخش مقصد. */
   function backupDestOptions(){
     var orgs=(spaces&&spaces.orgs)||[];
-    return [{value:"personal",label:t("personal")}].concat(
-      orgs.map(function(o){return {value:o.id,label:o.name};}));
+    var orgOpts=orgs.map(function(o){return {value:o.id,label:o.name};});
+    return PERSONAL_SPACE_ENABLED ?
+      [{value:"personal",label:t("personal")}].concat(orgOpts) : orgOpts;
   }
   function backupDestLabel(){
     var o=backupDestOptions().find(function(x){return x.value===backupState.dest;});
-    var label=o?o.label:t("personal");
+    var label=o?o.label:(PERSONAL_SPACE_ENABLED?t("personal"):t("organizations"));
     if(backupState.dest!=="personal"&&!isProgramManager()&&backupState.branch){
       var b=(backupState.branches[backupState.dest]||[]).find(function(x){return x.id===backupState.branch;});
       if(b) label+=" · "+branchLabel(b);
@@ -1156,7 +1180,7 @@
     if(typeof WGRestore==="undefined") return "";
     var opts=backupDestOptions();
     if(!opts.some(function(o){return o.value===backupState.dest;}))
-      backupState.dest=(selectedSpace==="personal"||!selectedOrgId)?"personal":selectedOrgId;
+      backupState.dest=selectedOrgId||(PERSONAL_SPACE_ENABLED?"personal":"");
     if(isProgramManager()) backupState.branch="";
     var branches=backupState.dest==="personal"||isProgramManager()?[]:(backupState.branches[backupState.dest]||[]);
     var preview="";
@@ -1179,8 +1203,8 @@
         '<select id="backupBranch"><option value="">'+t("allBranchesRestore")+'</option>'+
         branches.map(function(b){return '<option value="'+esc(b.id)+'"'+
           (b.id===backupState.branch?" selected":"")+'>'+esc(branchLabel(b))+'</option>';}).join("")+'</select>':"")+
-      '<button type="button" class="btn" id="backupBtn"'+(backupState.busy?" disabled":"")+'>'+t("backupBtn")+'</button>'+
-      '<button type="button" class="btn alt" id="importBtn"'+(backupState.busy?" disabled":"")+'>'+t("importBtn")+'</button>'+
+      '<button type="button" class="btn" id="backupBtn"'+((backupState.busy||!backupState.dest)?" disabled":"")+'>'+t("backupBtn")+'</button>'+
+      '<button type="button" class="btn alt" id="importBtn"'+((backupState.busy||!backupState.dest)?" disabled":"")+'>'+t("importBtn")+'</button>'+
       '<label class="checkRow"><input type="checkbox" id="emailBackupTick"'+
         (backupState.emailTick?" checked":"")+'><span id="lblEmailBackup">'+t("emailBackupTick")+'</span></label>'+
       '<div id="emailBackupBox"'+(backupState.emailTick?"":' style="display:none"')+'>'+
@@ -1237,6 +1261,7 @@
       WGRestore.dateStr(now)+" "+now.toTimeString().slice(0,5)); }catch(e){}
   }
   function takeBackup(byEmail){
+    if(!backupState.dest){ backupStatus(t("noOrgsUser"),true); return; }
     if(byEmail){
       var em=(document.getElementById("backupEmail")||{}).value||"";
       backupState.email=em.trim();
@@ -1254,6 +1279,7 @@
     }).catch(function(e){ backupState.busy=false; backupStatus(friendly(e),true); });
   }
   function restoreBackup(){
+    if(!backupState.dest){ backupStatus(t("noOrgsUser"),true); return; }
     var rows=backupRows();
     if(!rows.length){ backupStatus(t("restoreEmpty"),true); return; }
     var orgId=backupState.dest==="personal"?null:backupState.dest;
@@ -1548,7 +1574,9 @@
     done(); return Promise.resolve(values);
   }
   function loadPersonalPhotoCount(){
-    var o=activeOrg(), key=(o?o.id:"personal")+":"+(WGSupa.user()||{}).id;
+    var o=activeOrg();
+    if(!o&&!PERSONAL_SPACE_ENABLED){ personalPhotoCount=0; return; }
+    var key=(o?o.id:"personal")+":"+(WGSupa.user()||{}).id;
     if(personalPhotoKey===key) return;
     personalPhotoKey=key; personalPhotoCount=null;
     WGSupa.myPhotoRecords(o?o.id:null).then(function(rows){
@@ -1643,6 +1671,8 @@
     if(orgTab==="orgs") return organizationsHtml();
     if(orgTab==="settings"){
       if(spaces&&spaces.owner) return ownerSettingsHtml();
+      if(!o&&!PERSONAL_SPACE_ENABLED)
+        return '<section class="card"><h2>'+t("settings")+'</h2><p class="small">'+t("noOrgsUser")+'</p></section>';
       var personal=personalSettingsHtml();
       if(!o||!canManageOrg()) return personal;
       return personal+inviteRolesHtml(o)+
@@ -2166,6 +2196,7 @@
       if(ev.key==="Escape" && orgPickerOpen){ orgPickerOpen=false; render(); }
     };
     Array.prototype.forEach.call(document.querySelectorAll("[data-select-personal]"),function(btn){btn.onclick=function(){
+      if(!PERSONAL_SPACE_ENABLED) return;
       selectedSpace="personal"; orgPickerOpen=false; orgSearch="";
       savePref("selected-space","personal");
       editingBranch=null; render();
@@ -2505,8 +2536,8 @@
     spaces.orgs=spaces.orgs.filter(function(x){return x.id!==o.id;});
     editingOrgId="";
     if(selectedOrgId===o.id){ selectedOrgId=spaces.orgs.length?spaces.orgs[0].id:"";
-      selectedSpace=selectedOrgId||"personal";
-      savePref("selected-space",selectedSpace);
+      selectedSpace=selectedOrgId||(PERSONAL_SPACE_ENABLED?"personal":"");
+      if(selectedSpace) savePref("selected-space",selectedSpace); else removePref("selected-space");
       if(selectedOrgId)savePref("selected-org",selectedOrgId);else removePref("selected-org"); }
     render();
     WGSupa.deleteOrganization(o.id).then(function(){
@@ -2599,9 +2630,7 @@
         });
       }).then(function () {
         var mine=spaces.orgs;
-        if (!mine.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = mine.length ? mine[0].id : "";
-        if (selectedSpace !== "personal" && selectedOrgId) selectedSpace = selectedOrgId;
-        if (!spaces.orgs.length) selectedSpace = "personal";
+        normalizeSelectedSpace(mine);
         if (selectedOrgId) { recentOrgIds=WGOrgSearch.touchRecent(recentOrgIds,selectedOrgId,8); saveOrgPrefs(); }
         return loadOrgData().then(render);
       })
