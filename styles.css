@@ -170,3 +170,5 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 .choiceItemText span{font-size:13px;font-weight:700;color:#33665c;overflow-wrap:anywhere}
 .hybridChoiceItem .orgCheck{width:32px}
 @media(max-width:560px){.choiceSheet{max-height:88dvh}.hybridChoiceBtn{min-height:56px}.hybridChoiceBtn .orgPickerText strong{font-size:17px}}
+
+.fieldInvalid{border-color:#d93636!important;outline:3px solid rgba(217,54,54,.25)}

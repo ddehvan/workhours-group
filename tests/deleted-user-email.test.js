@@ -24,6 +24,6 @@ ok(read("supabase/member-permissions.sql").includes("join auth.users u on u.id =
 ok(read("supabase/existing-user-invite.sql").includes("join auth.users u on u.id = e.user_id"),"existing-user copy fixed");
 ok(read("supabase/setup.sql").includes("ورژن 2.56: a deleted user"),"setup.sql carries fix");
 ok(read("supabase/schema.sql").includes("ورژن 2.56: a deleted user"),"schema.sql carries fix");
-ok(read("index.html").includes("Version 2.85"),"version");
-ok(read("sw.js").includes("workhours-group-v124"),"cache");
+ok(read("index.html").includes("Version 2.86"),"version");
+ok(read("sw.js").includes("workhours-group-v125"),"cache");
 console.log("deleted-user-email tests passed:",n);

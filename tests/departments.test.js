@@ -48,7 +48,7 @@ has('if(b.kind==="branch") return t("branch"); if(b.kind==="storage") return t("
 has('{value:"custom",label:t("otherType")}', "other-type option");
 has('id="branchCustomKind"', "custom type name input");
 has('otherType:"نوع دیگر", customType:"نام نوع دلخواه"', "FA custom type strings");
-has('if(!kind){msgSeq++;msg=t("customTypeRequired");msgErr=true;render();return;} kind=kind.slice(0,60);',
+has('if(!kind){fieldError("branchCustomKind",t("customTypeRequired"));return;} kind=kind.slice(0,60);',
   "custom type name required and stored as kind");
 has('branches_kind_check|check constraint', "pre-migration save explains SQL step");
 

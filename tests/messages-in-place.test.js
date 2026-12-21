@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.85: Davoud liked the email-sent message under its
+/* ورژن 2.86: Davoud liked the email-sent message under its
    invitation («چه خوب که پیغام زیرش نمایش داده شد») and said
    «همه پیغام ها باید اینجوری باشد»; messages previously showed at
    the top of the page. Every success/error/info message now sits
@@ -27,7 +27,7 @@ ok(auth.includes("lastActionAnchor"),"action anchor kept");
 ok(auth.includes("lastActionSection"),"section anchor kept");
 ok(auth.includes('target.closest(".branchRow,.spaceRow,.orgItem")'),"under the row, like email-sent");
 ok(auth.includes("row.parentNode.insertBefore(el,row.nextSibling)"),"inserted under row");
-ok(auth.includes("target.parentNode.insertBefore(el,target.nextSibling)"),"inserted under action");
+ok(auth.includes("anchor.parentNode.insertBefore(el,anchor.nextSibling)"),"inserted under action");
 ok(auth.includes("msgFallbackSection()"),"section fallback when row is gone");
 for(const id of ["inviteFormSection","myInviteesCard","organizationsCard","branchesCard","settingsCard","backupCard","userCard","authForm"])
   ok(auth.includes('"'+id+'"'),"fallback/section "+id);
@@ -37,7 +37,7 @@ ok(auth.includes("r.top<70||r.bottom>vh-90"),"scroll only when off-screen");
 /* Every message assignment still bumps msgSeq (fresh-message scroll). */
 const assigns=[...auth.matchAll(/(?<![\w$.])msg\s*=(?!=)/g)]
   .filter(m=>!auth.slice(Math.max(0,m.index-20),m.index).includes('var status = "", ')&&!auth.slice(m.index,m.index+9).startsWith('msg=""'));
-ok(assigns.length>=80,"many message sites covered: "+assigns.length);
+ok(assigns.length>=70,"many message sites covered: "+assigns.length);
 assigns.forEach(m=>ok(auth.slice(m.index-9,m.index)==="msgSeq++;",
   "assignment at "+m.index+" bumps msgSeq"));
 
@@ -64,7 +64,7 @@ ok(css.includes(".backupStatus.err{display:block;background:#ffe3e3;border:2px s
 ok(auth.includes('class="pwMismatch msg err"'),"password mismatch red in place");
 ok(!auth.includes('role="alert"'),"no alert role boxes");
 
-ok(read("index.html").includes("Version 2.85"),"version");
-ok(read("app.js").includes('version:"ورژن 2.85"'),"FA ورژن");
-ok(read("sw.js").includes("workhours-group-v124"),"cache");
+ok(read("index.html").includes("Version 2.86"),"version");
+ok(read("app.js").includes('version:"ورژن 2.86"'),"FA ورژن");
+ok(read("sw.js").includes("workhours-group-v125"),"cache");
 console.log("messages-in-place tests passed:",n);
