@@ -15,12 +15,12 @@ const handler = auth.slice(auth.indexOf("[data-invite-member]"), auth.indexOf("[
 ok(handler.includes("d.name=memberName(m)"), "fills name");
 ok(handler.includes("d.email=memberEmail(m)"), "fills email");
 ok(handler.includes("d.role=m.role"), "fills role");
-ok(handler.includes("d.branch="), "fills branch scope");
+ok(handler.includes("d.branches="), "fills branch scope");
 ok(handler.includes('orgTab="invites"'), "opens invites tab");
 ok(handler.includes('getElementById("inviteFormSection")'), "scrolls to form");
 ok(!handler.includes("sendInvite()") && !handler.includes("sendInvitationEmail"),
    "does not auto-send, waits for ارسال");
 ok(auth.includes('id="inviteFormSection"'), "form section anchor");
-ok(read("index.html").includes("Version 2.49"), "version 2.45");
-ok(read("sw.js").includes("workhours-group-v88"), "cache v69");
+ok(read("index.html").includes("Version 2.50"), "version 2.45");
+ok(read("sw.js").includes("workhours-group-v89"), "cache v69");
 console.log("invite-member-button tests passed:", n);

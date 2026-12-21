@@ -76,8 +76,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.49"), "version 2.45");
-ok(sw.includes("workhours-group-v88"), "cache v79");
+ok(index.includes("Version 2.50"), "version 2.45");
+ok(sw.includes("workhours-group-v89"), "cache v79");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
@@ -132,7 +132,7 @@ has('memberEmail:"ایمیل"', "FA email label");
 ok((auth.match(/memberEmail:"/g)||[]).length===14, "memberEmail in 14 languages");
 has('errInvalidEmail', "email validated");
 has('choiceHtml("memberEditRole"', "edit role");
-has('choiceHtml("memberEditBranch"', "edit branch scope");
+has('branchChecklistHtml("memberEditBranch"', "edit branch scope checklist");
 has('WGSupa.updateMyInviteeLink(m.id,f', "save via link RPC");
 has('if(m.email) return m.email;', "email from invitee link");
 ok(client.includes('updateMyInvitee: function'), "client updateMyInvitee");

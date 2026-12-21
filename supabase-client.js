@@ -461,7 +461,10 @@ var WGSupa = (function () {
     /* ورژن 2.41: ancestor/org-manager/program-manager actions on
        descendants (Maryam invited by Elina). Server RPCs in
        supabase/descendant-actions.sql enforce permission. */
-    updateDescendantMember: function (membershipId, profile, role, branchId, branchSet, permInvite) {
+    /* ورژن 2.50: محدوده بخش چندانتخابی است؛ branchIds آرایه است
+       (null یعنی همه بخش‌ها) و set_member_branches آن را ذخیره
+       می‌کند. RPC قدیمی فقط برای نام/ایمیل/نقش صدا زده می‌شود. */
+    updateDescendantMember: function (membershipId, profile, role, branchIds, branchSet, permInvite) {
       var f = profile || {};
       return req("POST", "/rest/v1/rpc/update_descendant_member", {
         p_membership: membershipId,
@@ -469,8 +472,14 @@ var WGSupa = (function () {
         p_last_name: String(f.last_name || "").trim(),
         p_email: String(f.email || "").trim().toLowerCase(),
         p_role: role || "employee",
-        p_branch: branchId || null,
-        p_branch_set: !!branchSet
+        p_branch: branchIds && branchIds.length ? branchIds[0] : null,
+        p_branch_set: false
+      }).then(function (r) {
+        if (!branchSet) return r;
+        return req("POST", "/rest/v1/rpc/set_member_branches", {
+          p_membership: membershipId, p_link: null,
+          p_branches: branchIds && branchIds.length ? branchIds : null
+        }).then(function () { return r; });
       }).then(function (r) {
         return req("POST", "/rest/v1/rpc/set_member_can_invite", {
           p_membership: membershipId, p_link: null,
@@ -511,7 +520,7 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/claim_my_invitee",
         { p_email: String(email || "").trim().toLowerCase() });
     },
-    updateMyInviteeLink: function (linkId, profile, role, branchId, branchSet, permInvite) {
+    updateMyInviteeLink: function (linkId, profile, role, branchIds, branchSet, permInvite) {
       var f = profile || {};
       return req("POST", "/rest/v1/rpc/update_my_invitee_link", {
         p_link: linkId,
@@ -519,8 +528,14 @@ var WGSupa = (function () {
         p_last_name: String(f.last_name || "").trim(),
         p_email: String(f.email || "").trim().toLowerCase(),
         p_role: role || "employee",
-        p_branch: branchId || null,
-        p_branch_set: !!branchSet
+        p_branch: branchIds && branchIds.length ? branchIds[0] : null,
+        p_branch_set: false
+      }).then(function (r) {
+        if (!branchSet) return r;
+        return req("POST", "/rest/v1/rpc/set_member_branches", {
+          p_membership: null, p_link: linkId,
+          p_branches: branchIds && branchIds.length ? branchIds : null
+        }).then(function () { return r; });
       }).then(function (r) {
         return req("POST", "/rest/v1/rpc/set_member_can_invite", {
           p_membership: null, p_link: linkId,
@@ -568,7 +583,7 @@ var WGSupa = (function () {
             first_name: "", last_name: "", display_name: "",
             invitee_name: "", role: i.role, status: i.status,
             blocked: false, org_names: "", last_org_name: "",
-            membership_id: null, membership_org_id: i.org_id || null, branch_id: i.branch_id || null, perms: i.perms || null,
+            membership_id: null, membership_org_id: i.org_id || null, branch_id: i.branch_id || null, branch_ids: i.branch_ids || null, perms: i.perms || null,
             pending_count: 0, _orgs: {}
           });
           r.role = i.role || r.role;
@@ -588,7 +603,7 @@ var WGSupa = (function () {
             first_name: "", last_name: "", display_name: "",
             invitee_name: "", role: m.role, status: "accepted",
             blocked: false, org_names: "", last_org_name: "",
-            membership_id: m.id, membership_org_id: m.org_id || null, branch_id: null, perms: m.perms || null,
+            membership_id: m.id, membership_org_id: m.org_id || null, branch_id: null, branch_ids: null, perms: m.perms || null,
             pending_count: 0, _orgs: {}
           });
           r.user_id = m.user_id;
@@ -600,8 +615,8 @@ var WGSupa = (function () {
           r.blocked = !!p.blocked || m.status === "blocked";
           r.membership_id = r.membership_id || m.id;
           r.membership_org_id = r.membership_org_id || m.org_id;
-          var mb = (m.membership_branches || [])[0];
-          if (mb) r.branch_id = mb.branch_id;
+          var mbs = (m.membership_branches || []).map(function (x) { return x.branch_id; }).filter(Boolean);
+          if (mbs.length) { r.branch_id = mbs[0]; r.branch_ids = mbs; }
           var org = m.organizations && m.organizations.name;
           if (org) { r._orgs[org] = 1; r.last_org_name = org; }
         });
@@ -632,16 +647,19 @@ var WGSupa = (function () {
     /* ورژن 2.45: per-person invite-permission exception travels on
        the invitation (perms.can_invite) and lands on the membership
        at accept; "" = organization settings default for the role. */
-    invite: function (orgId, email, role, branchId, permInvite) {
+    invite: function (orgId, email, role, branchIds, permInvite) {
+      var ids = branchIds && branchIds.length ? branchIds : null;
       var row = { org_id: orgId, email: email, role: role || "employee",
-        branch_id: branchId || null, invited_by: api.user() && api.user().id };
+        branch_id: ids ? ids[0] : null, branch_ids: ids,
+        invited_by: api.user() && api.user().id };
       if (permInvite === "true" || permInvite === "false")
         row.perms = { can_invite: permInvite === "true" };
       return req("POST", "/rest/v1/invitations", row,
         true, { "Prefer": "return=representation" })
         .catch(function (e) {
-          if (row.perms && /perms|column|schema cache/i.test(e.message || "")) {
-            delete row.perms;
+          /* Before branch-scope.sql only the first بخش is kept. */
+          if (/branch_ids|perms|column|schema cache/i.test(e.message || "")) {
+            delete row.branch_ids; delete row.perms;
             return req("POST", "/rest/v1/invitations", row,
               true, { "Prefer": "return=representation" });
           }
