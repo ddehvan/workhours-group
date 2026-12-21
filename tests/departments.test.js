@@ -20,7 +20,7 @@ has('function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spac
   "only org manager manages departments, owner excluded");
 has('function canSeeBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }',
   "program manager cannot see departments even as deputy");
-has('.concat(canSeeBranches()?[["branches",t("branches")]]:[])',
+has('if(canSeeBranches()) tabs.push(["branches",t("branches")]);',
   "departments tab only when visible");
 has('if(!tabs.some(function(tab){return tab[0]===orgTab;})) orgTab=tabs[0][0];',
   "stored branches tab falls back for program manager");

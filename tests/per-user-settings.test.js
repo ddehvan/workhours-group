@@ -1,8 +1,7 @@
 "use strict";
-/* ورژن 2.51: همه تنظیمات مختص کاربر است و جدا ذخیره می‌شود.
+/* ورژن 2.52: همه تنظیمات مختص کاربر است و جدا ذخیره می‌شود.
    User 2 changing his settings must not change user 1's;
-   permissions/settings are not shown to everyone; مدیر فروش
-   has no تنظیمات at all. */
+   permissions/settings are not shown to everyone; ورژن 2.52: همه تنظیمات و پشتیبان دارند. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js"),client=read("supabase-client.js"),
@@ -20,14 +19,14 @@ ok(client.includes("on_conflict=user_id,org_id"),"upsert my row");
 ok(client.includes("{ user_id: u.id, org_id: orgId, settings: settings || {} }"),"save as me");
 
 /* Saves never touch the shared organization row. */
-ok(auth.includes("saveMySettings(o,{inviteRoles:roles})"),"invite roles personal");
+ok(auth.includes("setEffectiveInviteRoles(o.id,roles)"),"invite roles governing copy");
 ok(auth.includes("saveMySettings(o,{inviteTemplates:templates,inviteTemplateLang:d.lang})"),"template personal");
 ok(!auth.includes("updateOrganization(o.id,{payroll_rules"),"no shared settings write");
 ok(sql.includes("create policy orgs_owner_update"),"org row owner only");
 ok(sql.includes("drop policy if exists orgs_manager_update"),"manager cannot edit shared row");
 
 /* Settings UI shows my own copy; policy is the manager's copy. */
-ok(auth.includes("var roles=ownInviteRolesOf(o);"),"settings = own copy");
+ok(auth.includes("var roles=inviteRolesOf(o);"),"settings = governing copy");
 ok(auth.includes("function inviteRolesOf(o)"),"effective roles");
 ok(auth.includes("o.effectiveInviteRoles"),"effective loaded");
 ok(sql.includes("m.role = 'manager' and m.active"),"manager copy governs members");
@@ -39,11 +38,12 @@ ok(sql.includes("where p.platform_owner"),"seed program manager copy");
 ok(sql.includes("where m.role = 'manager' and m.active"),"seed manager copy");
 ok(sql.includes("on conflict (user_id, org_id) do nothing"),"seed idempotent");
 
-/* مدیر فروش اصلا تنظیمات ندارد: settings tab only manager/owner,
-   and no settings button/note in his invite form. */
-ok(auth.includes('if(canManageOrg()) return [["invites",t("invites")]]'),"settings tab gated");
+/* ورژن 2.52: همه تنظیمات و پشتیبان دارند; content personalized,
+   org permissions only manager/owner, no template note for sales. */
 const tabs=auth.slice(auth.indexOf("function bottomTabs()"),auth.indexOf("var NAV_ICONS"));
-ok((tabs.match(/\["settings",t\("settings"\)\]/g)||[]).length===1,"settings in one branch only");
+ok(tabs.includes('var settings=["settings",t("settings")]'),"settings tab for all");
+ok(tabs.includes('tabs.push(settings,backup,["user",t("userTab")])'),"settings+backup every role");
+ok(auth.includes('if(!o||!canManageOrg()) return personal;'),"sales personal only");
 ok(auth.includes("(manage?'<p class=\"small\">'+t(\"templateInSettings\")"),"no settings note for sales");
 ok(auth.includes('id="openTemplateSettings"'),"settings button still for manager/owner");
 
@@ -52,6 +52,6 @@ ok(auth.includes("inviteDraft={orgId:\"\",name:\"\""),"draft reset on user chang
 ok(auth.includes("backupState={dest:\"\""),"backup form reset");
 ok(auth.includes("memberFilters={invitees:"),"filters reset");
 
-ok(read("index.html").includes("Version 2.51"),"version");
-ok(read("sw.js").includes("workhours-group-v90"),"cache");
+ok(read("index.html").includes("Version 2.52"),"version");
+ok(read("sw.js").includes("workhours-group-v91"),"cache");
 console.log("per-user-settings tests passed:",n);

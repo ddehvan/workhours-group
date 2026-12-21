@@ -334,9 +334,9 @@
     uk:{branchPickOne:"Позначте хоча б один відділ.",branchScopeSetup:"Збереження кількох відділів потребує разового оновлення бази даних із supabase/branch-scope.sql. Виконайте цей файл один раз у Supabase SQL Editor і збережіть знову."}
   };
   var SETTINGS_STR={
-    en:{settingsSetup:"Saving your personal settings needs the one-time database update in supabase/per-user-settings.sql. Run that file once in Supabase SQL Editor, then save again."},
-    fa:{settingsSetup:"ذخیره تنظیمات شخصی شما به به‌روزرسانی یک‌باره دیتابیس در supabase/per-user-settings.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید."},
-    tr:{settingsSetup:"Kişisel ayarlarınızı kaydetmek için supabase/per-user-settings.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin."}
+    en:{settingsSetup:"Saving your personal settings needs the one-time database update in supabase/per-user-settings.sql and supabase/invite-roles-govern.sql. Run those files once in Supabase SQL Editor, then save again."},
+    fa:{settingsSetup:"ذخیره تنظیمات شخصی شما به به‌روزرسانی یک‌باره دیتابیس در supabase/per-user-settings.sql و supabase/invite-roles-govern.sql نیاز دارد. آن فایل‌ها را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید."},
+    tr:{settingsSetup:"Kişisel ayarlarınızı kaydetmek için supabase/per-user-settings.sql ve supabase/invite-roles-govern.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin."}
   };
   function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
@@ -404,11 +404,12 @@
     orgSearch=""; orgPickerOpen=false; createOrgOpen=false;
     editingBranch=null; editingMemberId=null; inviteeOrgRows={};
     inviteEmailState={}; branchRows=[]; inviteRows=[]; orgMemberRows=[];
+    personalPhotoCount=null; personalPhotoKey="";
     if(uid){
       try { selectedOrgId=localStorage.getItem(prefKey("selected-org"))||"";
         selectedSpace=localStorage.getItem(prefKey("selected-space"))||"";
         orgTab=localStorage.getItem(prefKey("org-tab"))||"invites"; } catch(e) {}
-      if(["invites","branches","settings","user"].indexOf(orgTab)<0) orgTab="invites";
+      if(["invites","branches","settings","backup","user"].indexOf(orgTab)<0) orgTab="invites";
       pinnedOrgIds=storedIds(prefKey("pinned-orgs"));
       recentOrgIds=storedIds(prefKey("recent-orgs"));
     }
@@ -597,8 +598,10 @@
   }
   function defaultRoleCanInvite(o,role){
     if(role==="manager") return true;
-    var manage=!!(spaces&&o&&(spaces.owner||o.myRole==="manager"));
-    return !!(manage?ownInviteRolesOf(o):inviteRolesOf(o))[role];
+    /* ورژن 2.52: default always from the governing policy;
+       using a personal copy here saved accidental explicit
+       exceptions that defeated the manager's uncheck. */
+    return !!inviteRolesOf(o)[role];
   }
   function roleCanInvite(o,role){
     if(role==="manager") return true;
@@ -887,7 +890,9 @@
       '<button class="bigBtn teal" id="editOrgSave" type="button">'+t("saveOrg")+'</button>'+(spaces&&spaces.owner?'<p class="small">'+t("ownerOnlyOrg")+'</p><button class="bigBtn '+(o.blocked?'teal':'danger')+'" id="blockOrgToggle" type="button">'+t(o.blocked?"unblockOrg":"blockOrg")+'</button><button class="bigBtn danger" id="deleteOrgBtn" type="button">'+t("deleteOrg")+'</button>':'')+'</section>';
   }
   function inviteRolesHtml(o){
-    var roles=ownInviteRolesOf(o);
+    /* ورژن 2.52: show the governing copy (مدیر مجموعه), not a
+       personal copy, so unchecking مدیر فروش really applies. */
+    var roles=inviteRolesOf(o);
     return '<section class="card" id="inviteRolesSettings"><h2>'+t("inviteRolesTitle")+' · '+esc(o.name)+'</h2>'+
       '<p class="small">'+t("inviteRolesNote")+'</p>'+
       INVITE_ROLE_KEYS.map(function(r){
@@ -922,18 +927,20 @@
     return '<section class="card"><h2>'+t("myInvites")+'</h2>'+rows+(inviteSetupNeeded?'<p class="small">'+t("inviteSetup")+'</p>':'')+'</section>';
   }
   function bottomTabs(){
-    /* ورژن 2.45: پشتیبان‌گیری یک تب جدا است (Davoud Dec 20:
-       «پشتیبان گیری باید یک تب جدا باشد»), for every role. */
+    /* ورژن 2.52 (Davoud Dec 20): «همه باید تنظیمات و پشتیبانگیری
+       داشته باشند» — every user/role has تنظیمات and پشتیبان tabs.
+       Settings content is personalized: مدیر فروش and others see
+       only their own personal settings (previous app menu, عینا);
+       مدیر مجموعه/مدیر برنامه also see their own organization
+       settings. دعوت‌ها still only with invite permission. */
     var backup=["backup",t("backupTab")];
-    if(!spaces) return [backup,["user",t("userTab")]];
-    if(canManageOrg()) return [["invites",t("invites")]].concat(canSeeBranches()?[["branches",t("branches")]]:[]).concat([["settings",t("settings")],backup,["user",t("userTab")]]);
-    if(canInvite()) return [["invites",t("invites")]].concat(canSeeBranches()?[["branches",t("branches")]]:[]).concat([backup,["user",t("userTab")]]);
-    /* ورژن 2.45 bug (Davoud): «با اینکه مدیر فروش دسترسی دعوت
-       ندارد ولی در پرتال نمایش داده میشه» — having invitees must
-       not show دعوت‌ها when invite permission is off (settings or
-       per-person exception). Only canInvite shows the tab. */
-    if(canSeeBranches()) return [["branches",t("branches")],backup,["user",t("userTab")]];
-    return [backup,["user",t("userTab")]];
+    var settings=["settings",t("settings")];
+    if(!spaces) return [settings,backup,["user",t("userTab")]];
+    var tabs=[];
+    if(canManageOrg()||canInvite()) tabs.push(["invites",t("invites")]);
+    if(canSeeBranches()) tabs.push(["branches",t("branches")]);
+    tabs.push(settings,backup,["user",t("userTab")]);
+    return tabs;
   }
   var NAV_ICONS={
     invites:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4 7 8 6 8-6"/></svg>',
@@ -1041,7 +1048,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.50"),
+      return {name:WGRestore.backupFileName(now,"2.52"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -1308,10 +1315,107 @@
     }).join(""):'<p class="small">'+t(visibleRows.length?"noMemberMatch":"noOrgMembers")+'</p>';
     return '<section class="card"><h2>'+t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"")+'</section>';
   }
+
+  /* ورژن 2.52: منوی تنظیمات برنامه قبلی عینا اینجا است — same
+     fields/order/texts as workhours-mobile, for all users,
+     personalized per user. In an organization values live in my
+     own user_settings.personalSettings; in فضای شخصی they live in
+     a per-user local copy. User 2 never changes user 1's. */
+  var personalPhotoCount=null, personalPhotoKey="";
+  function ps(key){ return WGPersonalSettings.str(lang(),key); }
+  function personalSettingsSaved(){
+    var o=activeOrg();
+    if(o) return mySettingsOf(o).personalSettings||null;
+    try{ return JSON.parse(localStorage.getItem(prefKey("personal-settings")||"")||"null"); }
+    catch(e){ return null; }
+  }
+  function personalSettings(){
+    var v=WGPersonalSettings.normalize(personalSettingsSaved(),lang());
+    if(!personalSettingsSaved()) v.appLang=lang();
+    return v;
+  }
+  function savePersonalSettings(values){
+    var o=activeOrg();
+    var done=function(){
+      if(values.appLang&&values.appLang!==lang()){
+        try{ localStorage.setItem(prefKey("lang")||"wg-lang",values.appLang); }catch(e){}
+        if(typeof wgLang!=="undefined"){ wgLang=values.appLang; }
+        if(typeof wgRenderHeader==="function") wgRenderHeader();
+      }
+    };
+    if(o) return saveMySettings(o,{personalSettings:values}).then(done);
+    try{ localStorage.setItem(prefKey("personal-settings"),JSON.stringify(values)); }catch(e){}
+    done(); return Promise.resolve(values);
+  }
+  function loadPersonalPhotoCount(){
+    var o=activeOrg(), key=(o?o.id:"personal")+":"+(WGSupa.user()||{}).id;
+    if(personalPhotoKey===key) return;
+    personalPhotoKey=key; personalPhotoCount=null;
+    WGSupa.myPhotoRecords(o?o.id:null).then(function(rows){
+      if(personalPhotoKey!==key) return;
+      personalPhotoCount=(rows||[]).length; render();
+    }).catch(function(){ if(personalPhotoKey===key) personalPhotoCount=0; });
+  }
+  function personalSettingsHtml(){
+    loadPersonalPhotoCount();
+    var v=personalSettings();
+    var langOpts=WGPersonalSettings.LANGS.map(function(code){
+      return {value:code,label:(typeof WGLangNames!=="undefined"&&WGLangNames[lang()]&&WGLangNames[lang()][code])||code.toUpperCase()};});
+    var check=function(id,key,on){
+      return '<label class="checkRow"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'><span>'+esc(ps(key))+'</span></label>';};
+    var photoLabel=ps("inAppPhotos").replace("{count}",personalPhotoCount==null?"…":personalPhotoCount).replace("{size}","0 KB");
+    return '<section class="card" id="settingsCard"><h2 id="settingsTitle">'+esc(ps("settingsTitle"))+'</h2>'+
+      '<label class="f" for="rateInput">'+esc(ps("hourlyRate"))+'</label>'+
+      '<input type="number" id="rateInput" min="0" step="0.01" inputmode="decimal" placeholder="25" value="'+esc(v.rate||"")+'">'+
+      '<label class="f" for="percentInput">'+esc(ps("commissionPercent"))+'</label>'+
+      '<input type="number" id="percentInput" min="0" step="0.01" inputmode="decimal" placeholder="5" value="'+esc(v.percent||"")+'">'+
+      '<label class="f" for="taxRateInput">'+esc(ps("taxRate"))+'</label>'+
+      '<input type="number" id="taxRateInput" min="0" step="0.01" inputmode="decimal" placeholder="13" value="'+esc(v.taxRate)+'">'+
+      '<label class="f" for="anchorInput">'+esc(ps("anchor"))+'</label>'+
+      '<input type="text" id="anchorInput" inputmode="numeric" placeholder="YYYY-MM-DD" dir="ltr" autocomplete="off" value="'+esc(v.anchor)+'">'+
+      '<label class="f">'+esc(ps("weekStart"))+'</label>'+
+      choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart))+
+      check("photoOnPunchInput","photoOnPunch",v.photoOnPunch)+
+      check("locationOnPunchInput","locationOnPunch",v.locationOnPunch)+
+      check("savePhotoToGalleryInput","savePhotoToGallery",v.savePhotoToGallery)+
+      check("savePhotoInAppInput","savePhotoInApp",v.savePhotoInApp)+
+      '<label class="f">'+esc(ps("appLanguage"))+'</label>'+choiceHtml("appLangSelect",langOpts,v.appLang)+
+      '<label class="f">'+esc(ps("photoLang"))+'</label>'+choiceHtml("photoLangSelect",langOpts,v.photoLang)+
+      '<div class="hint" id="punchCaptureHint">'+esc(ps("punchCaptureHint"))+'</div>'+
+      '<div class="unsavedWarning" id="settingsUnsaved" role="alert"></div>'+
+      '<button type="button" class="btn" id="saveSettingsBtn">'+esc(ps("saveSettings"))+'</button>'+
+      '<div class="hint" id="photoStorageLabel" style="margin-top:14px">'+esc(photoLabel)+'</div>'+
+      '<button type="button" class="btn danger" id="deleteAllPhotosBtn">'+esc(ps("deleteAllPhotos"))+'</button></section>'+
+      '<section class="card dangerZone" id="dangerCard"><h2 id="dangerTitle">'+esc(ps("dangerZone"))+'</h2>'+
+      '<div class="hint" id="dangerHint">'+esc(ps("dangerHint"))+'</div>'+
+      '<button type="button" class="btn danger" id="clearAllDataBtn">'+esc(ps("clearAllData"))+'</button>'+
+      '<button type="button" class="btn danger" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
+  }
+  function readPersonalSettingsForm(){
+    var val=function(id){ var el=document.getElementById(id); return el?el.value:""; };
+    var chk=function(id){ var el=document.getElementById(id); return !!(el&&el.checked); };
+    var rate=Number(val("rateInput")||0), percent=Number(val("percentInput")||0),
+        tax=Number(val("taxRateInput")||0);
+    if(!isFinite(rate)||rate<0) throw new Error(ps("enterRate"));
+    if(!isFinite(percent)||percent<0) throw new Error(ps("enterPercent"));
+    if(!isFinite(tax)||tax<0) throw new Error(ps("enterTaxRate"));
+    return WGPersonalSettings.normalize({rate:rate,percent:percent,taxRate:tax,
+      anchor:val("anchorInput"),weekStart:Number(val("weekStartSelect")),
+      photoOnPunch:chk("photoOnPunchInput"),locationOnPunch:chk("locationOnPunchInput"),
+      savePhotoToGallery:chk("savePhotoToGalleryInput"),savePhotoInApp:chk("savePhotoInAppInput"),
+      appLang:val("appLangSelect"),photoLang:val("photoLangSelect")},lang());
+  }
   function orgPanelsHtml(){
     if(orgTab==="backup") return backupCardHtml();
     if(orgTab==="user") return userPanelHtml();
-    var o=activeOrg(); if(!o) return "";
+    var o=activeOrg();
+    if(orgTab==="settings"){
+      var personal=personalSettingsHtml();
+      if(!o||!canManageOrg()) return personal;
+      return personal+orgEditHtml(o,true)+inviteRolesHtml(o)+
+        '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
+    }
+    if(!o) return "";
     if(isOrgBlocked(o) && !(spaces&&spaces.owner))
       return '<section class="card blockedOrg"><h2>'+esc(o.name)+' · '+t("blockedOrg")+'</h2><p>'+t("orgBlockedMsg")+'</p></section>';
     var manage=canManageOrg(); var inviteManage=canInvite();
@@ -1355,9 +1459,8 @@
       '<button class="bigBtn light" id="openTemplateSettings" type="button">'+t("editTemplateSettings")+'</button>':'')+
       '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2>'+invList+'</section>':'';
     var branchesPanel=showBranches?'<section class="card"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>':"";
-    if(!manage) return orgTab==="branches"||!inviteManage?branchesPanel:inviteForm;
-    var settingsPanel=orgEditHtml(o,manage)+inviteRolesHtml(o)+'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
-    return orgTab==="branches"?branchesPanel:orgTab==="settings"?settingsPanel:inviteForm;
+    if(orgTab==="branches") return branchesPanel;
+    return inviteManage?inviteForm:branchesPanel;
   }
   var EYE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   var EYE_OFF = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -1643,6 +1746,9 @@
         if(mc) mc.disabled=mr==="manager";
       }
       if(id==="supaGender") updatePwState();
+      if(["weekStartSelect","appLangSelect","photoLangSelect"].indexOf(id)>=0){
+        var w=document.getElementById("settingsUnsaved");
+        if(w) w.textContent=ps("unsavedSettings"); }
     };});
     if((b=document.getElementById("inviteSend")))b.onclick=sendInvite;
     ["inviteName","inviteEmail","inviteTemplate"].forEach(function(id){
@@ -1680,6 +1786,47 @@
     if((b=document.getElementById("inviteTemplateReset")))b.onclick=function(){saveInviteTemplate(true);};
     if((b=document.getElementById("editOrgSave")))b.onclick=saveOrgEdit;
     if((b=document.getElementById("inviteRolesSave")))b.onclick=saveInviteRoles;
+    /* ورژن 2.52: تنظیمات قبلی عینا، شخصی برای هر کاربر. */
+    ["rateInput","percentInput","taxRateInput","anchorInput","photoOnPunchInput",
+     "locationOnPunchInput","savePhotoToGalleryInput","savePhotoInAppInput"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.addEventListener("input",function(){
+        var w=document.getElementById("settingsUnsaved");
+        if(w) w.textContent=ps("unsavedSettings");});
+      if(el) el.addEventListener("change",function(){
+        var w=document.getElementById("settingsUnsaved");
+        if(w) w.textContent=ps("unsavedSettings");});
+    });
+    if((b=document.getElementById("saveSettingsBtn")))b.onclick=function(){
+      var values; try{ values=readPersonalSettingsForm(); }
+      catch(e){ msg=e.message; msgErr=true; render(); return; }
+      savePersonalSettings(values).then(function(){
+        msg=ps("settingsSaved"); msgErr=false; render();
+      }).catch(function(e){ msg=settingsSaveError(e); msgErr=true; render(); });
+    };
+    if((b=document.getElementById("resetSettingsBtn")))b.onclick=function(){
+      if(!confirm(ps("confirmResetSettings"))) return;
+      savePersonalSettings(WGPersonalSettings.defaults("en")).then(function(){
+        msg=ps("resetSettingsDone"); msgErr=false; render();
+      }).catch(function(e){ msg=settingsSaveError(e); msgErr=true; render(); });
+    };
+    if((b=document.getElementById("clearAllDataBtn")))b.onclick=function(){
+      if(!confirm(ps("confirmClearAllData1"))) return;
+      if(!confirm(ps("confirmClearAllData2"))) return;
+      var o=activeOrg();
+      WGSupa.deleteMyRecords(o?o.id:null).then(function(){
+        personalPhotoKey=""; personalPhotoCount=null;
+        msg=ps("clearAllDataDone"); msgErr=false; render();
+      }).catch(function(e){ msg=friendly(e); msgErr=true; render(); });
+    };
+    if((b=document.getElementById("deleteAllPhotosBtn")))b.onclick=function(){
+      var n=personalPhotoCount==null?0:personalPhotoCount;
+      if(!confirm(ps("confirmDeleteAllPhotos").replace("{count}",n).replace("{size}","0 KB"))) return;
+      var o=activeOrg();
+      WGSupa.clearMyPhotos(o?o.id:null).then(function(){
+        personalPhotoKey=""; personalPhotoCount=null; render();
+      }).catch(function(e){ msg=friendly(e); msgErr=true; render(); });
+    };
     if((b=document.getElementById("blockOrgToggle")))b.onclick=toggleBlockOrg;
     if((b=document.getElementById("deleteOrgBtn")))b.onclick=deleteOrg;
 
@@ -1910,7 +2057,7 @@
     });
   }
   function settingsSaveError(e){
-    return /user_settings|schema cache|404|relation/i.test(e.message||"")
+    return /user_settings|set_effective_invite_roles|schema cache|404|relation/i.test(e.message||"")
       ? t("settingsSetup") : friendly(e);
   }
   function saveInviteTemplate(reset){
@@ -1931,9 +2078,20 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-invite-role]"),function(el){
       roles[el.getAttribute("data-invite-role")]=!!el.checked;
     });
-    saveMySettings(o,{inviteRoles:roles}).then(function(){
+    WGSupa.setEffectiveInviteRoles(o.id,roles).then(function(saved){
+      o.effectiveInviteRoles=saved||roles;
+      if(o.myRole==="manager") o.mySettings=Object.assign({},mySettingsOf(o),{inviteRoles:roles});
       msg=t("inviteRolesSaved");msgErr=false;render();
-    }).catch(function(e){msg=settingsSaveError(e);msgErr=true;render();});
+    }).catch(function(e){
+      /* Pre-SQL fallback: مدیر مجموعه saving his own copy already
+         governs; مدیر برنامه needs invite-roles-govern.sql. */
+      if(o.myRole==="manager"){
+        saveMySettings(o,{inviteRoles:roles}).then(function(){
+          o.effectiveInviteRoles=roles;
+          msg=t("inviteRolesSaved");msgErr=false;render();
+        }).catch(function(e2){msg=settingsSaveError(e2);msgErr=true;render();});
+      } else { msg=settingsSaveError(e); msgErr=true; render(); }
+    });
   }
   function saveOrgEdit(){
     var o=selectedOrg(); if(!o||!(spaces&&spaces.owner))return;

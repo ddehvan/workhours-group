@@ -142,3 +142,7 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 
 /* ورژن 2.50: محدوده بخش چک‌لیست چندانتخابی */
 .branchChecklist{border:2px solid #0b5560;border-radius:16px;padding:4px 14px 14px;background:#fff;max-height:min(50dvh,420px);overflow:auto}
+/* ورژن 2.52: previous-app settings menu عینا */
+.btn.danger{background:#c62828;color:#fff}
+.unsavedWarning{color:#b26a00;font-weight:bold;margin-top:12px}
+.dangerZone{border:2px solid #ef9a9a}

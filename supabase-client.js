@@ -357,6 +357,13 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/effective_invite_roles",
         { p_org: orgId });
     },
+    /* ورژن 2.52: save the ONE governing invite-role policy
+       (مدیر مجموعه's copy) whoever of مدیر برنامه/مدیر مجموعه
+       unchecked the box, so it applies immediately. */
+    setEffectiveInviteRoles: function (orgId, roles) {
+      return req("POST", "/rest/v1/rpc/set_effective_invite_roles",
+        { p_org: orgId, p_roles: roles || {} });
+    },
     updateOrganization: function (id, row) {
       return req("PATCH", "/rest/v1/organizations?id=eq." + id, row,
         true, { "Prefer": "return=representation" });
@@ -704,6 +711,30 @@ var WGSupa = (function () {
       rows.forEach(function (r) { r.user_id = uid; });
       return req("POST", "/rest/v1/records?on_conflict=client_id", rows, true,
         { "Prefer": "resolution=ignore-duplicates,return=representation" });
+    },
+    /* ورژن 2.52: منطقه خطر منوی تنظیمات قبلی — only my own
+       records in the selected space; RLS still decides. */
+    deleteMyRecords: function (orgId) {
+      var u = api.user(); if (!u) return Promise.reject(new Error("Sign in first"));
+      var q = "/rest/v1/records?user_id=eq." + u.id +
+        (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
+      return req("DELETE", q, null, true,
+        { "Prefer": "return=representation" });
+    },
+    myPhotoRecords: function (orgId) {
+      var u = api.user(); if (!u) return Promise.resolve([]);
+      var q = "/rest/v1/records?select=id,photo_path&user_id=eq." + u.id +
+        "&photo_path=not.is.null" +
+        (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
+      return req("GET", q);
+    },
+    clearMyPhotos: function (orgId) {
+      var u = api.user(); if (!u) return Promise.reject(new Error("Sign in first"));
+      var q = "/rest/v1/records?user_id=eq." + u.id +
+        "&photo_path=not.is.null" +
+        (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
+      return req("PATCH", q, { photo_path: null }, true,
+        { "Prefer": "return=representation" });
     },
     rates: function (orgId, userId) {
       return req("GET", "/rest/v1/rates?org_id=eq." + orgId + "&user_id=eq." + userId + "&select=*&order=effective_from"); }

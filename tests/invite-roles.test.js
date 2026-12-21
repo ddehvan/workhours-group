@@ -6,8 +6,8 @@ const auth=fs.readFileSync("auth.js","utf8"),
 ok(auth.includes('INVITE_ROLE_KEYS=["assistant_manager","sales_manager","store_manager","supervisor","accountant","employee"]'),"checkbox roles");
 ok(auth.includes('r==="sales_manager"'),"default sales on");
 ok(auth.includes("function inviteRolesOf(o)"),"roles of org");
-ok(auth.includes("ownInviteRolesOf(o)"),"settings show own copy");
-ok(auth.includes("saveMySettings(o,{inviteRoles:roles})"),"saved per user, not per org");
+ok(auth.includes("var roles=inviteRolesOf(o);"),"settings show governing copy");
+ok(auth.includes("setEffectiveInviteRoles(o.id,roles)"),"saved to governing copy");
 ok(auth.includes("roleCanInvite(o,o.myRole)"),"canInvite uses setting");
 ok(auth.includes('data-invite-role="'),"checkboxes in settings");
 ok(auth.includes("inviteRolesHtml(o)"),"settings card");
@@ -30,8 +30,8 @@ ok(fs.readFileSync("supabase/per-user-settings.sql","utf8").includes("orgs_owner
 ok(sql.includes("can_invite_role(m.org_id, m.role)"),"email check any inviter");
 ok(edge.includes("user_settings?org_id="),"edge reads manager personal copy");
 ok(edge.includes('m.role === "sales_manager"'),"edge default sales");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.51"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v90"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.52"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v91"),"cache");
 ok(auth.includes("function canSeeOrgMembers()"),"higher manager sees below");
 ok(auth.includes("orgMembersHtml()"),"members list");
 ok(auth.includes('t("invitedByLabel")'),"inviter shown");
@@ -44,4 +44,11 @@ ok(sql.includes("me.my_role = 'manager'"),"manager sees all");
 ok(sql.includes("inviter_email"),"inviter email");
 for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"])
   ok(new RegExp(lang+":\\{orgMembersTitle:").test(auth),"members i18n "+lang);
+/* ورژن 2.52 bug: unchecking مدیر فروش must apply immediately. */
+const govern=fs.readFileSync("supabase/invite-roles-govern.sql","utf8");
+ok(govern.includes("set_effective_invite_roles"),"govern rpc");
+ok(govern.includes("m.role = 'manager' and m.active"),"manager copy governs");
+ok(govern.includes("jsonb_typeof(m.perms -> 'can_invite') = 'boolean'"),"exception only if explicit");
+ok(auth.includes("return !!inviteRolesOf(o)[role];"),"default from governing policy");
+ok(fs.readFileSync("supabase-client.js","utf8").includes("set_effective_invite_roles"),"client govern rpc");
 console.log("invite-roles",n,"ok");
