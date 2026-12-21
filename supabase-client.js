@@ -404,10 +404,42 @@ var WGSupa = (function () {
        all organizations and after an organization is deleted.
        Durable invitee_links rows are the anchor, not memberships
        in the currently selected organization. */
-    /* ورژن 2.40: members below the signed-in manager, with inviter.
+    /* ورژن 2.41: members below the signed-in manager, with inviter.
        Server RPC enforces manager=all, sales_manager=below him. */
     orgMembersBelow: function (orgId) {
       return req("POST", "/rest/v1/rpc/org_members_below", { p_org: orgId });
+    },
+    /* ورژن 2.41: ancestor/org-manager/program-manager actions on
+       descendants (Maryam invited by Elina). Server RPCs in
+       supabase/descendant-actions.sql enforce permission. */
+    updateDescendantMember: function (membershipId, profile, role, branchId, branchSet) {
+      var f = profile || {};
+      return req("POST", "/rest/v1/rpc/update_descendant_member", {
+        p_membership: membershipId,
+        p_first_name: String(f.first_name || "").trim(),
+        p_last_name: String(f.last_name || "").trim(),
+        p_email: String(f.email || "").trim().toLowerCase(),
+        p_role: role || "employee",
+        p_branch: branchId || null,
+        p_branch_set: !!branchSet
+      });
+    },
+    deleteDescendantUser: function (membershipId) {
+      return req("POST", "/rest/v1/rpc/delete_descendant_user",
+        { p_membership: membershipId });
+    },
+    setDescendantBlocked: function (membershipId, blocked) {
+      return req("POST", "/rest/v1/rpc/set_descendant_blocked",
+        { p_membership: membershipId, p_blocked: !!blocked });
+    },
+    descendantMemberOrgs: function (membershipId) {
+      return req("POST", "/rest/v1/rpc/descendant_member_orgs",
+        { p_membership: membershipId });
+    },
+    removeDescendantOrg: function (membershipId, targetMembershipId) {
+      return req("POST", "/rest/v1/rpc/remove_descendant_org",
+        { p_membership: membershipId,
+          p_target_membership: targetMembershipId });
     },
     myAllInvitees: function () {
       return req("POST", "/rest/v1/rpc/my_all_invitees", {});
