@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.75: همه تنظیمات و پشتیبان دارند + منوی تنظیمات برنامه
+/* ورژن 2.76: همه تنظیمات و پشتیبان دارند + منوی تنظیمات برنامه
    قبلی عینا اینجا است, personalized per user. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
@@ -34,7 +34,7 @@ ok(client.includes("clearMyPhotos"),"danger zone own photos");
 ok(!auth.includes("clearAllDataBtn")&&!client.includes("deleteMyRecords"),"clear all data removed");
 langs.forEach(l=>ok(!P.STR[l].clearAllData,l+".no clearAllData"));
 ok(read("index.html").includes("personal-settings.js"),"script loaded");
-ok(read("index.html").includes("Version 2.75"),"version");
-ok(read("sw.js").includes("workhours-group-v114"),"cache");
+ok(read("index.html").includes("Version 2.76"),"version");
+ok(read("sw.js").includes("workhours-group-v115"),"cache");
 ok(read("sw.js").includes("personal-settings.js"),"sw shell");
 console.log("personal-settings tests passed:",n);

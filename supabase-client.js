@@ -676,7 +676,7 @@ var WGSupa = (function () {
             membership_id: null, membership_org_id: orgId || null,
             branch_id: null, branch_ids: null, perms: null,
             pay_settings: null, pending_count: 0, _orgs: {},
-            _hasAccount: false, _synthetic: true
+            _hasAccount: false, _synthetic: true, _invitationId: null
           }, seed || {}));
         }
         (all[2] || []).forEach(function (l) {
@@ -701,7 +701,7 @@ var WGSupa = (function () {
           r.branch_ids = r.branch_ids || i.branch_ids || null;
           r.perms = r.perms || i.perms || null;
           r.pay_settings = r.pay_settings || i.pay_settings || null;
-          if (i.status === "pending") r.pending_count++;
+          if (i.status === "pending") { r.pending_count++; r._invitationId = i.id; }
           if (i.status === "accepted") r.status = "accepted";
           var org = i.organizations && i.organizations.name;
           if (org) { r._orgs[org] = 1; r.last_org_name = org; }
@@ -736,7 +736,18 @@ var WGSupa = (function () {
         }).map(function (r) {
           return api.emailHasAccount(r.email).then(function (v) {
             r._hasAccount = v === true || (Array.isArray(v) && v[0] === true) || !!(v && (v.email_has_account || v.has_account || v.exists));
-          }).catch(function () { r._hasAccount = false; });
+            if (!r._hasAccount && r._invitationId)
+              return api.inviteLinkInfo(r._invitationId).then(function (rw) {
+                var r2 = Array.isArray(rw) ? rw[0] : rw;
+                r._hasAccount = !!(r2 && r2.has_account);
+              }).catch(function () {});
+          }).catch(function () {
+            if (!r._invitationId) return;
+            return api.inviteLinkInfo(r._invitationId).then(function (rw) {
+              var r2 = Array.isArray(rw) ? rw[0] : rw;
+              r._hasAccount = !!(r2 && r2.has_account);
+            }).catch(function () { r._hasAccount = false; });
+          });
         });
         return Promise.all(checks).then(function () {
           return rows.map(function (r) {
@@ -746,7 +757,7 @@ var WGSupa = (function () {
               if (!r.user_id) r.user_id = "registered:" + r.email;
             }
             r.org_names = Object.keys(r._orgs).join(", ");
-            delete r._orgs; delete r._hasAccount;
+            delete r._orgs; delete r._hasAccount; delete r._invitationId;
             return r;
           });
         });

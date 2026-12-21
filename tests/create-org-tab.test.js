@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.75: ساخت مجموعه داخل تب مجموعه‌ها است، نه تنظیمات
+/* ورژن 2.76: ساخت مجموعه داخل تب مجموعه‌ها است، نه تنظیمات
    (Davoud Dec 21: «این نباید در قسمت ساخت مجموعه ها باشد؟»).
    The create form lived in the فضاهای من card shown above every
    tab, so it appeared in تنظیمات too. */
@@ -31,7 +31,7 @@ ok(!auth.includes("hideCreateOrg")&&!auth.includes("بستن ساخت مجموع
 ok(create.includes('open ? \'\' :')&&create.includes('t("showCreateOrg")'),"open form has no toggle/close button, closed shows ＋ ساخت مجموعه");
 ok(auth.includes("createOrgOpen=true; render();")&&!auth.includes("createOrgOpen=!createOrgOpen"),"toggle only opens");
 ok(auth.includes("createOrgOpen = false; orgPickerOpen = false;"),"form auto-closes after successful create");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.75"),"version");
-ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 2.75"'),"FA ورژن");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v114"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.76"),"version");
+ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 2.76"'),"FA ورژن");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v115"),"cache");
 console.log("create-org-tab tests passed:",n);

@@ -796,4 +796,45 @@ $$;
 grant execute on function
 public.my_all_invitees()
 to authenticated;
+create or replace function
+public.email_has_account(
+p_email text
+)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+select case
+when public.is_owner()
+or exists (
+select 1
+from public.memberships m
+where m.user_id = auth.uid()
+and m.role = 'manager'
+)
+then
+exists (
+select 1
+from auth.users u
+where lower(u.email) =
+lower(p_email)
+)
+or exists (
+select 1
+from public.user_emails e
+where lower(e.email::text) =
+lower(p_email)
+)
+else false
+end;
+$$;
+revoke all on function
+public.email_has_account(text)
+from public;
+grant execute on function
+public.email_has_account(text)
+to authenticated;
+
 commit;

@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.75: demo is gone, so no "real" wording either (Davoud Dec 20:
+/* ورژن 2.76: demo is gone, so no "real" wording either (Davoud Dec 20:
    «نمایشی حذف شد»). Invite section title is plain «دعوت‌ها · org» in
    every language via the existing invites key, green note box removed. */
 const fs = require("fs");
@@ -17,6 +17,6 @@ ok(!css.includes(".realInvite"), "real invite card style removed");
 ok(auth.includes('id="inviteFormSection"><h2>\' + t("invites")') ||
    auth.includes("id=\"inviteFormSection\"><h2>'+t(\"invites\")"), "title uses plain invites key");
 ok((auth.match(/invites:"/g) || []).length >= 14, "invites title exists in all 14 languages");
-ok(read("index.html").includes("Version 2.75"), "version 2.68");
-ok(read("sw.js").includes("workhours-group-v114"), "cache v107");
+ok(read("index.html").includes("Version 2.76"), "version 2.68");
+ok(read("sw.js").includes("workhours-group-v115"), "cache v107");
 console.log("no-real-wording.test.js: " + n + " checks passed");
