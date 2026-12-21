@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.44: members/invitees search+filter (Davoud: «اگر اعضا زیاد
+/* ورژن 2.45: members/invitees search+filter (Davoud: «اگر اعضا زیاد
    شوند مثلا ۱۰۰۰ تا پیدا کردنشان سخت و شلوغ میشود»).
    Pure filter over normalized rows {name,email,role,branchId,
    branchNames,inviter}; auth.js renders controls + «نمایش بیشتر». */

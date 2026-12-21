@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.44: child = parent email + organization + child email.
+/* ورژن 2.45: child = parent email + organization + child email.
    Delete + re-register same email into SAME org -> children and
    pending invitations return; different org -> they do not. */
 const assert = require("assert");
@@ -59,8 +59,8 @@ ok(sql.includes("me.org_id = l.org_id"),
 ok(client.includes("claim_my_invitee_links"), "client claim RPC");
 ok(auth.includes("WGSupa.claimMyInviteeLinks()"),
   "claim before loading invitees");
-ok(app.includes("ورژن 2.44"), "version 2.44");
-ok(sw.includes("workhours-group-v83"), "cache v79");
+ok(app.includes("ورژن 2.45"), "version 2.45");
+ok(sw.includes("workhours-group-v84"), "cache v79");
 
 ok(!sql.split("\n").some(l => l.includes("public.shifts") &&
    !l.trim().startsWith("--")), "no shifts table reference");
@@ -139,7 +139,7 @@ ok(!/^\s*(create|drop|alter|update|delete|insert)\b/im.test(
        .join("\n")),
   "diagnostic is read-only");
 
-/* ورژن 2.44: invitee list scoped to the organization selected at
+/* ورژن 2.45: invitee list scoped to the organization selected at
    the top; switching organization hides the other org's invitees;
    deleted-org links only in personal space. */
 ok(auth.includes("m.membership_org_id===selOrg.id"),

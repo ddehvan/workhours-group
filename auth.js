@@ -215,7 +215,7 @@
     tl:{inviteRolesTitle:"Sino ang maaaring mag-imbita",inviteRolesNote:"Lagyan ng tsek ang mga role na maaaring mag-imbita sa organisasyong ito. Laging maaaring mag-imbita ang manager ng organisasyon at manager ng programa. Ang bawat isa ay maaari lamang mag-imbita ng mga role na mas mababa sa kanya.",canInviteRole:"maaaring mag-imbita",saveInviteRoles:"I-save kung sino ang maaaring mag-imbita",inviteRolesSaved:"Na-save para sa organisasyong ito kung sino ang maaaring mag-imbita."},
     uk:{inviteRolesTitle:"Хто може запрошувати",inviteRolesNote:"Позначте ролі, які можуть запрошувати до цієї організації. Керівник організації та керівник програми завжди можуть запрошувати. Кожен може запрошувати лише ролі, нижчі за свою.",canInviteRole:"може запрошувати",saveInviteRoles:"Зберегти, хто може запрошувати",inviteRolesSaved:"Хто може запрошувати, збережено для цієї організації."}
   };
-  /* ورژن 2.44: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده هم هستند؛
+  /* ورژن 2.45: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده هم هستند؛
      پیش‌فرض از تنظیمات مجموعه و نسبت به نقش، با استثنای شخصی. */
   var PERM_STR = {
     en:{permTitle:"This person's permissions",permInviteDefault:"Invite permission: organization default for the role",permInviteAllow:"Can invite (exception for this person)",permInviteDeny:"Cannot invite (exception for this person)",permNote:"The default comes from the organization settings for this role. You can set an exception for this person only."},
@@ -253,7 +253,7 @@
     uk:{orgMembersTitle:"Учасники організації",invitedByLabel:"Запросив",noOrgMembers:"Під вами ще немає учасників."}
   };
 
-  /* ورژن 2.44: members/invitees search, filters, counts, show more. */
+  /* ورژن 2.45: members/invitees search, filters, counts, show more. */
   var MEMBER_SEARCH_STR = {
     en:{memberSearch:"Search by name or email",filterRole:"All roles",filterBranch:"All departments",filterInviter:"All inviters",showMore:"Show more",memberCount:"{shown} of {total}",noMemberMatch:"No one matches this search."},
     fa:{memberSearch:"جستجو با نام یا ایمیل",filterRole:"همه نقش‌ها",filterBranch:"همه بخش‌ها",filterInviter:"همه دعوت‌کننده‌ها",showMore:"نمایش بیشتر",memberCount:"{shown} از {total}",noMemberMatch:"کسی با این جستجو پیدا نشد."},
@@ -270,7 +270,7 @@
     tl:{memberSearch:"Maghanap ayon sa pangalan o email",filterRole:"Lahat ng role",filterBranch:"Lahat ng departamento",filterInviter:"Lahat ng nag-imbita",showMore:"Magpakita pa",memberCount:"{shown} sa {total}",noMemberMatch:"Walang tumutugma sa paghahanap na ito."},
     uk:{memberSearch:"Пошук за ім'ям або поштою",filterRole:"Усі ролі",filterBranch:"Усі відділи",filterInviter:"Усі, хто запросив",showMore:"Показати ще",memberCount:"{shown} з {total}",noMemberMatch:"Ніхто не відповідає цьому пошуку."}
   };
-  /* ورژن 2.44: blocked/deleted while signed in -> sign out of portal. */
+  /* ورژن 2.45: blocked/deleted while signed in -> sign out of portal. */
   var DELETED_STR = {
     en:{deletedLoginMsg:"Your account was deleted. You have been signed out. Please contact the program manager."},
     fa:{deletedLoginMsg:"حساب شما حذف شده است و از پرتال خارج شدید. با مدیر برنامه تماس بگیرید."},
@@ -509,7 +509,7 @@
     if(role==="manager") return true;
     return !!inviteRolesOf(o)[role];
   }
-  /* ورژن 2.44: per-person exception overrides the role default:
+  /* ورژن 2.45: per-person exception overrides the role default:
      membership.perms.can_invite true/false; absent = settings. */
   function myCanInviteOverride(o){
     var perms=o&&o.membership&&o.membership.perms;
@@ -780,20 +780,24 @@
     return '<section class="card"><h2>'+t("myInvites")+'</h2>'+rows+(inviteSetupNeeded?'<p class="small">'+t("inviteSetup")+'</p>':'')+'</section>';
   }
   function bottomTabs(){
-    if(!spaces) return [["user",t("userTab")]];
-    if(canManageOrg()) return [["invites",t("invites")]].concat(canSeeBranches()?[["branches",t("branches")]]:[]).concat([["settings",t("settings")],["user",t("userTab")]]);
-    if(canInvite()) return [["invites",t("invites")]].concat(canSeeBranches()?[["branches",t("branches")]]:[]).concat([["user",t("userTab")]]);
-    /* ورژن 2.44 bug (Davoud): «با اینکه مدیر فروش دسترسی دعوت
+    /* ورژن 2.45: پشتیبان‌گیری یک تب جدا است (Davoud Dec 20:
+       «پشتیبان گیری باید یک تب جدا باشد»), for every role. */
+    var backup=["backup",t("backupTab")];
+    if(!spaces) return [backup,["user",t("userTab")]];
+    if(canManageOrg()) return [["invites",t("invites")]].concat(canSeeBranches()?[["branches",t("branches")]]:[]).concat([["settings",t("settings")],backup,["user",t("userTab")]]);
+    if(canInvite()) return [["invites",t("invites")]].concat(canSeeBranches()?[["branches",t("branches")]]:[]).concat([backup,["user",t("userTab")]]);
+    /* ورژن 2.45 bug (Davoud): «با اینکه مدیر فروش دسترسی دعوت
        ندارد ولی در پرتال نمایش داده میشه» — having invitees must
        not show دعوت‌ها when invite permission is off (settings or
        per-person exception). Only canInvite shows the tab. */
-    if(canSeeBranches()) return [["branches",t("branches")],["user",t("userTab")]];
-    return [["user",t("userTab")]];
+    if(canSeeBranches()) return [["branches",t("branches")],backup,["user",t("userTab")]];
+    return [backup,["user",t("userTab")]];
   }
   var NAV_ICONS={
     invites:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4 7 8 6 8-6"/></svg>',
     branches:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 5.5 4h13L20 10.5"/><path d="M4 10.5a2.8 2.8 0 0 0 5.3 0 2.8 2.8 0 0 0 5.4 0 2.8 2.8 0 0 0 5.3 0"/><path d="M5.5 14v6h13v-6"/><path d="M9.5 20v-4h5v4"/></svg>',
     settings:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg>',
+    backup:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v4H4z"/><path d="M5.5 9.5v9h13v-9"/><path d="M12 12v6"/><path d="m9 15.5 3 3 3-3"/></svg>',
     user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>'
   };
   function bottomNavHtml(){
@@ -895,7 +899,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.41"),
+      return {name:WGRestore.backupFileName(now,"2.45"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -982,7 +986,7 @@
       pwChecklistHtml("pwRules")+
       passwordField("pwNew2","confirmNewPassword","new-password")+pwMismatchHtml("pwMismatchMsg")+
       '<button class="bigBtn teal" id="pwChangeBtn" type="button" disabled>'+t("changePassword")+'</button></form>'+
-      '</section>'+backupCardHtml()+
+      '</section>'+
       '<section class="card"><button class="bigBtn light" id="supaOut" type="button">'+t("signOut")+'</button></section>';
   }
 
@@ -1075,7 +1079,7 @@
       '<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button></div>';
   }
 
-  /* ورژن 2.44: search/filter/count/show-more for large member and
+  /* ورژن 2.45: search/filter/count/show-more for large member and
      invitee lists (1000 members must stay findable, not cluttered).
      Initial render is capped; «نمایش بیشتر» adds the next page. */
   function memberFilterControls(key, normRows){
@@ -1161,6 +1165,7 @@
     return '<section class="card"><h2>'+t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+(orgMemberRows.length?page.controls:"")+rows+(orgMemberRows.length?page.footer:"")+'</section>';
   }
   function orgPanelsHtml(){
+    if(orgTab==="backup") return backupCardHtml();
     if(orgTab==="user") return userPanelHtml();
     var o=activeOrg(); if(!o) return "";
     if(isOrgBlocked(o) && !(spaces&&spaces.owner))
@@ -1433,7 +1438,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=findMemberRow(btn.getAttribute("data-anchor-member"));if(!anchor||!isMyInviteeMember(anchor))return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;(anchor.fromOrgMembers?WGSupa.removeDescendantOrg(anchor.membership_id,btn.getAttribute("data-remove-org-member")):WGSupa.removeInviteeLinkOrg(anchor.id,btn.getAttribute("data-remove-org-member"))).then(function(){msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData();}).then(function(){var m2=findMemberRow(anchor.id);if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msg=/remove_invitee_link_org|remove_descendant_org|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-block-member"));if(!m||!isMyInviteeMember(m)||!m.user_id)return;var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name)))return;(m.fromOrgMembers?WGSupa.setDescendantBlocked(m.membership_id,blocked):WGSupa.setInviteeLinkBlocked(m.id,blocked)).then(function(){msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",m.org_names||"");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/set_invitee_link_blocked|set_descendant_blocked|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-invite-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-invite-member"));var o=selectedOrg();if(!m||!isMyInviteeMember(m)||!o||!canInvite())return;/* ورژن 2.30: send-invitation beside invitee auto-fills form, scrolls to it, waits for ارسال; never auto-sends. */var d=ensureInviteDraft(o);d.name=memberName(m)||"";d.email=memberEmail(m)||"";d.role=m.role||"employee";d.branch=(m.membership_org_id===o.id?(m.branch_id||((m.membership_branches||[])[0]||{}).branch_id||""):"");d.inviteId="";d.emailMember=knownExistingEmail(d.email);d.emailTick=false;d.emailTickFor="";d.permInvite=memberPermInvite(m);orgTab="invites";savePref("org-tab",orgTab);render();var sec=document.getElementById("inviteFormSection");if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});};});
-    /* ورژن 2.44: member/invitee search+filters+show more. */
+    /* ورژن 2.45: member/invitee search+filters+show more. */
     Array.prototype.forEach.call(document.querySelectorAll("[data-member-filter]"),function(el){
       var parts=el.getAttribute("data-member-filter").split(":");
       var apply=function(){
@@ -1850,7 +1855,7 @@
       msgErr=true;render();
     });
   }
-  /* ورژن 2.44: if the signed-in user is blocked or deleted, sign
+  /* ورژن 2.45: if the signed-in user is blocked or deleted, sign
      them out of the portal promptly: checked on load (loadSpaces),
      on focus/visibility return, and every 30 seconds. */
   var accountGuardBusy = false, accountGuardDone = false;
@@ -1879,7 +1884,7 @@
     if (!document.hidden) checkAccountGuard();
   });
   window.addEventListener("focus", function(){ checkAccountGuard();
-    /* ورژن 2.44: invite permission changed in settings (or a
+    /* ورژن 2.45: invite permission changed in settings (or a
        per-person exception) shows/hides دعوت‌ها on return to the
        portal, without reopening the app. Skip while typing. */
     var ae=document.activeElement;

@@ -74,7 +74,7 @@ var WGSupa = (function () {
   }
   function req(method, path, body, auth, extraHeaders, retried) {
     var useAuth = auth !== false;
-    /* ورژن 2.43: before any server write, re-check the account so a
+    /* ورژن 2.45: before any server write, re-check the account so a
        user blocked/deleted while signed in cannot keep acting until
        logout. Blocked/deleted: notify the portal (wg-account-*) to
        force sign-out, and refuse the write. */
@@ -417,7 +417,7 @@ var WGSupa = (function () {
         .then(function (r) { return r === true; })
         .catch(function () { return false; });
     },
-    /* ورژن 2.43 (Davoud: «اگر کاربری بلاک یا حذف شود باید از پرتال
+    /* ورژن 2.45 (Davoud: «اگر کاربری بلاک یا حذف شود باید از پرتال
        خارج شود»): while signed in, the portal re-checks the account.
        Deleted user: /auth/v1/user fails (refresh cannot revive a
        deleted account) -> {deleted:true} and the session is cleared.
@@ -621,7 +621,7 @@ var WGSupa = (function () {
         { "Prefer": "return=representation" }); },
     employees: function (orgId) {
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
-    /* ورژن 2.43: per-person invite-permission exception travels on
+    /* ورژن 2.45: per-person invite-permission exception travels on
        the invitation (perms.can_invite) and lands on the membership
        at accept; "" = organization settings default for the role. */
     invite: function (orgId, email, role, branchId, permInvite) {
