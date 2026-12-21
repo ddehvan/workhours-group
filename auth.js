@@ -575,19 +575,11 @@
     var empty = orgs.length ? "" : (spaces.owner
       ? '<p class="small">' + t("noOrgs") + "</p>"
       : '<div class="msg ok" role="status">' + esc(t("noOrgNotice").replace("{email}", (WGSupa.user()||{}).email || "")) + "</div>");
-    var createForm = spaces.owner ?
-      '<div id="createOrgForm"' + (createOrgOpen || !orgs.length ? '' : ' hidden') + '>' +
-      '<label class="f">' + t("orgName") + '</label><input id="newOrgName" name="organization" autocomplete="organization">' +
-      '<label class="f">' + t("currency") + '</label>' + choiceHtml("newOrgCurrency", CURRENCIES.map(function(c){return {value:c,label:c};}), "CAD") +
-      '<label class="f">' + t("timezone") + '</label>' + choiceHtml("newOrgTz", TIMEZONES.map(function(z){return {value:z,label:z};}), "America/Toronto") +
-      '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomplete="off">' +
-      '<button class="bigBtn teal" id="createOrgBtn" type="button">' + t("create") + "</button></div>" : "";
-    var create = spaces.owner ?
-      '<button class="bigBtn light createOrgToggle" id="createOrgToggle" type="button" aria-expanded="' +
-      (createOrgOpen || !orgs.length) + '">' + t(createOrgOpen || !orgs.length ? "hideCreateOrg" : "showCreateOrg") +
-      "</button>" + createForm : "";
     var nav=bottomNavHtml();
-    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"") + nav;
+    /* ورژن 2.59: ساخت مجموعه داخل تب مجموعه‌ها است، نه در کارت
+       فضاهای من که بالای همه‌ی تب‌ها (از جمله تنظیمات) دیده می‌شد
+       (Davoud Dec 21: «این نباید در قسمت ساخت مجموعه ها باشد؟»). */
+    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + "</section>" + myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"") + nav;
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
@@ -955,6 +947,21 @@
     });
     return out;
   }
+  /* ورژن 2.59: فرم ساخت مجموعه (نام، ارز، منطقه زمانی، ایمیل
+     دعوت مدیر) فقط در تب مجموعه‌ها و فقط برای مدیر برنامه. */
+  function createOrgHtml(){
+    if(!(spaces&&spaces.owner)) return "";
+    var orgs=spaces.orgs||[];
+    var open=createOrgOpen||!orgs.length;
+    return '<button class="bigBtn light createOrgToggle" id="createOrgToggle" type="button" aria-expanded="' +
+      open + '">' + t(open ? "hideCreateOrg" : "showCreateOrg") + "</button>" +
+      '<div id="createOrgForm"' + (open ? '' : ' hidden') + '>' +
+      '<label class="f">' + t("orgName") + '</label><input id="newOrgName" name="organization" autocomplete="organization">' +
+      '<label class="f">' + t("currency") + '</label>' + choiceHtml("newOrgCurrency", CURRENCIES.map(function(c){return {value:c,label:c};}), "CAD") +
+      '<label class="f">' + t("timezone") + '</label>' + choiceHtml("newOrgTz", TIMEZONES.map(function(z){return {value:z,label:z};}), "America/Toronto") +
+      '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomplete="off">' +
+      '<button class="bigBtn teal" id="createOrgBtn" type="button">' + t("create") + "</button></div>";
+  }
   function organizationsHtml(){
     if(!(spaces&&spaces.owner)) return "";
     var orgs=dedupeOrgs(spaces.orgs||[]);
@@ -974,7 +981,7 @@
         '<button class="smallBtn danger" type="button" data-delete-org="'+esc(o.id)+'">'+t("orgDelete")+'</button></span></div>'+
         (editingOrgId===o.id?orgEditHtml(o):'');
     }).join(""):'<p class="small">'+t("orgListNoMatch")+'</p>';
-    return '<section class="card" id="organizationsCard"><h2>'+t("orgsTab")+'</h2>'+
+    return '<section class="card" id="organizationsCard"><h2>'+t("orgsTab")+'</h2>'+createOrgHtml()+
       '<label class="f" for="orgListSearch">'+t("orgListSearch")+'</label>'+
       '<input id="orgListSearch" name="org-list-search" type="search" autocomplete="off" value="'+esc(orgListSearch)+'" placeholder="'+esc(t("orgListSearch"))+'">'+
       rows+
@@ -1160,7 +1167,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.58"),
+      return {name:WGRestore.backupFileName(now,"2.59"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }

@@ -25,6 +25,6 @@ ok(auth.includes('" · " + myRoleLabel(o)'),"current space meta separated label"
 ok((auth.match(/t\(o\.myRole\)/g)||[]).length===1,"membership role only for non-owner in myRoleLabel");
 ok(auth.includes("orgMemberRows.filter(function(m0){return m0.user_id!==meId;})"),"owner hidden from members list");
 ok(auth.includes('function canSeeBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner'),"no بخش‌ها for program manager");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.58"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v97"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.59"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v98"),"cache");
 console.log("role-hierarchy",n,"ok");

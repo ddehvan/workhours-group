@@ -13,8 +13,8 @@ const auth = read("auth.js");
 const client = read("supabase-client.js");
 const sql = read("supabase/first-run-bootstrap.sql");
 
-ok(read("index.html").includes("Version 2.58"), "version 2.50");
-ok(read("sw.js").includes("workhours-group-v97"), "cache v87");
+ok(read("index.html").includes("Version 2.59"), "version 2.50");
+ok(read("sw.js").includes("workhours-group-v98"), "cache v87");
 
 // detection: anon boolean RPC, only when signed out and no invite link
 ok(client.includes('/rest/v1/rpc/app_needs_bootstrap'), "bootstrap RPC called");

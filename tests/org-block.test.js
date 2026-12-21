@@ -7,7 +7,7 @@ const sql=fs.readFileSync(path.join(root,"supabase/block-organization.sql"),"utf
 const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
 const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
 let n=0;function has(s,m){assert.ok((auth+client+sql+app+sw).includes(s),m);n++;}
-has('spaces.owner ?\n      \'<div id="createOrgForm"',"create org UI owner only");
+has('function createOrgHtml(){\n    if(!(spaces&&spaces.owner)) return "";',"create org UI owner only, in orgs tab");
 has('if(!(spaces&&spaces.owner)){ msgSeq++;msg=t("ownerOnlyOrg")',"create org action owner guard");
 has('create policy orgs_owner_create',"RLS create policy");
 has('public.is_owner()\nand coalesce(blocked, false) = false',"RLS create owner only");
@@ -25,8 +25,8 @@ has('o.myRole==="manager"',"manager storage UI");
 has("create policy branches_insert","RLS branch insert policy");
 has("public.my_role(org_id) = 'manager'","RLS manager branches and storage");
 has('مدیر مجموعه می‌تواند بخش‌های این مجموعه را بسازد، ویرایش و حذف کند.',"FA departments note");
-has('Version 2.58',"version bump");
-has('workhours-group-v97',"cache bump");
+has('Version 2.59',"version bump");
+has('workhours-group-v98',"cache bump");
 has('platformManager:"مدیر برنامه"',"FA platform manager label");
 has('manager:"مدیر مجموعه"',"FA organization manager label");
 has('delete_organization',"delete org RPC");
