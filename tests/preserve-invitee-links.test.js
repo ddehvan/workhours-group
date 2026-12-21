@@ -74,8 +74,8 @@ ok(sql.includes("pg_event_trigger") &&
    sql.includes("drop event trigger if exists"),
   "stale event triggers dropped");
 ok(sql.includes("pg_trigger") && sql.includes("not t.tgisinternal") &&
-   sql.includes("drop trigger if exists %I on public.%I"),
-  "stale user triggers dropped by lookup");
+   sql.includes("drop trigger if exists %I on %I.%I"),
+  "stale user triggers dropped by lookup, auth included");
 ok(sql.includes("shift_people"), "shift_people stale reference handled");
 for (const dead of ["group_invites", "group_members",
                     "workspace_id"]) {
@@ -98,6 +98,46 @@ for (const tbl of ["invitee_links", "invitations", "memberships",
 ok(sql.indexOf("drop event trigger") <
    sql.indexOf("add column if not exists blocked"),
   "stale-trigger cleanup runs before other DDL");
+
+/* Stub-first: empty RLS-locked stubs for dropped names are created
+   before stale cleanup, so keep-list/policy/view/default stale
+   references stop erroring; stubs dropped at the end only if no
+   stale reference remains, pre-existing tables never dropped. */
+ok(sql.includes("_preserve_stubs") &&
+   sql.includes("to_regclass('public.' || t) is null"),
+  "stubs created only if missing");
+for (const dead of ["shifts", "shift_people", "group_invites",
+                    "group_members"]) {
+  ok(sql.includes("'" + dead + "'"), dead + " stubbed");
+}
+ok(sql.includes("enable row level security") &&
+   sql.includes("revoke all on public.%I from public, anon, authenticated"),
+  "stubs RLS-locked and revoked");
+ok(sql.indexOf("_preserve_stubs") <
+   sql.indexOf("drop event trigger"),
+  "stubs created before stale cleanup");
+ok(sql.includes("left_refs = 0") &&
+   sql.includes("drop table if exists public.%I") &&
+   sql.includes("where created"),
+  "stubs dropped only if created here and no stale refs remain");
+ok(sql.includes("empty stub tables kept"),
+  "stubs kept with notice if stale refs remain");
+ok(sql.includes("'email_has_account'"),
+  "email_has_account never dropped as stale");
+
+/* Diagnostic is read-only and covers every object kind. */
+const diag = fs.readFileSync(path.join(root,
+  "supabase/diagnose-stale-objects.sql"), "utf8");
+for (const kind of ["function", "trigger", "event trigger",
+                    "policy", "view", "materialized view", "rule",
+                    "check constraint", "column default / generated",
+                    "index expression", "stub table present"]) {
+  ok(diag.includes("'" + kind + "'"), "diagnostic lists " + kind);
+}
+ok(!/^\s*(create|drop|alter|update|delete|insert)\b/im.test(
+     diag.split("\n").filter(l => !l.trim().startsWith("--"))
+       .join("\n")),
+  "diagnostic is read-only");
 
 /* ورژن 2.38: invitee list scoped to the organization selected at
    the top; switching organization hides the other org's invitees;

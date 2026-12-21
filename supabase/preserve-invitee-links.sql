@@ -8,21 +8,73 @@
 -- Real schema tables only; there is no shifts table in this
 -- schema (clock entries are record rows of type 'shift'), and
 -- nothing here references one.
--- The live database still carries stale prototype triggers and
--- functions referencing dropped tables/columns (shifts,
--- shift_people, group_invites, group_members, workspace_id).
--- They are dropped first, across the whole public schema, by
--- prosrc lookup in pg_proc / pg_trigger / pg_event_trigger,
--- before any DDL or backfill can fire them; backfill then also
--- runs with user triggers disabled. Current functions named in
--- the repo SQL files are never dropped.
+-- The live database still carries stale prototype objects
+-- referencing dropped tables/columns (shifts, shift_people,
+-- group_invites, group_members, workspace_id). Dropping them by
+-- prosrc lookup alone kept failing: a stale body can hide in a
+-- keep-list function name, a policy, a view, a column default,
+-- or behind another function, and cascade-dropping keep-list
+-- helpers (is_owner/is_member/...) would take RLS policies with
+-- them. Robust order instead:
+--   1. Stub-first: create EMPTY stub tables for the four dropped
+--      names (only if missing), RLS on, no policies, revoked
+--      from anon/authenticated. Inside this transaction they are
+--      invisible outside; any stale object that fires during the
+--      migration now finds an empty table instead of erroring.
+--      Broad plausible columns cover stale column references.
+--   2. Drop stale triggers/rules/checks/functions by prosrc
+--      lookup (keep-list functions are never dropped; several
+--      are recreated below with clean bodies).
+--   3. Run the migration; backfill with user triggers disabled.
+--   4. Drop the stubs created in step 1 ONLY if no function,
+--      policy, view, rule, check or default still references a
+--      dropped name; otherwise keep the empty stubs and raise a
+--      notice. supabase/diagnose-stale-objects.sql (read-only)
+--      lists whatever remains.
 -- ورژن 2.37: the app scopes «کسانی که من دعوت کرده‌ام» to the
 -- organization selected at the top (membership_org_id = link
 -- org_id); deleted-organization links show only in personal space.
 begin;
 set local check_function_bodies = off;
 
--- Drop stale triggers (table + event) whose function body, or a
+-- Step 1: stub tables for the dropped prototype names.
+create temp table _preserve_stubs (
+  name text primary key, created boolean not null
+) on commit drop;
+do $$
+declare
+  t text;
+  cols text := 'id uuid default gen_random_uuid(), '
+    || 'user_id uuid, org_id uuid, workspace_id uuid, '
+    || 'group_id uuid, branch_id uuid, membership_id uuid, '
+    || 'invited_by uuid, invitee_id uuid, inviter_id uuid, '
+    || 'shift_id uuid, person_id uuid, supervisor_id uuid, '
+    || 'email text, role text, status text, name text, '
+    || 'scope text, active boolean default true, '
+    || 'is_primary boolean default false, '
+    || 'starts_at timestamptz, ends_at timestamptz, '
+    || 'created_at timestamptz default now(), '
+    || 'updated_at timestamptz default now(), '
+    || 'work_date date, minutes numeric, amount numeric';
+begin
+  create extension if not exists pgcrypto;
+  foreach t in array array['shifts', 'shift_people',
+      'group_invites', 'group_members'] loop
+    if to_regclass('public.' || t) is null then
+      execute format('create table public.%I (%s)', t, cols);
+      execute format(
+        'alter table public.%I enable row level security', t);
+      execute format(
+        'revoke all on public.%I from public, anon, authenticated',
+        t);
+      insert into _preserve_stubs values (t, true);
+    else
+      insert into _preserve_stubs values (t, false);
+    end if;
+  end loop;
+end $$;
+
+-- Step 2: drop stale triggers (table + event) whose function body, or a
 -- function it calls, references the dropped prototype tables.
 -- Such a trigger can only fail; nothing current uses those tables.
 do $$
@@ -33,6 +85,7 @@ declare
   keep text[] := array[
     'accept_invitation', 'can_see_user', 'claim_my_invitee_links',
     'delete_my_invitee_link', 'delete_organization',
+    'email_has_account',
     'guard_organization_block', 'invitation_link_sync',
     'invite_link_info', 'is_member', 'is_org_blocked', 'is_owner',
     'membership_link_sync', 'my_all_invitees',
@@ -57,14 +110,17 @@ begin
   loop
     execute format('drop event trigger if exists %I', r.name);
   end loop;
-  -- Table triggers on EVERY public table, same test.
+  -- Table triggers on EVERY table (auth included: a stale
+  -- trigger on auth.users fires on user delete), same test.
   for r in
-    select t.tgname as name, rel.relname as tbl
+    select t.tgname as name, rel.relname as tbl,
+           n.nspname as sch
     from pg_trigger t
     join pg_class rel on rel.oid = t.tgrelid
     join pg_namespace n on n.oid = rel.relnamespace
     join pg_proc p on p.oid = t.tgfoid
-    where n.nspname = 'public' and not t.tgisinternal
+    where n.nspname not in ('pg_catalog', 'information_schema')
+      and not t.tgisinternal
       and p.proname <> all (keep)
       and (p.prosrc ~* pat
        or exists (select 1 from pg_proc c
@@ -74,8 +130,8 @@ begin
                     and c.prosrc ~* pat
                     and p.prosrc ~* ('\m' || c.proname || '\s*\(')))
   loop
-    execute format('drop trigger if exists %I on public.%I',
-      r.name, r.tbl);
+    execute format('drop trigger if exists %I on %I.%I',
+      r.name, r.sch, r.tbl);
   end loop;
   -- Stale rules / check constraints on every public table: a rule
   -- rewrites the backfill UPDATE itself, and a check constraint
@@ -595,5 +651,69 @@ end;
 $$ language plpgsql security definer set search_path = public;
 grant execute on function public.delete_my_invitee_link(uuid)
   to authenticated;
+
+-- Step 4: drop stubs created in step 1 only if nothing still
+-- references a dropped name. If a keep-list function, policy,
+-- view, rule, check or default still does, keep the empty
+-- RLS-locked stubs (they make that object return empty/false
+-- instead of erroring) and say so; diagnose-stale-objects.sql
+-- lists the remainder. Pre-existing real tables are never dropped.
+do $$
+declare
+  pat text := '\m(shifts|shift_people|group_invites|'
+    || 'group_members|workspace_id)\M';
+  left_refs int;
+  r record;
+begin
+  select
+    (select count(*) from pg_proc p
+     join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname not in ('pg_catalog', 'information_schema')
+       and p.prosrc ~* pat)
+    + (select count(*) from pg_policies pol
+       where coalesce(pol.qual, '') || ' ' ||
+             coalesce(pol.with_check, '') ~* pat)
+    + (select count(*) from pg_views v
+       where v.schemaname not in
+             ('pg_catalog', 'information_schema')
+         and v.definition ~* pat)
+    + (select count(*) from pg_matviews m
+       where m.schemaname not in
+             ('pg_catalog', 'information_schema')
+         and m.definition ~* pat)
+    + (select count(*) from pg_rewrite rw
+       join pg_class rel on rel.oid = rw.ev_class
+       join pg_namespace n on n.oid = rel.relnamespace
+       where n.nspname not in
+             ('pg_catalog', 'information_schema')
+         and rw.rulename <> '_RETURN'
+         and pg_get_ruledef(rw.oid) ~* pat)
+    + (select count(*) from pg_constraint con
+       join pg_class rel on rel.oid = con.conrelid
+       join pg_namespace n on n.oid = rel.relnamespace
+       where n.nspname not in
+             ('pg_catalog', 'information_schema')
+         and con.contype = 'c'
+         and pg_get_constraintdef(con.oid) ~* pat)
+    + (select count(*) from pg_attrdef ad
+       join pg_class rel on rel.oid = ad.adrelid
+       join pg_namespace n on n.oid = rel.relnamespace
+       where n.nspname not in
+             ('pg_catalog', 'information_schema')
+         and pg_get_expr(ad.adbin, ad.adrelid) ~* pat)
+  into left_refs;
+  if left_refs = 0 then
+    for r in select name from _preserve_stubs where created loop
+      execute format('drop table if exists public.%I', r.name);
+    end loop;
+    raise notice 'preserve-invitee-links: stub tables dropped, '
+      'no stale references remain';
+  else
+    raise notice 'preserve-invitee-links: % stale reference(s) '
+      'remain; empty stub tables kept (RLS on, no policies). '
+      'Run supabase/diagnose-stale-objects.sql to list them.',
+      left_refs;
+  end if;
+end $$;
 
 commit;
