@@ -4,7 +4,9 @@ const auth=fs.readFileSync(path.join(__dirname,"..","auth.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
 let n=0; function has(s,m){assert.ok(auth.includes(s),m);n++;}
 has('id="orgPickerBtn"',"compact current-space combo");
-has('id="orgPickerPanel"',"dropdown panel");
+has('id="orgPickerPanel"',"bottom sheet panel");
+has('orgSheetBackdrop',"sheet backdrop");
+has('id="orgSheetClose"',"sheet close button");
 has('id="orgSearch"',"search inside panel");
 has('data-select-personal',"personal separate option");
 has('id="personalSpaceItem"',"personal item can hide while searching");
@@ -18,5 +20,5 @@ has('currentSpace:"Current space"',"EN current space");
 has('currentSpace:"فضای فعلی"',"FA current space");
 has('currentSpace:"Geçerli alan"',"TR current space");
 assert.ok(!auth.includes('class="spaceRow orgRow"'),"no long vertical org rows"); n++;
-assert.ok(css.includes(".orgPickerPanel")&&css.includes(".orgItems{max-height:"),"scrollable compact panel"); n++;
+assert.ok(css.includes(".orgSheetBackdrop")&&css.includes("touch-action:pan-y")&&css.includes("overscroll-behavior:contain"),"sheet smooth scroll, no stuck dropdown"); n++;
 console.log("org-selector tests passed:",n);

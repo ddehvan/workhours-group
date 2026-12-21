@@ -338,7 +338,25 @@
     fa:{settingsSetup:"ذخیره تنظیمات شخصی شما به به‌روزرسانی یک‌باره دیتابیس در supabase/per-user-settings.sql و supabase/invite-roles-govern.sql نیاز دارد. آن فایل‌ها را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید."},
     tr:{settingsSetup:"Kişisel ayarlarınızı kaydetmek için supabase/per-user-settings.sql ve supabase/invite-roles-govern.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin."}
   };
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  /* ورژن 2.55: مجموعه‌ها برای مدیر برنامه (Davoud Dec 20:
+     «مجموعه ها را نشان دهد و حذف ویرایش و بلاک داشته باشد»). */
+  var ORG_LIST_STR={
+    en:{orgsTab:"Organizations",orgListSearch:"Search organizations by name",orgListNoMatch:"No organization matches your search.",orgName:"Organization name",currency:"Currency",timezone:"Timezone",editOrg:"Edit organization",saveOrg:"Save organization",orgDelete:"Delete",orgBlock:"Block",orgUnblock:"Unblock",orgBlockedChip:"Blocked",closeSheet:"Close"},
+    fa:{orgsTab:"مجموعه‌ها",orgListSearch:"جستجوی مجموعه با نام",orgListNoMatch:"مجموعه‌ای با این جستجو پیدا نشد.",orgName:"نام مجموعه",currency:"ارز",timezone:"منطقه‌ی زمانی",editOrg:"ویرایش مجموعه",saveOrg:"ذخیره مجموعه",orgDelete:"حذف",orgBlock:"بلاک",orgUnblock:"رفع بلاک",orgBlockedChip:"بلاک‌شده",closeSheet:"بستن"},
+    tr:{orgsTab:"Kuruluşlar",orgListSearch:"Kuruluşları ada göre ara",orgListNoMatch:"Aramanızla eşleşen kuruluş yok.",orgName:"Kuruluş adı",currency:"Para birimi",timezone:"Saat dilimi",editOrg:"Kuruluşu düzenle",saveOrg:"Kuruluşu kaydet",orgDelete:"Sil",orgBlock:"Engelle",orgUnblock:"Engeli kaldır",orgBlockedChip:"Engellendi",closeSheet:"Kapat"},
+    fr:{orgsTab:"Organisations",orgListSearch:"Rechercher une organisation par nom",orgListNoMatch:"Aucune organisation ne correspond.",orgName:"Nom de l’organisation",currency:"Devise",timezone:"Fuseau horaire",editOrg:"Modifier l’organisation",saveOrg:"Enregistrer l’organisation",orgDelete:"Supprimer",orgBlock:"Bloquer",orgUnblock:"Débloquer",orgBlockedChip:"Bloquée",closeSheet:"Fermer"},
+    az:{orgsTab:"Təşkilatlar",orgListSearch:"Təşkilatı ada görə axtar",orgListNoMatch:"Axtarışa uyğun təşkilat yoxdur.",orgName:"Təşkilat adı",currency:"Valyuta",timezone:"Saat qurşağı",editOrg:"Təşkilatı redaktə et",saveOrg:"Təşkilatı yadda saxla",orgDelete:"Sil",orgBlock:"Blokla",orgUnblock:"Bloku aç",orgBlockedChip:"Bloklanıb",closeSheet:"Bağla"},
+    es:{orgsTab:"Organizaciones",orgListSearch:"Buscar organizaciones por nombre",orgListNoMatch:"Ninguna organización coincide.",orgName:"Nombre de la organización",currency:"Moneda",timezone:"Zona horaria",editOrg:"Editar organización",saveOrg:"Guardar organización",orgDelete:"Eliminar",orgBlock:"Bloquear",orgUnblock:"Desbloquear",orgBlockedChip:"Bloqueada",closeSheet:"Cerrar"},
+    ru:{orgsTab:"Организации",orgListSearch:"Поиск организации по названию",orgListNoMatch:"Организация не найдена.",orgName:"Название организации",currency:"Валюта",timezone:"Часовой пояс",editOrg:"Изменить организацию",saveOrg:"Сохранить организацию",orgDelete:"Удалить",orgBlock:"Заблокировать",orgUnblock:"Разблокировать",orgBlockedChip:"Заблокирована",closeSheet:"Закрыть"},
+    ar:{orgsTab:"المنظمات",orgListSearch:"ابحث عن منظمة بالاسم",orgListNoMatch:"لا توجد منظمة مطابقة.",orgName:"اسم المنظمة",currency:"العملة",timezone:"المنطقة الزمنية",editOrg:"تعديل المنظمة",saveOrg:"حفظ المنظمة",orgDelete:"حذف",orgBlock:"حظر",orgUnblock:"إلغاء الحظر",orgBlockedChip:"محظورة",closeSheet:"إغلاق"},
+    pa:{orgsTab:"ਸੰਸਥਾਵਾਂ",orgListSearch:"ਨਾਂ ਨਾਲ ਸੰਸਥਾ ਲੱਭੋ",orgListNoMatch:"ਕੋਈ ਸੰਸਥਾ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ।",orgName:"ਸੰਸਥਾ ਦਾ ਨਾਂ",currency:"ਮੁਦਰਾ",timezone:"ਸਮਾਂ ਖੇਤਰ",editOrg:"ਸੰਸਥਾ ਬਦਲੋ",saveOrg:"ਸੰਸਥਾ ਸੰਭਾਲੋ",orgDelete:"ਮਿਟਾਓ",orgBlock:"ਬਲਾਕ",orgUnblock:"ਬਲਾਕ ਹਟਾਓ",orgBlockedChip:"ਬਲਾਕ ਕੀਤੀ",closeSheet:"ਬੰਦ ਕਰੋ"},
+    hi:{orgsTab:"संगठन",orgListSearch:"नाम से संगठन खोजें",orgListNoMatch:"कोई संगठन मेल नहीं खाता।",orgName:"संगठन का नाम",currency:"मुद्रा",timezone:"समय क्षेत्र",editOrg:"संगठन बदलें",saveOrg:"संगठन सहेजें",orgDelete:"हटाएँ",orgBlock:"ब्लॉक",orgUnblock:"ब्लॉक हटाएँ",orgBlockedChip:"ब्लॉक किया गया",closeSheet:"बंद करें"},
+    zh:{orgsTab:"组织",orgListSearch:"按名称搜索组织",orgListNoMatch:"没有符合的组织。",orgName:"组织名称",currency:"货币",timezone:"时区",editOrg:"编辑组织",saveOrg:"保存组织",orgDelete:"删除",orgBlock:"封锁",orgUnblock:"解除封锁",orgBlockedChip:"已封锁",closeSheet:"关闭"},
+    it:{orgsTab:"Organizzazioni",orgListSearch:"Cerca organizzazioni per nome",orgListNoMatch:"Nessuna organizzazione corrisponde.",orgName:"Nome organizzazione",currency:"Valuta",timezone:"Fuso orario",editOrg:"Modifica organizzazione",saveOrg:"Salva organizzazione",orgDelete:"Elimina",orgBlock:"Blocca",orgUnblock:"Sblocca",orgBlockedChip:"Bloccata",closeSheet:"Chiudi"},
+    tl:{orgsTab:"Mga organisasyon",orgListSearch:"Maghanap ng organisasyon ayon sa pangalan",orgListNoMatch:"Walang organisasyong tumutugma.",orgName:"Pangalan ng organisasyon",currency:"Pera",timezone:"Time zone",editOrg:"I-edit ang organisasyon",saveOrg:"I-save ang organisasyon",orgDelete:"Tanggalin",orgBlock:"I-block",orgUnblock:"Alisin ang block",orgBlockedChip:"Naka-block",closeSheet:"Isara"},
+    uk:{orgsTab:"Організації",orgListSearch:"Пошук організації за назвою",orgListNoMatch:"Організацію не знайдено.",orgName:"Назва організації",currency:"Валюта",timezone:"Часовий пояс",editOrg:"Редагувати організацію",saveOrg:"Зберегти організацію",orgDelete:"Видалити",orgBlock:"Заблокувати",orgUnblock:"Розблокувати",orgBlockedChip:"Заблоковано",closeSheet:"Закрити"}
+  };
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -366,6 +384,7 @@
   var backupState = {dest:"",branch:"",branches:{},parsed:null,fileName:"",
     busy:false,status:"",statusErr:false,emailTick:false,email:""};
   var orgSearch = "";
+  var orgListSearch="", orgListShown=50, editingOrgId="";
   var memberFilters = {invitees:{q:"",role:"",branch:"",inviter:"",shown:50},orgMembers:{q:"",role:"",branch:"",inviter:"",shown:50}};
   var orgPickerOpen = false, createOrgOpen = false;
   /* ورژن 2.34: per-user preferences (Davoud Dec 20 19:43: he pinned
@@ -402,6 +421,7 @@
     memberFilters={invitees:{q:"",role:"",branch:"",inviter:"",shown:50},orgMembers:{q:"",role:"",branch:"",inviter:"",shown:50}};
     backupState={dest:"",branch:"",branches:{},parsed:null,fileName:"",busy:false,status:"",statusErr:false,emailTick:false,email:""};
     orgSearch=""; orgPickerOpen=false; createOrgOpen=false;
+    orgListSearch=""; orgListShown=50; editingOrgId="";
     editingBranch=null; editingMemberId=null; inviteeOrgRows={};
     inviteEmailState={}; branchRows=[]; inviteRows=[]; orgMemberRows=[];
     personalPhotoCount=null; personalPhotoKey="";
@@ -409,7 +429,7 @@
       try { selectedOrgId=localStorage.getItem(prefKey("selected-org"))||"";
         selectedSpace=localStorage.getItem(prefKey("selected-space"))||"";
         orgTab=localStorage.getItem(prefKey("org-tab"))||"invites"; } catch(e) {}
-      if(["invites","branches","settings","backup","user"].indexOf(orgTab)<0) orgTab="invites";
+      if(["invites","branches","orgs","settings","backup","user"].indexOf(orgTab)<0) orgTab="invites";
       pinnedOrgIds=storedIds(prefKey("pinned-orgs"));
       recentOrgIds=storedIds(prefKey("recent-orgs"));
     }
@@ -506,29 +526,39 @@
         WGOrgSearch.squeeze(name).indexOf(WGOrgSearch.squeeze(q)) >= 0;
     });
   }
+  /* ورژن 2.55: کومبوی فضاهای من موقع پایین کشیدن گیر می‌کرد
+     (Davoud Dec 20: «کومبو فضاهای من را دوست ندارم موقع پایین
+     کشیدن گیر میکند» + «یک فکر دیگر بکن»). It is now a bottom
+     sheet: tap فضاهای من, sheet rises with search, فضای شخصی +
+     organizations, star pin, selected check, close button and
+     smooth touch scroll. No stuck dropdown overlay. */
   function orgPickerHtml(orgs) {
     var personalSel = selectedSpace === "personal" || !orgs.length;
-    return '<div class="orgPicker" id="orgPicker">' +
-      '<label class="f" for="orgPickerBtn">' + t("currentSpace") + '</label>' +
-      '<button class="orgPickerBtn" id="orgPickerBtn" type="button" aria-haspopup="listbox" aria-expanded="' + orgPickerOpen + '">' +
-      '<span class="orgPickerText"><strong>' + esc(currentSpaceLabel()) + '</strong>' +
-      '<span>' + esc(currentSpaceMeta()) + '</span></span>' +
-      '<span class="orgPickerChevron" aria-hidden="true">▾</span></button>' +
-      '<div class="orgPickerPanel" id="orgPickerPanel" role="listbox" aria-label="' + esc(t("chooseSpace")) + '"' +
-      (orgPickerOpen ? '' : ' hidden') + '>' +
+    var sheet = !orgPickerOpen ? "" :
+      '<div class="orgSheetBackdrop" id="orgPickerPanel" role="dialog" aria-modal="true" aria-label="' + esc(t("chooseSpace")) + '">' +
+      '<div class="orgSheet" role="listbox" aria-label="' + esc(t("chooseSpace")) + '">' +
+      '<div class="orgSheetHead"><strong>' + t("mySpaces") + '</strong>' +
+      '<button class="orgSheetClose" id="orgSheetClose" type="button" aria-label="' + esc(t("closeSheet")) + '" title="' + esc(t("closeSheet")) + '">×</button></div>' +
       '<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>' +
       '<input id="orgSearch" name="org-search" type="search" autocomplete="off" value="' + esc(orgSearch) +
       '" placeholder="' + esc(t("searchOrg")) + '" aria-label="' + esc(t("searchOrg")) + '">' +
       '<button class="orgSearchClear" id="orgSearchClear" type="button" aria-label="' + esc(t("clearSearch")) +
       '" title="' + esc(t("clearSearch")) + '"' + (orgSearch ? "" : " hidden") + '>×</button></div>' +
       '<p class="small orgCount" id="orgCount"></p>' +
+      '<div class="orgSheetList">' +
       '<div class="orgItem personalItem' + (personalSel ? ' isSelected' : '') + '" id="personalSpaceItem" role="option" aria-selected="' + personalSel + '"' + (personalMatchesSearch() ? '' : ' hidden') + '>' +
       '<button class="orgItemMain" type="button" data-select-personal="1">' +
       '<span class="orgItemText"><strong>' + t("personal") + '</strong>' +
       '<span class="orgItemMeta">' + t("personal") + '</span></span>' +
       '<span class="orgCheck" aria-hidden="true">' + (personalSel ? '✓' : '') + '</span></button></div>' +
       '<div class="orgItems" id="orgRows">' + orgItemsHtml() + '</div>' +
-      '</div></div>';
+      '</div></div></div>';
+    return '<div class="orgPicker" id="orgPicker">' +
+      '<label class="f" for="orgPickerBtn">' + t("currentSpace") + '</label>' +
+      '<button class="orgPickerBtn" id="orgPickerBtn" type="button" aria-haspopup="dialog" aria-expanded="' + orgPickerOpen + '">' +
+      '<span class="orgPickerText"><strong>' + esc(currentSpaceLabel()) + '</strong>' +
+      '<span>' + esc(currentSpaceMeta()) + '</span></span>' +
+      '<span class="orgPickerChevron" aria-hidden="true">▾</span></button>' + sheet + '</div>';
   }
   function spacesHtml() {
     if (!spaces) return '<p class="small">' + t("checking") + "</p>";
@@ -881,13 +911,59 @@
       var el=document.getElementById(id); if(el) el.textContent=text;
     });
   }
-  function orgEditHtml(o, manage){
+  /* ورژن 2.55: ویرایش مجموعه داخل مجموعه‌ها است، نه تنظیمات
+     (Davoud Dec 20: «ویرایش مجموعه باید داخل مجموعه ها باشد»). */
+  function orgEditHtml(o){
     if(!(spaces&&spaces.owner)) return "";
-    return '<section class="card"><h2>'+t("editOrg")+' · '+esc(o.name)+'</h2>'+
-      '<label class="f" for="editOrgName">'+t("orgName")+'</label><input id="editOrgName" name="organization" value="'+esc(o.name||"")+'" autocomplete="organization">'+
-      '<label class="f">'+t("currency")+'</label>'+choiceHtml("editOrgCurrency",CURRENCIES.map(function(c){return {value:c,label:c};}),o.currency||"CAD")+
-      '<label class="f">'+t("timezone")+'</label>'+choiceHtml("editOrgTz",TIMEZONES.map(function(z){return {value:z,label:z};}),o.timezone||"America/Toronto")+
-      '<button class="bigBtn teal" id="editOrgSave" type="button">'+t("saveOrg")+'</button>'+(spaces&&spaces.owner?'<p class="small">'+t("ownerOnlyOrg")+'</p><button class="bigBtn '+(o.blocked?'teal':'danger')+'" id="blockOrgToggle" type="button">'+t(o.blocked?"unblockOrg":"blockOrg")+'</button><button class="bigBtn danger" id="deleteOrgBtn" type="button">'+t("deleteOrg")+'</button>':'')+'</section>';
+    var id=esc(o.id);
+    return '<div class="orgEditForm"><h2>'+t("editOrg")+' · '+esc(o.name)+'</h2>'+
+      '<label class="f" for="editOrgName-'+id+'">'+t("orgName")+'</label><input id="editOrgName-'+id+'" name="organization" value="'+esc(o.name||"")+'" autocomplete="organization">'+
+      '<label class="f">'+t("currency")+'</label>'+choiceHtml("editOrgCurrency-"+id,CURRENCIES.map(function(c){return {value:c,label:c};}),o.currency||"CAD")+
+      '<label class="f">'+t("timezone")+'</label>'+choiceHtml("editOrgTz-"+id,TIMEZONES.map(function(z){return {value:z,label:z};}),o.timezone||"America/Toronto")+
+      '<button class="bigBtn teal" type="button" data-save-org="'+id+'">'+t("saveOrg")+'</button></div>';
+  }
+  function organizationsHtml(){
+    if(!(spaces&&spaces.owner)) return "";
+    var orgs=(spaces.orgs||[]).slice();
+    var q=WGOrgSearch.normalize(orgListSearch);
+    var filtered=orgs.filter(function(o){
+      if(!q) return true;
+      var name=WGOrgSearch.normalize(o.name);
+      return name.indexOf(q)>=0||WGOrgSearch.squeeze(name).indexOf(WGOrgSearch.squeeze(q))>=0;
+    });
+    var pg=WGMemberSearch.page(filtered,orgListShown);
+    var rows=pg.rows.length?pg.rows.map(function(o){
+      return '<div class="branchRow"><div><strong>'+esc(o.name)+'</strong>'+
+        (o.blocked?' <span class="chip">'+t("orgBlockedChip")+'</span>':'')+
+        '<div class="small">'+esc(o.currency||"CAD")+' · '+esc(o.timezone||"America/Toronto")+'</div></div>'+
+        '<span><button class="smallBtn" type="button" data-edit-org="'+esc(o.id)+'">'+t("editMember")+'</button> '+
+        '<button class="smallBtn" type="button" data-block-org="'+esc(o.id)+'">'+t(o.blocked?"orgUnblock":"orgBlock")+'</button> '+
+        '<button class="smallBtn danger" type="button" data-delete-org="'+esc(o.id)+'">'+t("orgDelete")+'</button></span></div>'+
+        (editingOrgId===o.id?orgEditHtml(o):'');
+    }).join(""):'<p class="small">'+t("orgListNoMatch")+'</p>';
+    return '<section class="card" id="organizationsCard"><h2>'+t("orgsTab")+'</h2>'+
+      '<label class="f" for="orgListSearch">'+t("orgListSearch")+'</label>'+
+      '<input id="orgListSearch" name="org-list-search" type="search" autocomplete="off" value="'+esc(orgListSearch)+'" placeholder="'+esc(t("orgListSearch"))+'">'+
+      rows+
+      '<p class="small">'+t("memberCount").replace("{shown}",pg.rows.length).replace("{total}",pg.total)+'</p>'+
+      (pg.hasMore?'<button class="bigBtn light" type="button" id="orgListMore">'+t("showMore")+'</button>':'')+
+      '</section>';
+  }
+  /* ورژن 2.55: برای مدیر برنامه تنظیمات شخصی حقوق/پورسانت/عکس
+     لازم نیست (Davoud Dec 20: «همه تنظیمات به غیر از برگشت به
+     تنظیمات اولیه متن دعوت منطقه زمانی»). Only reset, invite
+     text, timezone and چه کسانی امکان دعوت دارند stay. */
+  function ownerSettingsHtml(){
+    var o=selectedOrg();
+    var tz=o?'<section class="card" id="ownerTimezoneCard"><h2>'+t("timezone")+' · '+esc(o.name)+'</h2>'+
+      '<label class="f">'+t("timezone")+'</label>'+choiceHtml("ownerTimezone",TIMEZONES.map(function(z){return {value:z,label:z};}),o.timezone||"America/Toronto")+
+      '<button class="bigBtn teal" id="ownerTimezoneSave" type="button">'+t("saveOrg")+'</button></section>':"";
+    var reset='<section class="card dangerZone" id="dangerCard"><h2 id="dangerTitle">'+esc(ps("dangerZone"))+'</h2>'+
+      '<div class="hint" id="dangerHint">'+esc(ps("dangerHint"))+'</div>'+
+      '<button type="button" class="btn danger" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
+    if(!o) return reset;
+    return tz+inviteRolesHtml(o)+
+      '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+reset;
   }
   function inviteRolesHtml(o){
     /* ورژن 2.53: show the governing copy (مدیر مجموعه), not a
@@ -938,6 +1014,7 @@
     if(!spaces) return [settings,backup,["user",t("userTab")]];
     var tabs=[];
     if(canManageOrg()||canInvite()) tabs.push(["invites",t("invites")]);
+    if(spaces.owner) tabs.push(["orgs",t("orgsTab")]);
     if(canSeeBranches()) tabs.push(["branches",t("branches")]);
     tabs.push(settings,backup,["user",t("userTab")]);
     return tabs;
@@ -945,6 +1022,7 @@
   var NAV_ICONS={
     invites:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4 7 8 6 8-6"/></svg>',
     branches:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 5.5 4h13L20 10.5"/><path d="M4 10.5a2.8 2.8 0 0 0 5.3 0 2.8 2.8 0 0 0 5.4 0 2.8 2.8 0 0 0 5.3 0"/><path d="M5.5 14v6h13v-6"/><path d="M9.5 20v-4h5v4"/></svg>',
+    orgs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h4M8 11h4M8 15h4"/></svg>',
     settings:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg>',
     backup:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v4H4z"/><path d="M5.5 9.5v9h13v-9"/><path d="M12 12v6"/><path d="m9 15.5 3 3 3-3"/></svg>',
     user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>'
@@ -1048,7 +1126,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.54"),
+      return {name:WGRestore.backupFileName(now,"2.55"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -1444,10 +1522,12 @@
     if(orgTab==="backup") return backupCardHtml();
     if(orgTab==="user") return userPanelHtml();
     var o=activeOrg();
+    if(orgTab==="orgs") return organizationsHtml();
     if(orgTab==="settings"){
+      if(spaces&&spaces.owner) return ownerSettingsHtml();
       var personal=personalSettingsHtml();
       if(!o||!canManageOrg()) return personal;
-      return personal+orgEditHtml(o,true)+inviteRolesHtml(o)+
+      return personal+inviteRolesHtml(o)+
         '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
     }
     if(!o) return "";
@@ -1819,7 +1899,13 @@
     if((b=document.getElementById("inviteShare")))b.onclick=function(){shareInviteMessage();};
     if((b=document.getElementById("inviteTemplateSave")))b.onclick=function(){saveInviteTemplate(false);};
     if((b=document.getElementById("inviteTemplateReset")))b.onclick=function(){saveInviteTemplate(true);};
-    if((b=document.getElementById("editOrgSave")))b.onclick=saveOrgEdit;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-org]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-org");editingOrgId=editingOrgId===id?null:id;render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-org]"),function(btn){btn.onclick=function(){saveOrgEdit(btn.getAttribute("data-save-org"));};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-block-org]"),function(btn){btn.onclick=function(){toggleBlockOrg(btn.getAttribute("data-block-org"));};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-org]"),function(btn){btn.onclick=function(){deleteOrg(btn.getAttribute("data-delete-org"));};});
+    if((b=document.getElementById("orgListSearch")))b.addEventListener("input",function(){orgListSearch=b.value;orgListShown=WGMemberSearch.PAGE;var pos=b.selectionStart;render();var again=document.getElementById("orgListSearch");if(again){again.focus();try{again.setSelectionRange(pos,pos);}catch(e){}}});
+    if((b=document.getElementById("orgListMore")))b.onclick=function(){orgListShown+=WGMemberSearch.PAGE;render();};
+    if((b=document.getElementById("ownerTimezoneSave")))b.onclick=saveOwnerTimezone;
     if((b=document.getElementById("inviteRolesSave")))b.onclick=saveInviteRoles;
     /* ورژن 2.53: تنظیمات قبلی عینا، شخصی برای هر کاربر. */
     ["rateInput","percentInput","taxRateInput","anchorInput","photoOnPunchInput",
@@ -1853,8 +1939,6 @@
         personalPhotoKey=""; personalPhotoCount=null; render();
       }).catch(function(e){ msg=friendly(e); msgErr=true; render(); });
     };
-    if((b=document.getElementById("blockOrgToggle")))b.onclick=toggleBlockOrg;
-    if((b=document.getElementById("deleteOrgBtn")))b.onclick=deleteOrg;
 
 
   }
@@ -1905,10 +1989,17 @@
     var pickerBtn=document.getElementById("orgPickerBtn");
     if(pickerBtn) pickerBtn.onclick=function(ev){
       ev.stopPropagation(); orgPickerOpen=!orgPickerOpen; render();
-      if(orgPickerOpen){ fitOrgPicker(); var si=document.getElementById("orgSearch"); if(si && (spaces.orgs||[]).length>6) si.focus(); }
     };
+    try{ document.body.style.overflow=orgPickerOpen?"hidden":""; }catch(e){}
     var panel=document.getElementById("orgPickerPanel");
-    if(panel) panel.onclick=function(ev){ ev.stopPropagation(); };
+    if(panel) panel.onclick=function(ev){
+      if(ev.target===panel){ orgPickerOpen=false; render(); }
+      ev.stopPropagation();
+    };
+    var closeBtn=document.getElementById("orgSheetClose");
+    if(closeBtn) closeBtn.onclick=function(ev){
+      ev.stopPropagation(); orgPickerOpen=false; render();
+    };
     document.onclick=function(ev){
       if(orgPickerOpen && !ev.target.closest("#orgPicker")){ orgPickerOpen=false; render(); }
     };
@@ -2119,17 +2210,27 @@
       } else { msg=settingsSaveError(e); msgErr=true; render(); }
     });
   }
-  function saveOrgEdit(){
-    var o=selectedOrg(); if(!o||!(spaces&&spaces.owner))return;
-    var name=document.getElementById("editOrgName").value.trim();
+  function orgById(id){ return ((spaces&&spaces.orgs)||[]).find(function(o){return o.id===id;}); }
+  function saveOrgEdit(id){
+    var o=orgById(id); if(!o||!(spaces&&spaces.owner))return;
+    var name=document.getElementById("editOrgName-"+id).value.trim();
     if(!name){msg=t("orgNameRequired");msgErr=true;render();return;}
     WGSupa.updateOrganization(o.id,{name:name,
-      currency:document.getElementById("editOrgCurrency").value,
-      timezone:document.getElementById("editOrgTz").value})
+      currency:document.getElementById("editOrgCurrency-"+id).value,
+      timezone:document.getElementById("editOrgTz-"+id).value})
       .then(function(rows){
         var row=Array.isArray(rows)?rows[0]:rows;
         if(!row) throw new Error(t("orgNameRequired"));
-        Object.assign(o,row); msg=t("orgSaved");msgErr=false;render();
+        Object.assign(o,row); editingOrgId=""; msg=t("orgSaved");msgErr=false;render();
+      }).catch(function(e){msg=friendly(e);msgErr=true;render();});
+  }
+  function saveOwnerTimezone(){
+    var o=selectedOrg(); if(!o||!(spaces&&spaces.owner))return;
+    WGSupa.updateOrganization(o.id,{timezone:document.getElementById("ownerTimezone").value})
+      .then(function(rows){
+        var row=Array.isArray(rows)?rows[0]:rows;
+        if(row)Object.assign(o,row);
+        msg=t("orgSaved");msgErr=false;render();
       }).catch(function(e){msg=friendly(e);msgErr=true;render();});
   }
   function inviteSubject(o){
@@ -2185,8 +2286,8 @@
       .then(function(){render();var el=document.getElementById("globalMsg");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});})
       .catch(function(e){msg=friendly(e);msgErr=true;render();var el=document.getElementById("globalMsg");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});});
   }
-  function toggleBlockOrg(){
-    var o=selectedOrg(); if(!o||!(spaces&&spaces.owner))return;
+  function toggleBlockOrg(id){
+    var o=orgById(id); if(!o||!(spaces&&spaces.owner))return;
     var next=!o.blocked;
     if(!confirm(t(next?"confirmBlockOrg":"confirmUnblockOrg")))return;
     WGSupa.setOrganizationBlocked(o.id,next).then(function(rows){
@@ -2199,14 +2300,15 @@
       msgErr=true;render();
     });
   }
-  function deleteOrg(){
-    var o=selectedOrg(); if(!o||!(spaces&&spaces.owner))return;
+  function deleteOrg(id){
+    var o=orgById(id); if(!o||!(spaces&&spaces.owner))return;
     var typed=prompt(t("confirmDeleteOrg").replace("{name}",o.name));
     if(typed===null)return;
     if(typed.trim()!==o.name){msg=t("deleteOrgMismatch");msgErr=true;render();return;}
     WGSupa.deleteOrganization(o.id).then(function(){
-      selectedOrgId="";selectedSpace="personal";
-      savePref("selected-space","personal");removePref("selected-org");
+      editingOrgId="";
+      if(selectedOrgId===o.id){ selectedOrgId="";selectedSpace="personal";
+        savePref("selected-space","personal");removePref("selected-org"); }
       msg=t("orgDeleted");msgErr=false;return loadSpaces();
     }).catch(function(e){
       msg=/delete_organization|function|schema cache|404/i.test(e.message)?t("deleteSetup"):friendly(e);
