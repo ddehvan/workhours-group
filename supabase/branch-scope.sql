@@ -9,7 +9,31 @@
 -- idempotent.
 begin;
 
+-- Type-safe guard: live public.branches.id is uuid
+-- (default gen_random_uuid()). This script seeds NO branch
+-- row and never inserts an integer id such as
+-- (1, 'شعبه اصلی'), which fails with ERROR 42804
+-- (uuid vs integer). بخش‌ها are created by the organization
+-- manager in the app, each with its own uuid.
+do $$
+declare
+  v_type text;
+begin
+  select format_type(a.atttypid, a.atttypmod) into v_type
+  from pg_attribute a
+  join pg_class c on c.oid = a.attrelid
+  join pg_namespace n on n.oid = c.relnamespace
+  where n.nspname = 'public' and c.relname = 'branches'
+    and a.attname = 'id' and not a.attisdropped;
+  if v_type is distinct from 'uuid' then
+    raise exception
+      'public.branches.id must be uuid, found %', coalesce(v_type, 'missing');
+  end if;
+end $$;
+
 alter table public.invitations
+  add column if not exists branch_id uuid
+    references public.branches(id) on delete set null,
   add column if not exists branch_ids uuid[];
 
 update public.invitations
