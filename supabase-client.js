@@ -389,14 +389,12 @@ var WGSupa = (function () {
          pending invitation whose invited_by was cleared (parent
          deleted/recreated) still shows for the same inviter email. */
       var myEmail = String((api.user() || {}).email || "").toLowerCase();
-      var q = "/rest/v1/invitations?org_id=eq." + orgId +
-        "&or=(invited_by.eq." + me +
+      var q = "/rest/v1/invitations?or=(invited_by.eq." + me +
         (myEmail ? ",invited_by_email.eq." + encodeURIComponent(myEmail) : "") +
         ")&select=*&order=expires_at.desc";
       return req("GET", q).catch(function (e) {
         if (/invited_by_email|column|schema cache/i.test(e.message || ""))
-          return req("GET", "/rest/v1/invitations?org_id=eq." + orgId +
-            "&invited_by=eq." + me + "&select=*&order=expires_at.desc");
+          return req("GET", "/rest/v1/invitations?invited_by=eq." + me + "&select=*&order=expires_at.desc");
         throw e;
       });
     },

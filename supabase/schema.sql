@@ -4750,3 +4750,42 @@ grant execute on function
 public.my_all_invitees()
 to authenticated;
 commit;
+
+create or replace function
+public.guard_pending_invitation()
+returns trigger
+as $$
+begin
+if tg_op = 'DELETE' then
+if old.status = 'pending'
+and old.expires_at > now()
+and exists (
+select 1
+from public.organizations o
+where o.id = old.org_id) then
+return null;
+end if;
+return old;
+end if;
+if old.status = 'pending'
+and new.status not in (
+'pending', 'accepted',
+'cancelled', 'expired') then
+new.status := 'pending';
+end if;
+return new;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+drop trigger if exists
+guard_pending_invitation
+on public.invitations;
+create trigger
+guard_pending_invitation
+before delete or update of status
+on public.invitations
+for each row
+execute function
+public.guard_pending_invitation();
