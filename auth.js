@@ -183,7 +183,7 @@
     tr:{inviteePending:"Bekliyor",inviteeNoOrg:"Şu anda kuruluşu yok",inviteeAllNote:"Davet ettiğiniz herkes, her kuruluşta, kuruluşu silinmiş olsa bile.",claimInvitee:"Var olan davetliyi e-postayla ekle",claimInviteeNote:"Eski bir davetli kuruluşu silindiği için listede yoksa, hesabının e-postasını yazın; listeye geri gelsin.",claimInviteeBtn:"Davetlilerime ekle",inviteeSetupAll:"Davetlilerin kuruluş silindikten sonra da kalması için supabase/my-invitees-all.sql dosyasını Supabase SQL Editor’da bir kez çalıştırın."}
   };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || AUTH_ERR_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -207,6 +207,9 @@
   var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {first:"",last:"",phone:"",gender:"",email:""};
   var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], editingBranch = null, editingMemberId = null, inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeSetupNeeded = false;
   var inviteEmailState = {};
+  /* ورژن 2.35: پشتیبان‌گیری / برگرداندن پشتیبان (restore-backup.js) */
+  var backupState = {dest:"",branch:"",branches:{},parsed:null,fileName:"",
+    busy:false,status:"",statusErr:false,emailTick:false,email:""};
   var orgSearch = "";
   var orgPickerOpen = false, createOrgOpen = false;
   /* ورژن 2.34: per-user preferences (Davoud Dec 20 19:43: he pinned
@@ -564,6 +567,163 @@
       return '<button type="button" role="tab" aria-selected="'+(orgTab===tab[0])+'" class="'+(orgTab===tab[0]?"on sel":"")+'" data-org-tab="'+tab[0]+'">'+(NAV_ICONS[tab[0]]||"")+'<span>'+esc(tab[1])+'</span></button>';
     }).join("")+'</nav>';
   }
+
+  /* ورژن 2.35: فرم پشتیبان عین برنامه‌ی قبلی (Davoud: «عین فرم
+     پشتیبان برنامه قبلی باشد»): عنوان، توضیح، گرفتن پشتیبان،
+     برگرداندن پشتیبان، ارسال با ایمیل، وضعیت، آخرین پشتیبان.
+     تنها اضافه: انتخاب فضا/بخش مقصد. */
+  function backupDestOptions(){
+    var orgs=(spaces&&spaces.orgs)||[];
+    return [{value:"personal",label:t("personal")}].concat(
+      orgs.map(function(o){return {value:o.id,label:o.name};}));
+  }
+  function backupDestLabel(){
+    var o=backupDestOptions().find(function(x){return x.value===backupState.dest;});
+    var label=o?o.label:t("personal");
+    if(backupState.dest!=="personal"&&backupState.branch){
+      var b=(backupState.branches[backupState.dest]||[]).find(function(x){return x.id===backupState.branch;});
+      if(b) label+=" · "+branchLabel(b);
+    }
+    return label;
+  }
+  function backupRows(){
+    if(!backupState.parsed) return [];
+    var today=new Date(), through=today.getFullYear()+"-"+
+      (today.getMonth()<9?"0":"")+(today.getMonth()+1);
+    return WGRestore.toRows(backupState.parsed,
+      {orgId:backupState.dest==="personal"?null:backupState.dest,
+       branchId:backupState.dest==="personal"?null:(backupState.branch||null)},through);
+  }
+  function lastBackupText(){
+    var u=WGSupa.user()||{}; var v="";
+    try{ v=localStorage.getItem("wg-last-backup:"+u.id+":"+backupState.dest)||""; }catch(e){}
+    return v ? t("lastBackup")+" "+v : t("neverBackup");
+  }
+  function backupCardHtml(){
+    if(typeof WGRestore==="undefined") return "";
+    var opts=backupDestOptions();
+    if(!opts.some(function(o){return o.value===backupState.dest;}))
+      backupState.dest=(selectedSpace==="personal"||!selectedOrgId)?"personal":selectedOrgId;
+    var branches=backupState.dest==="personal"?[]:(backupState.branches[backupState.dest]||[]);
+    var preview="";
+    if(backupState.parsed){
+      var rows=backupRows(), p=WGRestore.preview(rows);
+      preview='<div class="backupStatus ok" role="status">'+esc(
+        t("restorePreview").replace("{n}",p.count).replace("{from}",p.from)
+          .replace("{to}",p.to).replace("{dest}",backupDestLabel()))+'</div>'+
+        '<button type="button" class="btn" id="restoreConfirmBtn"'+(backupState.busy?" disabled":"")+'>'+t("restoreConfirm")+'</button>'+
+        '<button type="button" class="btn alt" id="restoreCancelBtn">'+t("restoreCancel")+'</button>';
+    }
+    return '<div class="card" id="backupCard">'+
+      '<h2 id="backupTitle">'+t("backupTitle")+'</h2>'+
+      '<div class="hint" id="backupHint">'+esc(t("backupHint"))+'</div>'+
+      '<label class="f" for="backupDest">'+t("backupDest")+'</label>'+
+      '<select id="backupDest">'+opts.map(function(o){
+        return '<option value="'+esc(o.value)+'"'+(o.value===backupState.dest?" selected":"")+'>'+esc(o.label)+'</option>';}).join("")+'</select>'+
+      (backupState.dest!=="personal"&&branches.length?
+        '<label class="f" for="backupBranch">'+t("backupBranch")+'</label>'+
+        '<select id="backupBranch"><option value="">'+t("allBranchesRestore")+'</option>'+
+        branches.map(function(b){return '<option value="'+esc(b.id)+'"'+
+          (b.id===backupState.branch?" selected":"")+'>'+esc(branchLabel(b))+'</option>';}).join("")+'</select>':"")+
+      '<button type="button" class="btn" id="backupBtn"'+(backupState.busy?" disabled":"")+'>'+t("backupBtn")+'</button>'+
+      '<button type="button" class="btn alt" id="importBtn"'+(backupState.busy?" disabled":"")+'>'+t("importBtn")+'</button>'+
+      '<label class="checkRow"><input type="checkbox" id="emailBackupTick"'+
+        (backupState.emailTick?" checked":"")+'><span id="lblEmailBackup">'+t("emailBackupTick")+'</span></label>'+
+      '<div id="emailBackupBox"'+(backupState.emailTick?"":' style="display:none"')+'>'+
+        '<label class="f" for="backupEmail">'+t("backupEmail")+'</label>'+
+        '<input type="email" id="backupEmail" dir="ltr" placeholder="name@example.com" value="'+esc(backupState.email)+'">'+
+        '<button type="button" class="btn alt" id="emailBackupBtn">'+t("emailBackupBtn")+'</button></div>'+
+      preview+
+      '<div class="backupStatus'+(backupState.status?(backupState.statusErr?" err":" ok"):"")+
+        '" id="backupStatus" role="alert">'+esc(backupState.status)+'</div>'+
+      '<input type="file" id="importFile" accept=".json,.txt,application/json" style="display:none">'+
+      '<div class="hint" id="lastBackupLabel" style="margin-top:8px">'+esc(lastBackupText())+'</div>'+
+      '</div>';
+  }
+  function loadBackupBranches(){
+    var dest=backupState.dest;
+    if(dest==="personal"||backupState.branches[dest]) return;
+    WGSupa.branches(dest).then(function(rows){
+      backupState.branches[dest]=rows||[]; render();
+    }).catch(function(){ backupState.branches[dest]=[]; });
+  }
+  function backupStatus(text,err){ backupState.status=text; backupState.statusErr=!!err; render(); }
+  function fetchMyRecords(orgId){
+    var u=WGSupa.user()||{};
+    return WGSupa.reportRecords(orgId,"2000-01-01","2100-12-31",null,u.id);
+  }
+  function makeBackupFile(){
+    var orgId=backupState.dest==="personal"?null:backupState.dest;
+    return fetchMyRecords(orgId).then(function(records){
+      var mine=(records||[]).filter(function(r){
+        return !backupState.branch||r.branch_id===backupState.branch;});
+      var now=new Date();
+      var obj=WGRestore.makeBackup(mine,now.toISOString());
+      return {name:WGRestore.backupFileName(now,"2.35"),
+        text:JSON.stringify(obj,null,2),count:mine.length};
+    });
+  }
+  function saveBackupFile(f){
+    var blob=new Blob([f.text],{type:"application/json"});
+    var file=null;
+    try{ file=new File([blob],f.name,{type:"application/json"}); }catch(e){}
+    if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+      return navigator.share({files:[file],title:f.name}).then(function(){return true;},
+        function(e){ if(e&&e.name==="AbortError") return false; throw e; });
+    }
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download=f.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    return Promise.resolve(true);
+  }
+  function markBackupTaken(){
+    var u=WGSupa.user()||{}, now=new Date();
+    try{ localStorage.setItem("wg-last-backup:"+u.id+":"+backupState.dest,
+      WGRestore.dateStr(now)+" "+now.toTimeString().slice(0,5)); }catch(e){}
+  }
+  function takeBackup(byEmail){
+    if(byEmail){
+      var em=(document.getElementById("backupEmail")||{}).value||"";
+      backupState.email=em.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(backupState.email)){
+        backupStatus(t("enterEmail"),true); return; }
+    }
+    backupState.busy=true; backupStatus(t("backingUp"),false);
+    makeBackupFile().then(function(f){
+      return saveBackupFile(f).then(function(saved){
+        backupState.busy=false;
+        if(saved){ markBackupTaken();
+          backupStatus(t("backupSaved")+" "+f.name,false); }
+        else render();
+      });
+    }).catch(function(e){ backupState.busy=false; backupStatus(friendly(e),true); });
+  }
+  function restoreBackup(){
+    var rows=backupRows();
+    if(!rows.length){ backupStatus(t("restoreEmpty"),true); return; }
+    var orgId=backupState.dest==="personal"?null:backupState.dest;
+    backupState.busy=true; backupStatus(t("restoring"),false);
+    fetchMyRecords(orgId).then(function(existing){
+      var seen={};
+      (existing||[]).forEach(function(r){ seen[WGRestore.dedupeKey(r)]=1;
+        if(r.client_id) seen["cid:"+r.client_id]=1; });
+      var fresh=rows.filter(function(r){
+        return !seen[WGRestore.dedupeKey(r)]&&!seen["cid:"+r.client_id];});
+      var skipped=rows.length-fresh.length, added=0;
+      var chain=Promise.resolve();
+      for(var i=0;i<fresh.length;i+=200){
+        (function(chunk){ chain=chain.then(function(){
+          return WGSupa.insertRecords(chunk).then(function(res){
+            added+=Array.isArray(res)?res.length:chunk.length; }); }); })(fresh.slice(i,i+200));
+      }
+      return chain.then(function(){
+        backupState.busy=false; backupState.parsed=null; backupState.fileName="";
+        backupStatus(t("restoreDone").replace("{n}",added)
+          .replace("{d}",skipped+(fresh.length-added)),false);
+      });
+    }).catch(function(e){ backupState.busy=false; backupStatus(friendly(e),true); });
+  }
   function userPanelHtml(){
     var u=WGSupa.user()||{};
     var f=myProfileFields();
@@ -586,7 +746,8 @@
       pwChecklistHtml("pwRules")+
       passwordField("pwNew2","confirmNewPassword","new-password")+pwMismatchHtml("pwMismatchMsg")+
       '<button class="bigBtn teal" id="pwChangeBtn" type="button" disabled>'+t("changePassword")+'</button></form>'+
-      '<button class="bigBtn light" id="supaOut" type="button">'+t("signOut")+'</button></section>';
+      '</section>'+backupCardHtml()+
+      '<section class="card"><button class="bigBtn light" id="supaOut" type="button">'+t("signOut")+'</button></section>';
   }
 
   /* People the program manager himself invited into this organization:
@@ -833,6 +994,32 @@
     });
     if ((b = document.getElementById("supaOut"))) b.onclick = function () {
       WGSupa.signOut().then(function () { clearInviteParam(); location.reload(); }); };
+    if ((b = document.getElementById("backupDest"))) b.onchange = function () {
+      backupState.dest=b.value; backupState.branch=""; backupState.status="";
+      loadBackupBranches(); render(); };
+    if ((b = document.getElementById("backupBranch"))) b.onchange = function () {
+      backupState.branch=b.value; render(); };
+    if ((b = document.getElementById("backupBtn"))) b.onclick = function () { takeBackup(false); };
+    if ((b = document.getElementById("emailBackupBtn"))) b.onclick = function () { takeBackup(true); };
+    if ((b = document.getElementById("emailBackupTick"))) b.onchange = function () {
+      backupState.emailTick=b.checked; render(); };
+    if ((b = document.getElementById("importBtn"))) b.onclick = function () {
+      var f=document.getElementById("importFile"); if(f) f.click(); };
+    if ((b = document.getElementById("importFile"))) b.onchange = function () {
+      var file=b.files&&b.files[0]; if(!file) return;
+      file.text().then(function(text){
+        var parsed=null;
+        try{ parsed=WGRestore.parseBackup(JSON.parse(text)); }catch(e){}
+        if(!parsed){ backupState.parsed=null; backupStatus(t("restoreBad"),true); return; }
+        backupState.parsed=parsed; backupState.fileName=file.name; backupState.status="";
+        if(!backupRows().length){ backupState.parsed=null; backupStatus(t("restoreEmpty"),true); return; }
+        render();
+      }).catch(function(){ backupStatus(t("restoreBad"),true); });
+    };
+    if ((b = document.getElementById("restoreConfirmBtn"))) b.onclick = restoreBackup;
+    if ((b = document.getElementById("restoreCancelBtn"))) b.onclick = function () {
+      backupState.parsed=null; backupState.fileName=""; render(); };
+    loadBackupBranches();
     if ((b = document.getElementById("profileSave"))) b.onclick = function () {
       var f=readProfileFields("profile");
       if(!f.first_name||!f.last_name){ msg=t("fieldsRequired"); msgErr=true; renderTopMessage(); return; }

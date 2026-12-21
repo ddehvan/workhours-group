@@ -1,4 +1,4 @@
-/* ورژن 2.34: «ارسال دعوتنامه» beside each invitee auto-fills the
+/* ورژن 2.35: «ارسال دعوتنامه» beside each invitee auto-fills the
    invitation form, scrolls to it, and waits for ارسال (no auto-send). */
 const fs = require("fs");
 const path = require("path");
@@ -21,6 +21,6 @@ ok(handler.includes('getElementById("inviteFormSection")'), "scrolls to form");
 ok(!handler.includes("sendInvite()") && !handler.includes("sendInvitationEmail"),
    "does not auto-send, waits for ارسال");
 ok(auth.includes('id="inviteFormSection"'), "form section anchor");
-ok(read("index.html").includes("Version 2.34"), "version 2.34");
-ok(read("sw.js").includes("workhours-group-v73"), "cache v69");
+ok(read("index.html").includes("Version 2.35"), "version 2.35");
+ok(read("sw.js").includes("workhours-group-v74"), "cache v69");
 console.log("invite-member-button tests passed:", n);

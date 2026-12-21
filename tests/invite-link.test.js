@@ -26,7 +26,7 @@ ok(auth.includes('class="lockedEmail" readonly aria-readonly="true"'),
    "invited email field locked and styled");
 ok(auth.includes('t("inviteLinkInvalid")'), "invalid link message");
 ok(auth.includes('t("inviteLinkSetup")'), "setup-pending message before SQL");
-ok(auth.includes('mode = r.has_account ? "in" : "up"'), "new user create form, existing user login (2.34)");
+ok(auth.includes('mode = r.has_account ? "in" : "up"'), "new user create form, existing user login (2.35)");
 ok(auth.includes('r.status === "pending" && r.email'), "only pending invitation is valid");
 
 // personal link in invitation text / {link} variable
@@ -54,7 +54,7 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v73"), "cache v63");
+ok(sw.includes("workhours-group-v74"), "cache v63");
 
 /* ورژن 2.4 regression: Davoud reopened the app and the create-account
    form was back for dehvan.davoud@gmail.com (account exists, Berre
@@ -96,7 +96,7 @@ ok(auth.includes("esc(signupForm ? inviteLink.email : keep.email)"),
    "email value always from invite link on create form");
 ok(css.includes("input.lockedEmail") && css.includes("background:#e9eded"),
    "locked email grey background");
-ok(read("index.html").includes("Version 2.34"), "version 2.34 label");
+ok(read("index.html").includes("Version 2.35"), "version 2.35 label");
 console.log("invite-link.test.js: " + n + " checks passed");
 
 /* ورژن 2.28: go-to-login from invite registration */

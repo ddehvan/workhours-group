@@ -535,6 +535,14 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/records", rec, true,
         { "Prefer": "return=representation" });
     },
+    /* ورژن 2.35: برگرداندن پشتیبان — batch insert, stable client_id
+       duplicates ignored by the server. */
+    insertRecords: function (rows) {
+      var uid = api.user() && api.user().id;
+      rows.forEach(function (r) { r.user_id = uid; });
+      return req("POST", "/rest/v1/records?on_conflict=client_id", rows, true,
+        { "Prefer": "resolution=ignore-duplicates,return=representation" });
+    },
     rates: function (orgId, userId) {
       return req("GET", "/rest/v1/rates?org_id=eq." + orgId + "&user_id=eq." + userId + "&select=*&order=effective_from"); }
   };
