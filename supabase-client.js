@@ -54,6 +54,7 @@ var WGSupa = (function () {
     return data;
   }
   var refreshPromise = null;
+  var accountCheckCache = null, accountCheckPromise = null;
   function refreshSession() {
     if (refreshPromise) return refreshPromise;
     var s = session();
@@ -471,7 +472,15 @@ var WGSupa = (function () {
        they must never sign a healthy user out. */
     checkAccount: function () {
       if (!api.user()) return Promise.resolve({ signedIn: false });
-      return api.me().then(function (u) {
+      /* ورژن 2.62: کندی برنامه (Davoud: حذف ۳ تا ۵ ثانیه طول
+         میکشد). This check is two requests and ran before every
+         write; cache a healthy result 15s and share one in-flight
+         check. The 30s portal poll still forces sign-out. */
+      var now = Date.now();
+      if (accountCheckCache && accountCheckCache.until > now)
+        return Promise.resolve(accountCheckCache.value);
+      if (accountCheckPromise) return accountCheckPromise;
+      accountCheckPromise = api.me().then(function (u) {
         if (!u || !u.id) { saveSession(null); return { deleted: true }; }
         return api.myBlocked().then(function (blocked) {
           return { signedIn: true, blocked: !!blocked };
@@ -484,7 +493,14 @@ var WGSupa = (function () {
           return { deleted: true };
         }
         throw e;
-      });
+      }).then(function (r) {
+        accountCheckPromise = null;
+        if (r && r.signedIn && !r.blocked)
+          accountCheckCache = { until: Date.now() + 15000, value: r };
+        else accountCheckCache = null;
+        return r;
+      }, function (e) { accountCheckPromise = null; throw e; });
+      return accountCheckPromise;
     },
     /* ورژن 2.27: every person the signed-in user invited, across
        all organizations and after an organization is deleted.

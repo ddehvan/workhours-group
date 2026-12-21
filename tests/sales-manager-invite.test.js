@@ -17,6 +17,6 @@ ok(edge.includes('m.role === "sales_manager"'),"edge email sales");
 ok(css.includes("max-height:84dvh"),"sheet fits height");
 ok(css.includes("overflow-y:auto"),"picker internal scroll");
 ok(auth.includes("orgSheetBackdrop"),"sheet replaces dropdown");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.61"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v100"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.62"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v101"),"cache");
 console.log("sales-manager-invite",n,"ok");

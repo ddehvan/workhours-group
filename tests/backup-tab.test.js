@@ -18,6 +18,6 @@ ok(auth.includes('if(orgTab==="backup") return backupCardHtml();'),"backup panel
 const userPanel=auth.slice(auth.indexOf("function userPanelHtml()"),auth.indexOf("function isMyInviteeMember"));
 ok(!userPanel.includes("backupCardHtml"),"backup card removed from user tab");
 ok(auth.includes('id="backupCard"')&&auth.includes('id="backupBtn"')&&auth.includes('id="importBtn"'),"form unchanged");
-ok(index.includes("Version 2.61"),"version 2.45");
-ok(sw.includes("workhours-group-v100"),"cache v84");
+ok(index.includes("Version 2.62"),"version 2.45");
+ok(sw.includes("workhours-group-v101"),"cache v84");
 console.log("backup-tab.test.js: "+n+" passed");

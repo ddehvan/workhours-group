@@ -1866,11 +1866,11 @@
 
     bindOrgRows(); bindOrgSearch();
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msgSeq++;msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteBranch(btn.getAttribute("data-delete-branch")).then(function(){msgSeq++;msg=t("branchDeleted");msgErr=false;editingBranch=null;return loadOrgData();}).then(render).catch(function(e){msgSeq++;msg=e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-cancel-invite");});if(!inv||(inv.invited_by!==(WGSupa.user()||{}).id&&String(inv.invited_by_email||"").toLowerCase()!==String((WGSupa.user()||{}).email||"").toLowerCase()))return;WGSupa.cancelInvitation(btn.getAttribute("data-cancel-invite")).then(function(){msgSeq++;msg=t("inviteCancelled");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msgSeq++;msg=e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-remove-member"));if(!m||!isMyInviteeMember(m))return;var name=memberName(m)||memberEmail(m);var pending=m.status==="pending"||!m.user_id;var text=pending?t("confirmRemoveMember").replace("{name}",name).replace("{org}",m.org_names||m.last_org_name||""):t("confirmDeleteUser").replace("{name}",name);if(!pending&&m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;(m.fromOrgMembers?WGSupa.deleteDescendantUser(m.membership_id):WGSupa.deleteMyInviteeLink(m.id)).then(function(){editingMemberId=null;msgSeq++;msg=t("userDeleted").replace("{name}",name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msgSeq++;msg=/delete_my_invitee_link|delete_descendant_user|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msgSeq++;msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!confirm(t("confirmDeleteBranch")))return;var bid=btn.getAttribute("data-delete-branch");branchRows=branchRows.filter(function(x){return x.id!==bid;});editingBranch=null;render();WGSupa.deleteBranch(bid).then(function(){msgSeq++;msg=t("branchDeleted");msgErr=false;render();}).catch(function(e){msgSeq++;msg=e.message;msgErr=true;return loadOrgData().then(render);});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-cancel-invite");});if(!inv||(inv.invited_by!==(WGSupa.user()||{}).id&&String(inv.invited_by_email||"").toLowerCase()!==String((WGSupa.user()||{}).email||"").toLowerCase()))return;var iid=btn.getAttribute("data-cancel-invite");inviteRows=inviteRows.filter(function(x){return x.id!==iid;});render();WGSupa.cancelInvitation(iid).then(function(){msgSeq++;msg=t("inviteCancelled");msgErr=false;render();}).catch(function(e){msgSeq++;msg=e.message;msgErr=true;return loadOrgData().then(render);});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-remove-member"));if(!m||!isMyInviteeMember(m))return;var name=memberName(m)||memberEmail(m);var pending=m.status==="pending"||!m.user_id;var text=pending?t("confirmRemoveMember").replace("{name}",name).replace("{org}",m.org_names||m.last_org_name||""):t("confirmDeleteUser").replace("{name}",name);if(!pending&&m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;memberRows=memberRows.filter(function(x){return x!==m&&x.id!==m.id;});orgMemberRows=orgMemberRows.filter(function(x){return x!==m&&x.membership_id!==m.membership_id;});editingMemberId=null;render();(m.fromOrgMembers?WGSupa.deleteDescendantUser(m.membership_id):WGSupa.deleteMyInviteeLink(m.id)).then(function(){msgSeq++;msg=t("userDeleted").replace("{name}",name);msgErr=false;render();}).catch(function(e){msgSeq++;msg=/delete_my_invitee_link|delete_descendant_user|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;return loadOrgData().then(render);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=findMemberRow(btn.getAttribute("data-anchor-member"));if(!anchor||!isMyInviteeMember(anchor))return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;(anchor.fromOrgMembers?WGSupa.removeDescendantOrg(anchor.membership_id,btn.getAttribute("data-remove-org-member")):WGSupa.removeInviteeLinkOrg(anchor.id,btn.getAttribute("data-remove-org-member"))).then(function(){msgSeq++;msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData();}).then(function(){var m2=findMemberRow(anchor.id);if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msgSeq++;msg=/remove_invitee_link_org|remove_descendant_org|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-block-member"));if(!m||!isMyInviteeMember(m)||!m.user_id)return;var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name)))return;(m.fromOrgMembers?WGSupa.setDescendantBlocked(m.membership_id,blocked):WGSupa.setInviteeLinkBlocked(m.id,blocked)).then(function(){msgSeq++;msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",m.org_names||"");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msgSeq++;msg=/set_invitee_link_blocked|set_descendant_blocked|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-block-member"));if(!m||!isMyInviteeMember(m)||!m.user_id)return;var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name)))return;m.blocked=blocked;m.status=blocked?"blocked":"active";m.active=!blocked;render();(m.fromOrgMembers?WGSupa.setDescendantBlocked(m.membership_id,blocked):WGSupa.setInviteeLinkBlocked(m.id,blocked)).then(function(){msgSeq++;msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",m.org_names||"");msgErr=false;render();}).catch(function(e){msgSeq++;msg=/set_invitee_link_blocked|set_descendant_blocked|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;return loadOrgData().then(render);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-invite-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-invite-member"));var o=selectedOrg();if(!m||!isMyInviteeMember(m)||!o||!canInvite())return;/* ورژن 2.30: send-invitation beside invitee auto-fills form, scrolls to it, waits for ارسال; never auto-sends. */var d=ensureInviteDraft(o);d.name=memberName(m)||"";d.email=memberEmail(m)||"";d.role=m.role||"employee";d.branches=(m.membership_org_id===o.id?memberBranchIds(m):null);d.inviteId="";d.emailMember=knownExistingEmail(d.email);d.emailTick=false;d.emailTickFor="";d.permInviteChecked=memberPermOverride(m);orgTab="invites";savePref("org-tab",orgTab);render();var sec=document.getElementById("inviteFormSection");if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});};});
     /* ورژن 2.45: member/invitee search+filters+show more. */
     Array.prototype.forEach.call(document.querySelectorAll("[data-member-filter]"),function(el){
@@ -2170,10 +2170,16 @@
       .catch(function (e) { msgSeq++;msg = friendly(e); msgErr = true; render(); });
   }
 
+  var claimedLinkKeys = {};
   function loadOrgData(){
     /* ورژن 2.37: re-link my children (parent email + organization
-       + child email) before reading invitees/pending invitations */
-    return WGSupa.claimMyInviteeLinks().then(function(){
+       + child email) before reading invitees/pending invitations.
+       ورژن 2.62: once per user+organization per session, not on
+       every reload after a delete (that made deletes take seconds). */
+    var claimKey = ((WGSupa.user()||{}).id||"") + ":" + selectedOrgId;
+    var claim = claimedLinkKeys[claimKey] ? Promise.resolve()
+      : WGSupa.claimMyInviteeLinks().then(function(){ claimedLinkKeys[claimKey]=1; });
+    return claim.then(function(){
       var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[]; orgMemberRows=[];
       var jobs=[];
       if(o && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
@@ -2364,8 +2370,7 @@
     WGSupa.setOrganizationBlocked(o.id,next).then(function(rows){
       var row=Array.isArray(rows)?rows[0]:rows;
       if(row)Object.assign(o,row); else o.blocked=next;
-      msgSeq++;msg=t(next?"orgNowBlocked":"orgUnblocked");msgErr=false;
-      return loadSpaces();
+      msgSeq++;msg=t(next?"orgNowBlocked":"orgUnblocked");msgErr=false;render();
     }).catch(function(e){
       msgSeq++;msg=/blocked|column|schema cache|function|404/i.test(e.message)?t("blockSetup"):friendly(e);
       msgErr=true;render();
@@ -2376,20 +2381,27 @@
     /* ورژن 2.58: typing the name kept failing («حذف نمیشود»,
        name mismatch); a clear confirmation showing the name. */
     if(!confirm(t("confirmDeleteOrg").replace("{name}",o.name)))return;
+    /* ورژن 2.62: optimistic — the organization leaves the list at
+       once; no full loadSpaces reload after a delete. */
+    spaces.orgs=spaces.orgs.filter(function(x){return x.id!==o.id;});
+    editingOrgId="";
+    if(selectedOrgId===o.id){ selectedOrgId=spaces.orgs.length?spaces.orgs[0].id:"";
+      selectedSpace=selectedOrgId||"personal";
+      savePref("selected-space",selectedSpace);
+      if(selectedOrgId)savePref("selected-org",selectedOrgId);else removePref("selected-org"); }
+    render();
     WGSupa.deleteOrganization(o.id).then(function(){
-      editingOrgId="";
-      if(selectedOrgId===o.id){ selectedOrgId="";selectedSpace="personal";
-        savePref("selected-space","personal");removePref("selected-org"); }
-      msgSeq++;msg=t("orgDeleted");msgErr=false;return loadSpaces();
+      msgSeq++;msg=t("orgDeleted");msgErr=false;
+      return loadOrgData().then(render);
     }).catch(function(e){
       msgSeq++;msg=/delete_organization|function|schema cache|404/i.test(e.message)?t("deleteSetup"):friendly(e);
-      msgErr=true;render();
+      msgErr=true;return loadSpaces();
     });
   }
   /* ورژن 2.45: if the signed-in user is blocked or deleted, sign
      them out of the portal promptly: checked on load (loadSpaces),
      on focus/visibility return, and every 30 seconds. */
-  var accountGuardBusy = false, accountGuardDone = false;
+  var accountGuardBusy = false, accountGuardDone = false, lastFocusLoad = 0;
   function forceSignOut(reason) {
     if (accountGuardDone) return Promise.resolve();
     accountGuardDone = true;
@@ -2419,8 +2431,8 @@
        per-person exception) shows/hides دعوت‌ها on return to the
        portal, without reopening the app. Skip while typing. */
     var ae=document.activeElement;
-    if(spaces && WGSupa.user() && !(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))
-      loadSpaces();
+    if(spaces && WGSupa.user() && !(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)) &&
+       Date.now()-lastFocusLoad>30000){ lastFocusLoad=Date.now(); loadSpaces(); }
   });
   window.addEventListener("pageshow", checkAccountGuard);
   window.addEventListener("wg-account-blocked", function () { forceSignOut("blocked"); });
@@ -2454,7 +2466,9 @@
         spaces = { owner: !!(r[0] && r[0].platform_owner), profile: r[0] || null, orgs: mine };
         return Promise.all([
           WGSupa.myUserSettings().catch(function(){return [];}),
-          Promise.all(mine.map(function(o){
+          /* ورژن 2.62: only the selected organization's invite
+             roles are read, not one request per organization. */
+          Promise.all(mine.filter(function(o){return o.id===selectedOrgId;}).map(function(o){
             return WGSupa.effectiveInviteRoles(o.id)
               .then(function(roles){ o.effectiveInviteRoles=roles||null; })
               .catch(function(){ o.effectiveInviteRoles=null; });
