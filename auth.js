@@ -253,6 +253,25 @@
     uk:{orgMembersTitle:"Учасники організації",invitedByLabel:"Запросив",noOrgMembers:"Під вами ще немає учасників."}
   };
 
+  /* ورژن 2.61: دعوت مدیر هنگام ساخت مجموعه در تب دعوت‌ها دیده شود
+     (Davoud Dec 21: «مجموعه را ایجاد کردم ولی در تب دعوت ها چیزی
+     نشان نمیدهد»). */
+  var CREATE_ORG_INVITE_STR = {
+    en:{managerInviteSelf:"The manager invite email is your own email. Enter the organization manager's email, or leave it empty.",managerInviteSaved:"Organization created. The manager invitation for {email} is in the Invitations tab, pending."},
+    fa:{managerInviteSelf:"ایمیل دعوت مدیر، ایمیل خودتان است. ایمیل مدیر مجموعه را بنویسید یا خالی بگذارید.",managerInviteSaved:"مجموعه ساخته شد. دعوتنامه‌ی مدیر برای {email} در تب دعوت‌ها در انتظار است."},
+    tr:{managerInviteSelf:"Yönetici davet e-postası kendi e-postanız. Kuruluş yöneticisinin e-postasını yazın veya boş bırakın.",managerInviteSaved:"Kuruluş oluşturuldu. {email} için yönetici daveti Davetler sekmesinde bekliyor."},
+    fr:{managerInviteSelf:"L’e-mail d’invitation du responsable est le vôtre. Entrez l’e-mail du responsable de l’organisation ou laissez vide.",managerInviteSaved:"Organisation créée. L’invitation du responsable pour {email} est en attente dans l’onglet Invitations."},
+    az:{managerInviteSelf:"Rəhbər dəvət e-poçtu öz e-poçtunuzdur. Təşkilat rəhbərinin e-poçtunu yazın və ya boş saxlayın.",managerInviteSaved:"Təşkilat yaradıldı. {email} üçün rəhbər dəvəti Dəvətlər bölməsində gözləyir."},
+    es:{managerInviteSelf:"El correo de invitación del gerente es el suyo. Escriba el correo del gerente de la organización o déjelo vacío.",managerInviteSaved:"Organización creada. La invitación de gerente para {email} está pendiente en la pestaña Invitaciones."},
+    ru:{managerInviteSelf:"Почта приглашения руководителя — ваша собственная. Введите почту руководителя организации или оставьте пустым.",managerInviteSaved:"Организация создана. Приглашение руководителя для {email} ожидает во вкладке «Приглашения»."},
+    ar:{managerInviteSelf:"بريد دعوة المدير هو بريدك. اكتب بريد مدير المنظمة أو اتركه فارغا.",managerInviteSaved:"تم إنشاء المنظمة. دعوة المدير إلى {email} في انتظارها في تبويب الدعوات."},
+    pa:{managerInviteSelf:"ਮੈਨੇਜਰ ਸੱਦਾ ਈਮੇਲ ਤੁਹਾਡੀ ਆਪਣੀ ਈਮੇਲ ਹੈ। ਸੰਸਥਾ ਮੈਨੇਜਰ ਦੀ ਈਮੇਲ ਲਿਖੋ ਜਾਂ ਖਾਲੀ ਛੱਡੋ।",managerInviteSaved:"ਸੰਸਥਾ ਬਣ ਗਈ। {email} ਲਈ ਮੈਨੇਜਰ ਸੱਦਾ ਸੱਦਿਆਂ ਵਾਲੇ ਟੈਬ ਵਿੱਚ ਉਡੀਕ ਵਿੱਚ ਹੈ।"},
+    hi:{managerInviteSelf:"प्रबंधक निमंत्रण ईमेल आपका अपना ईमेल है। संगठन प्रबंधक का ईमेल लिखें या खाली छोड़ें।",managerInviteSaved:"संगठन बन गया। {email} के लिए प्रबंधक निमंत्रण निमंत्रण टैब में प्रतीक्षा में है।"},
+    zh:{managerInviteSelf:"经理邀请邮箱是您自己的邮箱。请输入组织经理的邮箱，或留空。",managerInviteSaved:"组织已创建。{email} 的经理邀请在“邀请”标签中等待。"},
+    it:{managerInviteSelf:"L’e-mail di invito del responsabile è la tua. Scrivi l’e-mail del responsabile dell’organizzazione o lascia vuoto.",managerInviteSaved:"Organizzazione creata. L’invito del responsabile per {email} è in attesa nella scheda Inviti."},
+    tl:{managerInviteSelf:"Ang email ng imbitasyon ng manager ay sarili mong email. Ilagay ang email ng manager ng organisasyon o iwanang blangko.",managerInviteSaved:"Nagawa ang organisasyon. Ang imbitasyon ng manager para sa {email} ay naghihintay sa tab na Mga imbitasyon."},
+    uk:{managerInviteSelf:"Пошта запрошення керівника — ваша власна. Введіть пошту керівника організації або залиште порожнім.",managerInviteSaved:"Організацію створено. Запрошення керівника для {email} очікує у вкладці «Запрошення»."}
+  };
   /* ورژن 2.45: members/invitees search, filters, counts, show more. */
   var MEMBER_SEARCH_STR = {
     en:{memberSearch:"Search by name or email",filterRole:"All roles",filterBranch:"All departments",filterInviter:"All inviters",showMore:"Show more",memberCount:"{shown} of {total}",noMemberMatch:"No one matches this search."},
@@ -356,7 +375,7 @@
     tl:{orgsTab:"Mga organisasyon",orgListSearch:"Maghanap ng organisasyon ayon sa pangalan",orgListNoMatch:"Walang organisasyong tumutugma.",orgName:"Pangalan ng organisasyon",currency:"Pera",timezone:"Time zone",editOrg:"I-edit ang organisasyon",saveOrg:"I-save ang organisasyon",orgDelete:"Tanggalin",orgBlock:"I-block",orgUnblock:"Alisin ang block",orgBlockedChip:"Naka-block",closeSheet:"Isara"},
     uk:{orgsTab:"Організації",orgListSearch:"Пошук організації за назвою",orgListNoMatch:"Організацію не знайдено.",orgName:"Назва організації",currency:"Валюта",timezone:"Часовий пояс",editOrg:"Редагувати організацію",saveOrg:"Зберегти організацію",orgDelete:"Видалити",orgBlock:"Заблокувати",orgUnblock:"Розблокувати",orgBlockedChip:"Заблоковано",closeSheet:"Закрити"}
   };
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -1602,7 +1621,8 @@
     /* Pending list is scoped to invitations the signed-in user created:
        the program manager does not see the org manager's invitees (e.g.
        Elina, invited by the second account), and vice versa. */
-    var pending=inviteRows.filter(function(i){return i.status==="pending"&&!!meId&&i.invited_by===meId;});
+    var meEmail=String((WGSupa.user()||{}).email||"").toLowerCase();
+    var pending=inviteRows.filter(function(i){return i.status==="pending"&&((!!meId&&i.invited_by===meId)||(!!meEmail&&String(i.invited_by_email||"").toLowerCase()===meEmail));});
     var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=inviteManage;return '<div class="branchRow"><div><strong>'+esc(i.email)+'</strong><div class="small">'+esc(t(i.role)||i.role)+(isProgramManager()?'':' · '+esc(branchNamesOf(memberBranchIds(i))))+'</div></div><span>'+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
     var d=ensureInviteDraft(o);
     var inviteForm=inviteManage?'<section class="card" id="inviteFormSection"><h2>'+t("invites")+' · '+esc(o.name)+'</h2>'+((spaces&&spaces.owner)?'<p class="small">'+t("transferNote")+'</p>':'')+
@@ -1847,7 +1867,7 @@
     bindOrgRows(); bindOrgSearch();
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msgSeq++;msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteBranch(btn.getAttribute("data-delete-branch")).then(function(){msgSeq++;msg=t("branchDeleted");msgErr=false;editingBranch=null;return loadOrgData();}).then(render).catch(function(e){msgSeq++;msg=e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-cancel-invite");});if(!inv||inv.invited_by!==(WGSupa.user()||{}).id)return;WGSupa.cancelInvitation(btn.getAttribute("data-cancel-invite")).then(function(){msgSeq++;msg=t("inviteCancelled");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msgSeq++;msg=e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-cancel-invite");});if(!inv||(inv.invited_by!==(WGSupa.user()||{}).id&&String(inv.invited_by_email||"").toLowerCase()!==String((WGSupa.user()||{}).email||"").toLowerCase()))return;WGSupa.cancelInvitation(btn.getAttribute("data-cancel-invite")).then(function(){msgSeq++;msg=t("inviteCancelled");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msgSeq++;msg=e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-remove-member"));if(!m||!isMyInviteeMember(m))return;var name=memberName(m)||memberEmail(m);var pending=m.status==="pending"||!m.user_id;var text=pending?t("confirmRemoveMember").replace("{name}",name).replace("{org}",m.org_names||m.last_org_name||""):t("confirmDeleteUser").replace("{name}",name);if(!pending&&m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;(m.fromOrgMembers?WGSupa.deleteDescendantUser(m.membership_id):WGSupa.deleteMyInviteeLink(m.id)).then(function(){editingMemberId=null;msgSeq++;msg=t("userDeleted").replace("{name}",name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msgSeq++;msg=/delete_my_invitee_link|delete_descendant_user|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=findMemberRow(btn.getAttribute("data-anchor-member"));if(!anchor||!isMyInviteeMember(anchor))return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;(anchor.fromOrgMembers?WGSupa.removeDescendantOrg(anchor.membership_id,btn.getAttribute("data-remove-org-member")):WGSupa.removeInviteeLinkOrg(anchor.id,btn.getAttribute("data-remove-org-member"))).then(function(){msgSeq++;msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData();}).then(function(){var m2=findMemberRow(anchor.id);if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msgSeq++;msg=/remove_invitee_link_org|remove_descendant_org|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-block-member"));if(!m||!isMyInviteeMember(m)||!m.user_id)return;var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name)))return;(m.fromOrgMembers?WGSupa.setDescendantBlocked(m.membership_id,blocked):WGSupa.setInviteeLinkBlocked(m.id,blocked)).then(function(){msgSeq++;msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",m.org_names||"");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msgSeq++;msg=/set_invitee_link_blocked|set_descendant_blocked|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
@@ -2469,10 +2489,18 @@
     var mgr = document.getElementById("newOrgMgr").value.trim();
     if (!name) return;
     var u = WGSupa.user();
+    /* ورژن 2.61: a manager email equal to his own was silently
+       skipped, so the organization was created with no invitation
+       and دعوت‌ها showed nothing. Say so before creating anything. */
+    if (mgr && mgr.toLowerCase() === String(u.email).toLowerCase()) {
+      msgSeq++;msg= t("managerInviteSelf"); msgErr = true; render(); return;
+    }
+    var createdOrg = null, managerInvite = null;
     WGSupa.createOrganization(name, null, {})
       .then(function (rows) {
         var org = Array.isArray(rows) ? rows[0] : null;
         if (!org || !org.id) throw new Error((rows && (rows.message || rows.msg)) || "Create failed");
+        createdOrg = org;
         selectedOrgId = org.id; selectedSpace = org.id; createOrgOpen = false; orgPickerOpen = false;
         savePref("selected-org", org.id); savePref("selected-space", org.id);
         /* Owner joins as manager so the organization is visible under RLS,
@@ -2481,12 +2509,42 @@
           return WGSupa.request("PATCH", "/rest/v1/organizations?id=eq." + org.id,
             { currency: currency, timezone: tz }, { "Prefer": "return=minimal" });
         }).then(function () {
-          if (mgr && mgr.toLowerCase() !== String(u.email).toLowerCase())
-            return WGSupa.invite(org.id, mgr, "manager", null);
+          if (!mgr) return null;
+          return WGSupa.invite(org.id, mgr, "manager", null).then(function (rows2) {
+            var row = Array.isArray(rows2) ? rows2[0] : rows2;
+            if (!row || !row.id)
+              throw new Error((rows2 && (rows2.message || rows2.msg)) || t("inviteSaved"));
+            managerInvite = row;
+            /* Same as a normal invitation: email it automatically.
+               A mail failure keeps the pending invitation visible. */
+            var orgRow = Object.assign({}, org, { currency: currency, timezone: tz });
+            return WGSupa.inviteLinkInfo(row.id).then(function (rows3) {
+              var r3 = Array.isArray(rows3) ? rows3[0] : rows3;
+              return !!(r3 && r3.has_account);
+            }).catch(function () { return false; })
+            .then(function (existing) {
+              return WGSupa.sendInvitationEmail(row.id, inviteSubject(orgRow),
+                inviteTextFor(orgRow, { id: row.id, email: mgr, role: "manager" }, existing));
+            }).then(function () { return true; }, function () { return false; });
+          });
         });
       })
-      .then(function () { msgSeq++;msg = t("created"); msgErr = false; return loadSpaces(); })
-      .catch(function (e) { msgSeq++;msg = friendly(e); msgErr = true; render(); });
+      .then(function () {
+        if (managerInvite) {
+          /* Land on دعوت‌ها of the new organization, pending list
+             showing the manager invitation just created. */
+          orgTab = "invites"; savePref("org-tab", "invites");
+          msgSeq++;msg= t("managerInviteSaved").replace("{email}", mgr); msgErr = false;
+        } else { msgSeq++;msg= t("created"); msgErr = false; }
+        return loadSpaces();
+      })
+      .catch(function (e) {
+        /* Organization may already exist when the invite step fails:
+           reload so it and any pending invitation are visible. */
+        msgSeq++;msg= friendly(e); msgErr = true;
+        if (createdOrg) return loadSpaces().then(render);
+        render();
+      });
   }
   document.addEventListener("wg-lang-change", render);
   status = t("checking"); render();

@@ -17,6 +17,6 @@ ok(!css.includes(".realInvite"), "real invite card style removed");
 ok(auth.includes('id="inviteFormSection"><h2>\' + t("invites")') ||
    auth.includes("id=\"inviteFormSection\"><h2>'+t(\"invites\")"), "title uses plain invites key");
 ok((auth.match(/invites:"/g) || []).length >= 14, "invites title exists in all 14 languages");
-ok(read("index.html").includes("Version 2.60"), "version 2.45");
-ok(read("sw.js").includes("workhours-group-v99"), "cache v72");
+ok(read("index.html").includes("Version 2.61"), "version 2.45");
+ok(read("sw.js").includes("workhours-group-v100"), "cache v72");
 console.log("no-real-wording.test.js: " + n + " checks passed");

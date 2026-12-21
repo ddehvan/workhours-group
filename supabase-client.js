@@ -384,8 +384,20 @@ var WGSupa = (function () {
          (e.g. Elina) and vice versa. Null-creator rows match nobody. */
       var me = api.user() && api.user().id;
       if (!me) return Promise.resolve([]);
-      return req("GET", "/rest/v1/invitations?org_id=eq." + orgId +
-        "&invited_by=eq." + me + "&select=*&order=expires_at.desc");
+      /* ورژن 2.61: parent link is email + organization too, so a
+         pending invitation whose invited_by was cleared (parent
+         deleted/recreated) still shows for the same inviter email. */
+      var myEmail = String((api.user() || {}).email || "").toLowerCase();
+      var q = "/rest/v1/invitations?org_id=eq." + orgId +
+        "&or=(invited_by.eq." + me +
+        (myEmail ? ",invited_by_email.eq." + encodeURIComponent(myEmail) : "") +
+        ")&select=*&order=expires_at.desc";
+      return req("GET", q).catch(function (e) {
+        if (/invited_by_email|column|schema cache/i.test(e.message || ""))
+          return req("GET", "/rest/v1/invitations?org_id=eq." + orgId +
+            "&invited_by=eq." + me + "&select=*&order=expires_at.desc");
+        throw e;
+      });
     },
     cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, { status: "cancelled" }); },
     myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
@@ -689,15 +701,16 @@ var WGSupa = (function () {
       var ids = branchIds && branchIds.length ? branchIds : null;
       var row = { org_id: orgId, email: email, role: role || "employee",
         branch_id: ids ? ids[0] : null, branch_ids: ids,
-        invited_by: api.user() && api.user().id };
+        invited_by: api.user() && api.user().id,
+        invited_by_email: String((api.user() || {}).email || "").toLowerCase() };
       if (permInvite === "true" || permInvite === "false")
         row.perms = { can_invite: permInvite === "true" };
       return req("POST", "/rest/v1/invitations", row,
         true, { "Prefer": "return=representation" })
         .catch(function (e) {
           /* Before branch-scope.sql only the first بخش is kept. */
-          if (/branch_ids|perms|column|schema cache/i.test(e.message || "")) {
-            delete row.branch_ids; delete row.perms;
+          if (/branch_ids|perms|invited_by_email|column|schema cache/i.test(e.message || "")) {
+            delete row.branch_ids; delete row.perms; delete row.invited_by_email;
             return req("POST", "/rest/v1/invitations", row,
               true, { "Prefer": "return=representation" });
           }
