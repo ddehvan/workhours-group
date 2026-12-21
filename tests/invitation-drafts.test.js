@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.81: invitation draft flow (Davoud Dec 21). */
+/* ورژن 2.82: invitation draft flow (Davoud Dec 21). */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const root=path.join(__dirname,"..");
 const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
@@ -36,6 +36,6 @@ ok(Math.max.apply(null,sql.split("\n").map(x=>x.length))<=38,"SQL short lines");
 ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(l=>{
   ok(new RegExp(l+":\\{draftInvites:").test(auth),"draft strings "+l);
 });
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.81"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v120"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.82"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v121"),"cache");
 console.log("invitation-drafts tests passed:",n);

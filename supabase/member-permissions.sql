@@ -2538,5 +2538,529 @@ $$;
 grant execute on function
 public.delete_my_invitee_link(uuid)
 to authenticated;
-
+alter table public.organizations
+add column if not exists
+blocked boolean not null
+default false;
+alter table public.memberships
+add column if not exists
+status text not null
+default 'active';
+alter table public.memberships
+add column if not exists
+invited_by_email text
+not null default '';
+alter table public.memberships
+add column if not exists perms jsonb;
+alter table public.memberships
+add column if not exists
+pay_settings jsonb;
+alter table public.invitations
+add column if not exists
+branch_ids uuid[];
+alter table public.invitations
+add column if not exists perms jsonb;
+alter table public.invitations
+add column if not exists
+pay_settings jsonb;
+alter table public.invitations
+add column if not exists
+invited_by_email text
+not null default '';
+alter table public.invitations
+add column if not exists
+invitee_name text
+not null default '';
+create table if not exists
+public.organization_roles (
+id uuid primary key
+default gen_random_uuid(),
+org_id uuid not null
+references public.organizations(id)
+on delete cascade,
+role_key text not null,
+name text not null default '',
+rank_level int not null default 9,
+can_invite boolean not null
+default false,
+perms jsonb not null
+default '{}'::jsonb,
+created_by uuid
+references public.profiles(id)
+on delete set null,
+created_at timestamptz
+not null default now(),
+updated_at timestamptz
+not null default now(),
+unique (org_id, role_key)
+);
+create or replace function
+public.valid_org_role(
+p_org uuid,
+p_role text
+)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+select p_role in (
+'manager',
+'assistant_manager',
+'sales_manager',
+'store_manager',
+'supervisor',
+'accountant',
+'salesperson',
+'warehouse_worker',
+'driver',
+'installer',
+'employee'
+)
+or exists (
+select 1
+from public.organization_roles r
+where r.org_id = p_org
+and r.role_key = p_role
+);
+$$;
+revoke all on function
+public.valid_org_role(uuid, text)
+from public;
+grant execute on function
+public.valid_org_role(uuid, text)
+to authenticated;
+create or replace function
+public.role_perms_org(
+p_org uuid,
+p_role text
+)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+select case
+when p_role = 'manager' then
+jsonb_build_object(
+'can_invite', true,
+'view_members', true,
+'view_reports', true,
+'edit_records', true,
+'delete_records', true,
+'manage_branches', true,
+'export_payroll', true
+)
+when p_role = 'assistant_manager' then
+jsonb_build_object(
+'view_members', true,
+'view_reports', true,
+'edit_records', true
+)
+when p_role = 'sales_manager' then
+jsonb_build_object(
+'can_invite', true,
+'view_members', true,
+'view_reports', true,
+'edit_records', true
+)
+when p_role = 'store_manager' then
+jsonb_build_object(
+'view_members', true,
+'view_reports', true,
+'edit_records', true
+)
+when p_role = 'supervisor' then
+jsonb_build_object(
+'view_members', true,
+'view_reports', true
+)
+when p_role = 'accountant' then
+jsonb_build_object(
+'view_members', true,
+'view_reports', true,
+'export_payroll', true
+)
+else coalesce(
+(
+select coalesce(r.perms, '{}'::jsonb)
+|| jsonb_build_object(
+'can_invite', r.can_invite
+)
+from public.organization_roles r
+where r.org_id = p_org
+and r.role_key = p_role
+limit 1
+),
+'{}'::jsonb
+)
+end;
+$$;
+revoke all on function
+public.role_perms_org(uuid, text)
+from public;
+grant execute on function
+public.role_perms_org(uuid, text)
+to authenticated;
+create or replace function
+public.accept_invitation(
+p_invitation uuid
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+inv public.invitations%rowtype;
+mid uuid;
+my_email text;
+v_ids uuid[];
+v_perms jsonb;
+v_role text;
+v_inviter uuid;
+v_parent text;
+v_link uuid;
+v_org text;
+begin
+if auth.uid() is null then
+raise exception 'Unavailable';
+end if;
+select lower(email)
+into my_email
+from auth.users
+where id = auth.uid();
+my_email := lower(coalesce(
+nullif(my_email, ''),
+auth.jwt() ->> 'email',
+''
+));
+select * into inv
+from public.invitations
+where id = p_invitation
+for update;
+if not found
+or inv.status not in (
+'pending', 'accepted'
+)
+or (
+inv.status = 'pending'
+and inv.expires_at is not null
+and inv.expires_at <= now()
+)
+or exists (
+select 1
+from public.organizations o
+where o.id = inv.org_id
+and coalesce(o.blocked, false)
+)
+or not (
+lower(inv.email::text) = my_email
+or exists (
+select 1
+from public.user_emails e
+where e.user_id = auth.uid()
+and lower(e.email::text) =
+lower(inv.email::text)
+)
+) then
+raise exception 'Unavailable';
+end if;
+insert into public.profiles (
+id,
+display_name
+)
+values (
+auth.uid(),
+''
+)
+on conflict (id) do nothing;
+insert into public.user_emails (
+user_id,
+email,
+is_primary
+)
+select
+auth.uid(),
+my_email::citext,
+true
+where my_email <> ''
+and not exists (
+select 1
+from public.user_emails e
+where lower(e.email::text) =
+my_email
+)
+on conflict do nothing;
+v_role := inv.role;
+if not public.valid_org_role(
+inv.org_id,
+v_role
+) then
+v_role := 'employee';
+end if;
+v_inviter := inv.invited_by;
+if v_inviter is not null
+and not exists (
+select 1
+from public.profiles p
+where p.id = v_inviter
+) then
+v_inviter := null;
+end if;
+v_parent := lower(coalesce(
+nullif(inv.invited_by_email, ''),
+''
+));
+if v_parent = ''
+and v_inviter is not null then
+select lower(email)
+into v_parent
+from auth.users
+where id = v_inviter;
+v_parent := coalesce(v_parent, '');
+end if;
+select array_agg(b.id)
+into v_ids
+from public.branches b
+where b.org_id = inv.org_id
+and b.id = any(coalesce(
+inv.branch_ids,
+case
+when inv.branch_id is not null
+then array[inv.branch_id]
+else array[]::uuid[]
+end
+));
+v_perms := public.role_perms_org(
+inv.org_id,
+v_role
+);
+if v_role = 'manager' then
+update public.memberships m
+set role = 'assistant_manager',
+scope = 'all'
+where m.org_id = inv.org_id
+and m.role = 'manager'
+and m.user_id <> auth.uid()
+and not exists (
+select 1
+from public.profiles p
+where p.id = m.user_id
+and p.platform_owner
+);
+update public.organizations
+set manager_id = auth.uid()
+where id = inv.org_id;
+end if;
+insert into public.memberships (
+org_id,
+user_id,
+role,
+scope,
+active,
+status,
+invited_by,
+invited_by_email,
+supervisor_id,
+perms,
+pay_settings
+)
+values (
+inv.org_id,
+auth.uid(),
+v_role,
+case
+when v_role in (
+'manager',
+'sales_manager',
+'accountant'
+)
+or coalesce(
+(v_perms ->> 'view_members')::boolean,
+false
+)
+or coalesce(
+(v_perms ->> 'view_reports')::boolean,
+false
+)
+or coalesce(
+(
+v_perms ->> 'export_payroll'
+)::boolean,
+false
+)
+then 'all'
+when v_ids is not null then 'branch'
+else 'self'
+end,
+true,
+'active',
+v_inviter,
+v_parent,
+case
+when v_role = 'manager' then null
+else v_inviter
+end,
+inv.perms,
+inv.pay_settings
+)
+on conflict (org_id, user_id)
+do update
+set role = excluded.role,
+scope = excluded.scope,
+active = true,
+status = 'active',
+invited_by = coalesce(
+excluded.invited_by,
+public.memberships.invited_by
+),
+invited_by_email = case
+when excluded.invited_by_email <> ''
+then excluded.invited_by_email
+else
+public.memberships.invited_by_email
+end,
+supervisor_id =
+excluded.supervisor_id,
+perms = coalesce(
+excluded.perms,
+public.memberships.perms
+),
+pay_settings = coalesce(
+excluded.pay_settings,
+public.memberships.pay_settings
+)
+returning id into mid;
+delete from public.membership_branches
+where membership_id = mid;
+if v_ids is not null then
+insert into
+public.membership_branches (
+membership_id,
+branch_id
+)
+select mid, x
+from unnest(v_ids) x
+on conflict do nothing;
+end if;
+select o.name into v_org
+from public.organizations o
+where o.id = inv.org_id;
+select l.id into v_link
+from public.invitee_links l
+where lower(l.email) =
+lower(inv.email::text)
+and (
+l.org_id = inv.org_id
+or l.org_id is null
+)
+order by
+case
+when l.invitation_id = inv.id
+then 0
+when l.inviter_id = v_inviter
+then 1
+when lower(l.inviter_email) =
+v_parent
+and v_parent <> ''
+then 2
+when l.org_id = inv.org_id
+then 3
+else 4
+end,
+l.updated_at desc
+limit 1;
+delete from public.invitee_links l
+where lower(l.email) =
+lower(inv.email::text)
+and l.org_id = inv.org_id
+and (
+v_link is null
+or l.id <> v_link
+);
+if v_link is null then
+insert into public.invitee_links (
+inviter_id,
+inviter_email,
+invitee_id,
+email,
+invitee_name,
+role,
+org_name,
+org_id,
+status,
+invitation_id
+)
+values (
+v_inviter,
+v_parent,
+auth.uid(),
+lower(inv.email::text),
+coalesce(inv.invitee_name, ''),
+v_role,
+coalesce(v_org, ''),
+inv.org_id,
+'accepted',
+inv.id
+)
+returning id into v_link;
+else
+update public.invitee_links
+set inviter_id = coalesce(
+v_inviter,
+inviter_id
+),
+inviter_email = case
+when v_parent <> ''
+then v_parent
+else inviter_email
+end,
+invitee_id = auth.uid(),
+email = lower(inv.email::text),
+invitee_name = case
+when coalesce(
+inv.invitee_name, ''
+) <> ''
+then inv.invitee_name
+else invitee_name
+end,
+role = v_role,
+org_name = coalesce(v_org, org_name),
+org_id = inv.org_id,
+status = 'accepted',
+invitation_id = inv.id,
+updated_at = now()
+where id = v_link;
+end if;
+update public.invitations
+set status = 'accepted',
+invited_by = coalesce(
+v_inviter,
+invited_by
+),
+invited_by_email = case
+when v_parent <> ''
+then v_parent
+else invited_by_email
+end
+where id = inv.id;
+begin
+perform
+public.claim_my_invitee_links();
+exception
+when others then
+null;
+end;
+return inv.org_id;
+end;
+$$;
+revoke all on function
+public.accept_invitation(uuid)
+from public;
+grant execute on function
+public.accept_invitation(uuid)
+to authenticated;
 commit;

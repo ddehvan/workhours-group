@@ -471,7 +471,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {first:"",last:"",phone:"",gender:"",email:""};
-  /* ورژن 2.81: Davoud liked the email-sent message under its
+  /* ورژن 2.82: Davoud liked the email-sent message under its
      invitation and said every message should be like that, not in a
      top banner. Remember the clicked action and its section; after
      each render the green/red message is inserted under that action
@@ -2061,7 +2061,7 @@
       btn.disabled=!(ok && cur && cur.value && nw && nw2 && nw.value===nw2.value && nw.value!==cur.value);
     }
   }
-  /* ورژن 2.81: in-place message placement (see msgSeq note). */
+  /* ورژن 2.82: in-place message placement (see msgSeq note). */
   function cleanMsgText(text){
     var v=String(text||"");
     if(/supabase\/|SQL Editor|schema cache|duplicate key|violates|constraint|PGRST|relation .* does not exist|function .* does not exist|column .* does not exist/i.test(v))
@@ -2137,7 +2137,7 @@
            "</form>") +
       (u ? "" : "</section>") + (u ? spacesHtml() : "");
     bind();
-    /* ورژن 2.81: message under its action/section, never on top. */
+    /* ورژن 2.82: message under its action/section, never on top. */
     var freshMsg=msgSeq!==shownMsgSeq;
     shownMsgSeq=msgSeq;
     placeMessage(freshMsg);

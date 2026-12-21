@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.81: profile/password messages show in place under their form
+/* ورژن 2.82: profile/password messages show in place under their form
    (Davoud Dec 20 11:46: «بعد از ذخیره تغییرات پروفایل با بالای صفحه
    منتقل شود برای نمایش پیغام»). Same for change-password result. */
 const assert = require("assert");
@@ -25,8 +25,8 @@ assert.ok(auth.includes('msg=t("mismatch"); msgErr=true; renderInPlaceMessage()'
 assert.ok(auth.includes('msg=t("pwSame"); msgErr=true; renderInPlaceMessage()'), "pw same in place"); n++;
 assert.ok(auth.includes('msg=t("pwChanged"); msgErr=false; renderInPlaceMessage()'), "pw success in place"); n++;
 assert.ok((auth.match(/renderInPlaceMessage\(\)/g) || []).length >= 10, "helper used for all results"); n++;
-assert.ok(index.includes("Version 2.81"), "version 2.68"); n++;
-assert.ok(app.includes('version:"ورژن 2.81"'), "FA ورژن 2.81"); n++;
-assert.ok(sw.includes("workhours-group-v120"), "cache v107"); n++;
+assert.ok(index.includes("Version 2.82"), "version 2.68"); n++;
+assert.ok(app.includes('version:"ورژن 2.82"'), "FA ورژن 2.82"); n++;
+assert.ok(sw.includes("workhours-group-v121"), "cache v107"); n++;
 
 console.log("profile-scroll.test.js: " + n + " checks passed");

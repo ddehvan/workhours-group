@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.81: app slow, delete took 3-5s (Davoud Dec 21:
+/* ورژن 2.82: app slow, delete took 3-5s (Davoud Dec 21:
    «برنامه خیلی کند شده وقتی چیزی پاک میکنم ۳ الی ۵ ثانیه طول میکشد»). */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const root=path.join(__dirname,"..");
@@ -19,7 +19,7 @@ ok(auth.includes("spaces.orgs=spaces.orgs.filter"),"org delete optimistic, no lo
 const delOrg=auth.slice(auth.indexOf("function deleteOrg("),auth.indexOf("function deleteOrg(")+1600);
 ok(!delOrg.includes("msg=t(\"orgDeleted\");msgErr=false;return loadSpaces()"),
   "org delete success does not full-reload spaces");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.81"),"version");
-ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 2.81"'),"FA ورژن");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v120"),"cache v107");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.82"),"version");
+ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 2.82"'),"FA ورژن");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v121"),"cache v107");
 console.log("speed-delete tests passed:",n);

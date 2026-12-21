@@ -425,7 +425,7 @@ var WGSupa = (function () {
       return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, r);
     },
     myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
-    acceptInvitation: function (id) { return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id }); },
+    acceptInvitation: function (id) { var call=function(){return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id });}; return call().catch(function(){return call();}); },
     /* ورژن 2.17: invitation email for the platform owner and the
        organization manager, from the dedicated Payroll Gmail. The
        Edge Function enforces owner-or-manager server-side. */

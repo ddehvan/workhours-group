@@ -1,0 +1,32 @@
+"use strict";
+const assert=require("assert"),fs=require("fs"),path=require("path");
+const root=path.join(__dirname,"..");
+const canon=fs.readFileSync(path.join(root,"supabase/accept-invitation-fix.sql"),"utf8");
+const client=fs.readFileSync(path.join(root,"supabase-client.js"),"utf8");
+let n=0;function ok(c,m){assert.ok(c,m);n++;}
+ok(canon===fs.readFileSync(path.join(root,"supabase/invitees-load-fix.sql"),"utf8"),"accept SQL canonical");
+ok(canon===fs.readFileSync(path.join(root,"supabase/delete-reinvite-fix.sql"),"utf8"),"delete reinvite canonical");
+ok(canon.includes("inv.status not in (\n'pending', 'accepted'"),"accept idempotent");
+ok(canon.includes("from public.branches b"),"stale branches filtered");
+ok(canon.includes("delete from public.invitee_links l\nwhere lower(l.email)"),"duplicate links cleaned");
+ok(canon.includes("status = 'accepted',\ninvitation_id = inv.id"),"inviter link active");
+ok(canon.includes("set status = 'accepted',"),"pending invitation disappears");
+ok(canon.includes("insert into public.memberships"),"membership created");
+ok(canon.includes("exception\nwhen others then"),"claim cannot rollback accept");
+ok(!canon.includes("--"),"copy-safe no comments");
+ok(Math.max.apply(null,canon.split("\n").map(x=>x.length))<=38,"short SQL lines");
+ok(client.includes("return call().catch(function(){return call();})"),"accept retried once");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.82"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v121"),"cache");
+const dir=path.join(root,"supabase");
+const bundleStart=canon.lastIndexOf("alter table public.organizations\nadd column if not exists\nblocked");
+const bundle=canon.slice(bundleStart).trimEnd();
+fs.readdirSync(dir).filter(f=>f.endsWith(".sql")).forEach(f=>{
+  const body=fs.readFileSync(path.join(dir,f),"utf8");
+  if(/create (or replace )?function\s+public\.(sync_invitee_link_org|claim_my_invitee_links|invitation_link_sync|my_all_invitees)/.test(body)){
+    ok(body.trimEnd().endsWith(canon.trimEnd()),f+" ends canonical accept fix");
+  }else if(/accept_invitation/.test(body)){
+    ok(body.trimEnd().endsWith(bundle),f+" ends canonical accept bundle");
+  }
+});
+console.log("accept-invitation tests passed:",n);
