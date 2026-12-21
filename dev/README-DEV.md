@@ -1,8 +1,8 @@
 # Payroll developer channel
 
 - Normal Payroll stays at `../` with its own version sequence (2.83 at creation).
-- Developer Payroll is this separate `dev/` path with its own version sequence: **DEV 1.0**.
-- Developer cache: `workhours-group-dev-v1`; normal cache is separate.
+- Developer Payroll is this separate `dev/` path with its own version sequence: **DEV 1.1**.
+- Developer cache: `workhours-group-dev-v2`; normal cache is separate.
 - Developer session, language and preferences use `wg-dev-*` local-storage keys, so signing in with a test account here does not replace the normal Payroll session on the same phone.
 - Both builds use the same Supabase database. Actions in DEV are real database actions; row-level security still applies.
 - DEV shows programming-language errors in place: step, location, HTTP status, error code, message, details, hint and stack when available.

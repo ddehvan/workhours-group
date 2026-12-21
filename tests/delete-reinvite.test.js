@@ -27,7 +27,11 @@ ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v12
 const dir=path.join(root,"supabase");
 fs.readdirSync(dir).filter(f=>f.endsWith(".sql")).forEach(f=>{
   const body=fs.readFileSync(path.join(dir,f),"utf8");
-  if(!/sync_invitee_link_org|delete_my_invitee_link|invitee_links_email_key|my_all_invitees/.test(body))return;
-  ok(body.trimEnd().endsWith(canon.trimEnd()),f+" ends canonical delete-reinvite fix");
+  if(/create (or replace )?function\s+public\.(sync_invitee_link_org|claim_my_invitee_links|invitation_link_sync|my_all_invitees)/.test(body)){
+    ok(body.trimEnd().endsWith(canon.trimEnd()),f+" ends canonical delete-reinvite fix");
+  }else if(/accept_invitation|membership_link_sync/.test(body)){
+    const bundleStart=canon.lastIndexOf("alter table public.organizations\nadd column if not exists\nblocked");
+    ok(body.trimEnd().endsWith(canon.slice(bundleStart).trimEnd()),f+" ends canonical accept bundle");
+  }
 });
 console.log("delete-reinvite tests passed:",n);

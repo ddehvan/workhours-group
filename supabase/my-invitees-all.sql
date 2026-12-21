@@ -51,17 +51,18 @@ not null default now(),
 updated_at timestamptz
 not null default now()
 );
-create unique index
-if not exists
-invitee_links_email_key
-on public.invitee_links
-(inviter_id, lower(email));
-create unique index
-if not exists
-invitee_links_user_key
-on public.invitee_links
-(inviter_id, invitee_id)
-where invitee_id is not null;
+alter table public.invitee_links
+add column if not exists
+inviter_email text
+not null default '';
+alter table public.invitee_links
+add column if not exists org_id uuid
+references public.organizations(id)
+on delete set null;
+drop index if exists
+public.invitee_links_email_key;
+drop index if exists
+public.invitee_links_user_key;
 alter table public.invitee_links
 enable row level security;
 drop policy if exists
@@ -82,110 +83,170 @@ p_name text,
 p_role text,
 p_org text,
 p_status text,
-p_invitation uuid)
+p_invitation uuid
+)
 returns void
+language plpgsql
+security definer
+set search_path = public
 as $$
 declare
 v_email text :=
 lower(btrim(coalesce(
-p_email, '')));
+p_email, ''
+)));
 v_user uuid := p_invitee;
+v_parent text := '';
+v_org_id uuid;
+v_id uuid;
 begin
 if p_inviter is null
 or v_email = '' then
 return;
 end if;
+select lower(email) into v_parent
+from auth.users
+where id = p_inviter;
 if v_user is null then
 select id into v_user
 from auth.users
 where lower(email) = v_email
 limit 1;
 end if;
-if v_user = p_inviter then
+if v_user = p_inviter
+or v_email = coalesce(v_parent, '')
+then
 return;
 end if;
-insert into
-public.invitee_links (
-inviter_id, invitee_id,
-email, invitee_name,
-role, org_name, status,
-invitation_id)
+select i.org_id into v_org_id
+from public.invitations i
+where i.id = p_invitation;
+if v_org_id is null
+and v_user is not null then
+select m.org_id into v_org_id
+from public.memberships m
+join public.organizations o
+on o.id = m.org_id
+where m.user_id = v_user
+and m.invited_by = p_inviter
+order by
+case
+when coalesce(p_org, '') <> ''
+and o.name = p_org then 0
+else 1
+end,
+m.id desc
+limit 1;
+end if;
+select l.id into v_id
+from public.invitee_links l
+where lower(l.email) = v_email
+and l.org_id is not distinct
+from v_org_id
+and (
+l.inviter_id = p_inviter
+or (
+coalesce(v_parent, '') <> ''
+and lower(l.inviter_email) =
+v_parent
+)
+)
+order by l.updated_at desc
+limit 1;
+if v_id is null then
+begin
+insert into public.invitee_links (
+inviter_id,
+inviter_email,
+invitee_id,
+email,
+invitee_name,
+role,
+org_name,
+org_id,
+status,
+invitation_id
+)
 values (
-p_inviter, v_user,
+p_inviter,
+coalesce(v_parent, ''),
+v_user,
 v_email,
 coalesce(p_name, ''),
 coalesce(p_role, ''),
 coalesce(p_org, ''),
-coalesce(p_status,
-'pending'),
-p_invitation)
-on conflict (
-inviter_id, lower(email))
-do update set
-invitee_id = coalesce(
-excluded.invitee_id,
-public.invitee_links.
-invitee_id),
-invitee_name = case
-when excluded.
-invitee_name <> ''
-then excluded.invitee_name
-else public.invitee_links.
-invitee_name end,
-role = case
-when excluded.role = ''
-then public.invitee_links.
-role
-else excluded.role end,
-org_name = case
-when excluded.org_name <> ''
-then excluded.org_name
-else public.invitee_links.
-org_name end,
-status = case
-when excluded.status =
-'accepted'
-or public.invitee_links.
-status = 'accepted'
-then 'accepted'
-else excluded.status end,
-invitation_id = coalesce(
-excluded.invitation_id,
-public.invitee_links.
-invitation_id),
-updated_at = now();
+v_org_id,
+coalesce(p_status, 'pending'),
+p_invitation
+)
+returning id into v_id;
 exception
 when unique_violation then
+select l.id into v_id
+from public.invitee_links l
+where lower(l.email) = v_email
+and l.org_id is not distinct
+from v_org_id
+and (
+l.inviter_id = p_inviter
+or (
+coalesce(v_parent, '') <> ''
+and lower(l.inviter_email) =
+v_parent
+)
+)
+order by l.updated_at desc
+limit 1;
+end;
+end if;
+if v_id is not null then
 update public.invitee_links
-set email = v_email,
-role = coalesce(p_role, ''),
+set inviter_id = p_inviter,
+inviter_email = case
+when coalesce(v_parent, '') <> ''
+then v_parent
+else inviter_email
+end,
+invitee_id = coalesce(
+v_user, invitee_id
+),
+email = v_email,
+invitee_name = case
+when coalesce(p_name, '') <> ''
+then p_name
+else invitee_name
+end,
+role = case
+when coalesce(p_role, '') <> ''
+then p_role
+else role
+end,
 org_name = case
-when coalesce(p_org, '')
-<> '' then p_org
-else org_name end,
+when coalesce(p_org, '') <> ''
+then p_org
+else org_name
+end,
+org_id = v_org_id,
 status = case
 when p_status = 'accepted'
 or status = 'accepted'
 then 'accepted'
-else coalesce(p_status,
-status) end,
+else coalesce(p_status, status)
+end,
 invitation_id = coalesce(
-p_invitation,
-invitation_id),
+p_invitation, invitation_id
+),
 updated_at = now()
-where inviter_id = p_inviter
-and invitee_id = v_user;
+where id = v_id;
+end if;
 end;
-$$
-language plpgsql
-security definer
-set search_path = public;
+$$;
 revoke all on function
 public.sync_invitee_link(
 uuid, uuid, text, text,
-text, text, text, uuid)
-from public, anon,
-authenticated;
+text, text, text, uuid
+)
+from public, anon, authenticated;
 create or replace function
 public.invitation_link_sync()
 returns trigger
@@ -3606,4 +3667,150 @@ from public;
 grant execute on function
 public.accept_invitation(uuid)
 to authenticated;
+commit;
+begin;
+alter table public.invitee_links
+add column if not exists
+inviter_email text
+not null default '';
+alter table public.invitee_links
+add column if not exists org_id uuid
+references public.organizations(id)
+on delete set null;
+alter table public.invitee_links
+add column if not exists
+invitation_id uuid
+references public.invitations(id)
+on delete set null;
+drop index if exists
+public.invitee_links_email_key;
+drop index if exists
+public.invitee_links_user_key;
+create or replace function
+public.sync_invitee_link(
+p_inviter uuid,
+p_invitee uuid,
+p_email text,
+p_name text,
+p_role text,
+p_org text,
+p_status text,
+p_invitation uuid
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+v_org_id uuid;
+begin
+select i.org_id into v_org_id
+from public.invitations i
+where i.id = p_invitation;
+if v_org_id is null
+and p_invitee is not null then
+select m.org_id into v_org_id
+from public.memberships m
+join public.organizations o
+on o.id = m.org_id
+where m.user_id = p_invitee
+and m.invited_by = p_inviter
+order by
+case
+when coalesce(p_org, '') <> ''
+and o.name = p_org then 0
+else 1
+end,
+case
+when coalesce(p_role, '') <> ''
+and m.role = p_role then 0
+else 1
+end,
+m.id desc
+limit 1;
+end if;
+perform public.sync_invitee_link_org(
+p_inviter,
+p_invitee,
+p_email,
+p_name,
+p_role,
+p_org,
+p_status,
+p_invitation,
+v_org_id
+);
+end;
+$$;
+revoke all on function
+public.sync_invitee_link(
+uuid, uuid, text, text,
+text, text, text, uuid
+)
+from public, anon, authenticated;
+create or replace function
+public.membership_link_sync()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+v_org text;
+v_email text;
+v_name text;
+begin
+if new.invited_by is null then
+return new;
+end if;
+if coalesce(
+new.invited_by_email, ''
+) = '' then
+select lower(email)
+into new.invited_by_email
+from auth.users
+where id = new.invited_by;
+new.invited_by_email :=
+coalesce(new.invited_by_email, '');
+end if;
+select o.name into v_org
+from public.organizations o
+where o.id = new.org_id;
+select lower(u.email) into v_email
+from auth.users u
+where u.id = new.user_id;
+select btrim(
+coalesce(p.first_name, '') ||
+' ' ||
+coalesce(p.last_name, '')
+)
+into v_name
+from public.profiles p
+where p.id = new.user_id;
+perform public.sync_invitee_link_org(
+new.invited_by,
+new.user_id,
+v_email,
+v_name,
+new.role,
+v_org,
+'accepted',
+null,
+new.org_id
+);
+return new;
+end;
+$$;
+drop trigger if exists
+membership_link_sync
+on public.memberships;
+create trigger membership_link_sync
+before insert or update of
+invited_by, invited_by_email,
+user_id, role, org_id
+on public.memberships
+for each row
+execute function
+public.membership_link_sync();
 commit;

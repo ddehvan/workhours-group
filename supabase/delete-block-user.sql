@@ -1134,3 +1134,149 @@ grant execute on function
 public.accept_invitation(uuid)
 to authenticated;
 commit;
+begin;
+alter table public.invitee_links
+add column if not exists
+inviter_email text
+not null default '';
+alter table public.invitee_links
+add column if not exists org_id uuid
+references public.organizations(id)
+on delete set null;
+alter table public.invitee_links
+add column if not exists
+invitation_id uuid
+references public.invitations(id)
+on delete set null;
+drop index if exists
+public.invitee_links_email_key;
+drop index if exists
+public.invitee_links_user_key;
+create or replace function
+public.sync_invitee_link(
+p_inviter uuid,
+p_invitee uuid,
+p_email text,
+p_name text,
+p_role text,
+p_org text,
+p_status text,
+p_invitation uuid
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+v_org_id uuid;
+begin
+select i.org_id into v_org_id
+from public.invitations i
+where i.id = p_invitation;
+if v_org_id is null
+and p_invitee is not null then
+select m.org_id into v_org_id
+from public.memberships m
+join public.organizations o
+on o.id = m.org_id
+where m.user_id = p_invitee
+and m.invited_by = p_inviter
+order by
+case
+when coalesce(p_org, '') <> ''
+and o.name = p_org then 0
+else 1
+end,
+case
+when coalesce(p_role, '') <> ''
+and m.role = p_role then 0
+else 1
+end,
+m.id desc
+limit 1;
+end if;
+perform public.sync_invitee_link_org(
+p_inviter,
+p_invitee,
+p_email,
+p_name,
+p_role,
+p_org,
+p_status,
+p_invitation,
+v_org_id
+);
+end;
+$$;
+revoke all on function
+public.sync_invitee_link(
+uuid, uuid, text, text,
+text, text, text, uuid
+)
+from public, anon, authenticated;
+create or replace function
+public.membership_link_sync()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+v_org text;
+v_email text;
+v_name text;
+begin
+if new.invited_by is null then
+return new;
+end if;
+if coalesce(
+new.invited_by_email, ''
+) = '' then
+select lower(email)
+into new.invited_by_email
+from auth.users
+where id = new.invited_by;
+new.invited_by_email :=
+coalesce(new.invited_by_email, '');
+end if;
+select o.name into v_org
+from public.organizations o
+where o.id = new.org_id;
+select lower(u.email) into v_email
+from auth.users u
+where u.id = new.user_id;
+select btrim(
+coalesce(p.first_name, '') ||
+' ' ||
+coalesce(p.last_name, '')
+)
+into v_name
+from public.profiles p
+where p.id = new.user_id;
+perform public.sync_invitee_link_org(
+new.invited_by,
+new.user_id,
+v_email,
+v_name,
+new.role,
+v_org,
+'accepted',
+null,
+new.org_id
+);
+return new;
+end;
+$$;
+drop trigger if exists
+membership_link_sync
+on public.memberships;
+create trigger membership_link_sync
+before insert or update of
+invited_by, invited_by_email,
+user_id, role, org_id
+on public.memberships
+for each row
+execute function
+public.membership_link_sync();
+commit;
