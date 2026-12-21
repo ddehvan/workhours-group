@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.45: پشتیبان‌گیری و برگرداندن پشتیبان عین برنامه‌ی قبلی.
+/* ورژن 2.65: پشتیبان‌گیری و برگرداندن پشتیبان عین برنامه‌ی قبلی.
    User herself restores her personal backup into personal/org space,
    preview+confirm+dedupe; backup creation same format/file name. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
@@ -56,6 +56,6 @@ ok(css.includes(".btn.alt{background:#fff;color:#0b5560;border:2px solid #0e7c86
 ok(css.includes(".backupStatus.ok{display:block;background:#e6f7ec"),"status style copied");
 ok(client.includes("on_conflict=client_id")&&client.includes("resolution=ignore-duplicates"),"server dedupe");
 ok(auth.includes("WGRestore.dedupeKey"),"client dedupe");
-ok(index.includes("restore-backup.js")&&index.includes("Version 2.64"),"index 2.45");
-ok(sw.includes("workhours-group-v103")&&sw.includes("restore-backup.js"),"cache v74");
+ok(index.includes("restore-backup.js")&&index.includes("Version 2.65"),"index 2.65");
+ok(sw.includes("workhours-group-v104")&&sw.includes("restore-backup.js"),"cache v104");
 console.log("restore-backup.test.js: "+n+" passed");
