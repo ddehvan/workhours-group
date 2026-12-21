@@ -76,12 +76,12 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.65"), "version 2.65");
-ok(sw.includes("workhours-group-v104"), "cache v104");
+ok(index.includes("Version 2.66"), "version 2.66");
+ok(sw.includes("workhours-group-v105"), "cache v105");
 has('i.status==="pending"&&mineInvite(i)', "pending list scoped to own invitations only (id or inviter email)");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
-/* ورژن 2.65 regression: Elina pending invite created by the second account
+/* ورژن 2.66 regression: Elina pending invite created by the second account
    (org manager) must not show for the program manager; null creator hidden. */
 ok(client.includes('(invited_by.eq." + me'), "invitations query filters invited_by server-side");
 ok(client.includes("if (!me) return Promise.resolve([])"), "no user -> no invitations");
@@ -121,7 +121,7 @@ ok(client.includes("fall back to plain memberships"), "orgMembers embed fallback
 console.log("members tests passed:", n);
 
 
-/* ورژن 2.65: invitee name/email shown (fallback to accepted invitation
+/* ورژن 2.66: invitee name/email shown (fallback to accepted invitation
    when profile/user_emails empty) and ویرایش for own invitee. */
 has('data-edit-member', "edit button on invitee row");
 has('editMember:"ویرایش"', "FA edit label");
@@ -149,7 +149,7 @@ ok(editSql.includes("p_email") && editSql.includes("public.user_emails") && !edi
 ok(client.includes("p_email:"), "client sends p_email");
 console.log("members 2.19 tests passed:", n);
 
-/* ورژن 2.65: Davoud Dec 20 — delete removes the WHOLE user, block stops
+/* ورژن 2.66: Davoud Dec 20 — delete removes the WHOLE user, block stops
    sign-in with a message, organizations removable separately. */
 const delSql = fs.readFileSync(path.join(root, "supabase/delete-block-user.sql"), "utf8");
 has('WGSupa.deleteMyInviteeLink(m.id)', "delete button deletes whole user");
@@ -230,7 +230,7 @@ ok(!delNorm.includes("delete from public.records"),
  "reassignment keeps existing records");
 console.log("reassign existing invitee tests passed:",n);
 
-/* ورژن 2.65: invitees survive organization deletion. */
+/* ورژن 2.66: invitees survive organization deletion. */
 const allSql = fs.readFileSync(path.join(root, "supabase/my-invitees-all.sql"), "utf8");
 const allNorm = allSql.replace(/\s+/g, " ");
 ok(allNorm.includes("create table if not exists public.invitee_links"), "durable invitee links table");
@@ -250,7 +250,7 @@ ok(!auth.includes('claimInviteeBtn'), "claim section removed");
 ok(!auth.includes("myInviteesHtml(o)"), "title not selected organization");
 console.log("members 2.28 tests passed:", n);
 
-/* ورژن 2.65 regression: edit form value quote + remove-org button.
+/* ورژن 2.66 regression: edit form value quote + remove-org button.
    Screenshot Dec 20 17:51 showed value «=David><label class» (missing
    closing quote) and «undefined» instead of حذف مجموعه button. */
 has(`value="'+esc(first)+'">'`, "first name value properly quoted");

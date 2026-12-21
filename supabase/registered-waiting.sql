@@ -35,6 +35,31 @@ begin
         and lower(i.email::text) =
   lower(l.email)
         and i.status = 'pending');
+  perform
+  public.sync_invitee_link_org(
+  auth.uid(),
+  coalesce(u.id, e.user_id),
+  i.email::text,
+  coalesce(i.invitee_name, ''),
+  i.role, o.name, 'pending',
+  i.id, i.org_id)
+  from public.invitations i
+  join public.organizations o
+  on o.id = i.org_id
+  left join auth.users u
+  on lower(u.email) =
+  lower(i.email::text)
+  left join public.user_emails e
+  on lower(e.email::text) =
+  lower(i.email::text)
+  where i.status = 'pending'
+  and coalesce(u.id, e.user_id)
+  is not null
+  and (i.invited_by = auth.uid()
+  or lower(coalesce(
+  i.invited_by_email, '')) =
+  lower(coalesce(
+  auth.jwt() ->> 'email', '')));
   return query
   select l.id, l.invitee_id,
     coalesce((select e.email::text

@@ -1458,12 +1458,12 @@
        Deleted-organization links (no org) show only in personal
        space, where no organization is selected. */
     var selOrg=activeOrg();
-    /* ورژن 2.65: registered-but-not-accepted people appear here
+    /* ورژن 2.66: registered-but-not-accepted people appear here
        as در انتظار تایید; draft/unregistered stay in draft/pending
        lists. After acceptance pending invitation disappears. */
     var mine=memberRows.filter(isMyInviteeMember).filter(function(m){return !!m.user_id;}).filter(function(m){
-      return selOrg ? m.membership_org_id===selOrg.id
-                    : !m.membership_org_id;
+      return m.status==="waiting_acceptance" || (selOrg ? m.membership_org_id===selOrg.id
+                    : !m.membership_org_id);
     });
     var norm=mine.map(function(m){return {src:m,name:memberName(m),email:memberEmail(m),
       role:m.role||"",branchId:m.branch_id||((m.membership_branches||[])[0]||{}).branch_id||"",
