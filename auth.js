@@ -646,8 +646,8 @@
   function orgPickerHtml(orgs) {
     var personalSel = PERSONAL_SPACE_ENABLED && (selectedSpace === "personal" || !orgs.length);
     var sheet = !orgPickerOpen ? "" :
-      '<div class="orgSheetBackdrop" id="orgPickerPanel" role="dialog" aria-modal="true" aria-label="' + esc(t("chooseSpace")) + '">' +
-      '<div class="orgSheet" role="listbox" aria-label="' + esc(t("chooseSpace")) + '">' +
+      '<div class="orgSheetBackdrop hybridSheetBackdrop" id="orgPickerPanel" data-hybrid-org-sheet="1" role="dialog" aria-modal="true" aria-label="' + esc(t("chooseSpace")) + '">' +
+      '<div class="orgSheet hybridSheet" role="listbox" aria-label="' + esc(t("chooseSpace")) + '">' +
       '<div class="orgSheetHead"><strong>' + t("mySpaces") + '</strong>' +
       '<button class="orgSheetClose" id="orgSheetClose" type="button" aria-label="' + esc(t("closeSheet")) + '" title="' + esc(t("closeSheet")) + '">×</button></div>' +
       '<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>' +
@@ -665,9 +665,9 @@
       '<span class="orgCheck" aria-hidden="true">' + (personalSel ? '✓' : '') + '</span></button></div>' : '') +
       '<div class="orgItems" id="orgRows">' + orgItemsHtml() + '</div>' +
       '</div></div></div>';
-    return '<div class="orgPicker" id="orgPicker">' +
+    return '<div class="orgPicker hybridChoice" id="orgPicker" data-hybrid-org-choice="1">' +
       '<label class="f" for="orgPickerBtn">' + t("currentSpace") + '</label>' +
-      '<button class="orgPickerBtn" id="orgPickerBtn" type="button" aria-haspopup="dialog" aria-expanded="' + orgPickerOpen + '">' +
+      '<button class="orgPickerBtn hybridChoiceBtn" id="orgPickerBtn" data-hybrid-choice="1" type="button" aria-haspopup="dialog" aria-expanded="' + orgPickerOpen + '">' +
       '<span class="orgPickerText"><strong>' + esc(currentSpaceLabel()) + '</strong>' +
       '<span>' + esc(currentSpaceMeta()) + '</span></span>' +
       '<span class="orgPickerChevron" aria-hidden="true">▾</span></button>' + sheet + '</div>';
@@ -866,7 +866,7 @@
   function canCreateStorage(){ return canManageBranches(); }
   function canWriteBranchRow(b){ return canManageBranches(); }
   function branchKindLabel(b){ if(!b) return ""; if(b.kind==="branch") return t("branch"); if(b.kind==="storage") return t("storage"); return b.kind||""; }
-  /* ورژن 2.72: همه ارزهای رایج و همه منطقه‌های زمانی IANA
+  /* ورژن 2.73: همه ارزهای رایج و همه منطقه‌های زمانی IANA
      با جستجو (Davoud Dec 21). Intl gives the complete lists;
      fallbacks keep older browsers working. Existing saved
      values are always kept in the list. */
@@ -891,13 +891,13 @@
     return codes.map(function(c){
       var name="";
       try{name=names?names.of(c):"";}catch(e){}
-      return {value:c,label:name&&name!==c?c+" — "+name:c};
+      return {value:c,label:name&&name!==c?c+" — "+name:c,primary:name&&name!==c?name:c,meta:c};
     });
   }
   function timezoneOptions(selected){
     var zones=TIMEZONES.slice();
     if(selected&&zones.indexOf(selected)<0)zones.unshift(selected);
-    return zones.map(function(z){return {value:z,label:z.replace(/_/g," ")};});
+    return zones.map(function(z){var parts=z.split("/");return {value:z,label:z.replace(/_/g," "),primary:(parts[parts.length-1]||z).replace(/_/g," "),meta:z.replace(/_/g," ")};});
   }
   var ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"];
   function choiceHtml(id, options, selected, fieldAttrs){
@@ -910,6 +910,37 @@
       options.map(function(o){
         return '<button class="choiceItem'+(o.value===cur.value?' sel':'')+'" type="button" role="option" aria-selected="'+(o.value===cur.value)+'" data-choice-id="'+id+'" data-choice-value="'+esc(o.value)+'" data-choice-text="'+esc(o.label)+'"><span>'+esc(o.label)+'</span><span>'+(o.value===cur.value?'✓':'')+'</span></button>';
       }).join("")+'</div></div>';
+  }
+  /* ورژن 2.73 trial: hybrid selector, only organizations +
+     currency/timezone/language for now (Davoud Dec 21). Beautiful
+     organization-combo closed field; bottom sheet with search,
+     clear, count, compact rows and selected check. Other combos
+     stay unchanged until he approves the trial. */
+  function hybridChoiceHtml(id, options, selected, title){
+    var cur=options.find(function(o){return o.value===selected;})||options[0];
+    var count=t("memberCount").replace("{shown}",options.length).replace("{total}",options.length);
+    return '<div class="choiceWrap hybridChoice"><input type="hidden" id="'+id+'" name="'+esc(id)+'" autocomplete="off" value="'+esc(cur.value)+'">'+
+      '<button class="choiceBtn hybridChoiceBtn orgPickerBtn" type="button" data-choice-btn="'+id+'" data-hybrid-choice="1" aria-haspopup="dialog" aria-expanded="false" aria-label="'+esc(title)+'">'+
+      '<span class="orgPickerText"><strong data-choice-primary="'+id+'">'+esc(cur.primary||cur.label)+'</strong>'+
+      '<span data-choice-meta="'+id+'">'+esc(cur.meta||cur.value)+'</span></span>'+
+      '<span class="orgPickerChevron" aria-hidden="true">▾</span></button>'+
+      '<div class="choiceSheetBackdrop orgSheetBackdrop" data-choice-list="'+id+'" data-hybrid-sheet="1" role="dialog" aria-modal="true" aria-label="'+esc(title)+'" hidden>'+
+      '<div class="choiceSheet orgSheet">'+
+      '<div class="orgSheetHead"><strong>'+esc(title)+'</strong>'+
+      '<button class="orgSheetClose" type="button" data-choice-close="'+id+'" aria-label="'+esc(t("closeSheet"))+'" title="'+esc(t("closeSheet"))+'">×</button></div>'+
+      '<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>'+
+      '<input class="choiceSearch" type="search" autocomplete="off" data-choice-search="'+id+'" placeholder="'+esc(t("searchChoice"))+'" aria-label="'+esc(t("searchChoice"))+'">'+
+      '<button class="orgSearchClear" type="button" data-choice-clear="'+id+'" aria-label="'+esc(t("clearSearch"))+'" title="'+esc(t("clearSearch"))+'" hidden>×</button></div>'+
+      '<p class="small orgCount" data-choice-count="'+id+'" data-choice-total="'+options.length+'">'+esc(count)+'</p>'+
+      '<div class="choiceSheetList orgSheetList" role="listbox" aria-label="'+esc(title)+'">'+
+      options.map(function(o){
+        var sel=o.value===cur.value;
+        return '<button class="choiceItem hybridChoiceItem'+(sel?' sel isSelected':'')+'" type="button" role="option" aria-selected="'+sel+'" data-choice-id="'+id+'" data-choice-value="'+esc(o.value)+'" data-choice-text="'+esc(o.label)+'" data-choice-primary-text="'+esc(o.primary||o.label)+'" data-choice-meta-text="'+esc(o.meta||o.value)+'">'+
+          '<span class="choiceItemText"><strong>'+esc(o.primary||o.label)+'</strong><span>'+esc(o.meta||o.value)+'</span></span>'+
+          '<span class="orgCheck" data-choice-check aria-hidden="true">'+(sel?'✓':'')+'</span></button>';
+      }).join("")+
+      '<p class="small choiceNoMatch" data-choice-nomatch="'+id+'" hidden>'+esc(t("noChoiceMatch"))+'</p>'+
+      '</div></div></div></div>';
   }
   function roleChoice(sel,org){ var o=org||activeOrg();
     var roles=inviteTargetRoles(o);
@@ -1147,9 +1178,9 @@
     var id=esc(o.id);
     return '<div class="orgEditForm"><h2>'+t("editOrg")+' · '+esc(o.name)+'</h2>'+
       '<label class="f" for="editOrgName-'+id+'">'+t("orgName")+'</label><input id="editOrgName-'+id+'" name="organization" value="'+esc(o.name||"")+'" autocomplete="organization">'+
-      '<label class="f">'+t("currency")+'</label>'+choiceHtml("editOrgCurrency-"+id,currencyOptions(o.currency||"CAD"),o.currency||"CAD")+
-      '<label class="f">'+t("timezone")+'</label>'+choiceHtml("editOrgTz-"+id,timezoneOptions(o.timezone||"America/Toronto"),o.timezone||"America/Toronto")+
-      '<label class="f">'+t("orgLanguage")+'</label><p class="small langHelp">'+t("orgLanguageNote")+'</p>'+choiceHtml("editOrgLanguage-"+id,inviteLangOptions(),orgLanguage(o)||defaultInviteLang(o))+
+      '<label class="f">'+t("currency")+'</label>'+hybridChoiceHtml("editOrgCurrency-"+id,currencyOptions(o.currency||"CAD"),o.currency||"CAD",t("currency"))+
+      '<label class="f">'+t("timezone")+'</label>'+hybridChoiceHtml("editOrgTz-"+id,timezoneOptions(o.timezone||"America/Toronto"),o.timezone||"America/Toronto",t("timezone"))+
+      '<label class="f">'+t("orgLanguage")+'</label><p class="small langHelp">'+t("orgLanguageNote")+'</p>'+hybridChoiceHtml("editOrgLanguage-"+id,inviteLangOptions(),orgLanguage(o)||defaultInviteLang(o),t("orgLanguage"))+
       '<button class="bigBtn teal" type="button" data-save-org="'+id+'">'+t("saveOrg")+'</button></div>';
   }
   /* ورژن 2.58: one row per organization id in the list and the
@@ -1181,9 +1212,9 @@
       t("showCreateOrg") + "</button>") +
       '<div id="createOrgForm"' + (open ? '' : ' hidden') + '>' +
       '<label class="f">' + t("orgName") + '</label><input id="newOrgName" name="organization" autocomplete="organization">' +
-      '<label class="f">' + t("currency") + '</label>' + choiceHtml("newOrgCurrency", currencyOptions("CAD"), "CAD") +
-      '<label class="f">' + t("timezone") + '</label>' + choiceHtml("newOrgTz", timezoneOptions("America/Toronto"), "America/Toronto") +
-      '<label class="f">' + t("orgLanguage") + '</label><p class="small langHelp">' + t("orgLanguageNote") + '</p>' + choiceHtml("newOrgLanguage", inviteLangOptions(), WGInvite.LANGUAGES.indexOf(lang())>=0?lang():"en") +
+      '<label class="f">' + t("currency") + '</label>' + hybridChoiceHtml("newOrgCurrency", currencyOptions("CAD"), "CAD", t("currency")) +
+      '<label class="f">' + t("timezone") + '</label>' + hybridChoiceHtml("newOrgTz", timezoneOptions("America/Toronto"), "America/Toronto", t("timezone")) +
+      '<label class="f">' + t("orgLanguage") + '</label><p class="small langHelp">' + t("orgLanguageNote") + '</p>' + hybridChoiceHtml("newOrgLanguage", inviteLangOptions(), WGInvite.LANGUAGES.indexOf(lang())>=0?lang():"en", t("orgLanguage")) +
       '<label class="f">' + t("managerName") + '</label><input id="newOrgMgrName" name="manager-name" autocomplete="off">' +
       '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomplete="off">' +
       '<p class="small">' + t("managerDraftNote") + '</p>' +
@@ -1223,7 +1254,7 @@
   function ownerSettingsHtml(){
     var o=selectedOrg();
     var tz=o?'<section class="card" id="ownerTimezoneCard"><h2>'+t("timezone")+' · '+esc(o.name)+'</h2>'+
-      '<label class="f">'+t("timezone")+'</label>'+choiceHtml("ownerTimezone",timezoneOptions(o.timezone||"America/Toronto"),o.timezone||"America/Toronto")+
+      '<label class="f">'+t("timezone")+'</label>'+hybridChoiceHtml("ownerTimezone",timezoneOptions(o.timezone||"America/Toronto"),o.timezone||"America/Toronto",t("timezone"))+
       '<button class="bigBtn teal" id="ownerTimezoneSave" type="button">'+t("saveOrg")+'</button></section>':"";
     var reset='<section class="card dangerZone" id="dangerCard"><h2 id="dangerTitle">'+esc(ps("dangerZone"))+'</h2>'+
       '<div class="hint" id="dangerHint">'+esc(ps("dangerHint"))+'</div>'+
@@ -1284,7 +1315,8 @@
   }
   function inviteLangOptions(){
     return WGInvite.LANGUAGES.map(function(code){
-      return {value:code,label:WGInvite.languageLabel(lang(),code,typeof WGLangNames!=="undefined"?WGLangNames:null)};
+      var label=WGInvite.languageLabel(lang(),code,typeof WGLangNames!=="undefined"?WGLangNames:null);
+      return {value:code,label:label,primary:label.replace(/\s*\([A-Z]{2}\)\s*$/,""),meta:code.toUpperCase()};
     });
   }
   function inviteMessageHtml(o){
@@ -1293,7 +1325,7 @@
     var vars=WGInvite.VARIABLES.map(function(v){
       return '<button class="chip varChip" type="button" data-insert-var="'+v+'">{{'+v+'}}</button>';}).join("");
     return '<h2 style="margin-top:18px">'+t("inviteMsg")+'</h2><p class="small">'+t("sendNote")+'</p>'+
-      '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("templateLangNote")+'</p>'+choiceHtml("inviteTemplateLang",langOpts,d.settingsLang)+
+      '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("templateLangNote")+'</p>'+hybridChoiceHtml("inviteTemplateLang",langOpts,d.settingsLang,t("templateLang"))+
       '<label class="f" for="inviteTemplate">'+t("templateText")+'</label>'+
       '<textarea id="inviteTemplate" name="invite-template" autocomplete="off" rows="9" dir="auto">'+esc(d.settingsTexts[d.settingsLang])+'</textarea>'+
       '<p class="small">'+t("variables")+'</p><p>'+vars+'</p>'+
@@ -1785,7 +1817,8 @@
     loadPersonalPhotoCount();
     var v=personalSettings();
     var langOpts=WGPersonalSettings.LANGS.map(function(code){
-      return {value:code,label:(typeof WGLangNames!=="undefined"&&WGLangNames[lang()]&&WGLangNames[lang()][code])||code.toUpperCase()};});
+      var label=(typeof WGLangNames!=="undefined"&&WGLangNames[lang()]&&WGLangNames[lang()][code])||code.toUpperCase();
+      return {value:code,label:label,primary:label.replace(/\s*\([A-Z]{2}\)\s*$/,""),meta:code.toUpperCase()};});
     var check=function(id,key,on){
       return '<label class="checkRow"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'><span>'+esc(ps(key))+'</span></label>';};
     var ro=payReadOnly()?' readonly aria-readonly="true"':"";
@@ -1806,8 +1839,8 @@
       check("locationOnPunchInput","locationOnPunch",v.locationOnPunch)+
       check("savePhotoToGalleryInput","savePhotoToGallery",v.savePhotoToGallery)+
       check("savePhotoInAppInput","savePhotoInApp",v.savePhotoInApp)+
-      '<label class="f">'+esc(ps("appLanguage"))+'</label>'+choiceHtml("appLangSelect",langOpts,v.appLang)+
-      '<label class="f">'+esc(ps("photoLang"))+'</label>'+choiceHtml("photoLangSelect",langOpts,v.photoLang)+
+      '<label class="f">'+esc(ps("appLanguage"))+'</label>'+hybridChoiceHtml("appLangSelect",langOpts,v.appLang,ps("appLanguage"))+
+      '<label class="f">'+esc(ps("photoLang"))+'</label>'+hybridChoiceHtml("photoLangSelect",langOpts,v.photoLang,ps("photoLang"))+
       '<div class="hint" id="punchCaptureHint">'+esc(ps("punchCaptureHint"))+'</div>'+
       '<div class="unsavedWarning" id="settingsUnsaved" role="alert"></div>'+
       '<button type="button" class="btn" id="saveSettingsBtn">'+esc(ps("saveSettings"))+'</button>'+
@@ -1921,7 +1954,7 @@
       '<label class="f">'+t("inviteRole")+'</label>'+roleChoice(d.role,orgById(d.orgChoiceId)||o)+
       (isProgramManager()?'':'<label class="f">'+t("inviteBranch")+'</label>'+branchChoice())+
       permInviteHtml("invitePermInvite",invitePermChecked(o,d),d.role)+
-      '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("inviteLangDefaultNote")+'</p>'+choiceHtml("inviteSendLang",inviteLangOptions(),d.lang)+
+      '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("inviteLangDefaultNote")+'</p>'+hybridChoiceHtml("inviteSendLang",inviteLangOptions(),d.lang,t("templateLang"))+
       (function(){var st=inviteEmailTickState(d);return '<label class="checkRow"><input type="checkbox" id="inviteEmailTick"'+((st.checked||d.draftId)?" checked":"")+((st.disabled||d.draftId)?" disabled":"")+'><span>'+t("inviteEmailTick")+'</span></label><p class="small" id="inviteEmailTickNote">'+t(st.member?"inviteEmailTickMember":"inviteEmailTickNew")+'</p>';})()+
       '<label class="f">'+t("preview")+'</label><div id="inviteSendPreview" class="previewBox" dir="auto">'+esc(invitePreviewText(o))+'</div>'+
       '<button class="bigBtn teal" id="inviteSend" type="button">'+t(d.draftId?"sendDraft":"sendInvite")+'</button>'+
@@ -2195,11 +2228,30 @@
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
     if((b=document.getElementById("branchLocate")))b.onclick=function(){if(!navigator.geolocation){msgSeq++;msg=t("locationFailed");msgErr=true;render();return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("branchLat").value=pos.coords.latitude.toFixed(6);document.getElementById("branchLng").value=pos.coords.longitude.toFixed(6);},function(){msgSeq++;msg=t("locationFailed");msgErr=true;render();});};
+    function closeChoiceSheet(id){
+      var list=document.querySelector('[data-choice-list="'+id+'"]');
+      var btn=document.querySelector('[data-choice-btn="'+id+'"]');
+      if(list)list.hidden=true;
+      if(btn)btn.setAttribute("aria-expanded","false");
+      try{document.body.style.overflow=orgPickerOpen?"hidden":"";}catch(e){}
+    }
     Array.prototype.forEach.call(document.querySelectorAll("[data-choice-btn]"),function(btn){btn.onclick=function(){
       var id=btn.getAttribute("data-choice-btn"), list=document.querySelector('[data-choice-list="'+id+'"]');
-      Array.prototype.forEach.call(document.querySelectorAll("[data-choice-list]"),function(x){if(x!==list)x.hidden=true;});
+      Array.prototype.forEach.call(document.querySelectorAll("[data-choice-list]"),function(x){if(x!==list){x.hidden=true;var xb=document.querySelector('[data-choice-btn="'+x.getAttribute("data-choice-list")+'"]');if(xb)xb.setAttribute("aria-expanded","false");}});
       if(list){list.hidden=!list.hidden;btn.setAttribute("aria-expanded",list.hidden?"false":"true");
-        if(!list.hidden){var search=list.querySelector("[data-choice-search]");if(search){search.value="";search.dispatchEvent(new Event("input"));search.focus();}}}
+        if(list.getAttribute("data-hybrid-sheet")){try{document.body.style.overflow=list.hidden?(orgPickerOpen?"hidden":""):"hidden";}catch(e){}}
+        if(!list.hidden){var search=list.querySelector("[data-choice-search]");if(search){search.value="";search.dispatchEvent(new Event("input"));setTimeout(function(){search.focus();},30);}
+          var sel=list.querySelector(".choiceItem.sel");if(sel&&sel.scrollIntoView)sel.scrollIntoView({block:"center"});}}
+    };});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-choice-close]"),function(btn){btn.onclick=function(){closeChoiceSheet(btn.getAttribute("data-choice-close"));};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-hybrid-sheet]"),function(sheet){
+      sheet.onclick=function(ev){if(ev.target===sheet)closeChoiceSheet(sheet.getAttribute("data-choice-list"));};
+      sheet.onkeydown=function(ev){if(ev.key==="Escape")closeChoiceSheet(sheet.getAttribute("data-choice-list"));};
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-choice-clear]"),function(btn){btn.onclick=function(){
+      var id=btn.getAttribute("data-choice-clear");
+      var search=document.querySelector('[data-choice-search="'+id+'"]');
+      if(search){search.value="";search.dispatchEvent(new Event("input"));search.focus();}
     };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-choice-search]"),function(input){
       input.addEventListener("input",function(){
@@ -2214,15 +2266,21 @@
         });
         var none=list.querySelector("[data-choice-nomatch]");
         if(none)none.hidden=shown>0;
+        var clear=list.querySelector("[data-choice-clear]");
+        if(clear)clear.hidden=!input.value;
+        var count=list.querySelector("[data-choice-count]");
+        if(count)count.textContent=t("memberCount").replace("{shown}",shown).replace("{total}",count.getAttribute("data-choice-total"));
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-choice-id]"),function(item){item.onclick=function(){
       var id=item.getAttribute("data-choice-id"), input=document.getElementById(id);
       if(input)input.value=item.getAttribute("data-choice-value");
       var label=document.querySelector('[data-choice-label="'+id+'"]'); if(label)label.textContent=item.getAttribute("data-choice-text");
+      var primary=document.querySelector('[data-choice-primary="'+id+'"]'); if(primary)primary.textContent=item.getAttribute("data-choice-primary-text")||item.getAttribute("data-choice-text");
+      var meta=document.querySelector('[data-choice-meta="'+id+'"]'); if(meta)meta.textContent=item.getAttribute("data-choice-meta-text")||item.getAttribute("data-choice-value");
       var list=document.querySelector('[data-choice-list="'+id+'"]');
-      if(list){Array.prototype.forEach.call(list.querySelectorAll(".choiceItem"),function(x){var on=x===item;x.classList.toggle("sel",on);x.setAttribute("aria-selected",on?"true":"false");x.lastElementChild.textContent=on?"✓":"";});list.hidden=true;}
-      var btn=document.querySelector('[data-choice-btn="'+id+'"]'); if(btn)btn.setAttribute("aria-expanded","false");
+      if(list){Array.prototype.forEach.call(list.querySelectorAll(".choiceItem"),function(x){var on=x===item;x.classList.toggle("sel",on);x.classList.toggle("isSelected",on);x.setAttribute("aria-selected",on?"true":"false");var check=x.querySelector("[data-choice-check]")||x.lastElementChild;if(check)check.textContent=on?"✓":"";});}
+      closeChoiceSheet(id);
       if(id==="inviteTemplateLang"){
         syncInviteDraftFromDom();
         var o=selectedOrg(), d=ensureInviteDraft(o);

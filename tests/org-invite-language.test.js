@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.72: invitation language/template separate per organization. */
+/* ورژن 2.73: invitation language/template separate per organization. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const root=path.join(__dirname,"..");
 const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
@@ -9,13 +9,13 @@ ok(!auth.includes("Berre defaults to Turkish"),"note has no Berre default");
 ok(auth.includes("mySettingsOf(o).inviteTemplateLang"),"saved language read for this org");
 ok(auth.includes("o.payroll_rules.inviteTemplateLang"),"org seed language read");
 ok(auth.includes('WGInvite.LANGUAGES.indexOf(lang())>=0 ? lang() : "en"'),"new org defaults current app language");
-ok(auth.includes('id="newOrgLanguage"')||auth.includes('choiceHtml("newOrgLanguage"'),"create form has organization language");
-ok(auth.includes('choiceHtml("editOrgLanguage-"'),"edit form has organization language");
+ok(auth.includes('id="newOrgLanguage"')||auth.includes('hybridChoiceHtml("newOrgLanguage"'),"create form has organization language");
+ok(auth.includes('hybridChoiceHtml("editOrgLanguage-"'),"edit form has organization language");
 ok(auth.includes("{organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang}"),"new org saves its language");
 ok(auth.includes("{organizationLanguage:orgLang,inviteTemplateLang:orgLang}"),"edit org saves its language");
 ok(auth.includes("function orgLanguage(o)"),"organization language helper");
 ok(auth.includes("var saved=orgLanguage(o)"),"invite default matches organization language");
-ok(auth.includes('choiceHtml("inviteSendLang",inviteLangOptions(),d.lang)'),"invite language editable before send");
+ok(auth.includes('hybridChoiceHtml("inviteSendLang",inviteLangOptions(),d.lang'),"invite language editable before send");
 ok((auth.match(/orgLanguage:/g)||[]).length>=14,"org language label in 14 languages");
 ok(auth.includes("function applyOrgInviteLang(d,o,override)"),"target org language applied");
 ok(auth.includes("d.texts={};"),"previous org template cleared");
@@ -26,6 +26,6 @@ ok(auth.includes("settingsLang"),"settings language separate from send draft");
 ok(auth.includes("saveMySettings(o,{inviteTemplates:templates,inviteTemplateLang:d.settingsLang})"),"save keyed to selected org");
 ok(auth.includes("inviteSubject(orgById(inv.org_id)||o,inv.language)"),"resend subject uses invitation org/language");
 ok(auth.includes("language:d.lang"),"send stores chosen language");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.72"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v111"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.73"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v112"),"cache");
 console.log("org-invite-language tests passed:",n);

@@ -13,7 +13,7 @@ ok(auth.includes("templateLangNote"), "template language note key");
 ok(auth.includes('t("templateLangNote")'), "template language note rendered");
 ok(auth.includes("فقط زبان ایمیل و متن دعوت"), "Persian template note");
 ok(auth.includes("yalnızca bu kuruluşun davet"), "Turkish template note");
-ok(auth.includes('choiceHtml("photoLangSelect"'), "previous-app settings photo language عینا");
+ok(auth.includes('hybridChoiceHtml("photoLangSelect"'), "previous-app settings photo language عینا");
 ok(auth.includes("Language can be changed from the Settings section"), "exact settings note at template selector");
 ok(auth.includes("زبان از بخش تنظیمات قابل تغییر است"), "Persian exact note template");
 ok(auth.includes("Dil, Ayarlar bölümünden değiştirilebilir"), "Turkish exact note template");
