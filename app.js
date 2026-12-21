@@ -3,11 +3,24 @@
    (Supabase). */
 var WG_LANG_ORDER = ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"];
 var WG_HEADER = {
-  en:{title:"Work Hours Group",version:"Version 2.33"},
-  fa:{title:"ساعت کاری گروهی",version:"ورژن 2.33"},
-  tr:{title:"Grup Çalışma Saatleri",version:"Versiyon 2.33"}
+  en:{title:"Work Hours Group",version:"Version 2.34"},
+  fa:{title:"ساعت کاری گروهی",version:"ورژن 2.34"},
+  tr:{title:"Grup Çalışma Saatleri",version:"Versiyon 2.34"}
 };
-var wgLang = localStorage.getItem("wg-lang") || "en";
+/* ورژن 2.34: language is per signed-in user on a shared device
+   (same leak as the pinned organizations). Signed out, the device
+   default "wg-lang" is used; signed in, "wg-lang:<user id>" wins
+   and falls back to the device default until that user picks one. */
+function wgSessionUserId(){
+  try { var s=JSON.parse(localStorage.getItem("wg-supa-session")||"null");
+    return (s && s.user && s.user.id) || ""; } catch(e){ return ""; }
+}
+function wgLangKey(){ var uid=wgSessionUserId(); return uid ? "wg-lang:"+uid : "wg-lang"; }
+function wgStoredLang(){
+  try { return localStorage.getItem(wgLangKey()) ||
+    localStorage.getItem("wg-lang") || "en"; } catch(e){ return "en"; }
+}
+var wgLang = wgStoredLang();
 if (WG_LANG_ORDER.indexOf(wgLang) < 0) wgLang = "en";
 try { localStorage.removeItem("wg-demo-db"); } catch (e) {}
 function wgEsc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -30,10 +43,20 @@ document.getElementById("langBtn").onclick = function(){
   }).join("");
   list.querySelectorAll("button").forEach(function(b){ b.onclick = function(){
     wgLang = b.dataset.lang;
-    localStorage.setItem("wg-lang", wgLang);
+    try { localStorage.setItem(wgLangKey(), wgLang); } catch(e) {}
     list.hidden = true;
     wgRenderHeader();
     document.dispatchEvent(new Event("wg-lang-change"));
   }; });
 };
 wgRenderHeader();
+
+document.addEventListener("wg-user-change", function(){
+  var next = wgStoredLang();
+  if (WG_LANG_ORDER.indexOf(next) < 0) next = "en";
+  if (next !== wgLang) {
+    wgLang = next;
+    wgRenderHeader();
+    document.dispatchEvent(new Event("wg-lang-change"));
+  }
+});
