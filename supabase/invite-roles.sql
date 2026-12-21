@@ -6,8 +6,10 @@
 -- {"sales_manager":true,"store_manager":false,...}.
 -- Default when a key is absent: مدیر فروش on, others off.
 -- مدیر مجموعه and مدیر برنامه always can invite.
--- An inviter can only invite roles below their own; accountant is
--- invited by the organization manager only. Branch-scoped members
+-- An inviter can only invite roles below their own. Hierarchy
+-- (ورژن 2.46): manager > assistant_manager (معاون) > sales_manager
+-- > store_manager > supervisor > accountant > employee.
+-- Branch-scoped members
 -- invite only into their own بخش‌ها.
 -- Run once in Supabase SQL Editor; idempotent.
 begin;
@@ -19,11 +21,11 @@ immutable
 as $$
   select case p_role
     when 'manager' then 0
-    when 'sales_manager' then 1
-    when 'accountant' then 2
+    when 'assistant_manager' then 1
+    when 'sales_manager' then 2
     when 'store_manager' then 3
     when 'supervisor' then 4
-    when 'assistant_manager' then 5
+    when 'accountant' then 5
     when 'employee' then 6
     else 99
   end;
@@ -72,7 +74,7 @@ using (
     and public.is_member(org_id)
     and public.can_invite_role(org_id, public.my_role(org_id))
     and invited_by = auth.uid()
-    and role not in ('manager', 'accountant')
+    and role <> 'manager'
     and public.role_rank(role) > public.role_rank(public.my_role(org_id))
   )
 )
@@ -89,7 +91,7 @@ with check (
     and public.is_member(org_id)
     and public.can_invite_role(org_id, public.my_role(org_id))
     and invited_by = auth.uid()
-    and role not in ('manager', 'accountant')
+    and role <> 'manager'
     and (
       public.role_rank(role) > public.role_rank(public.my_role(org_id))
       or (public.my_role(org_id) = 'employee' and role = 'employee')

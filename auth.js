@@ -292,8 +292,25 @@
     fa:{inviteePending:"در انتظار",inviteeNoOrg:"فعلاً مجموعه‌ای ندارد",inviteeAllNote:"کسانی که به همین مجموعه‌ی انتخاب‌شده دعوت کرده‌اید.",claimInvitee:"افزودن دعوت‌شده‌ی موجود با ایمیل",claimInviteeNote:"اگر دعوت‌شده‌ی قدیمی به‌علت حذف مجموعه در فهرست نیست، ایمیل حسابش را بنویسید تا به این فهرست برگردد.",claimInviteeBtn:"افزودن به دعوت‌شده‌های من",inviteeSetupAll:"برای ماندن دعوت‌شده‌ها بعد از حذف مجموعه، فایل supabase/my-invitees-all.sql را یک بار در Supabase SQL Editor اجرا کنید."},
     tr:{inviteePending:"Bekliyor",inviteeNoOrg:"Şu anda kuruluşu yok",inviteeAllNote:"Seçili kuruluşa davet ettiğiniz kişiler.",claimInvitee:"Var olan davetliyi e-postayla ekle",claimInviteeNote:"Eski bir davetli kuruluşu silindiği için listede yoksa, hesabının e-postasını yazın; listeye geri gelsin.",claimInviteeBtn:"Davetlilerime ekle",inviteeSetupAll:"Davetlilerin kuruluş silindikten sonra da kalması için supabase/my-invitees-all.sql dosyasını Supabase SQL Editor’da bir kez çalıştırın."}
   };
+  /* ورژن 2.46: نقش در این مجموعه جدا از مدیر برنامه است. */
+  var ROLE_IN_ORG_STR = {
+    en:{roleInOrg:"Role in this organization"},
+    fa:{roleInOrg:"نقش در این مجموعه"},
+    tr:{roleInOrg:"Bu kuruluşdaki rol"},
+    fr:{roleInOrg:"Rôle dans cette organisation"},
+    az:{roleInOrg:"Bu təşkilatdakı rol"},
+    es:{roleInOrg:"Rol en esta organización"},
+    ru:{roleInOrg:"Роль в этой организации"},
+    ar:{roleInOrg:"الدور في هذه المنظمة"},
+    pa:{roleInOrg:"ਇਸ ਸੰਸਥਾ ਵਿੱਚ ਭੂਮਿਕਾ"},
+    hi:{roleInOrg:"इस संगठन में भूमिका"},
+    zh:{roleInOrg:"在此组织中的角色"},
+    it:{roleInOrg:"Ruolo in questa organizzazione"},
+    tl:{roleInOrg:"Role sa organisasyong ito"},
+    uk:{roleInOrg:"Роль у цій організації"}
+  };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ROLE_IN_ORG_STR[lang()] && ROLE_IN_ORG_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ROLE_IN_ORG_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -390,14 +407,26 @@
   function publicHtml() {
     return '<section class="hero"><h2>' + t("welcome") + "</h2><p>" + t("intro") + "</p></section>";
   }
+  /* ورژن 2.46: مدیر برنامه نقش کلی است و مدیر مجموعه بودن از
+     ساختن مجموعه نمی‌آید (Davoud Dec 20: «نمیشود که من هم برنامه
+     باشم و هم مدیر مجموعه» و «شاید در یک مجموعه ای نقش دیگری
+     داشته باشم»). A per-organization role may exist alongside
+     مدیر برنامه, shown separately as نقش در این مجموعه, only
+     when explicitly assigned in that organization. Membership
+     is kept; menus/permissions stay program-manager (no بخش‌ها). */
+  function myRoleLabel(o){
+    if(spaces&&spaces.owner){
+      return t("platformManager")+(o.myRole?" · "+t("roleInOrg")+": "+(t(o.myRole)||o.myRole):"");
+    }
+    return t("role")+": "+(t(o.myRole)||o.myRole||"");
+  }
   function orgItemHtml(o) {
     var pinned = pinnedOrgIds.indexOf(o.id) >= 0;
     var sel = selectedSpace !== "personal" && o.id === selectedOrgId;
     return '<div class="orgItem' + (sel ? ' isSelected' : '') + '" role="option" aria-selected="' + sel + '">' +
       '<button class="orgItemMain" type="button" data-select-org="' + esc(o.id) + '">' +
       '<span class="orgItemText"><strong>' + esc(o.name) + '</strong>' +
-      '<span class="orgItemMeta">' + esc(o.currency || "CAD") + ' · ' + esc(t("role")) + ': ' +
-      esc(t(o.myRole) || o.myRole || "") + (o.blocked ? ' · ' + esc(t("blockedOrg")) : '') + (pinned ? ' · ' + esc(t("pinned")) : '') + '</span></span>' +
+      '<span class="orgItemMeta">' + esc(o.currency || "CAD") + ' · ' + esc(myRoleLabel(o)) + (o.blocked ? ' · ' + esc(t("blockedOrg")) : '') + (pinned ? ' · ' + esc(t("pinned")) : '') + '</span></span>' +
       '<span class="orgCheck" aria-hidden="true">' + (sel ? '✓' : '') + '</span></button>' +
       '<button class="pinBtn" type="button" data-pin-org="' + esc(o.id) + '" aria-pressed="' + pinned +
       '" aria-label="' + esc(t(pinned ? "unpinOrg" : "pinOrg")) + '" title="' +
@@ -427,7 +456,7 @@
   function currentSpaceMeta() {
     var o = selectedOrg();
     if (selectedSpace === "personal" || !o) return t("personal");
-    return ((spaces&&spaces.owner)?t("platformManager")+" · ":"") + (o.blocked ? t("blockedOrg") + " · " : "") + (pinnedOrgIds.indexOf(o.id) >= 0 ? "★ " + t("pinned") + " · " : "") + (o.currency || "CAD") + " · " + t("role") + ": " + (t(o.myRole) || o.myRole || "");
+    return (o.blocked ? t("blockedOrg") + " · " : "") + (pinnedOrgIds.indexOf(o.id) >= 0 ? "★ " + t("pinned") + " · " : "") + (o.currency || "CAD") + " · " + myRoleLabel(o);
   }
   function personalMatchesSearch() {
     var q = WGOrgSearch.normalize(orgSearch);
@@ -497,8 +526,12 @@
      its manager (Settings checkboxes, stored in
      organizations.payroll_rules.inviteRoles). Default: مدیر فروش on,
      others off. مدیر مجموعه and مدیر برنامه always can invite. */
-  var INVITE_ROLE_KEYS=["sales_manager","store_manager","supervisor","assistant_manager","accountant","employee"];
-  var ROLE_RANK={manager:0,sales_manager:1,accountant:2,store_manager:3,supervisor:4,assistant_manager:5,employee:6};
+  var INVITE_ROLE_KEYS=["assistant_manager","sales_manager","store_manager","supervisor","accountant","employee"];
+  /* ورژن 2.46: سلسله‌مراتب نقش‌ها از بالا به پایین (Davoud Dec 20:
+     «مدیر برنامه، مدیر مجموعه، بعد معاون و مدیرهای ریز و حسابدار
+     و غیره»): مدیر برنامه (owner) > مدیر مجموعه > معاون >
+     مدیر فروش > مدیر فروشگاه > سرپرست > حسابدار > کارمند. */
+  var ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,employee:6};
   function inviteRolesOf(o){
     var saved=(o&&o.payroll_rules&&o.payroll_rules.inviteRoles)||{};
     var out={};
@@ -542,8 +575,8 @@
      Server RPC enforces the rows. */
   function canSeeOrgMembers(){ var o=activeOrg();
     return !!(spaces && o && (spaces.owner || canInvite())); }
-  /* Only roles below one's own; accountant is invited by the manager
-     only (ورژن 2.39 rule kept). Employee may invite employee. */
+  /* Only roles below one's own in the hierarchy above. Employee
+     may invite employee. */
   function inviteTargetRoles(){
     var o=activeOrg();
     if(spaces&&spaces.owner) return ROLES.slice();
@@ -551,7 +584,7 @@
     if(o.myRole==="manager") return ROLES.filter(function(r){return r!=="manager";});
     var mine=ROLE_RANK[o.myRole];
     var roles=ROLES.filter(function(r){
-      return r!=="manager" && r!=="accountant" && ROLE_RANK[r]>mine;
+      return r!=="manager" && ROLE_RANK[r]>mine;
     });
     return roles.length?roles:["employee"];
   }
@@ -569,7 +602,7 @@
   function branchKindLabel(b){ if(!b) return ""; if(b.kind==="branch") return t("branch"); if(b.kind==="storage") return t("storage"); return b.kind||""; }
   var CURRENCIES=["CAD","USD","EUR","GBP","TRY"];
   var TIMEZONES=["America/Toronto","America/Vancouver","America/New_York","America/Chicago","America/Los_Angeles","Europe/London","Asia/Tehran","Europe/Istanbul"];
-  var ROLES=["manager","sales_manager","accountant","store_manager","supervisor","assistant_manager","employee"];
+  var ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","employee"];
   function choiceHtml(id, options, selected, fieldAttrs){
     var cur=options.find(function(o){return o.value===selected;})||options[0];
     return '<div class="choiceWrap"><input type="hidden" id="'+id+'" '+(fieldAttrs||('name="'+esc(id)+'" autocomplete="off"'))+' value="'+esc(cur.value)+'">'+
@@ -899,7 +932,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.45"),
+      return {name:WGRestore.backupFileName(now,"2.46"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -1144,7 +1177,9 @@
   function orgMembersHtml(){
     if(!canSeeOrgMembers()) return "";
     var o=activeOrg();
-    var norm=orgMemberRows.map(function(m0){var mm=orgMemberAsMember(m0);
+    var meId=(WGSupa.user()||{}).id;
+    var visibleRows=(spaces&&spaces.owner)?orgMemberRows.filter(function(m0){return m0.user_id!==meId;}):orgMemberRows;
+    var norm=visibleRows.map(function(m0){var mm=orgMemberAsMember(m0);
       return {src:m0,name:mm.display_name||"",email:mm.email||"",role:mm.role||"",
       branchId:mm.branch_id||"",branchIds:mm.branch_id?[mm.branch_id]:[],
       branchNames:m0.branch_names||"",
@@ -1161,8 +1196,8 @@
         '</div>'+
         '<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span></div>'+
         (editingMemberId===m.id?memberEditFormHtml(m):'');
-    }).join(""):'<p class="small">'+t(orgMemberRows.length?"noMemberMatch":"noOrgMembers")+'</p>';
-    return '<section class="card"><h2>'+t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+(orgMemberRows.length?page.controls:"")+rows+(orgMemberRows.length?page.footer:"")+'</section>';
+    }).join(""):'<p class="small">'+t(visibleRows.length?"noMemberMatch":"noOrgMembers")+'</p>';
+    return '<section class="card"><h2>'+t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"")+'</section>';
   }
   function orgPanelsHtml(){
     if(orgTab==="backup") return backupCardHtml();

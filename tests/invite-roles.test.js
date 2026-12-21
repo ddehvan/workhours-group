@@ -3,7 +3,7 @@ const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);p
 const auth=fs.readFileSync("auth.js","utf8"),
  sql=fs.readFileSync("supabase/invite-roles.sql","utf8"),
  edge=fs.readFileSync("supabase/functions/send-invite-email/index.ts","utf8");
-ok(auth.includes('INVITE_ROLE_KEYS=["sales_manager","store_manager","supervisor","assistant_manager","accountant","employee"]'),"checkbox roles");
+ok(auth.includes('INVITE_ROLE_KEYS=["assistant_manager","sales_manager","store_manager","supervisor","accountant","employee"]'),"checkbox roles");
 ok(auth.includes('r==="sales_manager"'),"default sales on");
 ok(auth.includes("function inviteRolesOf(o)"),"roles of org");
 ok(auth.includes("payroll_rules.inviteRoles"),"stored per org");
@@ -13,7 +13,11 @@ ok(auth.includes("inviteRolesHtml(o)"),"settings card");
 ok(auth.includes("function saveInviteRoles()"),"save handler");
 ok(auth.includes("canManageOrg())return"),"manager/owner saves");
 ok(auth.includes("function inviteTargetRoles()"),"below own role");
-ok(auth.includes('r!=="accountant"'),"accountant manager only");
+ok(!auth.includes('r!=="accountant"'),"accountant below supervisor, invitable by higher roles");
+ok(auth.includes("ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,employee:6}"),"hierarchy rank");
+ok(auth.includes('ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","employee"]'),"hierarchy order");
+ok(sql.includes("when 'assistant_manager' then 1"),"sql deputy rank 1");
+ok(sql.includes("when 'accountant' then 5"),"sql accountant rank 5");
 for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"])
   ok(new RegExp(lang+":\\{inviteRolesTitle:").test(auth),"i18n "+lang);
 ok(auth.includes("امکان دعوت دارد"),"fa label");
@@ -25,8 +29,8 @@ ok(sql.includes("orgs_manager_update"),"manager saves setting");
 ok(sql.includes("can_invite_role(m.org_id, m.role)"),"email check any inviter");
 ok(edge.includes("payroll_rules?.inviteRoles"),"edge reads setting");
 ok(edge.includes('m.role === "sales_manager"'),"edge default sales");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.45"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v84"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.46"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v85"),"cache");
 ok(auth.includes("function canSeeOrgMembers()"),"higher manager sees below");
 ok(auth.includes("orgMembersHtml()"),"members list");
 ok(auth.includes('t("invitedByLabel")'),"inviter shown");

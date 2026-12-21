@@ -120,7 +120,7 @@ using (
     and public.is_member(org_id)
     and public.can_invite_member(org_id, auth.uid())
     and invited_by = auth.uid()
-    and role not in ('manager', 'accountant')
+    and role <> 'manager'
     and public.role_rank(role) > public.role_rank(public.my_role(org_id))
   )
 )
@@ -137,7 +137,7 @@ with check (
     and public.is_member(org_id)
     and public.can_invite_member(org_id, auth.uid())
     and invited_by = auth.uid()
-    and role not in ('manager', 'accountant')
+    and role <> 'manager'
     and (
       public.role_rank(role) > public.role_rank(public.my_role(org_id))
       or (public.my_role(org_id) = 'employee' and role = 'employee')
