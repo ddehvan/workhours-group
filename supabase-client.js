@@ -74,6 +74,23 @@ var WGSupa = (function () {
   }
   function req(method, path, body, auth, extraHeaders, retried) {
     var useAuth = auth !== false;
+    /* ورژن 2.42: before any server write, re-check the account so a
+       user blocked/deleted while signed in cannot keep acting until
+       logout. Blocked/deleted: notify the portal (wg-account-*) to
+       force sign-out, and refuse the write. */
+    if (method !== "GET" && useAuth && session() && retried !== "account-checked" &&
+        path.indexOf("/auth/") !== 0 && path.indexOf("my_blocked") === -1) {
+      return api.checkAccount().then(function (r) {
+        if (r && (r.blocked || r.deleted)) {
+          try { window.dispatchEvent(new CustomEvent(
+            r.deleted ? "wg-account-deleted" : "wg-account-blocked")); } catch (e) {}
+          var err = new Error(r.deleted ? "ACCOUNT_DELETED" : "ACCOUNT_BLOCKED");
+          err.accountDeleted = !!r.deleted; err.accountBlocked = !!r.blocked;
+          throw err;
+        }
+        return req(method, path, body, auth, extraHeaders, "account-checked");
+      });
+    }
     var before = useAuth && session() ? ensureFreshSession(false) : Promise.resolve(null);
     return before.then(function () {
       return rawReq(method, path, body, auth, extraHeaders);
@@ -399,6 +416,30 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/my_blocked", {})
         .then(function (r) { return r === true; })
         .catch(function () { return false; });
+    },
+    /* ورژن 2.42 (Davoud: «اگر کاربری بلاک یا حذف شود باید از پرتال
+       خارج شود»): while signed in, the portal re-checks the account.
+       Deleted user: /auth/v1/user fails (refresh cannot revive a
+       deleted account) -> {deleted:true} and the session is cleared.
+       Blocked user: my_blocked RPC -> {blocked:true}. Network errors
+       reject so the caller can ignore them and retry on the next poll;
+       they must never sign a healthy user out. */
+    checkAccount: function () {
+      if (!api.user()) return Promise.resolve({ signedIn: false });
+      return api.me().then(function (u) {
+        if (!u || !u.id) { saveSession(null); return { deleted: true }; }
+        return api.myBlocked().then(function (blocked) {
+          return { signedIn: true, blocked: !!blocked };
+        });
+      }).catch(function (e) {
+        var text = String((e && (e.message || (e.data && (e.data.code || e.data.message)))) || "");
+        if ((e && (e.sessionExpired || e.status === 401 || e.status === 403 || e.status === 404)) ||
+            /user_not_found|user not found|invalid jwt|jwt expired/i.test(text)) {
+          saveSession(null);
+          return { deleted: true };
+        }
+        throw e;
+      });
     },
     /* ورژن 2.27: every person the signed-in user invited, across
        all organizations and after an organization is deleted.

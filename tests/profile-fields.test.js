@@ -41,8 +41,8 @@ assert.ok(!auth.includes("supaName"), "single name field replaced"); n++;
 assert.ok(client.includes("first_name: p.first_name"), "client saves first name"); n++;
 assert.ok(client.includes("profileSetup"), "graceful fallback before SQL"); n++;
 assert.ok(index.includes("profile-fields.js"), "profile script loaded"); n++;
-assert.ok(index.includes("Version 2.41"), "version 2.41"); n++;
-assert.ok(sw.includes("workhours-group-v80"), "cache v79"); n++;
+assert.ok(index.includes("Version 2.42"), "version 2.42"); n++;
+assert.ok(sw.includes("workhours-group-v81"), "cache v79"); n++;
 ["first_name","last_name","phone","gender"].forEach(function(col){
   assert.ok(sql.includes("add column if not exists " + col), "sql adds " + col); n++;
 });
@@ -76,6 +76,8 @@ var patchRows = [], savedRow = null;
 global.fetch = function(url, opts){
   calls.push({ url: url, method: opts.method, body: opts.body ? JSON.parse(opts.body) : null });
   var data = [];
+  if (url.includes("/auth/v1/user")) data = { id: "u1" };
+  else if (url.includes("my_blocked")) data = false;
   if (opts.method === "PATCH") data = patchRows;
   else if (opts.method === "GET" && url.includes("/profiles?")) data = savedRow ? [savedRow] : [];
   else if (opts.method === "POST") data = [{ id: "u1" }];

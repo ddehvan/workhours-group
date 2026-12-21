@@ -1,4 +1,4 @@
-/* ورژن 2.41: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند */
+/* ورژن 2.42: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
  sql=fs.readFileSync("supabase/invite-roles.sql","utf8"),
@@ -25,8 +25,8 @@ ok(sql.includes("orgs_manager_update"),"manager saves setting");
 ok(sql.includes("can_invite_role(m.org_id, m.role)"),"email check any inviter");
 ok(edge.includes("payroll_rules?.inviteRoles"),"edge reads setting");
 ok(edge.includes('m.role === "sales_manager"'),"edge default sales");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.41"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v80"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.42"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v81"),"cache");
 ok(auth.includes("function canSeeOrgMembers()"),"higher manager sees below");
 ok(auth.includes("orgMembersHtml()"),"members list");
 ok(auth.includes('t("invitedByLabel")'),"inviter shown");

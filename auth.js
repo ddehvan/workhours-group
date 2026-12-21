@@ -234,13 +234,30 @@
     tl:{orgMembersTitle:"Mga miyembro ng organisasyon",invitedByLabel:"Nag-imbita",noOrgMembers:"Wala pang miyembro sa ilalim mo."},
     uk:{orgMembersTitle:"Учасники організації",invitedByLabel:"Запросив",noOrgMembers:"Під вами ще немає учасників."}
   };
+  /* ورژن 2.42: blocked/deleted while signed in -> sign out of portal. */
+  var DELETED_STR = {
+    en:{deletedLoginMsg:"Your account was deleted. You have been signed out. Please contact the program manager."},
+    fa:{deletedLoginMsg:"حساب شما حذف شده است و از پرتال خارج شدید. با مدیر برنامه تماس بگیرید."},
+    tr:{deletedLoginMsg:"Hesabınız silindi. Portaldan çıkışınız yapıldı. Lütfen program yöneticisiyle iletişime geçin."},
+    fr:{deletedLoginMsg:"Votre compte a été supprimé. Vous avez été déconnecté. Contactez le responsable du programme."},
+    az:{deletedLoginMsg:"Hesabınız silindi. Portaldan çıxarıldınız. Proqram meneceri ilə əlaqə saxlayın."},
+    es:{deletedLoginMsg:"Su cuenta fue eliminada. Se cerró su sesión. Contacte al administrador del programa."},
+    ru:{deletedLoginMsg:"Ваш аккаунт удалён. Вы вышли из портала. Свяжитесь с менеджером программы."},
+    ar:{deletedLoginMsg:"تم حذف حسابك وتم تسجيل خروجك من البوابة. تواصل مع مدير البرنامج."},
+    pa:{deletedLoginMsg:"ਤੁਹਾਡਾ ਖਾਤਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ ਅਤੇ ਤੁਹਾਨੂੰ ਪੋਰਟਲ ਤੋਂ ਬਾਹਰ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਪ੍ਰੋਗਰਾਮ ਮੈਨੇਜਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।"},
+    hi:{deletedLoginMsg:"आपका खाता हटा दिया गया है और आपको पोर्टल से बाहर कर दिया गया है। कार्यक्रम प्रबंधक से संपर्क करें।"},
+    zh:{deletedLoginMsg:"您的帐户已被删除，您已退出门户。请联系程序管理员。"},
+    it:{deletedLoginMsg:"Il tuo account è stato eliminato e sei stato disconnesso dal portale. Contatta il responsabile del programma."},
+    tl:{deletedLoginMsg:"Na-delete ang account mo at na-sign out ka sa portal. Makipag-ugnayan sa program manager."},
+    uk:{deletedLoginMsg:"Ваш акаунт видалено, вас вийшло з порталу. Зв'яжіться з менеджером програми."}
+  };
   var INVITEE_ALL_STR = {
     en:{inviteePending:"Pending",inviteeNoOrg:"No organization now",inviteeAllNote:"People you invited to the selected organization.",claimInvitee:"Add an existing invitee by email",claimInviteeNote:"If an older invitee is missing because their organization was deleted, enter their account email to bring them back into this list.",claimInviteeBtn:"Add to my invitees",inviteeSetupAll:"To keep invitees after an organization is deleted, run supabase/my-invitees-all.sql once in Supabase SQL Editor."},
     fa:{inviteePending:"در انتظار",inviteeNoOrg:"فعلاً مجموعه‌ای ندارد",inviteeAllNote:"کسانی که به همین مجموعه‌ی انتخاب‌شده دعوت کرده‌اید.",claimInvitee:"افزودن دعوت‌شده‌ی موجود با ایمیل",claimInviteeNote:"اگر دعوت‌شده‌ی قدیمی به‌علت حذف مجموعه در فهرست نیست، ایمیل حسابش را بنویسید تا به این فهرست برگردد.",claimInviteeBtn:"افزودن به دعوت‌شده‌های من",inviteeSetupAll:"برای ماندن دعوت‌شده‌ها بعد از حذف مجموعه، فایل supabase/my-invitees-all.sql را یک بار در Supabase SQL Editor اجرا کنید."},
     tr:{inviteePending:"Bekliyor",inviteeNoOrg:"Şu anda kuruluşu yok",inviteeAllNote:"Seçili kuruluşa davet ettiğiniz kişiler.",claimInvitee:"Var olan davetliyi e-postayla ekle",claimInviteeNote:"Eski bir davetli kuruluşu silindiği için listede yoksa, hesabının e-postasını yazın; listeye geri gelsin.",claimInviteeBtn:"Davetlilerime ekle",inviteeSetupAll:"Davetlilerin kuruluş silindikten sonra da kalması için supabase/my-invitees-all.sql dosyasını Supabase SQL Editor’da bir kez çalıştırın."}
   };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || ORG_MEMBERS_STR.en[k] || INVITE_ROLES_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || ORG_MEMBERS_STR.en[k] || INVITE_ROLES_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -1702,17 +1719,48 @@
       msgErr=true;render();
     });
   }
+  /* ورژن 2.42: if the signed-in user is blocked or deleted, sign
+     them out of the portal promptly: checked on load (loadSpaces),
+     on focus/visibility return, and every 30 seconds. */
+  var accountGuardBusy = false, accountGuardDone = false;
+  function forceSignOut(reason) {
+    if (accountGuardDone) return Promise.resolve();
+    accountGuardDone = true;
+    return WGSupa.signOut().catch(function () {}).then(function () {
+      spaces = null; branchRows = []; inviteRows = []; myInviteRows = [];
+      memberRows = []; orgMemberRows = []; mode = "in";
+      msg = t(reason === "deleted" ? "deletedLoginMsg" : "blockedLoginMsg");
+      msgErr = true; render();
+    });
+  }
+  function checkAccountGuard() {
+    if (accountGuardBusy || !WGSupa.user()) return Promise.resolve();
+    accountGuardBusy = true;
+    return WGSupa.checkAccount().then(function (r) {
+      accountGuardBusy = false;
+      if (r && r.signedIn && !r.blocked) accountGuardDone = false;
+      if (r && r.deleted) return forceSignOut("deleted");
+      if (r && r.blocked) return forceSignOut("blocked");
+    }).catch(function () { accountGuardBusy = false; /* network: retry next poll */ });
+  }
+  setInterval(checkAccountGuard, 30000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) checkAccountGuard();
+  });
+  window.addEventListener("focus", checkAccountGuard);
+  window.addEventListener("pageshow", checkAccountGuard);
+  window.addEventListener("wg-account-blocked", function () { forceSignOut("blocked"); });
+  window.addEventListener("wg-account-deleted", function () { forceSignOut("deleted"); });
   function loadSpaces() {
     loadUserPrefs();
     var u = WGSupa.user(); if (!u) { spaces = null; render(); return Promise.resolve(); }
     /* ورژن 2.23: a blocked account cannot enter. Check before anything
        loads; sign out and show the blocked message in app language. */
-    return WGSupa.myBlocked().then(function (blocked) {
-        if (!blocked) return null;
-        return WGSupa.signOut().catch(function () {}).then(function () {
-          spaces = null; branchRows = []; inviteRows = []; myInviteRows = [];
-          msg = t("blockedLoginMsg"); msgErr = true; render();
-          var err = new Error("blocked"); err.accountBlocked = true; throw err;
+    return WGSupa.checkAccount().catch(function () { return {}; }).then(function (r) {
+        if (!r || (!r.blocked && !r.deleted)) { accountGuardDone = false; return null; }
+        return forceSignOut(r.deleted ? "deleted" : "blocked").then(function () {
+          var err = new Error(r.deleted ? "deleted" : "blocked");
+          err.accountBlocked = true; throw err;
         });
       })
       .then(function () { return WGSupa.ensureProfile(null, lang()).catch(function (e) {

@@ -23,7 +23,7 @@ const fixSql = fs.readFileSync(path.join(root, "supabase/fix-my-invitees.sql"), 
 ok(fixSql.includes("join auth.users ue") && fixSql.split("\n").length < 30,
   "tiny fix-my-invitees.sql exists");
 has('var mine=memberRows.filter(isMyInviteeMember).filter(function(m){',
-  "only own invitees rendered, scoped to selected organization (2.41)");
+  "only own invitees rendered, scoped to selected organization (2.42)");
 has('m.membership_org_id===selOrg.id',
   "switching selected organization hides other org invitees");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId',
@@ -76,8 +76,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.41"), "version 2.41");
-ok(sw.includes("workhours-group-v80"), "cache v79");
+ok(index.includes("Version 2.42"), "version 2.42");
+ok(sw.includes("workhours-group-v81"), "cache v79");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
@@ -156,8 +156,8 @@ has('WGSupa.deleteMyInviteeLink(m.id)', "delete button deletes whole user");
 has('t("confirmDeleteUser")', "confirm says whole account deleted");
 has('confirmDeleteUser:"{name} به‌طور کامل حذف شود؟ کل حسابش', "FA whole-account confirm");
 has('WGSupa.setInviteeLinkBlocked(m.id,blocked)', "block is account-level RPC");
-has('WGSupa.myBlocked()', "blocked checked on session load");
-has('msg = t("blockedLoginMsg")', "blocked message shown");
+has("WGSupa.checkAccount()", "blocked/deleted checked on session load");
+has('"blockedLoginMsg"', "blocked message shown");
 has('blockedLoginMsg:"حساب شما بلاک شده است و نمی‌توانید وارد شوید', "FA blocked login message");
 has('data-remove-org-member', "per-organization remove button");
 has('removeFromOrg:"حذف مجموعه"', "FA remove organization label");
