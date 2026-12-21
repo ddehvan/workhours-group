@@ -1,15 +1,15 @@
 "use strict";
-/* ورژن 2.42: «اگر کاربری بلاک یا حذف شود باید از پرتال خارج شود» */
+/* ورژن 2.43: «اگر کاربری بلاک یا حذف شود باید از پرتال خارج شود» */
 const fs = require("fs");
 let pass = 0, fail = 0;
 const t = (n, c) => { c ? pass++ : fail++; console.log((c ? "PASS " : "FAIL ") + n); };
 const auth = fs.readFileSync("auth.js", "utf8");
 const client = fs.readFileSync("supabase-client.js", "utf8");
-t("version 2.42", fs.readFileSync("index.html", "utf8").includes("Version 2.42"));
-t("cache v81", fs.readFileSync("sw.js", "utf8").includes("workhours-group-v81"));
+t("version 2.43", fs.readFileSync("index.html", "utf8").includes("Version 2.43"));
+t("cache v81", fs.readFileSync("sw.js", "utf8").includes("workhours-group-v82"));
 t("poll every 30s", auth.includes("setInterval(checkAccountGuard, 30000)"));
 t("check on visibility", auth.includes('addEventListener("visibilitychange"'));
-t("check on focus", auth.includes('addEventListener("focus", checkAccountGuard)'));
+t("check on focus", auth.includes('addEventListener("focus", function(){ checkAccountGuard();'));
 t("check on pageshow", auth.includes('addEventListener("pageshow", checkAccountGuard)'));
 t("load check via checkAccount", auth.includes("WGSupa.checkAccount()"));
 t("force sign out blocked msg", auth.includes('"blockedLoginMsg"'));

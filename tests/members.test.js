@@ -23,7 +23,7 @@ const fixSql = fs.readFileSync(path.join(root, "supabase/fix-my-invitees.sql"), 
 ok(fixSql.includes("join auth.users ue") && fixSql.split("\n").length < 30,
   "tiny fix-my-invitees.sql exists");
 has('var mine=memberRows.filter(isMyInviteeMember).filter(function(m){',
-  "only own invitees rendered, scoped to selected organization (2.42)");
+  "only own invitees rendered, scoped to selected organization (2.43)");
 has('m.membership_org_id===selOrg.id',
   "switching selected organization hides other org invitees");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId',
@@ -76,8 +76,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.42"), "version 2.42");
-ok(sw.includes("workhours-group-v81"), "cache v79");
+ok(index.includes("Version 2.43"), "version 2.43");
+ok(sw.includes("workhours-group-v82"), "cache v79");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 

@@ -115,13 +115,17 @@ Deno.serve(async (req: Request) => {
   if (!isOwner) {
     const memberships = await rest(
       `/memberships?org_id=eq.${invite.org_id}&user_id=eq.${me.id}` +
-        `&select=role,status,active`,
+        `&select=role,status,active,perms`,
     );
     const m = Array.isArray(memberships) ? memberships[0] : null;
     // ورژن 2.40: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند
     // (organizations.payroll_rules.inviteRoles; default مدیر فروش on).
     let roleMayInvite = !!m && m.role === "manager";
-    if (m && !roleMayInvite) {
+    // ورژن 2.43: per-person exception beats the role default.
+    if (m && !roleMayInvite &&
+        typeof m.perms?.can_invite === "boolean") {
+      roleMayInvite = m.perms.can_invite;
+    } else if (m && !roleMayInvite) {
       const orgs = await rest(
         `/organizations?id=eq.${invite.org_id}&select=payroll_rules`,
       );

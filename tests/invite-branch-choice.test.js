@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.42: بخش‌ها در فرم دعوت قابل انتخاب‌اند (Davoud Dec 20:
+/* ورژن 2.43: بخش‌ها در فرم دعوت قابل انتخاب‌اند (Davoud Dec 20:
    «بنظرم بخش ها برای دعوت قابل انتخاب شدن باشند»). */
 const fs = require("fs");
 const path = require("path");
@@ -22,10 +22,10 @@ ok(auth.includes('t("noBranches")'), "empty بخش list explained");
 ok(auth.includes("branchLabel(branchRows.find"), "invite text/pending use label");
 ok(auth.includes('i.branch_id?branchLabel'), "pending list shows selected بخش");
 ok(auth.includes('var branch=document.getElementById("inviteBranch").value||null;'), "selected branch read on send");
-ok(auth.includes("WGSupa.invite(o.id,email,role,branch)"), "branch passed to invite");
+ok(auth.includes("WGSupa.invite(o.id,email,role,branch,"), "branch passed to invite");
 ok(client.includes("branch_id: branchId || null"), "branch_id saved on invitation");
 ok((auth.match(/allBranches:"/g) || []).length === 14, "all-departments in 14 languages");
 ok((auth.match(/inviteBranch:"/g) || []).length === 14, "scope label in 14 languages");
-ok(read("index.html").includes("Version 2.42"), "version 2.42");
-ok(read("sw.js").includes("workhours-group-v81"), "cache v72");
+ok(read("index.html").includes("Version 2.43"), "version 2.43");
+ok(read("sw.js").includes("workhours-group-v82"), "cache v72");
 console.log("invite-branch-choice.test.js: " + n + " checks passed");

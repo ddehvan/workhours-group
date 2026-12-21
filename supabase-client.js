@@ -74,7 +74,7 @@ var WGSupa = (function () {
   }
   function req(method, path, body, auth, extraHeaders, retried) {
     var useAuth = auth !== false;
-    /* ورژن 2.42: before any server write, re-check the account so a
+    /* ورژن 2.43: before any server write, re-check the account so a
        user blocked/deleted while signed in cannot keep acting until
        logout. Blocked/deleted: notify the portal (wg-account-*) to
        force sign-out, and refuse the write. */
@@ -417,7 +417,7 @@ var WGSupa = (function () {
         .then(function (r) { return r === true; })
         .catch(function () { return false; });
     },
-    /* ورژن 2.42 (Davoud: «اگر کاربری بلاک یا حذف شود باید از پرتال
+    /* ورژن 2.43 (Davoud: «اگر کاربری بلاک یا حذف شود باید از پرتال
        خارج شود»): while signed in, the portal re-checks the account.
        Deleted user: /auth/v1/user fails (refresh cannot revive a
        deleted account) -> {deleted:true} and the session is cleared.
@@ -453,7 +453,7 @@ var WGSupa = (function () {
     /* ورژن 2.41: ancestor/org-manager/program-manager actions on
        descendants (Maryam invited by Elina). Server RPCs in
        supabase/descendant-actions.sql enforce permission. */
-    updateDescendantMember: function (membershipId, profile, role, branchId, branchSet) {
+    updateDescendantMember: function (membershipId, profile, role, branchId, branchSet, permInvite) {
       var f = profile || {};
       return req("POST", "/rest/v1/rpc/update_descendant_member", {
         p_membership: membershipId,
@@ -463,6 +463,12 @@ var WGSupa = (function () {
         p_role: role || "employee",
         p_branch: branchId || null,
         p_branch_set: !!branchSet
+      }).then(function (r) {
+        return req("POST", "/rest/v1/rpc/set_member_can_invite", {
+          p_membership: membershipId, p_link: null,
+          p_can_invite: permInvite === "true" ? true :
+            permInvite === "false" ? false : null
+        }).then(function () { return r; });
       });
     },
     deleteDescendantUser: function (membershipId) {
@@ -497,7 +503,7 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/claim_my_invitee",
         { p_email: String(email || "").trim().toLowerCase() });
     },
-    updateMyInviteeLink: function (linkId, profile, role, branchId, branchSet) {
+    updateMyInviteeLink: function (linkId, profile, role, branchId, branchSet, permInvite) {
       var f = profile || {};
       return req("POST", "/rest/v1/rpc/update_my_invitee_link", {
         p_link: linkId,
@@ -507,6 +513,12 @@ var WGSupa = (function () {
         p_role: role || "employee",
         p_branch: branchId || null,
         p_branch_set: !!branchSet
+      }).then(function (r) {
+        return req("POST", "/rest/v1/rpc/set_member_can_invite", {
+          p_membership: null, p_link: linkId,
+          p_can_invite: permInvite === "true" ? true :
+            permInvite === "false" ? false : null
+        }).then(function () { return r; });
       });
     },
     deleteMyInviteeLink: function (linkId) {
@@ -548,7 +560,7 @@ var WGSupa = (function () {
             first_name: "", last_name: "", display_name: "",
             invitee_name: "", role: i.role, status: i.status,
             blocked: false, org_names: "", last_org_name: "",
-            membership_id: null, membership_org_id: i.org_id || null, branch_id: i.branch_id || null,
+            membership_id: null, membership_org_id: i.org_id || null, branch_id: i.branch_id || null, perms: i.perms || null,
             pending_count: 0, _orgs: {}
           });
           r.role = i.role || r.role;
@@ -568,7 +580,7 @@ var WGSupa = (function () {
             first_name: "", last_name: "", display_name: "",
             invitee_name: "", role: m.role, status: "accepted",
             blocked: false, org_names: "", last_org_name: "",
-            membership_id: m.id, membership_org_id: m.org_id || null, branch_id: null,
+            membership_id: m.id, membership_org_id: m.org_id || null, branch_id: null, perms: m.perms || null,
             pending_count: 0, _orgs: {}
           });
           r.user_id = m.user_id;
@@ -609,11 +621,24 @@ var WGSupa = (function () {
         { "Prefer": "return=representation" }); },
     employees: function (orgId) {
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
-    invite: function (orgId, email, role, branchId) {
-      return req("POST", "/rest/v1/invitations",
-        { org_id: orgId, email: email, role: role || "employee",
-          branch_id: branchId || null, invited_by: api.user() && api.user().id },
-        true, { "Prefer": "return=representation" });
+    /* ورژن 2.43: per-person invite-permission exception travels on
+       the invitation (perms.can_invite) and lands on the membership
+       at accept; "" = organization settings default for the role. */
+    invite: function (orgId, email, role, branchId, permInvite) {
+      var row = { org_id: orgId, email: email, role: role || "employee",
+        branch_id: branchId || null, invited_by: api.user() && api.user().id };
+      if (permInvite === "true" || permInvite === "false")
+        row.perms = { can_invite: permInvite === "true" };
+      return req("POST", "/rest/v1/invitations", row,
+        true, { "Prefer": "return=representation" })
+        .catch(function (e) {
+          if (row.perms && /perms|column|schema cache/i.test(e.message || "")) {
+            delete row.perms;
+            return req("POST", "/rest/v1/invitations", row,
+              true, { "Prefer": "return=representation" });
+          }
+          throw e;
+        });
     },
     /* Manager report rows; RLS scope decides whose records come back. */
     reportRecords: function (orgId, from, to, branchId, userId) {

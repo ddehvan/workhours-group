@@ -215,6 +215,24 @@
     tl:{inviteRolesTitle:"Sino ang maaaring mag-imbita",inviteRolesNote:"Lagyan ng tsek ang mga role na maaaring mag-imbita sa organisasyong ito. Laging maaaring mag-imbita ang manager ng organisasyon at manager ng programa. Ang bawat isa ay maaari lamang mag-imbita ng mga role na mas mababa sa kanya.",canInviteRole:"maaaring mag-imbita",saveInviteRoles:"I-save kung sino ang maaaring mag-imbita",inviteRolesSaved:"Na-save para sa organisasyong ito kung sino ang maaaring mag-imbita."},
     uk:{inviteRolesTitle:"Хто може запрошувати",inviteRolesNote:"Позначте ролі, які можуть запрошувати до цієї організації. Керівник організації та керівник програми завжди можуть запрошувати. Кожен може запрошувати лише ролі, нижчі за свою.",canInviteRole:"може запрошувати",saveInviteRoles:"Зберегти, хто може запрошувати",inviteRolesSaved:"Хто може запрошувати, збережено для цієї організації."}
   };
+  /* ورژن 2.43: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده هم هستند؛
+     پیش‌فرض از تنظیمات مجموعه و نسبت به نقش، با استثنای شخصی. */
+  var PERM_STR = {
+    en:{permTitle:"This person's permissions",permInviteDefault:"Invite permission: organization default for the role",permInviteAllow:"Can invite (exception for this person)",permInviteDeny:"Cannot invite (exception for this person)",permNote:"The default comes from the organization settings for this role. You can set an exception for this person only."},
+    fa:{permTitle:"دسترسی‌های این شخص",permInviteDefault:"امکان دعوت: پیش‌فرض تنظیمات مجموعه برای این نقش",permInviteAllow:"امکان دعوت دارد (استثنا برای این شخص)",permInviteDeny:"امکان دعوت ندارد (استثنا برای این شخص)",permNote:"پیش‌فرض از تنظیمات مجموعه و نسبت به نقش برداشته می‌شود؛ برای این شخص می‌توانید استثنا بگذارید."},
+    tr:{permTitle:"Bu kişinin yetkileri",permInviteDefault:"Davet yetkisi: rol için kuruluş varsayılanı",permInviteAllow:"Davet edebilir (bu kişiye özel istisna)",permInviteDeny:"Davet edemez (bu kişiye özel istisna)",permNote:"Varsayılan, bu rol için kuruluş ayarlarından gelir. Yalnızca bu kişi için istisna koyabilirsiniz."},
+    fr:{permTitle:"Autorisations de cette personne",permInviteDefault:"Invitation : valeur par défaut de l’organisation pour ce rôle",permInviteAllow:"Peut inviter (exception pour cette personne)",permInviteDeny:"Ne peut pas inviter (exception pour cette personne)",permNote:"La valeur par défaut vient des réglages de l’organisation pour ce rôle. Vous pouvez mettre une exception pour cette personne seulement."},
+    az:{permTitle:"Bu şəxsin icazələri",permInviteDefault:"Dəvət icazəsi: rol üçün təşkilatın standartı",permInviteAllow:"Dəvət edə bilər (bu şəxs üçün istisna)",permInviteDeny:"Dəvət edə bilməz (bu şəxs üçün istisna)",permNote:"Standart bu rol üçün təşkilat ayarlarından gəlir. Yalnız bu şəxs üçün istisna qoya bilərsiniz."},
+    es:{permTitle:"Permisos de esta persona",permInviteDefault:"Permiso de invitar: valor de la organización para el rol",permInviteAllow:"Puede invitar (excepción para esta persona)",permInviteDeny:"No puede invitar (excepción para esta persona)",permNote:"El valor por defecto viene de los ajustes de la organización para este rol. Puede poner una excepción solo para esta persona."},
+    ru:{permTitle:"Права этого человека",permInviteDefault:"Приглашения: значение организации для роли",permInviteAllow:"Может приглашать (исключение для этого человека)",permInviteDeny:"Не может приглашать (исключение для этого человека)",permNote:"Значение по умолчанию берётся из настроек организации для этой роли. Можно сделать исключение только для этого человека."},
+    ar:{permTitle:"صلاحيات هذا الشخص",permInviteDefault:"صلاحية الدعوة: افتراضي المنظمة لهذا الدور",permInviteAllow:"يمكنه الدعوة (استثناء لهذا الشخص)",permInviteDeny:"لا يمكنه الدعوة (استثناء لهذا الشخص)",permNote:"الافتراضي يأتي من إعدادات المنظمة لهذا الدور. يمكنك وضع استثناء لهذا الشخص فقط."},
+    pa:{permTitle:"ਇਸ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ",permInviteDefault:"ਸੱਦਾ ਇਜਾਜ਼ਤ: ਭੂਮਿਕਾ ਲਈ ਸੰਸਥਾ ਦਾ ਡਿਫਾਲਟ",permInviteAllow:"ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ (ਇਸ ਵਿਅਕਤੀ ਲਈ ਛੋਟ)",permInviteDeny:"ਸੱਦਾ ਨਹੀਂ ਦੇ ਸਕਦਾ (ਇਸ ਵਿਅਕਤੀ ਲਈ ਛੋਟ)",permNote:"ਡਿਫਾਲਟ ਇਸ ਭੂਮਿਕਾ ਲਈ ਸੰਸਥਾ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਤੋਂ ਆਉਂਦਾ ਹੈ। ਤੁਸੀਂ ਸਿਰਫ਼ ਇਸ ਵਿਅਕਤੀ ਲਈ ਛੋਟ ਰੱਖ ਸਕਦੇ ਹੋ।"},
+    hi:{permTitle:"इस व्यक्ति की अनुमतियाँ",permInviteDefault:"आमंत्रण अनुमति: भूमिका के लिए संगठन का डिफ़ॉल्ट",permInviteAllow:"आमंत्रित कर सकता है (इस व्यक्ति के लिए अपवाद)",permInviteDeny:"आमंत्रित नहीं कर सकता (इस व्यक्ति के लिए अपवाद)",permNote:"डिफ़ॉल्ट इस भूमिका के लिए संगठन की सेटिंग से आता है। आप केवल इस व्यक्ति के लिए अपवाद रख सकते हैं।"},
+    zh:{permTitle:"此人的权限",permInviteDefault:"邀请权限：该角色的组织默认",permInviteAllow:"可以邀请（此人的例外）",permInviteDeny:"不可以邀请（此人的例外）",permNote:"默认来自组织对该角色的设置。您可以只为此人设置例外。"},
+    it:{permTitle:"Autorizzazioni di questa persona",permInviteDefault:"Invito: valore predefinito dell’organizzazione per il ruolo",permInviteAllow:"Può invitare (eccezione per questa persona)",permInviteDeny:"Non può invitare (eccezione per questa persona)",permNote:"Il valore predefinito viene dalle impostazioni dell’organizzazione per questo ruolo. Puoi mettere un’eccezione solo per questa persona."},
+    tl:{permTitle:"Mga pahintulot ng taong ito",permInviteDefault:"Pahintulot mag-imbita: default ng organisasyon para sa role",permInviteAllow:"Maaaring mag-imbita (exception para sa taong ito)",permInviteDeny:"Hindi maaaring mag-imbita (exception para sa taong ito)",permNote:"Ang default ay galing sa settings ng organisasyon para sa role na ito. Maaari kang maglagay ng exception para sa taong ito lang."},
+    uk:{permTitle:"Дозволи цієї людини",permInviteDefault:"Запрошення: значення організації для ролі",permInviteAllow:"Може запрошувати (виняток для цієї людини)",permInviteDeny:"Не може запрошувати (виняток для цієї людини)",permNote:"Значення за замовчуванням береться з налаштувань організації для цієї ролі. Можна зробити виняток лише для цієї людини."}
+  };
   /* ورژن 2.41: مدیر بالایی افراد زیری را با دعوت‌کننده‌شان می‌بیند
      (Davoud: «مدیر بالایی امکان مشاهده هم افراد زیری به همراه اینکه
      عضو را چه کسی دعوت کرده را ببیند»). */
@@ -234,7 +252,7 @@
     tl:{orgMembersTitle:"Mga miyembro ng organisasyon",invitedByLabel:"Nag-imbita",noOrgMembers:"Wala pang miyembro sa ilalim mo."},
     uk:{orgMembersTitle:"Учасники організації",invitedByLabel:"Запросив",noOrgMembers:"Під вами ще немає учасників."}
   };
-  /* ورژن 2.42: blocked/deleted while signed in -> sign out of portal. */
+  /* ورژن 2.43: blocked/deleted while signed in -> sign out of portal. */
   var DELETED_STR = {
     en:{deletedLoginMsg:"Your account was deleted. You have been signed out. Please contact the program manager."},
     fa:{deletedLoginMsg:"حساب شما حذف شده است و از پرتال خارج شدید. با مدیر برنامه تماس بگیرید."},
@@ -257,7 +275,7 @@
     tr:{inviteePending:"Bekliyor",inviteeNoOrg:"Şu anda kuruluşu yok",inviteeAllNote:"Seçili kuruluşa davet ettiğiniz kişiler.",claimInvitee:"Var olan davetliyi e-postayla ekle",claimInviteeNote:"Eski bir davetli kuruluşu silindiği için listede yoksa, hesabının e-postasını yazın; listeye geri gelsin.",claimInviteeBtn:"Davetlilerime ekle",inviteeSetupAll:"Davetlilerin kuruluş silindikten sonra da kalması için supabase/my-invitees-all.sql dosyasını Supabase SQL Editor’da bir kez çalıştırın."}
   };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || ORG_MEMBERS_STR.en[k] || INVITE_ROLES_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -326,7 +344,7 @@
     savePref("recent-orgs", JSON.stringify(recentOrgIds));
   }
   loadUserPrefs();
-  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branch:"",lang:"",texts:{},inviteId:"",emailMember:false,emailTick:false,emailTickFor:""};
+  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branch:"",lang:"",texts:{},inviteId:"",emailMember:false,emailTick:false,emailTickFor:"",permInvite:""};
   /* Personal invitation link (?invite=<uuid>): registration shows only for
      a valid pending invitation; public landing is sign-in only. */
   var inviteLinkId=""; try{ inviteLinkId=new URLSearchParams(location.search).get("invite")||""; }catch(e){}
@@ -472,7 +490,33 @@
     if(role==="manager") return true;
     return !!inviteRolesOf(o)[role];
   }
-  function canInvite(){ var o=activeOrg(); return !!(spaces && o && (spaces.owner || (!isOrgBlocked(o) && roleCanInvite(o,o.myRole)))); }
+  /* ورژن 2.43: per-person exception overrides the role default:
+     membership.perms.can_invite true/false; absent = settings. */
+  function myCanInviteOverride(o){
+    var perms=o&&o.membership&&o.membership.perms;
+    return perms&&typeof perms.can_invite==="boolean"?perms.can_invite:null;
+  }
+  function canInvite(){ var o=activeOrg(); if(!(spaces&&o)) return false;
+    if(spaces.owner) return true;
+    if(isOrgBlocked(o)) return false;
+    if(o.myRole==="manager") return true;
+    var ov=myCanInviteOverride(o);
+    return ov!==null?ov:roleCanInvite(o,o.myRole); }
+  function permInviteOptions(){
+    return [{value:"",label:t("permInviteDefault")},
+            {value:"true",label:t("permInviteAllow")},
+            {value:"false",label:t("permInviteDeny")}];
+  }
+  function permInviteHtml(id,value){
+    return '<label class="f">'+t("permTitle")+'</label>'+
+      choiceHtml(id,permInviteOptions(),value||"")+
+      '<p class="small">'+t("permNote")+'</p>';
+  }
+  function memberPermInvite(m){
+    if(m&&typeof m.can_invite_override==="boolean") return String(m.can_invite_override);
+    var perms=m&&m.perms;
+    return perms&&typeof perms.can_invite==="boolean"?String(perms.can_invite):"";
+  }
   /* ورژن 2.41: each inviter views own invitees + descendants
      recursively, with inviter shown; peers do not see each
      other's children. مدیر مجموعه/مدیر برنامه see everyone.
@@ -543,7 +587,7 @@
   function ensureInviteDraft(o){
     if(!o) return inviteDraft;
     if(inviteDraft.orgId!==o.id){
-      inviteDraft={orgId:o.id,name:"",email:"",role:"manager",branch:"",lang:defaultInviteLang(o),texts:{},inviteId:"",emailMember:false,emailTick:false,emailTickFor:""};
+      inviteDraft={orgId:o.id,name:"",email:"",role:"manager",branch:"",lang:defaultInviteLang(o),texts:{},inviteId:"",emailMember:false,emailTick:false,emailTickFor:"",permInvite:""};
     }
     if(!inviteDraft.lang) inviteDraft.lang=defaultInviteLang(o);
     if(inviteDraft.texts[inviteDraft.lang]==null)
@@ -660,6 +704,7 @@
     if((el=document.getElementById("inviteEmail"))) d.email=el.value;
     if((el=document.getElementById("inviteRole"))) d.role=el.value;
     if((el=document.getElementById("inviteBranch"))) d.branch=el.value;
+    if((el=document.getElementById("invitePermInvite"))) d.permInvite=el.value;
     if((el=document.getElementById("inviteTemplate"))) d.texts[d.lang]=el.value;
     if((el=document.getElementById("inviteEmailTick"))&&!el.disabled){
       d.emailTick=el.checked; d.emailTickFor=String(d.email||"").trim().toLowerCase(); }
@@ -719,7 +764,10 @@
     if(!spaces) return [["user",t("userTab")]];
     if(canManageOrg()) return [["invites",t("invites")]].concat(canSeeBranches()?[["branches",t("branches")]]:[]).concat([["settings",t("settings")],["user",t("userTab")]]);
     if(canInvite()) return [["invites",t("invites")]].concat(canSeeBranches()?[["branches",t("branches")]]:[]).concat([["user",t("userTab")]]);
-    if((spaces&&spaces.owner)||memberRows.length) return [["invites",t("invites")],["user",t("userTab")]];
+    /* ورژن 2.43 bug (Davoud): «با اینکه مدیر فروش دسترسی دعوت
+       ندارد ولی در پرتال نمایش داده میشه» — having invitees must
+       not show دعوت‌ها when invite permission is off (settings or
+       per-person exception). Only canInvite shows the tab. */
     if(canSeeBranches()) return [["branches",t("branches")],["user",t("userTab")]];
     return [["user",t("userTab")]];
   }
@@ -957,7 +1005,8 @@
       role:m.role||"employee", status:m.status||"active",
       blocked:!!m.blocked, branch_id:m.branch_id||"",
       org_names:o?o.name:"", inviter_name:m.inviter_name||"",
-      inviter_email:m.inviter_email||""};
+      inviter_email:m.inviter_email||"",
+      can_invite_override:(typeof m.can_invite_override==="boolean"?m.can_invite_override:null), perms:m.perms||null};
   }
   function findMemberRow(id){
     return memberRows.find(function(x){return x.id===id;}) ||
@@ -1001,12 +1050,13 @@
       choiceHtml("memberEditRole",ROLES.map(function(r){return {value:r,label:t(r)};}),m.role)+
       (showBranch?'<label class="f">'+t("inviteBranch")+'</label>'+
       choiceHtml("memberEditBranch",branchOptions(),branchId):'')+
+      permInviteHtml("memberEditPermInvite",memberPermInvite(m))+
       inviteeOrgsHtml(m)+
       '<button class="bigBtn teal" type="button" data-save-member="'+esc(m.id)+'">'+t("saveMember")+'</button>'+
       '<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button></div>';
   }
   function myInviteesHtml(){
-    if(!(spaces&&(spaces.owner||canInvite()||memberRows.length))) return "";
+    if(!(spaces&&(spaces.owner||canInvite()))) return "";
     var u=WGSupa.user()||{};
     /* ورژن 2.37 (Davoud): «کسانی که من دعوت کرده‌ام» is scoped to
        the organization selected at the top. Switching the selected
@@ -1087,6 +1137,7 @@
       '<label class="f" for="inviteEmail">'+t("inviteEmail")+'</label><input id="inviteEmail" name="invite-email" type="email" inputmode="email" autocomplete="off" value="'+esc(d.email)+'">'+
       '<label class="f">'+t("inviteRole")+'</label>'+roleChoice(d.role)+
       '<label class="f">'+t("inviteBranch")+'</label>'+branchChoice()+
+      permInviteHtml("invitePermInvite",d.permInvite)+
       '<label class="f">'+t("templateLang")+'</label>'+choiceHtml("inviteSendLang",inviteLangOptions(),d.lang)+
       (function(){var st=inviteEmailTickState(d);return '<label class="checkRow"><input type="checkbox" id="inviteEmailTick"'+(st.checked?" checked":"")+(st.disabled?" disabled":"")+'><span>'+t("inviteEmailTick")+'</span></label><p class="small" id="inviteEmailTickNote">'+t(st.member?"inviteEmailTickMember":"inviteEmailTickNew")+'</p>';})()+
       '<label class="f">'+t("preview")+'</label><div id="inviteSendPreview" class="previewBox" dir="auto">'+esc(invitePreviewText(o))+'</div>'+
@@ -1095,7 +1146,7 @@
       '<button class="bigBtn light" id="openTemplateSettings" type="button">'+t("editTemplateSettings")+'</button>'+
       '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2>'+invList+'</section>':'';
     var branchesPanel=showBranches?'<section class="card"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>':"";
-    if(!manage) return orgTab==="branches"?branchesPanel:inviteForm;
+    if(!manage) return orgTab==="branches"||!inviteManage?branchesPanel:inviteForm;
     var settingsPanel=orgEditHtml(o,manage)+inviteRolesHtml(o)+'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
     return orgTab==="branches"?branchesPanel:orgTab==="settings"?settingsPanel:inviteForm;
   }
@@ -1321,10 +1372,10 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-remove-member"));if(!m||!isMyInviteeMember(m))return;var name=memberName(m)||memberEmail(m);var pending=m.status==="pending"||!m.user_id;var text=pending?t("confirmRemoveMember").replace("{name}",name).replace("{org}",m.org_names||m.last_org_name||""):t("confirmDeleteUser").replace("{name}",name);if(!pending&&m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;(m.fromOrgMembers?WGSupa.deleteDescendantUser(m.membership_id):WGSupa.deleteMyInviteeLink(m.id)).then(function(){editingMemberId=null;msg=t("userDeleted").replace("{name}",name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/delete_my_invitee_link|delete_descendant_user|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=findMemberRow(btn.getAttribute("data-anchor-member"));if(!anchor||!isMyInviteeMember(anchor))return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;(anchor.fromOrgMembers?WGSupa.removeDescendantOrg(anchor.membership_id,btn.getAttribute("data-remove-org-member")):WGSupa.removeInviteeLinkOrg(anchor.id,btn.getAttribute("data-remove-org-member"))).then(function(){msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData();}).then(function(){var m2=findMemberRow(anchor.id);if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msg=/remove_invitee_link_org|remove_descendant_org|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-block-member"));if(!m||!isMyInviteeMember(m)||!m.user_id)return;var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name)))return;(m.fromOrgMembers?WGSupa.setDescendantBlocked(m.membership_id,blocked):WGSupa.setInviteeLinkBlocked(m.id,blocked)).then(function(){msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",m.org_names||"");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/set_invitee_link_blocked|set_descendant_blocked|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-invite-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-invite-member"));var o=selectedOrg();if(!m||!isMyInviteeMember(m)||!o||!canInvite())return;/* ورژن 2.30: send-invitation beside invitee auto-fills form, scrolls to it, waits for ارسال; never auto-sends. */var d=ensureInviteDraft(o);d.name=memberName(m)||"";d.email=memberEmail(m)||"";d.role=m.role||"employee";d.branch=(m.membership_org_id===o.id?(m.branch_id||((m.membership_branches||[])[0]||{}).branch_id||""):"");d.inviteId="";d.emailMember=knownExistingEmail(d.email);d.emailTick=false;d.emailTickFor="";orgTab="invites";savePref("org-tab",orgTab);render();var sec=document.getElementById("inviteFormSection");if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-invite-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-invite-member"));var o=selectedOrg();if(!m||!isMyInviteeMember(m)||!o||!canInvite())return;/* ورژن 2.30: send-invitation beside invitee auto-fills form, scrolls to it, waits for ارسال; never auto-sends. */var d=ensureInviteDraft(o);d.name=memberName(m)||"";d.email=memberEmail(m)||"";d.role=m.role||"employee";d.branch=(m.membership_org_id===o.id?(m.branch_id||((m.membership_branches||[])[0]||{}).branch_id||""):"");d.inviteId="";d.emailMember=knownExistingEmail(d.email);d.emailTick=false;d.emailTickFor="";d.permInvite=memberPermInvite(m);orgTab="invites";savePref("org-tab",orgTab);render();var sec=document.getElementById("inviteFormSection");if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-member]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-member");editingMemberId=editingMemberId===id?null:id;render();if(editingMemberId){var m=findMemberRow(id);if(m)loadInviteeOrgs(m);}};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){msg=t("errInvalidEmail");msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchEl=document.getElementById("memberEditBranch");(m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchEl?branchEl.value:"",!!branchEl):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchEl?branchEl.value:"",!!branchEl)).then(function(){editingMemberId=null;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){msg=t("errInvalidEmail");msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchEl=document.getElementById("memberEditBranch");(m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchEl?branchEl.value:"",!!branchEl,(document.getElementById("memberEditPermInvite")||{}).value||""):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchEl?branchEl.value:"",!!branchEl,(document.getElementById("memberEditPermInvite")||{}).value||"")).then(function(){editingMemberId=null;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||!canInvite()||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.inviteLinkInfo(inv.id).then(function(rw){var r2=Array.isArray(rw)?rw[0]:rw;return !!(r2&&r2.has_account);}).catch(function(){return knownExistingEmail(inv.email);}).then(function(existing){return WGSupa.sendInvitationEmail(inv.id,inviteSubject(o),inviteTextFor(o,inv,existing));}).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+friendly(e)+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
     if((b=document.getElementById("claimInviteeBtn")))b.onclick=function(){var email=((document.getElementById("claimInviteeEmail")||{}).value||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg=t("errInvalidEmail");msgErr=true;render();return;}WGSupa.claimMyInvitee(email).then(function(){msg=t("memberSaved").replace("{name}",email);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/claim_my_invitee|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"branches";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderTopMessage();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):friendly(e);msgErr=true;render();});};});
@@ -1664,7 +1715,7 @@
     var role=document.getElementById("inviteRole").value;
     if(role==="manager"&&!(spaces&&spaces.owner)){msg=t("ownerOnlyOrg");msgErr=true;render();return;}
     var branch=document.getElementById("inviteBranch").value||null;
-    WGSupa.invite(o.id,email,role,branch)
+    WGSupa.invite(o.id,email,role,branch,document.getElementById("invitePermInvite")?document.getElementById("invitePermInvite").value:"")
       .then(function(rows){
         if(rows&&rows.message)throw new Error(rows.message);
         var row=Array.isArray(rows)?rows[0]:rows;
@@ -1719,7 +1770,7 @@
       msgErr=true;render();
     });
   }
-  /* ورژن 2.42: if the signed-in user is blocked or deleted, sign
+  /* ورژن 2.43: if the signed-in user is blocked or deleted, sign
      them out of the portal promptly: checked on load (loadSpaces),
      on focus/visibility return, and every 30 seconds. */
   var accountGuardBusy = false, accountGuardDone = false;
@@ -1747,7 +1798,14 @@
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) checkAccountGuard();
   });
-  window.addEventListener("focus", checkAccountGuard);
+  window.addEventListener("focus", function(){ checkAccountGuard();
+    /* ورژن 2.43: invite permission changed in settings (or a
+       per-person exception) shows/hides دعوت‌ها on return to the
+       portal, without reopening the app. Skip while typing. */
+    var ae=document.activeElement;
+    if(spaces && WGSupa.user() && !(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))
+      loadSpaces();
+  });
   window.addEventListener("pageshow", checkAccountGuard);
   window.addEventListener("wg-account-blocked", function () { forceSignOut("blocked"); });
   window.addEventListener("wg-account-deleted", function () { forceSignOut("deleted"); });
