@@ -1,4 +1,4 @@
--- ورژن 2.36: هر کاربر چایلد وابسته به پدر با ایمیل و مجموعه است.
+-- ورژن 2.37: هر کاربر چایلد وابسته به پدر با ایمیل و مجموعه است.
 -- Child link key = parent (inviter) email + organization + child email.
 -- If the parent account is fully deleted and the same email registers
 -- again and joins the SAME organization, his previous invitees and
@@ -8,10 +8,90 @@
 -- Real schema tables only; there is no shifts table in this
 -- schema (clock entries are record rows of type 'shift'), and
 -- nothing here references one.
--- Backfill updates run with user triggers disabled, so a stale
--- trigger/function left in the live database from an earlier
--- prototype cannot fire during this migration and fail it.
+-- The live database still carries stale prototype triggers whose
+-- functions reference dropped tables (shifts / shift_people).
+-- They are dropped first, by name lookup in pg_trigger /
+-- pg_event_trigger, before any DDL or backfill can fire them;
+-- backfill then also runs with user triggers disabled.
+-- ورژن 2.37: the app scopes «کسانی که من دعوت کرده‌ام» to the
+-- organization selected at the top (membership_org_id = link
+-- org_id); deleted-organization links show only in personal space.
 begin;
+set local check_function_bodies = off;
+
+-- Drop stale triggers (table + event) whose function body, or a
+-- function it calls, references the dropped prototype tables.
+-- Such a trigger can only fail; nothing current uses those tables.
+do $$
+declare r record;
+begin
+  for r in
+    select e.evtname as name
+    from pg_event_trigger e
+    join pg_proc p on p.oid = e.evtfoid
+    where p.prosrc ~* '\m(shifts|shift_people)\M'
+       or exists (select 1 from pg_proc c
+                  where c.pronamespace = 'public'::regnamespace
+                    and c.oid <> p.oid
+                    and c.prosrc ~* '\m(shifts|shift_people)\M'
+                    and p.prosrc ~* ('\m' || c.proname || '\s*\('))
+  loop
+    execute format('drop event trigger if exists %I', r.name);
+  end loop;
+  for r in
+    select t.tgname as name, rel.relname as tbl
+    from pg_trigger t
+    join pg_class rel on rel.oid = t.tgrelid
+    join pg_namespace n on n.oid = rel.relnamespace
+    join pg_proc p on p.oid = t.tgfoid
+    where n.nspname = 'public' and not t.tgisinternal
+      and rel.relname in ('invitee_links', 'invitations',
+        'memberships', 'profiles', 'user_emails', 'organizations',
+        'membership_branches')
+      and (p.prosrc ~* '\m(shifts|shift_people)\M'
+       or exists (select 1 from pg_proc c
+                  where c.pronamespace = 'public'::regnamespace
+                    and c.oid <> p.oid
+                    and c.prosrc ~* '\m(shifts|shift_people)\M'
+                    and p.prosrc ~* ('\m' || c.proname || '\s*\(')))
+  loop
+    execute format('drop trigger if exists %I on public.%I',
+      r.name, r.tbl);
+  end loop;
+  -- Same for stale rules / check constraints on those tables:
+  -- a rule rewrites the backfill UPDATE itself, and a check
+  -- constraint is evaluated even with triggers disabled.
+  for r in
+    select rw.rulename as name, rel.relname as tbl
+    from pg_rewrite rw
+    join pg_class rel on rel.oid = rw.ev_class
+    join pg_namespace n on n.oid = rel.relnamespace
+    where n.nspname = 'public' and rw.rulename <> '_RETURN'
+      and rel.relname in ('invitee_links', 'invitations',
+        'memberships', 'profiles', 'user_emails', 'organizations',
+        'membership_branches')
+      and pg_get_ruledef(rw.oid) ~* '\m(shifts|shift_people)\M'
+  loop
+    execute format('drop rule if exists %I on public.%I',
+      r.name, r.tbl);
+  end loop;
+  for r in
+    select con.conname as name, rel.relname as tbl
+    from pg_constraint con
+    join pg_class rel on rel.oid = con.conrelid
+    join pg_namespace n on n.oid = rel.relnamespace
+    where n.nspname = 'public' and con.contype = 'c'
+      and rel.relname in ('invitee_links', 'invitations',
+        'memberships', 'profiles', 'user_emails', 'organizations',
+        'membership_branches')
+      and pg_get_constraintdef(con.oid)
+          ~* '\m(shifts|shift_people)\M'
+  loop
+    execute format(
+      'alter table public.%I drop constraint if exists %I',
+      r.tbl, r.name);
+  end loop;
+end $$;
 
 alter table public.profiles
   add column if not exists blocked boolean not null default false;
@@ -67,6 +147,10 @@ alter table public.invitee_links
 alter table public.invitee_links disable trigger user;
 alter table public.invitations disable trigger user;
 alter table public.memberships disable trigger user;
+alter table public.profiles disable trigger user;
+alter table public.user_emails disable trigger user;
+alter table public.organizations disable trigger user;
+alter table public.membership_branches disable trigger user;
 update public.invitee_links l
 set inviter_email = lower(u.email)
 from auth.users u
@@ -97,6 +181,10 @@ where u.id = m.invited_by and m.invited_by_email = '';
 alter table public.invitee_links enable trigger user;
 alter table public.invitations enable trigger user;
 alter table public.memberships enable trigger user;
+alter table public.profiles enable trigger user;
+alter table public.user_emails enable trigger user;
+alter table public.organizations enable trigger user;
+alter table public.membership_branches enable trigger user;
 
 -- Key = parent email + organization + child email.
 drop index if exists public.invitee_links_email_key;

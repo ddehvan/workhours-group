@@ -442,8 +442,9 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/remove_invitee_link_org",
         { p_link: linkId, p_target_membership: targetMembershipId });
     },
-    /* Pre-SQL fallback: my invitations and memberships in every
-       organization, never only the selected organization. */
+    /* Pre-SQL fallback: my invitations and memberships, one row
+       per person per organization (membership_org_id set), so the
+       app can scope the list to the selected organization. */
     myInviteesFallback: function () {
       var me = api.user() && api.user().id;
       if (!me) return Promise.resolve([]);
@@ -458,7 +459,8 @@ var WGSupa = (function () {
         (all[0] || []).forEach(function (i) {
           var email = String(i.email || "").toLowerCase();
           if (!email) return;
-          var r = byEmail[email] || (byEmail[email] = {
+          var key = email + "|" + (i.org_id || "");
+          var r = byEmail[key] || (byEmail[key] = {
             id: "invite:" + i.id, user_id: null, email: email,
             first_name: "", last_name: "", display_name: "",
             invitee_name: "", role: i.role, status: i.status,
@@ -477,7 +479,7 @@ var WGSupa = (function () {
           var emails = p.user_emails || [];
           var primary = emails.find(function (e) { return e.is_primary; }) || emails[0] || {};
           var email = String(primary.email || "").toLowerCase();
-          var key = email || ("user:" + m.user_id);
+          var key = (email || ("user:" + m.user_id)) + "|" + (m.org_id || "");
           var r = byEmail[key] || (byEmail[key] = {
             id: "member:" + m.id, user_id: m.user_id, email: email,
             first_name: "", last_name: "", display_name: "",

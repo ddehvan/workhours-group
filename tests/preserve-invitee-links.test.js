@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.36: child = parent email + organization + child email.
+/* ورژن 2.37: child = parent email + organization + child email.
    Delete + re-register same email into SAME org -> children and
    pending invitations return; different org -> they do not. */
 const assert = require("assert");
@@ -59,13 +59,42 @@ ok(sql.includes("me.org_id = l.org_id"),
 ok(client.includes("claim_my_invitee_links"), "client claim RPC");
 ok(auth.includes("WGSupa.claimMyInviteeLinks()"),
   "claim before loading invitees");
-ok(app.includes("ورژن 2.36"), "version 2.36");
-ok(sw.includes("workhours-group-v75"), "cache v75");
+ok(app.includes("ورژن 2.37"), "version 2.37");
+ok(sw.includes("workhours-group-v76"), "cache v75");
 
 ok(!sql.split("\n").some(l => l.includes("public.shifts") &&
    !l.trim().startsWith("--")), "no shifts table reference");
 ok(sql.includes("disable trigger user") &&
    sql.includes("enable trigger user"),
   "backfill runs with user triggers disabled");
+
+/* Stale prototype triggers referencing dropped tables are dropped
+   first, before any DDL/backfill can fire them. */
+ok(sql.includes("pg_event_trigger") &&
+   sql.includes("drop event trigger if exists"),
+  "stale event triggers dropped");
+ok(sql.includes("pg_trigger") && sql.includes("not t.tgisinternal") &&
+   sql.includes("drop trigger if exists %I on public.%I"),
+  "stale user triggers dropped by lookup");
+ok(sql.includes("shift_people"), "shift_people stale reference handled");
+for (const tbl of ["invitee_links", "invitations", "memberships",
+                   "profiles", "user_emails"]) {
+  ok(sql.includes("alter table public." + tbl +
+     " disable trigger user"), "triggers disabled on " + tbl);
+}
+ok(sql.indexOf("drop event trigger") <
+   sql.indexOf("add column if not exists blocked"),
+  "stale-trigger cleanup runs before other DDL");
+
+/* ورژن 2.37: invitee list scoped to the organization selected at
+   the top; switching organization hides the other org's invitees;
+   deleted-org links only in personal space. */
+ok(auth.includes("m.membership_org_id===selOrg.id"),
+  "list filtered to selected organization");
+ok(auth.includes(": !m.membership_org_id"),
+  "deleted-org links only with no organization selected");
+ok(client.includes('email + "|" + (i.org_id || "")') &&
+   client.includes('(m.org_id || "")'),
+  "fallback rows keyed per person per organization");
 
 console.log("preserve-invitee-links: " + n + " passed");

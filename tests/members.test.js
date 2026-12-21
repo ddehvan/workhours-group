@@ -17,12 +17,15 @@ function has(s, m) { ok(auth.includes(s), m); }
 /* Scope: own invitees only */
 has('WGSupa.myAllInvitees()', "inviter-based list loaded across organizations");
 ok(client.includes('my_all_invitees'), "accepted and pending invitees from server link list");
-has('inviteeAllNote', "all-organizations note shown");
+has('inviteeAllNote', "selected-organization note shown");
 ok(sql.includes("join auth.users ue"), "backfill joins auth.users, not user_emails");
 const fixSql = fs.readFileSync(path.join(root, "supabase/fix-my-invitees.sql"), "utf8");
 ok(fixSql.includes("join auth.users ue") && fixSql.split("\n").length < 30,
   "tiny fix-my-invitees.sql exists");
-has('var mine=memberRows.filter(isMyInviteeMember);', "only own invitees rendered");
+has('var mine=memberRows.filter(isMyInviteeMember).filter(function(m){',
+  "only own invitees rendered, scoped to selected organization (2.37)");
+has('m.membership_org_id===selOrg.id',
+  "switching selected organization hides other org invitees");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId',
   "pending list for program manager scoped to his own invitations");
 has('jobs.push(WGSupa.myAllInvitees()', "invitees loaded without selected organization filter");
@@ -73,8 +76,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.36"), "version 2.36");
-ok(sw.includes("workhours-group-v75"), "cache v75");
+ok(index.includes("Version 2.37"), "version 2.37");
+ok(sw.includes("workhours-group-v76"), "cache v75");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 

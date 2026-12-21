@@ -178,9 +178,9 @@
     uk:{errEmailNotConfirmed:"Пошту не підтверджено. Спочатку підтвердьте пошту, потім увійдіть.",errInvalidCredentials:"Неправильна пошта або пароль.",errUserExists:"Обліковий запис із цією поштою вже існує. Увійдіть.",errWeakPassword:"Пароль недостатньо надійний.",errInvalidEmail:"Введіть правильну пошту.",errRateLimit:"Забагато спроб. Зачекайте трохи і спробуйте ще раз.",errSignupsDisabled:"Нову реєстрацію зараз вимкнено.",errNetwork:"Не вдалося зв’язатися з сервером. Перевірте з’єднання і спробуйте ще раз.",errAuthGeneric:"Щось пішло не так. Спробуйте ще раз."}
   };
   var INVITEE_ALL_STR = {
-    en:{inviteePending:"Pending",inviteeNoOrg:"No organization now",inviteeAllNote:"Everyone you invited, in every organization, even if their organization was deleted.",claimInvitee:"Add an existing invitee by email",claimInviteeNote:"If an older invitee is missing because their organization was deleted, enter their account email to bring them back into this list.",claimInviteeBtn:"Add to my invitees",inviteeSetupAll:"To keep invitees after an organization is deleted, run supabase/my-invitees-all.sql once in Supabase SQL Editor."},
-    fa:{inviteePending:"در انتظار",inviteeNoOrg:"فعلاً مجموعه‌ای ندارد",inviteeAllNote:"همه‌ی کسانی که شما دعوت کرده‌اید، در همه‌ی مجموعه‌ها، حتی اگر مجموعه‌شان حذف شده باشد.",claimInvitee:"افزودن دعوت‌شده‌ی موجود با ایمیل",claimInviteeNote:"اگر دعوت‌شده‌ی قدیمی به‌علت حذف مجموعه در فهرست نیست، ایمیل حسابش را بنویسید تا به این فهرست برگردد.",claimInviteeBtn:"افزودن به دعوت‌شده‌های من",inviteeSetupAll:"برای ماندن دعوت‌شده‌ها بعد از حذف مجموعه، فایل supabase/my-invitees-all.sql را یک بار در Supabase SQL Editor اجرا کنید."},
-    tr:{inviteePending:"Bekliyor",inviteeNoOrg:"Şu anda kuruluşu yok",inviteeAllNote:"Davet ettiğiniz herkes, her kuruluşta, kuruluşu silinmiş olsa bile.",claimInvitee:"Var olan davetliyi e-postayla ekle",claimInviteeNote:"Eski bir davetli kuruluşu silindiği için listede yoksa, hesabının e-postasını yazın; listeye geri gelsin.",claimInviteeBtn:"Davetlilerime ekle",inviteeSetupAll:"Davetlilerin kuruluş silindikten sonra da kalması için supabase/my-invitees-all.sql dosyasını Supabase SQL Editor’da bir kez çalıştırın."}
+    en:{inviteePending:"Pending",inviteeNoOrg:"No organization now",inviteeAllNote:"People you invited to the selected organization.",claimInvitee:"Add an existing invitee by email",claimInviteeNote:"If an older invitee is missing because their organization was deleted, enter their account email to bring them back into this list.",claimInviteeBtn:"Add to my invitees",inviteeSetupAll:"To keep invitees after an organization is deleted, run supabase/my-invitees-all.sql once in Supabase SQL Editor."},
+    fa:{inviteePending:"در انتظار",inviteeNoOrg:"فعلاً مجموعه‌ای ندارد",inviteeAllNote:"کسانی که به همین مجموعه‌ی انتخاب‌شده دعوت کرده‌اید.",claimInvitee:"افزودن دعوت‌شده‌ی موجود با ایمیل",claimInviteeNote:"اگر دعوت‌شده‌ی قدیمی به‌علت حذف مجموعه در فهرست نیست، ایمیل حسابش را بنویسید تا به این فهرست برگردد.",claimInviteeBtn:"افزودن به دعوت‌شده‌های من",inviteeSetupAll:"برای ماندن دعوت‌شده‌ها بعد از حذف مجموعه، فایل supabase/my-invitees-all.sql را یک بار در Supabase SQL Editor اجرا کنید."},
+    tr:{inviteePending:"Bekliyor",inviteeNoOrg:"Şu anda kuruluşu yok",inviteeAllNote:"Seçili kuruluşa davet ettiğiniz kişiler.",claimInvitee:"Var olan davetliyi e-postayla ekle",claimInviteeNote:"Eski bir davetli kuruluşu silindiği için listede yoksa, hesabının e-postasını yazın; listeye geri gelsin.",claimInviteeBtn:"Davetlilerime ekle",inviteeSetupAll:"Davetlilerin kuruluş silindikten sonra da kalması için supabase/my-invitees-all.sql dosyasını Supabase SQL Editor’da bir kez çalıştırın."}
   };
   function lang() { return document.documentElement.lang || "en"; }
   function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
@@ -659,7 +659,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.36"),
+      return {name:WGRestore.backupFileName(now,"2.37"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -813,7 +813,18 @@
   function myInviteesHtml(){
     if(!(spaces&&(spaces.owner||canManageOrg()||memberRows.length))) return "";
     var u=WGSupa.user()||{};
-    var mine=memberRows.filter(isMyInviteeMember);
+    /* ورژن 2.37 (Davoud): «کسانی که من دعوت کرده‌ام» is scoped to
+       the organization selected at the top. Switching the selected
+       organization hides the other organization's invitees (Elina
+       in Berre must not show under another organization), for the
+       organization manager and the program manager alike.
+       Deleted-organization links (no org) show only in personal
+       space, where no organization is selected. */
+    var selOrg=activeOrg();
+    var mine=memberRows.filter(isMyInviteeMember).filter(function(m){
+      return selOrg ? m.membership_org_id===selOrg.id
+                    : !m.membership_org_id;
+    });
     var rows=mine.length?mine.map(function(m){
       var name=memberName(m), email=memberEmail(m), blocked=memberBlocked(m), pending=m.status==="pending"||!m.user_id;
       var shown=name||email;
@@ -1291,7 +1302,7 @@
   }
 
   function loadOrgData(){
-    /* ورژن 2.36: re-link my children (parent email + organization
+    /* ورژن 2.37: re-link my children (parent email + organization
        + child email) before reading invitees/pending invitations */
     return WGSupa.claimMyInviteeLinks().then(function(){
       var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[];
