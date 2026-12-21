@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.43: بخش‌ها در فرم دعوت قابل انتخاب‌اند (Davoud Dec 20:
+/* ورژن 2.44: بخش‌ها در فرم دعوت قابل انتخاب‌اند (Davoud Dec 20:
    «بنظرم بخش ها برای دعوت قابل انتخاب شدن باشند»). */
 const fs = require("fs");
 const path = require("path");
@@ -26,6 +26,6 @@ ok(auth.includes("WGSupa.invite(o.id,email,role,branch,"), "branch passed to inv
 ok(client.includes("branch_id: branchId || null"), "branch_id saved on invitation");
 ok((auth.match(/allBranches:"/g) || []).length === 14, "all-departments in 14 languages");
 ok((auth.match(/inviteBranch:"/g) || []).length === 14, "scope label in 14 languages");
-ok(read("index.html").includes("Version 2.43"), "version 2.43");
-ok(read("sw.js").includes("workhours-group-v82"), "cache v72");
+ok(read("index.html").includes("Version 2.44"), "version 2.44");
+ok(read("sw.js").includes("workhours-group-v83"), "cache v72");
 console.log("invite-branch-choice.test.js: " + n + " checks passed");
