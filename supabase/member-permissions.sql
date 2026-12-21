@@ -173,11 +173,10 @@ as $$
                    and public.can_invite_member(m.org_id, m.user_id))
     then
       exists (select 1 from auth.users u where lower(u.email) = lower(p_email))
-      or exists (select 1 from public.user_emails e where lower(e.email) = lower(p_email))
       or exists (
         select 1
-        from public.memberships m
-        join public.user_emails e on e.user_id = m.user_id
+        from public.user_emails e
+        join auth.users u on u.id = e.user_id
         where lower(e.email) = lower(p_email)
       )
     else false

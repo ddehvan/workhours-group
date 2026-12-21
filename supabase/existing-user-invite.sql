@@ -17,11 +17,10 @@ as $$
     case when i.status = 'pending' and i.expires_at <= now() then 'expired' else i.status end,
     case when i.status = 'pending' and i.expires_at > now() then
       exists (select 1 from auth.users u where lower(u.email) = lower(i.email))
-      or exists (select 1 from public.user_emails e where lower(e.email) = lower(i.email))
       or exists (
         select 1
-        from public.memberships m
-        join public.user_emails e on e.user_id = m.user_id
+        from public.user_emails e
+        join auth.users u on u.id = e.user_id
         where lower(e.email) = lower(i.email)
       )
     else false end

@@ -839,12 +839,19 @@
       link:(function(){var id=d.inviteId||((inviteRows.find(function(x){return x.status==="pending"&&String(x.email).toLowerCase()===String(d.email||"").toLowerCase();})||{}).id);return id?personalInviteLink(id):personalInviteLink("")+"?invite=...";})(),
       inviter:inviterName(), email:d.email||"" };
   }
+  /* ورژن 2.56: deleted user is NOT an existing account. The invitee
+     link row and the old accepted invitation survive whole-user
+     delete on purpose (parent email + org), so they must not count
+     here; only a member row with a live user_id counts. Davoud
+     Dec 21: «کاربر ۲ را حذف کرده ام چرا دعوت با ایمیل تیک ندارد؟»
+     A deleted email is a non-member: ارسال ایمیل ticked + disabled. */
   function knownExistingEmail(email){
     email=String(email||"").trim().toLowerCase(); if(!email) return false;
     return (memberRows||[]).some(function(m){
+      if(!m||!m.user_id) return false;
       var emails=((m.profiles&&m.profiles.user_emails)||[]).map(function(e){return String(e.email||"").toLowerCase();});
       return emails.indexOf(email)>=0 || String(m.email||"").toLowerCase()===email;
-    }) || (inviteRows||[]).some(function(i){return i.status==="accepted"&&String(i.email||"").toLowerCase()===email;});
+    });
   }
   /* ورژن 2.39: email tick state. Member (existing account) -> enabled,
      unchecked by default; new email -> checked and disabled. */
@@ -1126,7 +1133,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.55"),
+      return {name:WGRestore.backupFileName(now,"2.56"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
