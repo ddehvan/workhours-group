@@ -56,6 +56,6 @@ ok(css.includes(".btn.alt{background:#fff;color:#0b5560;border:2px solid #0e7c86
 ok(css.includes(".backupStatus.ok{display:block;background:#e6f7ec"),"status style copied");
 ok(client.includes("on_conflict=client_id")&&client.includes("resolution=ignore-duplicates"),"server dedupe");
 ok(auth.includes("WGRestore.dedupeKey"),"client dedupe");
-ok(index.includes("restore-backup.js")&&index.includes("Version 2.48"),"index 2.45");
-ok(sw.includes("workhours-group-v87")&&sw.includes("restore-backup.js"),"cache v74");
+ok(index.includes("restore-backup.js")&&index.includes("Version 2.49"),"index 2.45");
+ok(sw.includes("workhours-group-v88")&&sw.includes("restore-backup.js"),"cache v74");
 console.log("restore-backup.test.js: "+n+" passed");

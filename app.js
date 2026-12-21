@@ -3,11 +3,11 @@
    (Supabase). */
 var WG_LANG_ORDER = ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"];
 var WG_HEADER = {
-  en:{title:"Work Hours Group",version:"Version 2.48"},
-  fa:{title:"ساعت کاری گروهی",version:"ورژن 2.48"},
-  tr:{title:"Grup Çalışma Saatleri",version:"Versiyon 2.48"}
+  en:{title:"Work Hours Group",version:"Version 2.49"},
+  fa:{title:"ساعت کاری گروهی",version:"ورژن 2.49"},
+  tr:{title:"Grup Çalışma Saatleri",version:"Versiyon 2.49"}
 };
-/* ورژن 2.48: language is per signed-in user on a shared device
+/* ورژن 2.49: language is per signed-in user on a shared device
    (same leak as the pinned organizations). Signed out, the device
    default "wg-lang" is used; signed in, "wg-lang:<user id>" wins
    and falls back to the device default until that user picks one. */

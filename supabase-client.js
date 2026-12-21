@@ -176,7 +176,7 @@ var WGSupa = (function () {
     inviteLinkInfo: function (id) {
       return req("POST", "/rest/v1/rpc/invite_link_info", { p_invitation: id }, false);
     },
-    /* ورژن 2.48: fresh app (no user at all) -> registration first,
+    /* ورژن 2.49: fresh app (no user at all) -> registration first,
        first user becomes program manager. Anon-safe boolean only. */
     appNeedsBootstrap: function () {
       return req("POST", "/rest/v1/rpc/app_needs_bootstrap", {}, false);
