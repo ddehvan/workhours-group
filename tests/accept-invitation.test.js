@@ -16,8 +16,8 @@ ok(canon.includes("exception\nwhen others then"),"claim cannot rollback accept")
 ok(!canon.includes("--"),"copy-safe no comments");
 ok(Math.max.apply(null,canon.split("\n").map(x=>x.length))<=38,"short SQL lines");
 ok(client.includes("return call().catch(function(){return call();})"),"accept retried once");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.82"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v121"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.83"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v122"),"cache");
 const dir=path.join(root,"supabase");
 const bundleStart=canon.lastIndexOf("alter table public.organizations\nadd column if not exists\nblocked");
 const bundle=canon.slice(bundleStart).trimEnd();
@@ -29,4 +29,9 @@ fs.readdirSync(dir).filter(f=>f.endsWith(".sql")).forEach(f=>{
     ok(body.trimEnd().endsWith(bundle),f+" ends canonical accept bundle");
   }
 });
+const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
+ok(auth.includes("function diagnosticError(e, step)"),"temporary diagnostic error");
+ok(auth.includes('acceptStep="accept_invitation RPC"'),"diagnostic accept step");
+ok(auth.includes('acceptStep="loadSpaces after accept"'),"diagnostic load step");
+ok(auth.includes("d.details||d.detail")&&auth.includes("d.hint"),"diagnostic details hint");
 console.log("accept-invitation tests passed:",n);
