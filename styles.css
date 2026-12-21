@@ -171,4 +171,7 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 .hybridChoiceItem .orgCheck{width:32px}
 @media(max-width:560px){.choiceSheet{max-height:88dvh}.hybridChoiceBtn{min-height:56px}.hybridChoiceBtn .orgPickerText strong{font-size:17px}}
 
-.fieldInvalid{border-color:#d93636!important;outline:3px solid rgba(217,54,54,.25)}
+.fieldInvalid{border-color:#d93636!important;background:#ffe3e3!important;outline:3px solid rgba(217,54,54,.25)}
+
+.fieldTip{position:relative;margin-top:14px;background:#ffe3e3;border:2px solid #d93636;color:#8b1a1a;box-shadow:0 8px 22px rgba(139,26,26,.18);z-index:4}
+.fieldTip::before{content:"";position:absolute;top:-10px;inset-inline-start:28px;width:16px;height:16px;background:#ffe3e3;border-top:2px solid #d93636;border-inline-start:2px solid #d93636;transform:rotate(45deg)}

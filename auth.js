@@ -483,8 +483,12 @@
   function cssEsc(v){ return window.CSS&&CSS.escape?CSS.escape(v):String(v).replace(/["\\]/g,"\\$&"); }
   host.addEventListener("input",function(ev){
     var el=ev.target;
-    if(el&&el.classList&&el.classList.contains("fieldInvalid")){
+    if(el&&el.classList&&el.classList.contains("fieldInvalid")&&
+       String(el.value||"").trim()){
       el.classList.remove("fieldInvalid");el.removeAttribute("aria-invalid");
+      var tip=document.getElementById("globalMsg");
+      if(tip&&tip.classList.contains("fieldTip")&&tip.parentNode)
+        tip.parentNode.removeChild(tip);
     }
   },true);
   host.addEventListener("click",function(ev){
@@ -2125,7 +2129,7 @@
     if(old&&old.parentNode)old.parentNode.removeChild(old);
     if(f&&f.parentNode){
       var el=document.createElement("div");
-      el.id="globalMsg";el.className="msg inlineMsg err";
+      el.id="globalMsg";el.className="msg inlineMsg err fieldTip";
       el.setAttribute("role","alert");el.textContent=cleanMsgText(text);
       var anchor=(f.parentNode.classList&&
         f.parentNode.classList.contains("passWrap"))?f.parentNode:f;
