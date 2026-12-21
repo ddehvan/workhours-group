@@ -1,0 +1,174 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f2fbf7;color:#12312b;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+header{background:linear-gradient(135deg,#d9f6e8,#d6f0fb);padding:14px 16px 10px;border-bottom:3px solid #19a37a;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:24px;color:#0b5560}
+.sub{font-size:14px;color:#33665c;margin-top:2px}
+.titleRow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.titleRow>div:first-child{min-width:0}.comboWrap{flex:none}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row label{font-weight:700;min-width:92px}
+.comboWrap{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.comboBtn{font-size:15px;font-weight:700;padding:8px 12px;border:2px solid #0b5560;border-radius:999px;background:#fff;color:#0b5560;cursor:pointer;white-space:nowrap}
+.langHelp{margin:2px 0 8px}
+.pending{background:#ffe3e3;border:2px solid #d9534f;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:700}
+main{padding:14px 16px;max-width:760px;margin:0 auto}
+.card{background:#fff;border:2px solid #bfe6d8;border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px rgba(11,85,96,.07)}
+.card h2{margin:0 0 10px;font-size:20px;color:#0b5560}
+.bigBtn{display:block;width:100%;font-size:21px;font-weight:800;padding:18px;border:0;border-radius:16px;cursor:pointer;margin:8px 0}
+.green{background:#17a34a;color:#fff}.red{background:#d93636;color:#fff}
+.teal{background:#0e7c86;color:#fff}.light{background:#e6f6f0;color:#0b5560;border:2px solid #19a37a}
+input,select{font-size:17px;padding:12px;border:2px solid #9fd4c2;border-radius:12px;width:100%;margin:4px 0 10px;background:#fff;color:#12312b}
+label.f{display:block;font-weight:700;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid #dcefe7;text-align:start}
+th{color:#0b5560}
+.msg{border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700}
+.msg.ok{background:#d9f6e8;border:2px solid #17a34a}.msg.err{background:#ffe3e3;border:2px solid #d93636}
+.inlineMsg{clear:both;overflow-wrap:anywhere;white-space:pre-line}
+.chip{display:inline-block;background:#e6f6f0;border:1.5px solid #19a37a;border-radius:999px;padding:3px 10px;margin:2px;font-size:14px;font-weight:600}
+.switchRow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eef6f2;font-size:16px}
+.switchRow input{width:26px;height:26px;margin:0}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:3px solid #19a37a;z-index:5}
+#tabs button{flex:1;font-size:15px;font-weight:800;padding:14px 2px;border:0;background:#fff;color:#33665c;cursor:pointer}
+#tabs button.sel{background:#0e7c86;color:#fff}
+.small{font-size:14px;color:#33665c}
+[hidden]{display:none!important}
+.hero{background:linear-gradient(135deg,#ffffff,#e6f6f0);border:2px solid #19a37a;border-radius:20px;padding:20px 18px;margin:0 0 14px;box-shadow:0 4px 14px rgba(11,85,96,.10)}
+.hero h2{margin:0 0 8px;font-size:26px;color:#0b5560}
+.hero p{font-size:17px;line-height:1.55;margin:0 0 10px}
+.spaceRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #dcefe7;font-size:17px;font-weight:700}
+.authTabs{display:flex;gap:8px;margin:10px 0}.authTabs button{flex:1;font-size:19px;font-weight:800;padding:14px;border:2px solid #19a37a;border-radius:14px;background:#e6f6f0;color:#0b5560;cursor:pointer}.authTabs button.sel{background:#0e7c86;color:#fff;border-color:#0e7c86}
+
+.passWrap{position:relative;margin:4px 0 10px}.passWrap input{margin:0;padding-inline-end:64px}.passToggle{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:48px;height:44px;display:flex;align-items:center;justify-content:center;border:2px solid #19a37a;border-radius:10px;background:#e6f6f0;color:#0b5560;cursor:pointer;padding:0}.passToggle:hover{background:#d9f6e8}.passToggle:focus-visible{outline:3px solid #0e7c86;outline-offset:2px}
+
+.branchRow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #dcefe7;font-size:17px}.smallBtn{font-size:16px;font-weight:800;padding:12px 14px;border:2px solid #19a37a;border-radius:12px;background:#e6f6f0;color:#0b5560;cursor:pointer;margin:2px}.smallBtn.danger{border-color:#d93636;background:#ffe3e3;color:#8b1a1a}
+
+.choiceWrap{position:relative;margin:4px 0 12px}
+.choiceBtn{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:18px;font-weight:800;padding:15px 16px;border:2px solid #0b5560;border-radius:14px;background:#fff;color:#0b5560;cursor:pointer;text-align:start}
+.choiceItem{display:flex;justify-content:space-between;width:100%;text-align:start;font-size:18px;padding:14px;border:0;border-radius:10px;background:#fff;color:#12312b;cursor:pointer}
+.choiceItem.sel{background:#0e7c86;color:#fff;font-weight:800}
+/* Organization menus: fixed bottom navigation, like the personal app. */
+/* Bottom menu exactly like the Work Hours personal app: light bar,
+   icon above label, soft teal active pill. */
+.orgTabs{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:640px;margin:0 auto;display:flex;background:#ffffff;border-top:1px solid #cfe4e8;box-shadow:0 -3px 14px rgba(11,85,96,.14);padding:6px 4px calc(env(safe-area-inset-bottom,0px) + 6px)}
+.orgTabs button{flex:1 1 0;min-width:0;min-height:58px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:bold;line-height:1.25;border:0;border-radius:14px;background:transparent;color:#5b7d86;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 1px;overflow-wrap:anywhere}
+.orgTabs button svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.orgTabs button.on,.orgTabs button.sel{background:#e2f2f4;color:#0b5560}
+.orgTabs button:active{transform:scale(.97)}
+@media (max-width:420px){.orgTabs button{font-size:12.5px}}
+.headerUser{display:flex;flex-direction:column;align-items:flex-end;gap:0;background:none;border:0;padding:2px 4px;margin:0;cursor:pointer;font-family:inherit;text-align:end;max-width:168px}
+.headerUser span{display:block;max-width:168px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#headerUserName{font-size:12px;font-weight:700;line-height:1.25;color:#0b5560}
+#headerUserEmail{font-size:10.5px;line-height:1.25;color:#33665c}
+button:disabled{opacity:.55;cursor:not-allowed}
+
+textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;border-radius:12px;width:100%;margin:4px 0 10px;background:#fff;color:#12312b;font-family:inherit}
+.previewBox{white-space:pre-wrap;word-break:break-word;font-size:17px;line-height:1.6;padding:14px;border:2px solid #19a37a;border-radius:14px;background:#f2fbf7;color:#12312b;margin:4px 0 10px}
+.varChip{cursor:pointer;background:#fff}
+
+.orgSearchWrap{position:relative;margin:4px 0 2px}
+.orgSearchWrap input{margin:0;padding-inline-start:48px;padding-inline-end:58px;font-size:18px}
+.orgSearchIcon{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);font-size:28px;color:#0b5560;pointer-events:none}
+.orgSearchClear{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:46px;height:44px;border:2px solid #19a37a;border-radius:10px;background:#e6f6f0;color:#0b5560;font-size:28px;line-height:1;cursor:pointer}
+.orgCount{margin:4px 2px 8px}
+.orgRow.isSelected{background:#e6f6f0;border-radius:12px;padding-inline:8px}
+.orgName{min-width:0;overflow-wrap:anywhere}
+.orgActions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px}
+.pinBtn{min-width:48px;font-size:24px;line-height:1;color:#b77900;background:#fff8dc}
+.selectedChip{background:#0e7c86;color:#fff;border-color:#0e7c86}
+.orgNoMatch{padding:12px 4px;font-weight:700}
+@media(max-width:560px){.spaceRow{align-items:flex-start}.orgActions{max-width:58%}}
+
+
+/* Compact organization picker: one current-space combo, searchable panel. */
+.orgPicker{position:relative;margin:2px 0 8px}
+.orgPickerBtn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:start;padding:9px 14px;border:2px solid #0b5560;border-radius:16px;background:linear-gradient(135deg,#ffffff,#d9f6e8);color:#0b5560;cursor:pointer;box-shadow:0 3px 10px rgba(11,85,96,.10)}
+.orgPickerBtn:hover{border-color:#19a37a}
+.orgPickerBtn:focus-visible{outline:3px solid #19a37a;outline-offset:2px}
+.orgPickerText{display:flex;flex-direction:column;gap:2px;min-width:0}
+.orgPickerText strong{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.orgPickerText span{font-size:13px;font-weight:700;color:#33665c}
+.orgPickerChevron{flex:0 0 auto;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:2px solid #19a37a;border-radius:999px;background:#fff;font-size:21px;font-weight:900}
+/* ورژن 2.55: فضاهای من bottom sheet, smooth touch scroll, no stuck dropdown */
+.orgSheetBackdrop{position:fixed;inset:0;z-index:80;background:rgba(11,50,56,.45);display:flex;align-items:flex-end;justify-content:center;touch-action:none}
+.orgSheet{background:#fff;width:100%;max-width:640px;max-height:84dvh;border-radius:22px 22px 0 0;box-shadow:0 -12px 38px rgba(0,0,0,.25);padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;animation:orgSheetUp .22s ease-out}
+@keyframes orgSheetUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.orgSheetHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.orgSheetHead strong{font-size:20px;color:#0b5560}
+.orgSheetClose{width:48px;height:48px;flex:none;border:2px solid #19a37a;border-radius:999px;background:#e6f6f0;color:#0b5560;font-size:28px;line-height:1;cursor:pointer}
+.orgSheetList{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;min-height:0}
+.orgItems{padding-inline-end:2px}
+.orgGroupLabel{margin:12px 4px 4px;font-size:14px;font-weight:900;color:#33665c}
+.orgItem{display:flex;align-items:stretch;gap:6px;margin:4px 0;border:2px solid transparent;border-radius:14px;background:#fff}
+.orgItem:hover{background:#f2fbf7}
+.orgItem.isSelected{background:#d9f6e8;border-color:#19a37a}
+.orgItemMain{flex:1;display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0;text-align:start;padding:12px 14px;border:0;border-radius:12px;background:transparent;color:#12312b;cursor:pointer}
+.orgItemText{display:flex;flex-direction:column;gap:2px;min-width:0}
+.orgItemText strong{font-size:18px;overflow-wrap:anywhere}
+.orgItemMeta{font-size:14px;font-weight:700;color:#33665c}
+.orgCheck{flex:0 0 auto;width:30px;font-size:24px;font-weight:900;color:#0e7c86;text-align:center}
+.orgItem .pinBtn{flex:0 0 auto;align-self:center;min-width:48px;min-height:48px;border:2px solid #e6c65c;border-radius:12px;font-size:24px;line-height:1;color:#b77900;background:#fff8dc;cursor:pointer}
+.personalItem{margin-top:6px;border-color:#bfe6d8;background:#f7fcfa}
+.createOrgToggle{font-size:18px;padding:14px}
+@media(max-width:560px){.orgPickerText strong{font-size:18px}.orgSheet{max-height:88dvh}}
+
+.pinnedLabel{color:#8a5a00;background:#fff8dc;border:1.5px solid #e6c65c;border-radius:999px;padding:5px 12px;display:inline-block}
+
+.smallBtn:disabled{opacity:.55;cursor:wait}
+
+.bigBtn.danger{background:#b42318;color:#fff}.blockedOrg{border:2px solid #b42318;background:#fff1f0}
+.pwRules{list-style:none;margin:8px 0;padding:0;font-size:15px;color:#5b6b72}
+.pwRules li{padding:2px 0}
+.pwRules li::before{content:"○ "}
+.pwRules li.ok{color:#137547;font-weight:600}
+.pwRules li.ok::before{content:"✓ "}
+.bigBtn:disabled{opacity:.45}
+
+/* Locked invited email: clearly read-only, still readable. */
+input.lockedEmail,input[readonly]{background:#e9eded;color:#5b6b72;border-color:#b9c4c4;border-style:dashed;cursor:not-allowed}
+
+input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
+.passWrap.pwBad .passToggle{border-color:#d93636;background:#ffe3e3;color:#b91c1c}
+.pwMismatch{color:#b91c1c;font-weight:700;margin:2px 0 10px}
+
+.memberEditForm{padding:8px 4px 16px;border-bottom:1px solid #dcefe7}
+
+/* ورژن 2.35: backup form exactly like the previous personal app */
+.btn{display:block;width:100%;font-family:inherit;font-size:18px;font-weight:bold;cursor:pointer;border:0;border-radius:14px;padding:15px 10px;margin-top:12px;background:#0e7c86;color:#fff}
+.btn.alt{background:#fff;color:#0b5560;border:2px solid #0e7c86}
+.btn:disabled{opacity:.45}
+.hint{font-size:14px;color:#3d6470}
+.checkRow{display:flex;align-items:center;gap:8px;font-size:16px;color:#14313a;margin-top:12px}
+.checkRow input{width:24px;height:24px;flex:none;margin:0}
+.backupStatus{display:none;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px;overflow-wrap:anywhere}
+.backupStatus.ok{display:block;background:#d9f6e8;border:2px solid #17a34a;color:#12312b;font-weight:700}
+.backupStatus.err{display:block;background:#ffe3e3;border:2px solid #d93636;color:#12312b;font-weight:700}
+
+/* ورژن 2.50: محدوده بخش چک‌لیست چندانتخابی */
+.branchChecklist{border:2px solid #0b5560;border-radius:16px;padding:4px 14px 14px;background:#fff;max-height:min(50dvh,420px);overflow:auto}
+/* ورژن 2.52: previous-app settings menu عینا */
+.btn.danger{background:#c62828;color:#fff}
+.unsavedWarning{margin-top:12px}.unsavedWarning:not(:empty){background:#ffe3e3;border:2px solid #d93636;border-radius:12px;padding:10px 12px;font-weight:700}
+.dangerZone{border:2px solid #ef9a9a}
+
+.choiceSearch{position:sticky;top:0;z-index:2;width:100%;box-sizing:border-box;font-size:18px;padding:14px;border:2px solid #0b5560;border-radius:12px;background:#fff;color:#12312b;margin-bottom:6px}
+.choiceNoMatch{padding:10px}
+
+/* ورژن 2.74 hybrid selector everywhere, compact closed height */
+.hybridChoice{position:relative;margin:3px 0 9px}
+.hybridChoiceBtn{min-height:58px;width:100%}
+.hybridChoiceBtn .orgPickerText strong{font-size:18px;line-height:1.15}
+.choiceSheetBackdrop{z-index:90}
+.choiceSheet{max-height:84dvh}
+.choiceSheetList{min-height:0}
+.choiceSheet .orgSearchWrap input{margin:0}
+.choiceSheet .choiceSearch{position:static;margin:0;padding-inline-start:48px;padding-inline-end:58px}
+.hybridChoiceItem{min-height:52px;align-items:center;gap:10px;padding:10px 12px;margin:3px 0;border:2px solid transparent;border-radius:14px;background:#fff}
+.hybridChoiceItem:hover{background:#f2fbf7}
+.hybridChoiceItem.sel,.hybridChoiceItem.isSelected{background:#d9f6e8;color:#12312b;border-color:#19a37a;font-weight:800}
+.choiceItemText{display:flex;flex-direction:column;gap:1px;min-width:0;text-align:start}
+.choiceItemText strong{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.choiceItemText span{font-size:13px;font-weight:700;color:#33665c;overflow-wrap:anywhere}
+.hybridChoiceItem .orgCheck{width:32px}
+@media(max-width:560px){.choiceSheet{max-height:88dvh}.hybridChoiceBtn{min-height:56px}.hybridChoiceBtn .orgPickerText strong{font-size:17px}}
+
+.devBanner{max-width:760px;margin:12px auto 0;padding:12px 16px;border:2px solid #b45309;border-radius:14px;background:#fff7ed;color:#7c2d12;font:700 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:left}.devBanner a{color:#9a3412}.msg{white-space:pre-wrap;overflow-wrap:anywhere}

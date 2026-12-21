@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Payroll DEV</title>
+<meta name="theme-color" content="#174889">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Payroll DEV">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="titleRow">
+    <div>
+      <h1 id="appTitle">Work Hours Group</h1>
+      <div class="sub"><span id="versionLabel">DEV 1.0</span></div>
+    </div>
+    <div class="comboWrap">
+      <button id="langBtn" class="comboBtn hybridHeaderBtn" type="button" data-hybrid-choice="1" aria-haspopup="dialog" aria-expanded="false">🌐 <span id="langLabel">English (EN)</span> ▾</button>
+      <div id="langList" class="choiceSheetBackdrop orgSheetBackdrop" data-hybrid-sheet="1" role="dialog" aria-modal="true" hidden>
+        <div class="choiceSheet orgSheet">
+          <div class="orgSheetHead"><strong id="langSheetTitle">🌐</strong>
+          <button class="orgSheetClose" id="langSheetClose" type="button" aria-label="Close">×</button></div>
+          <div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>
+          <input class="choiceSearch" id="langSearch" type="search" autocomplete="off">
+          <button class="orgSearchClear" id="langSearchClear" type="button" aria-label="Clear" hidden>×</button></div>
+          <p class="small orgCount" id="langCount"></p>
+          <div class="choiceSheetList orgSheetList" id="langItems" role="listbox"></div>
+        </div>
+      </div>
+      <button id="headerUser" class="headerUser" type="button" hidden><span id="headerUserName"></span><span id="headerUserEmail" dir="ltr"></span></button>
+    </div>
+  </div>
+</header>
+
+<div style="padding:12px 16px 0;max-width:760px;margin:0 auto">
+  <button id="installBtn" type="button" hidden style="width:100%;padding:16px;border:0;border-radius:16px;background:#0b6b78;color:#fff;font-size:19px;font-weight:700">Install Payroll DEV</button>
+</div>
+<!-- Public landing + sign up / sign in, prominent at the top. -->
+<div class="devBanner" role="status">DEVELOPER BUILD · DEV 1.0 · Same database · Diagnostic errors ON · <a href="../">Return to normal Payroll</a></div>
+<div id="authCard" style="padding:14px 16px 0;max-width:760px;margin:0 auto"></div>
+
+
+<script src="langnames.js"></script>
+<script src="app.js"></script>
+<script src="password-policy.js"></script>
+<script src="profile-fields.js"></script>
+<script src="supabase-config.js"></script>
+<script src="invite-template.js"></script>
+<script src="org-search.js"></script>
+<script src="member-search.js"></script>
+<script src="personal-settings.js"></script>
+<script src="restore-backup.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (reg) {
+      if (reg.update) reg.update();
+    }).catch(function () {});
+  });
+}
+var deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.getElementById("installBtn").hidden = false;
+});
+document.getElementById("installBtn").addEventListener("click", function () {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(function () {
+    deferredInstallPrompt = null;
+    document.getElementById("installBtn").hidden = true;
+  });
+});
+window.addEventListener("appinstalled", function () {
+  deferredInstallPrompt = null;
+  document.getElementById("installBtn").hidden = true;
+});
+</script>
+</body>
+</html>

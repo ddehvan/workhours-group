@@ -1,0 +1,878 @@
+"use strict";
+/* Supabase data layer for Work Hours Group (fetch only, no CDN).
+   Auth: email sign up/in/out + session. Data: profiles, organizations,
+   branches, memberships/employees, records/report against supabase/setup.sql.
+   Until Davoud pastes setup.sql once, tablesReady() is false and the app
+   stays signed out. Personal app v4.7 untouched. */
+var WGSupa = (function () {
+  var cfg = (typeof WGSupabaseConfig !== "undefined") ? WGSupabaseConfig : {};
+  var KEY = "wg-dev-supa-session";
+  function session() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function saveSession(s) { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); }
+  function headers(auth, extra) {
+    var h = { "apikey": cfg.publishableKey, "Content-Type": "application/json" };
+    var s = session();
+    h["Authorization"] = "Bearer " + (auth && s && s.access_token ? s.access_token : cfg.publishableKey);
+    return Object.assign(h, extra || {});
+  }
+  function errorText(data, status) {
+    var detail = data && (data.error || data.msg || data.message ||
+      data.error_description || data.hint);
+    if (detail && typeof detail === "object")
+      detail = detail.message || detail.msg || detail.error_description || "";
+    return detail || ("HTTP " + status);
+  }
+  function isAuthExpired(e) {
+    if (!e) return false;
+    var text = String((e.data && (e.data.code || e.data.message || e.data.msg || e.data.error_description)) || e.message || "");
+    return e.status === 401 || /PGRST303|jwt expired|invalid jwt|token.*expired|expired.*token/i.test(text);
+  }
+  function sessionExpiredError() {
+    var err = new Error("SESSION_EXPIRED");
+    err.code = "SESSION_EXPIRED"; err.sessionExpired = true; err.status = 401;
+    return err;
+  }
+  function rawReq(method, path, body, auth, extraHeaders) {
+    return fetch(cfg.url + path, { method: method, headers: headers(auth !== false, extraHeaders),
+      body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+        if (!r.ok) { var err = new Error(errorText(data, r.status));
+          err.status = r.status; err.data = data; throw err; }
+        return data;
+      });
+    });
+  }
+  function storeAuth(data) {
+    if (data && data.access_token) {
+      var old = session();
+      saveSession({ access_token: data.access_token,
+        refresh_token: data.refresh_token || (old && old.refresh_token) || null,
+        expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+        user: data.user || (old && old.user) || null });
+    }
+    return data;
+  }
+  var refreshPromise = null;
+  var accountCheckCache = null, accountCheckPromise = null;
+  function refreshSession() {
+    if (refreshPromise) return refreshPromise;
+    var s = session();
+    if (!s || !s.refresh_token) { saveSession(null); return Promise.reject(sessionExpiredError()); }
+    refreshPromise = rawReq("POST", "/auth/v1/token?grant_type=refresh_token",
+      { refresh_token: s.refresh_token }, false).then(storeAuth)
+      .catch(function () { saveSession(null); throw sessionExpiredError(); })
+      .then(function (data) { refreshPromise = null; return data; },
+            function (e) { refreshPromise = null; throw e; });
+    return refreshPromise;
+  }
+  function ensureFreshSession(force) {
+    var s = session();
+    if (!s || !s.access_token) return Promise.resolve(null);
+    var expiring = !s.expires_at || s.expires_at <= Date.now() + 60000;
+    if (!force && !expiring) return Promise.resolve(s);
+    return refreshSession();
+  }
+  function req(method, path, body, auth, extraHeaders, retried) {
+    var useAuth = auth !== false;
+    /* ورژن 2.45: before any server write, re-check the account so a
+       user blocked/deleted while signed in cannot keep acting until
+       logout. Blocked/deleted: notify the portal (wg-account-*) to
+       force sign-out, and refuse the write. */
+    if (method !== "GET" && useAuth && session() && retried !== "account-checked" &&
+        path.indexOf("/auth/") !== 0 && path.indexOf("my_blocked") === -1) {
+      return api.checkAccount().then(function (r) {
+        if (r && (r.blocked || r.deleted)) {
+          try { window.dispatchEvent(new CustomEvent(
+            r.deleted ? "wg-account-deleted" : "wg-account-blocked")); } catch (e) {}
+          var err = new Error(r.deleted ? "ACCOUNT_DELETED" : "ACCOUNT_BLOCKED");
+          err.accountDeleted = !!r.deleted; err.accountBlocked = !!r.blocked;
+          throw err;
+        }
+        return req(method, path, body, auth, extraHeaders, "account-checked");
+      });
+    }
+    var before = useAuth && session() ? ensureFreshSession(false) : Promise.resolve(null);
+    return before.then(function () {
+      return rawReq(method, path, body, auth, extraHeaders);
+    }).catch(function (e) {
+      if (e && e.sessionExpired) throw e;
+      if (useAuth && !retried && session() && isAuthExpired(e)) {
+        return ensureFreshSession(true).then(function () {
+          return req(method, path, body, auth, extraHeaders, true);
+        });
+      }
+      throw e;
+    });
+  }
+  function writeRow(method, path, row) {
+    function send(body) {
+      return req(method, path, body, true, { "Prefer": "return=representation" });
+    }
+    return send(row).catch(function (e) {
+      var text = String((e.data && (e.data.message || e.data.hint || e.data.details)) || e.message || "");
+      if (row && Object.prototype.hasOwnProperty.call(row, "address") && /address|column|schema cache/i.test(text)) {
+        var copy = Object.assign({}, row); delete copy.address;
+        return send(copy).then(function (rows) {
+          if (Array.isArray(rows) && rows[0]) rows[0]._addressNotSaved = true;
+          return rows;
+        });
+      }
+      throw e;
+    });
+  }
+  var api = {
+    configured: function () { return !!(cfg.url && cfg.publishableKey); },
+    session: session,
+    user: function () { var s = session(); return s ? s.user : null; },
+    /* Reachability + email-auth check, no secrets. */
+    health: function () { return req("GET", "/auth/v1/settings", null, false); },
+    /* false until setup.sql has been pasted once in SQL Editor. */
+    tablesReady: function () {
+      return req("GET", "/rest/v1/profiles?select=id&limit=1").then(function () { return true; })
+        .catch(function (e) { if (e.status === 404) return false; throw e; });
+    },
+    /* Where confirmation links should return to: this app's own address.
+       Supabase only honours it when the same address is also set as the
+       project's Site URL / Redirect URL; otherwise it falls back there. */
+    redirectTo: function () {
+      if (typeof location === "undefined" || !/^https?:$/.test(location.protocol)) return "";
+      return location.origin + location.pathname;
+    },
+    signUp: function (email, password, profile, redirect) {
+      var to = redirect || api.redirectTo();
+      var p = (profile && typeof profile === "object") ? profile : {};
+      var data = { display_name: [p.first_name, p.last_name].filter(Boolean).join(" ") ||
+          (typeof profile === "string" ? profile : ""),
+        first_name: p.first_name || "", last_name: p.last_name || "",
+        phone: p.phone || "", gender: p.gender || "" };
+      return req("POST", "/auth/v1/signup" + (to ? "?redirect_to=" + encodeURIComponent(to) : ""),
+        { email: email, password: password, data: data }, false).then(storeAuth);
+    },
+    /* Confirmation links land back here with tokens (or an error) in the
+       URL hash. Store the session, clean the hash, fetch the user.
+       Resolves to {signedIn:true}, {error:"..."} or null (nothing there). */
+    captureRedirect: function () {
+      if (typeof location === "undefined" || !location.hash) return Promise.resolve(null);
+      var p = {};
+      location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
+        var i = kv.indexOf("=");
+        if (i > 0) p[decodeURIComponent(kv.slice(0, i))] =
+          decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
+      });
+      if (!p.access_token && !p.error && !p.error_description) return Promise.resolve(null);
+      if (typeof history !== "undefined" && history.replaceState)
+        history.replaceState(null, "", location.pathname + location.search);
+      if (!p.access_token)
+        return Promise.resolve({ error: p.error_description || p.error || "Confirmation link failed" });
+      saveSession({ access_token: p.access_token, refresh_token: p.refresh_token || null,
+        expires_at: Date.now() + (parseInt(p.expires_in, 10) || 3600) * 1000, user: null });
+      return api.me().then(function (u) {
+        var s = session(); if (s) { s.user = u; saveSession(s); }
+        return { signedIn: true, user: u };
+      }).catch(function (e) { saveSession(null); return { error: e.message }; });
+    },
+    /* Anon-safe check of a personal invitation link (invite_link_info RPC):
+       returns invited email/org/role only while the invitation is pending. */
+    inviteLinkInfo: function (id) {
+      return req("POST", "/rest/v1/rpc/invite_link_info", { p_invitation: id }, false);
+    },
+    /* ورژن 2.49: fresh app (no user at all) -> registration first,
+       first user becomes program manager. Anon-safe boolean only. */
+    appNeedsBootstrap: function () {
+      return req("POST", "/rest/v1/rpc/app_needs_bootstrap", {}, false);
+    },
+    claimFirstProgramManager: function () {
+      return req("POST", "/rest/v1/rpc/claim_first_program_manager", {});
+    },
+    /* ورژن 2.39: does this email already have an account? (email tick
+       in the invitation form; manager/owner only on the server). */
+    emailHasAccount: function (email) {
+      return req("POST", "/rest/v1/rpc/email_has_account", { p_email: email });
+    },
+    signIn: function (email, password) {
+      return req("POST", "/auth/v1/token?grant_type=password",
+        { email: email, password: password }, false).then(storeAuth);
+    },
+    /* Change password: re-authenticate with the current password first,
+       then update it on the server. Wrong current password is flagged. */
+    changePassword: function (currentPassword, newPassword) {
+      var u = api.user(); if (!u || !u.email) return Promise.reject(new Error("not signed in"));
+      return api.signIn(u.email, currentPassword).catch(function (e) {
+        e.currentPasswordWrong = true; throw e;
+      }).then(function () {
+        return req("PUT", "/auth/v1/user", { password: newPassword });
+      });
+    },
+    signOut: function () {
+      return rawReq("POST", "/auth/v1/logout", {}).catch(function () {})
+        .then(function () { saveSession(null); });
+    },
+    refresh: function () { return refreshSession(); },
+    request: function (method, path, body, extraHeaders) {
+      return req(method, path, body, true, extraHeaders);
+    },
+    isSessionExpired: function (e) { return !!(e && (e.sessionExpired || isAuthExpired(e))); },
+    me: function () { return req("GET", "/auth/v1/user"); },
+    /* Create/refresh my profile + primary email row after sign-in. */
+    ensureProfile: function (profile, language) {
+      var u = api.user(); if (!u) return Promise.reject(new Error("not signed in"));
+      var meta = u.user_metadata || {};
+      var p = (profile && typeof profile === "object") ? profile : {};
+      var row = { id: u.id, language: language || "en" };
+      var displayName = [p.first_name, p.last_name].filter(Boolean).join(" ") ||
+        (typeof profile === "string" && profile) || meta.display_name || "";
+      if (displayName) row.display_name = displayName;
+      /* ورژن 2.9: ensureProfile runs on every load (loadSpaces) with no
+         profile argument. It must NEVER overwrite saved fields with
+         empty strings: users registered before ورژن 2.7 have no
+         phone/gender in auth metadata, so writing "" here wiped the
+         phone/gender they had just saved in the profile tab (Davoud
+         Dec 20 11:36: success message, nothing persisted). Only
+         non-empty values are upserted. If the profile-fields.sql
+         columns are not there yet, retry with the base row so sign-in
+         never breaks. */
+      var full = Object.assign({}, row);
+      ["first_name", "last_name", "phone", "gender"].forEach(function (k) {
+        var v = p[k] || meta[k] || "";
+        if (v) full[k] = v;
+      });
+      var upsert = function (r) {
+        return req("POST", "/rest/v1/profiles?on_conflict=id", r, true,
+          { "Prefer": "resolution=merge-duplicates,return=representation" });
+      };
+      return upsert(full).catch(function (e) {
+        if (/first_name|last_name|phone|gender|column|schema cache/i.test(e.message || ""))
+          return upsert(row);
+        throw e;
+      })
+        .then(function (rows) {
+          return req("POST", "/rest/v1/user_emails?on_conflict=email",
+            { user_id: u.id, email: u.email, is_primary: true,
+              verified_at: u.email_confirmed_at || null }, true,
+            { "Prefer": "resolution=ignore-duplicates" })
+            .then(function () { return rows && rows[0]; });
+        });
+    },
+    updateProfile: function (profile) {
+      var u = api.user(); if (!u) return Promise.reject(new Error("not signed in"));
+      var p = (profile && typeof profile === "object") ? profile : {};
+      var row = { display_name: [p.first_name, p.last_name].filter(Boolean).join(" ") ||
+          (typeof profile === "string" ? profile.trim() : ""),
+        first_name: String(p.first_name || "").trim(),
+        last_name: String(p.last_name || "").trim(),
+        phone: String(p.phone || "").trim(),
+        gender: p.gender || "" };
+      return req("PATCH", "/rest/v1/profiles?id=eq." + u.id, row, true,
+        { "Prefer": "return=representation" })
+        .then(function (rows) {
+          /* ورژن 2.9 verify-after-save: a PATCH that matches 0 rows
+             (RLS/id mismatch) returns [] with HTTP 200 and used to be
+             reported as success. Re-read the row and only succeed if
+             phone/gender/name really persisted. */
+          if (!rows || !rows[0]) {
+            var err0 = new Error("profile not saved");
+            err0.profileNotSaved = true; throw err0;
+          }
+          return api.myProfile().then(function (saved) {
+            var ok = saved &&
+              String(saved.phone || "").trim() === row.phone &&
+              (saved.gender || "") === row.gender &&
+              String(saved.first_name || "").trim() === row.first_name &&
+              String(saved.last_name || "").trim() === row.last_name;
+            if (!ok) {
+              var err = new Error("profile not saved");
+              err.profileNotSaved = true; throw err;
+            }
+            return saved;
+          });
+        })
+        .catch(function (e) {
+          /* Columns missing: keep display_name saved, flag the one-time
+             supabase/profile-fields.sql step for a clear message. */
+          if (/first_name|last_name|phone|gender|column|schema cache/i.test(e.message || ""))
+            return req("PATCH", "/rest/v1/profiles?id=eq." + u.id,
+              { display_name: row.display_name }, true,
+              { "Prefer": "return=representation" })
+              .then(function () { var err = new Error("profile setup");
+                err.profileSetup = true; throw err; });
+          throw e;
+        });
+    },
+    myProfile: function () { var u = api.user(); if (!u) return Promise.resolve(null);
+      return req("GET", "/rest/v1/profiles?id=eq." + u.id + "&select=*").then(function (r) { return r[0] || null; }); },
+    /* Organizations I belong to: only MY memberships. The user_id filter
+       is required because RLS lets the platform owner (and managers with
+       scope all) read other members' memberships too; without it the same
+       organization appears once per visible member, with their roles
+       (Dec 20 2026: Berre twice, معاون مدیر + مدیر). Dedupe by org id as
+       a safety net, preferring my own membership. */
+    myOrganizations: function () {
+      var u = api.user(); if (!u) return Promise.resolve([]);
+      return req("GET", "/rest/v1/memberships?select=*,organizations(*),membership_branches(branch_id)&active=eq.true&user_id=eq." + u.id)
+        .then(function (ms) {
+          var byOrg = {}, order = [];
+          (ms || []).forEach(function (m) {
+            var orgId = m.org_id || (m.organizations && m.organizations.id);
+            if (!orgId) return;
+            var prev = byOrg[orgId];
+            if (!prev) { byOrg[orgId] = m; order.push(orgId); }
+            else if (prev.user_id !== u.id && m.user_id === u.id) byOrg[orgId] = m;
+          });
+          return order.map(function (orgId) {
+            var m = byOrg[orgId];
+            return Object.assign({}, m.organizations, { myRole: m.role, membership: m });
+          });
+        });
+    },
+    allOrganizations: function () { return req("GET", "/rest/v1/organizations?select=*&order=name"); },
+    createOrganization: function (name, managerId, payrollRules) {
+      return req("POST", "/rest/v1/organizations",
+        { name: name, manager_id: managerId || null,
+          payroll_rules: payrollRules || {}, created_by: api.user() && api.user().id },
+        true, { "Prefer": "return=representation" });
+    },
+    setOrganizationBlocked: function (id, blocked) {
+      return req("POST", "/rest/v1/rpc/set_organization_blocked",
+        { p_org: id, p_blocked: !!blocked }, true,
+        { "Prefer": "return=representation" });
+    },
+    deleteOrganization: function (id) {
+      return req("POST", "/rest/v1/rpc/delete_organization", { p_org: id });
+    },
+    /* ورژن 2.51: تنظیمات هر کاربر جدا ذخیره می‌شود — one
+       user_settings row per user+organization, RLS own-row only,
+       so user 2 changing his settings never changes user 1's. */
+    myUserSettings: function () {
+      var u = api.user(); if (!u) return Promise.resolve([]);
+      return req("GET", "/rest/v1/user_settings?user_id=eq." + u.id +
+        "&select=org_id,settings");
+    },
+    saveUserSettings: function (orgId, settings) {
+      var u = api.user(); if (!u) return Promise.reject(new Error("Sign in first"));
+      return req("POST", "/rest/v1/user_settings?on_conflict=user_id,org_id",
+        { user_id: u.id, org_id: orgId, settings: settings || {} },
+        true, { "Prefer": "resolution=merge-duplicates,return=representation" });
+    },
+    effectiveInviteRoles: function (orgId) {
+      return req("POST", "/rest/v1/rpc/effective_invite_roles",
+        { p_org: orgId });
+    },
+    /* ورژن 2.53: save the ONE governing invite-role policy
+       (مدیر مجموعه's copy) whoever of مدیر برنامه/مدیر مجموعه
+       unchecked the box, so it applies immediately. */
+    setEffectiveInviteRoles: function (orgId, roles) {
+      return req("POST", "/rest/v1/rpc/set_effective_invite_roles",
+        { p_org: orgId, p_roles: roles || {} });
+    },
+    updateOrganization: function (id, row) {
+      return req("PATCH", "/rest/v1/organizations?id=eq." + id, row,
+        true, { "Prefer": "return=representation" });
+    },
+    addMembership: function (orgId, userId, role, scope) {
+      return req("POST", "/rest/v1/memberships",
+        { org_id: orgId, user_id: userId, role: role || "employee",
+          scope: scope || "self", active: true },
+        true, { "Prefer": "return=representation" });
+    },
+    branches: function (orgId) { return req("GET", "/rest/v1/branches?org_id=eq." + orgId + "&select=*&order=name"); },
+    /* ورژن 2.69: نقش‌های اختصاصی هر مجموعه. RLS keeps each
+       organization's custom roles inside that organization; only
+       its مدیر مجموعه (or مدیر برنامه) can create/edit/delete. */
+    organizationRoles: function (orgId) {
+      return req("GET", "/rest/v1/organization_roles?org_id=eq." + orgId +
+        "&select=*&order=rank_level.asc,name.asc");
+    },
+    createOrganizationRole: function (row) {
+      return writeRow("POST", "/rest/v1/organization_roles", row);
+    },
+    updateOrganizationRole: function (id, row) {
+      return writeRow("PATCH", "/rest/v1/organization_roles?id=eq." + id, row);
+    },
+    deleteOrganizationRole: function (id) {
+      return req("DELETE", "/rest/v1/organization_roles?id=eq." + id, null, true,
+        { "Prefer": "return=representation" });
+    },
+    createBranch: function (row) { return writeRow("POST", "/rest/v1/branches", row); },
+    updateBranch: function (id, row) { return writeRow("PATCH", "/rest/v1/branches?id=eq." + id, row); },
+    deleteBranch: function (id) { return req("DELETE", "/rest/v1/branches?id=eq." + id); },
+    invitations: function (orgId) {
+      /* Only invitations the signed-in user created ever come back:
+         the program manager must not see the org manager's invitees
+         (e.g. Elina) and vice versa. Null-creator rows match nobody. */
+      var me = api.user() && api.user().id;
+      if (!me) return Promise.resolve([]);
+      /* ورژن 2.61: parent link is email + organization too, so a
+         pending invitation whose invited_by was cleared (parent
+         deleted/recreated) still shows for the same inviter email. */
+      var myEmail = String((api.user() || {}).email || "").toLowerCase();
+      var q = "/rest/v1/invitations?or=(invited_by.eq." + me +
+        (myEmail ? ",invited_by_email.eq." + encodeURIComponent(myEmail) : "") +
+        ")&select=*&order=expires_at.desc";
+      return req("GET", q).catch(function (e) {
+        if (/invited_by_email|column|schema cache/i.test(e.message || ""))
+          return req("GET", "/rest/v1/invitations?invited_by=eq." + me + "&select=*&order=expires_at.desc");
+        throw e;
+      });
+    },
+    cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, { status: "cancelled" }); },
+    /* ورژن 2.64: edit/send an invitation draft. */
+    updateInvitation: function (id, row) {
+      var r = Object.assign({}, row || {});
+      if (!r.invited_by) r.invited_by = api.user() && api.user().id;
+      if (!r.invited_by_email)
+        r.invited_by_email = String((api.user() || {}).email || "").toLowerCase();
+      return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, r);
+    },
+    myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
+    acceptInvitation: function (id) { var call=function(){return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id });}; return call().catch(function(){return call();}); },
+    /* ورژن 2.17: invitation email for the platform owner and the
+       organization manager, from the dedicated Payroll Gmail. The
+       Edge Function enforces owner-or-manager server-side. */
+    sendInvitationEmail: function (invitationId, subject, text) {
+      return req("POST", "/functions/v1/send-invite-email",
+        { invitation_id: invitationId, invitationId: invitationId, subject: subject, text: text });
+    },
+    transferManager: function (orgId, userId) { return req("POST", "/rest/v1/rpc/transfer_manager", { p_org: orgId, p_new_manager: userId }); },
+    /* Members of one organization with profile name/email. The app shows
+       the program manager only rows whose invited_by is himself. */
+    orgMembers: function (orgId) {
+      /* Embedded profile/email join can fail on RLS/FK shape; never let
+         that empty the list silently, fall back to plain memberships. */
+      return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
+        "&select=*,profiles(display_name,first_name,last_name,phone,gender,blocked,user_emails(email,is_primary)),membership_branches(branch_id)&order=role")
+        .catch(function () {
+          /* Before profile-fields.sql the name columns do not exist yet. */
+          return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
+            "&select=*,profiles(display_name,user_emails(email,is_primary))&order=role");
+        })
+        .catch(function () {
+          return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
+            "&select=*&order=role");
+        }); },
+    /* ورژن 2.19: edit own invitee (name/email + role/بخش; no phone,
+       no gender) via security-definer RPC; see
+       supabase/edit-my-invitee.sql. */
+    updateMyInvitee: function (membershipId, profile, role, branchId) {
+      var f = profile || {};
+      return req("POST", "/rest/v1/rpc/update_my_invitee", {
+        p_membership: membershipId,
+        p_first_name: String(f.first_name || "").trim(),
+        p_last_name: String(f.last_name || "").trim(),
+        p_email: String(f.email || "").trim().toLowerCase(),
+        p_role: role || "employee",
+        p_branch: branchId || null
+      });
+    },
+    removeMember: function (id) {
+      return req("DELETE", "/rest/v1/memberships?id=eq." + id, null, true,
+        { "Prefer": "return=representation" }); },
+    /* ورژن 2.23 (Davoud Dec 20): حذف in «کسانی که من دعوت کرده‌ام»
+       deletes the WHOLE user account, block stops sign-in, and each
+       organization membership can be removed separately. Server-side
+       RPCs in supabase/delete-block-user.sql enforce inviter-only. */
+    deleteMyInvitee: function (membershipId) {
+      return req("POST", "/rest/v1/rpc/delete_my_invitee",
+        { p_membership: membershipId });
+    },
+    setMyInviteeBlocked: function (membershipId, blocked) {
+      return req("POST", "/rest/v1/rpc/set_my_invitee_blocked",
+        { p_membership: membershipId, p_blocked: !!blocked });
+    },
+    /* True when my account is blocked. Missing RPC (SQL not run yet)
+       must never lock everyone out, so errors resolve to false. */
+    myBlocked: function () {
+      return req("POST", "/rest/v1/rpc/my_blocked", {})
+        .then(function (r) { return r === true; })
+        .catch(function () { return false; });
+    },
+    /* ورژن 2.45 (Davoud: «اگر کاربری بلاک یا حذف شود باید از پرتال
+       خارج شود»): while signed in, the portal re-checks the account.
+       Deleted user: /auth/v1/user fails (refresh cannot revive a
+       deleted account) -> {deleted:true} and the session is cleared.
+       Blocked user: my_blocked RPC -> {blocked:true}. Network errors
+       reject so the caller can ignore them and retry on the next poll;
+       they must never sign a healthy user out. */
+    checkAccount: function () {
+      if (!api.user()) return Promise.resolve({ signedIn: false });
+      /* ورژن 2.62: کندی برنامه (Davoud: حذف ۳ تا ۵ ثانیه طول
+         میکشد). This check is two requests and ran before every
+         write; cache a healthy result 15s and share one in-flight
+         check. The 30s portal poll still forces sign-out. */
+      var now = Date.now();
+      if (accountCheckCache && accountCheckCache.until > now)
+        return Promise.resolve(accountCheckCache.value);
+      if (accountCheckPromise) return accountCheckPromise;
+      accountCheckPromise = api.me().then(function (u) {
+        if (!u || !u.id) { saveSession(null); return { deleted: true }; }
+        return api.myBlocked().then(function (blocked) {
+          return { signedIn: true, blocked: !!blocked };
+        });
+      }).catch(function (e) {
+        var text = String((e && (e.message || (e.data && (e.data.code || e.data.message)))) || "");
+        if ((e && (e.sessionExpired || e.status === 401 || e.status === 403 || e.status === 404)) ||
+            /user_not_found|user not found|invalid jwt|jwt expired/i.test(text)) {
+          saveSession(null);
+          return { deleted: true };
+        }
+        throw e;
+      }).then(function (r) {
+        accountCheckPromise = null;
+        if (r && r.signedIn && !r.blocked)
+          accountCheckCache = { until: Date.now() + 15000, value: r };
+        else accountCheckCache = null;
+        return r;
+      }, function (e) { accountCheckPromise = null; throw e; });
+      return accountCheckPromise;
+    },
+    /* ورژن 2.27: every person the signed-in user invited, across
+       all organizations and after an organization is deleted.
+       Durable invitee_links rows are the anchor, not memberships
+       in the currently selected organization. */
+    /* ورژن 2.41: members below the signed-in manager, with inviter.
+       Server RPC enforces manager=all, sales_manager=below him. */
+    orgMembersBelow: function (orgId) {
+      return req("POST", "/rest/v1/rpc/org_members_below", { p_org: orgId });
+    },
+    /* ورژن 2.41: ancestor/org-manager/program-manager actions on
+       descendants (Maryam invited by Elina). Server RPCs in
+       supabase/descendant-actions.sql enforce permission. */
+    /* ورژن 2.50: محدوده بخش چندانتخابی است؛ branchIds آرایه است
+       (null یعنی همه بخش‌ها) و set_member_branches آن را ذخیره
+       می‌کند. RPC قدیمی فقط برای نام/ایمیل/نقش صدا زده می‌شود. */
+    updateDescendantMember: function (membershipId, profile, role, branchIds, branchSet, permInvite, pay) {
+      var f = profile || {};
+      return req("POST", "/rest/v1/rpc/update_descendant_member", {
+        p_membership: membershipId,
+        p_first_name: String(f.first_name || "").trim(),
+        p_last_name: String(f.last_name || "").trim(),
+        p_email: String(f.email || "").trim().toLowerCase(),
+        p_role: role || "employee",
+        p_branch: branchIds && branchIds.length ? branchIds[0] : null,
+        p_branch_set: false
+      }).then(function (r) {
+        if (!branchSet) return r;
+        return req("POST", "/rest/v1/rpc/set_member_branches", {
+          p_membership: membershipId, p_link: null,
+          p_branches: branchIds && branchIds.length ? branchIds : null
+        }).then(function () { return r; });
+      }).then(function (r) {
+        return req("POST", "/rest/v1/rpc/set_member_can_invite", {
+          p_membership: membershipId, p_link: null,
+          p_can_invite: permInvite === "true" ? true :
+            permInvite === "false" ? false : null
+        }).then(function () { return r; });
+      }).then(function (r) {
+        /* ورژن 2.54: تنظیمات حقوق را پدر تنظیم می‌کند. */
+        if (!pay) return r;
+        return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
+          p_membership: membershipId, p_link: null, p_pay: pay
+        }).then(function () { return r; });
+      }).then(function (r) {
+        /* ورژن 2.54: تنظیمات حقوق را پدر تنظیم می‌کند. */
+        if (!pay) return r;
+        return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
+          p_membership: null, p_link: linkId, p_pay: pay
+        }).then(function () { return r; });
+      });
+    },
+    deleteDescendantUser: function (membershipId) {
+      return req("POST", "/rest/v1/rpc/delete_descendant_user",
+        { p_membership: membershipId });
+    },
+    setDescendantBlocked: function (membershipId, blocked) {
+      return req("POST", "/rest/v1/rpc/set_descendant_blocked",
+        { p_membership: membershipId, p_blocked: !!blocked });
+    },
+    descendantMemberOrgs: function (membershipId) {
+      return req("POST", "/rest/v1/rpc/descendant_member_orgs",
+        { p_membership: membershipId });
+    },
+    removeDescendantOrg: function (membershipId, targetMembershipId) {
+      return req("POST", "/rest/v1/rpc/remove_descendant_org",
+        { p_membership: membershipId,
+          p_target_membership: targetMembershipId });
+    },
+    myAllInvitees: function () {
+      return req("POST", "/rest/v1/rpc/my_all_invitees", {});
+    },
+    /* ورژن 2.36: child = parent email + organization + child
+       email. After delete + re-register with same email into the
+       same organization, previous invitees/pending invitations
+       of that organization re-link. Best-effort before SQL run. */
+    claimMyInviteeLinks: function () {
+      return req("POST", "/rest/v1/rpc/claim_my_invitee_links", {})
+        .catch(function () { return null; });
+    },
+    claimMyInvitee: function (email) {
+      return req("POST", "/rest/v1/rpc/claim_my_invitee",
+        { p_email: String(email || "").trim().toLowerCase() });
+    },
+    updateMyInviteeLink: function (linkId, profile, role, branchIds, branchSet, permInvite, pay) {
+      var f = profile || {};
+      return req("POST", "/rest/v1/rpc/update_my_invitee_link", {
+        p_link: linkId,
+        p_first_name: String(f.first_name || "").trim(),
+        p_last_name: String(f.last_name || "").trim(),
+        p_email: String(f.email || "").trim().toLowerCase(),
+        p_role: role || "employee",
+        p_branch: branchIds && branchIds.length ? branchIds[0] : null,
+        p_branch_set: false
+      }).then(function (r) {
+        if (!branchSet) return r;
+        return req("POST", "/rest/v1/rpc/set_member_branches", {
+          p_membership: null, p_link: linkId,
+          p_branches: branchIds && branchIds.length ? branchIds : null
+        }).then(function () { return r; });
+      }).then(function (r) {
+        return req("POST", "/rest/v1/rpc/set_member_can_invite", {
+          p_membership: null, p_link: linkId,
+          p_can_invite: permInvite === "true" ? true :
+            permInvite === "false" ? false : null
+        }).then(function () { return r; });
+      });
+    },
+    deleteMyInviteeLink: function (linkId) {
+      return req("POST", "/rest/v1/rpc/delete_my_invitee_link",
+        { p_link: linkId });
+    },
+    setInviteeLinkBlocked: function (linkId, blocked) {
+      return req("POST", "/rest/v1/rpc/set_invitee_link_blocked",
+        { p_link: linkId, p_blocked: !!blocked });
+    },
+    myInviteeLinkOrgs: function (linkId) {
+      return req("POST", "/rest/v1/rpc/my_invitee_link_orgs",
+        { p_link: linkId });
+    },
+    removeInviteeLinkOrg: function (linkId, targetMembershipId) {
+      return req("POST", "/rest/v1/rpc/remove_invitee_link_org",
+        { p_link: linkId, p_target_membership: targetMembershipId });
+    },
+    /* ورژن 2.75 fallback if my_all_invitees RPC fails: pending and
+       accepted invitations + memberships + my invitee links.
+       A pending invitation whose email already has an account is
+       waiting_acceptance, so registered people still show here;
+       the pending invitation itself stays in the pending list.
+       Accepted memberships show active. */
+    myInviteesFallback: function () {
+      var me = api.user() && api.user().id;
+      var myEmail = String((api.user() || {}).email || "").toLowerCase();
+      if (!me) return Promise.resolve([]);
+      var inv = req("GET", "/rest/v1/invitations?or=(invited_by.eq." + me +
+        ",invited_by_email.eq." + encodeURIComponent(myEmail) + ")" +
+        "&status=in.(pending,accepted)&select=*,organizations(name)&order=expires_at.desc")
+        .catch(function () { return []; });
+      var mem = req("GET", "/rest/v1/memberships?invited_by=eq." + me +
+        "&select=*,organizations(name),profiles(display_name,first_name,last_name,blocked,user_emails(email,is_primary)),membership_branches(branch_id)")
+        .catch(function () { return []; });
+      var links = req("GET", "/rest/v1/invitee_links?inviter_id=eq." + me +
+        "&select=*&order=updated_at.desc")
+        .catch(function () { return []; });
+      return Promise.all([inv, mem, links]).then(function (all) {
+        var byKey = {};
+        function rowFor(email, orgId, seed) {
+          var em = String(email || "").toLowerCase();
+          var key = em + "|" + (orgId || "");
+          if (!byKey[key]) {
+            var alt = Object.keys(byKey).find(function (k) {
+              var r = byKey[k];
+              return r.email === em &&
+                (!r.membership_org_id || !orgId);
+            });
+            if (alt) {
+              byKey[key] = byKey[alt];
+              if (orgId) byKey[key].membership_org_id = orgId;
+            }
+          }
+          return byKey[key] || (byKey[key] = Object.assign({
+            id: "", user_id: null, email: String(email || "").toLowerCase(),
+            first_name: "", last_name: "", display_name: "",
+            invitee_name: "", role: "employee", status: "pending",
+            blocked: false, org_names: "", last_org_name: "",
+            membership_id: null, membership_org_id: orgId || null,
+            branch_id: null, branch_ids: null, perms: null,
+            pay_settings: null, pending_count: 0, _orgs: {},
+            _hasAccount: false, _synthetic: true, _invitationId: null
+          }, seed || {}));
+        }
+        (all[2] || []).forEach(function (l) {
+          if (!l.email || String(l.email).toLowerCase() === myEmail) return;
+          if (l.status !== "pending" && l.status !== "accepted" && !l.invitee_id) return;
+          var r = rowFor(l.email, l.org_id, { id: l.id });
+          r.id = l.id; r._synthetic = false;
+          r.user_id = l.invitee_id || r.user_id;
+          r.invitee_name = l.invitee_name || r.invitee_name;
+          r.role = l.role || r.role;
+          if (l.status === "accepted") r.status = "accepted";
+          if (l.org_name) { r._orgs[l.org_name] = 1; r.last_org_name = l.org_name; }
+        });
+        (all[0] || []).forEach(function (i) {
+          var email = String(i.email || "").toLowerCase();
+          if (!email || email === myEmail) return;
+          var r = rowFor(email, i.org_id, { id: "invite:" + i.id });
+          if (!r.id) r.id = "invite:" + i.id;
+          r.invitee_name = i.invitee_name || r.invitee_name;
+          r.role = i.role || r.role;
+          r.branch_id = r.branch_id || i.branch_id || null;
+          r.branch_ids = r.branch_ids || i.branch_ids || null;
+          r.perms = r.perms || i.perms || null;
+          r.pay_settings = r.pay_settings || i.pay_settings || null;
+          if (i.status === "pending") { r.pending_count++; r._invitationId = i.id; }
+          if (i.status === "accepted") r.status = "accepted";
+          var org = i.organizations && i.organizations.name;
+          if (org) { r._orgs[org] = 1; r.last_org_name = org; }
+        });
+        (all[1] || []).forEach(function (m) {
+          var p = m.profiles || {};
+          var emails = p.user_emails || [];
+          var primary = emails.find(function (e) { return e.is_primary; }) || emails[0] || {};
+          var email = String(primary.email || "").toLowerCase();
+          var r = rowFor(email || ("user:" + m.user_id), m.org_id,
+            { id: "member:" + m.id });
+          if (!r.id) r.id = "member:" + m.id;
+          if (email) r.email = email;
+          r.user_id = m.user_id;
+          r.first_name = p.first_name || r.first_name;
+          r.last_name = p.last_name || r.last_name;
+          r.display_name = p.display_name || r.display_name;
+          r.role = m.role || r.role;
+          r.status = "accepted";
+          r.blocked = !!p.blocked || m.status === "blocked";
+          r.membership_id = r.membership_id || m.id;
+          if (m.pay_settings) r.pay_settings = m.pay_settings;
+          r.membership_org_id = r.membership_org_id || m.org_id;
+          var mbs = (m.membership_branches || []).map(function (x) { return x.branch_id; }).filter(Boolean);
+          if (mbs.length) { r.branch_id = mbs[0]; r.branch_ids = mbs; }
+          var org = m.organizations && m.organizations.name;
+          if (org) { r._orgs[org] = 1; r.last_org_name = org; }
+        });
+        var rows = Object.keys(byKey).map(function (k) { return byKey[k]; })
+          .filter(function (r, ix, a) { return a.indexOf(r) === ix; });
+        var checks = rows.filter(function (r) {
+          return r.pending_count > 0 && !r.membership_id && !r.user_id && r.email;
+        }).map(function (r) {
+          return api.emailHasAccount(r.email).then(function (v) {
+            r._hasAccount = v === true || (Array.isArray(v) && v[0] === true) || !!(v && (v.email_has_account || v.has_account || v.exists));
+            if (!r._hasAccount && r._invitationId)
+              return api.inviteLinkInfo(r._invitationId).then(function (rw) {
+                var r2 = Array.isArray(rw) ? rw[0] : rw;
+                r._hasAccount = !!(r2 && r2.has_account);
+              }).catch(function () {});
+          }).catch(function () {
+            if (!r._invitationId) return;
+            return api.inviteLinkInfo(r._invitationId).then(function (rw) {
+              var r2 = Array.isArray(rw) ? rw[0] : rw;
+              r._hasAccount = !!(r2 && r2.has_account);
+            }).catch(function () { r._hasAccount = false; });
+          });
+        });
+        return Promise.all(checks).then(function () {
+          return rows.map(function (r) {
+            if (r.pending_count > 0 && !r.membership_id &&
+                (r.user_id || r._hasAccount)) {
+              r.status = "waiting_acceptance";
+              if (!r.user_id) r.user_id = "registered:" + r.email;
+            }
+            r.org_names = Object.keys(r._orgs).join(", ");
+            r.invitation_id = r._invitationId || null;
+            delete r._orgs; delete r._hasAccount; delete r._invitationId;
+            return r;
+          });
+        });
+      });
+    },
+    ensureMyInviteeLink: function (invitationId) {
+      return req("POST", "/rest/v1/rpc/ensure_my_invitee_link",
+        { p_invitation: invitationId });
+    },
+    myInviteeOrgs: function (membershipId) {
+      return req("POST", "/rest/v1/rpc/my_invitee_orgs",
+        { p_membership: membershipId });
+    },
+    removeMyInviteeOrg: function (membershipId, targetMembershipId) {
+      return req("POST", "/rest/v1/rpc/remove_my_invitee_org",
+        { p_membership: membershipId, p_target_membership: targetMembershipId });
+    },
+    /* Block = status blocked + active false (RLS everywhere keys on active);
+       unblock reverses both. Only this organization's membership. */
+    setMemberBlocked: function (id, blocked) {
+      return req("PATCH", "/rest/v1/memberships?id=eq." + id,
+        { status: blocked ? "blocked" : "active", active: !blocked }, true,
+        { "Prefer": "return=representation" }); },
+    employees: function (orgId) {
+      return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
+    /* ورژن 2.45: per-person invite-permission exception travels on
+       the invitation (perms.can_invite) and lands on the membership
+       at accept; "" = organization settings default for the role. */
+    invite: function (orgId, email, role, branchIds, permInvite, opts) {
+      var ids = branchIds && branchIds.length ? branchIds : null;
+      var o = opts || {};
+      var row = { org_id: orgId, email: email, role: role || "employee",
+        branch_id: ids ? ids[0] : null, branch_ids: ids,
+        status: o.status || "pending",
+        invitee_name: String(o.name || "").trim(),
+        language: String(o.language || "").trim(),
+        invited_by: api.user() && api.user().id,
+        invited_by_email: String((api.user() || {}).email || "").toLowerCase() };
+      if (permInvite === "true" || permInvite === "false")
+        row.perms = { can_invite: permInvite === "true" };
+      return req("POST", "/rest/v1/invitations", row,
+        true, { "Prefer": "return=representation" })
+        .catch(function (e) {
+          /* A draft must never silently become a sent/pending
+             invitation before invitation-drafts.sql has run. */
+          if (row.status === "draft") throw e;
+          /* Before branch-scope.sql only the first بخش is kept. */
+          if (/branch_ids|perms|invited_by_email|invitee_name|language|column|schema cache/i.test(e.message || "")) {
+            delete row.branch_ids; delete row.perms; delete row.invited_by_email;
+            delete row.invitee_name; delete row.language;
+            return req("POST", "/rest/v1/invitations", row,
+              true, { "Prefer": "return=representation" });
+          }
+          throw e;
+        });
+    },
+    /* Manager report rows; RLS scope decides whose records come back. */
+    reportRecords: function (orgId, from, to, branchId, userId) {
+      var q = "/rest/v1/records?select=*&record_date=gte." + from + "&record_date=lte." + to + "&order=record_date";
+      q += orgId ? "&org_id=eq." + orgId : "&org_id=is.null";
+      if (branchId) q += "&branch_id=eq." + branchId;
+      if (userId) q += "&user_id=eq." + userId;
+      return req("GET", q);
+    },
+    insertRecord: function (rec) {
+      rec.user_id = api.user() && api.user().id;
+      return req("POST", "/rest/v1/records", rec, true,
+        { "Prefer": "return=representation" });
+    },
+    /* ورژن 2.35: برگرداندن پشتیبان — batch insert, stable client_id
+       duplicates ignored by the server. */
+    insertRecords: function (rows) {
+      var uid = api.user() && api.user().id;
+      rows.forEach(function (r) { r.user_id = uid; });
+      return req("POST", "/rest/v1/records?on_conflict=client_id", rows, true,
+        { "Prefer": "resolution=ignore-duplicates,return=representation" });
+    },
+    /* ورژن 2.53: پاکسازی کل دیتا لازم نیست (Davoud) — removed;
+       only my own photos can be cleared. */
+    myPhotoRecords: function (orgId) {
+      var u = api.user(); if (!u) return Promise.resolve([]);
+      var q = "/rest/v1/records?select=id,photo_path&user_id=eq." + u.id +
+        "&photo_path=not.is.null" +
+        (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
+      return req("GET", q);
+    },
+    clearMyPhotos: function (orgId) {
+      var u = api.user(); if (!u) return Promise.reject(new Error("Sign in first"));
+      var q = "/rest/v1/records?user_id=eq." + u.id +
+        "&photo_path=not.is.null" +
+        (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
+      return req("PATCH", q, { photo_path: null }, true,
+        { "Prefer": "return=representation" });
+    },
+    rates: function (orgId, userId) {
+      return req("GET", "/rest/v1/rates?org_id=eq." + orgId + "&user_id=eq." + userId + "&select=*&order=effective_from"); }
+  };
+  return api;
+})();
+if (typeof module !== "undefined") module.exports = WGSupa;

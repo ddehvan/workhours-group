@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.83 regression: Davoud pinned Berre and the pin showed in
+/* ورژن 2.84 regression: Davoud pinned Berre and the pin showed in
    Elina's account on the same device. Pins/recents/selected
    org/space/tab/language must be keyed by signed-in user id, and
    the old shared device keys must be removed, not migrated. */

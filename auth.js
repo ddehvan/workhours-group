@@ -468,18 +468,6 @@
     if (/failed to fetch|networkerror|load failed|network request failed/.test(hay)) return t("errNetwork");
     return t("errAuthGeneric");
   }
-  function diagnosticError(e, step) {
-    var d=(e&&e.data&&typeof e.data==="object")?e.data:{};
-    function part(v){ return v==null?"":(typeof v==="object"?JSON.stringify(v):String(v)); }
-    var lines=["تشخیص موقت خطا",
-      "مرحله: "+step,
-      "HTTP: "+part(e&&e.status),
-      "کد: "+part(d.code||d.error_code||(e&&e.code)),
-      "پیام: "+part(d.message||d.msg||d.error_description||d.error||(e&&e.message)||e),
-      "جزئیات: "+part(d.details||d.detail),
-      "راهنما: "+part(d.hint)];
-    return lines.filter(function(x){return !/:\s*$/.test(x);}).join("\n");
-  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {first:"",last:"",phone:"",gender:"",email:""};
@@ -1295,9 +1283,12 @@
     var reset='<section class="card dangerZone" id="dangerCard"><h2 id="dangerTitle">'+esc(ps("dangerZone"))+'</h2>'+
       '<div class="hint" id="dangerHint">'+esc(ps("dangerHint"))+'</div>'+
       '<button type="button" class="btn danger" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
-    if(!o) return reset;
+    var dev='<section class="card" id="developerCard"><h2>Developer · DEV 1.0</h2>'+
+      '<p class="small">'+(lang()==="fa"?"نسخه دولوپر جدا است و خطاها را به زبان برنامه‌نویسی نشان می‌دهد. نسخه عادی پیام ساده نشان می‌دهد.":"Separate developer build with programming-language errors. Normal Payroll keeps simple messages.")+'</p>'+
+      '<a class="bigBtn light" href="dev/">'+(lang()==="fa"?"باز کردن نسخه دولوپر":"Open developer build")+'</a></section>';
+    if(!o) return dev+reset;
     return tz+inviteRolesHtml(o)+customRolesHtml(o)+
-      '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+reset;
+      '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+dev+reset;
   }
   function inviteRolesHtml(o){
     /* ورژن 2.53: show the governing copy (مدیر مجموعه), not a
@@ -2305,7 +2296,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){msgSeq++;msg=t("errInvalidEmail");msgErr=true;render();return;}var pay;try{pay=readMemberPay();}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){msgSeq++;msg=t("branchPickOne");msgErr=true;render();return;}ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,permInviteValue((document.getElementById("memberEditPermInvite")||{}).checked,selectedOrg(),roleEl?roleEl.value:m.role),pay):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,permInviteValue((document.getElementById("memberEditPermInvite")||{}).checked,selectedOrg(),roleEl?roleEl.value:m.role),pay);}).then(function(){editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData();}).then(render).catch(function(e){msgSeq++;msg=/set_member_pay_settings|pay_settings/i.test(e.message||"")?ps("paySetup"):/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||!canInvite()||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.inviteLinkInfo(inv.id).then(function(rw){var r2=Array.isArray(rw)?rw[0]:rw;return !!(r2&&r2.has_account);}).catch(function(){return knownExistingEmail(inv.email);}).then(function(existing){return WGSupa.sendInvitationEmail(inv.id,inviteSubject(orgById(inv.org_id)||o,inv.language),inviteTextFor(o,inv,existing));}).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+friendly(e)+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;var acceptStep="accept_invitation RPC";WGSupa.acceptInvitation(invId).then(function(){acceptStep="loadSpaces after accept";clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"branches";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=diagnosticError(e,acceptStep);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"branches";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
     if((b=document.getElementById("branchLocate")))b.onclick=function(){if(!navigator.geolocation){msgSeq++;msg=t("locationFailed");msgErr=true;render();return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("branchLat").value=pos.coords.latitude.toFixed(6);document.getElementById("branchLng").value=pos.coords.longitude.toFixed(6);},function(){msgSeq++;msg=t("locationFailed");msgErr=true;render();});};

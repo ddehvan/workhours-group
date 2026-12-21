@@ -1,4 +1,4 @@
-/* ورژن 2.83: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند */
+/* ورژن 2.84: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
  sql=fs.readFileSync("supabase/invite-roles.sql","utf8"),
@@ -30,8 +30,8 @@ ok(fs.readFileSync("supabase/per-user-settings.sql","utf8").includes("orgs_owner
 ok(sql.includes("can_invite_role(m.org_id, m.role)"),"email check any inviter");
 ok(edge.includes("user_settings?org_id="),"edge reads manager personal copy");
 ok(edge.includes('m.role === "sales_manager"'),"edge default sales");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.83"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v122"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.84"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v123"),"cache");
 ok(auth.includes("function canSeeOrgMembers()"),"higher manager sees below");
 ok(auth.includes("orgMembersHtml()"),"members list");
 ok(auth.includes('t("invitedByLabel")'),"inviter shown");
@@ -44,7 +44,7 @@ ok(sql.includes("me.my_role = 'manager'"),"manager sees all");
 ok(sql.includes("inviter_email"),"inviter email");
 for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"])
   ok(new RegExp(lang+":\\{orgMembersTitle:").test(auth),"members i18n "+lang);
-/* ورژن 2.83 bug: unchecking مدیر فروش must apply immediately. */
+/* ورژن 2.84 bug: unchecking مدیر فروش must apply immediately. */
 const govern=fs.readFileSync("supabase/invite-roles-govern.sql","utf8");
 ok(govern.includes("set_effective_invite_roles"),"govern rpc");
 ok(govern.includes("m.role = 'manager' and m.active"),"manager copy governs");

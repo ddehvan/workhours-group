@@ -1481,6 +1481,64 @@ from public;
 grant execute on function
 public.role_perms_org(uuid, text)
 to authenticated;
+alter table public.memberships
+add column if not exists status text
+not null default 'active';
+with ranked as (
+select
+id,
+first_value(id) over (
+partition by org_id, user_id
+order by
+active desc,
+(status = 'active') desc,
+(role = 'manager') desc,
+id
+) as keeper_id,
+row_number() over (
+partition by org_id, user_id
+order by
+active desc,
+(status = 'active') desc,
+(role = 'manager') desc,
+id
+) as rn
+from public.memberships
+)
+insert into
+public.membership_branches (
+membership_id,
+branch_id
+)
+select r.keeper_id, mb.branch_id
+from ranked r
+join public.membership_branches mb
+on mb.membership_id = r.id
+where r.rn > 1
+on conflict do nothing;
+with ranked as (
+select
+id,
+row_number() over (
+partition by org_id, user_id
+order by
+active desc,
+(status = 'active') desc,
+(role = 'manager') desc,
+id
+) as rn
+from public.memberships
+)
+delete from public.memberships m
+using ranked r
+where m.id = r.id
+and r.rn > 1;
+create unique index if not exists
+memberships_org_user_uidx
+on public.memberships (
+org_id,
+user_id
+);
 create or replace function
 public.accept_invitation(
 p_invitation uuid
@@ -1632,6 +1690,17 @@ update public.organizations
 set manager_id = auth.uid()
 where id = inv.org_id;
 end if;
+select m.id into mid
+from public.memberships m
+where m.org_id = inv.org_id
+and m.user_id = auth.uid()
+order by
+m.active desc,
+(m.status = 'active') desc,
+(m.role = 'manager') desc,
+m.id
+limit 1;
+if mid is null then
 insert into public.memberships (
 org_id,
 user_id,
@@ -1684,33 +1753,63 @@ end,
 inv.perms,
 inv.pay_settings
 )
-on conflict (org_id, user_id)
-do update
-set role = excluded.role,
-scope = excluded.scope,
+returning id into mid;
+else
+update public.memberships
+set role = v_role,
+scope = case
+when v_role in (
+'manager',
+'sales_manager',
+'accountant'
+)
+or coalesce(
+(v_perms ->> 'view_members')::boolean,
+false
+)
+or coalesce(
+(v_perms ->> 'view_reports')::boolean,
+false
+)
+or coalesce(
+(
+v_perms ->> 'export_payroll'
+)::boolean,
+false
+)
+then 'all'
+when v_ids is not null then 'branch'
+else 'self'
+end,
 active = true,
 status = 'active',
 invited_by = coalesce(
-excluded.invited_by,
-public.memberships.invited_by
+v_inviter,
+invited_by
 ),
 invited_by_email = case
-when excluded.invited_by_email <> ''
-then excluded.invited_by_email
-else
-public.memberships.invited_by_email
+when v_parent <> ''
+then v_parent
+else invited_by_email
 end,
-supervisor_id =
-excluded.supervisor_id,
+supervisor_id = case
+when v_role = 'manager' then null
+else v_inviter
+end,
 perms = coalesce(
-excluded.perms,
-public.memberships.perms
+inv.perms,
+perms
 ),
 pay_settings = coalesce(
-excluded.pay_settings,
-public.memberships.pay_settings
+inv.pay_settings,
+pay_settings
 )
-returning id into mid;
+where id = mid;
+delete from public.memberships
+where org_id = inv.org_id
+and user_id = auth.uid()
+and id <> mid;
+end if;
 delete from public.membership_branches
 where membership_id = mid;
 if v_ids is not null then
