@@ -3,9 +3,9 @@
    (Supabase). */
 var WG_LANG_ORDER = ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"];
 var WG_HEADER = {
-  en:{title:"Work Hours Group",version:"Version 2.73"},
-  fa:{title:"ساعت کاری گروهی",version:"ورژن 2.73"},
-  tr:{title:"Grup Çalışma Saatleri",version:"Versiyon 2.73"}
+  en:{title:"Work Hours Group",version:"Version 2.74"},
+  fa:{title:"ساعت کاری گروهی",version:"ورژن 2.74"},
+  tr:{title:"Grup Çalışma Saatleri",version:"Versiyon 2.74"}
 };
 /* ورژن 2.49: language is per signed-in user on a shared device
    (same leak as the pinned organizations). Signed out, the device
@@ -33,21 +33,52 @@ function wgRenderHeader(){
   document.getElementById("langLabel").textContent =
     (typeof WGLangNames!=="undefined" && WGLangNames[wgLang] && WGLangNames[wgLang][wgLang]) || wgLang.toUpperCase();
 }
-document.getElementById("langBtn").onclick = function(){
-  var list = document.getElementById("langList");
-  list.hidden = !list.hidden;
-  list.innerHTML = WG_LANG_ORDER.map(function(code){
-    var name = (typeof WGLangNames!=="undefined" && WGLangNames[wgLang] && WGLangNames[wgLang][code]) || code.toUpperCase();
-    return '<button type="button" class="comboItem'+(code===wgLang?" sel":"")+'" data-lang="'+code+'"><span>'+
-      wgEsc(name)+'</span><span>'+(code===wgLang?"✓":"")+'</span></button>';
+function wgLangName(code){
+  return (typeof WGLangNames!=="undefined" && WGLangNames[wgLang] && WGLangNames[wgLang][code]) || code.toUpperCase();
+}
+function wgCloseLangSheet(){
+  document.getElementById("langList").hidden=true;
+  document.getElementById("langBtn").setAttribute("aria-expanded","false");
+  document.body.style.overflow="";
+}
+function wgRenderLangSheet(){
+  var q=document.getElementById("langSearch").value.trim().toLowerCase();
+  var shown=0;
+  document.getElementById("langSheetTitle").textContent="🌐 "+wgLangName(wgLang);
+  var ph={fa:"جستجو",tr:"Ara",fr:"Rechercher",az:"Axtar",es:"Buscar",ru:"Поиск",ar:"بحث",it:"Cerca",uk:"Пошук"};
+  document.getElementById("langSearch").placeholder=ph[wgLang]||"Search";
+  document.getElementById("langSearchClear").hidden=!q;
+  document.getElementById("langItems").innerHTML = WG_LANG_ORDER.map(function(code){
+    var name=wgLangName(code), meta=code.toUpperCase();
+    var on=!q || (name+" "+meta).toLowerCase().indexOf(q)>=0;
+    if(on)shown++;
+    return '<button type="button" class="choiceItem hybridChoiceItem'+(code===wgLang?" sel isSelected":"")+'" role="option" aria-selected="'+(code===wgLang)+'" data-lang="'+code+'"'+(on?"":" hidden")+'><span class="choiceItemText"><strong>'+
+      wgEsc(name)+'</strong><span>'+meta+'</span></span><span class="orgCheck" data-choice-check aria-hidden="true">'+(code===wgLang?"✓":"")+'</span></button>';
   }).join("");
-  list.querySelectorAll("button").forEach(function(b){ b.onclick = function(){
+  document.getElementById("langCount").textContent=shown+" / "+WG_LANG_ORDER.length;
+  document.querySelectorAll("#langItems button").forEach(function(b){ b.onclick = function(){
     wgLang = b.dataset.lang;
     try { localStorage.setItem(wgLangKey(), wgLang); } catch(e) {}
-    list.hidden = true;
+    wgCloseLangSheet();
     wgRenderHeader();
     document.dispatchEvent(new Event("wg-lang-change"));
   }; });
+}
+document.getElementById("langBtn").onclick = function(){
+  var list = document.getElementById("langList");
+  list.hidden = !list.hidden;
+  this.setAttribute("aria-expanded", list.hidden?"false":"true");
+  document.body.style.overflow=list.hidden?"":"hidden";
+  if(!list.hidden){ document.getElementById("langSearch").value=""; wgRenderLangSheet();
+    setTimeout(function(){document.getElementById("langSearch").focus();},30); }
+};
+document.getElementById("langSheetClose").onclick=wgCloseLangSheet;
+document.getElementById("langList").onclick=function(e){ if(e.target===this)wgCloseLangSheet(); };
+document.getElementById("langList").onkeydown=function(e){ if(e.key==="Escape")wgCloseLangSheet(); };
+document.getElementById("langSearch").addEventListener("input",wgRenderLangSheet);
+document.getElementById("langSearchClear").onclick=function(){
+  document.getElementById("langSearch").value=""; wgRenderLangSheet();
+  document.getElementById("langSearch").focus();
 };
 wgRenderHeader();
 

@@ -18,11 +18,21 @@
   <div class="titleRow">
     <div>
       <h1 id="appTitle">Work Hours Group</h1>
-      <div class="sub"><span id="versionLabel">Version 2.73</span></div>
+      <div class="sub"><span id="versionLabel">Version 2.74</span></div>
     </div>
     <div class="comboWrap">
-      <button id="langBtn" class="comboBtn" type="button">🌐 <span id="langLabel">English (EN)</span> ▾</button>
-      <div id="langList" class="comboList" hidden></div>
+      <button id="langBtn" class="comboBtn hybridHeaderBtn" type="button" data-hybrid-choice="1" aria-haspopup="dialog" aria-expanded="false">🌐 <span id="langLabel">English (EN)</span> ▾</button>
+      <div id="langList" class="choiceSheetBackdrop orgSheetBackdrop" data-hybrid-sheet="1" role="dialog" aria-modal="true" hidden>
+        <div class="choiceSheet orgSheet">
+          <div class="orgSheetHead"><strong id="langSheetTitle">🌐</strong>
+          <button class="orgSheetClose" id="langSheetClose" type="button" aria-label="Close">×</button></div>
+          <div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>
+          <input class="choiceSearch" id="langSearch" type="search" autocomplete="off">
+          <button class="orgSearchClear" id="langSearchClear" type="button" aria-label="Clear" hidden>×</button></div>
+          <p class="small orgCount" id="langCount"></p>
+          <div class="choiceSheetList orgSheetList" id="langItems" role="listbox"></div>
+        </div>
+      </div>
       <button id="headerUser" class="headerUser" type="button" hidden><span id="headerUserName"></span><span id="headerUserEmail" dir="ltr"></span></button>
     </div>
   </div>

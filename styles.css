@@ -6,13 +6,9 @@ h1{margin:0;font-size:24px;color:#0b5560}
 .titleRow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.titleRow>div:first-child{min-width:0}.comboWrap{flex:none}
 .row{display:flex;align-items:center;gap:10px;margin:8px 0}
 .row label{font-weight:700;min-width:92px}
-.bigSelect{flex:1;font-size:17px;padding:12px;border:2px solid #19a37a;border-radius:12px;background:#fff;color:#12312b}
 .comboWrap{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.comboBtn{font-size:16px;font-weight:700;padding:11px 14px;border:2px solid #0b5560;border-radius:999px;background:#fff;color:#0b5560;cursor:pointer;white-space:nowrap}
+.comboBtn{font-size:15px;font-weight:700;padding:8px 12px;border:2px solid #0b5560;border-radius:999px;background:#fff;color:#0b5560;cursor:pointer;white-space:nowrap}
 .langHelp{margin:2px 0 8px}
-.comboList{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;position:absolute;inset-inline-end:0;top:52px;background:#fff;border:2px solid #0b5560;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:230px;max-height:60vh;overflow:auto;z-index:20;padding:6px}
-.comboItem{display:flex;justify-content:space-between;width:100%;text-align:start;font-size:17px;padding:12px 14px;border:0;border-radius:10px;background:#fff;color:#12312b;cursor:pointer}
-.comboItem.sel{background:#0e7c86;color:#fff;font-weight:700}
 .pending{background:#ffe3e3;border:2px solid #d9534f;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:700}
 main{padding:14px 16px;max-width:760px;margin:0 auto}
 .card{background:#fff;border:2px solid #bfe6d8;border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px rgba(11,85,96,.07)}
@@ -47,7 +43,6 @@ th{color:#0b5560}
 
 .choiceWrap{position:relative;margin:4px 0 12px}
 .choiceBtn{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:18px;font-weight:800;padding:15px 16px;border:2px solid #0b5560;border-radius:14px;background:#fff;color:#0b5560;cursor:pointer;text-align:start}
-.choiceList{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;position:absolute;inset-inline:0;top:calc(100% + 6px);background:#fff;border:2px solid #0b5560;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:min(60dvh,calc(100dvh - 190px));overflow:auto;z-index:30;padding:6px}
 .choiceItem{display:flex;justify-content:space-between;width:100%;text-align:start;font-size:18px;padding:14px;border:0;border-radius:10px;background:#fff;color:#12312b;cursor:pointer}
 .choiceItem.sel{background:#0e7c86;color:#fff;font-weight:800}
 /* Organization menus: fixed bottom navigation, like the personal app. */
@@ -84,14 +79,14 @@ textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;b
 
 
 /* Compact organization picker: one current-space combo, searchable panel. */
-.orgPicker{position:relative;margin:2px 0 10px}
-.orgPickerBtn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:start;padding:15px 16px;border:2px solid #0b5560;border-radius:16px;background:linear-gradient(135deg,#ffffff,#d9f6e8);color:#0b5560;cursor:pointer;box-shadow:0 3px 10px rgba(11,85,96,.10)}
+.orgPicker{position:relative;margin:2px 0 8px}
+.orgPickerBtn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:start;padding:9px 14px;border:2px solid #0b5560;border-radius:16px;background:linear-gradient(135deg,#ffffff,#d9f6e8);color:#0b5560;cursor:pointer;box-shadow:0 3px 10px rgba(11,85,96,.10)}
 .orgPickerBtn:hover{border-color:#19a37a}
 .orgPickerBtn:focus-visible{outline:3px solid #19a37a;outline-offset:2px}
 .orgPickerText{display:flex;flex-direction:column;gap:2px;min-width:0}
-.orgPickerText strong{font-size:21px;line-height:1.2;overflow-wrap:anywhere}
-.orgPickerText span{font-size:14px;font-weight:700;color:#33665c}
-.orgPickerChevron{flex:0 0 auto;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:2px solid #19a37a;border-radius:999px;background:#fff;font-size:24px;font-weight:900}
+.orgPickerText strong{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.orgPickerText span{font-size:13px;font-weight:700;color:#33665c}
+.orgPickerChevron{flex:0 0 auto;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:2px solid #19a37a;border-radius:999px;background:#fff;font-size:21px;font-weight:900}
 /* ورژن 2.55: فضاهای من bottom sheet, smooth touch scroll, no stuck dropdown */
 .orgSheetBackdrop{position:fixed;inset:0;z-index:80;background:rgba(11,50,56,.45);display:flex;align-items:flex-end;justify-content:center;touch-action:none}
 .orgSheet{background:#fff;width:100%;max-width:640px;max-height:84dvh;border-radius:22px 22px 0 0;box-shadow:0 -12px 38px rgba(0,0,0,.25);padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;animation:orgSheetUp .22s ease-out}
@@ -113,7 +108,7 @@ textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;b
 .orgItem .pinBtn{flex:0 0 auto;align-self:center;min-width:48px;min-height:48px;border:2px solid #e6c65c;border-radius:12px;font-size:24px;line-height:1;color:#b77900;background:#fff8dc;cursor:pointer}
 .personalItem{margin-top:6px;border-color:#bfe6d8;background:#f7fcfa}
 .createOrgToggle{font-size:18px;padding:14px}
-@media(max-width:560px){.orgPickerText strong{font-size:19px}.orgSheet{max-height:88dvh}}
+@media(max-width:560px){.orgPickerText strong{font-size:18px}.orgSheet{max-height:88dvh}}
 
 .pinnedLabel{color:#8a5a00;background:#fff8dc;border:1.5px solid #e6c65c;border-radius:999px;padding:5px 12px;display:inline-block}
 
@@ -157,20 +152,20 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 .choiceSearch{position:sticky;top:0;z-index:2;width:100%;box-sizing:border-box;font-size:18px;padding:14px;border:2px solid #0b5560;border-radius:12px;background:#fff;color:#12312b;margin-bottom:6px}
 .choiceNoMatch{padding:10px}
 
-/* ورژن 2.73 trial hybrid selector: organizations + currency/time/language only */
-.hybridChoice{position:relative;margin:4px 0 12px}
-.hybridChoiceBtn{min-height:74px;width:100%}
-.hybridChoiceBtn .orgPickerText strong{font-size:20px}
+/* ورژن 2.74 hybrid selector everywhere, compact closed height */
+.hybridChoice{position:relative;margin:3px 0 9px}
+.hybridChoiceBtn{min-height:58px;width:100%}
+.hybridChoiceBtn .orgPickerText strong{font-size:18px;line-height:1.15}
 .choiceSheetBackdrop{z-index:90}
 .choiceSheet{max-height:84dvh}
 .choiceSheetList{min-height:0}
 .choiceSheet .orgSearchWrap input{margin:0}
 .choiceSheet .choiceSearch{position:static;margin:0;padding-inline-start:48px;padding-inline-end:58px}
-.hybridChoiceItem{min-height:58px;align-items:center;gap:10px;padding:10px 12px;margin:3px 0;border:2px solid transparent;border-radius:14px;background:#fff}
+.hybridChoiceItem{min-height:52px;align-items:center;gap:10px;padding:10px 12px;margin:3px 0;border:2px solid transparent;border-radius:14px;background:#fff}
 .hybridChoiceItem:hover{background:#f2fbf7}
 .hybridChoiceItem.sel,.hybridChoiceItem.isSelected{background:#d9f6e8;color:#12312b;border-color:#19a37a;font-weight:800}
 .choiceItemText{display:flex;flex-direction:column;gap:1px;min-width:0;text-align:start}
 .choiceItemText strong{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
 .choiceItemText span{font-size:13px;font-weight:700;color:#33665c;overflow-wrap:anywhere}
 .hybridChoiceItem .orgCheck{width:32px}
-@media(max-width:560px){.choiceSheet{max-height:88dvh}.hybridChoiceBtn{min-height:70px}.hybridChoiceBtn .orgPickerText strong{font-size:19px}}
+@media(max-width:560px){.choiceSheet{max-height:88dvh}.hybridChoiceBtn{min-height:56px}.hybridChoiceBtn .orgPickerText strong{font-size:17px}}

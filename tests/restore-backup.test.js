@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.73: پشتیبان‌گیری و برگرداندن پشتیبان عین برنامه‌ی قبلی.
+/* ورژن 2.74: پشتیبان‌گیری و برگرداندن پشتیبان عین برنامه‌ی قبلی.
    User herself restores her personal backup into personal/org space,
    preview+confirm+dedupe; backup creation same format/file name. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
@@ -50,12 +50,12 @@ const auth=read("auth.js"),index=read("index.html"),sw=read("sw.js"),css=read("s
 ['id="backupCard"','id="backupTitle"','id="backupHint"','class="btn" id="backupBtn"',
  'class="btn alt" id="importBtn"','id="emailBackupTick"','id="emailBackupBox"',
  'id="backupEmail"','class="btn alt" id="emailBackupBtn"','id="backupStatus"',
- 'id="importFile"','id="lastBackupLabel"','id="backupDest"','id="restoreConfirmBtn"']
+ 'id="importFile"','id="lastBackupLabel"','hybridChoiceHtml("backupDest"','id="restoreConfirmBtn"']
  .forEach(s=>ok(auth.includes(s),"form "+s));
 ok(css.includes(".btn.alt{background:#fff;color:#0b5560;border:2px solid #0e7c86}"),"btn style copied");
 ok(css.includes(".backupStatus.ok{display:block;background:#e6f7ec"),"status style copied");
 ok(client.includes("on_conflict=client_id")&&client.includes("resolution=ignore-duplicates"),"server dedupe");
 ok(auth.includes("WGRestore.dedupeKey"),"client dedupe");
-ok(index.includes("restore-backup.js")&&index.includes("Version 2.73"),"index 2.68");
-ok(sw.includes("workhours-group-v112")&&sw.includes("restore-backup.js"),"cache v107");
+ok(index.includes("restore-backup.js")&&index.includes("Version 2.74"),"index 2.68");
+ok(sw.includes("workhours-group-v113")&&sw.includes("restore-backup.js"),"cache v107");
 console.log("restore-backup.test.js: "+n+" passed");

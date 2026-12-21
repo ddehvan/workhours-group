@@ -866,7 +866,7 @@
   function canCreateStorage(){ return canManageBranches(); }
   function canWriteBranchRow(b){ return canManageBranches(); }
   function branchKindLabel(b){ if(!b) return ""; if(b.kind==="branch") return t("branch"); if(b.kind==="storage") return t("storage"); return b.kind||""; }
-  /* ورژن 2.73: همه ارزهای رایج و همه منطقه‌های زمانی IANA
+  /* ورژن 2.74: همه ارزهای رایج و همه منطقه‌های زمانی IANA
      با جستجو (Davoud Dec 21). Intl gives the complete lists;
      fallbacks keep older browsers working. Existing saved
      values are always kept in the list. */
@@ -900,43 +900,35 @@
     return zones.map(function(z){var parts=z.split("/");return {value:z,label:z.replace(/_/g," "),primary:(parts[parts.length-1]||z).replace(/_/g," "),meta:z.replace(/_/g," ")};});
   }
   var ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"];
-  function choiceHtml(id, options, selected, fieldAttrs){
-    var cur=options.find(function(o){return o.value===selected;})||options[0];
-    var searchable=options.length>20;
-    return '<div class="choiceWrap"><input type="hidden" id="'+id+'" '+(fieldAttrs||('name="'+esc(id)+'" autocomplete="off"'))+' value="'+esc(cur.value)+'">'+
-      '<button class="choiceBtn" type="button" data-choice-btn="'+id+'" aria-haspopup="listbox" aria-expanded="false"><span data-choice-label="'+id+'">'+esc(cur.label)+'</span><span aria-hidden="true">▾</span></button>'+
-      '<div class="choiceList" data-choice-list="'+id+'" role="listbox" hidden>'+
-      (searchable?'<input class="choiceSearch" type="search" autocomplete="off" data-choice-search="'+id+'" placeholder="'+esc(t("searchChoice"))+'" aria-label="'+esc(t("searchChoice"))+'"><p class="small choiceNoMatch" data-choice-nomatch="'+id+'" hidden>'+esc(t("noChoiceMatch"))+'</p>':"")+
-      options.map(function(o){
-        return '<button class="choiceItem'+(o.value===cur.value?' sel':'')+'" type="button" role="option" aria-selected="'+(o.value===cur.value)+'" data-choice-id="'+id+'" data-choice-value="'+esc(o.value)+'" data-choice-text="'+esc(o.label)+'"><span>'+esc(o.label)+'</span><span>'+(o.value===cur.value?'✓':'')+'</span></button>';
-      }).join("")+'</div></div>';
+  function choiceHtml(id, options, selected, fieldAttrs, title){
+    return hybridChoiceHtml(id, options, selected, title || id, fieldAttrs);
   }
-  /* ورژن 2.73 trial: hybrid selector, only organizations +
-     currency/timezone/language for now (Davoud Dec 21). Beautiful
-     organization-combo closed field; bottom sheet with search,
-     clear, count, compact rows and selected check. Other combos
-     stay unchanged until he approves the trial. */
-  function hybridChoiceHtml(id, options, selected, title){
+  /* ورژن 2.74: Davoud approved the hybrid selector («همه را تغییر
+     بده عالی شد») — every combo uses it now: beautiful compact
+     closed field, bottom sheet, search where useful, clear, count
+     and selected check. Closed height reduced at his request. */
+  function hybridChoiceHtml(id, options, selected, title, fieldAttrs){
     var cur=options.find(function(o){return o.value===selected;})||options[0];
+    var searchable=options.length>6;
     var count=t("memberCount").replace("{shown}",options.length).replace("{total}",options.length);
-    return '<div class="choiceWrap hybridChoice"><input type="hidden" id="'+id+'" name="'+esc(id)+'" autocomplete="off" value="'+esc(cur.value)+'">'+
+    return             '<div class="choiceWrap hybridChoice"><input type="hidden" id="'+id+'" '+(fieldAttrs||('name="'+esc(id)+'" autocomplete="off"'))+' value="'+esc(cur.value)+'">'+
       '<button class="choiceBtn hybridChoiceBtn orgPickerBtn" type="button" data-choice-btn="'+id+'" data-hybrid-choice="1" aria-haspopup="dialog" aria-expanded="false" aria-label="'+esc(title)+'">'+
       '<span class="orgPickerText"><strong data-choice-primary="'+id+'">'+esc(cur.primary||cur.label)+'</strong>'+
-      '<span data-choice-meta="'+id+'">'+esc(cur.meta||cur.value)+'</span></span>'+
+                  (cur.meta?'<span data-choice-meta="'+id+'">'+esc(cur.meta)+'</span>':'<span data-choice-meta="'+id+'" hidden></span>')+'</span>'+
       '<span class="orgPickerChevron" aria-hidden="true">▾</span></button>'+
       '<div class="choiceSheetBackdrop orgSheetBackdrop" data-choice-list="'+id+'" data-hybrid-sheet="1" role="dialog" aria-modal="true" aria-label="'+esc(title)+'" hidden>'+
       '<div class="choiceSheet orgSheet">'+
       '<div class="orgSheetHead"><strong>'+esc(title)+'</strong>'+
       '<button class="orgSheetClose" type="button" data-choice-close="'+id+'" aria-label="'+esc(t("closeSheet"))+'" title="'+esc(t("closeSheet"))+'">×</button></div>'+
-      '<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>'+
+      (searchable?'<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>'+
       '<input class="choiceSearch" type="search" autocomplete="off" data-choice-search="'+id+'" placeholder="'+esc(t("searchChoice"))+'" aria-label="'+esc(t("searchChoice"))+'">'+
       '<button class="orgSearchClear" type="button" data-choice-clear="'+id+'" aria-label="'+esc(t("clearSearch"))+'" title="'+esc(t("clearSearch"))+'" hidden>×</button></div>'+
-      '<p class="small orgCount" data-choice-count="'+id+'" data-choice-total="'+options.length+'">'+esc(count)+'</p>'+
+      '<p class="small orgCount" data-choice-count="'+id+'" data-choice-total="'+options.length+'">'+esc(count)+'</p>':'')+
       '<div class="choiceSheetList orgSheetList" role="listbox" aria-label="'+esc(title)+'">'+
       options.map(function(o){
         var sel=o.value===cur.value;
-        return '<button class="choiceItem hybridChoiceItem'+(sel?' sel isSelected':'')+'" type="button" role="option" aria-selected="'+sel+'" data-choice-id="'+id+'" data-choice-value="'+esc(o.value)+'" data-choice-text="'+esc(o.label)+'" data-choice-primary-text="'+esc(o.primary||o.label)+'" data-choice-meta-text="'+esc(o.meta||o.value)+'">'+
-          '<span class="choiceItemText"><strong>'+esc(o.primary||o.label)+'</strong><span>'+esc(o.meta||o.value)+'</span></span>'+
+        return '<button class="choiceItem hybridChoiceItem'+(sel?' sel isSelected':'')+'" type="button" role="option" aria-selected="'+sel+'" data-choice-id="'+id+'" data-choice-value="'+esc(o.value)+'" data-choice-text="'+esc(o.label)+'" data-choice-primary-text="'+esc(o.primary||o.label)+'" data-choice-meta-text="'+esc(o.meta||'')+'">'+
+                    '<span class="choiceItemText"><strong>'+esc(o.primary||o.label)+'</strong>'+(o.meta?'<span>'+esc(o.meta)+'</span>':'')+'</span>'+
           '<span class="orgCheck" data-choice-check aria-hidden="true">'+(sel?'✓':'')+'</span></button>';
       }).join("")+
       '<p class="small choiceNoMatch" data-choice-nomatch="'+id+'" hidden>'+esc(t("noChoiceMatch"))+'</p>'+
@@ -945,7 +937,7 @@
   function roleChoice(sel,org){ var o=org||activeOrg();
     var roles=inviteTargetRoles(o);
     var cur=roles.indexOf(sel)>=0?sel:"employee";
-    return choiceHtml("inviteRole", roles.map(function(r){return {value:r,label:roleLabelFor(o,r)};}), cur); }
+    return choiceHtml("inviteRole", roles.map(function(r){return {value:r,label:roleLabelFor(o,r)};}), cur, null, t("inviteRole")); }
   /* ورژن 2.33: بخش‌ها در فرم دعوت قابل انتخاب‌اند (Davoud Dec 20:
      «بنظرم بخش ها برای دعوت قابل انتخاب شدن باشند»): همه بخش‌ها یا
      یک بخش مشخص با نام و نوع (مغازه/انبار/نوع دلخواه). */
@@ -1053,7 +1045,7 @@
     return choiceHtml(id, [{value:"",label:t("selectGender")},
       {value:"female",label:t("genderFemale")},
       {value:"male",label:t("genderMale")},
-      {value:"prefer_not_to_say",label:t("genderSkip")}], selected||"", 'name="sex" autocomplete="sex"');
+      {value:"prefer_not_to_say",label:t("genderSkip")}], selected||"", 'name="sex" autocomplete="sex"', t("gender"));
   }
   /* ورژن 2.22: Davoud Dec 20 — «ولی برای ثبت نام پسورد و ایمیل کافی
      است»: invite registration is ONLY locked email + password.
@@ -1424,14 +1416,11 @@
     return '<div class="card" id="backupCard">'+
       '<h2 id="backupTitle">'+t("backupTitle")+'</h2>'+
       '<div class="hint" id="backupHint">'+esc(t("backupHint"))+'</div>'+
-      '<label class="f" for="backupDest">'+t("backupDest")+'</label>'+
-      '<select id="backupDest">'+opts.map(function(o){
-        return '<option value="'+esc(o.value)+'"'+(o.value===backupState.dest?" selected":"")+'>'+esc(o.label)+'</option>';}).join("")+'</select>'+
+      '<label class="f">'+t("backupDest")+'</label>'+
+      hybridChoiceHtml("backupDest",opts,backupState.dest,t("backupDest"))+
       (backupState.dest!=="personal"&&branches.length?
-        '<label class="f" for="backupBranch">'+t("backupBranch")+'</label>'+
-        '<select id="backupBranch"><option value="">'+t("allBranchesRestore")+'</option>'+
-        branches.map(function(b){return '<option value="'+esc(b.id)+'"'+
-          (b.id===backupState.branch?" selected":"")+'>'+esc(branchLabel(b))+'</option>';}).join("")+'</select>':"")+
+        '<label class="f">'+t("backupBranch")+'</label>'+
+        hybridChoiceHtml("backupBranch",[{value:"",label:t("allBranchesRestore")}].concat(branches.map(function(b){return {value:b.id,label:b.name,meta:branchKindLabel(b)};})),backupState.branch,t("backupBranch")):"")+
       '<button type="button" class="btn" id="backupBtn"'+((backupState.busy||!backupState.dest)?" disabled":"")+'>'+t("backupBtn")+'</button>'+
       '<button type="button" class="btn alt" id="importBtn"'+((backupState.busy||!backupState.dest)?" disabled":"")+'>'+t("importBtn")+'</button>'+
       '<label class="checkRow"><input type="checkbox" id="emailBackupTick"'+
@@ -1664,7 +1653,7 @@
       '<label class="f" for="memberEditEmail">'+t("memberEmail")+'</label>'+
       '<input id="memberEditEmail" name="member-email" type="email" inputmode="email" autocomplete="off" dir="ltr" required value="'+esc(memberEmail(m))+'">'+
       '<label class="f">'+t("inviteRole")+'</label>'+
-      choiceHtml("memberEditRole",(function(){var mo=memberOrg(m);var rs=allRolesOf(mo);if(m.role&&rs.indexOf(m.role)<0)rs.push(m.role);return rs.map(function(r){return {value:r,label:roleLabelFor(mo,r)};});})(),m.role)+
+      choiceHtml("memberEditRole",(function(){var mo=memberOrg(m);var rs=allRolesOf(mo);if(m.role&&rs.indexOf(m.role)<0)rs.push(m.role);return rs.map(function(r){return {value:r,label:roleLabelFor(mo,r)};});})(),m.role,null,t("inviteRole"))+
       (showBranch?'<label class="f">'+t("inviteBranch")+'</label>'+
       branchChecklistHtml("memberEditBranch",branchIds):'')+
       permInviteHtml("memberEditPermInvite",memberPermChecked(m),m.role)+memberPayHtml(m)+
@@ -1681,8 +1670,8 @@
     var roles=allRolesOf(selectedOrg()).filter(function(r){return normRows.some(function(x){return x.role===r;});});normRows.forEach(function(x){if(x.role&&roles.indexOf(x.role)<0)roles.push(x.role);});
     var invs=WGMemberSearch.inviters(normRows);
     function sel(id,label,opts,val){
-      return '<label class="f" for="'+id+'">'+label+'</label><select id="'+id+'" data-member-filter="'+key+':'+id.split("-")[1]+'">'+
-        opts.map(function(o){return '<option value="'+esc(o.value)+'"'+(o.value===val?" selected":"")+'>'+esc(o.label)+'</option>';}).join("")+'</select>';
+      return '<label class="f">'+label+'</label>'+
+        hybridChoiceHtml(id,opts,val,label,'name="'+esc(id)+'" autocomplete="off" data-member-filter="'+key+':'+id.split("-")[1]+'"');
     }
     return '<div class="memberFilters">'+
       '<input type="search" id="mf-'+key+'-q" data-member-filter="'+key+':q" autocomplete="off" placeholder="'+esc(t("memberSearch"))+'" aria-label="'+esc(t("memberSearch"))+'" value="'+esc(f.q)+'">'+
@@ -1834,7 +1823,7 @@
       '<input type="text" id="anchorInput" inputmode="numeric" placeholder="YYYY-MM-DD" dir="ltr" autocomplete="off" value="'+esc(v.anchor)+'"'+ro+'>'+
       (payReadOnly()?'<p class="small">'+esc(ps("payByParent"))+'</p>':"")+
       '<label class="f">'+esc(ps("weekStart"))+'</label>'+
-      choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart))+
+      choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart),null,ps("weekStart"))+
       check("photoOnPunchInput","photoOnPunch",v.photoOnPunch)+
       check("locationOnPunchInput","locationOnPunch",v.locationOnPunch)+
       check("savePhotoToGalleryInput","savePhotoToGallery",v.savePhotoToGallery)+
@@ -1921,7 +1910,7 @@
     var kindSel=(e.kind==="branch"||e.kind==="storage")?e.kind:(e.kind?"custom":"branch");
     var form=(canManageBranches()&&(!editingBranch||canWriteBranchRow(editingBranch)))?'<h2 style="margin-top:16px">'+(editingBranch?t("editBranch"):t("addBranch"))+'</h2><p class="small">'+t("branchOwnerOnly")+'</p>'+
       '<label class="f">'+t("branchName")+'</label><input id="branchName" name="branch-name" autocomplete="off" value="'+esc(e.name||"")+'">'+
-      '<label class="f">'+t("branchType")+'</label>'+choiceHtml("branchKind",kindOptions,kindSel)+
+      '<label class="f">'+t("branchType")+'</label>'+choiceHtml("branchKind",kindOptions,kindSel,null,t("branchType"))+
       '<div id="branchCustomWrap"'+(kindSel==="custom"?'':' hidden')+'><label class="f" for="branchCustomKind">'+t("customType")+'</label><input id="branchCustomKind" name="branch-type" autocomplete="off" maxlength="60" value="'+esc(kindSel==="custom"?e.kind:"")+'"></div>'+
       '<label class="f">'+t("address")+'</label><input id="branchAddress" name="branch-address" autocomplete="off" value="'+esc(e.address||"")+'">'+
       '<label class="f">'+t("latitude")+'</label><input id="branchLat" name="latitude" autocomplete="off" inputmode="decimal" value="'+esc(e.lat==null?"":e.lat)+'">'+
@@ -1950,7 +1939,7 @@
     var inviteForm=inviteManage?'<section class="card" id="inviteFormSection"><h2>'+t("invites")+' · '+esc(o.name)+'</h2>'+((spaces&&spaces.owner)?'<p class="small">'+t("transferNote")+'</p>':'')+(d.draftId?'<p class="small"><strong>'+t("draftInvites")+'</strong> · '+t("draftInviteNote")+'</p>':'')+
       '<label class="f" for="inviteName">'+t("inviteName")+'</label><input id="inviteName" name="invite-name" autocomplete="off" value="'+esc(d.name)+'">'+
       '<label class="f" for="inviteEmail">'+t("inviteEmail")+'</label><input id="inviteEmail" name="invite-email" type="email" inputmode="email" autocomplete="off" value="'+esc(d.email)+'">'+
-      (d.draftId?'<label class="f">'+t("orgName")+'</label>'+choiceHtml("inviteOrg",dedupeOrgs(spaces.orgs||[]).map(function(x){return {value:x.id,label:x.name};}),d.orgChoiceId||o.id):'')+
+      (d.draftId?'<label class="f">'+t("orgName")+'</label>'+choiceHtml("inviteOrg",dedupeOrgs(spaces.orgs||[]).map(function(x){return {value:x.id,label:x.name,meta:x.currency||""};}),d.orgChoiceId||o.id,null,t("orgName")):'')+
       '<label class="f">'+t("inviteRole")+'</label>'+roleChoice(d.role,orgById(d.orgChoiceId)||o)+
       (isProgramManager()?'':'<label class="f">'+t("inviteBranch")+'</label>'+branchChoice())+
       permInviteHtml("invitePermInvite",invitePermChecked(o,d),d.role)+
@@ -2206,13 +2195,13 @@
       var apply=function(){
         memberFilters[parts[0]][parts[1]]=el.value;
         memberFilters[parts[0]].shown=WGMemberSearch.PAGE;
-        var id=el.id, pos=el.selectionStart;
+        var id=el.id, pos=el.selectionStart||0;
         render();
         var again=document.getElementById(id);
-        if(again){ again.focus();
+        if(again&&again.type==="search"){ again.focus();
           try{ again.setSelectionRange(pos,pos); }catch(e){} }
       };
-      el.addEventListener(el.tagName==="SELECT"?"change":"input",apply);
+      el.addEventListener(el.type==="search"?"input":"change",apply);
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-member-more]"),function(btn){
       btn.onclick=function(){
@@ -2274,10 +2263,10 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-choice-id]"),function(item){item.onclick=function(){
       var id=item.getAttribute("data-choice-id"), input=document.getElementById(id);
-      if(input)input.value=item.getAttribute("data-choice-value");
+      if(input){input.value=item.getAttribute("data-choice-value");input.dispatchEvent(new Event("change",{bubbles:true}));}
       var label=document.querySelector('[data-choice-label="'+id+'"]'); if(label)label.textContent=item.getAttribute("data-choice-text");
       var primary=document.querySelector('[data-choice-primary="'+id+'"]'); if(primary)primary.textContent=item.getAttribute("data-choice-primary-text")||item.getAttribute("data-choice-text");
-      var meta=document.querySelector('[data-choice-meta="'+id+'"]'); if(meta)meta.textContent=item.getAttribute("data-choice-meta-text")||item.getAttribute("data-choice-value");
+      var meta=document.querySelector('[data-choice-meta="'+id+'"]'); if(meta){meta.textContent=item.getAttribute("data-choice-meta-text")||"";meta.hidden=!meta.textContent;}
       var list=document.querySelector('[data-choice-list="'+id+'"]');
       if(list){Array.prototype.forEach.call(list.querySelectorAll(".choiceItem"),function(x){var on=x===item;x.classList.toggle("sel",on);x.classList.toggle("isSelected",on);x.setAttribute("aria-selected",on?"true":"false");var check=x.querySelector("[data-choice-check]")||x.lastElementChild;if(check)check.textContent=on?"✓":"";});}
       closeChoiceSheet(id);

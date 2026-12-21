@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.73: live phone formatting (Davoud Dec 20 11:43 screenshots:
+/* ورژن 2.74: live phone formatting (Davoud Dec 20 11:43 screenshots:
    typed plain digits, keyboard suggested +1 xxx-xxx-xxxx,
    «چرا فرمت شماره تلفن نمی آید؟»). */
 const assert = require("assert");
@@ -75,8 +75,8 @@ assert.ok(auth.includes('el.addEventListener("change", fmt)'), "autofill change 
 assert.ok(auth.includes("phone:WGProfile.formatPhone"), "stored formatted"); n++;
 assert.ok(auth.includes("WGProfile.formatPhone(f.phone"), "existing value shown formatted"); n++;
 const index = fs.readFileSync(__dirname + "/../index.html", "utf8");
-assert.ok(index.includes("Version 2.73"), "version 2.68"); n++;
+assert.ok(index.includes("Version 2.74"), "version 2.68"); n++;
 const sw = fs.readFileSync(__dirname + "/../sw.js", "utf8");
-assert.ok(sw.includes("workhours-group-v112"), "cache v107"); n++;
+assert.ok(sw.includes("workhours-group-v113"), "cache v107"); n++;
 
 console.log("phone-format.test.js: " + n + " checks passed");
