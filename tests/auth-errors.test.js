@@ -6,7 +6,7 @@ const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
 const client=fs.readFileSync(path.join(root,"supabase-client.js"),"utf8");
 const index=fs.readFileSync(path.join(root,"index.html"),"utf8");
 let n=0; const ok=(c,m)=>{assert.ok(c,m);n++;};
-ok(index.includes("Version 2.38"),"version 2.38");
+ok(index.includes("Version 2.39"),"version 2.39");
 const langs=["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"];
 const block=auth.slice(auth.indexOf("var AUTH_ERR_STR"),auth.indexOf("function lang()"));
 for(const l of langs){ ok(new RegExp("\\b"+l+":\\{errEmailNotConfirmed:").test(block),"AUTH_ERR_STR "+l); }
@@ -18,8 +18,8 @@ ok(auth.includes("/email_not_confirmed|email not confirmed"),"maps Email not con
 ok(auth.includes("invalid_credentials"),"maps invalid credentials");
 ok(auth.includes("user_already_exists"),"maps user exists");
 ok(auth.includes("errRateLimit"),"maps rate limit");
-ok(auth.includes("var canEmail=manage;"),"email button owner or org manager (2.19)");
+ok(auth.includes("var canEmail=inviteManage;"),"email button owner or org manager (2.19)");
 ok(auth.includes("return WGSupa.sendInvitationEmail(row.id"),"auto email on creation (2.19)");
-ok(auth.includes("!canManageOrg()||(inviteEmailState"),"handler owner-or-manager guard");
+ok(auth.includes("!canInvite()||(inviteEmailState"),"handler owner-or-manager guard");
 ok(fs.readFileSync(path.join(root,"supabase/functions/send-invite-email/index.ts"),"utf8").includes("if (!isOwner && !isManager)"),"server owner-or-manager");
 console.log("auth-errors tests passed:",n);

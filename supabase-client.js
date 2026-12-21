@@ -159,7 +159,7 @@ var WGSupa = (function () {
     inviteLinkInfo: function (id) {
       return req("POST", "/rest/v1/rpc/invite_link_info", { p_invitation: id }, false);
     },
-    /* ورژن 2.38: does this email already have an account? (email tick
+    /* ورژن 2.39: does this email already have an account? (email tick
        in the invitation form; manager/owner only on the server). */
     emailHasAccount: function (email) {
       return req("POST", "/rest/v1/rpc/email_has_account", { p_email: email });
@@ -283,7 +283,7 @@ var WGSupa = (function () {
        a safety net, preferring my own membership. */
     myOrganizations: function () {
       var u = api.user(); if (!u) return Promise.resolve([]);
-      return req("GET", "/rest/v1/memberships?select=*,organizations(*)&active=eq.true&user_id=eq." + u.id)
+      return req("GET", "/rest/v1/memberships?select=*,organizations(*),membership_branches(branch_id)&active=eq.true&user_id=eq." + u.id)
         .then(function (ms) {
           var byOrg = {}, order = [];
           (ms || []).forEach(function (m) {

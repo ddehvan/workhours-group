@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.38: بخش‌ها در فرم دعوت قابل انتخاب‌اند (Davoud Dec 20:
+/* ورژن 2.39: بخش‌ها در فرم دعوت قابل انتخاب‌اند (Davoud Dec 20:
    «بنظرم بخش ها برای دعوت قابل انتخاب شدن باشند»). */
 const fs = require("fs");
 const path = require("path");
@@ -17,7 +17,7 @@ ok(auth.includes('label:t("allBranches")'), "all-departments option");
 ok(auth.includes("label:branchLabel(b)"), "each بخش by name and type");
 ok(auth.includes('choiceHtml("inviteBranch", branchOptions()'), "invite form selector");
 ok(auth.includes('choiceHtml("memberEditBranch",branchOptions()'), "invitee edit selector same options");
-ok(auth.includes('inviteDraft.branch=""'), "stale بخش selection cleared");
+ok(auth.includes('inviteDraft.branch=opts.length?opts[0].value:""'), "stale بخش selection cleared");
 ok(auth.includes('t("noBranches")'), "empty بخش list explained");
 ok(auth.includes("branchLabel(branchRows.find"), "invite text/pending use label");
 ok(auth.includes('i.branch_id?branchLabel'), "pending list shows selected بخش");
@@ -26,6 +26,6 @@ ok(auth.includes("WGSupa.invite(o.id,email,role,branch)"), "branch passed to inv
 ok(client.includes("branch_id: branchId || null"), "branch_id saved on invitation");
 ok((auth.match(/allBranches:"/g) || []).length === 14, "all-departments in 14 languages");
 ok((auth.match(/inviteBranch:"/g) || []).length === 14, "scope label in 14 languages");
-ok(read("index.html").includes("Version 2.38"), "version 2.38");
-ok(read("sw.js").includes("workhours-group-v77"), "cache v72");
+ok(read("index.html").includes("Version 2.39"), "version 2.39");
+ok(read("sw.js").includes("workhours-group-v78"), "cache v72");
 console.log("invite-branch-choice.test.js: " + n + " checks passed");

@@ -47,7 +47,7 @@ th{color:#0b5560}
 
 .choiceWrap{position:relative;margin:4px 0 12px}
 .choiceBtn{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:18px;font-weight:800;padding:15px 16px;border:2px solid #0b5560;border-radius:14px;background:#fff;color:#0b5560;cursor:pointer;text-align:start}
-.choiceList{position:absolute;inset-inline:0;top:calc(100% + 6px);background:#fff;border:2px solid #0b5560;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:60vh;overflow:auto;z-index:30;padding:6px}
+.choiceList{position:absolute;inset-inline:0;top:calc(100% + 6px);background:#fff;border:2px solid #0b5560;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:min(60dvh,calc(100dvh - 190px));overflow:auto;z-index:30;padding:6px}
 .choiceItem{display:flex;justify-content:space-between;width:100%;text-align:start;font-size:18px;padding:14px;border:0;border-radius:10px;background:#fff;color:#12312b;cursor:pointer}
 .choiceItem.sel{background:#0e7c86;color:#fff;font-weight:800}
 /* Organization menus: fixed bottom navigation, like the personal app. */
@@ -92,8 +92,8 @@ textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;b
 .orgPickerText strong{font-size:21px;line-height:1.2;overflow-wrap:anywhere}
 .orgPickerText span{font-size:14px;font-weight:700;color:#33665c}
 .orgPickerChevron{flex:0 0 auto;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:2px solid #19a37a;border-radius:999px;background:#fff;font-size:24px;font-weight:900}
-.orgPickerPanel{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:40;background:#fff;border:2px solid #0b5560;border-radius:18px;box-shadow:0 16px 38px rgba(0,0,0,.20);padding:12px}
-.orgItems{max-height:46vh;overflow:auto;padding-inline-end:2px}
+.orgPickerPanel{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:40;background:#fff;border:2px solid #0b5560;border-radius:18px;box-shadow:0 16px 38px rgba(0,0,0,.20);padding:12px;max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain}
+.orgItems{max-height:46dvh;overflow:auto;padding-inline-end:2px}
 .orgGroupLabel{margin:12px 4px 4px;font-size:14px;font-weight:900;color:#33665c}
 .orgItem{display:flex;align-items:stretch;gap:6px;margin:4px 0;border:2px solid transparent;border-radius:14px;background:#fff}
 .orgItem:hover{background:#f2fbf7}
@@ -106,7 +106,7 @@ textarea{font-size:17px;line-height:1.55;padding:12px;border:2px solid #9fd4c2;b
 .orgItem .pinBtn{flex:0 0 auto;align-self:center;min-width:48px;min-height:48px;border:2px solid #e6c65c;border-radius:12px;font-size:24px;line-height:1;color:#b77900;background:#fff8dc;cursor:pointer}
 .personalItem{margin-top:6px;border-color:#bfe6d8;background:#f7fcfa}
 .createOrgToggle{font-size:18px;padding:14px}
-@media(max-width:560px){.orgPickerText strong{font-size:19px}.orgItems{max-height:52vh}}
+@media(max-width:560px){.orgPickerText strong{font-size:19px}.orgItems{max-height:40dvh}.orgPickerPanel{max-height:calc(100dvh - 170px)}}
 
 .pinnedLabel{color:#8a5a00;background:#fff8dc;border:1.5px solid #e6c65c;border-radius:999px;padding:5px 12px;display:inline-block}
 

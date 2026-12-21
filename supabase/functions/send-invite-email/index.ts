@@ -7,7 +7,7 @@
 //
 // The recipient always comes from the pending invitation row in the
 // database, never from the request body. The platform owner (Davoud)
-// or an active manager of the invitation's organization can trigger
+// or an active manager/sales manager of the invitation's organization can trigger
 // a send; assistant_manager/deputy and employees cannot.
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
@@ -117,7 +117,7 @@ Deno.serve(async (req: Request) => {
         `&select=role,status,active`,
     );
     const m = Array.isArray(memberships) ? memberships[0] : null;
-    isManager = !!m && m.role === "manager" &&
+    isManager = !!m && (m.role === "manager" || m.role === "sales_manager") &&
       m.status !== "blocked" && m.active !== false;
   }
   if (!isOwner && !isManager) {
