@@ -1,0 +1,466 @@
+-- ورژن 2.36: هر کاربر چایلد وابسته به پدر با ایمیل و مجموعه است.
+-- Child link key = parent (inviter) email + organization + child email.
+-- If the parent account is fully deleted and the same email registers
+-- again and joins the SAME organization, his previous invitees and
+-- pending invitations in that organization come back. In a different
+-- organization they do not. Deleted records/rates never return.
+-- Idempotent: safe to run again in Supabase SQL Editor.
+begin;
+
+-- invitee_links must exist (my-invitees-all.sql); create if missing.
+create extension if not exists pgcrypto;
+create table if not exists public.invitee_links (
+  id uuid primary key default gen_random_uuid(),
+  inviter_id uuid references public.profiles(id) on delete set null,
+  invitee_id uuid references public.profiles(id) on delete set null,
+  email text not null,
+  invitee_name text not null default '',
+  role text not null default 'employee',
+  org_name text not null default '',
+  status text not null default 'pending',
+  invitation_id uuid,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.invitee_links
+  add column if not exists inviter_email text not null default '';
+alter table public.invitee_links
+  add column if not exists org_id uuid
+  references public.organizations(id) on delete set null;
+alter table public.invitations
+  add column if not exists invited_by_email text not null default '';
+alter table public.memberships
+  add column if not exists invited_by_email text not null default '';
+alter table public.memberships
+  add column if not exists invited_by uuid
+  references public.profiles(id) on delete set null;
+
+-- Deleting a user must NOT cascade-delete his invitee links:
+-- inviter_id / invitee_id become null, the email+org key survives.
+alter table public.invitee_links
+  drop constraint if exists invitee_links_inviter_id_fkey;
+alter table public.invitee_links
+  add constraint invitee_links_inviter_id_fkey
+  foreign key (inviter_id) references public.profiles(id)
+  on delete set null;
+alter table public.invitee_links
+  drop constraint if exists invitee_links_invitee_id_fkey;
+alter table public.invitee_links
+  add constraint invitee_links_invitee_id_fkey
+  foreign key (invitee_id) references public.profiles(id)
+  on delete set null;
+alter table public.invitee_links
+  alter column inviter_id drop not null;
+
+-- Backfill parent email + organization for existing links.
+update public.invitee_links l
+set inviter_email = lower(u.email)
+from auth.users u
+where u.id = l.inviter_id and l.inviter_email = '';
+update public.invitee_links l
+set org_id = i.org_id
+from public.invitations i
+where i.id = l.invitation_id and l.org_id is null;
+update public.invitee_links l
+set org_id = m.org_id
+from public.memberships m
+where m.user_id = l.invitee_id
+  and m.invited_by = l.inviter_id and l.org_id is null;
+update public.invitee_links l
+set org_id = o.id
+from public.organizations o
+where o.name = l.org_name and l.org_id is null
+  and (select count(*) from public.organizations x
+       where x.name = l.org_name) = 1;
+update public.invitations i
+set invited_by_email = lower(u.email)
+from auth.users u
+where u.id = i.invited_by and i.invited_by_email = '';
+update public.memberships m
+set invited_by_email = lower(u.email)
+from auth.users u
+where u.id = m.invited_by and m.invited_by_email = '';
+
+-- Key = parent email + organization + child email.
+drop index if exists public.invitee_links_email_key;
+drop index if exists public.invitee_links_user_key;
+create unique index if not exists invitee_links_parent_org_child_key
+  on public.invitee_links
+  (lower(inviter_email), org_id, lower(email))
+  where inviter_email <> '' and org_id is not null;
+create unique index if not exists invitee_links_inviter_org_child_key
+  on public.invitee_links
+  (inviter_id, org_id, lower(email))
+  where inviter_id is not null and org_id is not null;
+
+alter table public.invitee_links enable row level security;
+drop policy if exists invitee_links_own on public.invitee_links;
+create policy invitee_links_own on public.invitee_links
+  for all using (inviter_id = auth.uid())
+  with check (inviter_id = auth.uid());
+
+-- Sync one link, keyed by parent email + org + child email.
+create or replace function public.sync_invitee_link_org(
+  p_inviter uuid, p_invitee uuid, p_email text, p_name text,
+  p_role text, p_org text, p_status text, p_invitation uuid,
+  p_org_id uuid)
+returns void as $$
+declare
+  v_email text := lower(btrim(coalesce(p_email, '')));
+  v_parent text := '';
+  v_user uuid := p_invitee;
+  v_id uuid;
+begin
+  if p_inviter is null or v_email = '' then return; end if;
+  select lower(email) into v_parent from auth.users where id = p_inviter;
+  if v_user is null then
+    select id into v_user from auth.users
+    where lower(email) = v_email limit 1;
+  end if;
+  if v_user = p_inviter or v_email = coalesce(v_parent, '') then
+    return;
+  end if;
+  select id into v_id from public.invitee_links
+  where lower(email) = v_email
+    and org_id is not distinct from p_org_id
+    and (inviter_id = p_inviter
+         or (inviter_id is null and v_parent <> ''
+             and lower(inviter_email) = v_parent))
+  limit 1;
+  if v_id is null then
+    insert into public.invitee_links (
+      inviter_id, inviter_email, invitee_id, email, invitee_name,
+      role, org_name, org_id, status, invitation_id)
+    values (p_inviter, coalesce(v_parent, ''), v_user, v_email,
+      coalesce(p_name, ''), coalesce(p_role, ''),
+      coalesce(p_org, ''), p_org_id,
+      coalesce(p_status, 'pending'), p_invitation);
+  else
+    update public.invitee_links set
+      inviter_id = p_inviter,
+      inviter_email = case when coalesce(v_parent, '') <> ''
+        then v_parent else inviter_email end,
+      invitee_id = coalesce(v_user, invitee_id),
+      invitee_name = case when coalesce(p_name, '') <> ''
+        then p_name else invitee_name end,
+      role = case when coalesce(p_role, '') <> ''
+        then p_role else role end,
+      org_name = case when coalesce(p_org, '') <> ''
+        then p_org else org_name end,
+      status = case when p_status = 'accepted'
+          or status = 'accepted' then 'accepted'
+        else coalesce(p_status, status) end,
+      invitation_id = coalesce(p_invitation, invitation_id),
+      updated_at = now()
+    where id = v_id;
+  end if;
+end;
+$$ language plpgsql security definer set search_path = public;
+revoke all on function public.sync_invitee_link_org(
+  uuid, uuid, text, text, text, text, text, uuid, uuid)
+  from public, anon, authenticated;
+
+-- Keep the old 8-arg signature working (org resolved from invitation).
+create or replace function public.sync_invitee_link(
+  p_inviter uuid, p_invitee uuid, p_email text, p_name text,
+  p_role text, p_org text, p_status text, p_invitation uuid)
+returns void as $$
+declare v_org_id uuid;
+begin
+  select org_id into v_org_id from public.invitations
+  where id = p_invitation;
+  if v_org_id is null and p_invitee is not null then
+    select org_id into v_org_id from public.memberships
+    where user_id = p_invitee and invited_by = p_inviter limit 1;
+  end if;
+  perform public.sync_invitee_link_org(p_inviter, p_invitee, p_email,
+    p_name, p_role, p_org, p_status, p_invitation, v_org_id);
+end;
+$$ language plpgsql security definer set search_path = public;
+revoke all on function public.sync_invitee_link(
+  uuid, uuid, text, text, text, text, text, uuid)
+  from public, anon, authenticated;
+
+create or replace function public.invitation_link_sync()
+returns trigger as $$
+declare v_org text;
+begin
+  select name into v_org from public.organizations where id = new.org_id;
+  if new.invited_by is not null and coalesce(new.invited_by_email, '') = '' then
+    select lower(email) into new.invited_by_email
+    from auth.users where id = new.invited_by;
+    new.invited_by_email := coalesce(new.invited_by_email, '');
+  end if;
+  perform public.sync_invitee_link_org(new.invited_by, null,
+    new.email::text, '', new.role, v_org, new.status, new.id,
+    new.org_id);
+  return new;
+end;
+$$ language plpgsql security definer set search_path = public;
+drop trigger if exists invitation_link_sync on public.invitations;
+create trigger invitation_link_sync
+  before insert or update of email, role, status, invited_by, org_id
+  on public.invitations
+  for each row execute function public.invitation_link_sync();
+
+create or replace function public.membership_link_sync()
+returns trigger as $$
+declare v_org text; v_email text; v_name text;
+begin
+  if new.invited_by is null then return new; end if;
+  if coalesce(new.invited_by_email, '') = '' then
+    select lower(email) into new.invited_by_email
+    from auth.users where id = new.invited_by;
+    new.invited_by_email := coalesce(new.invited_by_email, '');
+  end if;
+  select name into v_org from public.organizations where id = new.org_id;
+  select email into v_email from auth.users where id = new.user_id;
+  select btrim(coalesce(first_name, '') || ' ' ||
+               coalesce(last_name, ''))
+    into v_name from public.profiles where id = new.user_id;
+  perform public.sync_invitee_link_org(new.invited_by, new.user_id,
+    v_email, v_name, new.role, v_org, 'accepted', null, new.org_id);
+  return new;
+end;
+$$ language plpgsql security definer set search_path = public;
+drop trigger if exists membership_link_sync on public.memberships;
+create trigger membership_link_sync
+  before insert or update of invited_by, user_id, role, org_id
+  on public.memberships
+  for each row execute function public.membership_link_sync();
+
+-- Re-link after delete + re-register with the same email.
+-- Parent side: only organizations the new account is a member of
+-- (same organization). A different organization gets nothing.
+-- Child side: a re-registered child reconnects to his parent links.
+create or replace function public.claim_my_invitee_links()
+returns void as $$
+declare v_email text;
+begin
+  if auth.uid() is null then return; end if;
+  v_email := lower(coalesce(auth.jwt() ->> 'email', ''));
+  if v_email = '' then
+    select lower(email) into v_email from auth.users
+    where id = auth.uid();
+  end if;
+  if coalesce(v_email, '') = '' then return; end if;
+  insert into public.profiles (id, display_name)
+  values (auth.uid(), '') on conflict (id) do nothing;
+
+  -- Drop orphan duplicates the new account already recreated.
+  delete from public.invitee_links l
+  where l.inviter_id is null
+    and lower(l.inviter_email) = v_email
+    and exists (select 1 from public.invitee_links x
+      where x.inviter_id = auth.uid()
+        and x.org_id is not distinct from l.org_id
+        and lower(x.email) = lower(l.email));
+  -- Parent claim: same email AND same organization (member there).
+  update public.invitee_links l
+  set inviter_id = auth.uid(), updated_at = now()
+  where l.inviter_id is null
+    and lower(l.inviter_email) = v_email
+    and lower(l.email) <> v_email
+    and l.org_id is not null
+    and exists (select 1 from public.memberships m
+      where m.user_id = auth.uid() and m.org_id = l.org_id
+        and m.active);
+  -- Pending invitations he created in that same organization return.
+  update public.invitations i
+  set invited_by = auth.uid()
+  where i.invited_by is null
+    and lower(i.invited_by_email) = v_email
+    and exists (select 1 from public.memberships m
+      where m.user_id = auth.uid() and m.org_id = i.org_id
+        and m.active);
+  update public.memberships m
+  set invited_by = auth.uid()
+  where m.invited_by is null
+    and lower(m.invited_by_email) = v_email
+    and m.user_id <> auth.uid()
+    and exists (select 1 from public.memberships me
+      where me.user_id = auth.uid() and me.org_id = m.org_id
+        and me.active);
+  -- Child claim: same child email reconnects (parent+org key kept).
+  update public.invitee_links l
+  set invitee_id = auth.uid(), updated_at = now()
+  where l.invitee_id is null
+    and lower(l.email) = v_email
+    and l.inviter_id is distinct from auth.uid();
+end;
+$$ language plpgsql security definer set search_path = public;
+grant execute on function public.claim_my_invitee_links()
+  to authenticated;
+
+-- My invitees: claim first, then only links whose organization
+-- I belong to (owner sees all his; org-deleted links stay visible).
+drop function if exists public.my_all_invitees();
+create function public.my_all_invitees()
+returns table (
+  id uuid, user_id uuid, email text, first_name text,
+  last_name text, display_name text, invitee_name text,
+  role text, status text, blocked boolean, org_names text,
+  last_org_name text, membership_id uuid, membership_org_id uuid,
+  branch_id uuid, pending_count bigint)
+as $$
+begin
+  perform public.claim_my_invitee_links();
+  return query
+  select l.id, l.invitee_id,
+    coalesce((select e.email::text from public.user_emails e
+      where e.user_id = l.invitee_id
+      order by e.is_primary desc limit 1), u.email, l.email),
+    coalesce(p.first_name, ''), coalesce(p.last_name, ''),
+    coalesce(p.display_name, ''), l.invitee_name,
+    coalesce((select m.role from public.memberships m
+      where m.user_id = l.invitee_id and m.org_id = l.org_id
+      limit 1), l.role),
+    case when l.invitee_id is not null or l.status = 'accepted'
+      then 'accepted' else 'pending' end,
+    coalesce(p.blocked, false),
+    coalesce((select string_agg(distinct o.name, ', ')
+      from public.memberships m
+      join public.organizations o on o.id = m.org_id
+      where m.user_id = l.invitee_id), ''),
+    l.org_name,
+    (select m.id from public.memberships m
+      where m.user_id = l.invitee_id and m.org_id = l.org_id
+      limit 1),
+    l.org_id,
+    (select mb.branch_id from public.memberships m
+      join public.membership_branches mb
+        on mb.membership_id = m.id
+      where m.user_id = l.invitee_id and m.org_id = l.org_id
+      limit 1),
+    (select count(*) from public.invitations i
+      where i.invited_by = auth.uid() and i.org_id = l.org_id
+        and lower(i.email::text) = lower(l.email)
+        and i.status = 'pending')
+  from public.invitee_links l
+  left join public.profiles p on p.id = l.invitee_id
+  left join auth.users u on u.id = l.invitee_id
+  where l.inviter_id = auth.uid()
+    and l.invitee_id is distinct from auth.uid()
+    and lower(l.email) <> lower(coalesce(auth.jwt() ->> 'email', ''))
+    and (l.status in ('pending', 'accepted')
+         or l.invitee_id is not null)
+    and (l.org_id is null or public.is_owner()
+         or exists (select 1 from public.memberships me
+           where me.user_id = auth.uid() and me.org_id = l.org_id
+             and me.active))
+  order by lower(coalesce(p.display_name, l.invitee_name, l.email));
+end;
+$$ language plpgsql security definer set search_path = public;
+grant execute on function public.my_all_invitees() to authenticated;
+
+-- Accepting an invitation into the same organization re-links
+-- the parent's children of that organization at once.
+-- (accept_invitation body from delete-block-user.sql + claim call;
+--  only recreated when its helper exists, to stay idempotent.)
+do $$
+begin
+  if exists (select 1 from pg_proc
+             where proname = 'is_org_blocked') then
+    execute $fn$
+    create or replace function public.accept_invitation(
+      p_invitation uuid)
+    returns uuid as $body$
+    declare
+      inv public.invitations%rowtype;
+      mid uuid;
+      my_email text;
+    begin
+      my_email := lower(coalesce(auth.jwt() ->> 'email', ''));
+      select * into inv from public.invitations
+      where id = p_invitation for update;
+      if not found or inv.status <> 'pending'
+         or inv.expires_at <= now()
+         or public.is_org_blocked(inv.org_id)
+         or lower(inv.email::text) <> my_email then
+        raise exception 'Unavailable';
+      end if;
+      insert into public.profiles (id, display_name)
+      values (auth.uid(), '') on conflict (id) do nothing;
+      if inv.role = 'manager' then
+        update public.memberships m
+        set role = 'assistant_manager', scope = 'all'
+        where m.org_id = inv.org_id and m.role = 'manager'
+          and m.user_id <> auth.uid()
+          and not exists (select 1 from public.profiles p
+            where p.id = m.user_id and p.platform_owner);
+        update public.organizations
+        set manager_id = auth.uid() where id = inv.org_id;
+      end if;
+      insert into public.memberships (
+        org_id, user_id, role, scope, active, status, invited_by,
+        invited_by_email, supervisor_id)
+      values (inv.org_id, auth.uid(), inv.role,
+        case when inv.role in
+            ('manager', 'sales_manager', 'accountant') then 'all'
+          when inv.branch_id is not null then 'branch'
+          else 'self' end,
+        true, 'active', inv.invited_by,
+        coalesce(inv.invited_by_email, ''),
+        case when inv.role = 'manager' then null
+          else inv.invited_by end)
+      on conflict (org_id, user_id) do update
+        set role = excluded.role, scope = excluded.scope,
+          active = true, status = 'active',
+          invited_by = excluded.invited_by,
+          invited_by_email = excluded.invited_by_email,
+          supervisor_id = excluded.supervisor_id
+      returning id into mid;
+      delete from public.membership_branches
+      where membership_id = mid;
+      if inv.branch_id is not null then
+        insert into public.membership_branches
+          (membership_id, branch_id)
+        values (mid, inv.branch_id) on conflict do nothing;
+      end if;
+      update public.invitations set status = 'accepted'
+      where id = inv.id;
+      perform public.claim_my_invitee_links();
+      return inv.org_id;
+    end;
+    $body$ language plpgsql security definer
+      set search_path = public;
+    $fn$;
+    execute 'grant execute on function '
+      || 'public.accept_invitation(uuid) to authenticated';
+  end if;
+end $$;
+
+-- Deleting a child removes only the caller's link to him;
+-- the child's own invitee links survive by email+org key.
+create or replace function public.delete_my_invitee_link(p_link uuid)
+returns void as $$
+declare l public.invitee_links%rowtype;
+begin
+  select * into l from public.invitee_links
+  where id = p_link and inviter_id = auth.uid();
+  if not found then raise exception 'Not found'; end if;
+  if l.invitee_id = auth.uid() then
+    raise exception 'Not allowed';
+  end if;
+  if exists (select 1 from public.profiles p
+             where p.id = l.invitee_id and p.platform_owner) then
+    raise exception 'Not allowed';
+  end if;
+  if l.invitee_id is null then
+    delete from public.invitations
+    where invited_by = auth.uid() and org_id = l.org_id
+      and lower(email::text) = lower(l.email)
+      and status = 'pending';
+    delete from public.invitee_links where id = l.id;
+    return;
+  end if;
+  delete from public.invitee_links
+  where inviter_id = auth.uid() and invitee_id = l.invitee_id;
+  delete from auth.users where id = l.invitee_id;
+  delete from public.profiles where id = l.invitee_id;
+end;
+$$ language plpgsql security definer set search_path = public;
+grant execute on function public.delete_my_invitee_link(uuid)
+  to authenticated;
+
+commit;

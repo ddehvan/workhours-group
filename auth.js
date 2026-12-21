@@ -659,7 +659,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.35"),
+      return {name:WGRestore.backupFileName(now,"2.36"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -1291,15 +1291,19 @@
   }
 
   function loadOrgData(){
-    var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[];
-    var jobs=[];
-    if(o && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
-      if(canSeeBranches()||(spaces&&spaces.owner)) jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){msg=e.message;msgErr=true;}));
-      if(canManageOrg()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
-    }
-    jobs.push(WGSupa.myAllInvitees().then(function(r){memberRows=r||[];inviteeSetupNeeded=false;}).catch(function(){return WGSupa.myInviteesFallback().then(function(r){memberRows=r||[];inviteeSetupNeeded=true;}).catch(function(){memberRows=[];inviteeSetupNeeded=true;});}));
-    jobs.push(WGSupa.myInvitations().then(function(r){myInviteRows=r||[];inviteSetupNeeded=false;}).catch(function(){myInviteRows=[];inviteSetupNeeded=true;}));
-    return Promise.all(jobs);
+    /* ورژن 2.36: re-link my children (parent email + organization
+       + child email) before reading invitees/pending invitations */
+    return WGSupa.claimMyInviteeLinks().then(function(){
+      var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[];
+      var jobs=[];
+      if(o && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
+        if(canSeeBranches()||(spaces&&spaces.owner)) jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){msg=e.message;msgErr=true;}));
+        if(canManageOrg()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
+      }
+      jobs.push(WGSupa.myAllInvitees().then(function(r){memberRows=r||[];inviteeSetupNeeded=false;}).catch(function(){return WGSupa.myInviteesFallback().then(function(r){memberRows=r||[];inviteeSetupNeeded=true;}).catch(function(){memberRows=[];inviteeSetupNeeded=true;});}));
+      jobs.push(WGSupa.myInvitations().then(function(r){myInviteRows=r||[];inviteSetupNeeded=false;}).catch(function(){myInviteRows=[];inviteSetupNeeded=true;}));
+      return Promise.all(jobs);
+    });
   }
   function saveBranch(){
     var o=selectedOrg(); if(!o||!canManageBranches())return;

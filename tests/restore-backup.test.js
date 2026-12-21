@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.35: پشتیبان‌گیری و برگرداندن پشتیبان عین برنامه‌ی قبلی.
+/* ورژن 2.36: پشتیبان‌گیری و برگرداندن پشتیبان عین برنامه‌ی قبلی.
    User herself restores her personal backup into personal/org space,
    preview+confirm+dedupe; backup creation same format/file name. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
@@ -31,7 +31,7 @@ ok(p.count===5&&p.from==="2026-11-01"&&p.to==="2026-12-02","preview count/range"
 ok(R.dedupeKey(shift)===R.dedupeKey({...shift,client_id:"other"}),"dedupe same date/time");
 
 /* Backup creation: same format + file name as previous app, round-trips. */
-ok(R.backupFileName(new Date(2026,11,20,19,47),"2.35")==="workhours-backup-2026-12-20-1947-v2.35.json","backup file name");
+ok(R.backupFileName(new Date(2026,11,20,19,47),"2.36")==="workhours-backup-2026-12-20-1947-v2.36.json","backup file name");
 const made=R.makeBackup(rows,"2026-12-20T00:00:00Z");
 ok(made.app==="workhours-payroll"&&made.version===3,"backup format marker");
 const again=R.parseBackup(made);
@@ -56,6 +56,6 @@ ok(css.includes(".btn.alt{background:#fff;color:#0b5560;border:2px solid #0e7c86
 ok(css.includes(".backupStatus.ok{display:block;background:#e6f7ec"),"status style copied");
 ok(client.includes("on_conflict=client_id")&&client.includes("resolution=ignore-duplicates"),"server dedupe");
 ok(auth.includes("WGRestore.dedupeKey"),"client dedupe");
-ok(index.includes("restore-backup.js")&&index.includes("Version 2.35"),"index 2.35");
-ok(sw.includes("workhours-group-v74")&&sw.includes("restore-backup.js"),"cache v74");
+ok(index.includes("restore-backup.js")&&index.includes("Version 2.36"),"index 2.36");
+ok(sw.includes("workhours-group-v75")&&sw.includes("restore-backup.js"),"cache v74");
 console.log("restore-backup.test.js: "+n+" passed");

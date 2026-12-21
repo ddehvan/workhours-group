@@ -1,0 +1,65 @@
+"use strict";
+/* ورژن 2.36: child = parent email + organization + child email.
+   Delete + re-register same email into SAME org -> children and
+   pending invitations return; different org -> they do not. */
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const sql = fs.readFileSync(path.join(root,
+  "supabase/preserve-invitee-links.sql"), "utf8");
+const auth = fs.readFileSync(path.join(root, "auth.js"), "utf8");
+const client = fs.readFileSync(path.join(root,
+  "supabase-client.js"), "utf8");
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+let n = 0;
+function ok(c, m) { assert.ok(c, m); n++; }
+
+/* Key columns + no cascade delete of links */
+ok(sql.includes("add column if not exists inviter_email"),
+  "parent email column");
+ok(sql.includes("add column if not exists org_id uuid"),
+  "organization column on link");
+ok(sql.includes("invitee_links_parent_org_child_key") &&
+   sql.includes("(lower(inviter_email), org_id, lower(email))"),
+  "unique key parent email + org + child email");
+ok(sql.includes("foreign key (inviter_id) references " +
+   "public.profiles(id)\n  on delete set null"),
+  "deleting parent keeps links");
+ok(sql.includes("foreign key (invitee_id) references " +
+   "public.profiles(id)\n  on delete set null"),
+  "deleting child keeps his own links");
+ok(!/invitee_links[\s\S]{0,200}on delete cascade/.test(sql),
+  "no cascade on invitee_links");
+ok(sql.includes("add column if not exists invited_by_email"),
+  "invited_by_email preserved");
+
+/* Claim: same email AND same organization only */
+ok(sql.includes("create or replace function " +
+   "public.claim_my_invitee_links()"), "claim RPC");
+ok(sql.includes("lower(l.inviter_email) = v_email") &&
+   sql.includes("m.user_id = auth.uid() and m.org_id = l.org_id"),
+  "parent claim requires membership in same org");
+ok(sql.includes("update public.invitations i") &&
+   sql.includes("m.org_id = i.org_id"),
+  "pending invitations return only in same org");
+ok(sql.includes("lower(l.email) = v_email"),
+  "re-registered child reconnects by child email");
+ok(!sql.includes("public.records") && !sql.includes("public.rates"),
+  "deleted records/rates never return");
+
+/* List + accept claim first; org filter */
+ok(sql.includes("perform public.claim_my_invitee_links();"),
+  "claim runs in list/accept");
+ok(sql.includes("me.org_id = l.org_id"),
+  "list filtered to organizations parent belongs to");
+
+/* App wiring + version */
+ok(client.includes("claim_my_invitee_links"), "client claim RPC");
+ok(auth.includes("WGSupa.claimMyInviteeLinks()"),
+  "claim before loading invitees");
+ok(app.includes("ورژن 2.36"), "version 2.36");
+ok(sw.includes("workhours-group-v75"), "cache v75");
+
+console.log("preserve-invitee-links: " + n + " passed");

@@ -402,6 +402,14 @@ var WGSupa = (function () {
     myAllInvitees: function () {
       return req("POST", "/rest/v1/rpc/my_all_invitees", {});
     },
+    /* ورژن 2.36: child = parent email + organization + child
+       email. After delete + re-register with same email into the
+       same organization, previous invitees/pending invitations
+       of that organization re-link. Best-effort before SQL run. */
+    claimMyInviteeLinks: function () {
+      return req("POST", "/rest/v1/rpc/claim_my_invitee_links", {})
+        .catch(function () { return null; });
+    },
     claimMyInvitee: function (email) {
       return req("POST", "/rest/v1/rpc/claim_my_invitee",
         { p_email: String(email || "").trim().toLowerCase() });
