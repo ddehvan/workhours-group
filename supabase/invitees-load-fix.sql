@@ -522,6 +522,36 @@ v_email := coalesce(v_email, '');
 end if;
 perform
 public.claim_my_invitee_links();
+update public.invitations i
+set invited_by = o.created_by,
+invited_by_email = lower(u.email)
+from public.organizations o
+join auth.users u
+on u.id = o.created_by
+where i.org_id = o.id
+and i.role = 'manager'
+and i.status in (
+'pending', 'accepted'
+)
+and i.invited_by is null;
+update public.invitations i
+set invited_by_email = lower(u.email)
+from auth.users u
+where u.id = i.invited_by
+and coalesce(
+i.invited_by_email, ''
+) = '';
+update public.invitee_links l
+set inviter_id = i.invited_by,
+inviter_email = coalesce(
+nullif(i.invited_by_email, ''),
+l.inviter_email
+),
+updated_at = now()
+from public.invitations i
+where l.invitation_id = i.id
+and l.inviter_id is null
+and i.invited_by is not null;
 perform public.sync_invitee_link_org(
 auth.uid(),
 coalesce(u.id, e.user_id),

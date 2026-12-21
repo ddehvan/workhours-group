@@ -418,7 +418,11 @@ var WGSupa = (function () {
     cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, { status: "cancelled" }); },
     /* ورژن 2.64: edit/send an invitation draft. */
     updateInvitation: function (id, row) {
-      return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, row);
+      var r = Object.assign({}, row || {});
+      if (!r.invited_by) r.invited_by = api.user() && api.user().id;
+      if (!r.invited_by_email)
+        r.invited_by_email = String((api.user() || {}).email || "").toLowerCase();
+      return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, r);
     },
     myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
     acceptInvitation: function (id) { return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id }); },

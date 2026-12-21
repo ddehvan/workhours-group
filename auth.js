@@ -2836,6 +2836,8 @@
     var save;
     if(wasDraft){
       var row={org_id:targetOrg.id,email:email,role:role,status:"pending",
+        invited_by:(WGSupa.user()||{}).id||null,
+        invited_by_email:String((WGSupa.user()||{}).email||"").toLowerCase(),
         invitee_name:String(d.name||"").trim(),language:d.lang,
         branch_id:branches?branches[0]:null,branch_ids:branches,
         expires_at:new Date(Date.now()+7*24*60*60*1000).toISOString()};

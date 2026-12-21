@@ -26,8 +26,25 @@ ok(sql.includes("public.user_emails e"),"SQL matches secondary email");
 ok(sql.includes("add column if not exists"),"SQL adds missing columns");
 ok(!sql.includes("--"),"copy-safe no comments");
 ok(Math.max.apply(null,sql.split("\n").map(x=>x.length))<=38,"short SQL lines");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.76"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v115"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.77"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v116"),"cache");
 ok(client.includes("api.inviteLinkInfo(r._invitationId)"),"fallback checks account via invitation");
 ok(sql.includes("public.email_has_account"),"SQL email account check");
+ok(auth.includes("invited_by:(WGSupa.user()||{}).id"),"draft send records parent");
+ok(client.includes("if (!r.invited_by) r.invited_by"),"update invitation records parent");
+ok(sql.includes("set invited_by = o.created_by"),"manager invitation parent backfill");
+ok(sql.includes("set inviter_id = i.invited_by"),"invitee link parent backfill");
 console.log("invitees-load tests passed:",n);
+/* Root-cause guard: older migrations redefined my_all_invitees and
+   running one later regressed registered-waiting invitees. Every SQL
+   file that defines it must end with the canonical definition. */
+const sqlDir=path.join(root,"supabase");
+fs.readdirSync(sqlDir).filter(f=>f.endsWith(".sql")).forEach(f=>{
+  const body=fs.readFileSync(path.join(sqlDir,f),"utf8");
+  if(!/create function\s+public\.my_all_invitees/.test(body)) return;
+  const defs=[...body.matchAll(/create function\s+public\.my_all_invitees/g)]; const lastDef=defs[defs.length-1].index;
+  const tail=body.slice(lastDef);
+  ok(tail.includes("waiting_acceptance"),f+" canonical waiting tail");
+  ok(tail.includes("pending_count"),f+" canonical pending count tail");
+  ok(body.includes("public.email_has_account"),f+" canonical email check");
+});
