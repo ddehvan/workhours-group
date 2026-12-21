@@ -210,4 +210,4 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
     try { await client.close(); } catch { /* already closed */ }
   }
   return json({ ok: true, to: String(invite.email) });
-});
+}
