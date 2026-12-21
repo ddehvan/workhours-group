@@ -287,6 +287,24 @@
     tl:{deletedLoginMsg:"Na-delete ang account mo at na-sign out ka sa portal. Makipag-ugnayan sa program manager."},
     uk:{deletedLoginMsg:"Ваш акаунт видалено, вас вийшло з порталу. Зв'яжіться з менеджером програми."}
   };
+  /* ورژن 2.48: first run on a fresh app: registration opens first
+     and the first registered user becomes program manager. */
+  var FIRST_RUN_STR = {
+    en:{firstRunNote:"This program has no user yet. Register first; you will become the program manager."},
+    fa:{firstRunNote:"این برنامه هنوز کاربری ندارد. اول ثبت‌نام کنید؛ شما مدیر برنامه می‌شوید."},
+    tr:{firstRunNote:"Bu programın henüz kullanıcısı yok. Önce kayıt olun; program yöneticisi olacaksınız."},
+    fr:{firstRunNote:"Ce programme n’a encore aucun utilisateur. Inscrivez-vous d’abord ; vous deviendrez responsable du programme."},
+    az:{firstRunNote:"Bu proqramın hələ istifadəçisi yoxdur. Əvvəl qeydiyyatdan keçin; proqram meneceri olacaqsınız."},
+    es:{firstRunNote:"Este programa aún no tiene usuarios. Regístrese primero; será el administrador del programa."},
+    ru:{firstRunNote:"У этой программы пока нет пользователей. Сначала зарегистрируйтесь; вы станете менеджером программы."},
+    ar:{firstRunNote:"هذا البرنامج ليس له مستخدم بعد. سجل أولا؛ وستصبح مدير البرنامج."},
+    pa:{firstRunNote:"ਇਸ ਪ੍ਰੋਗਰਾਮ ਦਾ ਹਾਲੇ ਕੋਈ ਵਰਤੋਂਕਾਰ ਨਹੀਂ ਹੈ। ਪਹਿਲਾਂ ਰਜਿਸਟਰ ਕਰੋ; ਤੁਸੀਂ ਪ੍ਰੋਗਰਾਮ ਮੈਨੇਜਰ ਬਣੋਗੇ।"},
+    hi:{firstRunNote:"इस प्रोग्राम का अभी कोई उपयोगकर्ता नहीं है। पहले पंजीकरण करें; आप प्रोग्राम प्रबंधक बनेंगे।"},
+    zh:{firstRunNote:"此程序尚无用户。请先注册；您将成为程序管理员。"},
+    it:{firstRunNote:"Questo programma non ha ancora utenti. Registrati prima; diventerai responsabile del programma."},
+    tl:{firstRunNote:"Wala pang user ang program na ito. Magrehistro muna; ikaw ang magiging program manager."},
+    uk:{firstRunNote:"Ця програма ще не має користувачів. Спочатку зареєструйтеся; ви станете менеджером програми."}
+  };
   var INVITEE_ALL_STR = {
     en:{inviteePending:"Pending",inviteeNoOrg:"No organization now",inviteeAllNote:"People you invited to the selected organization.",claimInvitee:"Add an existing invitee by email",claimInviteeNote:"If an older invitee is missing because their organization was deleted, enter their account email to bring them back into this list.",claimInviteeBtn:"Add to my invitees",inviteeSetupAll:"To keep invitees after an organization is deleted, run supabase/my-invitees-all.sql once in Supabase SQL Editor."},
     fa:{inviteePending:"در انتظار",inviteeNoOrg:"فعلاً مجموعه‌ای ندارد",inviteeAllNote:"کسانی که به همین مجموعه‌ی انتخاب‌شده دعوت کرده‌اید.",claimInvitee:"افزودن دعوت‌شده‌ی موجود با ایمیل",claimInviteeNote:"اگر دعوت‌شده‌ی قدیمی به‌علت حذف مجموعه در فهرست نیست، ایمیل حسابش را بنویسید تا به این فهرست برگردد.",claimInviteeBtn:"افزودن به دعوت‌شده‌های من",inviteeSetupAll:"برای ماندن دعوت‌شده‌ها بعد از حذف مجموعه، فایل supabase/my-invitees-all.sql را یک بار در Supabase SQL Editor اجرا کنید."},
@@ -296,7 +314,7 @@
      (Davoud Dec 20: «فعلا نقشم در همه آنها مدیر برنامه است»).
      نقش در این مجموعه برای او نمایش داده نمی‌شود. */
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -372,7 +390,9 @@
   var inviteLinkId=""; try{ inviteLinkId=new URLSearchParams(location.search).get("invite")||""; }catch(e){}
   var inviteLink = inviteLinkId ? {state:"checking",email:"",org:""} : null;
   var inviteLogin = false; /* 2.24: chose login from invite registration; invite param stays, so reopening the link shows registration again */
-  function canRegister(){ return !!(inviteLink && inviteLink.state==="valid" && !inviteLink.hasAccount); }
+  var bootstrapNeeded = false; /* ورژن 2.48: fresh app, no user at all */
+  function inviteCanRegister(){ return !!(inviteLink && inviteLink.state==="valid" && !inviteLink.hasAccount); }
+  function canRegister(){ return inviteCanRegister() || bootstrapNeeded; }
   /* ورژن 2.4: the ?invite= link must not linger in the address bar/tab.
      It survived confirmation return, sign-in and sign-out, so reopening
      the tab showed the create-account form again for an existing account.
@@ -915,7 +935,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.47"),
+      return {name:WGRestore.backupFileName(now,"2.48"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -1319,12 +1339,13 @@
            (inviteLink && inviteLink.state==="setup" ? '<p class="small">' + t("inviteLinkSetup") + "</p>" : "") +
            /* ورژن 2.24: valid invite opens create-account first, with a
               clear go-to-login button (Davoud Dec 20). */
-           (signupForm ? '<p class="small">' + esc(t("inviteLinkFor").replace("{org}", inviteLink.org||"")) + "</p>" : "") +
+           (signupForm && inviteCanRegister() ? '<p class="small">' + esc(t("inviteLinkFor").replace("{org}", inviteLink.org||"")) + "</p>" : "") +
+           (signupForm && bootstrapNeeded && !inviteCanRegister() ? '<p class="small">' + esc(t("firstRunNote")) + "</p>" : "") +
            (inviteLink && inviteLink.state==="valid" && inviteLink.hasAccount ? '<p class="small">' + esc(t("inviteLinkExisting").replace("{org}", inviteLink.org||"")) + "</p>" : "") +
            '<form id="authForm" autocomplete="on" novalidate onsubmit="return false">' +
            '<label class="f" for="supaEmail">' + t("email") + '</label><input id="supaEmail" name="username" type="email" inputmode="email" autocomplete="username" value="' +
-             esc(signupForm ? inviteLink.email : keep.email) + '"' +
-             (signupForm ? ' class="lockedEmail" readonly aria-readonly="true"' : "") + '>' +
+             esc(signupForm && inviteCanRegister() ? inviteLink.email : keep.email) + '"' +
+             (signupForm && inviteCanRegister() ? ' class="lockedEmail" readonly aria-readonly="true"' : "") + '>' +
            passwordField("supaPass", "password", signupForm ? "new-password" : "current-password") +
            (signupForm ? passwordField("supaPass2", "confirmPassword", "new-password") + pwMismatchHtml("supaPwMismatch") + pwChecklistHtml("supaPwRules") : "") +
            '<button class="bigBtn teal" id="' + (signupForm ? "supaUp" : "supaIn") + '" type="button">' + (signupForm ? t("signUp") : t("signIn")) + "</button>" +
@@ -1616,7 +1637,7 @@
   function saveKeep() {
     /* The invited email is fixed by the link; never let a re-render
        or a blank DOM field make it disappear. */
-    if (canRegister()) keep.email = inviteLink.email;
+    if (inviteCanRegister()) keep.email = inviteLink.email;
     else {
       var e = document.getElementById("supaEmail");
       if (e && e.value) keep.email = e.value;
@@ -1648,7 +1669,7 @@
   function go(signup) {
     if (signup && !canRegister()) { mode = "in"; render(); return; }
     saveKeep();
-    var email = signup ? inviteLink.email : document.getElementById("supaEmail").value.trim();
+    var email = signup && inviteCanRegister() ? inviteLink.email : document.getElementById("supaEmail").value.trim();
     var pass = document.getElementById("supaPass").value;
     var profile = signup ? readProfileFields("supa") : null;
     if (signup && pass !== document.getElementById("supaPass2").value) {
@@ -1657,7 +1678,7 @@
     if (signup && (typeof WGPassword==="undefined" || !WGPassword.strong(pass))) {
       msg = t("pwWeak"); msgErr = true; render(); return;
     }
-    (signup ? WGSupa.signUp(email, pass, profile, personalInviteLink(inviteLinkId)) : WGSupa.signIn(email, pass))
+    (signup ? WGSupa.signUp(email, pass, profile, inviteCanRegister() ? personalInviteLink(inviteLinkId) : personalInviteLink("")) : WGSupa.signIn(email, pass))
       .then(function (data) {
         if (!signup)
           return saveEmailCredential(email, pass, null)
@@ -1670,6 +1691,7 @@
            on the same login page with the confirmation message. */
         var finish = function (needsConfirm) {
           keep.email = email;
+          bootstrapNeeded = false;
           clearInviteParam();
           spaces = null;
           msg = t(needsConfirm ? "accountCreatedConfirm" : "accountCreated");
@@ -1680,7 +1702,8 @@
           return saveEmailCredential(email, pass, profile).then(function () { finish(true); });
         return saveEmailCredential(email, pass, profile)
           .then(function () { return WGSupa.ensureProfile(profile, lang()).catch(function () {}); })
-          .then(function () { return WGSupa.signOut().catch(function () {}); })
+          .then(function () { return WGSupa.claimFirstProgramManager().catch(function () {}); })
+          .then(function () { bootstrapNeeded = false; return WGSupa.signOut().catch(function () {}); })
           .then(function () { finish(false); });
       })
       .catch(function (e) { msg = friendly(e); msgErr = true; render(); });
@@ -1927,6 +1950,7 @@
       .then(function () { return WGSupa.ensureProfile(null, lang()).catch(function (e) {
         if (e && e.sessionExpired) throw e;
       }); })
+      .then(function () { return WGSupa.claimFirstProgramManager().catch(function () {}); })
       .then(function () { return WGSupa.myProfile().then(function(profile){
           var owner=!!(profile&&profile.platform_owner);
           return Promise.all([profile, WGSupa.myOrganizations(),
@@ -1982,6 +2006,13 @@
   document.addEventListener("wg-lang-change", render);
   status = t("checking"); render();
   if (inviteLink && WGSupa.user()) clearInviteParam();
+  else if (!inviteLink && !WGSupa.user()) {
+    WGSupa.appNeedsBootstrap().then(function (needed) {
+      bootstrapNeeded = needed === true;
+      if (bootstrapNeeded) { mode = "up"; inviteLogin = false; }
+      render();
+    }).catch(function () { bootstrapNeeded = false; render(); });
+  }
   else if (inviteLink) {
     WGSupa.inviteLinkInfo(inviteLinkId).then(function (rows) {
       var r = Array.isArray(rows) ? rows[0] : rows;

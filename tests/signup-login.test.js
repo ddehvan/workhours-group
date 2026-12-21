@@ -12,9 +12,9 @@ const auth = read("auth.js");
 const index = read("index.html");
 const sw = read("sw.js");
 
-ok(index.includes("Version 2.47"), "version 2.45");
-ok(auth.includes('version:"ورژن 2.47"') || read("app.js").includes('version:"ورژن 2.47"'), "FA ورژن 2.45");
-ok(sw.includes("workhours-group-v86"), "cache v79");
+ok(index.includes("Version 2.48"), "version 2.45");
+ok(auth.includes('version:"ورژن 2.48"') || read("app.js").includes('version:"ورژن 2.48"'), "FA ورژن 2.45");
+ok(sw.includes("workhours-group-v87"), "cache v79");
 
 // success + confirmation messages in all 14 languages
 for (const key of ["accountCreated:", "accountCreatedConfirm:"]) {
@@ -24,7 +24,7 @@ for (const key of ["accountCreated:", "accountCreatedConfirm:"]) {
 ok(auth.includes('accountCreated:"حساب ساخته شد، وارد شوید."'), "FA success message exact");
 
 // auto-session path: profile saved, then sign out, then login page
-ok(auth.includes("return saveEmailCredential(email, pass, profile)\n          .then(function () { return WGSupa.ensureProfile(profile, lang()).catch(function () {}); })\n          .then(function () { return WGSupa.signOut().catch(function () {}); })\n          .then(function () { finish(false); });"),
+ok(auth.includes("return saveEmailCredential(email, pass, profile)\n          .then(function () { return WGSupa.ensureProfile(profile, lang()).catch(function () {}); })\n          .then(function () { return WGSupa.claimFirstProgramManager().catch(function () {}); })\n          .then(function () { bootstrapNeeded = false; return WGSupa.signOut().catch(function () {}); })\n          .then(function () { finish(false); });"),
    "auto-session: store email credential, ensureProfile, signOut, finish");
 ok(auth.includes('return saveEmailCredential(email, pass, profile).then(function () { finish(true); });'),
    "confirmation-required also goes to login page");

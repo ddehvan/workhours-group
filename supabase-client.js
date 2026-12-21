@@ -176,6 +176,14 @@ var WGSupa = (function () {
     inviteLinkInfo: function (id) {
       return req("POST", "/rest/v1/rpc/invite_link_info", { p_invitation: id }, false);
     },
+    /* ورژن 2.48: fresh app (no user at all) -> registration first,
+       first user becomes program manager. Anon-safe boolean only. */
+    appNeedsBootstrap: function () {
+      return req("POST", "/rest/v1/rpc/app_needs_bootstrap", {}, false);
+    },
+    claimFirstProgramManager: function () {
+      return req("POST", "/rest/v1/rpc/claim_first_program_manager", {});
+    },
     /* ورژن 2.39: does this email already have an account? (email tick
        in the invitation form; manager/owner only on the server). */
     emailHasAccount: function (email) {
