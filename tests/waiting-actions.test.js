@@ -1,0 +1,20 @@
+"use strict";
+const assert=require("assert"),fs=require("fs"),path=require("path");
+const root=path.join(__dirname,"..");
+const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
+const client=fs.readFileSync(path.join(root,"supabase-client.js"),"utf8");
+const sql=fs.readFileSync(path.join(root,"supabase/invitees-load-fix.sql"),"utf8");
+let n=0;function ok(c,m){assert.ok(c,m);n++;}
+ok(!auth.includes("m._synthetic?'':'<button"),"waiting buttons not hidden");
+ok(auth.includes('data-edit-member')&&auth.includes('data-block-member')&&auth.includes('data-remove-member'),"edit block delete buttons");
+ok(auth.includes('data-invite-member'),"resend invitation button");
+ok(auth.includes("inviteeLoadFailed&&!mine.length"),"no load error above shown invitees");
+ok(auth.includes("ensureMemberLink(m)"),"synthetic row resolves real link");
+ok(client.includes("ensure_my_invitee_link"),"ensure link RPC client");
+ok(client.includes("r.invitation_id = r._invitationId"),"fallback keeps invitation id");
+ok(sql.includes("public.ensure_my_invitee_link"),"ensure link SQL");
+ok(sql.includes("select lower(au.email)"),"qualified auth email no OUT ambiguity");
+ok(!sql.includes("select lower(email)\ninto v_email\nfrom auth.users\nwhere id = auth.uid();"),"ambiguous query removed");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.78"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v117"),"cache");
+console.log("waiting-actions tests passed:",n);

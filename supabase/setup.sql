@@ -6150,10 +6150,10 @@ v_email := lower(
 coalesce(auth.jwt() ->> 'email', '')
 );
 if v_email = '' then
-select lower(email)
+select lower(au.email)
 into v_email
-from auth.users
-where id = auth.uid();
+from auth.users au
+where au.id = auth.uid();
 end if;
 if coalesce(v_email, '') = '' then
 return;
@@ -6353,10 +6353,10 @@ coalesce(auth.jwt() ->> 'email', '')
 );
 begin
 if v_email = '' then
-select lower(email)
+select lower(au.email)
 into v_email
-from auth.users
-where id = auth.uid();
+from auth.users au
+where au.id = auth.uid();
 v_email := coalesce(v_email, '');
 end if;
 perform
@@ -6704,6 +6704,55 @@ public.email_has_account(text)
 from public;
 grant execute on function
 public.email_has_account(text)
+to authenticated;
+
+create or replace function
+public.ensure_my_invitee_link(
+p_invitation uuid
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+v_id uuid;
+v_email text := lower(
+coalesce(auth.jwt() ->> 'email', '')
+);
+begin
+perform public.sync_invitee_link_org(
+i.invited_by,
+null,
+i.email::text,
+coalesce(i.invitee_name, ''),
+i.role,
+o.name,
+i.status,
+i.id,
+i.org_id
+)
+from public.invitations i
+join public.organizations o
+on o.id = i.org_id
+where i.id = p_invitation
+and (
+i.invited_by = auth.uid()
+or lower(
+coalesce(i.invited_by_email, '')
+) = v_email
+);
+select l.id into v_id
+from public.invitee_links l
+where l.invitation_id = p_invitation
+and l.inviter_id = auth.uid()
+order by l.updated_at desc
+limit 1;
+return v_id;
+end;
+$$;
+grant execute on function
+public.ensure_my_invitee_link(uuid)
 to authenticated;
 
 commit;

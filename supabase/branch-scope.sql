@@ -805,10 +805,10 @@ v_email := lower(
 coalesce(auth.jwt() ->> 'email', '')
 );
 if v_email = '' then
-select lower(email)
+select lower(au.email)
 into v_email
-from auth.users
-where id = auth.uid();
+from auth.users au
+where au.id = auth.uid();
 end if;
 if coalesce(v_email, '') = '' then
 return;
@@ -1008,10 +1008,10 @@ coalesce(auth.jwt() ->> 'email', '')
 );
 begin
 if v_email = '' then
-select lower(email)
+select lower(au.email)
 into v_email
-from auth.users
-where id = auth.uid();
+from auth.users au
+where au.id = auth.uid();
 v_email := coalesce(v_email, '');
 end if;
 perform

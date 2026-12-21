@@ -671,7 +671,19 @@ var WGSupa = (function () {
       return Promise.all([inv, mem, links]).then(function (all) {
         var byKey = {};
         function rowFor(email, orgId, seed) {
-          var key = String(email || "").toLowerCase() + "|" + (orgId || "");
+          var em = String(email || "").toLowerCase();
+          var key = em + "|" + (orgId || "");
+          if (!byKey[key]) {
+            var alt = Object.keys(byKey).find(function (k) {
+              var r = byKey[k];
+              return r.email === em &&
+                (!r.membership_org_id || !orgId);
+            });
+            if (alt) {
+              byKey[key] = byKey[alt];
+              if (orgId) byKey[key].membership_org_id = orgId;
+            }
+          }
           return byKey[key] || (byKey[key] = Object.assign({
             id: "", user_id: null, email: String(email || "").toLowerCase(),
             first_name: "", last_name: "", display_name: "",
@@ -734,7 +746,8 @@ var WGSupa = (function () {
           var org = m.organizations && m.organizations.name;
           if (org) { r._orgs[org] = 1; r.last_org_name = org; }
         });
-        var rows = Object.keys(byKey).map(function (k) { return byKey[k]; });
+        var rows = Object.keys(byKey).map(function (k) { return byKey[k]; })
+          .filter(function (r, ix, a) { return a.indexOf(r) === ix; });
         var checks = rows.filter(function (r) {
           return r.pending_count > 0 && !r.membership_id && !r.user_id && r.email;
         }).map(function (r) {
@@ -761,11 +774,16 @@ var WGSupa = (function () {
               if (!r.user_id) r.user_id = "registered:" + r.email;
             }
             r.org_names = Object.keys(r._orgs).join(", ");
+            r.invitation_id = r._invitationId || null;
             delete r._orgs; delete r._hasAccount; delete r._invitationId;
             return r;
           });
         });
       });
+    },
+    ensureMyInviteeLink: function (invitationId) {
+      return req("POST", "/rest/v1/rpc/ensure_my_invitee_link",
+        { p_invitation: invitationId });
     },
     myInviteeOrgs: function (membershipId) {
       return req("POST", "/rest/v1/rpc/my_invitee_orgs",
