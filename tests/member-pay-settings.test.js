@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.74: تنظیمات حقوق پورسانت و غیره توسط پدرها انجام می‌شود. */
+/* ورژن 2.75: تنظیمات حقوق پورسانت و غیره توسط پدرها انجام می‌شود. */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
  client=fs.readFileSync("supabase-client.js","utf8"),
@@ -24,7 +24,7 @@ ok(auth.includes('ps("payByParent")'),"readonly note");
 ok(auth.includes("normalizePay(personalSettings(),lang())"),"reset keeps pay");
 /* Client + server enforcement. */
 ok((client.match(/set_member_pay_settings/g)||[]).length===2,"both edit paths save pay");
-ok(client.includes("pay_settings: i.pay_settings"),"pending fallback pay");
+ok(client.includes("r.pay_settings = r.pay_settings || i.pay_settings"),"pending fallback pay");
 ok(sql.includes("add column if not exists pay_settings"),"columns");
 ok(sql.includes("can_manage_descendant(p_membership)"),"parent permission");
 ok(sql.includes("inviter_id = auth.uid()"),"direct inviter permission");
@@ -34,6 +34,6 @@ ok(sql.includes("inv.pay_settings"),"accept copies pay");
 ok(sql.includes("pay_settings jsonb"),"lists return pay");
 ok(fs.readFileSync("supabase/schema.sql","utf8").includes("set_member_pay_settings"),"schema");
 ok(fs.readFileSync("supabase/setup.sql","utf8").includes("set_member_pay_settings"),"setup");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.74"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v113"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.75"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v114"),"cache");
 console.log("member-pay-settings",n,"ok");

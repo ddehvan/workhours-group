@@ -644,35 +644,65 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/remove_invitee_link_org",
         { p_link: linkId, p_target_membership: targetMembershipId });
     },
-    /* Pre-SQL fallback: my invitations and memberships, one row
-       per person per organization (membership_org_id set), so the
-       app can scope the list to the selected organization. */
+    /* ورژن 2.75 fallback if my_all_invitees RPC fails: pending and
+       accepted invitations + memberships + my invitee links.
+       A pending invitation whose email already has an account is
+       waiting_acceptance, so registered people still show here;
+       the pending invitation itself stays in the pending list.
+       Accepted memberships show active. */
     myInviteesFallback: function () {
       var me = api.user() && api.user().id;
+      var myEmail = String((api.user() || {}).email || "").toLowerCase();
       if (!me) return Promise.resolve([]);
-      var inv = req("GET", "/rest/v1/invitations?invited_by=eq." + me +
-        "&status=eq.accepted&select=*,organizations(name)&order=expires_at.desc")
+      var inv = req("GET", "/rest/v1/invitations?or=(invited_by.eq." + me +
+        ",invited_by_email.eq." + encodeURIComponent(myEmail) + ")" +
+        "&status=in.(pending,accepted)&select=*,organizations(name)&order=expires_at.desc")
         .catch(function () { return []; });
       var mem = req("GET", "/rest/v1/memberships?invited_by=eq." + me +
         "&select=*,organizations(name),profiles(display_name,first_name,last_name,blocked,user_emails(email,is_primary)),membership_branches(branch_id)")
         .catch(function () { return []; });
-      return Promise.all([inv, mem]).then(function (all) {
-        var byEmail = {};
+      var links = req("GET", "/rest/v1/invitee_links?inviter_id=eq." + me +
+        "&select=*&order=updated_at.desc")
+        .catch(function () { return []; });
+      return Promise.all([inv, mem, links]).then(function (all) {
+        var byKey = {};
+        function rowFor(email, orgId, seed) {
+          var key = String(email || "").toLowerCase() + "|" + (orgId || "");
+          return byKey[key] || (byKey[key] = Object.assign({
+            id: "", user_id: null, email: String(email || "").toLowerCase(),
+            first_name: "", last_name: "", display_name: "",
+            invitee_name: "", role: "employee", status: "pending",
+            blocked: false, org_names: "", last_org_name: "",
+            membership_id: null, membership_org_id: orgId || null,
+            branch_id: null, branch_ids: null, perms: null,
+            pay_settings: null, pending_count: 0, _orgs: {},
+            _hasAccount: false, _synthetic: true
+          }, seed || {}));
+        }
+        (all[2] || []).forEach(function (l) {
+          if (!l.email || String(l.email).toLowerCase() === myEmail) return;
+          if (l.status !== "pending" && l.status !== "accepted" && !l.invitee_id) return;
+          var r = rowFor(l.email, l.org_id, { id: l.id });
+          r.id = l.id; r._synthetic = false;
+          r.user_id = l.invitee_id || r.user_id;
+          r.invitee_name = l.invitee_name || r.invitee_name;
+          r.role = l.role || r.role;
+          if (l.status === "accepted") r.status = "accepted";
+          if (l.org_name) { r._orgs[l.org_name] = 1; r.last_org_name = l.org_name; }
+        });
         (all[0] || []).forEach(function (i) {
           var email = String(i.email || "").toLowerCase();
-          if (!email) return;
-          var key = email + "|" + (i.org_id || "");
-          var r = byEmail[key] || (byEmail[key] = {
-            id: "invite:" + i.id, user_id: null, email: email,
-            first_name: "", last_name: "", display_name: "",
-            invitee_name: "", role: i.role, status: i.status,
-            blocked: false, org_names: "", last_org_name: "",
-            membership_id: null, membership_org_id: i.org_id || null, branch_id: i.branch_id || null, branch_ids: i.branch_ids || null, perms: i.perms || null, pay_settings: i.pay_settings || null,
-            pending_count: 0, _orgs: {}
-          });
+          if (!email || email === myEmail) return;
+          var r = rowFor(email, i.org_id, { id: "invite:" + i.id });
+          if (!r.id) r.id = "invite:" + i.id;
+          r.invitee_name = i.invitee_name || r.invitee_name;
           r.role = i.role || r.role;
-          if (i.status === "accepted") r.status = "accepted";
+          r.branch_id = r.branch_id || i.branch_id || null;
+          r.branch_ids = r.branch_ids || i.branch_ids || null;
+          r.perms = r.perms || i.perms || null;
+          r.pay_settings = r.pay_settings || i.pay_settings || null;
           if (i.status === "pending") r.pending_count++;
+          if (i.status === "accepted") r.status = "accepted";
           var org = i.organizations && i.organizations.name;
           if (org) { r._orgs[org] = 1; r.last_org_name = org; }
         });
@@ -681,15 +711,10 @@ var WGSupa = (function () {
           var emails = p.user_emails || [];
           var primary = emails.find(function (e) { return e.is_primary; }) || emails[0] || {};
           var email = String(primary.email || "").toLowerCase();
-          var key = (email || ("user:" + m.user_id)) + "|" + (m.org_id || "");
-          var r = byEmail[key] || (byEmail[key] = {
-            id: "member:" + m.id, user_id: m.user_id, email: email,
-            first_name: "", last_name: "", display_name: "",
-            invitee_name: "", role: m.role, status: "accepted",
-            blocked: false, org_names: "", last_org_name: "",
-            membership_id: m.id, membership_org_id: m.org_id || null, branch_id: null, branch_ids: null, perms: m.perms || null, pay_settings: m.pay_settings || null,
-            pending_count: 0, _orgs: {}
-          });
+          var r = rowFor(email || ("user:" + m.user_id), m.org_id,
+            { id: "member:" + m.id });
+          if (!r.id) r.id = "member:" + m.id;
+          if (email) r.email = email;
           r.user_id = m.user_id;
           r.first_name = p.first_name || r.first_name;
           r.last_name = p.last_name || r.last_name;
@@ -705,11 +730,25 @@ var WGSupa = (function () {
           var org = m.organizations && m.organizations.name;
           if (org) { r._orgs[org] = 1; r.last_org_name = org; }
         });
-        return Object.keys(byEmail).map(function (k) {
-          var r = byEmail[k];
-          r.org_names = Object.keys(r._orgs).join(", ");
-          delete r._orgs;
-          return r;
+        var rows = Object.keys(byKey).map(function (k) { return byKey[k]; });
+        var checks = rows.filter(function (r) {
+          return r.pending_count > 0 && !r.membership_id && !r.user_id && r.email;
+        }).map(function (r) {
+          return api.emailHasAccount(r.email).then(function (v) {
+            r._hasAccount = v === true || (Array.isArray(v) && v[0] === true) || !!(v && (v.email_has_account || v.has_account || v.exists));
+          }).catch(function () { r._hasAccount = false; });
+        });
+        return Promise.all(checks).then(function () {
+          return rows.map(function (r) {
+            if (r.pending_count > 0 && !r.membership_id &&
+                (r.user_id || r._hasAccount)) {
+              r.status = "waiting_acceptance";
+              if (!r.user_id) r.user_id = "registered:" + r.email;
+            }
+            r.org_names = Object.keys(r._orgs).join(", ");
+            delete r._orgs; delete r._hasAccount;
+            return r;
+          });
         });
       });
     },
