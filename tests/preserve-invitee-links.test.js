@@ -77,6 +77,19 @@ ok(sql.includes("pg_trigger") && sql.includes("not t.tgisinternal") &&
    sql.includes("drop trigger if exists %I on public.%I"),
   "stale user triggers dropped by lookup");
 ok(sql.includes("shift_people"), "shift_people stale reference handled");
+for (const dead of ["group_invites", "group_members",
+                    "workspace_id"]) {
+  ok(sql.includes(dead), dead + " stale reference handled");
+}
+ok(sql.includes("p.prosrc ~* pat") &&
+   sql.includes("drop function if exists public.%I(%s) cascade"),
+  "stale functions dropped by prosrc lookup");
+ok(sql.includes("p.proname <> all (keep)") &&
+   sql.includes("'accept_invitation'") &&
+   sql.includes("'claim_my_invitee_links'"),
+  "current repo functions never dropped");
+ok(!sql.includes("rel.relname in ('invitee_links'"),
+  "stale cleanup covers whole public schema, not listed tables");
 for (const tbl of ["invitee_links", "invitations", "memberships",
                    "profiles", "user_emails"]) {
   ok(sql.includes("alter table public." + tbl +

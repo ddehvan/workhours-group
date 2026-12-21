@@ -8,11 +8,14 @@
 -- Real schema tables only; there is no shifts table in this
 -- schema (clock entries are record rows of type 'shift'), and
 -- nothing here references one.
--- The live database still carries stale prototype triggers whose
--- functions reference dropped tables (shifts / shift_people).
--- They are dropped first, by name lookup in pg_trigger /
--- pg_event_trigger, before any DDL or backfill can fire them;
--- backfill then also runs with user triggers disabled.
+-- The live database still carries stale prototype triggers and
+-- functions referencing dropped tables/columns (shifts,
+-- shift_people, group_invites, group_members, workspace_id).
+-- They are dropped first, across the whole public schema, by
+-- prosrc lookup in pg_proc / pg_trigger / pg_event_trigger,
+-- before any DDL or backfill can fire them; backfill then also
+-- runs with user triggers disabled. Current functions named in
+-- the repo SQL files are never dropped.
 -- ورژن 2.37: the app scopes «کسانی که من دعوت کرده‌ام» to the
 -- organization selected at the top (membership_org_id = link
 -- org_id); deleted-organization links show only in personal space.
@@ -23,21 +26,38 @@ set local check_function_bodies = off;
 -- function it calls, references the dropped prototype tables.
 -- Such a trigger can only fail; nothing current uses those tables.
 do $$
-declare r record;
+declare
+  r record;
+  pat text := '\m(shifts|shift_people|group_invites|'
+    || 'group_members|workspace_id)\M';
+  keep text[] := array[
+    'accept_invitation', 'can_see_user', 'claim_my_invitee_links',
+    'delete_my_invitee_link', 'delete_organization',
+    'guard_organization_block', 'invitation_link_sync',
+    'invite_link_info', 'is_member', 'is_org_blocked', 'is_owner',
+    'membership_link_sync', 'my_all_invitees',
+    'my_pending_invitations', 'my_role', 'set_organization_blocked',
+    'sync_invitee_link', 'sync_invitee_link_org',
+    'transfer_manager', 'update_my_invitee'];
 begin
+  -- Event triggers anywhere whose function (or a function it
+  -- calls) references a dropped prototype table/column.
   for r in
     select e.evtname as name
     from pg_event_trigger e
     join pg_proc p on p.oid = e.evtfoid
-    where p.prosrc ~* '\m(shifts|shift_people)\M'
+    where p.proname <> all (keep)
+      and (p.prosrc ~* pat
        or exists (select 1 from pg_proc c
                   where c.pronamespace = 'public'::regnamespace
                     and c.oid <> p.oid
-                    and c.prosrc ~* '\m(shifts|shift_people)\M'
-                    and p.prosrc ~* ('\m' || c.proname || '\s*\('))
+                    and c.proname <> all (keep)
+                    and c.prosrc ~* pat
+                    and p.prosrc ~* ('\m' || c.proname || '\s*\(')))
   loop
     execute format('drop event trigger if exists %I', r.name);
   end loop;
+  -- Table triggers on EVERY public table, same test.
   for r in
     select t.tgname as name, rel.relname as tbl
     from pg_trigger t
@@ -45,32 +65,28 @@ begin
     join pg_namespace n on n.oid = rel.relnamespace
     join pg_proc p on p.oid = t.tgfoid
     where n.nspname = 'public' and not t.tgisinternal
-      and rel.relname in ('invitee_links', 'invitations',
-        'memberships', 'profiles', 'user_emails', 'organizations',
-        'membership_branches')
-      and (p.prosrc ~* '\m(shifts|shift_people)\M'
+      and p.proname <> all (keep)
+      and (p.prosrc ~* pat
        or exists (select 1 from pg_proc c
                   where c.pronamespace = 'public'::regnamespace
                     and c.oid <> p.oid
-                    and c.prosrc ~* '\m(shifts|shift_people)\M'
+                    and c.proname <> all (keep)
+                    and c.prosrc ~* pat
                     and p.prosrc ~* ('\m' || c.proname || '\s*\(')))
   loop
     execute format('drop trigger if exists %I on public.%I',
       r.name, r.tbl);
   end loop;
-  -- Same for stale rules / check constraints on those tables:
-  -- a rule rewrites the backfill UPDATE itself, and a check
-  -- constraint is evaluated even with triggers disabled.
+  -- Stale rules / check constraints on every public table: a rule
+  -- rewrites the backfill UPDATE itself, and a check constraint
+  -- is evaluated even with triggers disabled.
   for r in
     select rw.rulename as name, rel.relname as tbl
     from pg_rewrite rw
     join pg_class rel on rel.oid = rw.ev_class
     join pg_namespace n on n.oid = rel.relnamespace
     where n.nspname = 'public' and rw.rulename <> '_RETURN'
-      and rel.relname in ('invitee_links', 'invitations',
-        'memberships', 'profiles', 'user_emails', 'organizations',
-        'membership_branches')
-      and pg_get_ruledef(rw.oid) ~* '\m(shifts|shift_people)\M'
+      and pg_get_ruledef(rw.oid) ~* pat
   loop
     execute format('drop rule if exists %I on public.%I',
       r.name, r.tbl);
@@ -81,15 +97,27 @@ begin
     join pg_class rel on rel.oid = con.conrelid
     join pg_namespace n on n.oid = rel.relnamespace
     where n.nspname = 'public' and con.contype = 'c'
-      and rel.relname in ('invitee_links', 'invitations',
-        'memberships', 'profiles', 'user_emails', 'organizations',
-        'membership_branches')
-      and pg_get_constraintdef(con.oid)
-          ~* '\m(shifts|shift_people)\M'
+      and pg_get_constraintdef(con.oid) ~* pat
   loop
     execute format(
       'alter table public.%I drop constraint if exists %I',
       r.tbl, r.name);
+  end loop;
+  -- Finally the stale functions themselves, so nothing can call
+  -- them again. Current repo functions (keep list) are excluded;
+  -- cascade only removes objects depending on a stale function,
+  -- which could only fail when fired.
+  for r in
+    select p.proname as name,
+           pg_get_function_identity_arguments(p.oid) as args
+    from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public'
+      and p.proname <> all (keep)
+      and p.prosrc ~* pat
+  loop
+    execute format('drop function if exists public.%I(%s) cascade',
+      r.name, r.args);
   end loop;
 end $$;
 
