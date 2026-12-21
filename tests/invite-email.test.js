@@ -34,7 +34,7 @@ has("inviteEmailStatus-", "result beside pending invitation", auth);
 has("scrollInviteEmailStatus", "result scrolled into view", auth);
 has('(Deno.env.get("GMAIL_USER") || "").trim()', "gmail user trimmed");
 has('|| "Payroll"', "sender name defaults to Payroll");
-// ورژن 2.80: Davoud reverted the 2.16 owner-only restriction once
+// ورژن 2.81: Davoud reverted the 2.16 owner-only restriction once
 // the dedicated Payroll Gmail was set up. Platform owner OR active
 // manager of the invitation's organization may send (pre-2.16
 // behavior); assistant_manager/deputy cannot, matching canManageOrg.
@@ -47,7 +47,7 @@ assert.ok(!fn.includes("invite.invited_by !== me.id"),
 has('o.myRole==="manager"', "UI gates invitations to owner/manager", auth);
 console.log("invite-email tests passed:", n);
 
-// ورژن 2.80 regression: deployed function expected body.invitationId
+// ورژن 2.81 regression: deployed function expected body.invitationId
 // while client sent invitation_id, so auto-send failed with
 // "invitationId required". Client now sends both names and the
 // function accepts both; resend uses the same sendInvitationEmail.

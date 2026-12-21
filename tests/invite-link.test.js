@@ -18,7 +18,7 @@ ok(auth.includes('function inviteCanRegister(){ return !!(inviteLink && inviteLi
 ok(auth.includes('function canRegister(){ return inviteCanRegister() || bootstrapNeeded; }'),
    "registration also on fresh first run only");
 ok(!auth.includes('id="tabUp"') && !auth.includes('id="tabIn"'),
-   "no sign-in/create tabs at all (ورژن 2.80)");
+   "no sign-in/create tabs at all (ورژن 2.81)");
 ok(auth.includes("var signupForm = canRegister() && !inviteLogin;"),
    "valid invite link = create-account form first, login on request (2.28)");
 ok(!auth.includes(': \'<div class="authTabs">'), "no unconditional auth tabs");
@@ -56,9 +56,9 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v119"), "cache v107");
+ok(sw.includes("workhours-group-v120"), "cache v107");
 
-/* ورژن 2.80 regression: Davoud reopened the app and the create-account
+/* ورژن 2.81 regression: Davoud reopened the app and the create-account
    form was back for dehvan.davoud@gmail.com (account exists, Berre
    manager invitation accepted). The ?invite= param lingered in the
    tab URL through confirmation return / sign-in / sign-out. */
@@ -90,7 +90,7 @@ ok(!auth.includes("supaResend"), "no resend-confirmation button anywhere");
      "valid pending invite: create form first");
 })();
 
-/* ورژن 2.80: email stability + locked styling */
+/* ورژن 2.81: email stability + locked styling */
 const css = read("styles.css");
 ok(auth.includes("if (inviteCanRegister()) keep.email = inviteLink.email;"),
    "invited email never overwritten from DOM");
@@ -98,10 +98,10 @@ ok(auth.includes("esc(signupForm && inviteCanRegister() ? inviteLink.email : kee
    "email value always from invite link on create form");
 ok(css.includes("input.lockedEmail") && css.includes("background:#e9eded"),
    "locked email grey background");
-ok(read("index.html").includes("Version 2.80"), "version 2.68 label");
+ok(read("index.html").includes("Version 2.81"), "version 2.68 label");
 console.log("invite-link.test.js: " + n + " checks passed");
 
-/* ورژن 2.80: go-to-login from invite registration */
+/* ورژن 2.81: go-to-login from invite registration */
 ok(auth.includes('id="supaGoLogin"') && auth.includes('t("goToLogin")'), "go-to-login button on register page");
 ok(auth.includes('id="supaBackRegister"'), "back-to-register button on login page");
 ok(auth.includes("keep.email = inviteLink ? inviteLink.email : keep.email;"), "login email prefilled with invited email");
