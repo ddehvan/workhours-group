@@ -25,7 +25,7 @@ has("m.role = 'manager'", "manager/owner only on server", sql);
 has("grant execute on function public.email_has_account(text) to authenticated;",
   "authenticated only", sql);
 has("var wantEmail=!tickEl||tickEl.checked;", "send respects tick");
-has('if(!wantEmail){msg=t("inviteSaved");msgErr=false;return null;}',
+has('if(!wantEmail){msgSeq++;msg=t("inviteSaved");msgErr=false;return null;}',
   "unchecked member: invitation created without email");
 has("d.emailMember=knownExistingEmail(d.email);d.emailTick=false;",
   "invitee-button fill resets tick to member default");

@@ -25,6 +25,6 @@ ok(auth.includes("orgSheetBackdrop")&&auth.includes('id="orgSheetClose"'),"sheet
 ok(css.includes(".orgSheet{")&&css.includes("max-height:84dvh"),"sheet fits screen");
 ok(css.includes("touch-action:pan-y")&&css.includes("-webkit-overflow-scrolling:touch"),"smooth touch scroll");
 ok(auth.includes('document.body.style.overflow=orgPickerOpen?"hidden":""'),"body lock while sheet open");
-ok(read("index.html").includes("Version 2.56"),"version");
-ok(read("sw.js").includes("workhours-group-v95"),"cache");
+ok(read("index.html").includes("Version 2.57"),"version");
+ok(read("sw.js").includes("workhours-group-v96"),"cache");
 console.log("org-list-owner-settings tests passed:",n);

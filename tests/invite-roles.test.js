@@ -30,8 +30,8 @@ ok(fs.readFileSync("supabase/per-user-settings.sql","utf8").includes("orgs_owner
 ok(sql.includes("can_invite_role(m.org_id, m.role)"),"email check any inviter");
 ok(edge.includes("user_settings?org_id="),"edge reads manager personal copy");
 ok(edge.includes('m.role === "sales_manager"'),"edge default sales");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.56"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v95"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.57"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v96"),"cache");
 ok(auth.includes("function canSeeOrgMembers()"),"higher manager sees below");
 ok(auth.includes("orgMembersHtml()"),"members list");
 ok(auth.includes('t("invitedByLabel")'),"inviter shown");
