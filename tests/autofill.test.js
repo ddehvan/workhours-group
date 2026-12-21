@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.69: Android offered saved username/password credentials on the
+/* ورژن 2.70: Android offered saved username/password credentials on the
    profile phone field (Davoud Dec 20 11:40). Profile and password fields
    must be separate forms with correct autocomplete semantics everywhere. */
 const assert = require("assert");
@@ -65,8 +65,8 @@ has('id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomp
 has('id="inviteName" name="invite-name" autocomplete="off"', "invitee name no autofill");
 
 /* Version + cache bump. */
-assert.ok(index.includes("Version 2.69"), "index version 2.68"); n++;
-assert.ok(app.includes('version:"ورژن 2.69"'), "FA ورژن 2.69"); n++;
-assert.ok(sw.includes("workhours-group-v108"), "cache v107"); n++;
+assert.ok(index.includes("Version 2.70"), "index version 2.68"); n++;
+assert.ok(app.includes('version:"ورژن 2.70"'), "FA ورژن 2.70"); n++;
+assert.ok(sw.includes("workhours-group-v109"), "cache v107"); n++;
 
 console.log("autofill tests passed:", n);
