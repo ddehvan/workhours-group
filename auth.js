@@ -292,25 +292,11 @@
     fa:{inviteePending:"در انتظار",inviteeNoOrg:"فعلاً مجموعه‌ای ندارد",inviteeAllNote:"کسانی که به همین مجموعه‌ی انتخاب‌شده دعوت کرده‌اید.",claimInvitee:"افزودن دعوت‌شده‌ی موجود با ایمیل",claimInviteeNote:"اگر دعوت‌شده‌ی قدیمی به‌علت حذف مجموعه در فهرست نیست، ایمیل حسابش را بنویسید تا به این فهرست برگردد.",claimInviteeBtn:"افزودن به دعوت‌شده‌های من",inviteeSetupAll:"برای ماندن دعوت‌شده‌ها بعد از حذف مجموعه، فایل supabase/my-invitees-all.sql را یک بار در Supabase SQL Editor اجرا کنید."},
     tr:{inviteePending:"Bekliyor",inviteeNoOrg:"Şu anda kuruluşu yok",inviteeAllNote:"Seçili kuruluşa davet ettiğiniz kişiler.",claimInvitee:"Var olan davetliyi e-postayla ekle",claimInviteeNote:"Eski bir davetli kuruluşu silindiği için listede yoksa, hesabının e-postasını yazın; listeye geri gelsin.",claimInviteeBtn:"Davetlilerime ekle",inviteeSetupAll:"Davetlilerin kuruluş silindikten sonra da kalması için supabase/my-invitees-all.sql dosyasını Supabase SQL Editor’da bir kez çalıştırın."}
   };
-  /* ورژن 2.46: نقش در این مجموعه جدا از مدیر برنامه است. */
-  var ROLE_IN_ORG_STR = {
-    en:{roleInOrg:"Role in this organization"},
-    fa:{roleInOrg:"نقش در این مجموعه"},
-    tr:{roleInOrg:"Bu kuruluşdaki rol"},
-    fr:{roleInOrg:"Rôle dans cette organisation"},
-    az:{roleInOrg:"Bu təşkilatdakı rol"},
-    es:{roleInOrg:"Rol en esta organización"},
-    ru:{roleInOrg:"Роль в этой организации"},
-    ar:{roleInOrg:"الدور في هذه المنظمة"},
-    pa:{roleInOrg:"ਇਸ ਸੰਸਥਾ ਵਿੱਚ ਭੂਮਿਕਾ"},
-    hi:{roleInOrg:"इस संगठन में भूमिका"},
-    zh:{roleInOrg:"在此组织中的角色"},
-    it:{roleInOrg:"Ruolo in questa organizzazione"},
-    tl:{roleInOrg:"Role sa organisasyong ito"},
-    uk:{roleInOrg:"Роль у цій організації"}
-  };
+  /* ورژن 2.47: مدیر برنامه در همه‌ی مجموعه‌ها فقط مدیر برنامه است
+     (Davoud Dec 20: «فعلا نقشم در همه آنها مدیر برنامه است»).
+     نقش در این مجموعه برای او نمایش داده نمی‌شود. */
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ROLE_IN_ORG_STR[lang()] && ROLE_IN_ORG_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ROLE_IN_ORG_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -407,16 +393,13 @@
   function publicHtml() {
     return '<section class="hero"><h2>' + t("welcome") + "</h2><p>" + t("intro") + "</p></section>";
   }
-  /* ورژن 2.46: مدیر برنامه نقش کلی است و مدیر مجموعه بودن از
-     ساختن مجموعه نمی‌آید (Davoud Dec 20: «نمیشود که من هم برنامه
-     باشم و هم مدیر مجموعه» و «شاید در یک مجموعه ای نقش دیگری
-     داشته باشم»). A per-organization role may exist alongside
-     مدیر برنامه, shown separately as نقش در این مجموعه, only
-     when explicitly assigned in that organization. Membership
-     is kept; menus/permissions stay program-manager (no بخش‌ها). */
+  /* ورژن 2.47: فعلا نقش مدیر برنامه در همه‌ی مجموعه‌ها فقط
+     مدیر برنامه است (Davoud Dec 20: «فعلا نقشم در همه آنها
+     مدیر برنامه است»). Even if a membership role exists, it is
+     never shown for the program manager in selector/header. */
   function myRoleLabel(o){
     if(spaces&&spaces.owner){
-      return t("platformManager")+(o.myRole?" · "+t("roleInOrg")+": "+(t(o.myRole)||o.myRole):"");
+      return t("platformManager");
     }
     return t("role")+": "+(t(o.myRole)||o.myRole||"");
   }
@@ -932,7 +915,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.46"),
+      return {name:WGRestore.backupFileName(now,"2.47"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }

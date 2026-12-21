@@ -59,8 +59,8 @@ ok(sql.includes("me.org_id = l.org_id"),
 ok(client.includes("claim_my_invitee_links"), "client claim RPC");
 ok(auth.includes("WGSupa.claimMyInviteeLinks()"),
   "claim before loading invitees");
-ok(app.includes("ورژن 2.46"), "version 2.45");
-ok(sw.includes("workhours-group-v85"), "cache v79");
+ok(app.includes("ورژن 2.47"), "version 2.45");
+ok(sw.includes("workhours-group-v86"), "cache v79");
 
 ok(!sql.split("\n").some(l => l.includes("public.shifts") &&
    !l.trim().startsWith("--")), "no shifts table reference");

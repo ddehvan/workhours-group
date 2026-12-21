@@ -26,6 +26,6 @@ ok(auth.includes("WGSupa.invite(o.id,email,role,branch,"), "branch passed to inv
 ok(client.includes("branch_id: branchId || null"), "branch_id saved on invitation");
 ok((auth.match(/allBranches:"/g) || []).length === 14, "all-departments in 14 languages");
 ok((auth.match(/inviteBranch:"/g) || []).length === 14, "scope label in 14 languages");
-ok(read("index.html").includes("Version 2.46"), "version 2.45");
-ok(read("sw.js").includes("workhours-group-v85"), "cache v72");
+ok(read("index.html").includes("Version 2.47"), "version 2.45");
+ok(read("sw.js").includes("workhours-group-v86"), "cache v72");
 console.log("invite-branch-choice.test.js: " + n + " checks passed");
