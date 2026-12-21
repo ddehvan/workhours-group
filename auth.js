@@ -177,13 +177,32 @@
     tl:{errEmailNotConfirmed:"Hindi pa kumpirmado ang email. Kumpirmahin muna ang email mo, tapos mag-sign in.",errInvalidCredentials:"Mali ang email o password.",errUserExists:"May account na sa email na ito. Mag-sign in.",errWeakPassword:"Hindi sapat ang lakas ng password.",errInvalidEmail:"Maglagay ng wastong email.",errRateLimit:"Masyadong maraming subok. Maghintay sandali at subukan ulit.",errSignupsDisabled:"Sarado muna ang bagong registration.",errNetwork:"Hindi maabot ang server. Suriin ang connection at subukan ulit.",errAuthGeneric:"May nangyaring mali. Subukan ulit."},
     uk:{errEmailNotConfirmed:"Пошту не підтверджено. Спочатку підтвердьте пошту, потім увійдіть.",errInvalidCredentials:"Неправильна пошта або пароль.",errUserExists:"Обліковий запис із цією поштою вже існує. Увійдіть.",errWeakPassword:"Пароль недостатньо надійний.",errInvalidEmail:"Введіть правильну пошту.",errRateLimit:"Забагато спроб. Зачекайте трохи і спробуйте ще раз.",errSignupsDisabled:"Нову реєстрацію зараз вимкнено.",errNetwork:"Не вдалося зв’язатися з сервером. Перевірте з’єднання і спробуйте ще раз.",errAuthGeneric:"Щось пішло не так. Спробуйте ще раз."}
   };
+  /* ورژن 2.38: «ارسال ایمیل» tick in the invitation form (Davoud):
+     member email -> tick enabled, unchecked by default; new email ->
+     tick checked and disabled, the email is always sent. */
+  var EMAIL_TICK_STR = {
+    en:{inviteEmailTick:"Send email",inviteEmailTickMember:"This email already has an account. Tick to email the invitation too.",inviteEmailTickNew:"New email: the invitation email is always sent."},
+    fa:{inviteEmailTick:"ارسال ایمیل",inviteEmailTickMember:"این ایمیل از قبل حساب دارد. اگر می‌خواهید دعوتنامه ایمیل هم شود، تیک بزنید.",inviteEmailTickNew:"ایمیل جدید است؛ دعوتنامه حتما ایمیل می‌شود."},
+    tr:{inviteEmailTick:"E-posta gönder",inviteEmailTickMember:"Bu e-postanın zaten hesabı var. Davetin e-postayla da gitmesi için işaretleyin.",inviteEmailTickNew:"Yeni e-posta: davet e-postası her zaman gönderilir."},
+    fr:{inviteEmailTick:"Envoyer un e-mail",inviteEmailTickMember:"Cet e-mail a déjà un compte. Cochez pour envoyer aussi l’invitation par e-mail.",inviteEmailTickNew:"Nouvel e-mail : l’invitation est toujours envoyée par e-mail."},
+    az:{inviteEmailTick:"E-poçt göndər",inviteEmailTickMember:"Bu e-poçtun artıq hesabı var. Dəvətin e-poçtla da getməsi üçün işarələyin.",inviteEmailTickNew:"Yeni e-poçt: dəvət e-poçtu həmişə göndərilir."},
+    es:{inviteEmailTick:"Enviar correo",inviteEmailTickMember:"Este correo ya tiene una cuenta. Marque para enviar también la invitación por correo.",inviteEmailTickNew:"Correo nuevo: la invitación siempre se envía por correo."},
+    ru:{inviteEmailTick:"Отправить письмо",inviteEmailTickMember:"У этой почты уже есть аккаунт. Отметьте, чтобы приглашение пришло и по почте.",inviteEmailTickNew:"Новая почта: письмо с приглашением отправляется всегда."},
+    ar:{inviteEmailTick:"إرسال بريد",inviteEmailTickMember:"هذا البريد لديه حساب بالفعل. ضع علامة لإرسال الدعوة بالبريد أيضا.",inviteEmailTickNew:"بريد جديد: رسالة الدعوة ترسل دائما."},
+    pa:{inviteEmailTick:"ਈਮੇਲ ਭੇਜੋ",inviteEmailTickMember:"ਇਸ ਈਮੇਲ ਦਾ ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ। ਸੱਦਾ ਈਮੇਲ ਨਾਲ ਵੀ ਭੇਜਣ ਲਈ ਨਿਸ਼ਾਨ ਲਗਾਓ।",inviteEmailTickNew:"ਨਵੀਂ ਈਮੇਲ: ਸੱਦੇ ਦੀ ਈਮੇਲ ਹਮੇਸ਼ਾ ਭੇਜੀ ਜਾਂਦੀ ਹੈ।"},
+    hi:{inviteEmailTick:"ईमेल भेजें",inviteEmailTickMember:"इस ईमेल का पहले से खाता है। निमंत्रण ईमेल से भी भेजने के लिए टिक करें।",inviteEmailTickNew:"नया ईमेल: निमंत्रण ईमेल हमेशा भेजा जाता है।"},
+    zh:{inviteEmailTick:"发送邮件",inviteEmailTickMember:"此邮箱已有账户。勾选后邀请也会通过邮件发送。",inviteEmailTickNew:"新邮箱：邀请邮件一定会发送。"},
+    it:{inviteEmailTick:"Invia e-mail",inviteEmailTickMember:"Questa e-mail ha già un account. Seleziona per inviare l’invito anche via e-mail.",inviteEmailTickNew:"Nuova e-mail: l’invito viene sempre inviato via e-mail."},
+    tl:{inviteEmailTick:"Magpadala ng email",inviteEmailTickMember:"May account na ang email na ito. Lagyan ng tsek para ma-email din ang imbitasyon.",inviteEmailTickNew:"Bagong email: laging ipinapadala ang email ng imbitasyon."},
+    uk:{inviteEmailTick:"Надіслати лист",inviteEmailTickMember:"Ця пошта вже має обліковий запис. Позначте, щоб запрошення надійшло і поштою.",inviteEmailTickNew:"Нова пошта: лист із запрошенням надсилається завжди."}
+  };
   var INVITEE_ALL_STR = {
     en:{inviteePending:"Pending",inviteeNoOrg:"No organization now",inviteeAllNote:"People you invited to the selected organization.",claimInvitee:"Add an existing invitee by email",claimInviteeNote:"If an older invitee is missing because their organization was deleted, enter their account email to bring them back into this list.",claimInviteeBtn:"Add to my invitees",inviteeSetupAll:"To keep invitees after an organization is deleted, run supabase/my-invitees-all.sql once in Supabase SQL Editor."},
     fa:{inviteePending:"در انتظار",inviteeNoOrg:"فعلاً مجموعه‌ای ندارد",inviteeAllNote:"کسانی که به همین مجموعه‌ی انتخاب‌شده دعوت کرده‌اید.",claimInvitee:"افزودن دعوت‌شده‌ی موجود با ایمیل",claimInviteeNote:"اگر دعوت‌شده‌ی قدیمی به‌علت حذف مجموعه در فهرست نیست، ایمیل حسابش را بنویسید تا به این فهرست برگردد.",claimInviteeBtn:"افزودن به دعوت‌شده‌های من",inviteeSetupAll:"برای ماندن دعوت‌شده‌ها بعد از حذف مجموعه، فایل supabase/my-invitees-all.sql را یک بار در Supabase SQL Editor اجرا کنید."},
     tr:{inviteePending:"Bekliyor",inviteeNoOrg:"Şu anda kuruluşu yok",inviteeAllNote:"Seçili kuruluşa davet ettiğiniz kişiler.",claimInvitee:"Var olan davetliyi e-postayla ekle",claimInviteeNote:"Eski bir davetli kuruluşu silindiği için listede yoksa, hesabının e-postasını yazın; listeye geri gelsin.",claimInviteeBtn:"Davetlilerime ekle",inviteeSetupAll:"Davetlilerin kuruluş silindikten sonra da kalması için supabase/my-invitees-all.sql dosyasını Supabase SQL Editor’da bir kez çalıştırın."}
   };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -252,7 +271,7 @@
     savePref("recent-orgs", JSON.stringify(recentOrgIds));
   }
   loadUserPrefs();
-  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branch:"",lang:"",texts:{},inviteId:""};
+  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branch:"",lang:"",texts:{},inviteId:"",emailMember:false,emailTick:false,emailTickFor:""};
   /* Personal invitation link (?invite=<uuid>): registration shows only for
      a valid pending invitation; public landing is sign-in only. */
   var inviteLinkId=""; try{ inviteLinkId=new URLSearchParams(location.search).get("invite")||""; }catch(e){}
@@ -423,7 +442,7 @@
   function ensureInviteDraft(o){
     if(!o) return inviteDraft;
     if(inviteDraft.orgId!==o.id){
-      inviteDraft={orgId:o.id,name:"",email:"",role:"manager",branch:"",lang:defaultInviteLang(o),texts:{}};
+      inviteDraft={orgId:o.id,name:"",email:"",role:"manager",branch:"",lang:defaultInviteLang(o),texts:{},inviteId:"",emailMember:false,emailTick:false,emailTickFor:""};
     }
     if(!inviteDraft.lang) inviteDraft.lang=defaultInviteLang(o);
     if(inviteDraft.texts[inviteDraft.lang]==null)
@@ -487,6 +506,43 @@
       return emails.indexOf(email)>=0 || String(m.email||"").toLowerCase()===email;
     }) || (inviteRows||[]).some(function(i){return i.status==="accepted"&&String(i.email||"").toLowerCase()===email;});
   }
+  /* ورژن 2.38: email tick state. Member (existing account) -> enabled,
+     unchecked by default; new email -> checked and disabled. */
+  function inviteEmailTickState(d){
+    var email=String(d.email||"").trim().toLowerCase();
+    var member=!!d.emailMember || knownExistingEmail(email);
+    var checked=member ? (d.emailTickFor===email ? !!d.emailTick : false) : true;
+    return {member:member,checked:checked,disabled:!member};
+  }
+  var inviteEmailCheckTimer=null, inviteEmailCheckFor="";
+  function refreshInviteEmailTick(){
+    var o=selectedOrg(); if(!o) return;
+    var d=ensureInviteDraft(o), st=inviteEmailTickState(d);
+    var box=document.getElementById("inviteEmailTick");
+    if(box){ box.checked=st.checked; box.disabled=st.disabled; }
+    var note=document.getElementById("inviteEmailTickNote");
+    if(note) note.textContent=t(st.member?"inviteEmailTickMember":"inviteEmailTickNew");
+  }
+  function checkInviteEmailMember(){
+    var o=selectedOrg(); if(!o) return;
+    var d=ensureInviteDraft(o);
+    var email=String(d.email||"").trim().toLowerCase();
+    if(knownExistingEmail(email)){ d.emailMember=true; refreshInviteEmailTick(); return; }
+    d.emailMember=false; refreshInviteEmailTick();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
+    if(inviteEmailCheckTimer) clearTimeout(inviteEmailCheckTimer);
+    inviteEmailCheckFor=email;
+    inviteEmailCheckTimer=setTimeout(function(){
+      if(!WGSupa.emailHasAccount) return;
+      WGSupa.emailHasAccount(email).then(function(r){
+        var member=(r===true)||(Array.isArray(r)&&r[0]===true)||!!(r&&r.email_has_account);
+        if(inviteEmailCheckFor!==email) return;
+        var d2=ensureInviteDraft(selectedOrg());
+        if(String(d2.email||"").trim().toLowerCase()!==email) return;
+        d2.emailMember=member; refreshInviteEmailTick();
+      }).catch(function(){/* SQL not run yet: local detection only */});
+    },400);
+  }
   function invitePreviewText(o, existing){
     var d=ensureInviteDraft(o);
     var text=d.texts[d.lang]||"";
@@ -504,6 +560,8 @@
     if((el=document.getElementById("inviteRole"))) d.role=el.value;
     if((el=document.getElementById("inviteBranch"))) d.branch=el.value;
     if((el=document.getElementById("inviteTemplate"))) d.texts[d.lang]=el.value;
+    if((el=document.getElementById("inviteEmailTick"))&&!el.disabled){
+      d.emailTick=el.checked; d.emailTickFor=String(d.email||"").trim().toLowerCase(); }
   }
   function updateInvitePreview(){
     syncInviteDraftFromDom();
@@ -659,7 +717,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.37"),
+      return {name:WGRestore.backupFileName(now,"2.38"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -876,6 +934,7 @@
       '<label class="f">'+t("inviteRole")+'</label>'+roleChoice(d.role)+
       '<label class="f">'+t("inviteBranch")+'</label>'+branchChoice()+
       '<label class="f">'+t("templateLang")+'</label>'+choiceHtml("inviteSendLang",inviteLangOptions(),d.lang)+
+      (function(){var st=inviteEmailTickState(d);return '<label class="checkRow"><input type="checkbox" id="inviteEmailTick"'+(st.checked?" checked":"")+(st.disabled?" disabled":"")+'><span>'+t("inviteEmailTick")+'</span></label><p class="small" id="inviteEmailTickNote">'+t(st.member?"inviteEmailTickMember":"inviteEmailTickNew")+'</p>';})()+
       '<label class="f">'+t("preview")+'</label><div id="inviteSendPreview" class="previewBox" dir="auto">'+esc(invitePreviewText(o))+'</div>'+
       '<button class="bigBtn teal" id="inviteSend" type="button">'+t("sendInvite")+'</button>'+
       '<p class="small">'+t("templateInSettings")+'</p>'+
@@ -1108,7 +1167,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-remove-member");});if(!m||!isMyInviteeMember(m))return;var name=memberName(m)||memberEmail(m);var pending=m.status==="pending"||!m.user_id;var text=pending?t("confirmRemoveMember").replace("{name}",name).replace("{org}",m.org_names||m.last_org_name||""):t("confirmDeleteUser").replace("{name}",name);if(!pending&&m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;WGSupa.deleteMyInviteeLink(m.id).then(function(){editingMemberId=null;msg=t("userDeleted").replace("{name}",name);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/delete_my_invitee_link|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=memberRows.find(function(x){return x.id===btn.getAttribute("data-anchor-member");});if(!anchor||!isMyInviteeMember(anchor))return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;WGSupa.removeInviteeLinkOrg(anchor.id,btn.getAttribute("data-remove-org-member")).then(function(){msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData();}).then(function(){var m2=memberRows.find(function(x){return x.id===anchor.id;});if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msg=/remove_invitee_link_org|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-block-member");});if(!m||!isMyInviteeMember(m)||!m.user_id)return;var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name)))return;WGSupa.setInviteeLinkBlocked(m.id,blocked).then(function(){msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",m.org_names||"");msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/set_invitee_link_blocked|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-invite-member]"),function(btn){btn.onclick=function(){var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-invite-member");});var o=selectedOrg();if(!m||!isMyInviteeMember(m)||!o||!canManageOrg())return;/* ورژن 2.30: send-invitation beside invitee auto-fills form, scrolls to it, waits for ارسال; never auto-sends. */var d=ensureInviteDraft(o);d.name=memberName(m)||"";d.email=memberEmail(m)||"";d.role=m.role||"employee";d.branch=(m.membership_org_id===o.id?(m.branch_id||((m.membership_branches||[])[0]||{}).branch_id||""):"");d.inviteId="";orgTab="invites";savePref("org-tab",orgTab);render();var sec=document.getElementById("inviteFormSection");if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-invite-member]"),function(btn){btn.onclick=function(){var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-invite-member");});var o=selectedOrg();if(!m||!isMyInviteeMember(m)||!o||!canManageOrg())return;/* ورژن 2.30: send-invitation beside invitee auto-fills form, scrolls to it, waits for ارسال; never auto-sends. */var d=ensureInviteDraft(o);d.name=memberName(m)||"";d.email=memberEmail(m)||"";d.role=m.role||"employee";d.branch=(m.membership_org_id===o.id?(m.branch_id||((m.membership_branches||[])[0]||{}).branch_id||""):"");d.inviteId="";d.emailMember=knownExistingEmail(d.email);d.emailTick=false;d.emailTickFor="";orgTab="invites";savePref("org-tab",orgTab);render();var sec=document.getElementById("inviteFormSection");if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-member]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-member");editingMemberId=editingMemberId===id?null:id;render();if(editingMemberId){var m=memberRows.find(function(x){return x.id===id;});if(m)loadInviteeOrgs(m);}};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-save-member");});if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){msg=t("errInvalidEmail");msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchEl=document.getElementById("memberEditBranch");WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchEl?branchEl.value:"",!!branchEl).then(function(){editingMemberId=null;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/update_my_invitee_link|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
@@ -1144,8 +1203,13 @@
     if((b=document.getElementById("inviteSend")))b.onclick=sendInvite;
     ["inviteName","inviteEmail","inviteTemplate"].forEach(function(id){
       var el=document.getElementById(id);
-      if(el) el.addEventListener("input", updateInvitePreview);
+      if(el) el.addEventListener("input", function(){
+        updateInvitePreview();
+        if(id==="inviteEmail") checkInviteEmailMember();
+      });
     });
+    if((b=document.getElementById("inviteEmailTick")))b.onchange=function(){syncInviteDraftFromDom();};
+    if(document.getElementById("inviteEmailTick")) checkInviteEmailMember();
     Array.prototype.forEach.call(document.querySelectorAll("[data-insert-var]"),function(btn){btn.onclick=function(){
       var ta=document.getElementById("inviteTemplate"); if(!ta)return;
       var token="{{"+btn.getAttribute("data-insert-var")+"}}";
@@ -1427,6 +1491,9 @@
            and organization managers alike (sender is the dedicated
            Payroll Gmail). sendInvite already requires canManageOrg:
            platform owner or manager; assistant_manager cannot. */
+        var tickEl=document.getElementById("inviteEmailTick");
+        var wantEmail=!tickEl||tickEl.checked;
+        if(!wantEmail){msg=t("inviteSaved");msgErr=false;return null;}
         return WGSupa.inviteLinkInfo(row.id).then(function(rows2){
             var r2=Array.isArray(rows2)?rows2[0]:rows2;
             return !!(r2&&r2.has_account);

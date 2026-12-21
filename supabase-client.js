@@ -159,6 +159,11 @@ var WGSupa = (function () {
     inviteLinkInfo: function (id) {
       return req("POST", "/rest/v1/rpc/invite_link_info", { p_invitation: id }, false);
     },
+    /* ورژن 2.38: does this email already have an account? (email tick
+       in the invitation form; manager/owner only on the server). */
+    emailHasAccount: function (email) {
+      return req("POST", "/rest/v1/rpc/email_has_account", { p_email: email });
+    },
     signIn: function (email, password) {
       return req("POST", "/auth/v1/token?grant_type=password",
         { email: email, password: password }, false).then(storeAuth);
