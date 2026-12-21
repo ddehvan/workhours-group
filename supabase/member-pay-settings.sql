@@ -1,0 +1,483 @@
+-- ورژن 2.54: تنظیمات حقوق پورسانت و غیره توسط پدرها انجام
+-- می‌شود (Davoud Dec 20 2026: «تنظیمات حقوق پورسانت و غیره
+-- توسط پدرها انجام میشود (کاربرهایی که امکان حذف ویرایش بلاک
+-- و دعوت دارند)»).
+--
+-- نرخ ساعتی، درصد پورسانت، نرخ تکس و شروع دوره‌ی هر عضو روی
+-- عضویت او (memberships.pay_settings) است و فقط پدرش — همان
+-- کسی که ویرایش/حذف/بلاک/دعوت روی او دارد (can_manage_
+-- descendant، یا دعوت‌کننده‌ی مستقیم در invitee_links) — از
+-- فرم ویرایش دعوت‌شده آن را تنظیم می‌کند. دعوت در انتظار آن
+-- را روی invitations.pay_settings نگه می‌دارد تا پذیرش.
+-- خود عضو در تنظیماتش فقط خواندنی می‌بیند؛ تریگرها جلوی
+-- تغییر مستقیم از API را هم می‌گیرند. مدیر برنامه پدر ندارد
+-- و تنظیمات خودش را خودش عوض می‌کند. فضای شخصی دست نخورده.
+-- Run once in Supabase SQL Editor; idempotent.
+begin;
+
+alter table public.memberships
+  add column if not exists pay_settings jsonb;
+alter table public.invitations
+  add column if not exists pay_settings jsonb;
+
+-- Seed from each member's current personal settings so nobody
+-- loses the rate/percent/tax/anchor they already had.
+do $$
+begin
+  if to_regclass('public.user_settings') is not null then
+    update public.memberships m
+    set pay_settings = jsonb_strip_nulls(jsonb_build_object(
+      'rate', (us.settings -> 'personalSettings' ->> 'rate')::numeric,
+      'percent', (us.settings -> 'personalSettings' ->> 'percent')::numeric,
+      'taxRate', (us.settings -> 'personalSettings' ->> 'taxRate')::numeric,
+      'anchor', us.settings -> 'personalSettings' ->> 'anchor'))
+    from public.user_settings us
+    where us.user_id = m.user_id and us.org_id = m.org_id
+      and m.pay_settings is null
+      and us.settings -> 'personalSettings' is not null;
+  end if;
+end $$;
+
+-- Parent sets one member's pay settings from the edit form.
+-- Target by membership (descendant/org member) or invitee link
+-- (direct invitee, pending or accepted), exactly like
+-- set_member_can_invite / set_member_branches.
+create or replace function public.set_member_pay_settings(
+  p_membership uuid, p_link uuid, p_pay jsonb)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  l public.invitee_links%rowtype;
+  v_pay jsonb;
+begin
+  if p_pay is null or jsonb_typeof(p_pay) <> 'object'
+     or coalesce((p_pay ->> 'rate')::numeric, -1) < 0
+     or coalesce((p_pay ->> 'percent')::numeric, -1) < 0
+     or coalesce((p_pay ->> 'taxRate')::numeric, -1) < 0
+     or coalesce(p_pay ->> 'anchor', '') !~ '^\d{4}-\d{2}-\d{2}$' then
+    raise exception 'Bad pay settings';
+  end if;
+  v_pay := jsonb_build_object(
+    'rate', (p_pay ->> 'rate')::numeric,
+    'percent', (p_pay ->> 'percent')::numeric,
+    'taxRate', (p_pay ->> 'taxRate')::numeric,
+    'anchor', p_pay ->> 'anchor');
+  if p_membership is not null then
+    if not public.can_manage_descendant(p_membership) then
+      raise exception 'Not allowed';
+    end if;
+    update public.memberships set pay_settings = v_pay
+    where id = p_membership;
+    return;
+  end if;
+  select * into l from public.invitee_links
+  where id = p_link and inviter_id = auth.uid();
+  if not found then raise exception 'Not found'; end if;
+  if l.invitee_id = auth.uid() then
+    raise exception 'Not allowed';
+  end if;
+  update public.invitations set pay_settings = v_pay
+  where invited_by = auth.uid() and org_id = l.org_id
+    and lower(email::text) = lower(l.email)
+    and status = 'pending';
+  if l.invitee_id is not null and l.org_id is not null then
+    update public.memberships set pay_settings = v_pay
+    where user_id = l.invitee_id and org_id = l.org_id;
+  end if;
+end;
+$$;
+revoke all on function
+  public.set_member_pay_settings(uuid, uuid, jsonb) from public;
+grant execute on function
+  public.set_member_pay_settings(uuid, uuid, jsonb)
+  to authenticated;
+
+-- A member cannot change his own pay directly through the API:
+-- only his parent (can_manage_descendant), the accepting
+-- invitation's parent-set value, or SQL/service (auth.uid()
+-- null) may change memberships.pay_settings.
+create or replace function public.guard_member_pay_settings()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.pay_settings is distinct from old.pay_settings
+     and auth.uid() is not null
+     and not (old.user_id = auth.uid() and exists (
+       select 1 from public.profiles p
+       where p.id = old.user_id and p.platform_owner))
+     and not public.can_manage_descendant(old.id)
+     and not exists (
+       select 1 from public.invitations i
+       join public.user_emails e
+         on e.user_id = old.user_id
+        and lower(e.email) = lower(i.email::text)
+       where i.org_id = old.org_id
+         and i.pay_settings = new.pay_settings)
+     and not exists (
+       select 1 from public.invitee_links l
+       where l.inviter_id = auth.uid()
+         and l.invitee_id = old.user_id
+         and l.org_id = old.org_id) then
+    raise exception 'Pay settings are set by the parent user';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists memberships_pay_guard on public.memberships;
+create trigger memberships_pay_guard
+before update of pay_settings on public.memberships
+for each row execute function public.guard_member_pay_settings();
+
+-- Nor through his own settings row: pay keys saved into
+-- user_settings.personalSettings are reverted to the
+-- parent-set membership values. مدیر برنامه (no parent) may
+-- change his own; his save syncs his membership.
+create or replace function public.guard_user_pay_settings()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_pay jsonb;
+begin
+  if new.settings -> 'personalSettings' is null then
+    return new;
+  end if;
+  if exists (select 1 from public.profiles p
+             where p.id = new.user_id and p.platform_owner) then
+    update public.memberships m
+    set pay_settings = jsonb_strip_nulls(jsonb_build_object(
+      'rate', (new.settings -> 'personalSettings' ->> 'rate')::numeric,
+      'percent', (new.settings -> 'personalSettings' ->> 'percent')::numeric,
+      'taxRate', (new.settings -> 'personalSettings' ->> 'taxRate')::numeric,
+      'anchor', new.settings -> 'personalSettings' ->> 'anchor'))
+    where m.user_id = new.user_id and m.org_id = new.org_id;
+    return new;
+  end if;
+  select m.pay_settings into v_pay
+  from public.memberships m
+  where m.user_id = new.user_id and m.org_id = new.org_id
+  limit 1;
+  if v_pay is not null then
+    new.settings := jsonb_set(new.settings, '{personalSettings}',
+      (new.settings -> 'personalSettings') || v_pay);
+  end if;
+  return new;
+end;
+$$;
+do $$
+begin
+  if to_regclass('public.user_settings') is not null then
+    drop trigger if exists user_settings_pay_guard
+      on public.user_settings;
+    create trigger user_settings_pay_guard
+    before insert or update on public.user_settings
+    for each row execute function public.guard_user_pay_settings();
+  end if;
+end $$;
+
+-- Member/invitee lists now return every بخش id, not only first.
+drop function if exists public.org_members_below(uuid);
+create function public.org_members_below(p_org uuid)
+returns table (
+  membership_id uuid,
+  user_id uuid,
+  name text,
+  email text,
+  role text,
+  branch_names text,
+  inviter_name text,
+  inviter_email text,
+  status text,
+  first_name text,
+  last_name text,
+  blocked boolean,
+  branch_id uuid,
+  branch_ids uuid[],
+  membership_org_id uuid,
+  can_invite_override boolean,
+  pay_settings jsonb
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with recursive me as (
+    select auth.uid() as uid,
+           lower(coalesce(
+             (select e.email from public.user_emails e
+              where e.user_id = auth.uid()
+              order by e.is_primary desc limit 1),
+             (select u.email from auth.users u
+              where u.id = auth.uid()), '')) as email,
+           public.is_owner() as is_owner,
+           public.my_role(p_org) as my_role
+  ),
+  visible as (
+    select m.id, m.user_id,
+           lower(coalesce(
+             (select e.email from public.user_emails e
+              where e.user_id = m.user_id
+              order by e.is_primary desc limit 1),
+             (select u.email from auth.users u
+              where u.id = m.user_id), '')) as email
+    from public.memberships m, me
+    where m.org_id = p_org and m.active
+      and m.user_id <> me.uid
+      and (
+        me.is_owner or me.my_role = 'manager'
+        or m.invited_by = me.uid
+        or (me.email <> '' and lower(m.invited_by_email) = me.email)
+      )
+    union
+    select c.id, c.user_id,
+           lower(coalesce(
+             (select e.email from public.user_emails e
+              where e.user_id = c.user_id
+              order by e.is_primary desc limit 1),
+             (select u.email from auth.users u
+              where u.id = c.user_id), ''))
+    from public.memberships c
+    join visible v
+      on c.invited_by = v.user_id
+      or (v.email <> '' and lower(c.invited_by_email) = v.email)
+    where c.org_id = p_org and c.active
+  )
+  select
+    m.id,
+    m.user_id,
+    coalesce(nullif(trim(coalesce(pr.first_name,'') || ' ' ||
+                         coalesce(pr.last_name,'')), ''),
+             pr.display_name, ''),
+    coalesce(
+      (select e.email from public.user_emails e
+       where e.user_id = m.user_id
+       order by e.is_primary desc limit 1),
+      (select u.email from auth.users u where u.id = m.user_id), ''),
+    m.role,
+    coalesce((select string_agg(b.name, ', ' order by b.name)
+              from public.membership_branches mb
+              join public.branches b on b.id = mb.branch_id
+              where mb.membership_id = m.id), ''),
+    coalesce(nullif(trim(coalesce(ip.first_name,'') || ' ' ||
+                         coalesce(ip.last_name,'')), ''),
+             ip.display_name, ''),
+    coalesce(nullif(m.invited_by_email, ''),
+      (select e.email from public.user_emails e
+       where e.user_id = m.invited_by
+       order by e.is_primary desc limit 1),
+      (select u.email from auth.users u where u.id = m.invited_by), ''),
+    coalesce(m.status, 'active'),
+    coalesce(pr.first_name, ''),
+    coalesce(pr.last_name, ''),
+    coalesce(pr.blocked, false),
+    (select mb.branch_id from public.membership_branches mb
+     where mb.membership_id = m.id limit 1),
+    (select array_agg(mb.branch_id order by b.name)
+     from public.membership_branches mb
+     join public.branches b on b.id = mb.branch_id
+     where mb.membership_id = m.id),
+    m.org_id,
+    case when jsonb_typeof(m.perms -> 'can_invite') = 'boolean'
+      then (m.perms ->> 'can_invite')::boolean end,
+    m.pay_settings
+  from public.memberships m
+  join visible v on v.id = m.id
+  left join public.profiles pr on pr.id = m.user_id
+  left join public.profiles ip on ip.id = m.invited_by
+  where m.org_id = p_org and m.active
+  order by public.role_rank(m.role), 3, 4;
+$$;
+revoke all on function public.org_members_below(uuid) from public;
+grant execute on function public.org_members_below(uuid) to authenticated;
+
+drop function if exists public.my_all_invitees();
+create function public.my_all_invitees()
+returns table (
+  id uuid, user_id uuid, email text, first_name text,
+  last_name text, display_name text, invitee_name text,
+  role text, status text, blocked boolean, org_names text,
+  last_org_name text, membership_id uuid, membership_org_id uuid,
+  branch_id uuid, branch_ids uuid[], pending_count bigint,
+  can_invite_override boolean, pay_settings jsonb)
+as $$
+begin
+  perform public.claim_my_invitee_links();
+  return query
+  select l.id, l.invitee_id,
+    coalesce((select e.email::text from public.user_emails e
+      where e.user_id = l.invitee_id
+      order by e.is_primary desc limit 1), u.email, l.email),
+    coalesce(p.first_name, ''), coalesce(p.last_name, ''),
+    coalesce(p.display_name, ''), l.invitee_name,
+    coalesce((select m.role from public.memberships m
+      where m.user_id = l.invitee_id and m.org_id = l.org_id
+      limit 1), l.role),
+    case when l.invitee_id is not null or l.status = 'accepted'
+      then 'accepted' else 'pending' end,
+    coalesce(p.blocked, false),
+    coalesce((select string_agg(distinct o.name, ', ')
+      from public.memberships m
+      join public.organizations o on o.id = m.org_id
+      where m.user_id = l.invitee_id), ''),
+    l.org_name,
+    (select m.id from public.memberships m
+      where m.user_id = l.invitee_id and m.org_id = l.org_id
+      limit 1),
+    l.org_id,
+    (select mb.branch_id from public.memberships m
+      join public.membership_branches mb
+        on mb.membership_id = m.id
+      where m.user_id = l.invitee_id and m.org_id = l.org_id
+      limit 1),
+    coalesce(
+      (select array_agg(mb.branch_id order by b.name)
+       from public.memberships m
+       join public.membership_branches mb
+         on mb.membership_id = m.id
+       join public.branches b on b.id = mb.branch_id
+       where m.user_id = l.invitee_id and m.org_id = l.org_id),
+      (select coalesce(i.branch_ids,
+              case when i.branch_id is not null
+                then array[i.branch_id] end)
+       from public.invitations i
+       where i.invited_by = auth.uid() and i.org_id = l.org_id
+         and lower(i.email::text) = lower(l.email)
+         and i.status = 'pending'
+       order by i.expires_at desc limit 1)),
+    (select count(*) from public.invitations i
+      where i.invited_by = auth.uid() and i.org_id = l.org_id
+        and lower(i.email::text) = lower(l.email)
+        and i.status = 'pending'),
+    coalesce(
+      (select case when jsonb_typeof(m.perms -> 'can_invite') = 'boolean'
+        then (m.perms ->> 'can_invite')::boolean end
+       from public.memberships m
+       where m.user_id = l.invitee_id and m.org_id = l.org_id
+       limit 1),
+      (select case when jsonb_typeof(i.perms -> 'can_invite') = 'boolean'
+        then (i.perms ->> 'can_invite')::boolean end
+       from public.invitations i
+       where i.invited_by = auth.uid() and i.org_id = l.org_id
+         and lower(i.email::text) = lower(l.email)
+         and i.status = 'pending'
+       order by i.expires_at desc limit 1)),
+    coalesce(
+      (select m.pay_settings from public.memberships m
+       where m.user_id = l.invitee_id and m.org_id = l.org_id
+       limit 1),
+      (select i.pay_settings from public.invitations i
+       where i.invited_by = auth.uid() and i.org_id = l.org_id
+         and lower(i.email::text) = lower(l.email)
+         and i.status = 'pending'
+       order by i.expires_at desc limit 1))
+  from public.invitee_links l
+  left join public.profiles p on p.id = l.invitee_id
+  left join auth.users u on u.id = l.invitee_id
+  where l.inviter_id = auth.uid()
+    and l.invitee_id is distinct from auth.uid()
+    and lower(l.email) <> lower(coalesce(auth.jwt() ->> 'email', ''))
+    and (l.status in ('pending', 'accepted')
+         or l.invitee_id is not null)
+    and (l.org_id is null or public.is_owner()
+         or exists (select 1 from public.memberships me
+           where me.user_id = auth.uid() and me.org_id = l.org_id
+             and me.active))
+  order by lower(coalesce(p.display_name, l.invitee_name, l.email));
+end;
+$$ language plpgsql security definer set search_path = public;
+grant execute on function public.my_all_invitees() to authenticated;
+
+-- Accepting lands every ticked بخش and the parent-set pay
+-- settings on the membership.
+do $$
+begin
+  if exists (select 1 from pg_proc
+             where proname = 'is_org_blocked') then
+    execute $fn$
+    create or replace function public.accept_invitation(
+      p_invitation uuid)
+    returns uuid as $body$
+    declare
+      inv public.invitations%rowtype;
+      mid uuid;
+      my_email text;
+      v_ids uuid[];
+    begin
+      my_email := lower(coalesce(auth.jwt() ->> 'email', ''));
+      select * into inv from public.invitations
+      where id = p_invitation for update;
+      if not found or inv.status <> 'pending'
+         or inv.expires_at <= now()
+         or public.is_org_blocked(inv.org_id)
+         or lower(inv.email::text) <> my_email then
+        raise exception 'Unavailable';
+      end if;
+      v_ids := coalesce(inv.branch_ids,
+        case when inv.branch_id is not null
+          then array[inv.branch_id] end);
+      insert into public.profiles (id, display_name)
+      values (auth.uid(), '') on conflict (id) do nothing;
+      if inv.role = 'manager' then
+        update public.memberships m
+        set role = 'assistant_manager', scope = 'all'
+        where m.org_id = inv.org_id and m.role = 'manager'
+          and m.user_id <> auth.uid()
+          and not exists (select 1 from public.profiles p
+            where p.id = m.user_id and p.platform_owner);
+        update public.organizations
+        set manager_id = auth.uid() where id = inv.org_id;
+      end if;
+      insert into public.memberships (
+        org_id, user_id, role, scope, active, status, invited_by,
+        invited_by_email, supervisor_id, perms, pay_settings)
+      values (inv.org_id, auth.uid(), inv.role,
+        case when inv.role in
+            ('manager', 'sales_manager', 'accountant') then 'all'
+          when v_ids is not null then 'branch'
+          else 'self' end,
+        true, 'active', inv.invited_by,
+        coalesce(inv.invited_by_email, ''),
+        case when inv.role = 'manager' then null
+          else inv.invited_by end,
+        inv.perms, inv.pay_settings)
+      on conflict (org_id, user_id) do update
+        set role = excluded.role, scope = excluded.scope,
+          active = true, status = 'active',
+          invited_by = excluded.invited_by,
+          invited_by_email = excluded.invited_by_email,
+          supervisor_id = excluded.supervisor_id,
+          perms = excluded.perms,
+          pay_settings = coalesce(excluded.pay_settings,
+            public.memberships.pay_settings)
+      returning id into mid;
+      delete from public.membership_branches
+      where membership_id = mid;
+      if v_ids is not null then
+        insert into public.membership_branches
+          (membership_id, branch_id)
+        select mid, x from unnest(v_ids) x
+        on conflict do nothing;
+      end if;
+      update public.invitations set status = 'accepted'
+      where id = inv.id;
+      perform public.claim_my_invitee_links();
+      return inv.org_id;
+    end;
+    $body$ language plpgsql security definer
+      set search_path = public;
+    $fn$;
+    execute 'grant execute on function '
+      || 'public.accept_invitation(uuid) to authenticated';
+  end if;
+end $$;
+
+commit;

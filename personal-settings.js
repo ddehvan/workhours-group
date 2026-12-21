@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.53: منوی تنظیمات برنامه قبلی عینا اینجا است (Davoud:
+/* ورژن 2.54: منوی تنظیمات برنامه قبلی عینا اینجا است (Davoud:
    «منوی تنظیمات برنامه قبلی باید عینا اینجا باشد») — same fields,
    same order, same texts in all 14 languages as the previous
    personal app (workhours-mobile), for every user/role. Values
@@ -479,9 +479,37 @@ var WGPersonalSettings = (function () {
       appLang: LANGS.indexOf(s.appLang) >= 0 ? s.appLang : d.appLang,
       photoLang: LANGS.indexOf(s.photoLang) >= 0 ? s.photoLang : d.appLang };
   }
-  function str(lang, key) {
-    return (STR[lang] && STR[lang][key]) || STR.en[key] || key;
+  /* ورژن 2.54: تنظیمات حقوق پورسانت و غیره توسط پدرها انجام
+     می‌شود (Davoud Dec 20: «تنظیمات حقوق پورسانت و غیره توسط
+     پدرها انجام میشود (کاربرهایی که امکان حذف ویرایش بلاک و
+     دعوت دارند)»). نرخ ساعتی، درصد پورسانت، نرخ تکس و شروع
+     دوره در فرم ویرایش دعوت‌شده توسط پدر تنظیم می‌شود و در
+     تنظیمات خود عضو فقط خواندنی است. */
+  var PAY_KEYS = ["rate", "percent", "taxRate", "anchor"];
+  var PAY_STR = {
+   fa:{paySettings:"تنظیمات حقوق",payByParent:"این تنظیمات را پدر شما (کسی که امکان ویرایش، حذف، بلاک و دعوت دارد) تعیین می‌کند و برای شما فقط خواندنی است.",paySetup:"تنظیمات حقوق به به‌روزرسانی یک‌باره دیتابیس در supabase/member-pay-settings.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید."},
+   en:{paySettings:"Pay settings",payByParent:"These settings are set by your parent user (who can edit, delete, block and invite) and are read-only for you.",paySetup:"Pay settings need the one-time database update in supabase/member-pay-settings.sql. Run that file once in Supabase SQL Editor, then save again."},
+   tr:{paySettings:"Ücret ayarları",payByParent:"Bu ayarları üst kullanıcınız (düzenleme, silme, engelleme ve davet yetkisi olan kişi) belirler ve sizin için salt okunurdur.",paySetup:"Ücret ayarları supabase/member-pay-settings.sql tek seferlik veritabanı güncellemesini gerektirir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin."},
+   fr:{paySettings:"Réglages de paie",payByParent:"Ces réglages sont définis par votre utilisateur parent (qui peut modifier, supprimer, bloquer et inviter) et sont en lecture seule pour vous.",paySetup:"Les réglages de paie exigent la mise à jour unique supabase/member-pay-settings.sql. Exécutez-la une fois dans Supabase SQL Editor, puis enregistrez de nouveau."},
+   az:{paySettings:"Əməkhaqqı parametrləri",payByParent:"Bu parametrləri üst istifadəçiniz (redaktə, silmə, bloklama və dəvət imkanı olan şəxs) təyin edir və sizin üçün yalnız oxunaqlıdır.",paySetup:"Əməkhaqqı parametrləri supabase/member-pay-settings.sql birdəfəlik yeniləməsini tələb edir. Faylı Supabase SQL Editor-da bir dəfə işlədib yenidən yadda saxlayın."},
+   es:{paySettings:"Ajustes de pago",payByParent:"Estos ajustes los define su usuario padre (quien puede editar, eliminar, bloquear e invitar) y para usted son de solo lectura.",paySetup:"Los ajustes de pago necesitan la actualización única supabase/member-pay-settings.sql. Ejecútela una vez en Supabase SQL Editor y guarde de nuevo."},
+   ru:{paySettings:"Настройки оплаты",payByParent:"Эти настройки задаёт ваш родительский пользователь (который может редактировать, удалять, блокировать и приглашать); для вас они только для чтения.",paySetup:"Настройки оплаты требуют одноразового обновления supabase/member-pay-settings.sql. Выполните файл один раз в Supabase SQL Editor и сохраните снова."},
+   ar:{paySettings:"إعدادات الأجر",payByParent:"يحدد هذه الإعدادات المستخدم الأب (الذي يمكنه التعديل والحذف والحظر والدعوة) وهي للقراءة فقط بالنسبة لك.",paySetup:"إعدادات الأجر تحتاج تحديث قاعدة البيانات لمرة واحدة في supabase/member-pay-settings.sql. شغّل الملف مرة في Supabase SQL Editor ثم احفظ مجددا."},
+   pa:{paySettings:"ਤਨਖਾਹ ਸੈਟਿੰਗਾਂ",payByParent:"ਇਹ ਸੈਟਿੰਗਾਂ ਤੁਹਾਡਾ ਪੇਰੈਂਟ ਵਰਤੋਂਕਾਰ (ਜੋ ਸੋਧ, ਮਿਟਾ, ਬਲਾਕ ਅਤੇ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ) ਤੈਅ ਕਰਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਲਈ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਹਨ।",paySetup:"ਤਨਖਾਹ ਸੈਟਿੰਗਾਂ ਲਈ supabase/member-pay-settings.sql ਇੱਕ ਵਾਰ ਦਾ ਅੱਪਡੇਟ ਚਾਹੀਦਾ ਹੈ। ਫਾਈਲ Supabase SQL Editor ਵਿੱਚ ਇੱਕ ਵਾਰ ਚਲਾ ਕੇ ਫਿਰ ਸੰਭਾਲੋ।"},
+   hi:{paySettings:"वेतन सेटिंग",payByParent:"ये सेटिंग आपके पैरेंट उपयोगकर्ता (जो संपादन, हटाना, ब्लॉक और आमंत्रण कर सकता है) तय करता है और आपके लिए केवल पढ़ने के लिए हैं।",paySetup:"वेतन सेटिंग के लिए supabase/member-pay-settings.sql एक बार का अपडेट चाहिए। फ़ाइल Supabase SQL Editor में एक बार चलाकर फिर सहेजें।"},
+   zh:{paySettings:"薪酬设置",payByParent:"这些设置由您的上级用户（可编辑、删除、封锁和邀请的人）设定，对您只读。",paySetup:"薪酬设置需要一次性数据库更新 supabase/member-pay-settings.sql。在 Supabase SQL Editor 中运行一次后重新保存。"},
+   it:{paySettings:"Impostazioni paga",payByParent:"Queste impostazioni sono definite dal tuo utente padre (che può modificare, eliminare, bloccare e invitare) e per te sono di sola lettura.",paySetup:"Le impostazioni paga richiedono l'aggiornamento unico supabase/member-pay-settings.sql. Eseguilo una volta in Supabase SQL Editor e salva di nuovo."},
+   tl:{paySettings:"Mga setting ng sahod",payByParent:"Ang mga setting na ito ay itinakda ng iyong parent user (na maaaring mag-edit, mag-delete, mag-block at mag-imbita) at read-only para sa iyo.",paySetup:"Kailangan ng mga setting ng sahod ang minsanan na update na supabase/member-pay-settings.sql. Patakbuhin ito nang isang beses sa Supabase SQL Editor at i-save muli."},
+   uk:{paySettings:"Налаштування оплати",payByParent:"Ці налаштування задає ваш батьківський користувач (який може редагувати, видаляти, блокувати та запрошувати); для вас вони лише для читання.",paySetup:"Налаштування оплати потребують одноразового оновлення supabase/member-pay-settings.sql. Виконайте файл один раз у Supabase SQL Editor і збережіть знову."}
+  };
+  function normalizePay(saved, appLang) {
+    var v = normalize(saved, appLang), out = {};
+    PAY_KEYS.forEach(function (k) { out[k] = v[k]; });
+    return out;
   }
-  return { LANGS: LANGS, STR: STR, defaults: defaults, normalize: normalize, str: str };
+  function str(lang, key) {
+    return (STR[lang] && STR[lang][key]) || (PAY_STR[lang] && PAY_STR[lang][key]) || STR.en[key] || PAY_STR.en[key] || key;
+  }
+  return { LANGS: LANGS, STR: STR, PAY_STR: PAY_STR, PAY_KEYS: PAY_KEYS, defaults: defaults, normalize: normalize, normalizePay: normalizePay, str: str };
 })();
 if (typeof module !== "undefined") module.exports = WGPersonalSettings;

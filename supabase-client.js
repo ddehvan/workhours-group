@@ -489,7 +489,7 @@ var WGSupa = (function () {
     /* ورژن 2.50: محدوده بخش چندانتخابی است؛ branchIds آرایه است
        (null یعنی همه بخش‌ها) و set_member_branches آن را ذخیره
        می‌کند. RPC قدیمی فقط برای نام/ایمیل/نقش صدا زده می‌شود. */
-    updateDescendantMember: function (membershipId, profile, role, branchIds, branchSet, permInvite) {
+    updateDescendantMember: function (membershipId, profile, role, branchIds, branchSet, permInvite, pay) {
       var f = profile || {};
       return req("POST", "/rest/v1/rpc/update_descendant_member", {
         p_membership: membershipId,
@@ -510,6 +510,18 @@ var WGSupa = (function () {
           p_membership: membershipId, p_link: null,
           p_can_invite: permInvite === "true" ? true :
             permInvite === "false" ? false : null
+        }).then(function () { return r; });
+      }).then(function (r) {
+        /* ورژن 2.54: تنظیمات حقوق را پدر تنظیم می‌کند. */
+        if (!pay) return r;
+        return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
+          p_membership: membershipId, p_link: null, p_pay: pay
+        }).then(function () { return r; });
+      }).then(function (r) {
+        /* ورژن 2.54: تنظیمات حقوق را پدر تنظیم می‌کند. */
+        if (!pay) return r;
+        return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
+          p_membership: null, p_link: linkId, p_pay: pay
         }).then(function () { return r; });
       });
     },
@@ -545,7 +557,7 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/claim_my_invitee",
         { p_email: String(email || "").trim().toLowerCase() });
     },
-    updateMyInviteeLink: function (linkId, profile, role, branchIds, branchSet, permInvite) {
+    updateMyInviteeLink: function (linkId, profile, role, branchIds, branchSet, permInvite, pay) {
       var f = profile || {};
       return req("POST", "/rest/v1/rpc/update_my_invitee_link", {
         p_link: linkId,
@@ -608,7 +620,7 @@ var WGSupa = (function () {
             first_name: "", last_name: "", display_name: "",
             invitee_name: "", role: i.role, status: i.status,
             blocked: false, org_names: "", last_org_name: "",
-            membership_id: null, membership_org_id: i.org_id || null, branch_id: i.branch_id || null, branch_ids: i.branch_ids || null, perms: i.perms || null,
+            membership_id: null, membership_org_id: i.org_id || null, branch_id: i.branch_id || null, branch_ids: i.branch_ids || null, perms: i.perms || null, pay_settings: i.pay_settings || null,
             pending_count: 0, _orgs: {}
           });
           r.role = i.role || r.role;
@@ -628,7 +640,7 @@ var WGSupa = (function () {
             first_name: "", last_name: "", display_name: "",
             invitee_name: "", role: m.role, status: "accepted",
             blocked: false, org_names: "", last_org_name: "",
-            membership_id: m.id, membership_org_id: m.org_id || null, branch_id: null, branch_ids: null, perms: m.perms || null,
+            membership_id: m.id, membership_org_id: m.org_id || null, branch_id: null, branch_ids: null, perms: m.perms || null, pay_settings: m.pay_settings || null,
             pending_count: 0, _orgs: {}
           });
           r.user_id = m.user_id;
@@ -639,6 +651,7 @@ var WGSupa = (function () {
           r.status = "accepted";
           r.blocked = !!p.blocked || m.status === "blocked";
           r.membership_id = r.membership_id || m.id;
+          if (m.pay_settings) r.pay_settings = m.pay_settings;
           r.membership_org_id = r.membership_org_id || m.org_id;
           var mbs = (m.membership_branches || []).map(function (x) { return x.branch_id; }).filter(Boolean);
           if (mbs.length) { r.branch_id = mbs[0]; r.branch_ids = mbs; }

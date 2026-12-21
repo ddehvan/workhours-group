@@ -1048,7 +1048,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.53"),
+      return {name:WGRestore.backupFileName(now,"2.54"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -1178,7 +1178,7 @@
       blocked:!!m.blocked, branch_id:m.branch_id||"", branch_ids:m.branch_ids||null,
       org_names:o?o.name:"", inviter_name:m.inviter_name||"",
       inviter_email:m.inviter_email||"",
-      can_invite_override:(typeof m.can_invite_override==="boolean"?m.can_invite_override:null), perms:m.perms||null};
+      can_invite_override:(typeof m.can_invite_override==="boolean"?m.can_invite_override:null), perms:m.perms||null, pay_settings:m.pay_settings||null};
   }
   function findMemberRow(id){
     return memberRows.find(function(x){return x.id===id;}) ||
@@ -1206,6 +1206,31 @@
       inviteeOrgRows[m.id]=r||[]; render();
     }).catch(function(){ inviteeOrgRows[m.id]=[]; });
   }
+  /* ورژن 2.54: تنظیمات حقوق هر عضو را پدرش در همین فرم ویرایش
+     تنظیم می‌کند؛ خود عضو در تنظیماتش فقط آن را می‌بیند. */
+  function memberPay(m){
+    return WGPersonalSettings.normalizePay(m&&m.pay_settings,lang());
+  }
+  function memberPayHtml(m){
+    var v=memberPay(m);
+    return '<label class="f">'+esc(ps("paySettings"))+'</label>'+
+      '<label class="f" for="memberEditRate">'+esc(ps("hourlyRate"))+'</label>'+
+      '<input type="number" id="memberEditRate" min="0" step="0.01" inputmode="decimal" placeholder="25" value="'+esc(v.rate||"")+'">'+
+      '<label class="f" for="memberEditPercent">'+esc(ps("commissionPercent"))+'</label>'+
+      '<input type="number" id="memberEditPercent" min="0" step="0.01" inputmode="decimal" placeholder="5" value="'+esc(v.percent||"")+'">'+
+      '<label class="f" for="memberEditTaxRate">'+esc(ps("taxRate"))+'</label>'+
+      '<input type="number" id="memberEditTaxRate" min="0" step="0.01" inputmode="decimal" placeholder="13" value="'+esc(v.taxRate)+'">'+
+      '<label class="f" for="memberEditAnchor">'+esc(ps("anchor"))+'</label>'+
+      '<input type="text" id="memberEditAnchor" inputmode="numeric" placeholder="YYYY-MM-DD" dir="ltr" autocomplete="off" value="'+esc(v.anchor)+'">';
+  }
+  function readMemberPay(){
+    var val=function(id){var el=document.getElementById(id);return el?el.value:"";};
+    var rate=Number(val("memberEditRate")||0),percent=Number(val("memberEditPercent")||0),tax=Number(val("memberEditTaxRate")||0);
+    if(!isFinite(rate)||rate<0) throw new Error(ps("enterRate"));
+    if(!isFinite(percent)||percent<0) throw new Error(ps("enterPercent"));
+    if(!isFinite(tax)||tax<0) throw new Error(ps("enterTaxRate"));
+    return WGPersonalSettings.normalizePay({rate:rate,percent:percent,taxRate:tax,anchor:val("memberEditAnchor")},lang());
+  }
   function memberEditFormHtml(m){
     var p=m.profiles||{};
     var branchIds=memberBranchIds(m); var nameParts=String(m.invitee_name||"").trim().split(/\s+/); var first=m.first_name||p.first_name||nameParts[0]||""; var last=m.last_name||p.last_name||nameParts.slice(1).join(" "); var showBranch=!!(selectedOrg()&&m.membership_org_id===selectedOrg().id&&(m.membership_id||m.pending_count||m.status==="pending"));
@@ -1222,7 +1247,7 @@
       choiceHtml("memberEditRole",ROLES.map(function(r){return {value:r,label:t(r)};}),m.role)+
       (showBranch?'<label class="f">'+t("inviteBranch")+'</label>'+
       branchChecklistHtml("memberEditBranch",branchIds):'')+
-      permInviteHtml("memberEditPermInvite",memberPermChecked(m),m.role)+
+      permInviteHtml("memberEditPermInvite",memberPermChecked(m),m.role)+memberPayHtml(m)+
       inviteeOrgsHtml(m)+
       '<button class="bigBtn teal" type="button" data-save-member="'+esc(m.id)+'">'+t("saveMember")+'</button>'+
       '<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button></div>';
@@ -1329,9 +1354,17 @@
     try{ return JSON.parse(localStorage.getItem(prefKey("personal-settings")||"")||"null"); }
     catch(e){ return null; }
   }
+  function payReadOnly(){
+    /* ورژن 2.54: inside an organization pay is set by the parent;
+       only مدیر برنامه (no parent) and فضای شخصی stay editable. */
+    return !!(activeOrg()&&!(spaces&&spaces.owner));
+  }
   function personalSettings(){
     var v=WGPersonalSettings.normalize(personalSettingsSaved(),lang());
     if(!personalSettingsSaved()) v.appLang=lang();
+    var o=activeOrg();
+    if(o&&o.membership&&o.membership.pay_settings)
+      Object.assign(v,WGPersonalSettings.normalizePay(o.membership.pay_settings,lang()));
     return v;
   }
   function savePersonalSettings(values){
@@ -1363,16 +1396,18 @@
       return {value:code,label:(typeof WGLangNames!=="undefined"&&WGLangNames[lang()]&&WGLangNames[lang()][code])||code.toUpperCase()};});
     var check=function(id,key,on){
       return '<label class="checkRow"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'><span>'+esc(ps(key))+'</span></label>';};
+    var ro=payReadOnly()?' readonly aria-readonly="true"':"";
     var photoLabel=ps("inAppPhotos").replace("{count}",personalPhotoCount==null?"…":personalPhotoCount).replace("{size}","0 KB");
     return '<section class="card" id="settingsCard"><h2 id="settingsTitle">'+esc(ps("settingsTitle"))+'</h2>'+
       '<label class="f" for="rateInput">'+esc(ps("hourlyRate"))+'</label>'+
-      '<input type="number" id="rateInput" min="0" step="0.01" inputmode="decimal" placeholder="25" value="'+esc(v.rate||"")+'">'+
+      '<input type="number" id="rateInput" min="0" step="0.01" inputmode="decimal" placeholder="25" value="'+esc(v.rate||"")+'"'+ro+'>'+
       '<label class="f" for="percentInput">'+esc(ps("commissionPercent"))+'</label>'+
-      '<input type="number" id="percentInput" min="0" step="0.01" inputmode="decimal" placeholder="5" value="'+esc(v.percent||"")+'">'+
+      '<input type="number" id="percentInput" min="0" step="0.01" inputmode="decimal" placeholder="5" value="'+esc(v.percent||"")+'"'+ro+'>'+
       '<label class="f" for="taxRateInput">'+esc(ps("taxRate"))+'</label>'+
-      '<input type="number" id="taxRateInput" min="0" step="0.01" inputmode="decimal" placeholder="13" value="'+esc(v.taxRate)+'">'+
+      '<input type="number" id="taxRateInput" min="0" step="0.01" inputmode="decimal" placeholder="13" value="'+esc(v.taxRate)+'"'+ro+'>'+
       '<label class="f" for="anchorInput">'+esc(ps("anchor"))+'</label>'+
-      '<input type="text" id="anchorInput" inputmode="numeric" placeholder="YYYY-MM-DD" dir="ltr" autocomplete="off" value="'+esc(v.anchor)+'">'+
+      '<input type="text" id="anchorInput" inputmode="numeric" placeholder="YYYY-MM-DD" dir="ltr" autocomplete="off" value="'+esc(v.anchor)+'"'+ro+'>'+
+      (payReadOnly()?'<p class="small">'+esc(ps("payByParent"))+'</p>':"")+
       '<label class="f">'+esc(ps("weekStart"))+'</label>'+
       choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart))+
       check("photoOnPunchInput","photoOnPunch",v.photoOnPunch)+
@@ -1398,8 +1433,9 @@
     if(!isFinite(rate)||rate<0) throw new Error(ps("enterRate"));
     if(!isFinite(percent)||percent<0) throw new Error(ps("enterPercent"));
     if(!isFinite(tax)||tax<0) throw new Error(ps("enterTaxRate"));
+    if(payReadOnly()){var cur=personalSettings();rate=cur.rate;percent=cur.percent;tax=cur.taxRate;}
     return WGPersonalSettings.normalize({rate:rate,percent:percent,taxRate:tax,
-      anchor:val("anchorInput"),weekStart:Number(val("weekStartSelect")),
+      anchor:payReadOnly()?personalSettings().anchor:val("anchorInput"),weekStart:Number(val("weekStartSelect")),
       photoOnPunch:chk("photoOnPunchInput"),locationOnPunch:chk("locationOnPunchInput"),
       savePhotoToGallery:chk("savePhotoToGalleryInput"),savePhotoInApp:chk("savePhotoInAppInput"),
       appLang:val("appLangSelect"),photoLang:val("photoLangSelect")},lang());
@@ -1707,7 +1743,7 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-member]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-member");editingMemberId=editingMemberId===id?null:id;render();if(editingMemberId){var m=findMemberRow(id);if(m)loadInviteeOrgs(m);}};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){msg=t("errInvalidEmail");msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){msg=t("branchPickOne");msgErr=true;render();return;}(m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,permInviteValue((document.getElementById("memberEditPermInvite")||{}).checked,selectedOrg(),roleEl?roleEl.value:m.role)):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,permInviteValue((document.getElementById("memberEditPermInvite")||{}).checked,selectedOrg(),roleEl?roleEl.value:m.role))).then(function(){editingMemberId=null;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){msg=t("errInvalidEmail");msgErr=true;render();return;}var pay;try{pay=readMemberPay();}catch(e){msg=e.message;msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){msg=t("branchPickOne");msgErr=true;render();return;}(m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,permInviteValue((document.getElementById("memberEditPermInvite")||{}).checked,selectedOrg(),roleEl?roleEl.value:m.role),pay):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,permInviteValue((document.getElementById("memberEditPermInvite")||{}).checked,selectedOrg(),roleEl?roleEl.value:m.role),pay)).then(function(){editingMemberId=null;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/set_member_pay_settings|pay_settings/i.test(e.message||"")?ps("paySetup"):/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||!canInvite()||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.inviteLinkInfo(inv.id).then(function(rw){var r2=Array.isArray(rw)?rw[0]:rw;return !!(r2&&r2.has_account);}).catch(function(){return knownExistingEmail(inv.email);}).then(function(existing){return WGSupa.sendInvitationEmail(inv.id,inviteSubject(o),inviteTextFor(o,inv,existing));}).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+friendly(e)+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
     if((b=document.getElementById("claimInviteeBtn")))b.onclick=function(){var email=((document.getElementById("claimInviteeEmail")||{}).value||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg=t("errInvalidEmail");msgErr=true;render();return;}WGSupa.claimMyInvitee(email).then(function(){msg=t("memberSaved").replace("{name}",email);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/claim_my_invitee|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"branches";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderTopMessage();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):friendly(e);msgErr=true;render();});};});
@@ -1805,7 +1841,7 @@
     };
     if((b=document.getElementById("resetSettingsBtn")))b.onclick=function(){
       if(!confirm(ps("confirmResetSettings"))) return;
-      savePersonalSettings(WGPersonalSettings.defaults("en")).then(function(){
+      savePersonalSettings(Object.assign(WGPersonalSettings.defaults("en"),payReadOnly()?WGPersonalSettings.normalizePay(personalSettings(),lang()):{})).then(function(){
         msg=ps("resetSettingsDone"); msgErr=false; render();
       }).catch(function(e){ msg=settingsSaveError(e); msgErr=true; render(); });
     };
