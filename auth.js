@@ -1782,7 +1782,7 @@
     if(!canSeeOrgMembers()) return "";
     var o=activeOrg();
     var meId=(WGSupa.user()||{}).id;
-    var visibleRows=(spaces&&spaces.owner)?orgMemberRows.filter(function(m0){return m0.user_id!==meId;}):orgMemberRows;
+    var visibleRows=orgMemberRows.filter(function(m0){return m0.user_id!==meId&&!m0.platform_owner;});
     var norm=visibleRows.map(function(m0){var mm=orgMemberAsMember(m0);
       return {src:m0,name:mm.display_name||"",email:mm.email||"",role:mm.role||"",
       branchId:mm.branch_id||"",branchIds:memberBranchIds(mm)||[],
@@ -3117,14 +3117,12 @@
         createdOrg = org;
         selectedOrgId = org.id; selectedSpace = org.id; createOrgOpen = false; orgPickerOpen = false;
         savePref("selected-org", org.id); savePref("selected-space", org.id);
-        /* Owner joins as manager so the organization is visible under RLS,
-           then currency/timezone are set, then a manager invitation
-           DRAFT is created. Nothing is emailed until Davoud edits
-           the prefilled fields and taps Send (ورژن 2.64). */
-        return WGSupa.addMembership(org.id, u.id, "manager", "all").then(function () {
-          return WGSupa.request("PATCH", "/rest/v1/organizations?id=eq." + org.id,
-            { currency: currency, timezone: tz }, { "Prefer": "return=minimal" });
-        }).then(function () {
+        /* Program manager is not an organization member and is not
+           subordinate to its manager. Platform access stays separate;
+           no membership row is created for him. */
+        return WGSupa.request("PATCH", "/rest/v1/organizations?id=eq." + org.id,
+            { currency: currency, timezone: tz }, { "Prefer": "return=minimal" })
+        .then(function () {
           if (!mgr) return null;
           var orgRow = Object.assign({}, org, { currency: currency, timezone: tz,
             payroll_rules:{organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang} });

@@ -469,13 +469,13 @@
     if (/failed to fetch|networkerror|load failed|network request failed/.test(hay)) return t("errNetwork");
     return t("errAuthGeneric");
   }
-  /* DEV 1.1 only: programming-language diagnostics. The normal
+  /* DEV 1.2 only: programming-language diagnostics. The normal
      build keeps simple in-place messages. */
   function diagnosticError(e, step) {
     var d=(e&&e.data&&typeof e.data==="object")?e.data:{};
     function part(v){ return v==null?"":(typeof v==="object"?JSON.stringify(v):String(v)); }
     var stack=part(e&&e.stack).split("\n").slice(0,4).join(" | ");
-    var lines=["[DEV 1.1 ERROR]",
+    var lines=["[DEV 1.2 ERROR]",
       "step: "+step,
       "location: auth.js / "+step,
       "http_status: "+part(e&&e.status),
@@ -1798,7 +1798,7 @@
     if(!canSeeOrgMembers()) return "";
     var o=activeOrg();
     var meId=(WGSupa.user()||{}).id;
-    var visibleRows=(spaces&&spaces.owner)?orgMemberRows.filter(function(m0){return m0.user_id!==meId;}):orgMemberRows;
+    var visibleRows=orgMemberRows.filter(function(m0){return m0.user_id!==meId&&!m0.platform_owner;});
     var norm=visibleRows.map(function(m0){var mm=orgMemberAsMember(m0);
       return {src:m0,name:mm.display_name||"",email:mm.email||"",role:mm.role||"",
       branchId:mm.branch_id||"",branchIds:memberBranchIds(mm)||[],
@@ -2082,7 +2082,7 @@
   }
   /* ورژن 2.82: in-place message placement (see msgSeq note). */
   function cleanMsgText(text){
-    /* DEV 1.1: never sanitize diagnostics. In DEV 1.0 this normal-build
+    /* DEV 1.2: never sanitize diagnostics. In DEV 1.0 this normal-build
        cleaner matched words such as "constraint" inside the diagnostic
        payload and replaced the whole accept error with the simple
        Persian generic message. */
@@ -2090,7 +2090,7 @@
   }
   function diagnosticText(text,step){
     var v=String(text||"");
-    if(v.indexOf("[DEV 1.1 ERROR]")===0)return v;
+    if(v.indexOf("[DEV 1.2 ERROR]")===0)return v;
     return diagnosticError(new Error(v),step||"ui error");
   }
   function msgFallbackSection(){
@@ -3132,14 +3132,12 @@
         createdOrg = org;
         selectedOrgId = org.id; selectedSpace = org.id; createOrgOpen = false; orgPickerOpen = false;
         savePref("selected-org", org.id); savePref("selected-space", org.id);
-        /* Owner joins as manager so the organization is visible under RLS,
-           then currency/timezone are set, then a manager invitation
-           DRAFT is created. Nothing is emailed until Davoud edits
-           the prefilled fields and taps Send (ورژن 2.64). */
-        return WGSupa.addMembership(org.id, u.id, "manager", "all").then(function () {
-          return WGSupa.request("PATCH", "/rest/v1/organizations?id=eq." + org.id,
-            { currency: currency, timezone: tz }, { "Prefer": "return=minimal" });
-        }).then(function () {
+        /* Program manager is not an organization member and is not
+           subordinate to its manager. Platform access stays separate;
+           no membership row is created for him. */
+        return WGSupa.request("PATCH", "/rest/v1/organizations?id=eq." + org.id,
+            { currency: currency, timezone: tz }, { "Prefer": "return=minimal" })
+        .then(function () {
           if (!mgr) return null;
           var orgRow = Object.assign({}, org, { currency: currency, timezone: tz,
             payroll_rules:{organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang} });

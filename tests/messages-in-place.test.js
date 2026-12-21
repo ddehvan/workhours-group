@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.84: Davoud liked the email-sent message under its
+/* ورژن 2.85: Davoud liked the email-sent message under its
    invitation («چه خوب که پیغام زیرش نمایش داده شد») and said
    «همه پیغام ها باید اینجوری باشد»; messages previously showed at
    the top of the page. Every success/error/info message now sits
@@ -64,7 +64,7 @@ ok(css.includes(".backupStatus.err{display:block;background:#ffe3e3;border:2px s
 ok(auth.includes('class="pwMismatch msg err"'),"password mismatch red in place");
 ok(!auth.includes('role="alert"'),"no alert role boxes");
 
-ok(read("index.html").includes("Version 2.84"),"version");
-ok(read("app.js").includes('version:"ورژن 2.84"'),"FA ورژن");
-ok(read("sw.js").includes("workhours-group-v123"),"cache");
+ok(read("index.html").includes("Version 2.85"),"version");
+ok(read("app.js").includes('version:"ورژن 2.85"'),"FA ورژن");
+ok(read("sw.js").includes("workhours-group-v124"),"cache");
 console.log("messages-in-place tests passed:",n);

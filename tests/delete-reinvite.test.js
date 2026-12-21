@@ -22,16 +22,17 @@ ok(sql.includes("if new.status = 'draft' then"),"draft does not create link");
 ok(!sql.includes("--"),"copy-safe no comments");
 ok(Math.max.apply(null,sql.split("\n").map(x=>x.length))<=38,"short SQL lines");
 ok(auth.includes("invitee_links|duplicate key"),"raw duplicate error hidden");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.84"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v123"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.85"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v124"),"cache");
+const memberCanon=fs.readFileSync(path.join(root,"supabase/platform-manager-member-list-fix.sql"),"utf8").trimEnd();
 const dir=path.join(root,"supabase");
 fs.readdirSync(dir).filter(f=>f.endsWith(".sql")).forEach(f=>{
   const body=fs.readFileSync(path.join(dir,f),"utf8");
   if(/create (or replace )?function\s+public\.(sync_invitee_link_org|claim_my_invitee_links|invitation_link_sync|my_all_invitees)/.test(body)){
-    ok(body.trimEnd().endsWith(canon.trimEnd()),f+" ends canonical delete-reinvite fix");
+    ok(body.trimEnd().endsWith(canon.trimEnd())||body.trimEnd().endsWith(canon.trimEnd()+"\n\n"+memberCanon),f+" ends canonical delete-reinvite fix");
   }else if(/accept_invitation|membership_link_sync/.test(body)){
     const bundleStart=canon.lastIndexOf("alter table public.organizations\nadd column if not exists\nblocked");
-    ok(body.trimEnd().endsWith(canon.slice(bundleStart).trimEnd()),f+" ends canonical accept bundle");
+    ok(body.trimEnd().endsWith(canon.slice(bundleStart).trimEnd())||body.trimEnd().endsWith(canon.slice(bundleStart).trimEnd()+"\n\n"+memberCanon),f+" ends canonical accept bundle");
   }
 });
 console.log("delete-reinvite tests passed:",n);

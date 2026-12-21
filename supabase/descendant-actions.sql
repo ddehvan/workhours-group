@@ -2366,3 +2366,281 @@ for each row
 execute function
 public.membership_link_sync();
 commit;
+
+begin;
+delete from
+public.membership_branches mb
+using public.memberships m,
+public.profiles p
+where mb.membership_id = m.id
+and p.id = m.user_id
+and coalesce(p.platform_owner, false);
+delete from public.memberships m
+using public.profiles p
+where p.id = m.user_id
+and coalesce(p.platform_owner, false);
+delete from public.invitee_links l
+using public.profiles p
+where p.id = l.invitee_id
+and coalesce(p.platform_owner, false);
+update public.organizations o
+set manager_id = null
+from public.profiles p
+where p.id = o.manager_id
+and coalesce(p.platform_owner, false);
+update public.invitations i
+set status = 'cancelled'
+where i.status in ('draft', 'pending')
+and exists (
+select 1
+from public.profiles p
+join public.user_emails e
+on e.user_id = p.id
+where coalesce(
+p.platform_owner, false)
+and lower(e.email::text) =
+lower(i.email::text)
+);
+create or replace function
+public.guard_pm_membership()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+if exists (
+select 1 from public.profiles p
+where p.id = new.user_id
+and coalesce(p.platform_owner, false)
+) then
+raise exception
+'Program manager is not a member';
+end if;
+return new;
+end;
+$$;
+drop trigger if exists
+guard_pm_membership
+on public.memberships;
+create trigger
+guard_pm_membership
+before insert or update of user_id
+on public.memberships
+for each row execute function
+public.guard_pm_membership();
+create or replace function
+public.guard_pm_org_manager()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+if new.manager_id is not null
+and exists (
+select 1 from public.profiles p
+where p.id = new.manager_id
+and coalesce(p.platform_owner, false)
+) then
+new.manager_id := null;
+end if;
+return new;
+end;
+$$;
+drop trigger if exists
+guard_pm_org_manager
+on public.organizations;
+create trigger
+guard_pm_org_manager
+before insert or update of manager_id
+on public.organizations
+for each row execute function
+public.guard_pm_org_manager();
+commit;
+
+begin;
+drop function if exists
+public.org_members_below(uuid);
+create function
+public.org_members_below(p_org uuid)
+returns table (
+  membership_id uuid,
+  user_id uuid,
+  name text,
+  email text,
+  role text,
+  branch_names text,
+  inviter_name text,
+  inviter_email text,
+  status text,
+  first_name text,
+  last_name text,
+  blocked boolean,
+  branch_id uuid,
+  branch_ids uuid[],
+  membership_org_id uuid,
+  can_invite_override boolean,
+  pay_settings jsonb
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with recursive me as (
+    select auth.uid() as uid,
+           lower(coalesce(
+             (select e.email from
+public.user_emails e
+              where e.user_id =
+auth.uid()
+              order by e.is_primary
+desc limit 1),
+             (select u.email from
+auth.users u
+              where u.id =
+auth.uid()), '')) as email,
+           public.is_owner() as
+is_owner,
+           public.my_role(p_org) as
+my_role
+  ),
+  visible as (
+    select m.id, m.user_id,
+           lower(coalesce(
+             (select e.email from
+public.user_emails e
+              where e.user_id =
+m.user_id
+              order by e.is_primary
+desc limit 1),
+             (select u.email from
+auth.users u
+              where u.id = m.user_id),
+'')) as email
+    from public.memberships m, me
+    where m.org_id = p_org and
+m.active
+      and m.user_id <> me.uid
+      and not exists (
+        select 1 from public.profiles
+pp
+        where pp.id = m.user_id
+          and
+coalesce(pp.platform_owner, false)
+      )
+      and (
+        me.is_owner or me.my_role =
+'manager'
+        or m.invited_by = me.uid
+        or (me.email <> '' and
+lower(m.invited_by_email) = me.email)
+      )
+    union
+    select c.id, c.user_id,
+           lower(coalesce(
+             (select e.email from
+public.user_emails e
+              where e.user_id =
+c.user_id
+              order by e.is_primary
+desc limit 1),
+             (select u.email from
+auth.users u
+              where u.id = c.user_id),
+''))
+    from public.memberships c
+    join visible v
+      on c.invited_by = v.user_id
+      or (v.email <> '' and
+lower(c.invited_by_email) = v.email)
+    where c.org_id = p_org and
+c.active
+      and not exists (
+        select 1 from public.profiles
+pp
+        where pp.id = c.user_id
+          and
+coalesce(pp.platform_owner, false)
+      )
+  )
+  select
+    m.id,
+    m.user_id,
+
+coalesce(nullif(trim(concat_ws(' ',
+pr.first_name, pr.last_name)), ''),
+             pr.display_name, ''),
+    coalesce(
+      (select e.email from
+public.user_emails e
+       where e.user_id = m.user_id
+       order by e.is_primary desc
+limit 1),
+      (select u.email from auth.users
+u where u.id = m.user_id), ''),
+    m.role,
+    coalesce((select
+string_agg(b.name, ', ' order by
+b.name)
+              from
+public.membership_branches mb
+              join public.branches b
+on b.id = mb.branch_id
+              where mb.membership_id =
+m.id), ''),
+
+coalesce(nullif(trim(concat_ws(' ',
+ip.first_name, ip.last_name)), ''),
+             ip.display_name, ''),
+
+coalesce(nullif(m.invited_by_email,
+''),
+      (select e.email from
+public.user_emails e
+       where e.user_id = m.invited_by
+       order by e.is_primary desc
+limit 1),
+      (select u.email from auth.users
+u where u.id = m.invited_by), ''),
+    coalesce(m.status, 'active'),
+    coalesce(pr.first_name, ''),
+    coalesce(pr.last_name, ''),
+    coalesce(pr.blocked, false),
+    (select mb.branch_id from
+public.membership_branches mb
+     where mb.membership_id = m.id
+limit 1),
+    (select array_agg(mb.branch_id
+order by b.name)
+     from public.membership_branches
+mb
+     join public.branches b on b.id =
+mb.branch_id
+     where mb.membership_id = m.id),
+    m.org_id,
+    case when jsonb_typeof(m.perms ->
+'can_invite') = 'boolean'
+      then (m.perms ->>
+'can_invite')::boolean end,
+    m.pay_settings
+  from public.memberships m
+  join visible v on v.id = m.id
+  left join public.profiles pr on
+pr.id = m.user_id
+  left join public.profiles ip on
+ip.id = m.invited_by
+  where m.org_id = p_org and m.active
+    and not
+coalesce(pr.platform_owner, false)
+  order by public.role_rank(m.role),
+3, 4;
+$$;
+revoke all on function
+public.org_members_below(uuid) from
+public;
+grant execute on function
+public.org_members_below(uuid) to
+authenticated;
+commit;
