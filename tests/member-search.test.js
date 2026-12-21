@@ -22,7 +22,7 @@ ok(auth.includes("memberFilterControls")&&auth.includes("data-member-more"),"con
 ok(auth.includes('memberListPage("invitees"')&&auth.includes('memberListPage("orgMembers"'),"both lists");
 for(const k of ["memberSearch","filterRole","filterBranch","filterInviter","showMore","memberCount","noMemberMatch"])
   ok((auth.match(new RegExp(k+":","g"))||[]).length>=14,k+" 14 languages");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.52"),"version");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.53"),"version");
 ok(fs.readFileSync("index.html","utf8").includes("member-search.js"),"script loaded");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v91"),"cache");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v92"),"cache");
 console.log("member-search: "+n+" ok");

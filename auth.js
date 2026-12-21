@@ -598,7 +598,7 @@
   }
   function defaultRoleCanInvite(o,role){
     if(role==="manager") return true;
-    /* ورژن 2.52: default always from the governing policy;
+    /* ورژن 2.53: default always from the governing policy;
        using a personal copy here saved accidental explicit
        exceptions that defeated the manager's uncheck. */
     return !!inviteRolesOf(o)[role];
@@ -890,7 +890,7 @@
       '<button class="bigBtn teal" id="editOrgSave" type="button">'+t("saveOrg")+'</button>'+(spaces&&spaces.owner?'<p class="small">'+t("ownerOnlyOrg")+'</p><button class="bigBtn '+(o.blocked?'teal':'danger')+'" id="blockOrgToggle" type="button">'+t(o.blocked?"unblockOrg":"blockOrg")+'</button><button class="bigBtn danger" id="deleteOrgBtn" type="button">'+t("deleteOrg")+'</button>':'')+'</section>';
   }
   function inviteRolesHtml(o){
-    /* ورژن 2.52: show the governing copy (مدیر مجموعه), not a
+    /* ورژن 2.53: show the governing copy (مدیر مجموعه), not a
        personal copy, so unchecking مدیر فروش really applies. */
     var roles=inviteRolesOf(o);
     return '<section class="card" id="inviteRolesSettings"><h2>'+t("inviteRolesTitle")+' · '+esc(o.name)+'</h2>'+
@@ -927,7 +927,7 @@
     return '<section class="card"><h2>'+t("myInvites")+'</h2>'+rows+(inviteSetupNeeded?'<p class="small">'+t("inviteSetup")+'</p>':'')+'</section>';
   }
   function bottomTabs(){
-    /* ورژن 2.52 (Davoud Dec 20): «همه باید تنظیمات و پشتیبانگیری
+    /* ورژن 2.53 (Davoud Dec 20): «همه باید تنظیمات و پشتیبانگیری
        داشته باشند» — every user/role has تنظیمات and پشتیبان tabs.
        Settings content is personalized: مدیر فروش and others see
        only their own personal settings (previous app menu, عینا);
@@ -1048,7 +1048,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.52"),
+      return {name:WGRestore.backupFileName(now,"2.53"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -1316,7 +1316,7 @@
     return '<section class="card"><h2>'+t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"")+'</section>';
   }
 
-  /* ورژن 2.52: منوی تنظیمات برنامه قبلی عینا اینجا است — same
+  /* ورژن 2.53: منوی تنظیمات برنامه قبلی عینا اینجا است — same
      fields/order/texts as workhours-mobile, for all users,
      personalized per user. In an organization values live in my
      own user_settings.personalSettings; in فضای شخصی they live in
@@ -1388,7 +1388,6 @@
       '<button type="button" class="btn danger" id="deleteAllPhotosBtn">'+esc(ps("deleteAllPhotos"))+'</button></section>'+
       '<section class="card dangerZone" id="dangerCard"><h2 id="dangerTitle">'+esc(ps("dangerZone"))+'</h2>'+
       '<div class="hint" id="dangerHint">'+esc(ps("dangerHint"))+'</div>'+
-      '<button type="button" class="btn danger" id="clearAllDataBtn">'+esc(ps("clearAllData"))+'</button>'+
       '<button type="button" class="btn danger" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
   }
   function readPersonalSettingsForm(){
@@ -1786,7 +1785,7 @@
     if((b=document.getElementById("inviteTemplateReset")))b.onclick=function(){saveInviteTemplate(true);};
     if((b=document.getElementById("editOrgSave")))b.onclick=saveOrgEdit;
     if((b=document.getElementById("inviteRolesSave")))b.onclick=saveInviteRoles;
-    /* ورژن 2.52: تنظیمات قبلی عینا، شخصی برای هر کاربر. */
+    /* ورژن 2.53: تنظیمات قبلی عینا، شخصی برای هر کاربر. */
     ["rateInput","percentInput","taxRateInput","anchorInput","photoOnPunchInput",
      "locationOnPunchInput","savePhotoToGalleryInput","savePhotoInAppInput"].forEach(function(id){
       var el=document.getElementById(id);
@@ -1809,15 +1808,6 @@
       savePersonalSettings(WGPersonalSettings.defaults("en")).then(function(){
         msg=ps("resetSettingsDone"); msgErr=false; render();
       }).catch(function(e){ msg=settingsSaveError(e); msgErr=true; render(); });
-    };
-    if((b=document.getElementById("clearAllDataBtn")))b.onclick=function(){
-      if(!confirm(ps("confirmClearAllData1"))) return;
-      if(!confirm(ps("confirmClearAllData2"))) return;
-      var o=activeOrg();
-      WGSupa.deleteMyRecords(o?o.id:null).then(function(){
-        personalPhotoKey=""; personalPhotoCount=null;
-        msg=ps("clearAllDataDone"); msgErr=false; render();
-      }).catch(function(e){ msg=friendly(e); msgErr=true; render(); });
     };
     if((b=document.getElementById("deleteAllPhotosBtn")))b.onclick=function(){
       var n=personalPhotoCount==null?0:personalPhotoCount;
