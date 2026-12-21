@@ -23,14 +23,14 @@ const fixSql = fs.readFileSync(path.join(root, "supabase/fix-my-invitees.sql"), 
 ok(fixSql.includes("join auth.users ue") && fixSql.split("\n").length < 30,
   "tiny fix-my-invitees.sql exists");
 has('var mine=memberRows.filter(isMyInviteeMember).filter(function(m){',
-  "only own invitees rendered, scoped to selected organization (2.39)");
+  "only own invitees rendered, scoped to selected organization (2.40)");
 has('m.membership_org_id===selOrg.id',
   "switching selected organization hides other org invitees");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId',
   "pending list for program manager scoped to his own invitations");
 has('jobs.push(WGSupa.myAllInvitees()', "invitees loaded without selected organization filter");
 has('function myInviteesHtml(){', "section not tied to selected organization");
-has('(orgTab==="invites"?myInviteesHtml():"")', "section in invitations tab even without organization");
+has('(orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"")', "section in invitations tab even without organization");
 ok(!auth.includes('canSeeBranches()?[[\"members\"'), "no extra tab, بخش‌ها still hidden from owner");
 
 /* View: name/email/role/status, blocked visible */
@@ -76,8 +76,8 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.39"), "version 2.39");
-ok(sw.includes("workhours-group-v78"), "cache v77");
+ok(index.includes("Version 2.40"), "version 2.40");
+ok(sw.includes("workhours-group-v79"), "cache v79");
 has('i.status==="pending"&&!!meId&&i.invited_by===meId', "pending list scoped to own invitations only");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 

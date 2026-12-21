@@ -1,0 +1,39 @@
+/* ورژن 2.40: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند */
+const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
+const auth=fs.readFileSync("auth.js","utf8"),
+ sql=fs.readFileSync("supabase/invite-roles.sql","utf8"),
+ edge=fs.readFileSync("supabase/functions/send-invite-email/index.ts","utf8");
+ok(auth.includes('INVITE_ROLE_KEYS=["sales_manager","store_manager","supervisor","assistant_manager","accountant","employee"]'),"checkbox roles");
+ok(auth.includes('r==="sales_manager"'),"default sales on");
+ok(auth.includes("function inviteRolesOf(o)"),"roles of org");
+ok(auth.includes("payroll_rules.inviteRoles"),"stored per org");
+ok(auth.includes("roleCanInvite(o,o.myRole)"),"canInvite uses setting");
+ok(auth.includes('data-invite-role="'),"checkboxes in settings");
+ok(auth.includes("inviteRolesHtml(o)"),"settings card");
+ok(auth.includes("function saveInviteRoles()"),"save handler");
+ok(auth.includes("canManageOrg())return"),"manager/owner saves");
+ok(auth.includes("function inviteTargetRoles()"),"below own role");
+ok(auth.includes('r!=="accountant"'),"accountant manager only");
+for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"])
+  ok(new RegExp(lang+":\\{inviteRolesTitle:").test(auth),"i18n "+lang);
+ok(auth.includes("امکان دعوت دارد"),"fa label");
+ok(sql.includes("can_invite_role"),"sql helper");
+ok(sql.includes("payroll_rules -> 'inviteRoles'"),"sql reads setting");
+ok(sql.includes("p_role = 'sales_manager'"),"sql default sales");
+ok(sql.includes("role_rank(role) > public.role_rank(public.my_role(org_id))"),"sql below own");
+ok(sql.includes("orgs_manager_update"),"manager saves setting");
+ok(sql.includes("can_invite_role(m.org_id, m.role)"),"email check any inviter");
+ok(edge.includes("payroll_rules?.inviteRoles"),"edge reads setting");
+ok(edge.includes('m.role === "sales_manager"'),"edge default sales");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.40"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v79"),"cache");
+ok(auth.includes("function canSeeOrgMembers()"),"higher manager sees below");
+ok(auth.includes("orgMembersHtml()"),"members list");
+ok(auth.includes('t("invitedByLabel")'),"inviter shown");
+ok(fs.readFileSync("supabase-client.js","utf8").includes("org_members_below"),"client rpc");
+ok(sql.includes("create or replace function public.org_members_below"),"sql rpc");
+ok(sql.includes("my_role(p_org) = 'sales_manager'"),"sales below only");
+ok(sql.includes("inviter_email"),"inviter email");
+for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"])
+  ok(new RegExp(lang+":\\{orgMembersTitle:").test(auth),"members i18n "+lang);
+console.log("invite-roles",n,"ok");

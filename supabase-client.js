@@ -404,6 +404,11 @@ var WGSupa = (function () {
        all organizations and after an organization is deleted.
        Durable invitee_links rows are the anchor, not memberships
        in the currently selected organization. */
+    /* ورژن 2.40: members below the signed-in manager, with inviter.
+       Server RPC enforces manager=all, sales_manager=below him. */
+    orgMembersBelow: function (orgId) {
+      return req("POST", "/rest/v1/rpc/org_members_below", { p_org: orgId });
+    },
     myAllInvitees: function () {
       return req("POST", "/rest/v1/rpc/my_all_invitees", {});
     },

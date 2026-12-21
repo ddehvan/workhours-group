@@ -7,7 +7,8 @@
 //
 // The recipient always comes from the pending invitation row in the
 // database, never from the request body. The platform owner (Davoud)
-// or an active manager/sales manager of the invitation's organization can trigger
+// or an active member whose role may invite in the invitation's organization
+// (ورژن 2.40: defined by the organization manager in Settings) can trigger
 // a send; assistant_manager/deputy and employees cannot.
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
@@ -117,7 +118,19 @@ Deno.serve(async (req: Request) => {
         `&select=role,status,active`,
     );
     const m = Array.isArray(memberships) ? memberships[0] : null;
-    isManager = !!m && (m.role === "manager" || m.role === "sales_manager") &&
+    // ورژن 2.40: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند
+    // (organizations.payroll_rules.inviteRoles; default مدیر فروش on).
+    let roleMayInvite = !!m && m.role === "manager";
+    if (m && !roleMayInvite) {
+      const orgs = await rest(
+        `/organizations?id=eq.${invite.org_id}&select=payroll_rules`,
+      );
+      const saved = orgs?.[0]?.payroll_rules?.inviteRoles || {};
+      roleMayInvite = (m.role in saved)
+        ? !!saved[m.role]
+        : m.role === "sales_manager";
+    }
+    isManager = !!m && roleMayInvite &&
       m.status !== "blocked" && m.active !== false;
   }
   if (!isOwner && !isManager) {

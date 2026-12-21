@@ -196,13 +196,51 @@
     tl:{inviteEmailTick:"Magpadala ng email",inviteEmailTickMember:"May account na ang email na ito. Lagyan ng tsek para ma-email din ang imbitasyon.",inviteEmailTickNew:"Bagong email: laging ipinapadala ang email ng imbitasyon."},
     uk:{inviteEmailTick:"Надіслати лист",inviteEmailTickMember:"Ця пошта вже має обліковий запис. Позначте, щоб запрошення надійшло і поштою.",inviteEmailTickNew:"Нова пошта: лист із запрошенням надсилається завжди."}
   };
+  /* ورژن 2.40: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند
+     (Davoud Dec 20: «چه کسی تعریف میکند که چه کسانی امکان دعوت دارند؟»
+     «بله همین را میخواهم»). */
+  var INVITE_ROLES_STR = {
+    en:{inviteRolesTitle:"Who can invite",inviteRolesNote:"Tick the roles that may invite people to this organization. The organization manager and the program manager can always invite. Everyone can only invite roles below their own.",canInviteRole:"can invite",saveInviteRoles:"Save who can invite",inviteRolesSaved:"Who can invite was saved for this organization."},
+    fa:{inviteRolesTitle:"چه کسانی امکان دعوت دارند",inviteRolesNote:"نقش‌هایی را تیک بزنید که می‌توانند به این مجموعه دعوت کنند. مدیر مجموعه و مدیر برنامه همیشه امکان دعوت دارند. هر کس فقط نقش‌های پایین‌تر از خودش را می‌تواند دعوت کند.",canInviteRole:"امکان دعوت دارد",saveInviteRoles:"ذخیره‌ی امکان دعوت",inviteRolesSaved:"امکان دعوت نقش‌ها برای این مجموعه ذخیره شد."},
+    tr:{inviteRolesTitle:"Kimler davet edebilir",inviteRolesNote:"Bu kuruluşa davet edebilecek rolleri işaretleyin. Kuruluş yöneticisi ve program yöneticisi her zaman davet edebilir. Herkes yalnızca kendi rolünün altındaki rolleri davet edebilir.",canInviteRole:"davet edebilir",saveInviteRoles:"Davet edebilenleri kaydet",inviteRolesSaved:"Kimlerin davet edebileceği bu kuruluş için kaydedildi."},
+    fr:{inviteRolesTitle:"Qui peut inviter",inviteRolesNote:"Cochez les rôles qui peuvent inviter dans cette organisation. Le responsable de l’organisation et le responsable du programme peuvent toujours inviter. Chacun ne peut inviter que des rôles inférieurs au sien.",canInviteRole:"peut inviter",saveInviteRoles:"Enregistrer qui peut inviter",inviteRolesSaved:"Qui peut inviter a été enregistré pour cette organisation."},
+    az:{inviteRolesTitle:"Kimlər dəvət edə bilər",inviteRolesNote:"Bu təşkilata dəvət edə bilən rolları işarələyin. Təşkilat rəhbəri və proqram rəhbəri həmişə dəvət edə bilər. Hər kəs yalnız öz rolundan aşağı rolları dəvət edə bilər.",canInviteRole:"dəvət edə bilər",saveInviteRoles:"Dəvət edə bilənləri yadda saxla",inviteRolesSaved:"Kimlərin dəvət edə biləcəyi bu təşkilat üçün yadda saxlanıldı."},
+    es:{inviteRolesTitle:"Quién puede invitar",inviteRolesNote:"Marque los roles que pueden invitar a esta organización. El gerente de la organización y el gerente del programa siempre pueden invitar. Cada persona solo puede invitar roles inferiores al suyo.",canInviteRole:"puede invitar",saveInviteRoles:"Guardar quién puede invitar",inviteRolesSaved:"Quién puede invitar se guardó para esta organización."},
+    ru:{inviteRolesTitle:"Кто может приглашать",inviteRolesNote:"Отметьте роли, которые могут приглашать в эту организацию. Руководитель организации и руководитель программы всегда могут приглашать. Каждый может приглашать только роли ниже своей.",canInviteRole:"может приглашать",saveInviteRoles:"Сохранить, кто может приглашать",inviteRolesSaved:"Кто может приглашать, сохранено для этой организации."},
+    ar:{inviteRolesTitle:"من يمكنه الدعوة",inviteRolesNote:"ضع علامة على الأدوار التي يمكنها الدعوة إلى هذه المنظمة. مدير المنظمة ومدير البرنامج يمكنهما الدعوة دائما. كل شخص يمكنه دعوة الأدوار الأدنى من دوره فقط.",canInviteRole:"يمكنه الدعوة",saveInviteRoles:"حفظ من يمكنه الدعوة",inviteRolesSaved:"تم حفظ من يمكنه الدعوة لهذه المنظمة."},
+    pa:{inviteRolesTitle:"ਕੌਣ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",inviteRolesNote:"ਉਹ ਭੂਮਿਕਾਵਾਂ ਚੁਣੋ ਜੋ ਇਸ ਸੰਸਥਾ ਵਿੱਚ ਸੱਦਾ ਦੇ ਸਕਦੀਆਂ ਹਨ। ਸੰਸਥਾ ਮੈਨੇਜਰ ਅਤੇ ਪ੍ਰੋਗਰਾਮ ਮੈਨੇਜਰ ਹਮੇਸ਼ਾ ਸੱਦਾ ਦੇ ਸਕਦੇ ਹਨ। ਹਰ ਕੋਈ ਸਿਰਫ਼ ਆਪਣੀ ਭੂਮਿਕਾ ਤੋਂ ਹੇਠਲੀਆਂ ਭੂਮਿਕਾਵਾਂ ਨੂੰ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ।",canInviteRole:"ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",saveInviteRoles:"ਸੰਭਾਲੋ ਕੌਣ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",inviteRolesSaved:"ਕੌਣ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ, ਇਸ ਸੰਸਥਾ ਲਈ ਸੰਭਾਲਿਆ ਗਿਆ।"},
+    hi:{inviteRolesTitle:"कौन आमंत्रित कर सकता है",inviteRolesNote:"वे भूमिकाएँ टिक करें जो इस संगठन में आमंत्रित कर सकती हैं। संगठन प्रबंधक और कार्यक्रम प्रबंधक हमेशा आमंत्रित कर सकते हैं। हर कोई केवल अपनी भूमिका से नीचे की भूमिकाओं को आमंत्रित कर सकता है।",canInviteRole:"आमंत्रित कर सकता है",saveInviteRoles:"सहेजें कौन आमंत्रित कर सकता है",inviteRolesSaved:"कौन आमंत्रित कर सकता है, इस संगठन के लिए सहेजा गया।"},
+    zh:{inviteRolesTitle:"谁可以邀请",inviteRolesNote:"勾选可以邀请他人加入此组织的角色。组织经理和程序经理始终可以邀请。每个人只能邀请低于自己角色的人。",canInviteRole:"可以邀请",saveInviteRoles:"保存谁可以邀请",inviteRolesSaved:"谁可以邀请已为此组织保存。"},
+    it:{inviteRolesTitle:"Chi può invitare",inviteRolesNote:"Seleziona i ruoli che possono invitare in questa organizzazione. Il responsabile dell’organizzazione e il responsabile del programma possono sempre invitare. Ognuno può invitare solo ruoli inferiori al proprio.",canInviteRole:"può invitare",saveInviteRoles:"Salva chi può invitare",inviteRolesSaved:"Chi può invitare è stato salvato per questa organizzazione."},
+    tl:{inviteRolesTitle:"Sino ang maaaring mag-imbita",inviteRolesNote:"Lagyan ng tsek ang mga role na maaaring mag-imbita sa organisasyong ito. Laging maaaring mag-imbita ang manager ng organisasyon at manager ng programa. Ang bawat isa ay maaari lamang mag-imbita ng mga role na mas mababa sa kanya.",canInviteRole:"maaaring mag-imbita",saveInviteRoles:"I-save kung sino ang maaaring mag-imbita",inviteRolesSaved:"Na-save para sa organisasyong ito kung sino ang maaaring mag-imbita."},
+    uk:{inviteRolesTitle:"Хто може запрошувати",inviteRolesNote:"Позначте ролі, які можуть запрошувати до цієї організації. Керівник організації та керівник програми завжди можуть запрошувати. Кожен може запрошувати лише ролі, нижчі за свою.",canInviteRole:"може запрошувати",saveInviteRoles:"Зберегти, хто може запрошувати",inviteRolesSaved:"Хто може запрошувати, збережено для цієї організації."}
+  };
+  /* ورژن 2.40: مدیر بالایی افراد زیری را با دعوت‌کننده‌شان می‌بیند
+     (Davoud: «مدیر بالایی امکان مشاهده هم افراد زیری به همراه اینکه
+     عضو را چه کسی دعوت کرده را ببیند»). */
+  var ORG_MEMBERS_STR = {
+    en:{orgMembersTitle:"Organization members",invitedByLabel:"Invited by",noOrgMembers:"No members below you yet."},
+    fa:{orgMembersTitle:"اعضای مجموعه",invitedByLabel:"دعوت‌کننده",noOrgMembers:"هنوز عضوی زیر شما نیست."},
+    tr:{orgMembersTitle:"Kuruluş üyeleri",invitedByLabel:"Davet eden",noOrgMembers:"Henüz altınızda üye yok."},
+    fr:{orgMembersTitle:"Membres de l’organisation",invitedByLabel:"Invité par",noOrgMembers:"Aucun membre sous vous pour le moment."},
+    az:{orgMembersTitle:"Təşkilat üzvləri",invitedByLabel:"Dəvət edən",noOrgMembers:"Hələ altınızda üzv yoxdur."},
+    es:{orgMembersTitle:"Miembros de la organización",invitedByLabel:"Invitado por",noOrgMembers:"Aún no hay miembros debajo de usted."},
+    ru:{orgMembersTitle:"Участники организации",invitedByLabel:"Пригласил",noOrgMembers:"Под вами пока нет участников."},
+    ar:{orgMembersTitle:"أعضاء المنظمة",invitedByLabel:"دعاه",noOrgMembers:"لا يوجد أعضاء تحتك بعد."},
+    pa:{orgMembersTitle:"ਸੰਸਥਾ ਦੇ ਮੈਂਬਰ",invitedByLabel:"ਸੱਦਾ ਦੇਣ ਵਾਲਾ",noOrgMembers:"ਹਾਲੇ ਤੁਹਾਡੇ ਹੇਠ ਕੋਈ ਮੈਂਬਰ ਨਹੀਂ।"},
+    hi:{orgMembersTitle:"संगठन के सदस्य",invitedByLabel:"आमंत्रित करने वाला",noOrgMembers:"अभी आपके नीचे कोई सदस्य नहीं है।"},
+    zh:{orgMembersTitle:"组织成员",invitedByLabel:"邀请人",noOrgMembers:"您下面还没有成员。"},
+    it:{orgMembersTitle:"Membri dell’organizzazione",invitedByLabel:"Invitato da",noOrgMembers:"Nessun membro sotto di te per ora."},
+    tl:{orgMembersTitle:"Mga miyembro ng organisasyon",invitedByLabel:"Nag-imbita",noOrgMembers:"Wala pang miyembro sa ilalim mo."},
+    uk:{orgMembersTitle:"Учасники організації",invitedByLabel:"Запросив",noOrgMembers:"Під вами ще немає учасників."}
+  };
   var INVITEE_ALL_STR = {
     en:{inviteePending:"Pending",inviteeNoOrg:"No organization now",inviteeAllNote:"People you invited to the selected organization.",claimInvitee:"Add an existing invitee by email",claimInviteeNote:"If an older invitee is missing because their organization was deleted, enter their account email to bring them back into this list.",claimInviteeBtn:"Add to my invitees",inviteeSetupAll:"To keep invitees after an organization is deleted, run supabase/my-invitees-all.sql once in Supabase SQL Editor."},
     fa:{inviteePending:"در انتظار",inviteeNoOrg:"فعلاً مجموعه‌ای ندارد",inviteeAllNote:"کسانی که به همین مجموعه‌ی انتخاب‌شده دعوت کرده‌اید.",claimInvitee:"افزودن دعوت‌شده‌ی موجود با ایمیل",claimInviteeNote:"اگر دعوت‌شده‌ی قدیمی به‌علت حذف مجموعه در فهرست نیست، ایمیل حسابش را بنویسید تا به این فهرست برگردد.",claimInviteeBtn:"افزودن به دعوت‌شده‌های من",inviteeSetupAll:"برای ماندن دعوت‌شده‌ها بعد از حذف مجموعه، فایل supabase/my-invitees-all.sql را یک بار در Supabase SQL Editor اجرا کنید."},
     tr:{inviteePending:"Bekliyor",inviteeNoOrg:"Şu anda kuruluşu yok",inviteeAllNote:"Seçili kuruluşa davet ettiğiniz kişiler.",claimInvitee:"Var olan davetliyi e-postayla ekle",claimInviteeNote:"Eski bir davetli kuruluşu silindiği için listede yoksa, hesabının e-postasını yazın; listeye geri gelsin.",claimInviteeBtn:"Davetlilerime ekle",inviteeSetupAll:"Davetlilerin kuruluş silindikten sonra da kalması için supabase/my-invitees-all.sql dosyasını Supabase SQL Editor’da bir kez çalıştırın."}
   };
   function lang() { return document.documentElement.lang || "en"; }
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || ORG_MEMBERS_STR.en[k] || INVITE_ROLES_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -224,7 +262,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {first:"",last:"",phone:"",gender:"",email:""};
-  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], editingBranch = null, editingMemberId = null, inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeSetupNeeded = false;
+  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], editingBranch = null, editingMemberId = null, inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeSetupNeeded = false;
   var inviteEmailState = {};
   /* ورژن 2.35: پشتیبان‌گیری / برگرداندن پشتیبان (restore-backup.js) */
   var backupState = {dest:"",branch:"",branches:{},parsed:null,fileName:"",
@@ -391,7 +429,7 @@
       (createOrgOpen || !orgs.length) + '">' + t(createOrgOpen || !orgs.length ? "hideCreateOrg" : "showCreateOrg") +
       "</button>" + createForm : "";
     var nav=bottomNavHtml();
-    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml():"") + nav;
+    return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + create + "</section>" + myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"") + nav;
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
@@ -401,8 +439,42 @@
   /* ورژن 2.39: مدیر فروش هم امکان دعوت دارد (Davoud Dec 20:
      «مدیر فروش امکان دعوت ندارد؟») within his organization/بخش
      scope. معاون مدیر و حسابدار دعوت ندارند. */
-  function canInvite(){ var o=activeOrg(); return !!(spaces && o && (spaces.owner || (!isOrgBlocked(o) && (o.myRole==="manager"||o.myRole==="sales_manager")))); }
-  function myBranchScope(){ var o=activeOrg(); if(!o||spaces.owner||o.myRole!=="sales_manager") return null;
+  /* ورژن 2.40: which roles may invite is defined per organization by
+     its manager (Settings checkboxes, stored in
+     organizations.payroll_rules.inviteRoles). Default: مدیر فروش on,
+     others off. مدیر مجموعه and مدیر برنامه always can invite. */
+  var INVITE_ROLE_KEYS=["sales_manager","store_manager","supervisor","assistant_manager","accountant","employee"];
+  var ROLE_RANK={manager:0,sales_manager:1,accountant:2,store_manager:3,supervisor:4,assistant_manager:5,employee:6};
+  function inviteRolesOf(o){
+    var saved=(o&&o.payroll_rules&&o.payroll_rules.inviteRoles)||{};
+    var out={};
+    INVITE_ROLE_KEYS.forEach(function(r){ out[r]=(r in saved)?!!saved[r]:(r==="sales_manager"); });
+    return out;
+  }
+  function roleCanInvite(o,role){
+    if(role==="manager") return true;
+    return !!inviteRolesOf(o)[role];
+  }
+  function canInvite(){ var o=activeOrg(); return !!(spaces && o && (spaces.owner || (!isOrgBlocked(o) && roleCanInvite(o,o.myRole)))); }
+  /* ورژن 2.40: higher manager views people below him: مدیر مجموعه
+     sees all, مدیر فروش sees roles below his own (owner sees all). */
+  function canSeeOrgMembers(){ var o=activeOrg();
+    return !!(spaces && o && (spaces.owner || (!isOrgBlocked(o) &&
+      (o.myRole==="manager"||o.myRole==="sales_manager")))); }
+  /* Only roles below one's own; accountant is invited by the manager
+     only (ورژن 2.39 rule kept). Employee may invite employee. */
+  function inviteTargetRoles(){
+    var o=activeOrg();
+    if(spaces&&spaces.owner) return ROLES.slice();
+    if(!o) return ["employee"];
+    if(o.myRole==="manager") return ROLES.filter(function(r){return r!=="manager";});
+    var mine=ROLE_RANK[o.myRole];
+    var roles=ROLES.filter(function(r){
+      return r!=="manager" && r!=="accountant" && ROLE_RANK[r]>mine;
+    });
+    return roles.length?roles:["employee"];
+  }
+  function myBranchScope(){ var o=activeOrg(); if(!o||spaces.owner||o.myRole==="manager") return null;
     var m=o.membership||{}; if(m.scope!=="branch") return null;
     return (m.membership_branches||[]).map(function(x){return x.branch_id;}); }
   /* Departments belong to the organization manager. The program manager
@@ -426,7 +498,7 @@
       }).join("")+'</div></div>';
   }
   function roleChoice(sel){ var o=activeOrg();
-    var roles=(spaces&&spaces.owner)?ROLES:(o&&o.myRole==="sales_manager")?["store_manager","supervisor","assistant_manager","employee"]:ROLES.filter(function(r){return r!=="manager";});
+    var roles=inviteTargetRoles();
     var cur=roles.indexOf(sel)>=0?sel:"employee";
     return choiceHtml("inviteRole", roles.map(function(r){return {value:r,label:t(r)};}), cur); }
   /* ورژن 2.33: بخش‌ها در فرم دعوت قابل انتخاب‌اند (Davoud Dec 20:
@@ -590,6 +662,15 @@
       '<label class="f">'+t("timezone")+'</label>'+choiceHtml("editOrgTz",TIMEZONES.map(function(z){return {value:z,label:z};}),o.timezone||"America/Toronto")+
       '<button class="bigBtn teal" id="editOrgSave" type="button">'+t("saveOrg")+'</button>'+(spaces&&spaces.owner?'<p class="small">'+t("ownerOnlyOrg")+'</p><button class="bigBtn '+(o.blocked?'teal':'danger')+'" id="blockOrgToggle" type="button">'+t(o.blocked?"unblockOrg":"blockOrg")+'</button><button class="bigBtn danger" id="deleteOrgBtn" type="button">'+t("deleteOrg")+'</button>':'')+'</section>';
   }
+  function inviteRolesHtml(o){
+    var roles=inviteRolesOf(o);
+    return '<section class="card" id="inviteRolesSettings"><h2>'+t("inviteRolesTitle")+' · '+esc(o.name)+'</h2>'+
+      '<p class="small">'+t("inviteRolesNote")+'</p>'+
+      INVITE_ROLE_KEYS.map(function(r){
+        return '<label class="checkRow"><input type="checkbox" data-invite-role="'+r+'"'+(roles[r]?" checked":"")+'><span>'+esc(t(r))+' — '+t("canInviteRole")+'</span></label>';
+      }).join("")+
+      '<button class="bigBtn teal" id="inviteRolesSave" type="button">'+t("saveInviteRoles")+'</button></section>';
+  }
   function inviteLangOptions(){
     return WGInvite.LANGUAGES.map(function(code){
       return {value:code,label:WGInvite.languageLabel(lang(),code,typeof WGLangNames!=="undefined"?WGLangNames:null)};
@@ -729,7 +810,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.39"),
+      return {name:WGRestore.backupFileName(now,"2.40"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -908,6 +989,19 @@
     var claim=(spaces&&spaces.owner)?'<h2 style="margin-top:16px">'+t("claimInvitee")+'</h2><p class="small">'+t("claimInviteeNote")+'</p><label class="f" for="claimInviteeEmail">'+t("memberEmail")+'</label><input id="claimInviteeEmail" name="claim-invitee-email" type="email" inputmode="email" autocomplete="off" dir="ltr"><button class="bigBtn light" id="claimInviteeBtn" type="button">'+t("claimInviteeBtn")+'</button>':'';
     return '<section class="card"><h2>'+t("myInvitees")+'</h2><p class="small">'+t("inviteeAllNote")+'</p>'+(inviteeSetupNeeded?'<p class="small">'+t("inviteeSetupAll")+'</p>':'')+rows+claim+'</section>';
   }
+  function orgMembersHtml(){
+    if(!canSeeOrgMembers()) return "";
+    var o=activeOrg();
+    var rows=orgMemberRows.length?orgMemberRows.map(function(m){
+      var inviter=[m.inviter_name,m.inviter_email].filter(Boolean).join(" · ");
+      return '<div class="branchRow"><div><strong>'+esc(m.name||m.email||"")+'</strong>'+
+        '<div class="small">'+esc(m.email||"")+(m.email?' · ':'')+esc(t(m.role)||m.role||"")+
+        (m.branch_names?' · '+esc(m.branch_names):'')+'</div>'+
+        (inviter?'<div class="small">'+t("invitedByLabel")+': '+esc(inviter)+'</div>':'')+
+        '</div></div>';
+    }).join(""):'<p class="small">'+t("noOrgMembers")+'</p>';
+    return '<section class="card"><h2>'+t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+rows+'</section>';
+  }
   function orgPanelsHtml(){
     if(orgTab==="user") return userPanelHtml();
     var o=activeOrg(); if(!o) return "";
@@ -954,7 +1048,7 @@
       '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2>'+invList+'</section>':'';
     var branchesPanel=showBranches?'<section class="card"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>':"";
     if(!manage) return orgTab==="branches"?branchesPanel:inviteForm;
-    var settingsPanel=orgEditHtml(o,manage)+'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
+    var settingsPanel=orgEditHtml(o,manage)+inviteRolesHtml(o)+'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
     return orgTab==="branches"?branchesPanel:orgTab==="settings"?settingsPanel:inviteForm;
   }
   var EYE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -1185,7 +1279,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=memberRows.find(function(x){return x.id===btn.getAttribute("data-save-member");});if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){msg=t("errInvalidEmail");msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchEl=document.getElementById("memberEditBranch");WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchEl?branchEl.value:"",!!branchEl).then(function(){editingMemberId=null;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/update_my_invitee_link|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||!canInvite()||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.inviteLinkInfo(inv.id).then(function(rw){var r2=Array.isArray(rw)?rw[0]:rw;return !!(r2&&r2.has_account);}).catch(function(){return knownExistingEmail(inv.email);}).then(function(existing){return WGSupa.sendInvitationEmail(inv.id,inviteSubject(o),inviteTextFor(o,inv,existing));}).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+friendly(e)+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
     if((b=document.getElementById("claimInviteeBtn")))b.onclick=function(){var email=((document.getElementById("claimInviteeEmail")||{}).value||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg=t("errInvalidEmail");msgErr=true;render();return;}WGSupa.claimMyInvitee(email).then(function(){msg=t("memberSaved").replace("{name}",email);msgErr=false;return loadOrgData();}).then(render).catch(function(e){msg=/claim_my_invitee|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role==="manager"||inv.role==="sales_manager")?"invites":"branches";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderTopMessage();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"branches";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderTopMessage();}).catch(function(e){msg=/function|schema cache|404/i.test(e.message)?t("inviteSetup"):friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
     if((b=document.getElementById("branchLocate")))b.onclick=function(){if(!navigator.geolocation){msg=t("locationFailed");msgErr=true;render();return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("branchLat").value=pos.coords.latitude.toFixed(6);document.getElementById("branchLng").value=pos.coords.longitude.toFixed(6);},function(){msg=t("locationFailed");msgErr=true;render();});};
@@ -1236,6 +1330,7 @@
     if((b=document.getElementById("inviteTemplateSave")))b.onclick=function(){saveInviteTemplate(false);};
     if((b=document.getElementById("inviteTemplateReset")))b.onclick=function(){saveInviteTemplate(true);};
     if((b=document.getElementById("editOrgSave")))b.onclick=saveOrgEdit;
+    if((b=document.getElementById("inviteRolesSave")))b.onclick=saveInviteRoles;
     if((b=document.getElementById("blockOrgToggle")))b.onclick=toggleBlockOrg;
     if((b=document.getElementById("deleteOrgBtn")))b.onclick=deleteOrg;
 
@@ -1393,10 +1488,11 @@
     /* ورژن 2.37: re-link my children (parent email + organization
        + child email) before reading invitees/pending invitations */
     return WGSupa.claimMyInviteeLinks().then(function(){
-      var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[];
+      var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[]; orgMemberRows=[];
       var jobs=[];
       if(o && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
         if(canSeeBranches()||(spaces&&spaces.owner)) jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){msg=e.message;msgErr=true;}));
+        if(canSeeOrgMembers()) jobs.push(WGSupa.orgMembersBelow(o.id).then(function(r){orgMemberRows=r||[];}).catch(function(){orgMemberRows=[];}));
         if(canInvite()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
       }
       jobs.push(WGSupa.myAllInvitees().then(function(r){memberRows=r||[];inviteeSetupNeeded=false;}).catch(function(){return WGSupa.myInviteesFallback().then(function(r){memberRows=r||[];inviteeSetupNeeded=true;}).catch(function(){memberRows=[];inviteeSetupNeeded=true;});}));
@@ -1467,6 +1563,20 @@
       var row=Array.isArray(rows)?rows[0]:rows;
       if(row) Object.assign(o,row); else o.payroll_rules=rules;
       msg=t(reset?"templateReset":"templateSaved");msgErr=false;render();
+    }).catch(function(e){msg=friendly(e);msgErr=true;render();});
+  }
+  function saveInviteRoles(){
+    var o=selectedOrg(); if(!o||!canManageOrg())return;
+    var roles={};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-invite-role]"),function(el){
+      roles[el.getAttribute("data-invite-role")]=!!el.checked;
+    });
+    var rules=Object.assign({},o.payroll_rules||{});
+    rules.inviteRoles=roles;
+    WGSupa.updateOrganization(o.id,{payroll_rules:rules}).then(function(rows){
+      var row=Array.isArray(rows)?rows[0]:rows;
+      if(row) Object.assign(o,row); else o.payroll_rules=rules;
+      msg=t("inviteRolesSaved");msgErr=false;render();
     }).catch(function(e){msg=friendly(e);msgErr=true;render();});
   }
   function saveOrgEdit(){
