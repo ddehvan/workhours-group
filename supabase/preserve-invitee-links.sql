@@ -5,7 +5,18 @@
 -- pending invitations in that organization come back. In a different
 -- organization they do not. Deleted records/rates never return.
 -- Idempotent: safe to run again in Supabase SQL Editor.
+-- Real schema tables only; there is no shifts table in this
+-- schema (clock entries are record rows of type 'shift'), and
+-- nothing here references one.
+-- Backfill updates run with user triggers disabled, so a stale
+-- trigger/function left in the live database from an earlier
+-- prototype cannot fire during this migration and fail it.
 begin;
+
+alter table public.profiles
+  add column if not exists blocked boolean not null default false;
+alter table public.memberships
+  add column if not exists status text not null default 'active';
 
 -- invitee_links must exist (my-invitees-all.sql); create if missing.
 create extension if not exists pgcrypto;
@@ -53,6 +64,9 @@ alter table public.invitee_links
   alter column inviter_id drop not null;
 
 -- Backfill parent email + organization for existing links.
+alter table public.invitee_links disable trigger user;
+alter table public.invitations disable trigger user;
+alter table public.memberships disable trigger user;
 update public.invitee_links l
 set inviter_email = lower(u.email)
 from auth.users u
@@ -80,6 +94,9 @@ update public.memberships m
 set invited_by_email = lower(u.email)
 from auth.users u
 where u.id = m.invited_by and m.invited_by_email = '';
+alter table public.invitee_links enable trigger user;
+alter table public.invitations enable trigger user;
+alter table public.memberships enable trigger user;
 
 -- Key = parent email + organization + child email.
 drop index if exists public.invitee_links_email_key;

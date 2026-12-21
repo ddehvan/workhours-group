@@ -62,4 +62,10 @@ ok(auth.includes("WGSupa.claimMyInviteeLinks()"),
 ok(app.includes("ورژن 2.36"), "version 2.36");
 ok(sw.includes("workhours-group-v75"), "cache v75");
 
+ok(!sql.split("\n").some(l => l.includes("public.shifts") &&
+   !l.trim().startsWith("--")), "no shifts table reference");
+ok(sql.includes("disable trigger user") &&
+   sql.includes("enable trigger user"),
+  "backfill runs with user triggers disabled");
+
 console.log("preserve-invitee-links: " + n + " passed");
