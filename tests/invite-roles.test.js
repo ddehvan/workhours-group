@@ -32,7 +32,10 @@ ok(auth.includes("orgMembersHtml()"),"members list");
 ok(auth.includes('t("invitedByLabel")'),"inviter shown");
 ok(fs.readFileSync("supabase-client.js","utf8").includes("org_members_below"),"client rpc");
 ok(sql.includes("create or replace function public.org_members_below"),"sql rpc");
-ok(sql.includes("my_role(p_org) = 'sales_manager'"),"sales below only");
+ok(sql.includes("with recursive"),"descendants recursive");
+ok(sql.includes("m.invited_by = me.uid"),"own invitees root");
+ok(sql.includes("c.invited_by = v.user_id"),"children of invitees");
+ok(sql.includes("me.my_role = 'manager'"),"manager sees all");
 ok(sql.includes("inviter_email"),"inviter email");
 for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"])
   ok(new RegExp(lang+":\\{orgMembersTitle:").test(auth),"members i18n "+lang);

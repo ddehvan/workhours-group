@@ -456,11 +456,12 @@
     return !!inviteRolesOf(o)[role];
   }
   function canInvite(){ var o=activeOrg(); return !!(spaces && o && (spaces.owner || (!isOrgBlocked(o) && roleCanInvite(o,o.myRole)))); }
-  /* ورژن 2.40: higher manager views people below him: مدیر مجموعه
-     sees all, مدیر فروش sees roles below his own (owner sees all). */
+  /* ورژن 2.40: each inviter views own invitees + descendants
+     recursively, with inviter shown; peers do not see each
+     other's children. مدیر مجموعه/مدیر برنامه see everyone.
+     Server RPC enforces the rows. */
   function canSeeOrgMembers(){ var o=activeOrg();
-    return !!(spaces && o && (spaces.owner || (!isOrgBlocked(o) &&
-      (o.myRole==="manager"||o.myRole==="sales_manager")))); }
+    return !!(spaces && o && (spaces.owner || canInvite())); }
   /* Only roles below one's own; accountant is invited by the manager
      only (ورژن 2.39 rule kept). Employee may invite employee. */
   function inviteTargetRoles(){

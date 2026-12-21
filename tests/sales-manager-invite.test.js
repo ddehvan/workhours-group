@@ -4,7 +4,7 @@ const auth=fs.readFileSync("auth.js","utf8"),css=fs.readFileSync("styles.css","u
  sql=fs.readFileSync("supabase/sales-manager-invite.sql","utf8"),
  edge=fs.readFileSync("supabase/functions/send-invite-email/index.ts","utf8"),
  client=fs.readFileSync("supabase-client.js","utf8");
-ok(auth.includes('o.myRole==="sales_manager"'),"canInvite sales");
+ok(auth.includes("roleCanInvite(o,o.myRole)"),"canInvite via setting");
 ok(auth.includes("function canInvite()"),"canInvite fn");
 ok(!auth.includes('assistant_manager")||o.myRole==="accountant"'),"deputy/accountant no invite");
 ok(auth.includes("function inviteTargetRoles()"),"sales role limit via rank");

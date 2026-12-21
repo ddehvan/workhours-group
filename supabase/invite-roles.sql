@@ -142,9 +142,9 @@ grant execute on function public.email_has_account(text) to authenticated;
 
 
 -- ورژن 2.40: مدیر بالایی افراد زیری را با دعوت‌کننده‌شان می‌بیند.
--- مدیر مجموعه همه را می‌بیند، مدیر فروش فقط نقش‌های پایین‌تر از
--- خودش را، مدیر برنامه همه را. Name, email, role, بخش‌ها and who
--- invited each member.
+-- هر کس دعوت‌شده‌های خودش و زیرمجموعه‌ی آن‌ها را می‌بیند؛
+-- مدیر مجموعه و مدیر برنامه همه را. Name, email, role, بخش‌ها
+-- and who invited each member.
 alter table public.memberships
   add column if not exists invited_by uuid
   references public.profiles(id) on delete set null;
@@ -170,6 +170,52 @@ stable
 security definer
 set search_path = public
 as $$
+  -- ورژن 2.40 (Davoud example): مدیر کل invites مدیر فروش and
+  -- حسابدار; مدیر فروش invites Elina; حسابدار invites Arsham.
+  -- حسابدار sees only Arsham, مدیر فروش only Elina, مدیر کل sees
+  -- مدیر فروش، حسابدار، Elina، Arsham, each with inviter shown.
+  -- So: own invitees + their descendants recursively; peers do
+  -- not see each other's children. Manager/owner see everyone.
+  with recursive me as (
+    select auth.uid() as uid,
+           lower(coalesce(
+             (select e.email from public.user_emails e
+              where e.user_id = auth.uid()
+              order by e.is_primary desc limit 1),
+             (select u.email from auth.users u
+              where u.id = auth.uid()), '')) as email,
+           public.is_owner() as is_owner,
+           public.my_role(p_org) as my_role
+  ),
+  visible as (
+    select m.id, m.user_id,
+           lower(coalesce(
+             (select e.email from public.user_emails e
+              where e.user_id = m.user_id
+              order by e.is_primary desc limit 1),
+             (select u.email from auth.users u
+              where u.id = m.user_id), '')) as email
+    from public.memberships m, me
+    where m.org_id = p_org and m.active
+      and (
+        me.is_owner or me.my_role = 'manager'
+        or m.invited_by = me.uid
+        or (me.email <> '' and lower(m.invited_by_email) = me.email)
+      )
+    union
+    select c.id, c.user_id,
+           lower(coalesce(
+             (select e.email from public.user_emails e
+              where e.user_id = c.user_id
+              order by e.is_primary desc limit 1),
+             (select u.email from auth.users u
+              where u.id = c.user_id), ''))
+    from public.memberships c
+    join visible v
+      on c.invited_by = v.user_id
+      or (v.email <> '' and lower(c.invited_by_email) = v.email)
+    where c.org_id = p_org and c.active
+  )
   select
     m.id,
     m.user_id,
@@ -196,19 +242,10 @@ as $$
       (select u.email from auth.users u where u.id = m.invited_by), ''),
     coalesce(m.status, 'active')
   from public.memberships m
+  join visible v on v.id = m.id
   left join public.profiles pr on pr.id = m.user_id
   left join public.profiles ip on ip.id = m.invited_by
-  where m.org_id = p_org
-    and m.active
-    and (
-      public.is_owner()
-      or public.my_role(p_org) = 'manager'
-      or (
-        public.my_role(p_org) = 'sales_manager'
-        and public.role_rank(m.role) >
-            public.role_rank('sales_manager')
-      )
-    )
+  where m.org_id = p_org and m.active
   order by public.role_rank(m.role), 3, 4;
 $$;
 revoke all on function public.org_members_below(uuid) from public;
