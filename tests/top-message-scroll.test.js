@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.70: top-of-page message scrolls page to top + org delete
+/* ورژن 2.72: top-of-page message scrolls page to top + org delete
    actually works. Davoud Dec 21: «موقعی که مجموعه پاک میشود یا هر
    جایی که در بالای صفحه پیغامی نمایش داده میشود صفحه باید به بالا
    انتقال یابد و پیغام نمایش داده شود» and «حذف نمیشود» (typed-name
@@ -48,7 +48,7 @@ ok(auth.includes("var key=o.id;"), "dedupe by id only, not name");
 ok(auth.includes("var orgs=dedupeOrgs(spaces.orgs||[]);"), "list deduped");
 ok(auth.includes("mine = dedupeOrgs(mine);"), "load deduped");
 
-ok(read("index.html").includes("Version 2.70"), "version");
-ok(read("app.js").includes('version:"ورژن 2.70"'), "FA ورژن");
-ok(read("sw.js").includes("workhours-group-v109"), "cache");
+ok(read("index.html").includes("Version 2.72"), "version");
+ok(read("app.js").includes('version:"ورژن 2.72"'), "FA ورژن");
+ok(read("sw.js").includes("workhours-group-v111"), "cache");
 console.log("top-message-scroll tests passed:", n);

@@ -398,12 +398,46 @@
      «نقش های عمومی و همگانی را که در مجموعه ها وجود دارد وارد کن
      درضمن امکان ایجاد نقش های اختصاصی برای مدیران مجموعه ها را
      هم فراهم کن»). مدیر برنامه fixed/separate, never an org role. */
+  /* ورژن 2.71: زبان مجموعه در فرم ساخت/ویرایش (Davoud Dec 21:
+     «زبان را اینجا اضافه کنی میشود زبان مجموعه»). */
+  var ORG_LANG_STR={
+    en:{orgLanguage:"Organization language",orgLanguageNote:"Invitation language starts with the organization language. You can still change it before sending.",inviteLangDefaultNote:"The default language is this organization's language. You can change it here before sending."},
+    fa:{orgLanguage:"زبان مجموعه",orgLanguageNote:"زبان دعوتنامه با زبان مجموعه شروع می‌شود. پیش از ارسال هنوز می‌توانید آن را عوض کنید.",inviteLangDefaultNote:"زبان پیش‌فرض، زبان همین مجموعه است. پیش از ارسال می‌توانید اینجا عوضش کنید."},
+    tr:{orgLanguage:"Kuruluş dili",orgLanguageNote:"Davet dili, kuruluş diliyle başlar. Göndermeden önce yine değiştirebilirsiniz.",inviteLangDefaultNote:"Varsayılan dil, bu kuruluşun dilidir. Göndermeden önce burada değiştirebilirsiniz."},
+    fr:{orgLanguage:"Langue de l’organisation",orgLanguageNote:"La langue de l’invitation commence par celle de l’organisation. Vous pouvez encore la changer avant l’envoi.",inviteLangDefaultNote:"La langue par défaut est celle de cette organisation. Vous pouvez la changer ici avant l’envoi."},
+    az:{orgLanguage:"Təşkilat dili",orgLanguageNote:"Dəvət dili təşkilat dili ilə başlayır. Göndərməzdən əvvəl yenə dəyişə bilərsiniz.",inviteLangDefaultNote:"Standart dil bu təşkilatın dilidir. Göndərməzdən əvvəl burada dəyişə bilərsiniz."},
+    es:{orgLanguage:"Idioma de la organización",orgLanguageNote:"El idioma de la invitación empieza con el de la organización. Aún puede cambiarlo antes de enviar.",inviteLangDefaultNote:"El idioma predeterminado es el de esta organización. Puede cambiarlo aquí antes de enviar."},
+    ru:{orgLanguage:"Язык организации",orgLanguageNote:"Язык приглашения начинается с языка организации. Перед отправкой его всё ещё можно изменить.",inviteLangDefaultNote:"Язык по умолчанию — язык этой организации. Перед отправкой его можно изменить здесь."},
+    ar:{orgLanguage:"لغة المنظمة",orgLanguageNote:"تبدأ لغة الدعوة بلغة المنظمة. ما زال بإمكانك تغييرها قبل الإرسال.",inviteLangDefaultNote:"اللغة الافتراضية هي لغة هذه المنظمة. يمكنك تغييرها هنا قبل الإرسال."},
+    pa:{orgLanguage:"ਸੰਸਥਾ ਦੀ ਭਾਸ਼ਾ",orgLanguageNote:"ਸੱਦੇ ਦੀ ਭਾਸ਼ਾ ਸੰਸਥਾ ਦੀ ਭਾਸ਼ਾ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਇਸਨੂੰ ਫਿਰ ਵੀ ਬਦਲ ਸਕਦੇ ਹੋ।",inviteLangDefaultNote:"ਮੂਲ ਭਾਸ਼ਾ ਇਸ ਸੰਸਥਾ ਦੀ ਭਾਸ਼ਾ ਹੈ। ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਇਸਨੂੰ ਇੱਥੇ ਬਦਲ ਸਕਦੇ ਹੋ।"},
+    hi:{orgLanguage:"संगठन की भाषा",orgLanguageNote:"निमंत्रण की भाषा संगठन की भाषा से शुरू होती है। भेजने से पहले आप इसे फिर भी बदल सकते हैं।",inviteLangDefaultNote:"डिफ़ॉल्ट भाषा इस संगठन की भाषा है। भेजने से पहले आप इसे यहाँ बदल सकते हैं।"},
+    zh:{orgLanguage:"组织语言",orgLanguageNote:"邀请语言从组织语言开始。发送前仍可更改。",inviteLangDefaultNote:"默认语言是此组织的语言。发送前可在此更改。"},
+    it:{orgLanguage:"Lingua dell’organizzazione",orgLanguageNote:"La lingua dell’invito inizia con quella dell’organizzazione. Puoi ancora cambiarla prima dell’invio.",inviteLangDefaultNote:"La lingua predefinita è quella di questa organizzazione. Puoi cambiarla qui prima dell’invio."},
+    tl:{orgLanguage:"Wika ng organisasyon",orgLanguageNote:"Nagsisimula ang wika ng imbitasyon sa wika ng organisasyon. Maaari mo pa rin itong baguhin bago ipadala.",inviteLangDefaultNote:"Ang default na wika ay wika ng organisasyong ito. Maaari mo itong baguhin dito bago ipadala."},
+    uk:{orgLanguage:"Мова організації",orgLanguageNote:"Мова запрошення починається з мови організації. Перед надсиланням її все ще можна змінити.",inviteLangDefaultNote:"Мова за замовчуванням — мова цієї організації. Перед надсиланням її можна змінити тут."}
+  };
+  var CHOICE_SEARCH_STR={
+    en:{searchChoice:"Search...",noChoiceMatch:"No match found."},
+    fa:{searchChoice:"جستجو...",noChoiceMatch:"موردی پیدا نشد."},
+    tr:{searchChoice:"Ara...",noChoiceMatch:"Eşleşme bulunamadı."},
+    fr:{searchChoice:"Rechercher...",noChoiceMatch:"Aucun résultat."},
+    az:{searchChoice:"Axtar...",noChoiceMatch:"Uyğun nəticə tapılmadı."},
+    es:{searchChoice:"Buscar...",noChoiceMatch:"No se encontró ninguna coincidencia."},
+    ru:{searchChoice:"Поиск...",noChoiceMatch:"Совпадений не найдено."},
+    ar:{searchChoice:"ابحث...",noChoiceMatch:"لم يتم العثور على نتيجة."},
+    pa:{searchChoice:"ਲੱਭੋ...",noChoiceMatch:"ਕੋਈ ਮੇਲ ਨਹੀਂ ਮਿਲਿਆ।"},
+    hi:{searchChoice:"खोजें...",noChoiceMatch:"कोई मेल नहीं मिला।"},
+    zh:{searchChoice:"搜索...",noChoiceMatch:"未找到匹配项。"},
+    it:{searchChoice:"Cerca...",noChoiceMatch:"Nessuna corrispondenza."},
+    tl:{searchChoice:"Maghanap...",noChoiceMatch:"Walang tumugma."},
+    uk:{searchChoice:"Пошук...",noChoiceMatch:"Збігів не знайдено."}
+  };
   var COMMON_ROLE_STR={
     en:{salesperson:"Salesperson",warehouse_worker:"Warehouse worker",driver:"Driver",installer:"Installer",commonRolesTitle:"Common roles",commonRolesNote:"These roles exist in every organization. The program manager is separate and is not an organization role.",customRolesTitle:"Custom roles for this organization",customRolesNote:"Only this organization sees these roles. Its manager can create, edit and delete them.",customRoleName:"Custom role name",customRoleLevel:"Hierarchy level (1 is highest below the organization manager)",customRolePerms:"Permissions",permViewMembers:"View members",permViewReports:"View reports",permEditRecords:"Edit records",permDeleteRecords:"Delete records",permManageBranches:"Manage departments",permExportPayroll:"Export payroll",addCustomRole:"Add custom role",saveCustomRole:"Save custom role",customRoleSaved:"Custom role saved.",customRoleDeleted:"Custom role deleted.",confirmDeleteCustomRole:"Delete custom role {name}?",customRoleNameRequired:"Enter the custom role name.",customRoleSetup:"Custom roles need the one-time database update in supabase/custom-roles.sql. Run that file once in Supabase SQL Editor, then try again.",customRoleInUse:"This custom role is still used by a member or invitation. Change their role first, then delete it.",noCustomRoles:"No custom role yet.",roleLevel:"Level {level}"},
     fa:{salesperson:"فروشنده",warehouse_worker:"انباردار",driver:"راننده",installer:"نصاب",commonRolesTitle:"نقش‌های عمومی",commonRolesNote:"این نقش‌ها در همه‌ی مجموعه‌ها هستند. مدیر برنامه جدا است و نقش مجموعه نیست.",customRolesTitle:"نقش‌های اختصاصی این مجموعه",customRolesNote:"فقط همین مجموعه این نقش‌ها را می‌بیند. مدیر همین مجموعه می‌تواند آن‌ها را بسازد، ویرایش و حذف کند.",customRoleName:"نام نقش اختصاصی",customRoleLevel:"سطح سلسله‌مراتب (۱ بالاترین سطح زیر مدیر مجموعه است)",customRolePerms:"دسترسی‌ها",permViewMembers:"دیدن اعضا",permViewReports:"دیدن گزارش‌ها",permEditRecords:"ویرایش رکوردها",permDeleteRecords:"حذف رکوردها",permManageBranches:"مدیریت بخش‌ها",permExportPayroll:"خروجی حقوق",addCustomRole:"افزودن نقش اختصاصی",saveCustomRole:"ذخیره نقش اختصاصی",customRoleSaved:"نقش اختصاصی ذخیره شد.",customRoleDeleted:"نقش اختصاصی حذف شد.",confirmDeleteCustomRole:"نقش اختصاصی {name} حذف شود؟",customRoleNameRequired:"نام نقش اختصاصی را وارد کنید.",customRoleSetup:"نقش‌های اختصاصی به به‌روزرسانی یک‌باره دیتابیس در supabase/custom-roles.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.",customRoleInUse:"این نقش اختصاصی هنوز برای یک عضو یا دعوتنامه استفاده می‌شود. اول نقش او را عوض کنید، بعد حذف کنید.",noCustomRoles:"هنوز نقش اختصاصی نیست.",roleLevel:"سطح {level}"},
     tr:{salesperson:"Satış elemanı",warehouse_worker:"Depo görevlisi",driver:"Şoför",installer:"Montajcı",commonRolesTitle:"Genel roller",commonRolesNote:"Bu roller her kuruluşta vardır. Program yöneticisi ayrıdır ve kuruluş rolü değildir.",customRolesTitle:"Bu kuruluşa özel roller",customRolesNote:"Bu rolleri yalnızca bu kuruluş görür. Yöneticisi oluşturabilir, düzenleyebilir ve silebilir.",customRoleName:"Özel rol adı",customRoleLevel:"Hiyerarşi seviyesi (1, kuruluş yöneticisinin altındaki en yüksek seviyedir)",customRolePerms:"İzinler",permViewMembers:"Üyeleri görme",permViewReports:"Raporları görme",permEditRecords:"Kayıtları düzenleme",permDeleteRecords:"Kayıtları silme",permManageBranches:"Bölümleri yönetme",permExportPayroll:"Ücret çıktısı",addCustomRole:"Özel rol ekle",saveCustomRole:"Özel rolü kaydet",customRoleSaved:"Özel rol kaydedildi.",customRoleDeleted:"Özel rol silindi.",confirmDeleteCustomRole:"{name} özel rolü silinsin mi?",customRoleNameRequired:"Özel rol adını girin.",customRoleSetup:"Özel roller için supabase/custom-roles.sql dosyasındaki tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar deneyin.",customRoleInUse:"Bu özel rol hâlâ bir üye veya davette kullanılıyor. Önce rolünü değiştirin, sonra silin.",noCustomRoles:"Henüz özel rol yok.",roleLevel:"Seviye {level}"}
   };
-  function t(k) { return (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -832,14 +866,48 @@
   function canCreateStorage(){ return canManageBranches(); }
   function canWriteBranchRow(b){ return canManageBranches(); }
   function branchKindLabel(b){ if(!b) return ""; if(b.kind==="branch") return t("branch"); if(b.kind==="storage") return t("storage"); return b.kind||""; }
-  var CURRENCIES=["CAD","USD","EUR","GBP","TRY"];
-  var TIMEZONES=["America/Toronto","America/Vancouver","America/New_York","America/Chicago","America/Los_Angeles","Europe/London","Asia/Tehran","Europe/Istanbul"];
+  /* ورژن 2.72: همه ارزهای رایج و همه منطقه‌های زمانی IANA
+     با جستجو (Davoud Dec 21). Intl gives the complete lists;
+     fallbacks keep older browsers working. Existing saved
+     values are always kept in the list. */
+  function supportedValues(kind,fallback){
+    try{
+      if(typeof Intl!=="undefined"&&Intl.supportedValuesOf){
+        var values=Intl.supportedValuesOf(kind);
+        if(values&&values.length)return values.slice();
+      }
+    }catch(e){}
+    return fallback.slice();
+  }
+  var CURRENCIES=supportedValues("currency",
+    ["CAD","USD","EUR","GBP","TRY","IRR","AED","AUD","CHF","CNY","INR","JPY"]);
+  var TIMEZONES=supportedValues("timeZone",
+    ["America/Toronto","America/Vancouver","America/New_York","America/Chicago","America/Los_Angeles","Europe/London","Asia/Tehran","Europe/Istanbul","UTC"]);
+  function currencyOptions(selected){
+    var codes=CURRENCIES.slice();
+    if(selected&&codes.indexOf(selected)<0)codes.unshift(selected);
+    var names=null;
+    try{names=new Intl.DisplayNames([lang()||"en"],{type:"currency"});}catch(e){}
+    return codes.map(function(c){
+      var name="";
+      try{name=names?names.of(c):"";}catch(e){}
+      return {value:c,label:name&&name!==c?c+" — "+name:c};
+    });
+  }
+  function timezoneOptions(selected){
+    var zones=TIMEZONES.slice();
+    if(selected&&zones.indexOf(selected)<0)zones.unshift(selected);
+    return zones.map(function(z){return {value:z,label:z.replace(/_/g," ")};});
+  }
   var ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"];
   function choiceHtml(id, options, selected, fieldAttrs){
     var cur=options.find(function(o){return o.value===selected;})||options[0];
+    var searchable=options.length>20;
     return '<div class="choiceWrap"><input type="hidden" id="'+id+'" '+(fieldAttrs||('name="'+esc(id)+'" autocomplete="off"'))+' value="'+esc(cur.value)+'">'+
       '<button class="choiceBtn" type="button" data-choice-btn="'+id+'" aria-haspopup="listbox" aria-expanded="false"><span data-choice-label="'+id+'">'+esc(cur.label)+'</span><span aria-hidden="true">▾</span></button>'+
-      '<div class="choiceList" data-choice-list="'+id+'" role="listbox" hidden>'+options.map(function(o){
+      '<div class="choiceList" data-choice-list="'+id+'" role="listbox" hidden>'+
+      (searchable?'<input class="choiceSearch" type="search" autocomplete="off" data-choice-search="'+id+'" placeholder="'+esc(t("searchChoice"))+'" aria-label="'+esc(t("searchChoice"))+'"><p class="small choiceNoMatch" data-choice-nomatch="'+id+'" hidden>'+esc(t("noChoiceMatch"))+'</p>':"")+
+      options.map(function(o){
         return '<button class="choiceItem'+(o.value===cur.value?' sel':'')+'" type="button" role="option" aria-selected="'+(o.value===cur.value)+'" data-choice-id="'+id+'" data-choice-value="'+esc(o.value)+'" data-choice-text="'+esc(o.label)+'"><span>'+esc(o.label)+'</span><span>'+(o.value===cur.value?'✓':'')+'</span></button>';
       }).join("")+'</div></div>';
   }
@@ -907,8 +975,13 @@
       (o && o.payroll_rules && o.payroll_rules.inviteTemplates) || {},
       mySettingsOf(o).inviteTemplates || {});
   }
+  function orgLanguage(o){
+    var saved=o && o.payroll_rules &&
+      (o.payroll_rules.organizationLanguage || o.payroll_rules.inviteTemplateLang);
+    return saved && WGInvite.LANGUAGES.indexOf(saved)>=0 ? saved : "";
+  }
   function defaultInviteLang(o){
-    var saved=mySettingsOf(o).inviteTemplateLang || (o && o.payroll_rules && o.payroll_rules.inviteTemplateLang);
+    var saved=orgLanguage(o) || mySettingsOf(o).inviteTemplateLang;
     if(saved && WGInvite.LANGUAGES.indexOf(saved)>=0) return saved;
     return WGInvite.LANGUAGES.indexOf(lang())>=0 ? lang() : "en";
   }
@@ -1074,8 +1147,9 @@
     var id=esc(o.id);
     return '<div class="orgEditForm"><h2>'+t("editOrg")+' · '+esc(o.name)+'</h2>'+
       '<label class="f" for="editOrgName-'+id+'">'+t("orgName")+'</label><input id="editOrgName-'+id+'" name="organization" value="'+esc(o.name||"")+'" autocomplete="organization">'+
-      '<label class="f">'+t("currency")+'</label>'+choiceHtml("editOrgCurrency-"+id,CURRENCIES.map(function(c){return {value:c,label:c};}),o.currency||"CAD")+
-      '<label class="f">'+t("timezone")+'</label>'+choiceHtml("editOrgTz-"+id,TIMEZONES.map(function(z){return {value:z,label:z};}),o.timezone||"America/Toronto")+
+      '<label class="f">'+t("currency")+'</label>'+choiceHtml("editOrgCurrency-"+id,currencyOptions(o.currency||"CAD"),o.currency||"CAD")+
+      '<label class="f">'+t("timezone")+'</label>'+choiceHtml("editOrgTz-"+id,timezoneOptions(o.timezone||"America/Toronto"),o.timezone||"America/Toronto")+
+      '<label class="f">'+t("orgLanguage")+'</label><p class="small langHelp">'+t("orgLanguageNote")+'</p>'+choiceHtml("editOrgLanguage-"+id,inviteLangOptions(),orgLanguage(o)||defaultInviteLang(o))+
       '<button class="bigBtn teal" type="button" data-save-org="'+id+'">'+t("saveOrg")+'</button></div>';
   }
   /* ورژن 2.58: one row per organization id in the list and the
@@ -1107,8 +1181,9 @@
       t("showCreateOrg") + "</button>") +
       '<div id="createOrgForm"' + (open ? '' : ' hidden') + '>' +
       '<label class="f">' + t("orgName") + '</label><input id="newOrgName" name="organization" autocomplete="organization">' +
-      '<label class="f">' + t("currency") + '</label>' + choiceHtml("newOrgCurrency", CURRENCIES.map(function(c){return {value:c,label:c};}), "CAD") +
-      '<label class="f">' + t("timezone") + '</label>' + choiceHtml("newOrgTz", TIMEZONES.map(function(z){return {value:z,label:z};}), "America/Toronto") +
+      '<label class="f">' + t("currency") + '</label>' + choiceHtml("newOrgCurrency", currencyOptions("CAD"), "CAD") +
+      '<label class="f">' + t("timezone") + '</label>' + choiceHtml("newOrgTz", timezoneOptions("America/Toronto"), "America/Toronto") +
+      '<label class="f">' + t("orgLanguage") + '</label><p class="small langHelp">' + t("orgLanguageNote") + '</p>' + choiceHtml("newOrgLanguage", inviteLangOptions(), WGInvite.LANGUAGES.indexOf(lang())>=0?lang():"en") +
       '<label class="f">' + t("managerName") + '</label><input id="newOrgMgrName" name="manager-name" autocomplete="off">' +
       '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomplete="off">' +
       '<p class="small">' + t("managerDraftNote") + '</p>' +
@@ -1125,7 +1200,7 @@
     var rows=pg.rows.length?pg.rows.map(function(o){
       return '<div class="branchRow"><div><strong>'+esc(o.name)+'</strong>'+
         (o.blocked?' <span class="chip">'+t("orgBlockedChip")+'</span>':'')+
-        '<div class="small">'+esc(o.currency||"CAD")+' · '+esc(o.timezone||"America/Toronto")+'</div></div>'+
+        '<div class="small">'+esc(o.currency||"CAD")+' · '+esc(o.timezone||"America/Toronto")+' · '+esc(WGInvite.languageLabel(lang(),defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null))+'</div></div>'+
         '<span><button class="smallBtn" type="button" data-edit-org="'+esc(o.id)+'">'+t("editMember")+'</button> '+
         '<button class="smallBtn" type="button" data-block-org="'+esc(o.id)+'">'+t(o.blocked?"orgUnblock":"orgBlock")+'</button> '+
         '<button class="smallBtn danger" type="button" data-delete-org="'+esc(o.id)+'">'+t("orgDelete")+'</button></span></div>'+
@@ -1148,7 +1223,7 @@
   function ownerSettingsHtml(){
     var o=selectedOrg();
     var tz=o?'<section class="card" id="ownerTimezoneCard"><h2>'+t("timezone")+' · '+esc(o.name)+'</h2>'+
-      '<label class="f">'+t("timezone")+'</label>'+choiceHtml("ownerTimezone",TIMEZONES.map(function(z){return {value:z,label:z};}),o.timezone||"America/Toronto")+
+      '<label class="f">'+t("timezone")+'</label>'+choiceHtml("ownerTimezone",timezoneOptions(o.timezone||"America/Toronto"),o.timezone||"America/Toronto")+
       '<button class="bigBtn teal" id="ownerTimezoneSave" type="button">'+t("saveOrg")+'</button></section>':"";
     var reset='<section class="card dangerZone" id="dangerCard"><h2 id="dangerTitle">'+esc(ps("dangerZone"))+'</h2>'+
       '<div class="hint" id="dangerHint">'+esc(ps("dangerHint"))+'</div>'+
@@ -2123,8 +2198,24 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-choice-btn]"),function(btn){btn.onclick=function(){
       var id=btn.getAttribute("data-choice-btn"), list=document.querySelector('[data-choice-list="'+id+'"]');
       Array.prototype.forEach.call(document.querySelectorAll("[data-choice-list]"),function(x){if(x!==list)x.hidden=true;});
-      if(list){list.hidden=!list.hidden;btn.setAttribute("aria-expanded",list.hidden?"false":"true");}
+      if(list){list.hidden=!list.hidden;btn.setAttribute("aria-expanded",list.hidden?"false":"true");
+        if(!list.hidden){var search=list.querySelector("[data-choice-search]");if(search){search.value="";search.dispatchEvent(new Event("input"));search.focus();}}}
     };});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-choice-search]"),function(input){
+      input.addEventListener("input",function(){
+        var id=input.getAttribute("data-choice-search");
+        var q=input.value.trim().toLowerCase().replace(/[_\s-]+/g," ");
+        var list=document.querySelector('[data-choice-list="'+id+'"]');if(!list)return;
+        var shown=0;
+        Array.prototype.forEach.call(list.querySelectorAll(".choiceItem"),function(item){
+          var hay=((item.getAttribute("data-choice-value")||"")+" "+(item.getAttribute("data-choice-text")||"")).toLowerCase().replace(/[_\s-]+/g," ");
+          var on=!q||hay.indexOf(q)>=0;
+          item.hidden=!on;if(on)shown++;
+        });
+        var none=list.querySelector("[data-choice-nomatch]");
+        if(none)none.hidden=shown>0;
+      });
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-choice-id]"),function(item){item.onclick=function(){
       var id=item.getAttribute("data-choice-id"), input=document.getElementById(id);
       if(input)input.value=item.getAttribute("data-choice-value");
@@ -2625,13 +2716,17 @@
     var o=orgById(id); if(!o||!(spaces&&spaces.owner))return;
     var name=document.getElementById("editOrgName-"+id).value.trim();
     if(!name){msgSeq++;msg=t("orgNameRequired");msgErr=true;render();return;}
+    var orgLang=document.getElementById("editOrgLanguage-"+id).value;
+    if(WGInvite.LANGUAGES.indexOf(orgLang)<0) orgLang=defaultInviteLang(o);
     WGSupa.updateOrganization(o.id,{name:name,
       currency:document.getElementById("editOrgCurrency-"+id).value,
-      timezone:document.getElementById("editOrgTz-"+id).value})
+      timezone:document.getElementById("editOrgTz-"+id).value,
+      payroll_rules:Object.assign({},o.payroll_rules||{},
+        {organizationLanguage:orgLang,inviteTemplateLang:orgLang})})
       .then(function(rows){
         var row=Array.isArray(rows)?rows[0]:rows;
         if(!row) throw new Error(t("orgNameRequired"));
-        Object.assign(o,row); editingOrgId=""; msgSeq++;msg=t("orgSaved");msgErr=false;render();
+        Object.assign(o,row); if(inviteDraft.orgId===o.id) inviteDraft={}; editingOrgId=""; msgSeq++;msg=t("orgSaved");msgErr=false;render();
       }).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});
   }
   function saveOwnerTimezone(){
@@ -2880,8 +2975,9 @@
       msgSeq++;msg= t("managerInviteSelf"); msgErr = true; render(); return;
     }
     var createdOrg = null, managerInvite = null;
-    var newOrgLang=WGInvite.LANGUAGES.indexOf(lang())>=0?lang():"en";
-    WGSupa.createOrganization(name, null, {inviteTemplateLang:newOrgLang})
+    var newOrgLang=(document.getElementById("newOrgLanguage")||{}).value;
+    if(WGInvite.LANGUAGES.indexOf(newOrgLang)<0) newOrgLang=WGInvite.LANGUAGES.indexOf(lang())>=0?lang():"en";
+    WGSupa.createOrganization(name, null, {organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang})
       .then(function (rows) {
         var org = Array.isArray(rows) ? rows[0] : null;
         if (!org || !org.id) throw new Error((rows && (rows.message || rows.msg)) || "Create failed");
@@ -2898,7 +2994,7 @@
         }).then(function () {
           if (!mgr) return null;
           var orgRow = Object.assign({}, org, { currency: currency, timezone: tz,
-            payroll_rules:{inviteTemplateLang:newOrgLang} });
+            payroll_rules:{organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang} });
           var draftLang = defaultInviteLang(orgRow);
           return WGSupa.invite(org.id, mgr, "manager", null, null,
             { status: "draft", name: mgrName, language: draftLang })
