@@ -4789,3 +4789,1049 @@ on public.invitations
 for each row
 execute function
 public.guard_pending_invitation();
+begin;
+create table if not exists
+public.organization_roles (
+id uuid primary key
+default gen_random_uuid(),
+org_id uuid not null
+references public.organizations(id)
+on delete cascade,
+role_key text not null,
+name text not null
+check (char_length(btrim(name))
+between 1 and 80),
+rank_level int not null default 9
+check (rank_level between 1 and 20),
+can_invite boolean not null
+default false,
+perms jsonb not null
+default '{}'::jsonb,
+created_by uuid
+references public.profiles(id)
+on delete set null,
+created_at timestamptz not null
+default now(),
+updated_at timestamptz not null
+default now(),
+unique (org_id, role_key)
+);
+create unique index if not exists
+organization_roles_org_name_key
+on public.organization_roles
+(org_id, lower(btrim(name)));
+alter table public.organization_roles
+enable row level security;
+drop policy if exists
+organization_roles_read
+on public.organization_roles;
+create policy organization_roles_read
+on public.organization_roles
+for select
+using (
+public.is_owner()
+or public.is_member(org_id)
+);
+drop policy if exists
+organization_roles_write
+on public.organization_roles;
+create policy organization_roles_write
+on public.organization_roles
+for all
+using (
+public.is_owner()
+or public.my_role(org_id) = 'manager'
+)
+with check (
+public.is_owner()
+or public.my_role(org_id) = 'manager'
+);
+revoke all on
+public.organization_roles from anon;
+grant select, insert, update, delete
+on public.organization_roles
+to authenticated;
+alter table public.memberships
+drop constraint if exists
+memberships_role_check;
+alter table public.memberships
+add constraint memberships_role_check
+check (
+role in (
+'manager',
+'assistant_manager',
+'sales_manager',
+'store_manager',
+'supervisor',
+'accountant',
+'salesperson',
+'warehouse_worker',
+'driver',
+'installer',
+'employee'
+)
+or role like 'custom:%'
+);
+create or replace function
+public.role_rank(p_role text)
+returns int
+language sql
+immutable
+as $$
+select case p_role
+when 'manager' then 0
+when 'assistant_manager' then 1
+when 'sales_manager' then 2
+when 'store_manager' then 3
+when 'supervisor' then 4
+when 'accountant' then 5
+when 'salesperson' then 6
+when 'warehouse_worker' then 7
+when 'driver' then 8
+when 'installer' then 9
+when 'employee' then 10
+else 99
+end;
+$$;
+create or replace function
+public.role_rank_org(
+p_org uuid,
+p_role text
+)
+returns int
+language sql
+stable
+security definer
+set search_path = public
+as $$
+select coalesce(
+(
+select r.rank_level
+from public.organization_roles r
+where r.org_id = p_org
+and r.role_key = p_role
+limit 1
+),
+public.role_rank(p_role)
+);
+$$;
+revoke all on function
+public.role_rank_org(uuid, text)
+from public;
+grant execute on function
+public.role_rank_org(uuid, text)
+to authenticated;
+create or replace function
+public.valid_org_role(
+p_org uuid,
+p_role text
+)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+select p_role in (
+'manager',
+'assistant_manager',
+'sales_manager',
+'store_manager',
+'supervisor',
+'accountant',
+'salesperson',
+'warehouse_worker',
+'driver',
+'installer',
+'employee'
+)
+or exists (
+select 1
+from public.organization_roles r
+where r.org_id = p_org
+and r.role_key = p_role
+);
+$$;
+revoke all on function
+public.valid_org_role(uuid, text)
+from public;
+grant execute on function
+public.valid_org_role(uuid, text)
+to authenticated;
+create or replace function
+public.role_perms_org(
+p_org uuid,
+p_role text
+)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+select case
+when p_role = 'manager' then
+'{"can_invite":true,
+"view_members":true,
+"view_reports":true,
+"edit_records":true,
+"delete_records":true,
+"manage_branches":true,
+"export_payroll":true}'::jsonb
+when p_role = 'assistant_manager' then
+'{"view_members":true,
+"view_reports":true,
+"edit_records":true}'::jsonb
+when p_role = 'sales_manager' then
+'{"can_invite":true,
+"view_members":true,
+"view_reports":true,
+"edit_records":true}'::jsonb
+when p_role = 'store_manager' then
+'{"view_members":true,
+"view_reports":true,
+"edit_records":true}'::jsonb
+when p_role = 'supervisor' then
+'{"view_members":true,
+"view_reports":true}'::jsonb
+when p_role = 'accountant' then
+'{"view_members":true,
+"view_reports":true,
+"export_payroll":true}'::jsonb
+else coalesce(
+(
+select coalesce(r.perms, '{}'::jsonb)
+|| jsonb_build_object(
+'can_invite', r.can_invite
+)
+from public.organization_roles r
+where r.org_id = p_org
+and r.role_key = p_role
+limit 1
+),
+'{}'::jsonb
+)
+end;
+$$;
+revoke all on function
+public.role_perms_org(uuid, text)
+from public;
+grant execute on function
+public.role_perms_org(uuid, text)
+to authenticated;
+create or replace function
+public.can_invite_role(
+p_org uuid,
+p_role text
+)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+select case
+when p_role = 'manager' then true
+else coalesce(
+(
+public.effective_invite_roles(p_org)
+->> p_role
+)::boolean,
+coalesce(
+(
+public.role_perms_org(p_org, p_role)
+->> 'can_invite'
+)::boolean,
+false
+)
+)
+end;
+$$;
+revoke all on function
+public.can_invite_role(uuid, text)
+from public;
+grant execute on function
+public.can_invite_role(uuid, text)
+to authenticated;
+create or replace function
+public.guard_org_role_value()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+if new.org_id is not null
+and not public.valid_org_role(
+new.org_id,
+new.role
+) then
+raise exception 'Bad role';
+end if;
+return new;
+end;
+$$;
+drop trigger if exists
+guard_membership_role
+on public.memberships;
+create trigger guard_membership_role
+before insert or update of role, org_id
+on public.memberships
+for each row
+execute function
+public.guard_org_role_value();
+drop trigger if exists
+guard_invitation_role
+on public.invitations;
+create trigger guard_invitation_role
+before insert or update of role, org_id
+on public.invitations
+for each row
+execute function
+public.guard_org_role_value();
+drop trigger if exists
+guard_invitee_link_role
+on public.invitee_links;
+create trigger guard_invitee_link_role
+before insert or update of role, org_id
+on public.invitee_links
+for each row
+execute function
+public.guard_org_role_value();
+create or replace function
+public.guard_custom_role_delete()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+if exists (
+select 1
+from public.memberships m
+where m.org_id = old.org_id
+and m.role = old.role_key
+)
+or exists (
+select 1
+from public.invitations i
+where i.org_id = old.org_id
+and i.role = old.role_key
+and i.status in ('draft', 'pending')
+)
+or exists (
+select 1
+from public.invitee_links l
+where l.org_id = old.org_id
+and l.role = old.role_key
+and l.status in ('pending', 'accepted')
+) then
+raise exception 'custom_role_in_use';
+end if;
+return old;
+end;
+$$;
+drop trigger if exists
+guard_custom_role_delete
+on public.organization_roles;
+create trigger guard_custom_role_delete
+before delete
+on public.organization_roles
+for each row
+execute function
+public.guard_custom_role_delete();
+drop policy if exists
+invitations_manager
+on public.invitations;
+create policy invitations_manager
+on public.invitations
+for all
+using (
+(
+public.is_owner()
+and invited_by = auth.uid()
+)
+or (
+not public.is_owner()
+and public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+and role <> 'manager'
+)
+or (
+not public.is_owner()
+and public.is_member(org_id)
+and public.can_invite_member(
+org_id,
+auth.uid()
+)
+and invited_by = auth.uid()
+and role <> 'manager'
+and public.role_rank_org(org_id, role)
+> public.role_rank_org(
+org_id,
+public.my_role(org_id)
+)
+)
+)
+with check (
+public.valid_org_role(org_id, role)
+and (
+(
+public.is_owner()
+and invited_by = auth.uid()
+)
+or (
+not public.is_owner()
+and public.is_member(org_id)
+and public.my_role(org_id) = 'manager'
+and role <> 'manager'
+)
+or (
+not public.is_owner()
+and public.is_member(org_id)
+and public.can_invite_member(
+org_id,
+auth.uid()
+)
+and invited_by = auth.uid()
+and role <> 'manager'
+and (
+public.role_rank_org(org_id, role)
+> public.role_rank_org(
+org_id,
+public.my_role(org_id)
+)
+or (
+public.my_role(org_id) = 'employee'
+and role = 'employee'
+)
+)
+and (
+not exists (
+select 1
+from public.memberships m
+where m.org_id = org_id
+and m.user_id = auth.uid()
+and m.active
+and m.scope = 'branch'
+)
+or (
+coalesce(cardinality(branch_ids), 0) > 0
+and not exists (
+select 1
+from unnest(branch_ids) x
+where not exists (
+select 1
+from public.memberships m
+join public.membership_branches mb
+on mb.membership_id = m.id
+where m.org_id = org_id
+and m.user_id = auth.uid()
+and m.active
+and mb.branch_id = x
+)
+)
+)
+)
+)
+)
+);
+drop policy if exists branches_insert
+on public.branches;
+create policy branches_insert
+on public.branches
+for insert
+with check (
+public.is_owner()
+or (
+public.is_member(org_id)
+and (
+public.my_role(org_id) = 'manager'
+or coalesce(
+(
+public.role_perms_org(
+org_id,
+public.my_role(org_id)
+) ->> 'manage_branches'
+)::boolean,
+false
+)
+)
+)
+);
+drop policy if exists branches_update
+on public.branches;
+create policy branches_update
+on public.branches
+for update
+using (
+public.is_owner()
+or (
+public.is_member(org_id)
+and (
+public.my_role(org_id) = 'manager'
+or coalesce(
+(
+public.role_perms_org(
+org_id,
+public.my_role(org_id)
+) ->> 'manage_branches'
+)::boolean,
+false
+)
+)
+)
+)
+with check (
+public.is_owner()
+or (
+public.is_member(org_id)
+and (
+public.my_role(org_id) = 'manager'
+or coalesce(
+(
+public.role_perms_org(
+org_id,
+public.my_role(org_id)
+) ->> 'manage_branches'
+)::boolean,
+false
+)
+)
+)
+);
+drop policy if exists branches_delete
+on public.branches;
+create policy branches_delete
+on public.branches
+for delete
+using (
+public.is_owner()
+or (
+public.is_member(org_id)
+and (
+public.my_role(org_id) = 'manager'
+or coalesce(
+(
+public.role_perms_org(
+org_id,
+public.my_role(org_id)
+) ->> 'manage_branches'
+)::boolean,
+false
+)
+)
+)
+);
+create or replace function
+public.accept_invitation(
+p_invitation uuid
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+inv public.invitations%rowtype;
+mid uuid;
+my_email text;
+v_ids uuid[];
+v_perms jsonb;
+begin
+my_email := lower(
+coalesce(auth.jwt() ->> 'email', '')
+);
+select * into inv
+from public.invitations
+where id = p_invitation
+for update;
+if not found
+or inv.status <> 'pending'
+or inv.expires_at <= now()
+or public.is_org_blocked(inv.org_id)
+or lower(inv.email::text) <> my_email
+or not public.valid_org_role(
+inv.org_id,
+inv.role
+) then
+raise exception 'Unavailable';
+end if;
+v_ids := coalesce(
+inv.branch_ids,
+case
+when inv.branch_id is not null
+then array[inv.branch_id]
+end
+);
+v_perms := public.role_perms_org(
+inv.org_id,
+inv.role
+);
+insert into public.profiles (
+id,
+display_name
+)
+values (
+auth.uid(),
+''
+)
+on conflict (id) do nothing;
+if inv.role = 'manager' then
+update public.memberships m
+set role = 'assistant_manager',
+scope = 'all'
+where m.org_id = inv.org_id
+and m.role = 'manager'
+and m.user_id <> auth.uid()
+and not exists (
+select 1
+from public.profiles p
+where p.id = m.user_id
+and p.platform_owner
+);
+update public.organizations
+set manager_id = auth.uid()
+where id = inv.org_id;
+end if;
+insert into public.memberships (
+org_id,
+user_id,
+role,
+scope,
+active,
+status,
+invited_by,
+invited_by_email,
+supervisor_id,
+perms,
+pay_settings
+)
+values (
+inv.org_id,
+auth.uid(),
+inv.role,
+case
+when inv.role in (
+'manager',
+'sales_manager',
+'accountant'
+)
+or coalesce(
+(v_perms ->> 'view_members')::boolean,
+false
+)
+or coalesce(
+(v_perms ->> 'view_reports')::boolean,
+false
+)
+or coalesce(
+(v_perms ->> 'export_payroll')::boolean,
+false
+)
+then 'all'
+when v_ids is not null then 'branch'
+else 'self'
+end,
+true,
+'active',
+inv.invited_by,
+coalesce(inv.invited_by_email, ''),
+case
+when inv.role = 'manager' then null
+else inv.invited_by
+end,
+inv.perms,
+inv.pay_settings
+)
+on conflict (org_id, user_id) do update
+set role = excluded.role,
+scope = excluded.scope,
+active = true,
+status = 'active',
+invited_by = excluded.invited_by,
+invited_by_email =
+excluded.invited_by_email,
+supervisor_id = excluded.supervisor_id,
+perms = excluded.perms,
+pay_settings = coalesce(
+excluded.pay_settings,
+public.memberships.pay_settings
+)
+returning id into mid;
+delete from public.membership_branches
+where membership_id = mid;
+if v_ids is not null then
+insert into public.membership_branches (
+membership_id,
+branch_id
+)
+select mid, x
+from unnest(v_ids) x
+on conflict do nothing;
+end if;
+update public.invitations
+set status = 'accepted'
+where id = inv.id;
+perform public.claim_my_invitee_links();
+return inv.org_id;
+end;
+$$;
+revoke all on function
+public.accept_invitation(uuid)
+from public;
+grant execute on function
+public.accept_invitation(uuid)
+to authenticated;
+create or replace function
+public.update_descendant_member(
+p_membership uuid,
+p_first_name text,
+p_last_name text,
+p_email text,
+p_role text,
+p_branch uuid,
+p_branch_set boolean
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+m public.memberships%rowtype;
+v_role text;
+v_perms jsonb;
+begin
+if not public.can_manage_descendant(
+p_membership
+) then
+raise exception 'Not allowed';
+end if;
+select * into m
+from public.memberships
+where id = p_membership;
+v_role := coalesce(p_role, m.role);
+if not public.valid_org_role(
+m.org_id,
+v_role
+) then
+raise exception 'Bad role';
+end if;
+if v_role = 'manager'
+and not public.is_owner() then
+raise exception 'Not allowed';
+end if;
+v_perms := public.role_perms_org(
+m.org_id,
+v_role
+);
+insert into public.profiles (
+id,
+first_name,
+last_name,
+display_name
+)
+values (
+m.user_id,
+coalesce(p_first_name, ''),
+coalesce(p_last_name, ''),
+trim(
+coalesce(p_first_name, '')
+|| ' '
+|| coalesce(p_last_name, '')
+)
+)
+on conflict (id) do update
+set first_name = excluded.first_name,
+last_name = excluded.last_name,
+display_name = excluded.display_name;
+if coalesce(btrim(p_email), '') <> '' then
+update public.user_emails
+set is_primary = false
+where user_id = m.user_id
+and email <>
+lower(btrim(p_email))::citext;
+insert into public.user_emails (
+user_id,
+email,
+is_primary
+)
+values (
+m.user_id,
+lower(btrim(p_email))::citext,
+true
+)
+on conflict (email) do update
+set is_primary = true;
+end if;
+update public.memberships
+set role = v_role,
+scope = case
+when v_role in (
+'manager',
+'sales_manager',
+'accountant'
+)
+or coalesce(
+(v_perms ->> 'view_members')::boolean,
+false
+)
+or coalesce(
+(v_perms ->> 'view_reports')::boolean,
+false
+)
+or coalesce(
+(v_perms ->> 'export_payroll')::boolean,
+false
+)
+then 'all'
+when p_branch is not null then 'branch'
+else scope
+end
+where id = p_membership;
+if p_branch_set then
+delete from public.membership_branches
+where membership_id = p_membership;
+if p_branch is not null then
+insert into public.membership_branches (
+membership_id,
+branch_id
+)
+values (
+p_membership,
+p_branch
+)
+on conflict do nothing;
+end if;
+end if;
+end;
+$$;
+revoke all on function
+public.update_descendant_member(
+uuid, text, text, text,
+text, uuid, boolean
+)
+from public;
+grant execute on function
+public.update_descendant_member(
+uuid, text, text, text,
+text, uuid, boolean
+)
+to authenticated;
+create or replace function
+public.update_my_invitee_link(
+p_link uuid,
+p_first_name text,
+p_last_name text,
+p_email text,
+p_role text,
+p_branch uuid,
+p_branch_set boolean)
+returns void
+as $$
+declare
+l public.invitee_links%rowtype;
+v_email text :=
+lower(btrim(coalesce(
+p_email, '')));
+m public.memberships%rowtype;
+begin
+l := public.my_invitee_link(
+p_link);
+if l.org_id is not null
+and not public.valid_org_role(
+l.org_id,
+p_role
+) then
+raise exception 'Bad role';
+end if;
+if l.org_id is null
+and p_role like 'custom:%' then
+raise exception 'Bad role';
+end if;
+if p_role = 'manager'
+and not public.is_owner()
+then
+raise exception 'Not allowed';
+end if;
+if v_email !~
+'^[^@\s]+@[^@\s]+\.[^@\s]+$'
+then
+raise exception 'Bad email';
+end if;
+if exists (
+select 1
+from public.invitee_links x
+where x.inviter_id =
+auth.uid()
+and x.id <> l.id
+and lower(x.email) =
+v_email) then
+raise exception 'Duplicate';
+end if;
+update public.invitee_links
+set email = v_email,
+invitee_name = btrim(
+coalesce(p_first_name, '')
+|| ' ' ||
+coalesce(p_last_name, '')),
+role = p_role,
+updated_at = now()
+where id = l.id;
+update public.invitations
+set email = v_email::citext,
+role = p_role
+where invited_by = auth.uid()
+and (l.org_id is null or org_id = l.org_id)
+and lower(email::text) =
+lower(l.email)
+and status = 'pending';
+if l.invitee_id is null then
+return;
+end if;
+if exists (
+select 1
+from public.user_emails e
+where e.email =
+v_email::citext
+and e.user_id <>
+l.invitee_id) then
+raise exception 'Duplicate';
+end if;
+insert into public.profiles (
+id, first_name,
+last_name, display_name)
+values (
+l.invitee_id,
+coalesce(p_first_name, ''),
+coalesce(p_last_name, ''),
+btrim(coalesce(
+p_first_name, '')
+|| ' ' || coalesce(
+p_last_name, '')))
+on conflict (id) do update
+set first_name =
+excluded.first_name,
+last_name =
+excluded.last_name,
+display_name =
+excluded.display_name;
+update public.user_emails
+set is_primary = false
+where user_id =
+l.invitee_id
+and email <>
+v_email::citext;
+insert into
+public.user_emails (
+user_id, email,
+is_primary)
+values (
+l.invitee_id,
+v_email::citext, true)
+on conflict (email)
+do update set
+is_primary = true;
+select * into m
+from public.memberships
+where user_id =
+l.invitee_id
+order by case
+when invited_by =
+auth.uid() then 0
+else 1 end, role
+limit 1;
+if found then
+if p_branch is not null
+and not exists (
+select 1
+from public.branches b
+where b.id = p_branch
+and b.org_id = m.org_id)
+then
+raise exception 'Bad branch';
+end if;
+update public.memberships
+set role = p_role,
+scope = case
+when p_role in (
+'manager',
+'sales_manager',
+'accountant')
+or coalesce(
+(
+public.role_perms_org(
+m.org_id,
+p_role
+) ->> 'view_members'
+)::boolean,
+false
+)
+or coalesce(
+(
+public.role_perms_org(
+m.org_id,
+p_role
+) ->> 'view_reports'
+)::boolean,
+false
+)
+or coalesce(
+(
+public.role_perms_org(
+m.org_id,
+p_role
+) ->> 'export_payroll'
+)::boolean,
+false
+)
+then 'all'
+when p_branch_set
+and p_branch is not null
+then 'branch'
+when p_branch_set
+then 'self'
+else scope end
+where id = m.id;
+if p_branch_set then
+delete from
+public.membership_branches
+where membership_id = m.id;
+end if;
+if p_branch_set
+and p_branch is not null then
+insert into
+public.membership_branches
+(membership_id, branch_id)
+values (m.id, p_branch)
+on conflict do nothing;
+end if;
+if p_role = 'manager' then
+update
+public.organizations
+set manager_id =
+l.invitee_id
+where id = m.org_id;
+elsif m.role = 'manager'
+then
+update
+public.organizations
+set manager_id = null
+where id = m.org_id
+and manager_id =
+l.invitee_id;
+end if;
+end if;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.update_my_invitee_link(
+uuid, text, text,
+text, text, uuid,
+boolean)
+to authenticated;
+commit;

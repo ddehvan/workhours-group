@@ -1,4 +1,4 @@
-/* ورژن 2.68: مدیر فروش امکان دعوت دارد + کمبوی مجموعه کامل دیده شود */
+/* ورژن 2.69: مدیر فروش امکان دعوت دارد + کمبوی مجموعه کامل دیده شود */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),css=fs.readFileSync("styles.css","utf8"),
  sql=fs.readFileSync("supabase/sales-manager-invite.sql","utf8"),
@@ -7,7 +7,7 @@ const auth=fs.readFileSync("auth.js","utf8"),css=fs.readFileSync("styles.css","u
 ok(auth.includes("roleCanInvite(o,o.myRole)"),"canInvite via setting");
 ok(auth.includes("function canInvite()"),"canInvite fn");
 ok(!auth.includes('assistant_manager")||o.myRole==="accountant"'),"deputy/accountant no invite");
-ok(auth.includes("function inviteTargetRoles()"),"sales role limit via rank");
+ok(auth.includes("function inviteTargetRoles(org)"),"sales role limit via rank");
 ok(auth.includes("myBranchScope"),"branch scope");
 ok(client.includes("membership_branches(branch_id)"),"my branches loaded");
 ok(sql.includes("my_role(org_id) = 'sales_manager'"),"sql policy sales");
@@ -17,6 +17,6 @@ ok(edge.includes('m.role === "sales_manager"'),"edge email sales");
 ok(css.includes("max-height:84dvh"),"sheet fits height");
 ok(css.includes("overflow-y:auto"),"picker internal scroll");
 ok(auth.includes("orgSheetBackdrop"),"sheet replaces dropdown");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.68"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v107"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.69"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v108"),"cache");
 console.log("sales-manager-invite",n,"ok");

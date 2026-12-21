@@ -16,8 +16,8 @@ function has(s, m) { ok(auth.includes(s), m); }
 function lacks(s, m) { ok(!auth.includes(s), m); }
 
 /* Program manager (platform owner) gating */
-has('function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole==="manager"); }',
-  "only org manager manages departments, owner excluded");
+has('function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||rolePermsOf(o,o.myRole).manage_branches)); }',
+  "org manager or manage-branches role manages departments, owner excluded");
 has('function canSeeBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }',
   "program manager cannot see departments even as deputy");
 has('if(canSeeBranches()) tabs.push(["branches",t("branches")]);',

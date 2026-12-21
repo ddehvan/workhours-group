@@ -1,14 +1,14 @@
-/* ورژن 2.68: سلسله‌مراتب نقش‌ها + مدیر برنامه در همه مجموعه‌ها فقط مدیر برنامه */
+/* ورژن 2.69: سلسله‌مراتب نقش‌ها + مدیر برنامه در همه مجموعه‌ها فقط مدیر برنامه */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
  sql=fs.readFileSync("supabase/role-hierarchy.sql","utf8"),
  inviteSql=fs.readFileSync("supabase/invite-roles.sql","utf8"),
  permSql=fs.readFileSync("supabase/member-permissions.sql","utf8");
-ok(auth.includes("ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,employee:6}"),"rank order");
-ok(auth.includes('ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","employee"]'),"roles order");
-ok(auth.includes('INVITE_ROLE_KEYS=["assistant_manager","sales_manager","store_manager","supervisor","accountant","employee"]'),"settings order deputy first");
+ok(auth.includes("ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,salesperson:6,warehouse_worker:7,driver:8,installer:9,employee:10}"),"rank order");
+ok(auth.includes('ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"]'),"roles order");
+ok(auth.includes('INVITE_ROLE_KEYS=["assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"]'),"settings order deputy first");
 ok(!auth.includes('r!=="accountant"'),"accountant invitable by higher roles");
-ok(auth.includes("ROLE_RANK[r]>mine"),"invite below own only");
+ok(auth.includes("roleRankOf(o,r)>mine"),"invite below own only");
 for(const [role,rank] of [["manager",0],["assistant_manager",1],["sales_manager",2],["store_manager",3],["supervisor",4],["accountant",5],["employee",6]]){
   ok(sql.includes(`when '${role}' then ${rank}`),"sql rank "+role);
   ok(inviteSql.includes(`when '${role}' then ${rank}`),"invite-roles sql rank "+role);
@@ -22,9 +22,9 @@ ok(auth.includes('return t("platformManager");'),"program manager only, no org r
 ok(!auth.includes("roleInOrg"),"no role-in-org label anywhere");
 ok(auth.includes("esc(myRoleLabel(o))"),"selector uses separated label");
 ok(auth.includes('" · " + myRoleLabel(o)'),"current space meta separated label");
-ok((auth.match(/t\(o\.myRole\)/g)||[]).length===1,"membership role only for non-owner in myRoleLabel");
+ok(auth.includes("roleLabelFor(o,o.myRole)"),"membership/custom role label for non-owner");
 ok(auth.includes("orgMemberRows.filter(function(m0){return m0.user_id!==meId;})"),"owner hidden from members list");
 ok(auth.includes('function canSeeBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner'),"no بخش‌ها for program manager");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.68"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v107"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.69"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v108"),"cache");
 console.log("role-hierarchy",n,"ok");

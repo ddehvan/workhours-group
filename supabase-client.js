@@ -376,6 +376,23 @@ var WGSupa = (function () {
         true, { "Prefer": "return=representation" });
     },
     branches: function (orgId) { return req("GET", "/rest/v1/branches?org_id=eq." + orgId + "&select=*&order=name"); },
+    /* ورژن 2.69: نقش‌های اختصاصی هر مجموعه. RLS keeps each
+       organization's custom roles inside that organization; only
+       its مدیر مجموعه (or مدیر برنامه) can create/edit/delete. */
+    organizationRoles: function (orgId) {
+      return req("GET", "/rest/v1/organization_roles?org_id=eq." + orgId +
+        "&select=*&order=rank_level.asc,name.asc");
+    },
+    createOrganizationRole: function (row) {
+      return writeRow("POST", "/rest/v1/organization_roles", row);
+    },
+    updateOrganizationRole: function (id, row) {
+      return writeRow("PATCH", "/rest/v1/organization_roles?id=eq." + id, row);
+    },
+    deleteOrganizationRole: function (id) {
+      return req("DELETE", "/rest/v1/organization_roles?id=eq." + id, null, true,
+        { "Prefer": "return=representation" });
+    },
     createBranch: function (row) { return writeRow("POST", "/rest/v1/branches", row); },
     updateBranch: function (id, row) { return writeRow("PATCH", "/rest/v1/branches?id=eq." + id, row); },
     deleteBranch: function (id) { return req("DELETE", "/rest/v1/branches?id=eq." + id); },
