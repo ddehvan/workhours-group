@@ -26,6 +26,6 @@ ok(auth.includes("knownExistingEmail"), "known invitee detection for preview");
 const sql = read("supabase/existing-user-invite.sql");
 ok(sql.includes("has_account") && sql.includes("auth.users") && sql.includes("user_emails"), "sql has_account detection");
 ok(sql.includes("public.memberships") && !sql.includes("group_members"), "sql uses memberships table");
-ok(read("index.html").includes("2.32"), "version 2.32");
-ok(read("sw.js").includes("workhours-group-v71"), "cache v70");
+ok(read("index.html").includes("2.33"), "version 2.33");
+ok(read("sw.js").includes("workhours-group-v72"), "cache v70");
 console.log("existing-user-invite tests passed:", n);

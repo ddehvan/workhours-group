@@ -370,7 +370,16 @@
   function roleChoice(sel){ var roles=(spaces&&spaces.owner)?ROLES:ROLES.filter(function(r){return r!=="manager";});
     var cur=roles.indexOf(sel)>=0?sel:"employee";
     return choiceHtml("inviteRole", roles.map(function(r){return {value:r,label:t(r)};}), cur); }
-  function branchChoice(){ return choiceHtml("inviteBranch", [{value:"",label:t("allBranches")}].concat(branchRows.map(function(b){return {value:b.id,label:b.name};})), inviteDraft.branch||""); }
+  /* ورژن 2.33: بخش‌ها در فرم دعوت قابل انتخاب‌اند (Davoud Dec 20:
+     «بنظرم بخش ها برای دعوت قابل انتخاب شدن باشند»): همه بخش‌ها یا
+     یک بخش مشخص با نام و نوع (مغازه/انبار/نوع دلخواه). */
+  function branchLabel(b){ if(!b) return ""; var k=branchKindLabel(b); return b.name+(k?" · "+k:""); }
+  function branchOptions(){ return [{value:"",label:t("allBranches")}].concat(branchRows.map(function(b){return {value:b.id,label:branchLabel(b)};})); }
+  function branchChoice(){
+    if(inviteDraft.branch && !branchRows.some(function(b){return b.id===inviteDraft.branch;})) inviteDraft.branch="";
+    return choiceHtml("inviteBranch", branchOptions(), inviteDraft.branch||"")+
+      (branchRows.length?"":'<p class="small">'+t("noBranches")+"</p>");
+  }
 
   function savedTemplates(o){ return (o && o.payroll_rules && o.payroll_rules.inviteTemplates) || {}; }
   function defaultInviteLang(o){
@@ -433,7 +442,7 @@
   }
   function inviteVars(o){
     var d=ensureInviteDraft(o), L=d.lang;
-    var branchName=d.branch ? ((branchRows.find(function(b){return b.id===d.branch;})||{}).name||"") : "";
+    var branchName=d.branch ? branchLabel(branchRows.find(function(b){return b.id===d.branch;})) : "";
     return { name:d.name||"", organization:o?o.name:"", role:WGInvite.roleLabel(L,d.role),
       branch:branchName||WGInvite.allBranchesLabel(L),
       link:(function(){var id=d.inviteId||((inviteRows.find(function(x){return x.status==="pending"&&String(x.email).toLowerCase()===String(d.email||"").toLowerCase();})||{}).id);return id?personalInviteLink(id):personalInviteLink("")+"?invite=...";})(),
@@ -606,7 +615,7 @@
       '<label class="f">'+t("inviteRole")+'</label>'+
       choiceHtml("memberEditRole",ROLES.map(function(r){return {value:r,label:t(r)};}),m.role)+
       (showBranch?'<label class="f">'+t("inviteBranch")+'</label>'+
-      choiceHtml("memberEditBranch",[{value:"",label:t("allBranches")}].concat(branchRows.map(function(b){return {value:b.id,label:b.name};})),branchId):'')+
+      choiceHtml("memberEditBranch",branchOptions(),branchId):'')+
       inviteeOrgsHtml(m)+
       '<button class="bigBtn teal" type="button" data-save-member="'+esc(m.id)+'">'+t("saveMember")+'</button>'+
       '<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button></div>';
@@ -658,7 +667,7 @@
        the program manager does not see the org manager's invitees (e.g.
        Elina, invited by the second account), and vice versa. */
     var pending=inviteRows.filter(function(i){return i.status==="pending"&&!!meId&&i.invited_by===meId;});
-    var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=manage;return '<div class="branchRow"><div><strong>'+esc(i.email)+'</strong><div class="small">'+esc(t(i.role)||i.role)+'</div></div><span>'+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
+    var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=manage;return '<div class="branchRow"><div><strong>'+esc(i.email)+'</strong><div class="small">'+esc(t(i.role)||i.role)+' · '+esc(i.branch_id?branchLabel(branchRows.find(function(b){return b.id===i.branch_id;}))||t("inviteBranch"):t("allBranches"))+'</div></div><span>'+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
     var d=ensureInviteDraft(o);
     var inviteForm=manage?'<section class="card" id="inviteFormSection"><h2>'+t("invites")+' · '+esc(o.name)+'</h2><p class="small">'+t("transferNote")+'</p>'+
       '<label class="f" for="inviteName">'+t("inviteName")+'</label><input id="inviteName" name="invite-name" autocomplete="off" value="'+esc(d.name)+'">'+
