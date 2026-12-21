@@ -7,7 +7,7 @@ const sql = fs.readFileSync(path.join(root, "supabase/email-has-account.sql"), "
 let n = 0;
 function has(s, m, src) { assert.ok((src || auth).includes(s), m); n++; }
 
-// ورژن 2.88 (Davoud): «در دعوتنامه یک تیک ارسال ایمیل میخواهم که اگر
+// ورژن 2.89 (Davoud): «در دعوتنامه یک تیک ارسال ایمیل میخواهم که اگر
 // ایمیل عضو باشد فعال شود و پیشفرض آنچک شود و اگر ایمیل عضو نباشد،
 // چک و غیر فعال شود».
 has('id="inviteEmailTick"', "email tick in invitation form");
@@ -24,8 +24,8 @@ has("public.email_has_account(p_email text)", "SQL function", sql);
 has("m.role = 'manager'", "manager/owner only on server", sql);
 has("grant execute on function public.email_has_account(text) to authenticated;",
   "authenticated only", sql);
-has("var wantEmail=wasDraft||!tickEl||tickEl.checked;", "send respects tick; draft always emails");
-has('if(!wantEmail){msgSeq++;msg=t("inviteSaved");msgErr=false;return null;}',
+has("var wantEmail=wasDraft||emailChanged||(!wasPending&&(!tickEl||tickEl.checked));", "send respects tick; draft always emails; pending edit emails only if email changed");
+has('if(!wantEmail){msgSeq++;msg=t(wasPending?"inviteEdited":"inviteSaved");msgErr=false;return null;}',
   "unchecked member: invitation created without email");
 has("d.emailMember=knownExistingEmail(d.email);d.emailTick=false;",
   "invitee-button fill resets tick to member default");

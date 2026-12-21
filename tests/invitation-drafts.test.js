@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.88: invitation draft flow (Davoud Dec 21). */
+/* ورژن 2.89: invitation draft flow (Davoud Dec 21). */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const root=path.join(__dirname,"..");
 const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
@@ -19,7 +19,7 @@ ok(auth.includes('t("inviteLangDefaultNote")'),"language default explained");
 ok(auth.includes('inviteTemplateLang'),"org template language is default source");
 ok(!auth.includes('/berre/i.test(o.name'),"no Berre language hardcode");
 ok(send.includes('status:"pending"'),"send moves draft to pending");
-ok(send.includes('WGSupa.updateInvitation(d.draftId,row)'),"send updates draft row");
+ok(send.includes('WGSupa.updateInvitation(d.draftId||d.pendingEditId,row)'),"send updates draft row");
 ok(send.includes('WGSupa.sendInvitationEmail(row.id'),"send emails after pending");
 ok(send.indexOf('status:"pending"')<send.indexOf('WGSupa.sendInvitationEmail'),"pending before email");
 ok(mine.includes('filter(function(m){return !!m.user_id;})'),"invitees registered only");
@@ -36,6 +36,6 @@ ok(Math.max.apply(null,sql.split("\n").map(x=>x.length))<=38,"SQL short lines");
 ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(l=>{
   ok(new RegExp(l+":\\{draftInvites:").test(auth),"draft strings "+l);
 });
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.88"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v127"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.89"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v128"),"cache");
 console.log("invitation-drafts tests passed:",n);
