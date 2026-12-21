@@ -26,8 +26,8 @@ has('var mine=memberRows.filter(isMyInviteeMember).filter(function(m){',
   "only own invitees rendered, scoped to selected organization (2.45)");
 has('m.membership_org_id===selOrg.id',
   "switching selected organization hides other org invitees");
-has('i.status==="pending"&&((!!meId&&i.invited_by===meId)',
-  "pending list scoped to his own invitations (id or inviter email, 2.63)");
+has('i.status==="pending"&&mineInvite(i)',
+  "pending list scoped to his own invitations (id or inviter email, 2.64)");
 has('jobs.push(WGSupa.myAllInvitees()', "invitees loaded without selected organization filter");
 has('function myInviteesHtml(){', "section not tied to selected organization");
 has('(orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"")', "section in invitations tab even without organization");
@@ -76,9 +76,9 @@ ok(sql.includes("not public.is_owner()\nand public.is_member(org_id)"), "manager
    ok(count === 14, k + " in 14 languages (got " + count + ")");
  });
 
-ok(index.includes("Version 2.63"), "version 2.45");
-ok(sw.includes("workhours-group-v102"), "cache v79");
-has('i.status==="pending"&&((!!meId&&i.invited_by===meId)', "pending list scoped to own invitations only (id or inviter email)");
+ok(index.includes("Version 2.64"), "version 2.45");
+ok(sw.includes("workhours-group-v103"), "cache v79");
+has('i.status==="pending"&&mineInvite(i)', "pending list scoped to own invitations only (id or inviter email)");
 has('inv.invited_by!==(WGSupa.user()||{}).id', "cancel refuses others' invitations");
 
 /* ورژن 2.6 regression: Elina pending invite created by the second account

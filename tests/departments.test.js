@@ -25,7 +25,7 @@ has('if(canSeeBranches()) tabs.push(["branches",t("branches")]);',
 has('if(!tabs.some(function(tab){return tab[0]===orgTab;})) orgTab=tabs[0][0];',
   "stored branches tab falls back for program manager");
 has('if(canSeeBranches()) jobs.push(WGSupa.branches(o.id)',
-  "2.63: branch rows not loaded for program manager at all");
+  "2.64: branch rows not loaded for program manager at all");
 has('var branchesPanel=showBranches?', "no departments panel for program manager");
 lacks('function canManageBranches(){ return canManageOrg(); }', "old owner-inclusive gating gone");
 

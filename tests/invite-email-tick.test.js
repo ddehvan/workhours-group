@@ -24,7 +24,7 @@ has("public.email_has_account(p_email text)", "SQL function", sql);
 has("m.role = 'manager'", "manager/owner only on server", sql);
 has("grant execute on function public.email_has_account(text) to authenticated;",
   "authenticated only", sql);
-has("var wantEmail=!tickEl||tickEl.checked;", "send respects tick");
+has("var wantEmail=wasDraft||!tickEl||tickEl.checked;", "send respects tick; draft always emails");
 has('if(!wantEmail){msgSeq++;msg=t("inviteSaved");msgErr=false;return null;}',
   "unchecked member: invitation created without email");
 has("d.emailMember=knownExistingEmail(d.email);d.emailTick=false;",

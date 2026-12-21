@@ -272,6 +272,25 @@
     tl:{managerInviteSelf:"Ang email ng imbitasyon ng manager ay sarili mong email. Ilagay ang email ng manager ng organisasyon o iwanang blangko.",managerInviteSaved:"Nagawa ang organisasyon. Ang imbitasyon ng manager para sa {email} ay naghihintay sa tab na Mga imbitasyon."},
     uk:{managerInviteSelf:"Пошта запрошення керівника — ваша власна. Введіть пошту керівника організації або залиште порожнім.",managerInviteSaved:"Організацію створено. Запрошення керівника для {email} очікує у вкладці «Запрошення»."}
   };
+
+  /* ورژن 2.64: پیش‌نویس دعوتنامه (Davoud Dec 21: «قبل از ارسال
+     باید فیلد ها پر شوند و منتظر ویرایش من و بعد ارسال باشند»). */
+  var DRAFT_STR = {
+    en:{draftInvites:"Invitation drafts",noDraftInvites:"No invitation drafts.",draftInviteNote:"This invitation has not been sent yet. Check and edit the fields, then tap Send.",editDraft:"Edit draft",cancelDraft:"Cancel draft",sendDraft:"Send invitation",draftSaved:"A draft invitation for {email} was created and has not been sent yet. Edit it in the Invitations tab, then tap Send.",draftCancelled:"Draft cancelled.",managerName:"Manager name (optional)",managerDraftNote:"The manager email only creates a draft invitation; nothing is sent. Then edit the name, email, role, organization and language in the Invitations tab and tap Send.",inviteLangDefaultNote:"The default language comes from this organization's invitation-template language. If none is saved for the organization, Berre defaults to Turkish and other organizations to the current app language. You can change the language here before sending.",inviteesRegisteredNote:"Only people who have created an account appear here.",pendingSentNote:"Sent invitations that have not been registered or accepted yet.",draftSetup:"Invitation drafts need the one-time database update in supabase/invitation-drafts.sql. Run that file once in Supabase SQL Editor, then try again.",managerInviteSaved:"Organization created. A draft manager invitation for {email} is ready in the Invitations tab and has not been sent yet."},
+    fa:{draftInvites:"پیش‌نویس دعوتنامه‌ها",noDraftInvites:"پیش‌نویس دعوتنامه‌ای نیست.",draftInviteNote:"این دعوتنامه هنوز ارسال نشده است. فیلدها را بررسی و ویرایش کنید، بعد ارسال را بزنید.",editDraft:"ویرایش پیش‌نویس",cancelDraft:"لغو پیش‌نویس",sendDraft:"ارسال دعوتنامه",draftSaved:"پیش‌نویس دعوتنامه برای {email} ساخته شد و هنوز ارسال نشده است. در تب دعوت‌ها ویرایشش کنید و بعد ارسال را بزنید.",draftCancelled:"پیش‌نویس لغو شد.",managerName:"نام مدیر (اختیاری)",managerDraftNote:"ایمیل مدیر فقط پیش‌نویس دعوتنامه می‌سازد و چیزی ارسال نمی‌شود. بعد در تب دعوت‌ها نام، ایمیل، نقش، مجموعه و زبان را ویرایش کنید و ارسال را بزنید.",inviteLangDefaultNote:"زبان پیش‌فرض از زبان متن دعوت همین مجموعه می‌آید. اگر برای مجموعه زبانی ذخیره نشده باشد، برای Berre ترکی و برای بقیه زبان فعلی برنامه است. پیش از ارسال می‌توانید زبان را اینجا عوض کنید.",inviteesRegisteredNote:"فقط کسانی که حساب ساخته‌اند اینجا دیده می‌شوند.",pendingSentNote:"دعوتنامه‌های ارسال‌شده‌ای که هنوز ثبت‌نام یا پذیرش نشده‌اند.",draftSetup:"پیش‌نویس دعوتنامه به به‌روزرسانی یک‌باره‌ی دیتابیس در supabase/invitation-drafts.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.",managerInviteSaved:"مجموعه ساخته شد. پیش‌نویس دعوتنامه‌ی مدیر برای {email} در تب دعوت‌ها آماده است و هنوز ارسال نشده است."},
+    tr:{draftInvites:"Davet taslakları",noDraftInvites:"Davet taslağı yok.",draftInviteNote:"Bu davet henüz gönderilmedi. Alanları kontrol edip düzenleyin, sonra Gönder'e basın.",editDraft:"Taslağı düzenle",cancelDraft:"Taslağı iptal et",sendDraft:"Daveti gönder",draftSaved:"{email} için davet taslağı oluşturuldu ve henüz gönderilmedi. Davetler sekmesinde düzenleyip Gönder'e basın.",draftCancelled:"Taslak iptal edildi.",managerName:"Yönetici adı (isteğe bağlı)",managerDraftNote:"Yönetici e-postası yalnızca davet taslağı oluşturur; hiçbir şey gönderilmez. Sonra Davetler sekmesinde adı, e-postayı, rolü, kuruluşu ve dili düzenleyip Gönder'e basın.",inviteLangDefaultNote:"Varsayılan dil, bu kuruluşun davet metni dilinden gelir. Kuruluş için dil kaydedilmemişse Berre için Türkçe, diğerleri için geçerli uygulama dili kullanılır. Göndermeden önce dili burada değiştirebilirsiniz.",inviteesRegisteredNote:"Burada yalnızca hesap oluşturmuş kişiler görünür.",pendingSentNote:"Gönderilmiş ancak henüz kayıt veya kabul edilmemiş davetler.",draftSetup:"Davet taslakları, supabase/invitation-drafts.sql dosyasındaki tek seferlik veritabanı güncellemesini gerektirir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar deneyin.",managerInviteSaved:"Kuruluş oluşturuldu. {email} için yönetici davet taslağı Davetler sekmesinde hazır ve henüz gönderilmedi."},
+    fr:{draftInvites:"Brouillons d’invitation",noDraftInvites:"Aucun brouillon d’invitation.",draftInviteNote:"Cette invitation n’a pas encore été envoyée. Vérifiez et modifiez les champs, puis touchez Envoyer.",editDraft:"Modifier le brouillon",cancelDraft:"Annuler le brouillon",sendDraft:"Envoyer l’invitation",draftSaved:"Un brouillon d’invitation pour {email} a été créé et n’a pas encore été envoyé. Modifiez-le dans l’onglet Invitations, puis touchez Envoyer.",draftCancelled:"Brouillon annulé.",managerName:"Nom du responsable (facultatif)",managerDraftNote:"L’e-mail du responsable crée seulement un brouillon; rien n’est envoyé. Modifiez ensuite le nom, l’e-mail, le rôle, l’organisation et la langue dans l’onglet Invitations, puis touchez Envoyer.",inviteLangDefaultNote:"La langue par défaut vient de la langue du modèle d’invitation de cette organisation. Si aucune n’est enregistrée, Berre utilise le turc et les autres organisations la langue actuelle de l’application. Vous pouvez changer la langue ici avant l’envoi.",inviteesRegisteredNote:"Seules les personnes ayant créé un compte apparaissent ici.",pendingSentNote:"Invitations envoyées pas encore enregistrées ou acceptées.",draftSetup:"Les brouillons demandent la mise à jour unique de supabase/invitation-drafts.sql. Exécutez ce fichier une fois dans Supabase SQL Editor, puis réessayez.",managerInviteSaved:"Organisation créée. Un brouillon d’invitation du responsable pour {email} est prêt dans l’onglet Invitations et n’a pas encore été envoyé."},
+    az:{draftInvites:"Dəvət qaralamaları",noDraftInvites:"Dəvət qaralaması yoxdur.",draftInviteNote:"Bu dəvət hələ göndərilməyib. Sahələri yoxlayıb redaktə edin, sonra Göndər düyməsini basın.",editDraft:"Qaralamanı redaktə et",cancelDraft:"Qaralamanı ləğv et",sendDraft:"Dəvəti göndər",draftSaved:"{email} üçün dəvət qaralaması yaradıldı və hələ göndərilməyib. Dəvətlər bölməsində redaktə edib Göndər düyməsini basın.",draftCancelled:"Qaralama ləğv edildi.",managerName:"Rəhbərin adı (istəyə bağlı)",managerDraftNote:"Rəhbər e-poçtu yalnız dəvət qaralaması yaradır; heç nə göndərilmir. Sonra Dəvətlər bölməsində adı, e-poçtu, rolu, təşkilatı və dili redaktə edib Göndər düyməsini basın.",inviteLangDefaultNote:"Standart dil bu təşkilatın dəvət mətni dilindən gəlir. Təşkilat üçün dil saxlanmayıbsa, Berre üçün türk dili, digərləri üçün cari proqram dili istifadə olunur. Göndərməzdən əvvəl dili burada dəyişə bilərsiniz.",inviteesRegisteredNote:"Burada yalnız hesab yaratmış şəxslər görünür.",pendingSentNote:"Göndərilmiş, lakin hələ qeydiyyatdan keçməmiş və ya qəbul edilməmiş dəvətlər.",draftSetup:"Dəvət qaralamaları supabase/invitation-drafts.sql faylındakı birdəfəlik verilənlər bazası yeniləməsini tələb edir. Faylı Supabase SQL Editor-da bir dəfə işlədib yenidən cəhd edin.",managerInviteSaved:"Təşkilat yaradıldı. {email} üçün rəhbər dəvət qaralaması Dəvətlər bölməsində hazırdır və hələ göndərilməyib."},
+    es:{draftInvites:"Borradores de invitación",noDraftInvites:"No hay borradores de invitación.",draftInviteNote:"Esta invitación aún no se ha enviado. Revise y edite los campos y luego toque Enviar.",editDraft:"Editar borrador",cancelDraft:"Cancelar borrador",sendDraft:"Enviar invitación",draftSaved:"Se creó un borrador de invitación para {email} y aún no se ha enviado. Edítelo en la pestaña Invitaciones y luego toque Enviar.",draftCancelled:"Borrador cancelado.",managerName:"Nombre del gerente (opcional)",managerDraftNote:"El correo del gerente solo crea un borrador; no se envía nada. Luego edite el nombre, correo, rol, organización e idioma en la pestaña Invitaciones y toque Enviar.",inviteLangDefaultNote:"El idioma predeterminado viene del idioma de la plantilla de invitación de esta organización. Si no hay ninguno guardado, Berre usa turco y las demás organizaciones el idioma actual de la aplicación. Puede cambiar el idioma aquí antes de enviar.",inviteesRegisteredNote:"Aquí solo aparecen las personas que han creado una cuenta.",pendingSentNote:"Invitaciones enviadas que aún no se han registrado ni aceptado.",draftSetup:"Los borradores necesitan la actualización única de supabase/invitation-drafts.sql. Ejecute ese archivo una vez en Supabase SQL Editor y vuelva a intentarlo.",managerInviteSaved:"Organización creada. Un borrador de invitación de gerente para {email} está listo en la pestaña Invitaciones y aún no se ha enviado."},
+    ru:{draftInvites:"Черновики приглашений",noDraftInvites:"Черновиков приглашений нет.",draftInviteNote:"Это приглашение ещё не отправлено. Проверьте и измените поля, затем нажмите «Отправить».",editDraft:"Изменить черновик",cancelDraft:"Отменить черновик",sendDraft:"Отправить приглашение",draftSaved:"Черновик приглашения для {email} создан и ещё не отправлен. Измените его во вкладке «Приглашения», затем нажмите «Отправить».",draftCancelled:"Черновик отменён.",managerName:"Имя руководителя (необязательно)",managerDraftNote:"Почта руководителя создаёт только черновик; ничего не отправляется. Затем измените имя, почту, роль, организацию и язык во вкладке «Приглашения» и нажмите «Отправить».",inviteLangDefaultNote:"Язык по умолчанию берётся из языка шаблона приглашения этой организации. Если язык не сохранён, для Berre используется турецкий, для остальных — текущий язык приложения. Перед отправкой язык можно изменить здесь.",inviteesRegisteredNote:"Здесь видны только люди, создавшие учётную запись.",pendingSentNote:"Отправленные приглашения, ещё не зарегистрированные и не принятые.",draftSetup:"Черновикам нужно разовое обновление базы из supabase/invitation-drafts.sql. Выполните файл один раз в Supabase SQL Editor и попробуйте снова.",managerInviteSaved:"Организация создана. Черновик приглашения руководителя для {email} готов во вкладке «Приглашения» и ещё не отправлен."},
+    ar:{draftInvites:"مسودات الدعوات",noDraftInvites:"لا توجد مسودات دعوات.",draftInviteNote:"لم ترسل هذه الدعوة بعد. راجع الحقول وعدلها ثم اضغط إرسال.",editDraft:"تعديل المسودة",cancelDraft:"إلغاء المسودة",sendDraft:"إرسال الدعوة",draftSaved:"تم إنشاء مسودة دعوة إلى {email} ولم ترسل بعد. عدلها في تبويب الدعوات ثم اضغط إرسال.",draftCancelled:"تم إلغاء المسودة.",managerName:"اسم المدير (اختياري)",managerDraftNote:"بريد المدير ينشئ مسودة دعوة فقط ولا يرسل شيئا. بعد ذلك عدل الاسم والبريد والدور والمنظمة واللغة في تبويب الدعوات واضغط إرسال.",inviteLangDefaultNote:"اللغة الافتراضية تأتي من لغة قالب دعوة هذه المنظمة. إذا لم تحفظ لغة للمنظمة، تستخدم التركية لـ Berre ولغة التطبيق الحالية لغيرها. يمكنك تغيير اللغة هنا قبل الإرسال.",inviteesRegisteredNote:"يظهر هنا فقط من أنشأوا حسابا.",pendingSentNote:"الدعوات المرسلة التي لم تسجل أو تقبل بعد.",draftSetup:"تحتاج المسودات إلى تحديث قاعدة البيانات لمرة واحدة في supabase/invitation-drafts.sql. شغل الملف مرة في Supabase SQL Editor ثم حاول مجددا.",managerInviteSaved:"تم إنشاء المنظمة. مسودة دعوة المدير إلى {email} جاهزة في تبويب الدعوات ولم ترسل بعد."},
+    pa:{draftInvites:"ਸੱਦਾ ਡਰਾਫਟ",noDraftInvites:"ਕੋਈ ਸੱਦਾ ਡਰਾਫਟ ਨਹੀਂ।",draftInviteNote:"ਇਹ ਸੱਦਾ ਹਾਲੇ ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ। ਖੇਤਰ ਜਾਂਚੋ ਅਤੇ ਬਦਲੋ, ਫਿਰ ਭੇਜੋ ਦਬਾਓ।",editDraft:"ਡਰਾਫਟ ਬਦਲੋ",cancelDraft:"ਡਰਾਫਟ ਰੱਦ ਕਰੋ",sendDraft:"ਸੱਦਾ ਭੇਜੋ",draftSaved:"{email} ਲਈ ਸੱਦਾ ਡਰਾਫਟ ਬਣ ਗਿਆ ਹੈ ਅਤੇ ਹਾਲੇ ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ। ਸੱਦਿਆਂ ਵਾਲੇ ਟੈਬ ਵਿੱਚ ਬਦਲ ਕੇ ਭੇਜੋ ਦਬਾਓ।",draftCancelled:"ਡਰਾਫਟ ਰੱਦ ਹੋ ਗਿਆ।",managerName:"ਮੈਨੇਜਰ ਦਾ ਨਾਂ (ਵਿਕਲਪਿਕ)",managerDraftNote:"ਮੈਨੇਜਰ ਈਮੇਲ ਸਿਰਫ਼ ਸੱਦਾ ਡਰਾਫਟ ਬਣਾਉਂਦੀ ਹੈ; ਕੁਝ ਭੇਜਿਆ ਨਹੀਂ ਜਾਂਦਾ। ਫਿਰ ਸੱਦਿਆਂ ਵਾਲੇ ਟੈਬ ਵਿੱਚ ਨਾਂ, ਈਮੇਲ, ਰੋਲ, ਸੰਸਥਾ ਅਤੇ ਭਾਸ਼ਾ ਬਦਲ ਕੇ ਭੇਜੋ ਦਬਾਓ।",inviteLangDefaultNote:"ਮੂਲ ਭਾਸ਼ਾ ਇਸ ਸੰਸਥਾ ਦੇ ਸੱਦਾ ਟੈਂਪਲੇਟ ਦੀ ਭਾਸ਼ਾ ਤੋਂ ਆਉਂਦੀ ਹੈ। ਜੇ ਸੰਸਥਾ ਲਈ ਭਾਸ਼ਾ ਸੰਭਾਲੀ ਨਹੀਂ, Berre ਲਈ ਤੁਰਕੀ ਅਤੇ ਬਾਕੀਆਂ ਲਈ ਮੌਜੂਦਾ ਐਪ ਭਾਸ਼ਾ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਭਾਸ਼ਾ ਇੱਥੇ ਬਦਲ ਸਕਦੇ ਹੋ।",inviteesRegisteredNote:"ਇੱਥੇ ਸਿਰਫ਼ ਖਾਤਾ ਬਣਾਉਣ ਵਾਲੇ ਲੋਕ ਦਿਖਦੇ ਹਨ।",pendingSentNote:"ਭੇਜੇ ਸੱਦੇ ਜੋ ਹਾਲੇ ਰਜਿਸਟਰ ਜਾਂ ਸਵੀਕਾਰ ਨਹੀਂ ਹੋਏ।",draftSetup:"ਡਰਾਫਟਾਂ ਲਈ supabase/invitation-drafts.sql ਵਿੱਚ ਇੱਕ ਵਾਰ ਦਾ ਡਾਟਾਬੇਸ ਅੱਪਡੇਟ ਚਾਹੀਦਾ ਹੈ। ਫਾਈਲ Supabase SQL Editor ਵਿੱਚ ਇੱਕ ਵਾਰ ਚਲਾ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",managerInviteSaved:"ਸੰਸਥਾ ਬਣ ਗਈ। {email} ਲਈ ਮੈਨੇਜਰ ਸੱਦਾ ਡਰਾਫਟ ਸੱਦਿਆਂ ਵਾਲੇ ਟੈਬ ਵਿੱਚ ਤਿਆਰ ਹੈ ਅਤੇ ਹਾਲੇ ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ।"},
+    hi:{draftInvites:"निमंत्रण ड्राफ्ट",noDraftInvites:"कोई निमंत्रण ड्राफ्ट नहीं।",draftInviteNote:"यह निमंत्रण अभी भेजा नहीं गया है। फ़ील्ड जांचें और बदलें, फिर भेजें दबाएं।",editDraft:"ड्राफ्ट बदलें",cancelDraft:"ड्राफ्ट रद्द करें",sendDraft:"निमंत्रण भेजें",draftSaved:"{email} के लिए निमंत्रण ड्राफ्ट बन गया है और अभी भेजा नहीं गया है। निमंत्रण टैब में बदलकर भेजें दबाएं।",draftCancelled:"ड्राफ्ट रद्द हो गया।",managerName:"प्रबंधक का नाम (वैकल्पिक)",managerDraftNote:"प्रबंधक ईमेल केवल निमंत्रण ड्राफ्ट बनाता है; कुछ भेजा नहीं जाता। फिर निमंत्रण टैब में नाम, ईमेल, भूमिका, संगठन और भाषा बदलकर भेजें दबाएं।",inviteLangDefaultNote:"डिफ़ॉल्ट भाषा इस संगठन के निमंत्रण टेम्पलेट की भाषा से आती है। यदि संगठन के लिए भाषा सहेजी नहीं है, Berre के लिए तुर्की और अन्य के लिए वर्तमान ऐप भाषा उपयोग होती है। भेजने से पहले भाषा यहां बदल सकते हैं।",inviteesRegisteredNote:"यहां केवल खाता बनाने वाले लोग दिखते हैं।",pendingSentNote:"भेजे गए निमंत्रण जो अभी पंजीकृत या स्वीकृत नहीं हुए।",draftSetup:"ड्राफ्ट के लिए supabase/invitation-drafts.sql में एक बार का डेटाबेस अपडेट चाहिए। फ़ाइल Supabase SQL Editor में एक बार चलाकर फिर प्रयास करें।",managerInviteSaved:"संगठन बन गया। {email} के लिए प्रबंधक निमंत्रण ड्राफ्ट निमंत्रण टैब में तैयार है और अभी भेजा नहीं गया है।"},
+    zh:{draftInvites:"邀请草稿",noDraftInvites:"没有邀请草稿。",draftInviteNote:"此邀请尚未发送。请检查并修改字段，然后点发送。",editDraft:"编辑草稿",cancelDraft:"取消草稿",sendDraft:"发送邀请",draftSaved:"已为 {email} 创建邀请草稿，尚未发送。请在“邀请”标签中编辑，然后点发送。",draftCancelled:"草稿已取消。",managerName:"经理姓名（可选）",managerDraftNote:"经理邮箱只会创建邀请草稿，不会发送任何内容。然后在“邀请”标签中修改姓名、邮箱、角色、组织和语言，再点发送。",inviteLangDefaultNote:"默认语言来自此组织的邀请模板语言。如果组织未保存语言，Berre 默认土耳其语，其他组织使用当前应用语言。发送前可在此更改语言。",inviteesRegisteredNote:"这里只显示已创建账户的人。",pendingSentNote:"已发送但尚未注册或接受的邀请。",draftSetup:"草稿需要 supabase/invitation-drafts.sql 中的一次性数据库更新。请在 Supabase SQL Editor 中运行一次，然后重试。",managerInviteSaved:"组织已创建。{email} 的经理邀请草稿已在“邀请”标签中准备好，尚未发送。"},
+    it:{draftInvites:"Bozze di invito",noDraftInvites:"Nessuna bozza di invito.",draftInviteNote:"Questo invito non è ancora stato inviato. Controlla e modifica i campi, poi tocca Invia.",editDraft:"Modifica bozza",cancelDraft:"Annulla bozza",sendDraft:"Invia invito",draftSaved:"È stata creata una bozza di invito per {email} e non è ancora stata inviata. Modificala nella scheda Inviti, poi tocca Invia.",draftCancelled:"Bozza annullata.",managerName:"Nome del responsabile (facoltativo)",managerDraftNote:"L’e-mail del responsabile crea solo una bozza; non viene inviato nulla. Poi modifica nome, e-mail, ruolo, organizzazione e lingua nella scheda Inviti e tocca Invia.",inviteLangDefaultNote:"La lingua predefinita viene dalla lingua del modello di invito di questa organizzazione. Se non è salvata, Berre usa il turco e le altre organizzazioni la lingua attuale dell’app. Puoi cambiare lingua qui prima dell’invio.",inviteesRegisteredNote:"Qui compaiono solo le persone che hanno creato un account.",pendingSentNote:"Inviti inviati non ancora registrati o accettati.",draftSetup:"Le bozze richiedono l’aggiornamento unico di supabase/invitation-drafts.sql. Esegui il file una volta in Supabase SQL Editor, poi riprova.",managerInviteSaved:"Organizzazione creata. Una bozza di invito del responsabile per {email} è pronta nella scheda Inviti e non è ancora stata inviata."},
+    tl:{draftInvites:"Mga draft ng imbitasyon",noDraftInvites:"Walang draft ng imbitasyon.",draftInviteNote:"Hindi pa naipapadala ang imbitasyong ito. Suriin at i-edit ang mga field, tapos pindutin ang Ipadala.",editDraft:"I-edit ang draft",cancelDraft:"Kanselahin ang draft",sendDraft:"Ipadala ang imbitasyon",draftSaved:"Ginawa ang draft ng imbitasyon para sa {email} at hindi pa naipapadala. I-edit ito sa tab na Mga imbitasyon, tapos pindutin ang Ipadala.",draftCancelled:"Kinansela ang draft.",managerName:"Pangalan ng manager (opsyonal)",managerDraftNote:"Gumagawa lang ng draft ang email ng manager; walang ipinapadala. Pagkatapos i-edit ang pangalan, email, role, organisasyon at wika sa tab na Mga imbitasyon at pindutin ang Ipadala.",inviteLangDefaultNote:"Ang default na wika ay mula sa wika ng template ng imbitasyon ng organisasyong ito. Kung walang naka-save, Turkish para sa Berre at kasalukuyang wika ng app para sa iba. Maaari mong baguhin ang wika dito bago ipadala.",inviteesRegisteredNote:"Mga taong gumawa ng account lang ang lumalabas dito.",pendingSentNote:"Mga naipadalang imbitasyon na hindi pa narehistro o natanggap.",draftSetup:"Kailangan ng draft ang isang beses na database update sa supabase/invitation-drafts.sql. Patakbuhin ang file nang isang beses sa Supabase SQL Editor, tapos subukan ulit.",managerInviteSaved:"Nagawa ang organisasyon. Handa na sa tab na Mga imbitasyon ang draft ng imbitasyon ng manager para sa {email} at hindi pa naipapadala."},
+    uk:{draftInvites:"Чернетки запрошень",noDraftInvites:"Чернеток запрошень немає.",draftInviteNote:"Це запрошення ще не надіслано. Перевірте й змініть поля, потім натисніть «Надіслати».",editDraft:"Змінити чернетку",cancelDraft:"Скасувати чернетку",sendDraft:"Надіслати запрошення",draftSaved:"Чернетку запрошення для {email} створено, її ще не надіслано. Змініть її у вкладці «Запрошення», потім натисніть «Надіслати».",draftCancelled:"Чернетку скасовано.",managerName:"Ім’я керівника (необов’язково)",managerDraftNote:"Пошта керівника створює лише чернетку; нічого не надсилається. Потім змініть ім’я, пошту, роль, організацію й мову у вкладці «Запрошення» та натисніть «Надіслати».",inviteLangDefaultNote:"Мова за замовчуванням береться з мови шаблону запрошення цієї організації. Якщо мову не збережено, для Berre використовується турецька, для інших — поточна мова програми. Перед надсиланням мову можна змінити тут.",inviteesRegisteredNote:"Тут видно лише людей, які створили обліковий запис.",pendingSentNote:"Надіслані запрошення, ще не зареєстровані й не прийняті.",draftSetup:"Чернеткам потрібне разове оновлення бази з supabase/invitation-drafts.sql. Виконайте файл один раз у Supabase SQL Editor і спробуйте знову.",managerInviteSaved:"Організацію створено. Чернетка запрошення керівника для {email} готова у вкладці «Запрошення» й ще не надіслана."}
+  };
   /* ورژن 2.45: members/invitees search, filters, counts, show more. */
   var MEMBER_SEARCH_STR = {
     en:{memberSearch:"Search by name or email",filterRole:"All roles",filterBranch:"All departments",filterInviter:"All inviters",showMore:"Show more",memberCount:"{shown} of {total}",noMemberMatch:"No one matches this search."},
@@ -375,7 +394,7 @@
     tl:{orgsTab:"Mga organisasyon",orgListSearch:"Maghanap ng organisasyon ayon sa pangalan",orgListNoMatch:"Walang organisasyong tumutugma.",orgName:"Pangalan ng organisasyon",currency:"Pera",timezone:"Time zone",editOrg:"I-edit ang organisasyon",saveOrg:"I-save ang organisasyon",orgDelete:"Tanggalin",orgBlock:"I-block",orgUnblock:"Alisin ang block",orgBlockedChip:"Naka-block",closeSheet:"Isara"},
     uk:{orgsTab:"Організації",orgListSearch:"Пошук організації за назвою",orgListNoMatch:"Організацію не знайдено.",orgName:"Назва організації",currency:"Валюта",timezone:"Часовий пояс",editOrg:"Редагувати організацію",saveOrg:"Зберегти організацію",orgDelete:"Видалити",orgBlock:"Заблокувати",orgUnblock:"Розблокувати",orgBlockedChip:"Заблоковано",closeSheet:"Закрити"}
   };
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -442,7 +461,7 @@
        کاربر ۱ به هم میخورد»). Nothing of the previous signed-in
        user may leak into the next account on the same device:
        invite draft/template, filters, backup form, editing rows. */
-    inviteDraft={orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},inviteId:"",emailMember:false,emailTick:false,emailTickFor:"",permInviteChecked:null};
+    inviteDraft={orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},inviteId:"",draftId:"",orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:"",permInviteChecked:null};
     memberFilters={invitees:{q:"",role:"",branch:"",inviter:"",shown:50},orgMembers:{q:"",role:"",branch:"",inviter:"",shown:50}};
     backupState={dest:"",branch:"",branches:{},parsed:null,fileName:"",busy:false,status:"",statusErr:false,emailTick:false,email:""};
     orgSearch=""; orgPickerOpen=false; createOrgOpen=false;
@@ -465,7 +484,7 @@
     savePref("recent-orgs", JSON.stringify(recentOrgIds));
   }
   loadUserPrefs();
-  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},inviteId:"",emailMember:false,emailTick:false,emailTickFor:"",permInviteChecked:null};
+  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},inviteId:"",draftId:"",orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:"",permInviteChecked:null};
   /* Personal invitation link (?invite=<uuid>): registration shows only for
      a valid pending invitation; public landing is sign-in only. */
   var inviteLinkId=""; try{ inviteLinkId=new URLSearchParams(location.search).get("invite")||""; }catch(e){}
@@ -804,8 +823,9 @@
   function ensureInviteDraft(o){
     if(!o) return inviteDraft;
     if(inviteDraft.orgId!==o.id){
-      inviteDraft={orgId:o.id,name:"",email:"",role:"manager",branches:null,lang:defaultInviteLang(o),texts:{},inviteId:"",emailMember:false,emailTick:false,emailTickFor:"",permInviteChecked:null};
+      inviteDraft={orgId:o.id,name:"",email:"",role:"manager",branches:null,lang:defaultInviteLang(o),texts:{},inviteId:"",draftId:"",orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:"",permInviteChecked:null};
     }
+    if(!inviteDraft.orgChoiceId) inviteDraft.orgChoiceId=o.id;
     if(!inviteDraft.lang) inviteDraft.lang=defaultInviteLang(o);
     if(inviteDraft.texts[inviteDraft.lang]==null)
       inviteDraft.texts[inviteDraft.lang]=savedTemplates(o)[inviteDraft.lang] || WGInvite.defaultTemplate(inviteDraft.lang);
@@ -855,6 +875,7 @@
   }
   function inviteVars(o){
     var d=ensureInviteDraft(o), L=d.lang;
+    o=(d.orgChoiceId&&orgById(d.orgChoiceId))||o;
     var branchName=!isProgramManager()&&d.branches&&d.branches.length ? branchNamesOf(d.branches) : "";
     return { name:d.name||"", organization:o?o.name:"", role:WGInvite.roleLabel(L,d.role),
       branch:branchName||WGInvite.allBranchesLabel(L),
@@ -982,10 +1003,12 @@
       '<label class="f">' + t("orgName") + '</label><input id="newOrgName" name="organization" autocomplete="organization">' +
       '<label class="f">' + t("currency") + '</label>' + choiceHtml("newOrgCurrency", CURRENCIES.map(function(c){return {value:c,label:c};}), "CAD") +
       '<label class="f">' + t("timezone") + '</label>' + choiceHtml("newOrgTz", TIMEZONES.map(function(z){return {value:z,label:z};}), "America/Toronto") +
+      '<label class="f">' + t("managerName") + '</label><input id="newOrgMgrName" name="manager-name" autocomplete="off">' +
       '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomplete="off">' +
+      '<p class="small">' + t("managerDraftNote") + '</p>' +
       '<button class="bigBtn teal" id="createOrgBtn" type="button">' + t("create") + "</button></div>";
   }
-  /* ورژن 2.63: جستجوی تب مجموعه‌ها هنگام تایپ فیلتر می‌کند
+  /* ورژن 2.64: جستجوی تب مجموعه‌ها هنگام تایپ فیلتر می‌کند
      (Davoud Dec 21: «جستجو کار نمیکند», wobd showed both).
      Same matcher as the space selector. */
   function organizationsHtml(){
@@ -1435,7 +1458,10 @@
        Deleted-organization links (no org) show only in personal
        space, where no organization is selected. */
     var selOrg=activeOrg();
-    var mine=memberRows.filter(isMyInviteeMember).filter(function(m){
+    /* ورژن 2.64: «کسانی که من دعوت کرده‌ام» only after the person
+       has created an account. Draft/sent-but-unregistered people stay
+       in the draft/pending lists, never here (Davoud Dec 21). */
+    var mine=memberRows.filter(isMyInviteeMember).filter(function(m){return !!m.user_id;}).filter(function(m){
       return selOrg ? m.membership_org_id===selOrg.id
                     : !m.membership_org_id;
     });
@@ -1445,7 +1471,7 @@
       branchNames:m.branch_names||"",inviter:[m.inviter_name,m.inviter_email].filter(Boolean).join(" · ")};});
     var page=memberListPage("invitees",norm);
     var rows=page.rows.length?page.rows.map(function(x){var m=x.src;
-      var name=memberName(m), email=memberEmail(m), blocked=memberBlocked(m), pending=m.status==="pending"||!m.user_id;
+      var name=memberName(m), email=memberEmail(m), blocked=memberBlocked(m), pending=false;
       var shown=name||email;
       var orgs=m.org_names||"";
       return '<div class="branchRow"><div><strong>'+esc(shown)+'</strong> <span class="chip">'+t(pending?"inviteePending":blocked?"memberBlocked":"memberActive")+'</span>'+(m.pending_count&&!pending?' <span class="chip">'+t("inviteePending")+'</span>':'')+
@@ -1455,7 +1481,7 @@
         (editingMemberId===m.id?memberEditFormHtml(m):'');
     }).join(""):'<p class="small">'+t("noMyInvitees")+'</p>';
     var claim=(spaces&&spaces.owner)?'<h2 style="margin-top:16px">'+t("claimInvitee")+'</h2><p class="small">'+t("claimInviteeNote")+'</p><label class="f" for="claimInviteeEmail">'+t("memberEmail")+'</label><input id="claimInviteeEmail" name="claim-invitee-email" type="email" inputmode="email" autocomplete="off" dir="ltr"><button class="bigBtn light" id="claimInviteeBtn" type="button">'+t("claimInviteeBtn")+'</button>':'';
-    return '<section class="card"><h2>'+t("myInvitees")+'</h2><p class="small">'+t("inviteeAllNote")+'</p>'+(inviteeSetupNeeded?'<p class="small">'+t("inviteeSetupAll")+'</p>':'')+(mine.length?page.controls:"")+rows+(mine.length?page.footer:"")+claim+'</section>';
+    return '<section class="card"><h2>'+t("myInvitees")+'</h2><p class="small">'+t("inviteeAllNote")+' '+t("inviteesRegisteredNote")+'</p>'+(inviteeSetupNeeded?'<p class="small">'+t("inviteeSetupAll")+'</p>':'')+(mine.length?page.controls:"")+rows+(mine.length?page.footer:"")+claim+'</section>';
   }
   function orgMembersHtml(){
     if(!canSeeOrgMembers()) return "";
@@ -1582,6 +1608,35 @@
       savePhotoToGallery:chk("savePhotoToGalleryInput"),savePhotoInApp:chk("savePhotoInAppInput"),
       appLang:val("appLangSelect"),photoLang:val("photoLangSelect")},lang());
   }
+  function loadDraftIntoForm(inv){
+    var o=selectedOrg(); if(!o||!inv)return;
+    var d=ensureInviteDraft(o);
+    d.draftId=inv.id; d.inviteId=inv.id; d.orgChoiceId=inv.org_id||o.id;
+    d.name=inv.invitee_name||""; d.email=inv.email||""; d.role=inv.role||"employee";
+    d.branches=memberBranchIds(inv);
+    d.lang=(inv.language&&WGInvite.LANGUAGES.indexOf(inv.language)>=0)?inv.language:defaultInviteLang(orgById(d.orgChoiceId)||o);
+    if(d.texts[d.lang]==null) d.texts[d.lang]=savedTemplates(orgById(d.orgChoiceId)||o)[d.lang]||WGInvite.defaultTemplate(d.lang);
+    d.emailMember=knownExistingEmail(d.email); d.emailTick=false; d.emailTickFor="";
+    d.permInviteChecked=(inv.perms&&typeof inv.perms.can_invite==="boolean")?inv.perms.can_invite:null;
+    orgTab="invites"; savePref("org-tab",orgTab); render();
+    var sec=document.getElementById("inviteFormSection");
+    if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});
+    checkInviteEmailMember();
+  }
+  function cancelDraftById(id){
+    var inv=inviteRows.find(function(x){return x.id===id;});
+    if(!inv||inv.status!=="draft")return;
+    inviteRows=inviteRows.filter(function(x){return x.id!==id;});
+    var d=ensureInviteDraft(selectedOrg());
+    if(d.draftId===id){d.draftId="";d.inviteId="";}
+    render();
+    WGSupa.cancelInvitation(id).then(function(){
+      msgSeq++;msg=t("draftCancelled");msgErr=false;render();
+    }).catch(function(e){
+      msgSeq++;msg=/draft|status|check constraint|column|schema cache/i.test(e.message||"")?t("draftSetup"):friendly(e);
+      msgErr=true;return loadOrgData().then(render);
+    });
+  }
   function orgPanelsHtml(){
     if(orgTab==="backup") return backupCardHtml();
     if(orgTab==="user") return userPanelHtml();
@@ -1622,22 +1677,34 @@
        the program manager does not see the org manager's invitees (e.g.
        Elina, invited by the second account), and vice versa. */
     var meEmail=String((WGSupa.user()||{}).email||"").toLowerCase();
-    var pending=inviteRows.filter(function(i){return i.status==="pending"&&((!!meId&&i.invited_by===meId)||(!!meEmail&&String(i.invited_by_email||"").toLowerCase()===meEmail));});
-    var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=inviteManage;return '<div class="branchRow"><div><strong>'+esc(i.email)+'</strong><div class="small">'+esc(t(i.role)||i.role)+(isProgramManager()?'':' · '+esc(branchNamesOf(memberBranchIds(i))))+'</div></div><span>'+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
+    var mineInvite=function(i){return (!!meId&&i.invited_by===meId)||(!!meEmail&&String(i.invited_by_email||"").toLowerCase()===meEmail);};
+    var drafts=inviteRows.filter(function(i){return i.status==="draft"&&mineInvite(i);});
+    var draftList=drafts.length?drafts.map(function(i){
+      var langLabel=WGInvite.languageLabel(lang(),i.language||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null);
+      return '<div class="branchRow"><div><strong>'+esc(i.invitee_name||i.email)+'</strong> <span class="chip">'+t("draftInvites")+'</span>'+
+      '<div class="small">'+esc(i.email)+' · '+esc(t(i.role)||i.role)+' · '+esc(o.name)+' · '+esc(langLabel)+'</div></div>'+
+      '<span><button class="smallBtn" type="button" data-edit-draft="'+esc(i.id)+'">'+t("editDraft")+'</button> '+
+      '<button class="smallBtn danger" type="button" data-cancel-draft="'+esc(i.id)+'">'+t("cancelDraft")+'</button></span></div>';
+    }).join(""):'<p class="small">'+t("noDraftInvites")+'</p>';
+    var pending=inviteRows.filter(function(i){return i.status==="pending"&&mineInvite(i);});
+    var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=inviteManage;return '<div class="branchRow"><div><strong>'+esc(i.invitee_name||i.email)+'</strong><div class="small">'+esc(i.email)+' · '+esc(t(i.role)||i.role)+(isProgramManager()?'':' · '+esc(branchNamesOf(memberBranchIds(i))))+'</div></div><span>'+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
     var d=ensureInviteDraft(o);
-    var inviteForm=inviteManage?'<section class="card" id="inviteFormSection"><h2>'+t("invites")+' · '+esc(o.name)+'</h2>'+((spaces&&spaces.owner)?'<p class="small">'+t("transferNote")+'</p>':'')+
+    var inviteForm=inviteManage?'<section class="card" id="inviteFormSection"><h2>'+t("invites")+' · '+esc(o.name)+'</h2>'+((spaces&&spaces.owner)?'<p class="small">'+t("transferNote")+'</p>':'')+(d.draftId?'<p class="small"><strong>'+t("draftInvites")+'</strong> · '+t("draftInviteNote")+'</p>':'')+
       '<label class="f" for="inviteName">'+t("inviteName")+'</label><input id="inviteName" name="invite-name" autocomplete="off" value="'+esc(d.name)+'">'+
       '<label class="f" for="inviteEmail">'+t("inviteEmail")+'</label><input id="inviteEmail" name="invite-email" type="email" inputmode="email" autocomplete="off" value="'+esc(d.email)+'">'+
+      (d.draftId?'<label class="f">'+t("orgName")+'</label>'+choiceHtml("inviteOrg",dedupeOrgs(spaces.orgs||[]).map(function(x){return {value:x.id,label:x.name};}),d.orgChoiceId||o.id):'')+
       '<label class="f">'+t("inviteRole")+'</label>'+roleChoice(d.role)+
       (isProgramManager()?'':'<label class="f">'+t("inviteBranch")+'</label>'+branchChoice())+
       permInviteHtml("invitePermInvite",invitePermChecked(o,d),d.role)+
-      '<label class="f">'+t("templateLang")+'</label>'+choiceHtml("inviteSendLang",inviteLangOptions(),d.lang)+
-      (function(){var st=inviteEmailTickState(d);return '<label class="checkRow"><input type="checkbox" id="inviteEmailTick"'+(st.checked?" checked":"")+(st.disabled?" disabled":"")+'><span>'+t("inviteEmailTick")+'</span></label><p class="small" id="inviteEmailTickNote">'+t(st.member?"inviteEmailTickMember":"inviteEmailTickNew")+'</p>';})()+
+      '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("inviteLangDefaultNote")+'</p>'+choiceHtml("inviteSendLang",inviteLangOptions(),d.lang)+
+      (function(){var st=inviteEmailTickState(d);return '<label class="checkRow"><input type="checkbox" id="inviteEmailTick"'+((st.checked||d.draftId)?" checked":"")+((st.disabled||d.draftId)?" disabled":"")+'><span>'+t("inviteEmailTick")+'</span></label><p class="small" id="inviteEmailTickNote">'+t(st.member?"inviteEmailTickMember":"inviteEmailTickNew")+'</p>';})()+
       '<label class="f">'+t("preview")+'</label><div id="inviteSendPreview" class="previewBox" dir="auto">'+esc(invitePreviewText(o))+'</div>'+
-      '<button class="bigBtn teal" id="inviteSend" type="button">'+t("sendInvite")+'</button>'+
+      '<button class="bigBtn teal" id="inviteSend" type="button">'+t(d.draftId?"sendDraft":"sendInvite")+'</button>'+
+      (d.draftId?'<button class="bigBtn light" id="inviteDraftCancel" type="button">'+t("cancelDraft")+'</button>':'')+
       (manage?'<p class="small">'+t("templateInSettings")+'</p>'+
       '<button class="bigBtn light" id="openTemplateSettings" type="button">'+t("editTemplateSettings")+'</button>':'')+
-      '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2>'+invList+'</section>':'';
+      '<h2 style="margin-top:16px">'+t("draftInvites")+'</h2><p class="small">'+t("draftInviteNote")+'</p>'+draftList+
+      '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2><p class="small">'+t("pendingSentNote")+'</p>'+invList+'</section>':'';
     var branchesPanel=showBranches?'<section class="card"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>':"";
     if(orgTab==="branches") return branchesPanel;
     return inviteManage?inviteForm:branchesPanel;
@@ -1868,10 +1935,13 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msgSeq++;msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!confirm(t("confirmDeleteBranch")))return;var bid=btn.getAttribute("data-delete-branch");branchRows=branchRows.filter(function(x){return x.id!==bid;});editingBranch=null;render();WGSupa.deleteBranch(bid).then(function(){msgSeq++;msg=t("branchDeleted");msgErr=false;render();}).catch(function(e){msgSeq++;msg=e.message;msgErr=true;return loadOrgData().then(render);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-cancel-invite");});if(!inv||(inv.invited_by!==(WGSupa.user()||{}).id&&String(inv.invited_by_email||"").toLowerCase()!==String((WGSupa.user()||{}).email||"").toLowerCase()))return;var iid=btn.getAttribute("data-cancel-invite");inviteRows=inviteRows.filter(function(x){return x.id!==iid;});render();WGSupa.cancelInvitation(iid).then(function(){msgSeq++;msg=t("inviteCancelled");msgErr=false;render();}).catch(function(e){msgSeq++;msg=e.message;msgErr=true;return loadOrgData().then(render);});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-draft]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-edit-draft");});loadDraftIntoForm(inv);};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-draft]"),function(btn){btn.onclick=function(){cancelDraftById(btn.getAttribute("data-cancel-draft"));};});
+    if((b=document.getElementById("inviteDraftCancel")))b.onclick=function(){var d=ensureInviteDraft(selectedOrg());if(d.draftId)cancelDraftById(d.draftId);};
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-remove-member"));if(!m||!isMyInviteeMember(m))return;var name=memberName(m)||memberEmail(m);var pending=m.status==="pending"||!m.user_id;var text=pending?t("confirmRemoveMember").replace("{name}",name).replace("{org}",m.org_names||m.last_org_name||""):t("confirmDeleteUser").replace("{name}",name);if(!pending&&m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;memberRows=memberRows.filter(function(x){return x!==m&&x.id!==m.id;});orgMemberRows=orgMemberRows.filter(function(x){return x!==m&&x.membership_id!==m.membership_id;});editingMemberId=null;render();(m.fromOrgMembers?WGSupa.deleteDescendantUser(m.membership_id):WGSupa.deleteMyInviteeLink(m.id)).then(function(){msgSeq++;msg=t("userDeleted").replace("{name}",name);msgErr=false;render();}).catch(function(e){msgSeq++;msg=/delete_my_invitee_link|delete_descendant_user|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;return loadOrgData().then(render);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=findMemberRow(btn.getAttribute("data-anchor-member"));if(!anchor||!isMyInviteeMember(anchor))return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;(anchor.fromOrgMembers?WGSupa.removeDescendantOrg(anchor.membership_id,btn.getAttribute("data-remove-org-member")):WGSupa.removeInviteeLinkOrg(anchor.id,btn.getAttribute("data-remove-org-member"))).then(function(){msgSeq++;msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData();}).then(function(){var m2=findMemberRow(anchor.id);if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msgSeq++;msg=/remove_invitee_link_org|remove_descendant_org|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-block-member"));if(!m||!isMyInviteeMember(m)||!m.user_id)return;var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name)))return;m.blocked=blocked;m.status=blocked?"blocked":"active";m.active=!blocked;render();(m.fromOrgMembers?WGSupa.setDescendantBlocked(m.membership_id,blocked):WGSupa.setInviteeLinkBlocked(m.id,blocked)).then(function(){msgSeq++;msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",m.org_names||"");msgErr=false;render();}).catch(function(e){msgSeq++;msg=/set_invitee_link_blocked|set_descendant_blocked|function|schema cache|not found/i.test(e.message||"")?t("inviteeSetupAll"):e.message;msgErr=true;return loadOrgData().then(render);});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-invite-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-invite-member"));var o=selectedOrg();if(!m||!isMyInviteeMember(m)||!o||!canInvite())return;/* ورژن 2.30: send-invitation beside invitee auto-fills form, scrolls to it, waits for ارسال; never auto-sends. */var d=ensureInviteDraft(o);d.name=memberName(m)||"";d.email=memberEmail(m)||"";d.role=m.role||"employee";d.branches=(m.membership_org_id===o.id?memberBranchIds(m):null);d.inviteId="";d.emailMember=knownExistingEmail(d.email);d.emailTick=false;d.emailTickFor="";d.permInviteChecked=memberPermOverride(m);orgTab="invites";savePref("org-tab",orgTab);render();var sec=document.getElementById("inviteFormSection");if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-invite-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-invite-member"));var o=selectedOrg();if(!m||!isMyInviteeMember(m)||!o||!canInvite())return;/* ورژن 2.30: send-invitation beside invitee auto-fills form, scrolls to it, waits for ارسال; never auto-sends. */var d=ensureInviteDraft(o);d.name=memberName(m)||"";d.email=memberEmail(m)||"";d.role=m.role||"employee";d.branches=(m.membership_org_id===o.id?memberBranchIds(m):null);d.inviteId="";d.draftId="";d.orgChoiceId=o.id;d.emailMember=knownExistingEmail(d.email);d.emailTick=false;d.emailTickFor="";d.permInviteChecked=memberPermOverride(m);orgTab="invites";savePref("org-tab",orgTab);render();var sec=document.getElementById("inviteFormSection");if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});};});
     /* ورژن 2.45: member/invitee search+filters+show more. */
     Array.prototype.forEach.call(document.querySelectorAll("[data-member-filter]"),function(el){
       var parts=el.getAttribute("data-member-filter").split(":");
@@ -1919,6 +1989,12 @@
         d.lang=item.getAttribute("data-choice-value");
         if(d.texts[d.lang]==null) d.texts[d.lang]=savedTemplates(o)[d.lang]||WGInvite.defaultTemplate(d.lang);
         render(); return;
+      }
+      if(id==="inviteOrg"){
+        syncInviteDraftFromDom();
+        var oo=selectedOrg(), dd=ensureInviteDraft(oo);
+        dd.orgChoiceId=item.getAttribute("data-choice-value");
+        updateInvitePreview(); return;
       }
       if(id==="branchKind"){ var w=document.getElementById("branchCustomWrap"); if(w) w.hidden=item.getAttribute("data-choice-value")!=="custom"; }
       if(id==="inviteRole"){
@@ -1974,7 +2050,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-org]"),function(btn){btn.onclick=function(){saveOrgEdit(btn.getAttribute("data-save-org"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-org]"),function(btn){btn.onclick=function(){toggleBlockOrg(btn.getAttribute("data-block-org"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-org]"),function(btn){btn.onclick=function(){deleteOrg(btn.getAttribute("data-delete-org"));};});
-    /* ورژن 2.63: capture this input itself. The shared b variable is
+    /* ورژن 2.64: capture this input itself. The shared b variable is
        reassigned by later bindings, so b.value was another field's
        value and the typed query was lost (both orgs stayed shown). */
     var orgListInput=document.getElementById("orgListSearch");
@@ -2333,49 +2409,80 @@
   function inviteTextFor(o,inv,existing){
     syncInviteDraftFromDom();
     var d=ensureInviteDraft(o);
-    var old={name:d.name,email:d.email,role:d.role,branches:d.branches,inviteId:d.inviteId};
+    var old={name:d.name,email:d.email,role:d.role,branches:d.branches,inviteId:d.inviteId,lang:d.lang,orgChoiceId:d.orgChoiceId};
     d.email=inv.email; d.role=inv.role; d.branches=memberBranchIds(inv); d.inviteId=inv.id||"";
-    if(String(old.email).toLowerCase()!==String(inv.email).toLowerCase()) d.name="";
-    var text=invitePreviewText(o,existing);
-    d.name=old.name; d.email=old.email; d.role=old.role; d.branches=old.branches; d.inviteId=old.inviteId;
+    d.orgChoiceId=inv.org_id||o.id;
+    if(inv.invitee_name) d.name=inv.invitee_name;
+    else if(String(old.email).toLowerCase()!==String(inv.email).toLowerCase()) d.name="";
+    if(inv.language&&WGInvite.LANGUAGES.indexOf(inv.language)>=0){
+      d.lang=inv.language;
+      if(d.texts[d.lang]==null) d.texts[d.lang]=savedTemplates(orgById(d.orgChoiceId)||o)[d.lang]||WGInvite.defaultTemplate(d.lang);
+    }
+    var text=invitePreviewText(orgById(d.orgChoiceId)||o,existing);
+    d.name=old.name; d.email=old.email; d.role=old.role; d.branches=old.branches; d.inviteId=old.inviteId; d.lang=old.lang; d.orgChoiceId=old.orgChoiceId;
     return text;
   }
   function sendInvite(){
     var o=selectedOrg(); if(!o||!canInvite())return;
     syncInviteDraftFromDom();
+    var d=ensureInviteDraft(o);
     var email=document.getElementById("inviteEmail").value.trim();
     if(!email){msgSeq++;msg=t("needEmail");msgErr=true;render();return;}
     var role=document.getElementById("inviteRole").value;
     if(role==="manager"&&!(spaces&&spaces.owner)){msgSeq++;msg=t("ownerOnlyOrg");msgErr=true;render();return;}
+    var targetOrg=(d.draftId&&d.orgChoiceId&&orgById(d.orgChoiceId))||o;
     var branches=isProgramManager()?null:readBranchChecklist("inviteBranch");
     if(branches&&!branches.length&&branchScopeRows().length){msgSeq++;msg=t("branchPickOne");msgErr=true;render();return;}
     if(branches&&!branches.length) branches=null;
-    WGSupa.invite(o.id,email,role,branches,permInviteValue(document.getElementById("invitePermInvite")?document.getElementById("invitePermInvite").checked:roleCanInvite(o,role),o,role))
-      .then(function(rows){
+    var perm=permInviteValue(document.getElementById("invitePermInvite")?document.getElementById("invitePermInvite").checked:roleCanInvite(targetOrg,role),targetOrg,role);
+    var wasDraft=!!d.draftId;
+    var save;
+    if(wasDraft){
+      var row={org_id:targetOrg.id,email:email,role:role,status:"pending",
+        invitee_name:String(d.name||"").trim(),language:d.lang,
+        branch_id:branches?branches[0]:null,branch_ids:branches,
+        expires_at:new Date(Date.now()+7*24*60*60*1000).toISOString()};
+      if(perm==="true"||perm==="false") row.perms={can_invite:perm==="true"};
+      else row.perms=null;
+      save=WGSupa.updateInvitation(d.draftId,row);
+    } else {
+      save=WGSupa.invite(o.id,email,role,branches,perm,
+        {status:"pending",name:d.name,language:d.lang});
+    }
+    save.then(function(rows){
         if(rows&&rows.message)throw new Error(rows.message);
         var row=Array.isArray(rows)?rows[0]:rows;
         if(!row||!row.id)throw new Error(t("inviteSaved"));
-        /* ورژن 2.17: invitation email restored for the program manager
-           and organization managers alike (sender is the dedicated
-           Payroll Gmail). sendInvite already requires canManageOrg:
-           platform owner or manager; assistant_manager cannot. */
         var tickEl=document.getElementById("inviteEmailTick");
-        var wantEmail=!tickEl||tickEl.checked;
+        var wantEmail=wasDraft||!tickEl||tickEl.checked;
         if(!wantEmail){msgSeq++;msg=t("inviteSaved");msgErr=false;return null;}
         return WGSupa.inviteLinkInfo(row.id).then(function(rows2){
             var r2=Array.isArray(rows2)?rows2[0]:rows2;
             return !!(r2&&r2.has_account);
           }).catch(function(){return knownExistingEmail(email);})
           .then(function(existing){
-            return WGSupa.sendInvitationEmail(row.id,inviteSubject(o),
-              inviteTextFor(o,{id:row.id,email:email,role:role,branch_ids:branches},existing));
+            return WGSupa.sendInvitationEmail(row.id,inviteSubject(targetOrg),
+              inviteTextFor(targetOrg,{id:row.id,org_id:targetOrg.id,email:email,role:role,branch_ids:branches,invitee_name:d.name,language:d.lang},existing));
           })
           .then(function(){msgSeq++;msg=t("inviteEmailSent").replace("{email}",email);msgErr=false;},
                 function(e){msgSeq++;msg=t("inviteEmailFailed")+" ("+friendly(e)+")";msgErr=true;});
       })
-      .then(function(){return loadOrgData();})
+      .then(function(){
+        if(wasDraft){
+          d.draftId=""; d.inviteId="";
+          if(targetOrg.id!==selectedOrgId){
+            selectedOrgId=targetOrg.id; selectedSpace=targetOrg.id;
+            savePref("selected-org",targetOrg.id); savePref("selected-space",targetOrg.id);
+            return loadSpaces();
+          }
+        }
+        return loadOrgData();
+      })
       .then(function(){render();})
-      .catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});
+      .catch(function(e){
+        msgSeq++;msg=/draft|invitee_name|language|status|check constraint|column|schema cache/i.test(e.message||"")?t("draftSetup"):friendly(e);
+        msgErr=true;render();
+      });
   }
   function toggleBlockOrg(id){
     var o=orgById(id); if(!o||!(spaces&&spaces.owner))return;
@@ -2515,6 +2622,8 @@
     var currency = document.getElementById("newOrgCurrency").value;
     var tz = document.getElementById("newOrgTz").value;
     var mgr = document.getElementById("newOrgMgr").value.trim();
+    var mgrName = (document.getElementById("newOrgMgrName")||{}).value || "";
+    mgrName = mgrName.trim();
     if (!name) return;
     var u = WGSupa.user();
     /* ورژن 2.61: a manager email equal to his own was silently
@@ -2532,44 +2641,44 @@
         selectedOrgId = org.id; selectedSpace = org.id; createOrgOpen = false; orgPickerOpen = false;
         savePref("selected-org", org.id); savePref("selected-space", org.id);
         /* Owner joins as manager so the organization is visible under RLS,
-           then currency/timezone are set, then the manager invite is sent. */
+           then currency/timezone are set, then a manager invitation
+           DRAFT is created. Nothing is emailed until Davoud edits
+           the prefilled fields and taps Send (ورژن 2.64). */
         return WGSupa.addMembership(org.id, u.id, "manager", "all").then(function () {
           return WGSupa.request("PATCH", "/rest/v1/organizations?id=eq." + org.id,
             { currency: currency, timezone: tz }, { "Prefer": "return=minimal" });
         }).then(function () {
           if (!mgr) return null;
-          return WGSupa.invite(org.id, mgr, "manager", null).then(function (rows2) {
+          var orgRow = Object.assign({}, org, { currency: currency, timezone: tz });
+          var draftLang = defaultInviteLang(orgRow);
+          return WGSupa.invite(org.id, mgr, "manager", null, null,
+            { status: "draft", name: mgrName, language: draftLang })
+          .then(function (rows2) {
             var row = Array.isArray(rows2) ? rows2[0] : rows2;
             if (!row || !row.id)
-              throw new Error((rows2 && (rows2.message || rows2.msg)) || t("inviteSaved"));
+              throw new Error((rows2 && (rows2.message || rows2.msg)) || t("draftSaved"));
             managerInvite = row;
-            /* Same as a normal invitation: email it automatically.
-               A mail failure keeps the pending invitation visible. */
-            var orgRow = Object.assign({}, org, { currency: currency, timezone: tz });
-            return WGSupa.inviteLinkInfo(row.id).then(function (rows3) {
-              var r3 = Array.isArray(rows3) ? rows3[0] : rows3;
-              return !!(r3 && r3.has_account);
-            }).catch(function () { return false; })
-            .then(function (existing) {
-              return WGSupa.sendInvitationEmail(row.id, inviteSubject(orgRow),
-                inviteTextFor(orgRow, { id: row.id, email: mgr, role: "manager" }, existing));
-            }).then(function () { return true; }, function () { return false; });
+            return true;
           });
         });
       })
       .then(function () {
         if (managerInvite) {
-          /* Land on دعوت‌ها of the new organization, pending list
-             showing the manager invitation just created. */
           orgTab = "invites"; savePref("org-tab", "invites");
           msgSeq++;msg= t("managerInviteSaved").replace("{email}", mgr); msgErr = false;
         } else { msgSeq++;msg= t("created"); msgErr = false; }
         return loadSpaces();
       })
+      .then(function () {
+        if (!managerInvite) return;
+        var inv = inviteRows.find(function(x){return x.id===managerInvite.id;}) || managerInvite;
+        loadDraftIntoForm(inv);
+        renderTopMessage();
+      })
       .catch(function (e) {
         /* Organization may already exist when the invite step fails:
            reload so it and any pending invitation are visible. */
-        msgSeq++;msg= friendly(e); msgErr = true;
+        msgSeq++;msg= /draft|invitee_name|language|status|check constraint|column|schema cache/i.test(e.message||"") ? t("draftSetup") : friendly(e); msgErr = true;
         if (createdOrg) return loadSpaces().then(render);
         render();
       });

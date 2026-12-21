@@ -401,6 +401,10 @@ var WGSupa = (function () {
       });
     },
     cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, { status: "cancelled" }); },
+    /* ورژن 2.64: edit/send an invitation draft. */
+    updateInvitation: function (id, row) {
+      return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, row);
+    },
     myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
     acceptInvitation: function (id) { return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id }); },
     /* ورژن 2.17: invitation email for the platform owner and the
@@ -632,7 +636,7 @@ var WGSupa = (function () {
       var me = api.user() && api.user().id;
       if (!me) return Promise.resolve([]);
       var inv = req("GET", "/rest/v1/invitations?invited_by=eq." + me +
-        "&status=in.(pending,accepted)&select=*,organizations(name)&order=expires_at.desc")
+        "&status=eq.accepted&select=*,organizations(name)&order=expires_at.desc")
         .catch(function () { return []; });
       var mem = req("GET", "/rest/v1/memberships?invited_by=eq." + me +
         "&select=*,organizations(name),profiles(display_name,first_name,last_name,blocked,user_emails(email,is_primary)),membership_branches(branch_id)")
@@ -713,10 +717,14 @@ var WGSupa = (function () {
     /* ورژن 2.45: per-person invite-permission exception travels on
        the invitation (perms.can_invite) and lands on the membership
        at accept; "" = organization settings default for the role. */
-    invite: function (orgId, email, role, branchIds, permInvite) {
+    invite: function (orgId, email, role, branchIds, permInvite, opts) {
       var ids = branchIds && branchIds.length ? branchIds : null;
+      var o = opts || {};
       var row = { org_id: orgId, email: email, role: role || "employee",
         branch_id: ids ? ids[0] : null, branch_ids: ids,
+        status: o.status || "pending",
+        invitee_name: String(o.name || "").trim(),
+        language: String(o.language || "").trim(),
         invited_by: api.user() && api.user().id,
         invited_by_email: String((api.user() || {}).email || "").toLowerCase() };
       if (permInvite === "true" || permInvite === "false")
@@ -724,9 +732,13 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/invitations", row,
         true, { "Prefer": "return=representation" })
         .catch(function (e) {
+          /* A draft must never silently become a sent/pending
+             invitation before invitation-drafts.sql has run. */
+          if (row.status === "draft") throw e;
           /* Before branch-scope.sql only the first بخش is kept. */
-          if (/branch_ids|perms|invited_by_email|column|schema cache/i.test(e.message || "")) {
+          if (/branch_ids|perms|invited_by_email|invitee_name|language|column|schema cache/i.test(e.message || "")) {
             delete row.branch_ids; delete row.perms; delete row.invited_by_email;
+            delete row.invitee_name; delete row.language;
             return req("POST", "/rest/v1/invitations", row,
               true, { "Prefer": "return=representation" });
           }
