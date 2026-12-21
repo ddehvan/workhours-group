@@ -119,17 +119,35 @@ Deno.serve(async (req: Request) => {
     );
     const m = Array.isArray(memberships) ? memberships[0] : null;
     // ورژن 2.40: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند
-    // (organizations.payroll_rules.inviteRoles; default مدیر فروش on).
+    // (per-user settings; default مدیر فروش on).
     let roleMayInvite = !!m && m.role === "manager";
     // ورژن 2.43: per-person exception beats the role default.
     if (m && !roleMayInvite &&
         typeof m.perms?.can_invite === "boolean") {
       roleMayInvite = m.perms.can_invite;
     } else if (m && !roleMayInvite) {
-      const orgs = await rest(
-        `/organizations?id=eq.${invite.org_id}&select=payroll_rules`,
+      // ورژن 2.51: settings are per user. The مدیر مجموعه's own
+      // user_settings copy is the policy for his members; legacy
+      // organizations.payroll_rules is only the pre-SQL fallback.
+      const managers = await rest(
+        `/memberships?org_id=eq.${invite.org_id}&role=eq.manager` +
+          `&active=eq.true&select=user_id`,
       );
-      const saved = orgs?.[0]?.payroll_rules?.inviteRoles || {};
+      let saved: Record<string, unknown> = {};
+      const managerId = managers?.[0]?.user_id;
+      if (managerId) {
+        const rows = await rest(
+          `/user_settings?org_id=eq.${invite.org_id}` +
+            `&user_id=eq.${managerId}&select=settings`,
+        ).catch(() => null);
+        saved = rows?.[0]?.settings?.inviteRoles || {};
+      }
+      if (!Object.keys(saved).length) {
+        const orgs = await rest(
+          `/organizations?id=eq.${invite.org_id}&select=payroll_rules`,
+        );
+        saved = orgs?.[0]?.payroll_rules?.inviteRoles || {};
+      }
       roleMayInvite = (m.role in saved)
         ? !!saved[m.role]
         : m.role === "sales_manager";

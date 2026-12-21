@@ -339,6 +339,24 @@ var WGSupa = (function () {
     deleteOrganization: function (id) {
       return req("POST", "/rest/v1/rpc/delete_organization", { p_org: id });
     },
+    /* ورژن 2.51: تنظیمات هر کاربر جدا ذخیره می‌شود — one
+       user_settings row per user+organization, RLS own-row only,
+       so user 2 changing his settings never changes user 1's. */
+    myUserSettings: function () {
+      var u = api.user(); if (!u) return Promise.resolve([]);
+      return req("GET", "/rest/v1/user_settings?user_id=eq." + u.id +
+        "&select=org_id,settings");
+    },
+    saveUserSettings: function (orgId, settings) {
+      var u = api.user(); if (!u) return Promise.reject(new Error("Sign in first"));
+      return req("POST", "/rest/v1/user_settings?on_conflict=user_id,org_id",
+        { user_id: u.id, org_id: orgId, settings: settings || {} },
+        true, { "Prefer": "resolution=merge-duplicates,return=representation" });
+    },
+    effectiveInviteRoles: function (orgId) {
+      return req("POST", "/rest/v1/rpc/effective_invite_roles",
+        { p_org: orgId });
+    },
     updateOrganization: function (id, row) {
       return req("PATCH", "/rest/v1/organizations?id=eq." + id, row,
         true, { "Prefer": "return=representation" });

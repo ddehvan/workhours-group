@@ -333,7 +333,12 @@
     tl:{branchPickOne:"Lagyan ng tsek ang kahit isang departamento.",branchScopeSetup:"Ang pag-save ng ilang departamento ay nangangailangan ng isang beses na database update sa supabase/branch-scope.sql. Patakbuhin ang file na iyon nang isang beses sa Supabase SQL Editor, tapos i-save ulit."},
     uk:{branchPickOne:"Позначте хоча б один відділ.",branchScopeSetup:"Збереження кількох відділів потребує разового оновлення бази даних із supabase/branch-scope.sql. Виконайте цей файл один раз у Supabase SQL Editor і збережіть знову."}
   };
-  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  var SETTINGS_STR={
+    en:{settingsSetup:"Saving your personal settings needs the one-time database update in supabase/per-user-settings.sql. Run that file once in Supabase SQL Editor, then save again."},
+    fa:{settingsSetup:"ذخیره تنظیمات شخصی شما به به‌روزرسانی یک‌باره دیتابیس در supabase/per-user-settings.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید."},
+    tr:{settingsSetup:"Kişisel ayarlarınızı kaydetmek için supabase/per-user-settings.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin."}
+  };
+  function t(k) { return (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -388,6 +393,17 @@
         localStorage.removeItem(k); }); } catch(e) {}
     selectedOrgId=""; selectedSpace=""; orgTab="invites";
     pinnedOrgIds=[]; recentOrgIds=[];
+    /* ورژن 2.51: همه تنظیمات مختص کاربر است و جدا ذخیره می‌شود
+       (Davoud Dec 20: «کاربر ۲ تنظیمات را دستکاری میکند تنظیمات
+       کاربر ۱ به هم میخورد»). Nothing of the previous signed-in
+       user may leak into the next account on the same device:
+       invite draft/template, filters, backup form, editing rows. */
+    inviteDraft={orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},inviteId:"",emailMember:false,emailTick:false,emailTickFor:"",permInviteChecked:null};
+    memberFilters={invitees:{q:"",role:"",branch:"",inviter:"",shown:50},orgMembers:{q:"",role:"",branch:"",inviter:"",shown:50}};
+    backupState={dest:"",branch:"",branches:{},parsed:null,fileName:"",busy:false,status:"",statusErr:false,emailTick:false,email:""};
+    orgSearch=""; orgPickerOpen=false; createOrgOpen=false;
+    editingBranch=null; editingMemberId=null; inviteeOrgRows={};
+    inviteEmailState={}; branchRows=[]; inviteRows=[]; orgMemberRows=[];
     if(uid){
       try { selectedOrgId=localStorage.getItem(prefKey("selected-org"))||"";
         selectedSpace=localStorage.getItem(prefKey("selected-space"))||"";
@@ -554,11 +570,35 @@
      و غیره»): مدیر برنامه (owner) > مدیر مجموعه > معاون >
      مدیر فروش > مدیر فروشگاه > سرپرست > حسابدار > کارمند. */
   var ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,employee:6};
-  function inviteRolesOf(o){
-    var saved=(o&&o.payroll_rules&&o.payroll_rules.inviteRoles)||{};
-    var out={};
+  /* ورژن 2.51: تنظیمات هر کاربر جدا ذخیره می‌شود
+     (public.user_settings, one row per user+organization, RLS:
+     only the owner of the row can read/write it). User 2 changing
+     his settings can no longer change user 1's. The مدیر مجموعه's
+     own copy is the policy for his members (server
+     can_invite_role reads the manager's row); the مدیر برنامه's
+     copy is his personal default. Legacy organizations.
+     payroll_rules is only the pre-SQL fallback/seed. */
+  function rolesFrom(saved){
+    saved=saved||{}; var out={};
     INVITE_ROLE_KEYS.forEach(function(r){ out[r]=(r in saved)?!!saved[r]:(r==="sales_manager"); });
     return out;
+  }
+  function mySettingsOf(o){ return (o&&o.mySettings)||{}; }
+  function ownInviteRolesOf(o){
+    var mine=mySettingsOf(o).inviteRoles;
+    if(mine) return rolesFrom(mine);
+    return rolesFrom(o&&o.payroll_rules&&o.payroll_rules.inviteRoles);
+  }
+  function inviteRolesOf(o){
+    if(o&&o.effectiveInviteRoles) return rolesFrom(o.effectiveInviteRoles);
+    if(spaces&&spaces.owner) return ownInviteRolesOf(o);
+    if(o&&o.myRole==="manager") return ownInviteRolesOf(o);
+    return rolesFrom(o&&o.payroll_rules&&o.payroll_rules.inviteRoles);
+  }
+  function defaultRoleCanInvite(o,role){
+    if(role==="manager") return true;
+    var manage=!!(spaces&&o&&(spaces.owner||o.myRole==="manager"));
+    return !!(manage?ownInviteRolesOf(o):inviteRolesOf(o))[role];
   }
   function roleCanInvite(o,role){
     if(role==="manager") return true;
@@ -586,7 +626,7 @@
       '<p class="small">'+t("permNote")+'</p>';
   }
   function permInviteValue(checked,o,role){
-    return checked===roleCanInvite(o,role)?"":String(!!checked);
+    return checked===defaultRoleCanInvite(o,role)?"":String(!!checked);
   }
   function memberPermOverride(m){
     if(m&&typeof m.can_invite_override==="boolean") return m.can_invite_override;
@@ -599,11 +639,11 @@
   }
   function memberPermChecked(m){
     var ov=memberPermOverride(m);
-    return ov!==null?ov:roleCanInvite(memberOrg(m),m&&m.role);
+    return ov!==null?ov:defaultRoleCanInvite(memberOrg(m),m&&m.role);
   }
   function invitePermChecked(o,d){
     return d.permInviteChecked===null||d.permInviteChecked===undefined
-      ?roleCanInvite(o,d.role):!!d.permInviteChecked;
+      ?defaultRoleCanInvite(o,d.role):!!d.permInviteChecked;
   }
   /* ورژن 2.41: each inviter views own invitees + descendants
      recursively, with inviter shown; peers do not see each
@@ -699,9 +739,9 @@
     return branchChecklistHtml("inviteBranch", inviteDraft.branches);
   }
 
-  function savedTemplates(o){ return (o && o.payroll_rules && o.payroll_rules.inviteTemplates) || {}; }
+  function savedTemplates(o){ return mySettingsOf(o).inviteTemplates || (o && o.payroll_rules && o.payroll_rules.inviteTemplates) || {}; }
   function defaultInviteLang(o){
-    var saved=o && o.payroll_rules && o.payroll_rules.inviteTemplateLang;
+    var saved=mySettingsOf(o).inviteTemplateLang || (o && o.payroll_rules && o.payroll_rules.inviteTemplateLang);
     if(saved && WGInvite.LANGUAGES.indexOf(saved)>=0) return saved;
     if(o && /berre/i.test(o.name||"")) return "tr";
     return WGInvite.LANGUAGES.indexOf(lang())>=0 ? lang() : "en";
@@ -847,7 +887,7 @@
       '<button class="bigBtn teal" id="editOrgSave" type="button">'+t("saveOrg")+'</button>'+(spaces&&spaces.owner?'<p class="small">'+t("ownerOnlyOrg")+'</p><button class="bigBtn '+(o.blocked?'teal':'danger')+'" id="blockOrgToggle" type="button">'+t(o.blocked?"unblockOrg":"blockOrg")+'</button><button class="bigBtn danger" id="deleteOrgBtn" type="button">'+t("deleteOrg")+'</button>':'')+'</section>';
   }
   function inviteRolesHtml(o){
-    var roles=inviteRolesOf(o);
+    var roles=ownInviteRolesOf(o);
     return '<section class="card" id="inviteRolesSettings"><h2>'+t("inviteRolesTitle")+' · '+esc(o.name)+'</h2>'+
       '<p class="small">'+t("inviteRolesNote")+'</p>'+
       INVITE_ROLE_KEYS.map(function(r){
@@ -873,7 +913,7 @@
       '<label class="f">'+t("preview")+'</label><div id="invitePreview" class="previewBox" dir="auto">'+esc(invitePreviewText(o))+'</div>'+
       '<button class="bigBtn teal" id="inviteCopy" type="button">'+t("copyMsg")+'</button>'+
       '<button class="bigBtn light" id="inviteShare" type="button">'+t("shareMsg")+'</button>'+
-      ((spaces&&spaces.owner)?'<button class="bigBtn light" id="inviteTemplateSave" type="button">'+t("saveTemplate")+'</button>'+
+      (canManageOrg()?'<button class="bigBtn light" id="inviteTemplateSave" type="button">'+t("saveTemplate")+'</button>'+
       '<button class="bigBtn light" id="inviteTemplateReset" type="button">'+t("resetTemplate")+'</button>':'');
   }
   function myInvitesHtml(){
@@ -1311,8 +1351,8 @@
       (function(){var st=inviteEmailTickState(d);return '<label class="checkRow"><input type="checkbox" id="inviteEmailTick"'+(st.checked?" checked":"")+(st.disabled?" disabled":"")+'><span>'+t("inviteEmailTick")+'</span></label><p class="small" id="inviteEmailTickNote">'+t(st.member?"inviteEmailTickMember":"inviteEmailTickNew")+'</p>';})()+
       '<label class="f">'+t("preview")+'</label><div id="inviteSendPreview" class="previewBox" dir="auto">'+esc(invitePreviewText(o))+'</div>'+
       '<button class="bigBtn teal" id="inviteSend" type="button">'+t("sendInvite")+'</button>'+
-      '<p class="small">'+t("templateInSettings")+'</p>'+
-      '<button class="bigBtn light" id="openTemplateSettings" type="button">'+t("editTemplateSettings")+'</button>'+
+      (manage?'<p class="small">'+t("templateInSettings")+'</p>'+
+      '<button class="bigBtn light" id="openTemplateSettings" type="button">'+t("editTemplateSettings")+'</button>':'')+
       '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2>'+invList+'</section>':'';
     var branchesPanel=showBranches?'<section class="card"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>':"";
     if(!manage) return orgTab==="branches"||!inviteManage?branchesPanel:inviteForm;
@@ -1599,7 +1639,7 @@
       }
       if(id==="memberEditRole"){
         var mc=document.getElementById("memberEditPermInvite"), mr=item.getAttribute("data-choice-value");
-        if(mc&&mc.getAttribute("data-perm-exception")==null){ mc.checked=roleCanInvite(selectedOrg(),mr); }
+        if(mc&&mc.getAttribute("data-perm-exception")==null){ mc.checked=defaultRoleCanInvite(selectedOrg(),mr); }
         if(mc) mc.disabled=mr==="manager";
       }
       if(id==="supaGender") updatePwState();
@@ -1613,7 +1653,7 @@
       });
     });
     if((b=document.getElementById("inviteEmailTick")))b.onchange=function(){syncInviteDraftFromDom();};
-    if((b=document.getElementById("invitePermInvite")))b.onchange=function(){var o=selectedOrg(),d=ensureInviteDraft(o);syncInviteDraftFromDom();d.permInviteChecked=b.checked===roleCanInvite(o,d.role)?null:b.checked;};
+    if((b=document.getElementById("invitePermInvite")))b.onchange=function(){var o=selectedOrg(),d=ensureInviteDraft(o);syncInviteDraftFromDom();d.permInviteChecked=b.checked===defaultRoleCanInvite(o,d.role)?null:b.checked;};
     Array.prototype.forEach.call(document.querySelectorAll("[data-branch-all],[data-branch-check]"),function(el){el.onchange=function(){
       var prefix=el.getAttribute("data-branch-all")||el.getAttribute("data-branch-check");
       var allEl=document.getElementById(prefix+"All");
@@ -1622,8 +1662,8 @@
       if(el!==allEl&&el.checked&&allEl) allEl.checked=false;
       if(prefix==="inviteBranch") updateInvitePreview();
     };});
-    if((b=document.getElementById("memberEditPermInvite")))b.onchange=function(){var r=(document.getElementById("memberEditRole")||{}).value;if(b.checked===roleCanInvite(selectedOrg(),r))b.removeAttribute("data-perm-exception");else b.setAttribute("data-perm-exception",String(b.checked));};
-    if((b=document.getElementById("memberEditPermInvite"))){var r0=(document.getElementById("memberEditRole")||{}).value;if(b.checked!==roleCanInvite(selectedOrg(),r0))b.setAttribute("data-perm-exception",String(b.checked));}
+    if((b=document.getElementById("memberEditPermInvite")))b.onchange=function(){var r=(document.getElementById("memberEditRole")||{}).value;if(b.checked===defaultRoleCanInvite(selectedOrg(),r))b.removeAttribute("data-perm-exception");else b.setAttribute("data-perm-exception",String(b.checked));};
+    if((b=document.getElementById("memberEditPermInvite"))){var r0=(document.getElementById("memberEditRole")||{}).value;if(b.checked!==defaultRoleCanInvite(selectedOrg(),r0))b.setAttribute("data-perm-exception",String(b.checked));}
     if(document.getElementById("inviteEmailTick")) checkInviteEmailMember();
     Array.prototype.forEach.call(document.querySelectorAll("[data-insert-var]"),function(btn){btn.onclick=function(){
       var ta=document.getElementById("inviteTemplate"); if(!ta)return;
@@ -1861,20 +1901,29 @@
       });
     } else copyInviteMessage();
   }
+  function saveMySettings(o,patch){
+    var next=Object.assign({},mySettingsOf(o),patch);
+    return WGSupa.saveUserSettings(o.id,next).then(function(){
+      o.mySettings=next;
+      if(o.myRole==="manager") o.effectiveInviteRoles=next.inviteRoles||o.effectiveInviteRoles;
+      return next;
+    });
+  }
+  function settingsSaveError(e){
+    return /user_settings|schema cache|404|relation/i.test(e.message||"")
+      ? t("settingsSetup") : friendly(e);
+  }
   function saveInviteTemplate(reset){
-    var o=selectedOrg(); if(!o||!(spaces&&spaces.owner))return;
+    var o=selectedOrg(); if(!o||!canManageOrg())return;
     syncInviteDraftFromDom();
     var d=ensureInviteDraft(o);
     if(reset) d.texts[d.lang]=WGInvite.defaultTemplate(d.lang);
-    var rules=Object.assign({},o.payroll_rules||{});
-    var templates=Object.assign({},rules.inviteTemplates||{});
+    var templates=Object.assign({},savedTemplates(o));
     if(reset) delete templates[d.lang]; else templates[d.lang]=d.texts[d.lang];
-    rules.inviteTemplates=templates; rules.inviteTemplateLang=d.lang;
-    WGSupa.updateOrganization(o.id,{payroll_rules:rules}).then(function(rows){
-      var row=Array.isArray(rows)?rows[0]:rows;
-      if(row) Object.assign(o,row); else o.payroll_rules=rules;
+    saveMySettings(o,{inviteTemplates:templates,inviteTemplateLang:d.lang})
+    .then(function(){
       msg=t(reset?"templateReset":"templateSaved");msgErr=false;render();
-    }).catch(function(e){msg=friendly(e);msgErr=true;render();});
+    }).catch(function(e){msg=settingsSaveError(e);msgErr=true;render();});
   }
   function saveInviteRoles(){
     var o=selectedOrg(); if(!o||!canManageOrg())return;
@@ -1882,13 +1931,9 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-invite-role]"),function(el){
       roles[el.getAttribute("data-invite-role")]=!!el.checked;
     });
-    var rules=Object.assign({},o.payroll_rules||{});
-    rules.inviteRoles=roles;
-    WGSupa.updateOrganization(o.id,{payroll_rules:rules}).then(function(rows){
-      var row=Array.isArray(rows)?rows[0]:rows;
-      if(row) Object.assign(o,row); else o.payroll_rules=rules;
+    saveMySettings(o,{inviteRoles:roles}).then(function(){
       msg=t("inviteRolesSaved");msgErr=false;render();
-    }).catch(function(e){msg=friendly(e);msgErr=true;render();});
+    }).catch(function(e){msg=settingsSaveError(e);msgErr=true;render();});
   }
   function saveOrgEdit(){
     var o=selectedOrg(); if(!o||!(spaces&&spaces.owner))return;
@@ -2049,7 +2094,21 @@
         mine.forEach(function(o){byId[o.id]=o;});
         (r[2]||[]).forEach(function(o){ if(byId[o.id])Object.assign(byId[o.id],o); else {o.myRole="";mine.push(o);byId[o.id]=o;} });
         spaces = { owner: !!(r[0] && r[0].platform_owner), profile: r[0] || null, orgs: mine };
-        if (!spaces.orgs.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = spaces.orgs.length ? spaces.orgs[0].id : "";
+        return Promise.all([
+          WGSupa.myUserSettings().catch(function(){return [];}),
+          Promise.all(mine.map(function(o){
+            return WGSupa.effectiveInviteRoles(o.id)
+              .then(function(roles){ o.effectiveInviteRoles=roles||null; })
+              .catch(function(){ o.effectiveInviteRoles=null; });
+          }))
+        ]).then(function(sr){
+          var byOrg={};
+          (sr[0]||[]).forEach(function(row){ byOrg[row.org_id]=row.settings||{}; });
+          mine.forEach(function(o){ o.mySettings=byOrg[o.id]||{}; });
+        });
+      }).then(function () {
+        var mine=spaces.orgs;
+        if (!mine.some(function(o){return o.id===selectedOrgId;})) selectedOrgId = mine.length ? mine[0].id : "";
         if (selectedSpace !== "personal" && selectedOrgId) selectedSpace = selectedOrgId;
         if (!spaces.orgs.length) selectedSpace = "personal";
         if (selectedOrgId) { recentOrgIds=WGOrgSearch.touchRecent(recentOrgIds,selectedOrgId,8); saveOrgPrefs(); }
