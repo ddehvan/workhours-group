@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.59: ساخت مجموعه داخل تب مجموعه‌ها است، نه تنظیمات
+/* ورژن 2.60: ساخت مجموعه داخل تب مجموعه‌ها است، نه تنظیمات
    (Davoud Dec 21: «این نباید در قسمت ساخت مجموعه ها باشد؟»).
    The create form lived in the فضاهای من card shown above every
    tab, so it appeared in تنظیمات too. */
@@ -26,8 +26,12 @@ ok(orgs.indexOf("createOrgHtml()")<orgs.indexOf('id="orgListSearch"'),"create fo
 const panels=body("orgPanelsHtml");
 ok(panels.includes('if(orgTab==="orgs") return organizationsHtml();'),"orgs tab renders organizations");
 ok(!body("ownerSettingsHtml").includes("createOrg"),"no create org in owner settings");
-ok(auth.includes('showCreateOrg:"＋ ساخت مجموعه"')&&auth.includes('hideCreateOrg:"بستن ساخت مجموعه"'),"FA labels");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.59"),"version");
-ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 2.59"'),"FA ورژن");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v98"),"cache");
+ok(auth.includes('showCreateOrg:"＋ ساخت مجموعه"'),"FA open label");
+ok(!auth.includes("hideCreateOrg")&&!auth.includes("بستن ساخت مجموعه"),"no close-create button/label anywhere");
+ok(create.includes('open ? \'\' :')&&create.includes('t("showCreateOrg")'),"open form has no toggle/close button, closed shows ＋ ساخت مجموعه");
+ok(auth.includes("createOrgOpen=true; render();")&&!auth.includes("createOrgOpen=!createOrgOpen"),"toggle only opens");
+ok(auth.includes("createOrgOpen = false; orgPickerOpen = false;"),"form auto-closes after successful create");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.60"),"version");
+ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 2.60"'),"FA ورژن");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v99"),"cache");
 console.log("create-org-tab tests passed:",n);

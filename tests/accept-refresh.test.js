@@ -12,6 +12,6 @@ ok(auth.includes('savePref("selected-space",inv.org_id)'), "accepted org persist
 ok(auth.includes('orgTab=(inv.role&&inv.role!=="employee")?"invites":"branches"'), "tab matches new role menus");
 ok(auth.includes("return loadSpaces();}).then(function(){renderTopMessage();})"),
    "state reloads and success message stays visible at top");
-ok(read("index.html").includes("Version 2.59"), "version 2.45");
-ok(read("sw.js").includes("workhours-group-v98"), "cache v68");
+ok(read("index.html").includes("Version 2.60"), "version 2.45");
+ok(read("sw.js").includes("workhours-group-v99"), "cache v68");
 console.log("accept-refresh tests passed:", n);

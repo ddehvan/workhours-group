@@ -40,6 +40,6 @@ ok((auth.match(/allBranches:"/g) || []).length === 14, "all-departments in 14 la
 ok((auth.match(/inviteBranch:"/g) || []).length === 14, "scope label in 14 languages");
 ok((auth.match(/branchPickOne:"/g) || []).length === 14, "pick-one in 14 languages");
 ok((auth.match(/branchScopeSetup:"/g) || []).length === 14, "setup note in 14 languages");
-ok(read("index.html").includes("Version 2.59"), "version 2.50");
-ok(read("sw.js").includes("workhours-group-v98"), "cache v89");
+ok(read("index.html").includes("Version 2.60"), "version 2.50");
+ok(read("sw.js").includes("workhours-group-v99"), "cache v89");
 console.log("invite-branch-choice.test.js: " + n + " checks passed");

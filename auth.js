@@ -11,7 +11,7 @@
       connected: "Server connected.", sessionExpired: "Your session expired. Please sign in again.", tablesMissing: "Server reachable, but tables are not ready yet.",
       name: "Name", email: "Email", password: "Password", confirmPassword: "Confirm password", showPassword: "Show password", hidePassword: "Hide password", mismatch: "Passwords do not match.", signIn: "Sign in", signUp: "Create account",
       signOut: "Sign out", userTab:"User", editProfile:"Edit profile", displayName:"Display name", saveProfile:"Save profile", profileSaved:"Profile saved.", needEmail: "Enter your email first.", confirm: "Confirmation email sent; tap its link, then sign in.",
-      mySpaces: "My spaces", personal: "Personal space", searchOrg:"Search organizations by name", clearSearch:"Clear search", noOrgMatch:"No organization matches your search.", pinOrg:"Pin organization", unpinOrg:"Unpin organization", pinned:"Pinned", selectedOrg:"Selected organization", orgCount:"organizations", currentSpace:"Current space", chooseSpace:"Choose space", organizations:"Organizations", showCreateOrg:"＋ Create organization", hideCreateOrg:"Close create organization", allOrganizations:"All organizations",
+      mySpaces: "My spaces", personal: "Personal space", searchOrg:"Search organizations by name", clearSearch:"Clear search", noOrgMatch:"No organization matches your search.", pinOrg:"Pin organization", unpinOrg:"Unpin organization", pinned:"Pinned", selectedOrg:"Selected organization", orgCount:"organizations", currentSpace:"Current space", chooseSpace:"Choose space", organizations:"Organizations", showCreateOrg:"＋ Create organization",  allOrganizations:"All organizations",
       noOrgs: "You have no organization yet. Create your first organization below, or wait for an invitation from your manager.",
       noOrgsUser: "You have no organization yet. When your manager invites you, it will appear here.", inviteLinkInvalid:"This invitation link is not valid anymore. Sign in if you already have an account, or ask for a new invitation.", inviteLinkFor:"You are invited to {org}. Create your account with this email:", inviteLinkExisting:"You are invited to {org}. You already have an account: sign in with this email and accept the invitation. No need to register again.", inviteLinkSetup:"The invitation link check is not set up on the server yet. Please ask the person who invited you to finish the setup, then open this link again.", noOrgNotice:"You are not a member of any organization yet. Please wait for an invitation sent to this email: {email}. When it arrives, it will appear here under \"Invitations for me\".",
       createOrg: "Create organization", orgName: "Organization name", currency: "Currency",
@@ -25,7 +25,7 @@
       connected: "سرور وصل است.", sessionExpired: "نشست شما تمام شده است. لطفاً دوباره وارد شوید.", tablesMissing: "سرور در دسترس است، ولی جدول‌ها هنوز آماده نیستند.",
       name: "نام", email: "ایمیل", password: "رمز", confirmPassword: "تکرار رمز", showPassword: "نمایش رمز", hidePassword: "پنهان کردن رمز", mismatch: "رمزها مطابقت ندارند.", signIn: "ورود", signUp: "ایجاد حساب",
       signOut: "خروج", userTab:"کاربر", editProfile:"ویرایش پروفایل", displayName:"نام نمایشی", saveProfile:"ذخیره پروفایل", profileSaved:"پروفایل ذخیره شد.", needEmail: "اول ایمیل خودتان را وارد کنید.", confirm: "ایمیل تأیید برایتان فرستاده شد؛ روی لینک آن بزنید و بعد وارد شوید.",
-      mySpaces: "فضاهای من", personal: "فضای شخصی", searchOrg:"جستجوی مجموعه با نام", clearSearch:"پاک کردن جستجو", noOrgMatch:"مجموعه‌ای با این جستجو پیدا نشد.", pinOrg:"سنجاق کردن مجموعه", unpinOrg:"برداشتن سنجاق مجموعه", pinned:"سنجاق‌شده", selectedOrg:"مجموعه‌ی انتخاب‌شده", orgCount:"مجموعه", currentSpace:"فضای فعلی", chooseSpace:"انتخاب فضا", organizations:"مجموعه‌ها", showCreateOrg:"＋ ساخت مجموعه", hideCreateOrg:"بستن ساخت مجموعه", allOrganizations:"همه مجموعه‌ها",
+      mySpaces: "فضاهای من", personal: "فضای شخصی", searchOrg:"جستجوی مجموعه با نام", clearSearch:"پاک کردن جستجو", noOrgMatch:"مجموعه‌ای با این جستجو پیدا نشد.", pinOrg:"سنجاق کردن مجموعه", unpinOrg:"برداشتن سنجاق مجموعه", pinned:"سنجاق‌شده", selectedOrg:"مجموعه‌ی انتخاب‌شده", orgCount:"مجموعه", currentSpace:"فضای فعلی", chooseSpace:"انتخاب فضا", organizations:"مجموعه‌ها", showCreateOrg:"＋ ساخت مجموعه",  allOrganizations:"همه مجموعه‌ها",
       noOrgs: "هنوز مجموعه‌ای ندارید. اولین مجموعه‌ی خود را پایین بسازید، یا منتظر دعوت مدیرتان بمانید.",
       noOrgsUser: "هنوز مجموعه‌ای ندارید. وقتی مدیرتان دعوت کند، اینجا دیده می‌شود.", inviteLinkInvalid:"این لینک دعوت دیگر معتبر نیست. اگر حساب دارید وارد شوید، یا دعوت تازه بخواهید.", inviteLinkFor:"شما به {org} دعوت شده‌اید. حساب خود را با این ایمیل بسازید:", inviteLinkExisting:"شما به {org} دعوت شده‌اید. از قبل حساب دارید: با این ایمیل وارد شوید و دعوت را قبول کنید. نیازی به ثبت‌نام دوباره نیست.", inviteLinkSetup:"بررسی لینک دعوت هنوز روی سرور راه‌اندازی نشده است. از کسی که شما را دعوت کرده بخواهید راه‌اندازی را تمام کند، بعد این لینک را دوباره باز کنید.", noOrgNotice:"هنوز عضو هیچ مجموعه‌ای نیستید. منتظر دعوتی بمانید که به این ایمیل فرستاده می‌شود: {email}. وقتی دعوت برسد، اینجا در بخش «دعوت‌های من» دیده می‌شود.",
       createOrg: "ساخت مجموعه", orgName: "نام مجموعه", currency: "ارز",
@@ -39,7 +39,7 @@
       connected: "Sunucu bağlı.", sessionExpired: "Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.", tablesMissing: "Sunucuya ulaşılıyor ama tablolar hazır değil.",
       name: "Ad", email: "E-posta", password: "Şifre", confirmPassword: "Şifreyi tekrar girin", showPassword: "Şifreyi göster", hidePassword: "Şifreyi gizle", mismatch: "Şifreler uyuşmuyor.", signIn: "Giriş yap", signUp: "Hesap oluştur",
       signOut: "Çıkış yap", userTab:"Kullanıcı", editProfile:"Profili düzenle", displayName:"Görünen ad", saveProfile:"Profili kaydet", profileSaved:"Profil kaydedildi.", needEmail: "Önce e-postanızı girin.", confirm: "Onay e-postası gönderildi; bağlantıya dokunup giriş yapın.",
-      mySpaces: "Alanlarım", personal: "Kişisel alan", searchOrg:"Kuruluşları ada göre ara", clearSearch:"Aramayı temizle", noOrgMatch:"Aramanızla eşleşen kuruluş yok.", pinOrg:"Kuruluşu sabitle", unpinOrg:"Sabitlemeyi kaldır", pinned:"Sabitlendi", selectedOrg:"Seçili kuruluş", orgCount:"kuruluş", currentSpace:"Geçerli alan", chooseSpace:"Alan seç", organizations:"Kuruluşlar", showCreateOrg:"＋ Kuruluş oluştur", hideCreateOrg:"Kuruluş oluşturmayı kapat", allOrganizations:"Tüm kuruluşlar",
+      mySpaces: "Alanlarım", personal: "Kişisel alan", searchOrg:"Kuruluşları ada göre ara", clearSearch:"Aramayı temizle", noOrgMatch:"Aramanızla eşleşen kuruluş yok.", pinOrg:"Kuruluşu sabitle", unpinOrg:"Sabitlemeyi kaldır", pinned:"Sabitlendi", selectedOrg:"Seçili kuruluş", orgCount:"kuruluş", currentSpace:"Geçerli alan", chooseSpace:"Alan seç", organizations:"Kuruluşlar", showCreateOrg:"＋ Kuruluş oluştur",  allOrganizations:"Tüm kuruluşlar",
       noOrgs: "Henüz kuruluşunuz yok. İlk kuruluşunuzu aşağıda oluşturun veya yöneticinizin davetini bekleyin.",
       noOrgsUser: "Henüz kuruluşunuz yok. Yöneticiniz davet edince burada görünür.", inviteLinkInvalid:"Bu davet bağlantısı artık geçerli değil. Hesabınız varsa giriş yapın veya yeni davet isteyin.", inviteLinkFor:"{org} davetlisiniz. Hesabınızı bu e-posta ile oluşturun:", inviteLinkExisting:"{org} davetiniz var. Zaten hesabınız var: bu e-posta ile giriş yapın ve daveti kabul edin. Yeniden kayıt gerekmez.", inviteLinkSetup:"Davet bağlantısı denetimi sunucuda henüz kurulmadı. Sizi davet eden kişiden kurulumu bitirmesini isteyin, sonra bu bağlantıyı tekrar açın.", noOrgNotice:"Henüz hiçbir kuruluşun üyesi değilsiniz. Bu e-postaya gönderilecek daveti bekleyin: {email}. Davet geldiğinde burada \"Bana gelen davetler\" bölümünde görünür.",
       createOrg: "Kuruluş oluştur", orgName: "Kuruluş adı", currency: "Para birimi",
@@ -576,7 +576,7 @@
       ? '<p class="small">' + t("noOrgs") + "</p>"
       : '<div class="msg ok" role="status">' + esc(t("noOrgNotice").replace("{email}", (WGSupa.user()||{}).email || "")) + "</div>");
     var nav=bottomNavHtml();
-    /* ورژن 2.59: ساخت مجموعه داخل تب مجموعه‌ها است، نه در کارت
+    /* ورژن 2.60: ساخت مجموعه داخل تب مجموعه‌ها است، نه در کارت
        فضاهای من که بالای همه‌ی تب‌ها (از جمله تنظیمات) دیده می‌شد
        (Davoud Dec 21: «این نباید در قسمت ساخت مجموعه ها باشد؟»). */
     return '<section class="card"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + "</section>" + myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"") + nav;
@@ -947,14 +947,18 @@
     });
     return out;
   }
-  /* ورژن 2.59: فرم ساخت مجموعه (نام، ارز، منطقه زمانی، ایمیل
-     دعوت مدیر) فقط در تب مجموعه‌ها و فقط برای مدیر برنامه. */
+  /* ورژن 2.60: فرم ساخت مجموعه (نام، ارز، منطقه زمانی، ایمیل
+     دعوت مدیر) فقط در تب مجموعه‌ها و فقط برای مدیر برنامه.
+     دکمه‌ی بستن فرم نیست (Davoud: «فکر کنم لازم نیست»):
+     «＋ ساخت مجموعه» فرم را باز می‌کند و بعد از ساخت موفق، فرم
+     خودکار بسته می‌شود. */
   function createOrgHtml(){
     if(!(spaces&&spaces.owner)) return "";
     var orgs=spaces.orgs||[];
     var open=createOrgOpen||!orgs.length;
-    return '<button class="bigBtn light createOrgToggle" id="createOrgToggle" type="button" aria-expanded="' +
-      open + '">' + t(open ? "hideCreateOrg" : "showCreateOrg") + "</button>" +
+    return (open ? '' :
+      '<button class="bigBtn light createOrgToggle" id="createOrgToggle" type="button" aria-expanded="false">' +
+      t("showCreateOrg") + "</button>") +
       '<div id="createOrgForm"' + (open ? '' : ' hidden') + '>' +
       '<label class="f">' + t("orgName") + '</label><input id="newOrgName" name="organization" autocomplete="organization">' +
       '<label class="f">' + t("currency") + '</label>' + choiceHtml("newOrgCurrency", CURRENCIES.map(function(c){return {value:c,label:c};}), "CAD") +
@@ -1167,7 +1171,7 @@
         return !backupState.branch||r.branch_id===backupState.branch;});
       var now=new Date();
       var obj=WGRestore.makeBackup(mine,now.toISOString());
-      return {name:WGRestore.backupFileName(now,"2.59"),
+      return {name:WGRestore.backupFileName(now,"2.60"),
         text:JSON.stringify(obj,null,2),count:mine.length};
     });
   }
@@ -1822,7 +1826,7 @@
     });
     updatePwState();
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
-    if ((b = document.getElementById("createOrgToggle"))) b.onclick = function(){ createOrgOpen=!createOrgOpen; render(); };
+    if ((b = document.getElementById("createOrgToggle"))) b.onclick = function(){ createOrgOpen=true; render(); };
     Array.prototype.forEach.call(document.querySelectorAll("[data-org-tab]"),function(btn){btn.onclick=function(){
       syncInviteDraftFromDom(); orgTab=btn.getAttribute("data-org-tab");
       savePref("org-tab",orgTab);
