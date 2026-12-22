@@ -1,12 +1,12 @@
 "use strict";
-/* ورژن 2.98: «اگر کاربری بلاک یا حذف شود باید از پرتال خارج شود» */
+/* ورژن 2.99: «اگر کاربری بلاک یا حذف شود باید از پرتال خارج شود» */
 const fs = require("fs");
 let pass = 0, fail = 0;
 const t = (n, c) => { c ? pass++ : fail++; console.log((c ? "PASS " : "FAIL ") + n); };
 const auth = fs.readFileSync("auth.js", "utf8");
 const client = fs.readFileSync("supabase-client.js", "utf8");
-t("version 2.68", fs.readFileSync("index.html", "utf8").includes("Version 2.98"));
-t("cache v107", fs.readFileSync("sw.js", "utf8").includes("workhours-group-v137"));
+t("version 2.68", fs.readFileSync("index.html", "utf8").includes("Version 2.99"));
+t("cache v107", fs.readFileSync("sw.js", "utf8").includes("workhours-group-v138"));
 t("poll every 30s", auth.includes("setInterval(checkAccountGuard, 30000)"));
 t("check on visibility", auth.includes('addEventListener("visibilitychange"'));
 t("check on focus", auth.includes('addEventListener("focus", function(){ checkAccountGuard();'));

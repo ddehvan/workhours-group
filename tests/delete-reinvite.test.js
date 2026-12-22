@@ -22,20 +22,22 @@ ok(sql.includes("if new.status = 'draft' then"),"draft does not create link");
 ok(!sql.includes("--"),"copy-safe no comments");
 ok(Math.max.apply(null,sql.split("\n").map(x=>x.length))<=38,"short SQL lines");
 ok(auth.includes("invitee_links|duplicate key"),"raw duplicate error hidden");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.98"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v137"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.99"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v138"),"cache");
+const settingsCanon=fs.readFileSync(path.join(root,"supabase/settings-save-org-id-fix.sql"),"utf8").trimEnd();
 const draftCanon=fs.readFileSync(path.join(root,"supabase/delete-user-draft-invitations.sql"),"utf8").trimEnd();
 const memberCanon=fs.readFileSync(path.join(root,"supabase/platform-manager-member-list-fix.sql"),"utf8").trimEnd();
-const accessCanon=fs.readFileSync(path.join(root,"supabase/access-tab-permission.sql"),"utf8").trimEnd();
-const financialCanon=fs.readFileSync(path.join(root,"supabase/financial-settings-access.sql"),"utf8").trimEnd();
+const accessCanon=fs.readFileSync(path.join(root,"supabase/access-tab-permission.sql"),"utf8").trimEnd().replace("\n"+settingsCanon,"");
+const financialCanon=fs.readFileSync(path.join(root,"supabase/financial-settings-access.sql"),"utf8").trimEnd().replace("\n"+settingsCanon,"");
 const dir=path.join(root,"supabase");
 fs.readdirSync(dir).filter(f=>f.endsWith(".sql")).forEach(f=>{
-  const body=fs.readFileSync(path.join(dir,f),"utf8");
+  const rawBody=fs.readFileSync(path.join(dir,f),"utf8");
+  const body=rawBody.replace("\n"+settingsCanon,"");
   if(/create (or replace )?function\s+public\.(sync_invitee_link_org|claim_my_invitee_links|invitation_link_sync|my_all_invitees)/.test(body)){
-    ok((body.trimEnd().endsWith(draftCanon)||body.trimEnd().endsWith(accessCanon)||body.trimEnd().endsWith(financialCanon)),f+" ends canonical accept+draft fix");
+    ok((rawBody.trimEnd().endsWith(settingsCanon)||body.trimEnd().endsWith(draftCanon)||body.trimEnd().endsWith(accessCanon)||body.trimEnd().endsWith(financialCanon)),f+" ends canonical accept+draft fix");
   }else if(/accept_invitation|membership_link_sync/.test(body)){
     const bundleStart=canon.lastIndexOf("alter table public.organizations\nadd column if not exists\nblocked");
-    ok((body.trimEnd().endsWith(draftCanon)||body.trimEnd().endsWith(accessCanon)||body.trimEnd().endsWith(financialCanon)),f+" ends canonical accept bundle");
+    ok((rawBody.trimEnd().endsWith(settingsCanon)||body.trimEnd().endsWith(draftCanon)||body.trimEnd().endsWith(accessCanon)||body.trimEnd().endsWith(financialCanon)),f+" ends canonical accept bundle");
   }
 });
 console.log("delete-reinvite tests passed:",n);
