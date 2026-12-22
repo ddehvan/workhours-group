@@ -956,8 +956,10 @@ var WGSupa = (function () {
         return fetch(cfg.url + "/storage/v1/object/clock-photos/" +
           path.split("/").map(encodeURIComponent).join("/"), {
           method: "POST",
-          headers: headers(true, { "Content-Type": "image/jpeg",
-            "x-upsert": "true" }),
+          /* Unique timestamp path: no x-upsert. Upsert also needs
+             an UPDATE storage policy; insert-only policy rejected it
+             and the old caller silently swallowed that error. */
+          headers: headers(true, { "Content-Type": "image/jpeg" }),
           body: blob
         });
       }).then(function (r) {

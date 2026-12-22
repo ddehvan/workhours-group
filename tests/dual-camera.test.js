@@ -3,12 +3,12 @@ const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js"),client=read("supabase-client.js");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 3.33"),"version");
-ok(read("sw.js").includes("workhours-group-v172"),"cache");
+ok(read("index.html").includes("Version 3.34"),"version");
+ok(read("sw.js").includes("workhours-group-v173"),"cache");
 ok(auth.includes('Promise.allSettled([cameraStream("environment"),cameraStream("user")])'),
   "simultaneous rear and front attempt");
-ok(auth.includes('captureOneCamera("user",true)'),
-  "front fallback only when both simultaneous streams fail");
+ok(auth.includes('one("user",true)')&&auth.includes('one("environment",false)'),
+  "sequential fallback for either camera");
 ok(auth.includes("var iw=Math.round(w*0.28)")&&
    auth.includes("var ix=w-iw-16,iy=h-ih-band-12"),
   "selfie small bottom-right above stamp");
