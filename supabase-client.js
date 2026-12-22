@@ -662,6 +662,13 @@ var WGSupa = (function () {
           p_location_policy: policy === "off" ? "off" : "required"
         });
     },
+    setOrgWeekStart: function (orgId, weekStart) {
+      return req("POST",
+        "/rest/v1/rpc/set_org_week_start", {
+          p_org: orgId,
+          p_week_start: Number(weekStart)
+        });
+    },
     financialMembers: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
       return req("POST", "/rest/v1/rpc/financial_members",

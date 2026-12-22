@@ -2181,6 +2181,7 @@
     var selfRow=o&&(financialRows||[]).find(function(m){return m.membership_org_id===o.id&&m.is_self;});
     var pay=(selfRow&&selfRow.pay_settings)||(o&&o.membership&&o.membership.pay_settings);
     if(pay) Object.assign(v,WGPersonalSettings.normalizePay(pay,lang()));
+    if(o){var orgWeek=Number(o.payroll_rules&&o.payroll_rules.weekStart);v.weekStart=[0,1,6].indexOf(orgWeek)>=0?orgWeek:1;}
     return v;
   }
   function savePersonalSettings(values){
@@ -2192,11 +2193,19 @@
         if(typeof wgRenderHeader==="function") wgRenderHeader();
       }
     };
-    if(o) return saveMySettings(o,{personalSettings:values}).then(done);
+    if(o){
+      var saveOrgWeek=(spaces&&!spaces.owner&&o.myRole==="manager")?
+        WGSupa.setOrgWeekStart(o.id,values.weekStart).then(function(){
+          o.payroll_rules=Object.assign({},o.payroll_rules||{},{weekStart:values.weekStart});
+        }):Promise.resolve();
+      return saveOrgWeek.then(function(){return saveMySettings(o,{personalSettings:values});}).then(done);
+    }
     try{ localStorage.setItem(prefKey("personal-settings"),JSON.stringify(values)); }catch(e){}
     done(); return Promise.resolve(values);
   }
   function personalSettingsHtml(){
+    var o=activeOrg();
+    var manager=!!(o&&spaces&&!spaces.owner&&o.myRole==="manager");
     var v=personalSettings();
     var langOpts=WGPersonalSettings.LANGS.map(function(code){
       var label=(typeof WGLangNames!=="undefined"&&WGLangNames[lang()]&&WGLangNames[lang()][code])||code.toUpperCase();
@@ -2204,8 +2213,8 @@
     var check=function(id,key,on){
       return '<label class="checkRow"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'><span>'+esc(ps(key))+'</span></label>';};
     return '<section class="card" id="settingsCard"><h2 id="settingsTitle">'+esc(ps("settingsTitle"))+'</h2>'+
-      '<label class="f">'+esc(ps("weekStart"))+'</label>'+
-      choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart),null,ps("weekStart"))+
+      (manager?'<label class="f">'+esc(ps("weekStart"))+'</label>'+
+      choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart),null,ps("weekStart")):'')+
       '<label class="f">'+esc(ps("photoLang"))+'</label>'+hybridChoiceHtml("photoLangSelect",langOpts,v.photoLang,ps("photoLang"))+
       '<div class="unsavedWarning" id="settingsUnsaved" role="status"></div>'+
       '<button type="button" class="btn" id="saveSettingsBtn">'+esc(ps("saveSettings"))+'</button>'+
@@ -2219,7 +2228,7 @@
     var chk=function(id){ var el=document.getElementById(id); return !!(el&&el.checked); };
     var cur=personalSettings();
     return WGPersonalSettings.normalize({rate:cur.rate,percent:cur.percent,taxRate:cur.taxRate,
-      anchor:cur.anchor,weekStart:Number(val("weekStartSelect")),
+      anchor:cur.anchor,weekStart:document.getElementById("weekStartSelect")?Number(val("weekStartSelect")):cur.weekStart,
       photoOnPunch:true,locationOnPunch:true,
       savePhotoToGallery:cur.savePhotoToGallery,savePhotoInApp:true,
       appLang:lang(),photoLang:val("photoLangSelect")},lang());
