@@ -33,15 +33,35 @@ var WGSupa = (function () {
     return err;
   }
   function rawReq(method, path, body, auth, extraHeaders) {
-    return fetch(cfg.url + path, { method: method, headers: headers(auth !== false, extraHeaders),
-      body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+    /* Never hang forever on "Checking server...": every request
+       times out so the UI can show an error and retry. */
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+    var opts = { method: method, headers: headers(auth !== false, extraHeaders),
+      body: body ? JSON.stringify(body) : undefined };
+    var job = fetch(cfg.url + path, opts).then(function (r) {
+      if (timer) clearTimeout(timer);
       return r.text().then(function (txt) {
         var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
         if (!r.ok) { var err = new Error(errorText(data, r.status));
           err.status = r.status; err.data = data; throw err; }
         return data;
       });
+    }).catch(function (e) {
+      if (timer) clearTimeout(timer);
+      if (e && e.name === "AbortError") {
+        var err = new Error("Network timeout. Please try again.");
+        err.code = "NETWORK_TIMEOUT"; throw err;
+      }
+      throw e;
     });
+    if (!ctrl) return job;
+    return Promise.race([job, new Promise(function (_, reject) {
+      setTimeout(function () {
+        var err = new Error("Network timeout. Please try again.");
+        err.code = "NETWORK_TIMEOUT"; reject(err);
+      }, 13000);
+    })]);
   }
   function storeAuth(data) {
     if (data && data.access_token) {
