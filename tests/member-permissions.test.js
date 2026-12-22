@@ -1,4 +1,4 @@
-/* ورژن 2.97: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده؛ پیش‌فرض از
+/* ورژن 2.98: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده؛ پیش‌فرض از
    تنظیمات و نسبت به نقش، با استثنای شخصی. */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
@@ -26,8 +26,8 @@ ok(sql.includes("can_invite_member(org_id, auth.uid())"),"policy uses exception"
 ok(sql.includes("inv.perms"),"accept copies exception");
 ok(sql.includes("can_invite_override"),"lists return override");
 ok(edge.includes("m.perms?.can_invite"),"edge exception");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.97"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v136"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.98"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v137"),"cache");
 console.log("member-permissions",n,"ok");
 ok(!auth.includes("memberRows.length) return [[\"invites\""),"no invites tab from invitees alone");
 ok(auth.includes("دعوت‌ها still only with invite permission"),"bug note");

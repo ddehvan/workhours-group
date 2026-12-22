@@ -55,6 +55,9 @@ var WGSupa = (function () {
   }
   var refreshPromise = null;
   var accountCheckCache = null, accountCheckPromise = null;
+  /* 2.98: pay_settings SELECT is revoked; never select=* on these tables. */
+  var MEMBERSHIP_COLS = "id,org_id,user_id,role,employee_code,scope,supervisor_id,perms,payroll_rules,photo_policy,location_policy,remote_punch,edit_unlocked,delete_unlocked,active,status,invited_by,invited_by_email";
+  var INVITATION_COLS = "id,org_id,email,role,branch_id,branch_ids,status,expires_at,invited_by,invited_by_email,invitee_name,language,perms";
   function refreshSession() {
     if (refreshPromise) return refreshPromise;
     var s = session();
@@ -139,7 +142,8 @@ var WGSupa = (function () {
   }
   function writeRow(method, path, row) {
     function send(body) {
-      return req(method, path, body, true, { "Prefer": "return=representation" });
+      var p = path.indexOf("/rest/v1/invitations") === 0 && path.indexOf("select=") < 0 ? path + (path.indexOf("?") < 0 ? "?" : "&") + "select=" + INVITATION_COLS : path;
+      return req(method, p, body, true, { "Prefer": "return=representation" });
     }
     return send(row).catch(function (e) {
       var text = String((e.data && (e.data.message || e.data.hint || e.data.details)) || e.message || "");
@@ -234,7 +238,7 @@ var WGSupa = (function () {
       return api.signIn(u.email, currentPassword).catch(function (e) {
         e.currentPasswordWrong = true; throw e;
       }).then(function () {
-        return req("PUT", "/auth/v1/user", { password: newPassword });
+        return req("PUT", "/auth/v1/user", { password: newPassword, current_password: currentPassword });
       });
     },
     signOut: function () {
@@ -342,7 +346,7 @@ var WGSupa = (function () {
        a safety net, preferring my own membership. */
     myOrganizations: function () {
       var u = api.user(); if (!u) return Promise.resolve([]);
-      return req("GET", "/rest/v1/memberships?select=*,organizations(*),membership_branches(branch_id)&active=eq.true&user_id=eq." + u.id)
+      return req("GET", "/rest/v1/memberships?select=" + MEMBERSHIP_COLS + ",organizations(*),membership_branches(branch_id)&active=eq.true&user_id=eq." + u.id)
         .then(function (ms) {
           var byOrg = {}, order = [];
           (ms || []).forEach(function (m) {
@@ -404,7 +408,7 @@ var WGSupa = (function () {
         true, { "Prefer": "return=representation" });
     },
     addMembership: function (orgId, userId, role, scope) {
-      return req("POST", "/rest/v1/memberships",
+      return req("POST", "/rest/v1/memberships?select=" + MEMBERSHIP_COLS,
         { org_id: orgId, user_id: userId, role: role || "employee",
           scope: scope || "self", active: true },
         true, { "Prefer": "return=representation" });
@@ -446,10 +450,10 @@ var WGSupa = (function () {
       var myEmail = String((api.user() || {}).email || "").toLowerCase();
       var q = "/rest/v1/invitations?or=(invited_by.eq." + me +
         (myEmail ? ",invited_by_email.eq." + encodeURIComponent(myEmail) : "") +
-        ")&select=*&order=expires_at.desc";
+        ")&select=" + INVITATION_COLS + "&order=expires_at.desc";
       return req("GET", q).catch(function (e) {
         if (/invited_by_email|column|schema cache/i.test(e.message || ""))
-          return req("GET", "/rest/v1/invitations?invited_by=eq." + me + "&select=*&order=expires_at.desc");
+          return req("GET", "/rest/v1/invitations?invited_by=eq." + me + "&select=" + INVITATION_COLS + "&order=expires_at.desc");
         throw e;
       });
     },
@@ -479,15 +483,15 @@ var WGSupa = (function () {
       /* Embedded profile/email join can fail on RLS/FK shape; never let
          that empty the list silently, fall back to plain memberships. */
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
-        "&select=*,profiles(display_name,first_name,last_name,phone,gender,blocked,user_emails(email,is_primary)),membership_branches(branch_id)&order=role")
+        "&select=" + MEMBERSHIP_COLS + ",profiles(display_name,first_name,last_name,phone,gender,blocked,user_emails(email,is_primary)),membership_branches(branch_id)&order=role")
         .catch(function () {
           /* Before profile-fields.sql the name columns do not exist yet. */
           return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
-            "&select=*,profiles(display_name,user_emails(email,is_primary))&order=role");
+            "&select=" + MEMBERSHIP_COLS + ",profiles(display_name,user_emails(email,is_primary))&order=role");
         })
         .catch(function () {
           return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
-            "&select=*&order=role");
+            "&select=" + MEMBERSHIP_COLS + "&order=role");
         }); },
     /* ورژن 2.19: edit own invitee (name/email + role/بخش; no phone,
        no gender) via security-definer RPC; see
@@ -729,10 +733,10 @@ var WGSupa = (function () {
       if (!me) return Promise.resolve([]);
       var inv = req("GET", "/rest/v1/invitations?or=(invited_by.eq." + me +
         ",invited_by_email.eq." + encodeURIComponent(myEmail) + ")" +
-        "&status=in.(pending,accepted)&select=*,organizations(name)&order=expires_at.desc")
+        "&status=in.(pending,accepted)&select=" + INVITATION_COLS + ",organizations(name)&order=expires_at.desc")
         .catch(function () { return []; });
       var mem = req("GET", "/rest/v1/memberships?invited_by=eq." + me +
-        "&select=*,organizations(name),profiles(display_name,first_name,last_name,blocked,user_emails(email,is_primary)),membership_branches(branch_id)")
+        "&select=" + MEMBERSHIP_COLS + ",organizations(name),profiles(display_name,first_name,last_name,blocked,user_emails(email,is_primary)),membership_branches(branch_id)")
         .catch(function () { return []; });
       var links = req("GET", "/rest/v1/invitee_links?inviter_id=eq." + me +
         "&select=*&order=updated_at.desc")
@@ -867,12 +871,12 @@ var WGSupa = (function () {
     /* Block = status blocked + active false (RLS everywhere keys on active);
        unblock reverses both. Only this organization's membership. */
     setMemberBlocked: function (id, blocked) {
-      return req("PATCH", "/rest/v1/memberships?id=eq." + id,
+      return req("PATCH", "/rest/v1/memberships?id=eq." + id + "&select=" + MEMBERSHIP_COLS,
         { status: blocked ? "blocked" : "active", active: !blocked }, true,
         { "Prefer": "return=representation" }); },
     employees: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
-      return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
+      return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=" + MEMBERSHIP_COLS + ",profiles(display_name)&order=role"); },
     /* ورژن 2.45: per-person invite-permission exception travels on
        the invitation (perms.can_invite) and lands on the membership
        at accept; "" = organization settings default for the role. */
@@ -888,7 +892,7 @@ var WGSupa = (function () {
         invited_by_email: String((api.user() || {}).email || "").toLowerCase() };
       if (permInvite === "true" || permInvite === "false")
         row.perms = { can_invite: permInvite === "true" };
-      return req("POST", "/rest/v1/invitations", row,
+      return req("POST", "/rest/v1/invitations?select=" + INVITATION_COLS, row,
         true, { "Prefer": "return=representation" })
         .catch(function (e) {
           /* A draft must never silently become a sent/pending
@@ -898,7 +902,7 @@ var WGSupa = (function () {
           if (/branch_ids|perms|invited_by_email|invitee_name|language|column|schema cache/i.test(e.message || "")) {
             delete row.branch_ids; delete row.perms; delete row.invited_by_email;
             delete row.invitee_name; delete row.language;
-            return req("POST", "/rest/v1/invitations", row,
+            return req("POST", "/rest/v1/invitations?select=" + INVITATION_COLS, row,
               true, { "Prefer": "return=representation" });
           }
           throw e;

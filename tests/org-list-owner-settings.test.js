@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.97: مدیر برنامه تنظیمات سبک + مجموعه‌ها با حذف/ویرایش/بلاک
+/* ورژن 2.98: مدیر برنامه تنظیمات سبک + مجموعه‌ها با حذف/ویرایش/بلاک
    + فضاهای من bottom sheet (Davoud Dec 20). */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
@@ -25,8 +25,8 @@ ok(auth.includes("orgSheetBackdrop")&&auth.includes('id="orgSheetClose"'),"sheet
 ok(css.includes(".orgSheet{")&&css.includes("max-height:84dvh"),"sheet fits screen");
 ok(css.includes("touch-action:pan-y")&&css.includes("-webkit-overflow-scrolling:touch"),"smooth touch scroll");
 ok(auth.includes('document.body.style.overflow=orgPickerOpen?"hidden":""'),"body lock while sheet open");
-ok(read("index.html").includes("Version 2.97"),"version");
-ok(read("sw.js").includes("workhours-group-v136"),"cache");
+ok(read("index.html").includes("Version 2.98"),"version");
+ok(read("sw.js").includes("workhours-group-v137"),"cache");
 console.log("org-list-owner-settings tests passed:",n);
 
 ok(!own.includes("ownerTimezone"),"owner settings has no duplicate timezone");

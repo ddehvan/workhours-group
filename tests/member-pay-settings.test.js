@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.97: تنظیمات حقوق پورسانت و غیره توسط پدرها انجام می‌شود. */
+/* ورژن 2.98: تنظیمات حقوق پورسانت و غیره توسط پدرها انجام می‌شود. */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
  client=fs.readFileSync("supabase-client.js","utf8"),
@@ -34,6 +34,6 @@ ok(sql.includes("inv.pay_settings"),"accept copies pay");
 ok(sql.includes("pay_settings jsonb"),"lists return pay");
 ok(fs.readFileSync("supabase/schema.sql","utf8").includes("set_member_pay_settings"),"schema");
 ok(fs.readFileSync("supabase/setup.sql","utf8").includes("set_member_pay_settings"),"setup");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.97"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v136"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.98"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v137"),"cache");
 console.log("member-pay-settings",n,"ok");
