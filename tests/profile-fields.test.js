@@ -6,7 +6,7 @@ let n = 0;
 function eq(a,b,m){ assert.strictEqual(a,b,m); n++; }
 function deep(a,b,m){ assert.deepStrictEqual(a,b,m); n++; }
 
-/* ورژن 2.93: first name, last name, phone, gender recorded for every user. */
+/* ورژن 2.94: first name, last name, phone, gender recorded for every user. */
 eq(WGProfile.validPhone("+1 416 555 0123"), true, "country code phone");
 eq(WGProfile.validPhone("416-555-0123"), true, "dashed phone");
 eq(WGProfile.validPhone("(416) 555.0123"), true, "parenthesized phone");
@@ -41,15 +41,15 @@ assert.ok(!auth.includes("supaName"), "single name field replaced"); n++;
 assert.ok(client.includes("first_name: p.first_name"), "client saves first name"); n++;
 assert.ok(client.includes("profileSetup"), "graceful fallback before SQL"); n++;
 assert.ok(index.includes("profile-fields.js"), "profile script loaded"); n++;
-assert.ok(index.includes("Version 2.93"), "version 2.68"); n++;
-assert.ok(sw.includes("workhours-group-v132"), "cache v107"); n++;
+assert.ok(index.includes("Version 2.94"), "version 2.68"); n++;
+assert.ok(sw.includes("workhours-group-v133"), "cache v107"); n++;
 ["first_name","last_name","phone","gender"].forEach(function(col){
   assert.ok(sql.includes("add column if not exists " + col), "sql adds " + col); n++;
 });
 assert.ok(sql.includes("profiles_gender_check"), "sql gender constraint"); n++;
 
 
-/* ورژن 2.93 regression (Davoud Dec 20 11:36): phone/gender saved with a
+/* ورژن 2.94 regression (Davoud Dec 20 11:36): phone/gender saved with a
    success message but not persisted. Cause: ensureProfile(null) on every
    load upserted phone/gender="" from empty auth metadata, wiping them;
    and a 0-row PATCH was treated as success. */

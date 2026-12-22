@@ -1314,15 +1314,12 @@
     var tz=o?'<section class="card" id="ownerTimezoneCard"><h2>'+t("timezone")+' · '+esc(o.name)+'</h2>'+
       '<label class="f">'+t("timezone")+'</label>'+hybridChoiceHtml("ownerTimezone",timezoneOptions(o.timezone||"America/Toronto"),o.timezone||"America/Toronto",t("timezone"))+
       '<button class="bigBtn teal" id="ownerTimezoneSave" type="button">'+t("saveOrg")+'</button></section>':"";
-    var reset='<section class="card dangerZone" id="dangerCard"><h2 id="dangerTitle">'+esc(ps("dangerZone"))+'</h2>'+
-      '<div class="hint" id="dangerHint">'+esc(ps("dangerHint"))+'</div>'+
-      '<button type="button" class="btn danger" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
-    var dev='<section class="card" id="developerCard"><h2>Developer · DEV 1.0</h2>'+
-      '<p class="small">'+(lang()==="fa"?"نسخه دولوپر جدا است و خطاها را به زبان برنامه‌نویسی نشان می‌دهد. نسخه عادی پیام ساده نشان می‌دهد.":"Separate developer build with programming-language errors. Normal Payroll keeps simple messages.")+'</p>'+
-      '<a class="bigBtn light" href="dev/">'+(lang()==="fa"?"باز کردن نسخه دولوپر":"Open developer build")+'</a></section>';
-    if(!o) return dev+reset;
+    var dev='<section class="card" id="developerCard"><h2>Developer</h2>'+
+      '<p class="small">'+(lang()==="fa"?"نسخه دولوپر جدا است و خطاها را به زبان برنامه‌نویسی نشان می‌دهد.":"Separate developer build with programming-language errors.")+'</p>'+
+      '<a class="bigBtn light" href="https://ddehvan.github.io/workhours-group-dev/">'+(lang()==="fa"?"باز کردن نسخه دولوپر":"Open developer build")+'</a></section>';
+    if(!o) return dev;
     return tz+
-      '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+dev+reset;
+      '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+dev;
   }
   function inviteRolesHtml(o){
     if(!o||!canManageAccess()) return "";

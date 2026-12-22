@@ -2,10 +2,13 @@ const fs=require("fs"),path=require("path"),assert=require("assert");
 const root=path.join(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8");
 let n=0;const ok=(c,m)=>{assert.ok(c,m);n++;};
 // Normal build remains its own 2.x channel and is not converted to DEV.
-ok(read("index.html").includes("Version 2.93"),"normal version untouched");
+ok(read("index.html").includes("Version 2.94"),"normal version untouched");
 ok(!read("index.html").includes("DEVELOPER BUILD"),"normal has no dev banner");
 ok(!read("auth.js").includes("diagnosticError"),"normal diagnostic reverted");
-ok(read("auth.js").includes("developerCard")&&read("auth.js").includes('href="dev/"'),"owner settings dev entry");
+const ownSettings=read("auth.js").slice(read("auth.js").indexOf("function ownerSettingsHtml()"),read("auth.js").indexOf("function inviteRolesHtml"));
+ok(ownSettings.includes("developerCard")&&ownSettings.includes('href="https://ddehvan.github.io/workhours-group-dev/"'),"owner settings dev entry");
+ok((ownSettings.match(/<p class="small">/g)||[]).length===1&&!ownSettings.includes("DEV 1.0"),"developer one explanation");
+ok(!ownSettings.includes("dangerCard")&&!ownSettings.includes("resetSettingsBtn"),"no danger/reset in owner settings");
 // Separate DEV path/version/cache/manifest/session.
 ok(read("dev/index.html").includes("DEV 1.3"),"dev version");
 ok(read("dev/index.html").includes("DEVELOPER BUILD"),"dev banner");

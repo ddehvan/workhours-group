@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.93: پشتیبان‌گیری یک تب جدا است (Davoud Dec 20:
+/* ورژن 2.94: پشتیبان‌گیری یک تب جدا است (Davoud Dec 20:
    «پشتیبان گیری باید یک تب جدا باشد»), for every role; the form
    itself stays exactly like the previous app. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
@@ -18,6 +18,6 @@ ok(auth.includes('if(orgTab==="backup") return backupCardHtml();'),"backup panel
 const userPanel=auth.slice(auth.indexOf("function userPanelHtml()"),auth.indexOf("function isMyInviteeMember"));
 ok(!userPanel.includes("backupCardHtml"),"backup card removed from user tab");
 ok(auth.includes('id="backupCard"')&&auth.includes('id="backupBtn"')&&auth.includes('id="importBtn"'),"form unchanged");
-ok(index.includes("Version 2.93"),"version 2.68");
-ok(sw.includes("workhours-group-v132"),"cache v107");
+ok(index.includes("Version 2.94"),"version 2.68");
+ok(sw.includes("workhours-group-v133"),"cache v107");
 console.log("backup-tab.test.js: "+n+" passed");
