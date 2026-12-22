@@ -954,6 +954,28 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/records", rec, true,
         { "Prefer": "return=representation" });
     },
+    updateOwnSale: function (id, row) {
+      var u = api.user(); if (!u || !isUuid(id) || !isUuid(row.org_id))
+        return Promise.reject(emptyUuidError());
+      var q = "/rest/v1/records?id=eq." + id + "&user_id=eq." + u.id +
+        "&org_id=eq." + row.org_id + "&type=eq.sale";
+      return req("PATCH", q, row, true,
+        { "Prefer": "return=representation" }).then(function (rows) {
+          if (!rows || !rows.length) throw new Error("sale not found");
+          return rows;
+        });
+    },
+    deleteOwnSale: function (id, orgId) {
+      var u = api.user(); if (!u || !isUuid(id) || !isUuid(orgId))
+        return Promise.reject(emptyUuidError());
+      var q = "/rest/v1/records?id=eq." + id + "&user_id=eq." + u.id +
+        "&org_id=eq." + orgId + "&type=eq.sale";
+      return req("DELETE", q, null, true,
+        { "Prefer": "return=representation" }).then(function (rows) {
+          if (!rows || !rows.length) throw new Error("sale not found");
+          return rows;
+        });
+    },
     /* ورژن 2.35: برگرداندن پشتیبان — batch insert, stable client_id
        duplicates ignored by the server. */
     insertRecords: function (rows) {

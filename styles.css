@@ -182,3 +182,4 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 .paySumLine:last-child{border-bottom:0}.paySumLine.net{font-size:20px;font-weight:800;color:#075e68}
 .payRecordRow{padding:10px 0;border-bottom:1px solid #e3f0e9}.payRecordRow:last-child{border-bottom:0}
 .payRecordHead{display:flex;justify-content:space-between;gap:14px;font-weight:700}
+.saleActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
