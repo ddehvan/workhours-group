@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.96: تنظیمات حقوق پورسانت و غیره توسط پدرها انجام می‌شود. */
+/* ورژن 2.97: تنظیمات حقوق پورسانت و غیره توسط پدرها انجام می‌شود. */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
  client=fs.readFileSync("supabase-client.js","utf8"),
@@ -13,7 +13,7 @@ const pay=P.normalizePay({rate:25,percent:5,taxRate:13,anchor:"2026-12-21",weekS
 ok(pay.rate===25&&pay.percent===5&&pay.anchor==="2026-12-21"&&!("weekStart" in pay),"normalizePay");
 /* Edit form (parent) has the pay fields. */
 ok(auth.includes("memberPayHtml(m)"),"edit form pay fields");
-["memberEditRate","memberEditPercent","memberEditTaxRate","memberEditAnchor"].forEach(id=>ok(auth.includes(id),"field "+id));
+["Rate","Percent","TaxRate","Anchor"].forEach(id=>ok(auth.includes('prefix+"'+id+'"'),"field "+id));
 ok(auth.includes("readMemberPay()"),"read pay");
 ok(auth.includes("pay_settings:m.pay_settings"),"org list pay");
 /* Own settings read-only in an organization, overlay parent values. */
@@ -23,17 +23,17 @@ ok((auth.match(/\+ro\+/g)||[]).length===4,"four readonly inputs");
 ok(auth.includes('ps("payByParent")'),"readonly note");
 ok(auth.includes("normalizePay(personalSettings(),lang())"),"reset keeps pay");
 /* Client + server enforcement. */
-ok((client.match(/set_member_pay_settings/g)||[]).length===2,"both edit paths save pay");
+ok((client.match(/set_member_pay_settings/g)||[]).length===3,"both edit paths save pay");
 ok(client.includes("r.pay_settings = r.pay_settings || i.pay_settings"),"pending fallback pay");
 ok(sql.includes("add column if not exists pay_settings"),"columns");
-ok(sql.includes("can_manage_descendant(p_membership)"),"parent permission");
+ok(sql.includes("can_edit_financial_member"),"parent permission");
 ok(sql.includes("inviter_id = auth.uid()"),"direct inviter permission");
-ok(sql.includes("memberships_pay_guard"),"membership guard");
-ok(sql.includes("user_settings_pay_guard"),"settings guard");
+ok(sql.includes("memberships_guard_pay"),"membership guard");
+ok(sql.includes("user_settings_guard_pay"),"settings guard");
 ok(sql.includes("inv.pay_settings"),"accept copies pay");
 ok(sql.includes("pay_settings jsonb"),"lists return pay");
 ok(fs.readFileSync("supabase/schema.sql","utf8").includes("set_member_pay_settings"),"schema");
 ok(fs.readFileSync("supabase/setup.sql","utf8").includes("set_member_pay_settings"),"setup");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.96"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v135"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.97"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v136"),"cache");
 console.log("member-pay-settings",n,"ok");

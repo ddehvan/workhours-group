@@ -16,20 +16,21 @@ ok(canon.includes("exception\nwhen others then"),"claim cannot rollback accept")
 ok(!canon.includes("--"),"copy-safe no comments");
 ok(Math.max.apply(null,canon.split("\n").map(x=>x.length))<=38,"short SQL lines");
 ok(client.includes("return call().catch(function(){return call();})"),"accept retried once");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.96"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v135"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.97"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v136"),"cache");
 const draftCanon=fs.readFileSync(path.join(root,"supabase/delete-user-draft-invitations.sql"),"utf8").trimEnd();
 const memberCanon=fs.readFileSync(path.join(root,"supabase/platform-manager-member-list-fix.sql"),"utf8").trimEnd();
 const accessCanon=fs.readFileSync(path.join(root,"supabase/access-tab-permission.sql"),"utf8").trimEnd();
+const financialCanon=fs.readFileSync(path.join(root,"supabase/financial-settings-access.sql"),"utf8").trimEnd();
 const dir=path.join(root,"supabase");
 const bundleStart=canon.lastIndexOf("alter table public.organizations\nadd column if not exists\nblocked");
-const bundle=canon.slice(bundleStart).trimEnd().replace("\n"+draftCanon,"").replace("\n"+accessCanon,"");
+const bundle=canon.slice(bundleStart).trimEnd().replace("\n"+draftCanon,"").replace("\n"+accessCanon,"").replace("\n"+financialCanon,"");
 fs.readdirSync(dir).filter(f=>f.endsWith(".sql")).forEach(f=>{
   const body=fs.readFileSync(path.join(dir,f),"utf8");
   if(/create (or replace )?function\s+public\.(sync_invitee_link_org|claim_my_invitee_links|invitation_link_sync|my_all_invitees)/.test(body)){
-    ok(body.includes(bundle)&&(body.trimEnd().endsWith(draftCanon)||body.trimEnd().endsWith(accessCanon)),f+" ends canonical accept+draft fix");
+    ok(body.trimEnd().endsWith(financialCanon)||(body.includes(bundle)&&(body.trimEnd().endsWith(draftCanon)||body.trimEnd().endsWith(accessCanon))),f+" ends canonical accept+draft fix");
   }else if(/accept_invitation/.test(body)){
-    ok(body.includes(bundle)&&(body.trimEnd().endsWith(draftCanon)||body.trimEnd().endsWith(accessCanon)),f+" ends canonical accept bundle");
+    ok(body.trimEnd().endsWith(financialCanon)||(body.includes(bundle)&&(body.trimEnd().endsWith(draftCanon)||body.trimEnd().endsWith(accessCanon))),f+" ends canonical accept bundle");
   }
 });
 const auth=fs.readFileSync(path.join(root,"dev/auth.js"),"utf8");

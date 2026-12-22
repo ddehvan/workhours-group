@@ -218,20 +218,20 @@
   /* ورژن 2.45: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده هم هستند؛
      پیش‌فرض از تنظیمات مجموعه و نسبت به نقش، با استثنای شخصی. */
   var PERM_STR = {
-    en:{permTitle:"This person's permissions",permInviteCheck:"Can invite",permNote:"The checkbox default comes from the organization settings for this role. Changing it sets an exception for this person only; returning it to the default clears the exception.",permManageAccess:"Manage access",userPermsTitle:"User permissions",userPermsNote:"Set each person’s permissions here. Only the organization manager can grant access management.",saveUserPerms:"Save permissions",userPermsSaved:"Permissions saved.",noAccessUsers:"No user yet."},
-    fa:{permTitle:"دسترسی‌های این شخص",permInviteCheck:"امکان دعوت دارد",permNote:"تیک پیش‌فرض از تنظیمات مجموعه و نسبت به نقش برداشته می‌شود؛ تغییر آن برای این شخص استثنا می‌گذارد و برگرداندن به پیش‌فرض استثنا را پاک می‌کند.",permManageAccess:"مدیریت دسترسی‌ها",userPermsTitle:"دسترسی‌های کاربران",userPermsNote:"دسترسی هر شخص را اینجا تنظیم کنید. فقط مدیر مجموعه می‌تواند مدیریت دسترسی‌ها را بدهد.",saveUserPerms:"ذخیره دسترسی‌ها",userPermsSaved:"دسترسی‌ها ذخیره شد.",noAccessUsers:"هنوز کاربری نیست."},
-    tr:{permTitle:"Bu kişinin yetkileri",permInviteCheck:"Davet edebilir",permNote:"Onay kutusunun varsayılanı bu rol için kuruluş ayarlarından gelir. Değiştirmek yalnızca bu kişi için istisna koyar; varsayılana döndürmek istisnayı kaldırır.",permManageAccess:"İzinleri yönetme",userPermsTitle:"Kullanıcı izinleri",userPermsNote:"Her kişinin izinlerini burada ayarlayın. İzin yönetimini yalnızca kuruluş yöneticisi verebilir.",saveUserPerms:"İzinleri kaydet",userPermsSaved:"İzinler kaydedildi.",noAccessUsers:"Henüz kullanıcı yok."},
-    fr:{permTitle:"Autorisations de cette personne",permInviteCheck:"Peut inviter",permNote:"La case par défaut vient des réglages de l’organisation pour ce rôle. La changer met une exception pour cette personne seulement ; revenir au défaut efface l’exception.",permManageAccess:"Gérer les autorisations",userPermsTitle:"Autorisations des utilisateurs",userPermsNote:"Réglez ici les autorisations de chaque personne. Seul le responsable de l’organisation peut accorder la gestion des autorisations.",saveUserPerms:"Enregistrer les autorisations",userPermsSaved:"Autorisations enregistrées.",noAccessUsers:"Aucun utilisateur pour le moment."},
-    az:{permTitle:"Bu şəxsin icazələri",permInviteCheck:"Dəvət edə bilər",permNote:"İşarənin standartı bu rol üçün təşkilat ayarlarından gəlir. Dəyişmək yalnız bu şəxs üçün istisna qoyur; standarta qaytarmaq istisnanı silir.",permManageAccess:"İcazələri idarə etmək",userPermsTitle:"İstifadəçi icazələri",userPermsNote:"Hər şəxsin icazələrini burada təyin edin. İcazə idarəetməsini yalnız təşkilat rəhbəri verə bilər.",saveUserPerms:"İcazələri yadda saxla",userPermsSaved:"İcazələr yadda saxlanıldı.",noAccessUsers:"Hələ istifadəçi yoxdur."},
-    es:{permTitle:"Permisos de esta persona",permInviteCheck:"Puede invitar",permNote:"La casilla por defecto viene de los ajustes de la organización para este rol. Cambiarla pone una excepción solo para esta persona; volver al defecto borra la excepción.",permManageAccess:"Gestionar permisos",userPermsTitle:"Permisos de usuarios",userPermsNote:"Ajuste aquí los permisos de cada persona. Solo el gerente de la organización puede conceder la gestión de permisos.",saveUserPerms:"Guardar permisos",userPermsSaved:"Permisos guardados.",noAccessUsers:"Aún no hay usuarios."},
-    ru:{permTitle:"Права этого человека",permInviteCheck:"Может приглашать",permNote:"Галочка по умолчанию берётся из настроек организации для этой роли. Изменение делает исключение только для этого человека; возврат к значению по умолчанию убирает исключение.",permManageAccess:"Управление доступами",userPermsTitle:"Права пользователей",userPermsNote:"Настраивайте права каждого человека здесь. Управление доступами может дать только руководитель организации.",saveUserPerms:"Сохранить права",userPermsSaved:"Права сохранены.",noAccessUsers:"Пользователей пока нет."},
-    ar:{permTitle:"صلاحيات هذا الشخص",permInviteCheck:"يمكنه الدعوة",permNote:"علامة الاختيار الافتراضية تأتي من إعدادات المنظمة لهذا الدور. تغييرها يضع استثناء لهذا الشخص فقط؛ وإعادتها إلى الافتراضي تمسح الاستثناء.",permManageAccess:"إدارة الصلاحيات",userPermsTitle:"صلاحيات المستخدمين",userPermsNote:"اضبط صلاحيات كل شخص هنا. لا يمكن منح إدارة الصلاحيات إلا لمدير المنظمة.",saveUserPerms:"حفظ الصلاحيات",userPermsSaved:"تم حفظ الصلاحيات.",noAccessUsers:"لا يوجد مستخدم بعد."},
-    pa:{permTitle:"ਇਸ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ",permInviteCheck:"ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",permNote:"ਚੈੱਕ ਦਾ ਡਿਫਾਲਟ ਇਸ ਭੂਮਿਕਾ ਲਈ ਸੰਸਥਾ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਤੋਂ ਆਉਂਦਾ ਹੈ। ਬਦਲਣ ਨਾਲ ਸਿਰਫ਼ ਇਸ ਵਿਅਕਤੀ ਲਈ ਛੋਟ ਲੱਗਦੀ ਹੈ; ਡਿਫਾਲਟ ਤੇ ਵਾਪਸ ਕਰਨ ਨਾਲ ਛੋਟ ਮਿਟ ਜਾਂਦੀ ਹੈ।",permManageAccess:"ਇਜਾਜ਼ਤਾਂ ਦਾ ਪ੍ਰਬੰਧ",userPermsTitle:"ਵਰਤੋਂਕਾਰ ਇਜਾਜ਼ਤਾਂ",userPermsNote:"ਹਰ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਇੱਥੇ ਤੈਅ ਕਰੋ। ਇਜਾਜ਼ਤ ਪ੍ਰਬੰਧ ਸਿਰਫ਼ ਸੰਸਥਾ ਮੈਨੇਜਰ ਦੇ ਸਕਦਾ ਹੈ।",saveUserPerms:"ਇਜਾਜ਼ਤਾਂ ਸੰਭਾਲੋ",userPermsSaved:"ਇਜਾਜ਼ਤਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ।",noAccessUsers:"ਅਜੇ ਕੋਈ ਵਰਤੋਂਕਾਰ ਨਹੀਂ।"},
-    hi:{permTitle:"इस व्यक्ति की अनुमतियाँ",permInviteCheck:"आमंत्रित कर सकता है",permNote:"चेक का डिफ़ॉल्ट इस भूमिका के लिए संगठन की सेटिंग से आता है। बदलने से केवल इस व्यक्ति के लिए अपवाद लगता है; डिफ़ॉल्ट पर लौटाने से अपवाद मिट जाता है।",permManageAccess:"अनुमतियाँ प्रबंधित करें",userPermsTitle:"उपयोगकर्ता अनुमतियाँ",userPermsNote:"हर व्यक्ति की अनुमतियाँ यहाँ तय करें। अनुमति प्रबंधन केवल संगठन प्रबंधक दे सकता है।",saveUserPerms:"अनुमतियाँ सहेजें",userPermsSaved:"अनुमतियाँ सहेजी गईं।",noAccessUsers:"अभी कोई उपयोगकर्ता नहीं है।"},
-    zh:{permTitle:"此人的权限",permInviteCheck:"可以邀请",permNote:"勾选默认值来自组织对该角色的设置。更改只为此人设置例外；恢复默认会清除例外。",permManageAccess:"管理权限",userPermsTitle:"用户权限",userPermsNote:"在此设置每个人的权限。只有组织经理可以授予权限管理。",saveUserPerms:"保存权限",userPermsSaved:"权限已保存。",noAccessUsers:"尚无用户。"},
-    it:{permTitle:"Autorizzazioni di questa persona",permInviteCheck:"Può invitare",permNote:"La spunta predefinita viene dalle impostazioni dell’organizzazione per questo ruolo. Cambiarla mette un’eccezione solo per questa persona; tornare al predefinito cancella l’eccezione.",permManageAccess:"Gestisci permessi",userPermsTitle:"Permessi utenti",userPermsNote:"Imposta qui i permessi di ogni persona. Solo il responsabile dell’organizzazione può concedere la gestione dei permessi.",saveUserPerms:"Salva permessi",userPermsSaved:"Permessi salvati.",noAccessUsers:"Nessun utente per ora."},
-    tl:{permTitle:"Mga pahintulot ng taong ito",permInviteCheck:"Maaaring mag-imbita",permNote:"Ang default ng check ay galing sa settings ng organisasyon para sa role na ito. Ang pagbabago ay exception para sa taong ito lang; ang pagbabalik sa default ay nagbubura ng exception.",permManageAccess:"Pamahalaan ang mga pahintulot",userPermsTitle:"Mga pahintulot ng user",userPermsNote:"Itakda dito ang pahintulot ng bawat tao. Tanging manager ng organisasyon ang maaaring magbigay ng pamamahala ng pahintulot.",saveUserPerms:"I-save ang mga pahintulot",userPermsSaved:"Na-save ang mga pahintulot.",noAccessUsers:"Wala pang user."},
-    uk:{permTitle:"Дозволи цієї людини",permInviteCheck:"Може запрошувати",permNote:"Позначка за замовчуванням береться з налаштувань організації для цієї ролі. Зміна робить виняток лише для цієї людини; повернення до значення за замовчуванням прибирає виняток.",permManageAccess:"Керування доступами",userPermsTitle:"Дозволи користувачів",userPermsNote:"Налаштовуйте дозволи кожної людини тут. Керування доступами може надати лише керівник організації.",saveUserPerms:"Зберегти дозволи",userPermsSaved:"Дозволи збережено.",noAccessUsers:"Користувачів ще немає."}
+    en:{permTitle:"This person's permissions",permInviteCheck:"Can invite",permNote:"The checkbox default comes from the organization settings for this role. Changing it sets an exception for this person only; returning it to the default clears the exception.",permManageAccess:"Manage access",permEditFinancial:"Edit financial settings",financialSettingsTitle:"Financial settings",financialSettingsNote:"The organization manager can see and edit their own and every member’s financial settings. A person with this permission can see and edit only their own, lower-ranked people, and their own invitees; never higher-ranked people.",financialSelf:"You",editFinancial:"Edit financial settings",saveFinancial:"Save financial settings",financialSaved:"Financial settings saved.",userPermsTitle:"User permissions",userPermsNote:"Set each person’s permissions here. Only the organization manager can grant access management.",saveUserPerms:"Save permissions",userPermsSaved:"Permissions saved.",noAccessUsers:"No user yet."},
+    fa:{permTitle:"دسترسی‌های این شخص",permInviteCheck:"امکان دعوت دارد",permNote:"تیک پیش‌فرض از تنظیمات مجموعه و نسبت به نقش برداشته می‌شود؛ تغییر آن برای این شخص استثنا می‌گذارد و برگرداندن به پیش‌فرض استثنا را پاک می‌کند.",permManageAccess:"مدیریت دسترسی‌ها",permEditFinancial:"تغییر تنظیمات مالی",financialSettingsTitle:"تنظیمات مالی",financialSettingsNote:"مدیر مجموعه اطلاعات مالی خودش و همه اعضا را می‌بیند و تغییر می‌دهد. شخص دارای این دسترسی فقط اطلاعات مالی خودش، افراد پایین‌تر و دعوت‌شده‌های خودش را می‌بیند و تغییر می‌دهد؛ افراد بالاتر را نمی‌بیند.",financialSelf:"خودتان",editFinancial:"ویرایش تنظیمات مالی",saveFinancial:"ذخیره تنظیمات مالی",financialSaved:"تنظیمات مالی ذخیره شد.",userPermsTitle:"دسترسی‌های کاربران",userPermsNote:"دسترسی هر شخص را اینجا تنظیم کنید. فقط مدیر مجموعه می‌تواند مدیریت دسترسی‌ها را بدهد.",saveUserPerms:"ذخیره دسترسی‌ها",userPermsSaved:"دسترسی‌ها ذخیره شد.",noAccessUsers:"هنوز کاربری نیست."},
+    tr:{permTitle:"Bu kişinin yetkileri",permInviteCheck:"Davet edebilir",permNote:"Onay kutusunun varsayılanı bu rol için kuruluş ayarlarından gelir. Değiştirmek yalnızca bu kişi için istisna koyar; varsayılana döndürmek istisnayı kaldırır.",permManageAccess:"İzinleri yönetme",permEditFinancial:"Mali ayarları düzenleme",financialSettingsTitle:"Mali ayarlar",financialSettingsNote:"Kuruluş yöneticisi kendi ve tüm üyelerin mali ayarlarını görebilir ve düzenleyebilir. Bu izne sahip kişi yalnızca kendisinin, altındakilerin ve kendi davetlilerinin ayarlarını görebilir ve düzenleyebilir; üsttekileri göremez.",financialSelf:"Siz",editFinancial:"Mali ayarları düzenle",saveFinancial:"Mali ayarları kaydet",financialSaved:"Mali ayarlar kaydedildi.",userPermsTitle:"Kullanıcı izinleri",userPermsNote:"Her kişinin izinlerini burada ayarlayın. İzin yönetimini yalnızca kuruluş yöneticisi verebilir.",saveUserPerms:"İzinleri kaydet",userPermsSaved:"İzinler kaydedildi.",noAccessUsers:"Henüz kullanıcı yok."},
+    fr:{permTitle:"Autorisations de cette personne",permInviteCheck:"Peut inviter",permNote:"La case par défaut vient des réglages de l’organisation pour ce rôle. La changer met une exception pour cette personne seulement ; revenir au défaut efface l’exception.",permManageAccess:"Gérer les autorisations",permEditFinancial:"Modifier les réglages financiers",financialSettingsTitle:"Réglages financiers",financialSettingsNote:"Le responsable de l’organisation peut voir et modifier ses réglages financiers et ceux de tous les membres. Une personne autorisée ne peut voir et modifier que les siens, ceux des personnes de rang inférieur et de ses invités ; jamais ceux des rangs supérieurs.",financialSelf:"Vous",editFinancial:"Modifier les réglages financiers",saveFinancial:"Enregistrer les réglages financiers",financialSaved:"Réglages financiers enregistrés.",userPermsTitle:"Autorisations des utilisateurs",userPermsNote:"Réglez ici les autorisations de chaque personne. Seul le responsable de l’organisation peut accorder la gestion des autorisations.",saveUserPerms:"Enregistrer les autorisations",userPermsSaved:"Autorisations enregistrées.",noAccessUsers:"Aucun utilisateur pour le moment."},
+    az:{permTitle:"Bu şəxsin icazələri",permInviteCheck:"Dəvət edə bilər",permNote:"İşarənin standartı bu rol üçün təşkilat ayarlarından gəlir. Dəyişmək yalnız bu şəxs üçün istisna qoyur; standarta qaytarmaq istisnanı silir.",permManageAccess:"İcazələri idarə etmək",permEditFinancial:"Maliyyə parametrlərini dəyişmək",financialSettingsTitle:"Maliyyə parametrləri",financialSettingsNote:"Təşkilat rəhbəri özünün və bütün üzvlərin maliyyə parametrlərini görə və dəyişə bilər. Bu icazəsi olan şəxs yalnız özünün, aşağı vəzifəlilərin və öz dəvətlilərinin parametrlərini görə və dəyişə bilər; yuxarı vəzifəliləri görə bilməz.",financialSelf:"Siz",editFinancial:"Maliyyə parametrlərini dəyiş",saveFinancial:"Maliyyə parametrlərini yadda saxla",financialSaved:"Maliyyə parametrləri yadda saxlanıldı.",userPermsTitle:"İstifadəçi icazələri",userPermsNote:"Hər şəxsin icazələrini burada təyin edin. İcazə idarəetməsini yalnız təşkilat rəhbəri verə bilər.",saveUserPerms:"İcazələri yadda saxla",userPermsSaved:"İcazələr yadda saxlanıldı.",noAccessUsers:"Hələ istifadəçi yoxdur."},
+    es:{permTitle:"Permisos de esta persona",permInviteCheck:"Puede invitar",permNote:"La casilla por defecto viene de los ajustes de la organización para este rol. Cambiarla pone una excepción solo para esta persona; volver al defecto borra la excepción.",permManageAccess:"Gestionar permisos",permEditFinancial:"Editar ajustes financieros",financialSettingsTitle:"Ajustes financieros",financialSettingsNote:"El gerente de la organización puede ver y editar sus ajustes financieros y los de todos los miembros. Una persona con este permiso solo puede ver y editar los suyos, los de personas de rango inferior y los de sus invitados; nunca los de rangos superiores.",financialSelf:"Usted",editFinancial:"Editar ajustes financieros",saveFinancial:"Guardar ajustes financieros",financialSaved:"Ajustes financieros guardados.",userPermsTitle:"Permisos de usuarios",userPermsNote:"Ajuste aquí los permisos de cada persona. Solo el gerente de la organización puede conceder la gestión de permisos.",saveUserPerms:"Guardar permisos",userPermsSaved:"Permisos guardados.",noAccessUsers:"Aún no hay usuarios."},
+    ru:{permTitle:"Права этого человека",permInviteCheck:"Может приглашать",permNote:"Галочка по умолчанию берётся из настроек организации для этой роли. Изменение делает исключение только для этого человека; возврат к значению по умолчанию убирает исключение.",permManageAccess:"Управление доступами",permEditFinancial:"Изменение финансовых настроек",financialSettingsTitle:"Финансовые настройки",financialSettingsNote:"Руководитель организации может видеть и изменять свои финансовые настройки и настройки всех участников. Человек с этим разрешением может видеть и изменять только свои, людей ниже по иерархии и своих приглашённых; людей выше он не видит.",financialSelf:"Вы",editFinancial:"Изменить финансовые настройки",saveFinancial:"Сохранить финансовые настройки",financialSaved:"Финансовые настройки сохранены.",userPermsTitle:"Права пользователей",userPermsNote:"Настраивайте права каждого человека здесь. Управление доступами может дать только руководитель организации.",saveUserPerms:"Сохранить права",userPermsSaved:"Права сохранены.",noAccessUsers:"Пользователей пока нет."},
+    ar:{permTitle:"صلاحيات هذا الشخص",permInviteCheck:"يمكنه الدعوة",permNote:"علامة الاختيار الافتراضية تأتي من إعدادات المنظمة لهذا الدور. تغييرها يضع استثناء لهذا الشخص فقط؛ وإعادتها إلى الافتراضي تمسح الاستثناء.",permManageAccess:"إدارة الصلاحيات",permEditFinancial:"تعديل الإعدادات المالية",financialSettingsTitle:"الإعدادات المالية",financialSettingsNote:"يمكن لمدير المنظمة رؤية وتعديل إعداداته المالية وإعدادات جميع الأعضاء. ويمكن للشخص صاحب هذه الصلاحية رؤية وتعديل إعداداته وإعدادات من هم أدنى منه ومدعويه فقط؛ ولا يرى من هم أعلى منه.",financialSelf:"أنت",editFinancial:"تعديل الإعدادات المالية",saveFinancial:"حفظ الإعدادات المالية",financialSaved:"تم حفظ الإعدادات المالية.",userPermsTitle:"صلاحيات المستخدمين",userPermsNote:"اضبط صلاحيات كل شخص هنا. لا يمكن منح إدارة الصلاحيات إلا لمدير المنظمة.",saveUserPerms:"حفظ الصلاحيات",userPermsSaved:"تم حفظ الصلاحيات.",noAccessUsers:"لا يوجد مستخدم بعد."},
+    pa:{permTitle:"ਇਸ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ",permInviteCheck:"ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",permNote:"ਚੈੱਕ ਦਾ ਡਿਫਾਲਟ ਇਸ ਭੂਮਿਕਾ ਲਈ ਸੰਸਥਾ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਤੋਂ ਆਉਂਦਾ ਹੈ। ਬਦਲਣ ਨਾਲ ਸਿਰਫ਼ ਇਸ ਵਿਅਕਤੀ ਲਈ ਛੋਟ ਲੱਗਦੀ ਹੈ; ਡਿਫਾਲਟ ਤੇ ਵਾਪਸ ਕਰਨ ਨਾਲ ਛੋਟ ਮਿਟ ਜਾਂਦੀ ਹੈ।",permManageAccess:"ਇਜਾਜ਼ਤਾਂ ਦਾ ਪ੍ਰਬੰਧ",permEditFinancial:"ਵਿੱਤੀ ਸੈਟਿੰਗਾਂ ਬਦਲਣਾ",financialSettingsTitle:"ਵਿੱਤੀ ਸੈਟਿੰਗਾਂ",financialSettingsNote:"ਸੰਸਥਾ ਮੈਨੇਜਰ ਆਪਣੀਆਂ ਅਤੇ ਸਾਰੇ ਮੈਂਬਰਾਂ ਦੀਆਂ ਵਿੱਤੀ ਸੈਟਿੰਗਾਂ ਦੇਖ ਅਤੇ ਬਦਲ ਸਕਦਾ ਹੈ। ਇਸ ਇਜਾਜ਼ਤ ਵਾਲਾ ਵਿਅਕਤੀ ਸਿਰਫ਼ ਆਪਣੀਆਂ, ਹੇਠਲੇ ਦਰਜੇ ਵਾਲਿਆਂ ਅਤੇ ਆਪਣੇ ਸੱਦੇ ਹੋਇਆਂ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਦੇਖ ਅਤੇ ਬਦਲ ਸਕਦਾ ਹੈ; ਉੱਪਰਲੇ ਦਰਜੇ ਵਾਲਿਆਂ ਨੂੰ ਨਹੀਂ ਦੇਖ ਸਕਦਾ।",financialSelf:"ਤੁਸੀਂ",editFinancial:"ਵਿੱਤੀ ਸੈਟਿੰਗਾਂ ਬਦਲੋ",saveFinancial:"ਵਿੱਤੀ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੋ",financialSaved:"ਵਿੱਤੀ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ।",userPermsTitle:"ਵਰਤੋਂਕਾਰ ਇਜਾਜ਼ਤਾਂ",userPermsNote:"ਹਰ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਇੱਥੇ ਤੈਅ ਕਰੋ। ਇਜਾਜ਼ਤ ਪ੍ਰਬੰਧ ਸਿਰਫ਼ ਸੰਸਥਾ ਮੈਨੇਜਰ ਦੇ ਸਕਦਾ ਹੈ।",saveUserPerms:"ਇਜਾਜ਼ਤਾਂ ਸੰਭਾਲੋ",userPermsSaved:"ਇਜਾਜ਼ਤਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ।",noAccessUsers:"ਅਜੇ ਕੋਈ ਵਰਤੋਂਕਾਰ ਨਹੀਂ।"},
+    hi:{permTitle:"इस व्यक्ति की अनुमतियाँ",permInviteCheck:"आमंत्रित कर सकता है",permNote:"चेक का डिफ़ॉल्ट इस भूमिका के लिए संगठन की सेटिंग से आता है। बदलने से केवल इस व्यक्ति के लिए अपवाद लगता है; डिफ़ॉल्ट पर लौटाने से अपवाद मिट जाता है।",permManageAccess:"अनुमतियाँ प्रबंधित करें",permEditFinancial:"वित्तीय सेटिंग बदलना",financialSettingsTitle:"वित्तीय सेटिंग",financialSettingsNote:"संगठन प्रबंधक अपनी और सभी सदस्यों की वित्तीय सेटिंग देख और बदल सकता है। इस अनुमति वाला व्यक्ति केवल अपनी, निम्न श्रेणी के लोगों और अपने आमंत्रितों की सेटिंग देख और बदल सकता है; उच्च श्रेणी के लोगों को नहीं देख सकता।",financialSelf:"आप",editFinancial:"वित्तीय सेटिंग बदलें",saveFinancial:"वित्तीय सेटिंग सहेजें",financialSaved:"वित्तीय सेटिंग सहेजी गई।",userPermsTitle:"उपयोगकर्ता अनुमतियाँ",userPermsNote:"हर व्यक्ति की अनुमतियाँ यहाँ तय करें। अनुमति प्रबंधन केवल संगठन प्रबंधक दे सकता है।",saveUserPerms:"अनुमतियाँ सहेजें",userPermsSaved:"अनुमतियाँ सहेजी गईं।",noAccessUsers:"अभी कोई उपयोगकर्ता नहीं है।"},
+    zh:{permTitle:"此人的权限",permInviteCheck:"可以邀请",permNote:"勾选默认值来自组织对该角色的设置。更改只为此人设置例外；恢复默认会清除例外。",permManageAccess:"管理权限",permEditFinancial:"编辑财务设置",financialSettingsTitle:"财务设置",financialSettingsNote:"组织经理可以查看和编辑自己及所有成员的财务设置。拥有此权限的人只能查看和编辑自己、级别较低者及其邀请者的设置；不能查看级别较高者。",financialSelf:"您",editFinancial:"编辑财务设置",saveFinancial:"保存财务设置",financialSaved:"财务设置已保存。",userPermsTitle:"用户权限",userPermsNote:"在此设置每个人的权限。只有组织经理可以授予权限管理。",saveUserPerms:"保存权限",userPermsSaved:"权限已保存。",noAccessUsers:"尚无用户。"},
+    it:{permTitle:"Autorizzazioni di questa persona",permInviteCheck:"Può invitare",permNote:"La spunta predefinita viene dalle impostazioni dell’organizzazione per questo ruolo. Cambiarla mette un’eccezione solo per questa persona; tornare al predefinito cancella l’eccezione.",permManageAccess:"Gestisci permessi",permEditFinancial:"Modifica impostazioni finanziarie",financialSettingsTitle:"Impostazioni finanziarie",financialSettingsNote:"Il responsabile dell’organizzazione può vedere e modificare le proprie impostazioni finanziarie e quelle di tutti i membri. Chi ha questo permesso può vedere e modificare solo le proprie, quelle delle persone di rango inferiore e dei propri invitati; mai quelle dei ranghi superiori.",financialSelf:"Tu",editFinancial:"Modifica impostazioni finanziarie",saveFinancial:"Salva impostazioni finanziarie",financialSaved:"Impostazioni finanziarie salvate.",userPermsTitle:"Permessi utenti",userPermsNote:"Imposta qui i permessi di ogni persona. Solo il responsabile dell’organizzazione può concedere la gestione dei permessi.",saveUserPerms:"Salva permessi",userPermsSaved:"Permessi salvati.",noAccessUsers:"Nessun utente per ora."},
+    tl:{permTitle:"Mga pahintulot ng taong ito",permInviteCheck:"Maaaring mag-imbita",permNote:"Ang default ng check ay galing sa settings ng organisasyon para sa role na ito. Ang pagbabago ay exception para sa taong ito lang; ang pagbabalik sa default ay nagbubura ng exception.",permManageAccess:"Pamahalaan ang mga pahintulot",permEditFinancial:"I-edit ang mga setting ng pananalapi",financialSettingsTitle:"Mga setting ng pananalapi",financialSettingsNote:"Maaaring makita at i-edit ng manager ng organisasyon ang sarili niyang mga setting ng pananalapi at ng lahat ng miyembro. Ang taong may pahintulot na ito ay maaari lamang makita at i-edit ang sa sarili, sa mas mababang ranggo, at sa sarili niyang mga inimbita; hindi kailanman ang mas mataas na ranggo.",financialSelf:"Ikaw",editFinancial:"I-edit ang mga setting ng pananalapi",saveFinancial:"I-save ang mga setting ng pananalapi",financialSaved:"Na-save ang mga setting ng pananalapi.",userPermsTitle:"Mga pahintulot ng user",userPermsNote:"Itakda dito ang pahintulot ng bawat tao. Tanging manager ng organisasyon ang maaaring magbigay ng pamamahala ng pahintulot.",saveUserPerms:"I-save ang mga pahintulot",userPermsSaved:"Na-save ang mga pahintulot.",noAccessUsers:"Wala pang user."},
+    uk:{permTitle:"Дозволи цієї людини",permInviteCheck:"Може запрошувати",permNote:"Позначка за замовчуванням береться з налаштувань організації для цієї ролі. Зміна робить виняток лише для цієї людини; повернення до значення за замовчуванням прибирає виняток.",permManageAccess:"Керування доступами",permEditFinancial:"Зміна фінансових налаштувань",financialSettingsTitle:"Фінансові налаштування",financialSettingsNote:"Керівник організації може бачити й змінювати свої фінансові налаштування та налаштування всіх учасників. Особа з цим дозволом може бачити й змінювати лише свої, людей нижчого рангу та своїх запрошених; людей вищого рангу вона не бачить.",financialSelf:"Ви",editFinancial:"Змінити фінансові налаштування",saveFinancial:"Зберегти фінансові налаштування",financialSaved:"Фінансові налаштування збережено.",userPermsTitle:"Дозволи користувачів",userPermsNote:"Налаштовуйте дозволи кожної людини тут. Керування доступами може надати лише керівник організації.",saveUserPerms:"Зберегти дозволи",userPermsSaved:"Дозволи збережено.",noAccessUsers:"Користувачів ще немає."}
   };
   /* ورژن 2.41: مدیر بالایی افراد زیری را با دعوت‌کننده‌شان می‌بیند
      (Davoud: «مدیر بالایی امکان مشاهده هم افراد زیری به همراه اینکه
@@ -511,7 +511,7 @@
     }
     lastActionAnchor="";
   },true);
-  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], editingBranch = null, editingMemberId = null, editingCustomRoleId = null, inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
+  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], financialRows = [], financialLoadFailed = false, editingFinancialId = null, editingBranch = null, editingMemberId = null, editingCustomRoleId = null, inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
   var inviteEmailState = {};
   /* ورژن 2.35: پشتیبان‌گیری / برگرداندن پشتیبان (restore-backup.js) */
   var backupState = {dest:"",branch:"",branches:{},parsed:null,fileName:"",
@@ -747,19 +747,19 @@
   /* ورژن 2.69: نقش‌های عمومی همه‌ی مجموعه‌ها. مدیر برنامه جدا و
      ثابت است؛ مدیر مجموعه بالاترین نقش داخل مجموعه است. */
   var ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,salesperson:6,warehouse_worker:7,driver:8,installer:9,employee:10};
-  var ROLE_PERM_KEYS=["can_invite","manage_access","view_members","view_reports","edit_records","delete_records","manage_branches","export_payroll"];
+  var ROLE_PERM_KEYS=["can_invite","manage_access","edit_financial_settings","view_members","view_reports","edit_records","delete_records","manage_branches","export_payroll"];
   var COMMON_ROLE_PERMS={
-    manager:{can_invite:true,manage_access:true,view_members:true,view_reports:true,edit_records:true,delete_records:true,manage_branches:true,export_payroll:true},
-    assistant_manager:{can_invite:false,manage_access:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
-    sales_manager:{can_invite:true,manage_access:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
-    store_manager:{can_invite:false,manage_access:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
-    supervisor:{can_invite:false,manage_access:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    accountant:{can_invite:false,manage_access:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:true},
-    salesperson:{can_invite:false,manage_access:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    warehouse_worker:{can_invite:false,manage_access:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    driver:{can_invite:false,manage_access:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    installer:{can_invite:false,manage_access:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    employee:{can_invite:false,manage_access:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false}
+    manager:{can_invite:true,manage_access:true,edit_financial_settings:true,view_members:true,view_reports:true,edit_records:true,delete_records:true,manage_branches:true,export_payroll:true},
+    assistant_manager:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
+    sales_manager:{can_invite:true,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
+    store_manager:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
+    supervisor:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
+    accountant:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:true},
+    salesperson:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
+    warehouse_worker:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
+    driver:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
+    installer:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
+    employee:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false}
   };
   function customRolesOf(o){ return (o&&o.customRoles)||[]; }
   function customRoleOf(o,role){
@@ -858,6 +858,45 @@
     var ov=myManageAccessOverride(o);
     return ov!==null?ov:!!rolePermsOf(o,o.myRole).manage_access; }
   function canDesignateAccess(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole==="manager"); }
+  function myFinancialOverride(o){
+    var perms=o&&o.membership&&o.membership.perms;
+    return perms&&typeof perms.edit_financial_settings==="boolean"?perms.edit_financial_settings:null;
+  }
+  function hasFinancialPermission(o){
+    o=o||activeOrg();
+    if(!(spaces&&o)||spaces.owner||isOrgBlocked(o)) return false;
+    if(o.myRole==="manager") return true;
+    var ov=myFinancialOverride(o);
+    return ov!==null?ov:!!rolePermsOf(o,o.myRole).edit_financial_settings;
+  }
+  function canSeeAccessTab(){ return canManageAccess()||hasFinancialPermission(); }
+  function canEditOwnFinancial(){ var o=activeOrg(); return !!(o&&!spaces.owner&&(o.myRole==="manager"||hasFinancialPermission(o))); }
+  function memberFinancialOverride(m){
+    if(m&&typeof m.edit_financial_override==="boolean") return m.edit_financial_override;
+    var perms=m&&m.perms;
+    return perms&&typeof perms.edit_financial_settings==="boolean"?perms.edit_financial_settings:null;
+  }
+  function memberFinancialChecked(m){
+    if(m&&m.role==="manager") return true;
+    var ov=memberFinancialOverride(m);
+    return ov!==null?ov:!!rolePermsOf(memberOrg(m),m&&m.role).edit_financial_settings;
+  }
+  function permFinancialValue(checked,o,role){
+    if(role==="manager") return "";
+    return checked===!!rolePermsOf(o,role).edit_financial_settings?"":String(!!checked);
+  }
+  function canEditFinancialMember(m){
+    var o=activeOrg(); if(!(spaces&&o&&m)||spaces.owner||isOrgBlocked(o)) return false;
+    if(typeof m.can_edit_financial==="boolean") return m.can_edit_financial;
+    var me=(WGSupa.user()||{}), myRank=roleRankOf(o,o.myRole), rank=roleRankOf(o,m.role);
+    if(m.user_id&&m.user_id===me.id) return canEditOwnFinancial();
+    if(o.myRole==="manager") return true;
+    if(rank<myRank) return false;
+    var myEmail=String(me.email||"").toLowerCase();
+    var directInvitee=!m.fromOrgMembers||(myEmail&&String(m.inviter_email||"").toLowerCase()===myEmail);
+    if(directInvitee) return true;
+    return hasFinancialPermission(o)&&rank>myRank;
+  }
   /* ورژن 2.49: دسترسی‌های شخصی با چک‌باکس تنظیم می‌شوند نه
      کومبوباکس (Davoud Dec 20). تیک پیش‌فرض از تنظیمات مجموعه و
      نسبت به نقش است؛ تغییر آن استثنای شخصی می‌گذارد و برگرداندن
@@ -1305,7 +1344,7 @@
       (pg.hasMore?'<button class="bigBtn light" type="button" id="orgListMore">'+t("showMore")+'</button>':'')+
       '</section>';
   }
-  /* ورژن 2.96/DEV 1.11: timezone, currency and organization language
+  /* ورژن 2.97/DEV 1.11: timezone, currency and organization language
      live only in organization create/edit (Davoud Dec 21). */
   function ownerSettingsHtml(){
     var o=selectedOrg();
@@ -1336,7 +1375,7 @@
   }
   function customRolePermHtml(role){
     var perms=role?rolePermsOf(selectedOrg(),role.role_key):{};
-    var labels={can_invite:"permInviteCheck",manage_access:"permManageAccess",view_members:"permViewMembers",
+    var labels={can_invite:"permInviteCheck",manage_access:"permManageAccess",edit_financial_settings:"permEditFinancial",view_members:"permViewMembers",
       view_reports:"permViewReports",edit_records:"permEditRecords",
       delete_records:"permDeleteRecords",manage_branches:"permManageBranches",
       export_payroll:"permExportPayroll"};
@@ -1388,7 +1427,12 @@
         'data-user-perm-access="'+esc(id)+'"'+
         (memberAccessChecked(m)?" checked":"")+
         (designate?"":" disabled")+'><span>'+
-        t("permManageAccess")+'</span></label></div>'+
+        t("permManageAccess")+'</span></label>'+
+        '<label class="checkRow"><input type="checkbox" '+
+        'data-user-perm-financial="'+esc(id)+'"'+
+        (memberFinancialChecked(m)?" checked":"")+
+        (designate?"":" disabled")+'><span>'+
+        t("permEditFinancial")+'</span></label></div>'+
         '<span><button class="smallBtn" type="button" '+
         'data-save-user-perms="'+esc(id)+'">'+
         t("saveUserPerms")+'</button></span></div>';
@@ -1397,9 +1441,31 @@
       t("userPermsTitle")+' · '+esc(o.name)+'</h2>'+
       '<p class="small">'+t("userPermsNote")+'</p>'+list+'</section>';
   }
+  function financialSettingsHtml(o){
+    if(!o||!(canManageAccess()||hasFinancialPermission(o))) return "";
+    var rows=(financialRows||[]).filter(function(m){return m.membership_org_id===o.id;});
+    if(!rows.length&&o.membership){
+      var me=WGSupa.user()||{};
+      rows=[{membership_id:o.membership.id,user_id:me.id,name:inviterName(),email:me.email||"",role:o.myRole,membership_org_id:o.id,pay_settings:o.membership.pay_settings||null,is_self:true,can_edit_financial:canEditOwnFinancial()}];
+      (orgMemberRows||[]).forEach(function(m){ if(canEditFinancialMember(m)) rows.push(m); });
+    }
+    var list=rows.length?rows.map(function(m){
+      var id=m.membership_id||m.id;
+      return '<div class="branchRow"><div><strong>'+esc(m.name||m.email||"")+'</strong>'+
+        (m.is_self?' <span class="chip">'+t("financialSelf")+'</span>':'')+
+        '<div class="small">'+esc(m.email||"")+(m.email?' · ':'')+esc(roleLabelFor(o,m.role))+'</div></div>'+
+        '<span><button class="smallBtn" type="button" data-edit-financial="'+esc(id)+'">'+t("editFinancial")+'</button></span></div>'+
+        (editingFinancialId===id?'<div class="memberEditForm">'+memberPayHtml(m,"financialEdit")+
+          '<button class="bigBtn teal" type="button" data-save-financial="'+esc(id)+'">'+t("saveFinancial")+'</button>'+
+          '<button class="bigBtn light" type="button" data-cancel-financial="1">'+t("cancelEdit")+'</button></div>':'');
+    }).join(""):'<p class="small">'+t("noAccessUsers")+'</p>';
+    return '<section class="card" id="financialSettings"><h2>'+t("financialSettingsTitle")+' · '+esc(o.name)+'</h2>'+
+      '<p class="small">'+t("financialSettingsNote")+'</p>'+list+'</section>';
+  }
   function accessHtml(o){
-    if(!o||!canManageAccess()) return "";
-    return inviteRolesHtml(o)+customRolesHtml(o)+userPermsHtml(o);
+    if(!o||!canSeeAccessTab()) return "";
+    if(!canManageAccess()) return financialSettingsHtml(o);
+    return inviteRolesHtml(o)+customRolesHtml(o)+userPermsHtml(o)+financialSettingsHtml(o);
   }
   function inviteLangOptions(){
     return WGInvite.LANGUAGES.map(function(code){
@@ -1442,7 +1508,7 @@
     if(canManageOrg()||canInvite()) tabs.push(["invites",t("invites")]);
     if(spaces.owner) tabs.push(["orgs",t("orgsTab")]);
     if(canSeeBranches()) tabs.push(["branches",t("branches")]);
-    if(canManageAccess()) tabs.push(["access",t("accessTab")]);
+    if(canSeeAccessTab()) tabs.push(["access",t("accessTab")]);
     tabs.push(settings,backup,["user",t("userTab")]);
     return tabs;
   }
@@ -1690,7 +1756,7 @@
       blocked:!!m.blocked, branch_id:m.branch_id||"", branch_ids:m.branch_ids||null,
       org_names:o?o.name:"", inviter_name:m.inviter_name||"",
       inviter_email:m.inviter_email||"",
-      can_invite_override:(typeof m.can_invite_override==="boolean"?m.can_invite_override:null), perms:m.perms||null, pay_settings:m.pay_settings||null};
+      can_invite_override:(typeof m.can_invite_override==="boolean"?m.can_invite_override:null), edit_financial_override:(typeof m.edit_financial_override==="boolean"?m.edit_financial_override:null), can_edit_financial:(typeof m.can_edit_financial==="boolean"?m.can_edit_financial:null), perms:m.perms||null, pay_settings:m.pay_settings||null};
   }
   function ensureMemberLink(m){
     if(!m||!m._synthetic||!m.invitation_id)
@@ -1735,25 +1801,27 @@
   function memberPay(m){
     return WGPersonalSettings.normalizePay(m&&m.pay_settings,lang());
   }
-  function memberPayHtml(m){
+  function memberPayHtml(m,prefix){
+    prefix=prefix||"memberEdit";
     var v=memberPay(m);
     return '<label class="f">'+esc(ps("paySettings"))+'</label>'+
-      '<label class="f" for="memberEditRate">'+esc(ps("hourlyRate"))+'</label>'+
-      '<input type="number" id="memberEditRate" min="0" step="0.01" inputmode="decimal" placeholder="25" value="'+esc(v.rate||"")+'">'+
-      '<label class="f" for="memberEditPercent">'+esc(ps("commissionPercent"))+'</label>'+
-      '<input type="number" id="memberEditPercent" min="0" step="0.01" inputmode="decimal" placeholder="5" value="'+esc(v.percent||"")+'">'+
-      '<label class="f" for="memberEditTaxRate">'+esc(ps("taxRate"))+'</label>'+
-      '<input type="number" id="memberEditTaxRate" min="0" step="0.01" inputmode="decimal" placeholder="13" value="'+esc(v.taxRate)+'">'+
-      '<label class="f" for="memberEditAnchor">'+esc(ps("anchor"))+'</label>'+
-      '<input type="text" id="memberEditAnchor" inputmode="numeric" placeholder="YYYY-MM-DD" dir="ltr" autocomplete="off" value="'+esc(v.anchor)+'">';
+      '<label class="f" for="'+prefix+'Rate">'+esc(ps("hourlyRate"))+'</label>'+
+      '<input type="number" id="'+prefix+'Rate" min="0" step="0.01" inputmode="decimal" placeholder="25" value="'+esc(v.rate||"")+'">'+
+      '<label class="f" for="'+prefix+'Percent">'+esc(ps("commissionPercent"))+'</label>'+
+      '<input type="number" id="'+prefix+'Percent" min="0" step="0.01" inputmode="decimal" placeholder="5" value="'+esc(v.percent||"")+'">'+
+      '<label class="f" for="'+prefix+'TaxRate">'+esc(ps("taxRate"))+'</label>'+
+      '<input type="number" id="'+prefix+'TaxRate" min="0" step="0.01" inputmode="decimal" placeholder="13" value="'+esc(v.taxRate)+'">'+
+      '<label class="f" for="'+prefix+'Anchor">'+esc(ps("anchor"))+'</label>'+
+      '<input type="text" id="'+prefix+'Anchor" inputmode="numeric" placeholder="YYYY-MM-DD" dir="ltr" autocomplete="off" value="'+esc(v.anchor)+'">';
   }
-  function readMemberPay(){
+  function readMemberPay(prefix){
+    prefix=prefix||"memberEdit";
     var val=function(id){var el=document.getElementById(id);return el?el.value:"";};
-    var rate=Number(val("memberEditRate")||0),percent=Number(val("memberEditPercent")||0),tax=Number(val("memberEditTaxRate")||0);
+    var rate=Number(val(prefix+"Rate")||0),percent=Number(val(prefix+"Percent")||0),tax=Number(val(prefix+"TaxRate")||0);
     if(!isFinite(rate)||rate<0) throw new Error(ps("enterRate"));
     if(!isFinite(percent)||percent<0) throw new Error(ps("enterPercent"));
     if(!isFinite(tax)||tax<0) throw new Error(ps("enterTaxRate"));
-    return WGPersonalSettings.normalizePay({rate:rate,percent:percent,taxRate:tax,anchor:val("memberEditAnchor")},lang());
+    return WGPersonalSettings.normalizePay({rate:rate,percent:percent,taxRate:tax,anchor:val(prefix+"Anchor")},lang());
   }
   function memberEditFormHtml(m){
     var p=m.profiles||{};
@@ -1771,7 +1839,7 @@
       choiceHtml("memberEditRole",(function(){var mo=memberOrg(m);var rs=isProgramManager()?["manager"]:allRolesOf(mo);if(!isProgramManager()&&m.role&&rs.indexOf(m.role)<0)rs.push(m.role);return rs.map(function(r){return {value:r,label:roleLabelFor(mo,r)};});})(),m.role,null,t("inviteRole"))+
       (showBranch?'<label class="f">'+t("inviteBranch")+'</label>'+
       branchChecklistHtml("memberEditBranch",branchIds):'')+
-      memberPayHtml(m)+
+      (canEditFinancialMember(m)&&!m._payUnknown?memberPayHtml(m):"")+
       inviteeOrgsHtml(m)+
       '<button class="bigBtn teal" type="button" data-save-member="'+esc(m.id)+'">'+t("saveMember")+'</button>'+
       '<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button></div>';
@@ -1883,16 +1951,18 @@
     catch(e){ return null; }
   }
   function payReadOnly(){
-    /* ورژن 2.54: inside an organization pay is set by the parent;
-       only مدیر برنامه (no parent) and فضای شخصی stay editable. */
-    return !!(activeOrg()&&!(spaces&&spaces.owner));
+    /* مدیر مجموعه و شخص دارای دسترسی مالی تنظیمات خودش را تغییر
+       می‌دهد؛ بقیه در مجموعه فقط خواندنی می‌بینند. */
+    return !!(activeOrg()&&!(spaces&&spaces.owner)&&
+      (!canEditOwnFinancial()||financialLoadFailed));
   }
   function personalSettings(){
     var v=WGPersonalSettings.normalize(personalSettingsSaved(),lang());
     if(!personalSettingsSaved()) v.appLang=lang();
     var o=activeOrg();
-    if(o&&o.membership&&o.membership.pay_settings)
-      Object.assign(v,WGPersonalSettings.normalizePay(o.membership.pay_settings,lang()));
+    var selfRow=o&&(financialRows||[]).find(function(m){return m.membership_org_id===o.id&&m.is_self;});
+    var pay=(selfRow&&selfRow.pay_settings)||(o&&o.membership&&o.membership.pay_settings);
+    if(pay) Object.assign(v,WGPersonalSettings.normalizePay(pay,lang()));
     return v;
   }
   function savePersonalSettings(values){
@@ -2029,7 +2099,7 @@
     if(orgTab==="user") return userPanelHtml();
     var o=activeOrg();
     if(orgTab==="orgs") return organizationsHtml();
-    if(orgTab==="access"&&o&&canManageAccess())
+    if(orgTab==="access"&&o&&canSeeAccessTab())
       return accessHtml(o);
     if(orgTab==="access") orgTab="settings";
     if(orgTab==="settings"){
@@ -2167,7 +2237,7 @@
   function msgFallbackSection(){
     var ids={invites:["inviteFormSection","myInviteesCard","orgMembersCard","myInvitesCard"],
       orgs:["organizationsCard"],branches:["branchesCard"],
-      access:["inviteRolesSettings","customRolesSettings","userPermsSettings"],
+      access:["financialSettings","inviteRolesSettings","customRolesSettings","userPermsSettings"],
       settings:["settingsCard","inviteTemplateSettings","dangerCard"],
       backup:["backupCard"],user:["userCard"]};
     var list=(typeof orgTab!=="undefined"&&ids[orgTab])||[];
@@ -2413,7 +2483,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-retry-invitees]"),function(btn){btn.onclick=function(){btn.disabled=true;loadOrgData().then(render).catch(function(){render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-member]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-member");var m=findMemberRow(id);if(m&&m._synthetic){ensureMemberLink(m).then(function(){editingMemberId=m.id;render();loadInviteeOrgs(m);}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});return;}editingMemberId=editingMemberId===id?null:id;render();if(editingMemberId&&m)loadInviteeOrgs(m);};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var pay;try{pay=readMemberPay();}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined,pay):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined,pay);}).then(function(){editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=/set_member_pay_settings|pay_settings/i.test(e.message||"")?ps("paySetup"):/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var pay;try{pay=(canEditFinancialMember(m)&&!m._payUnknown)?readMemberPay():undefined;}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined,pay):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined,pay);}).then(function(){editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=/set_member_pay_settings|pay_settings/i.test(e.message||"")?ps("paySetup"):/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||!canInvite()||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.inviteLinkInfo(inv.id).then(function(rw){var r2=Array.isArray(rw)?rw[0]:rw;return !!(r2&&r2.has_account);}).catch(function(){return knownExistingEmail(inv.email);}).then(function(existing){return WGSupa.sendInvitationEmail(inv.id,inviteSubject(orgById(inv.org_id)||o,inv.language),inviteTextFor(o,inv,existing));}).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+friendly(e)+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"branches";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
@@ -2554,7 +2624,10 @@
       var again=document.getElementById("orgListSearch");if(again)again.focus();
     };
     if((b=document.getElementById("orgListMore")))b.onclick=function(){orgListShown+=WGMemberSearch.PAGE;render();};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-user-perms]"),function(btn){btn.onclick=function(){var o=selectedOrg();if(!o||!canManageAccess())return;var id=btn.getAttribute("data-save-user-perms");var m=(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var invEl=document.querySelector('[data-user-perm-invite="'+id+'"]');var accEl=document.querySelector('[data-user-perm-access="'+id+'"]');var canInv=permInviteValue(!!(invEl&&invEl.checked),o,m.role);var canAcc=canDesignateAccess()?permAccessValue(!!(accEl&&accEl.checked),o,m.role):undefined;btn.disabled=true;WGSupa.setMemberPermissions(id,canInv,canAcc).then(function(){msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-user-perms]"),function(btn){btn.onclick=function(){var o=selectedOrg();if(!o||!canManageAccess())return;var id=btn.getAttribute("data-save-user-perms");var m=(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var invEl=document.querySelector('[data-user-perm-invite="'+id+'"]');var accEl=document.querySelector('[data-user-perm-access="'+id+'"]');var finEl=document.querySelector('[data-user-perm-financial="'+id+'"]');var canInv=permInviteValue(!!(invEl&&invEl.checked),o,m.role);var canAcc=canDesignateAccess()?permAccessValue(!!(accEl&&accEl.checked),o,m.role):undefined;var canFin=canDesignateAccess()?permFinancialValue(!!(finEl&&finEl.checked),o,m.role):undefined;btn.disabled=true;WGSupa.setMemberPermissions(id,canInv,canAcc,canFin).then(function(){msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-financial");editingFinancialId=editingFinancialId===id?null:id;render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-financial]"),function(btn){btn.onclick=function(){editingFinancialId=null;render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay;try{pay=readMemberPay("financialEdit");}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}btn.disabled=true;WGSupa.setMemberPaySettings(id,pay).then(function(){m.pay_settings=pay;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("inviteRolesSave")))b.onclick=saveInviteRoles;
     if((b=document.getElementById("customRoleSave")))b.onclick=saveCustomRole;
     if((b=document.getElementById("customRoleCancel")))b.onclick=function(){editingCustomRoleId=null;render();};
@@ -2577,13 +2650,22 @@
     if((b=document.getElementById("saveSettingsBtn")))b.onclick=function(){
       var values; try{ values=readPersonalSettingsForm(); }
       catch(e){ msgSeq++;msg=e.message; msgErr=true; render(); return; }
-      savePersonalSettings(values).then(function(){
+      var o=activeOrg(), pay=WGPersonalSettings.normalizePay(values,lang());
+      var savePay=(o&&canEditOwnFinancial()&&o.membership&&o.membership.id)
+        ? WGSupa.setMemberPaySettings(o.membership.id,pay).then(function(){o.membership.pay_settings=pay;})
+        : Promise.resolve();
+      savePay.then(function(){return savePersonalSettings(values);}).then(function(){
         msgSeq++;msg=ps("settingsSaved"); msgErr=false; render();
       }).catch(function(e){ msgSeq++;msg=settingsSaveError(e); msgErr=true; render(); });
     };
     if((b=document.getElementById("resetSettingsBtn")))b.onclick=function(){
       if(!confirm(ps("confirmResetSettings"))) return;
-      savePersonalSettings(Object.assign(WGPersonalSettings.defaults("en"),payReadOnly()?WGPersonalSettings.normalizePay(personalSettings(),lang()):{})).then(function(){
+      var resetValues=Object.assign(WGPersonalSettings.defaults("en"),payReadOnly()?WGPersonalSettings.normalizePay(personalSettings(),lang()):{});
+      var ro=activeOrg(), resetPay=WGPersonalSettings.normalizePay(resetValues,lang());
+      var resetSave=(ro&&canEditOwnFinancial()&&ro.membership&&ro.membership.id)
+        ? WGSupa.setMemberPaySettings(ro.membership.id,resetPay).then(function(){ro.membership.pay_settings=resetPay;})
+        : Promise.resolve();
+      resetSave.then(function(){return savePersonalSettings(resetValues);}).then(function(){
         msgSeq++;msg=ps("resetSettingsDone"); msgErr=false; render();
       }).catch(function(e){ msgSeq++;msg=settingsSaveError(e); msgErr=true; render(); });
     };
@@ -2773,11 +2855,12 @@
       : WGSupa.claimMyInviteeLinks().then(function(){ claimedLinkKeys[claimKey]=1; });
     if(preserveMsg) claim=claim.catch(function(){});
     return claim.then(function(){
-      var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[]; orgMemberRows=[];
+      var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[]; orgMemberRows=[]; financialRows=[]; financialLoadFailed=false;
       var jobs=[];
       if(o && WGSupa.isUuid(o.id) && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
         if(canSeeBranches()) jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){branchRows=[];if(!preserveMsg){lastActionAnchor="";lastActionSection="branchesCard";msgSeq++;msg=friendly(e);msgErr=true;}}));
         if(canSeeOrgMembers()) jobs.push(WGSupa.orgMembersBelow(o.id).then(function(r){orgMemberRows=r||[];}).catch(function(){orgMemberRows=[];}));
+        if(!isProgramManager()) jobs.push(WGSupa.financialMembers(o.id).then(function(r){financialRows=r||[];financialLoadFailed=false;var self=financialRows.find(function(m){return m.is_self;});if(self&&o.membership)o.membership.pay_settings=self.pay_settings;}).catch(function(){financialRows=[];financialLoadFailed=!(o.membership&&o.membership.pay_settings);}));
         if(canInvite()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
       }
       jobs.push(WGSupa.myAllInvitees().catch(function(){return WGSupa.myAllInvitees();}).then(function(r){memberRows=r||[];inviteeLoadFailed=false;}).catch(function(){return WGSupa.myInviteesFallback().then(function(r){memberRows=r||[];inviteeLoadFailed=true;}).catch(function(){memberRows=[];inviteeLoadFailed=true;});}));
@@ -3099,8 +3182,8 @@
     if (accountGuardDone) return Promise.resolve();
     accountGuardDone = true;
     return WGSupa.signOut().catch(function () {}).then(function () {
-      spaces = null; branchRows = []; inviteRows = []; myInviteRows = [];
-      memberRows = []; orgMemberRows = []; mode = "in";
+      spaces = null; branchRows = []; inviteRows = []; myInviteRows = []; financialRows = [];
+      memberRows = []; orgMemberRows = []; financialRows = []; editingFinancialId = null; mode = "in";
       msgSeq++;msg = t(reason === "deleted" ? "deletedLoginMsg" : "blockedLoginMsg");
       msgErr = true; render();
     });
@@ -3188,7 +3271,7 @@
       .catch(function (e) {
         if (e && e.accountBlocked) return;
         if (e && e.sessionExpired) {
-          spaces = null; branchRows = []; inviteRows = []; myInviteRows = [];
+          spaces = null; branchRows = []; inviteRows = []; myInviteRows = []; financialRows = [];
               status = t("connected"); msgSeq++;msg = t("sessionExpired"); msgErr = true; render(); return;
         }
         spaces = { owner: false, orgs: [] }; msgSeq++;msg = friendly(e); msgErr = true; render();

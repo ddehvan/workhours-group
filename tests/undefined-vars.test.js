@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.96: DEV 1.6 Save threw ReferenceError: linkId is not defined
+/* ورژن 2.97: DEV 1.6 Save threw ReferenceError: linkId is not defined
    (supabase-client.js:575:39). Root cause: the invitee-link pay block
    was duplicated into updateDescendantMember, where linkId does not
    exist, and updateMyInviteeLink never saved pay at all. A no-undef
@@ -13,8 +13,8 @@ for(const dir of [root,path.join(root,"dev")]){
   ok(!auth.includes('t(mine.length?"noMemberMatch":"noMyInvitees")'),
      dir+" no undefined mine in inviteeOrgsHtml");
   ok(auth.includes('t("inviteeNoOrg")'),dir+" empty org list message");
-  const desc=client.slice(client.indexOf("updateDescendantMember:"),
-    client.indexOf("deleteDescendantUser:"));
+  const descEnd=[client.indexOf("setMemberPermissions:"),client.indexOf("deleteDescendantUser:")].filter(x=>x>client.indexOf("updateDescendantMember:")).sort((a,b)=>a-b)[0];
+  const desc=client.slice(client.indexOf("updateDescendantMember:"),descEnd);
   const link=client.slice(client.indexOf("updateMyInviteeLink:"),
     client.indexOf("deleteMyInviteeLink:"));
   ok(!desc.includes("linkId"),dir+" descendant path has no linkId");
@@ -27,8 +27,8 @@ for(const dir of [root,path.join(root,"dev")]){
   ok(link.includes("p_membership: null, p_link: linkId, p_pay: pay"),
      dir+" invitee-link pay uses link");
 }
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.96"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v135"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.97"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v136"),"cache");
 /* Behaviour: both Save paths complete and send pay exactly once. */
 global.WGSupabaseConfig={url:"https://example.supabase.co",publishableKey:"pub"};
 global.localStorage={getItem:()=>JSON.stringify({access_token:"t",refresh_token:"r",

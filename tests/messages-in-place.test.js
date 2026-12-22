@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.96: Davoud liked the email-sent message under its
+/* ورژن 2.97: Davoud liked the email-sent message under its
    invitation («چه خوب که پیغام زیرش نمایش داده شد») and said
    «همه پیغام ها باید اینجوری باشد»; messages previously showed at
    the top of the page. Every success/error/info message now sits
@@ -49,7 +49,7 @@ ok(!auth.includes("return raw;"),"raw fallback removed");
 ok(auth.includes("function cleanMsgText"),"technical text sanitized");
 ok(/supabase\\\/\|SQL Editor\|schema cache\|duplicate key/.test(auth),"SQL/DB text mapped to generic");
 const rawAssigns=[...auth.matchAll(/msg\s*=\s*e\.message/g)];
-ok(rawAssigns.length===2,"only localized validation messages use e.message: "+rawAssigns.length);
+ok(rawAssigns.length===3,"only localized validation messages use e.message: "+rawAssigns.length);
 ok(auth.includes("catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}"),
   "member-pay validation is localized");
 ok(auth.includes("catch(e){ msgSeq++;msg=e.message; msgErr=true; render(); return; }"),
@@ -64,7 +64,7 @@ ok(css.includes(".backupStatus.err{display:block;background:#ffe3e3;border:2px s
 ok(auth.includes('class="pwMismatch msg err"'),"password mismatch red in place");
 ok(!auth.includes('role="alert"'),"no alert role boxes");
 
-ok(read("index.html").includes("Version 2.96"),"version");
-ok(read("app.js").includes('version:"ورژن 2.96"'),"FA ورژن");
-ok(read("sw.js").includes("workhours-group-v135"),"cache");
+ok(read("index.html").includes("Version 2.97"),"version");
+ok(read("app.js").includes('version:"ورژن 2.97"'),"FA ورژن");
+ok(read("sw.js").includes("workhours-group-v136"),"cache");
 console.log("messages-in-place tests passed:",n);

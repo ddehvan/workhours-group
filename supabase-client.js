@@ -611,7 +611,7 @@ var WGSupa = (function () {
         }).then(function () { return r; });
       });
     },
-    setMemberPermissions: function (membershipId, canInvite, manageAccess) {
+    setMemberPermissions: function (membershipId, canInvite, manageAccess, editFinancial) {
       return req("POST", "/rest/v1/rpc/set_member_permissions", {
         p_membership: membershipId,
         p_can_invite: canInvite === "true" ? true :
@@ -619,6 +619,23 @@ var WGSupa = (function () {
         p_manage_access: manageAccess === "true" ? true :
           manageAccess === "false" ? false : null,
         p_manage_access_set: manageAccess !== undefined
+      }).then(function (r) {
+        if (editFinancial === undefined) return r;
+        return req("POST", "/rest/v1/rpc/set_member_financial_permission", {
+          p_membership: membershipId,
+          p_edit_financial: editFinancial === "true" ? true :
+            editFinancial === "false" ? false : null
+        }).then(function () { return r; });
+      });
+    },
+    financialMembers: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/financial_members",
+        { p_org: orgId });
+    },
+    setMemberPaySettings: function (membershipId, pay) {
+      return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
+        p_membership: membershipId, p_link: null, p_pay: pay
       });
     },
     deleteDescendantUser: function (membershipId) {
@@ -768,6 +785,7 @@ var WGSupa = (function () {
           r.branch_id = r.branch_id || i.branch_id || null;
           r.branch_ids = r.branch_ids || i.branch_ids || null;
           r.perms = r.perms || i.perms || null;
+          if (!("pay_settings" in i)) r._payUnknown = true;
           r.pay_settings = r.pay_settings || i.pay_settings || null;
           if (i.status === "pending") { r.pending_count++; r._invitationId = i.id; }
           if (i.status === "accepted") r.status = "accepted";
@@ -791,6 +809,7 @@ var WGSupa = (function () {
           r.status = "accepted";
           r.blocked = !!p.blocked || m.status === "blocked";
           r.membership_id = r.membership_id || m.id;
+          if (!("pay_settings" in m)) r._payUnknown = true;
           if (m.pay_settings) r.pay_settings = m.pay_settings;
           r.membership_org_id = r.membership_org_id || m.org_id;
           var mbs = (m.membership_branches || []).map(function (x) { return x.branch_id; }).filter(Boolean);
