@@ -2127,14 +2127,140 @@
       '<p class="small">'+esc(clockTodayKey())+'</p><div class="clockStatus">'+esc(status)+'</div>'+branchHtml+
       '<button class="bigBtn '+(open?"danger":"teal")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+esc(t(open?"clockOut":"clockIn"))+'</button></section>'+saleFormHtml(o)+payItemsManageHtml(o)+manualClockHtml(o)+clockTableHtml(o)+ownPayReportHtml(o);
   }
+
+  /* Dual-camera trial: rear is the main photo and the front selfie is
+     small at bottom-right. Try both cameras together first; if the
+     phone/browser refuses, capture rear then front sequentially. Every
+     failure resolves to no photo, so clocking is never blocked. */
+  function clockPhotoTimeout(promise,ms){
+    return Promise.race([promise,new Promise(function(_,reject){
+      setTimeout(function(){reject(new Error("camera timeout"));},ms);})]);
+  }
+  function stopCameraStream(stream){
+    try{(stream&&stream.getTracks?stream.getTracks():[]).forEach(function(tr){tr.stop();});}catch(e){}
+  }
+  function cameraStream(facing){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+      return Promise.reject(new Error("camera unavailable"));
+    return clockPhotoTimeout(navigator.mediaDevices.getUserMedia({
+      audio:false,video:{facingMode:{ideal:facing},
+        width:{ideal:1280},height:{ideal:960}}}),4500);
+  }
+  function captureCameraCanvas(stream,mirror){
+    return new Promise(function(resolve){
+      var video=document.createElement("video"),done=false;
+      function finish(canvas){if(done)return;done=true;stopCameraStream(stream);
+        try{video.pause();video.srcObject=null;}catch(e){}resolve(canvas||null);}
+      var timer=setTimeout(function(){finish(null);},3500);
+      video.muted=true;video.playsInline=true;video.setAttribute("playsinline","");
+      video.onloadedmetadata=function(){
+        var play=video.play();if(play&&play.catch)play.catch(function(){});
+        setTimeout(function(){
+          try{
+            var vw=video.videoWidth||1280,vh=video.videoHeight||960;
+            var scale=Math.min(1,1280/Math.max(vw,vh));
+            var canvas=document.createElement("canvas");
+            canvas.width=Math.max(1,Math.round(vw*scale));
+            canvas.height=Math.max(1,Math.round(vh*scale));
+            var ctx=canvas.getContext("2d");
+            if(mirror){ctx.translate(canvas.width,0);ctx.scale(-1,1);}
+            ctx.drawImage(video,0,0,canvas.width,canvas.height);
+            clearTimeout(timer);finish(canvas);
+          }catch(e){clearTimeout(timer);finish(null);}
+        },250);
+      };
+      video.onerror=function(){clearTimeout(timer);finish(null);};
+      try{video.srcObject=stream;}catch(e){clearTimeout(timer);finish(null);}
+    });
+  }
+  function captureOneCamera(facing,mirror){
+    return cameraStream(facing).then(function(stream){
+      return captureCameraCanvas(stream,mirror);
+    }).catch(function(){return null;});
+  }
+  function captureDualCamera(){
+    return Promise.allSettled([cameraStream("environment"),cameraStream("user")])
+    .then(function(results){
+      var rearStream=results[0].status==="fulfilled"?results[0].value:null;
+      var frontStream=results[1].status==="fulfilled"?results[1].value:null;
+      if(rearStream&&frontStream){
+        return Promise.all([captureCameraCanvas(rearStream,false),
+          captureCameraCanvas(frontStream,true)]);
+      }
+      var rearP=rearStream?captureCameraCanvas(rearStream,false):
+        captureOneCamera("environment",false);
+      return rearP.then(function(rear){
+        var frontP=frontStream?captureCameraCanvas(frontStream,true):
+          captureOneCamera("user",true);
+        return frontP.then(function(front){return [rear,front];});
+      });
+    }).catch(function(){return [null,null];});
+  }
+  function dualCameraBlob(o,branchId,isOut,when){
+    var policy=o&&o.membership&&o.membership.photo_policy;
+    if(policy==="off")return Promise.resolve(null);
+    return captureDualCamera().then(function(pair){
+      var rear=pair[0],front=pair[1],main=rear||front;
+      if(!main)return null;
+      var w=main.width,h=main.height,band=Math.max(54,Math.round(h*0.11));
+      var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+      var ctx=canvas.getContext("2d");ctx.drawImage(main,0,0,w,h);
+      if(rear&&front){
+        var iw=Math.round(w*0.28),ih=Math.round(iw*front.height/front.width);
+        var ix=w-iw-16,iy=h-ih-band-12;
+        ctx.fillStyle="#ffffff";ctx.fillRect(ix-4,iy-4,iw+8,ih+8);
+        ctx.drawImage(front,ix,iy,iw,ih);
+      }
+      ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h-band,w,band);
+      ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";
+      ctx.font="bold "+Math.max(22,Math.round(band*0.34))+"px sans-serif";
+      var branch=(branchRows||[]).find(function(b){return b.id===branchId;});
+      var label=clockTodayKey()+"  "+clockTime(when.toISOString())+"  "+
+        t(isOut?"clockOut":"clockIn")+"  "+(branch?branch.name:o.name);
+      ctx.fillText(label,18,h-band/2,w-36);
+      return new Promise(function(resolve){
+        if(canvas.toBlob)canvas.toBlob(resolve,"image/jpeg",0.82);
+        else resolve(null);
+      });
+    }).catch(function(){return null;});
+  }
+  function uploadDualCameraPhoto(o,blob,isOut){
+    if(!blob||!WGSupa.uploadClockPhoto)return Promise.resolve(null);
+    var uid=(WGSupa.user()||{}).id;if(!uid)return Promise.resolve(null);
+    var path=o.id+"/"+uid+"/"+Date.now()+"-"+(isOut?"out":"in")+".jpg";
+    return clockPhotoTimeout(WGSupa.uploadClockPhoto(blob,path),9000)
+      .then(function(){return path;}).catch(function(){return null;});
+  }
   function doClockPunch(){
     var o=activeOrg(); if(!o||!canClock()||clockBusy)return;
-    var open=clockOpen(), now=new Date().toISOString();
+    var open=clockOpen(), when=new Date(), now=when.toISOString();
     var branchId=(document.getElementById("clockBranch")||{}).value||(open&&open.branch_id)||(branchRows[0]&&branchRows[0].id)||null;
     clockBusy=true; render();
-    var job=open?WGSupa.request("PATCH","/rest/v1/records?id=eq."+open.id,{clock_out:now},{"Prefer":"return=representation"})
-      :WGSupa.insertRecord({client_id:"shift:"+Date.now()+":"+Math.random().toString(36).slice(2),org_id:o.id,branch_id:branchId,type:"shift",record_date:clockTodayKey(),clock_in:now});
-    job.then(function(){clockBusy=false;msgSeq++;msg=t("clockSaved");msgErr=false;return loadClockRows();})
+    dualCameraBlob(o,branchId,!!open,when).catch(function(){return null;})
+    .then(function(blob){return uploadDualCameraPhoto(o,blob,!!open);})
+    .catch(function(){return null;})
+    .then(function(photoPath){
+      function save(withSeparate){
+        if(open){
+          var row={clock_out:now};
+          if(photoPath){row.photo_path=photoPath;
+            if(withSeparate)row.clock_out_photo_path=photoPath;}
+          return WGSupa.request("PATCH","/rest/v1/records?id=eq."+open.id,row,
+            {"Prefer":"return=representation"});
+        }
+        var rec={client_id:"shift:"+Date.now()+":"+Math.random().toString(36).slice(2),
+          org_id:o.id,branch_id:branchId,type:"shift",
+          record_date:clockTodayKey(),clock_in:now};
+        if(photoPath){rec.photo_path=photoPath;
+          if(withSeparate)rec.clock_in_photo_path=photoPath;}
+        return WGSupa.insertRecord(rec);
+      }
+      return save(!!photoPath).catch(function(e){
+        if(photoPath&&/clock_(in|out)_photo_path|column|schema cache/i.test(e.message||""))
+          return save(false);
+        throw e;
+      });
+    }).then(function(){clockBusy=false;msgSeq++;msg=t("clockSaved");msgErr=false;return loadClockRows();})
       .then(render).catch(function(e){clockBusy=false;msgSeq++;msg=friendly(e);msgErr=true;lastActionSection="clockCard";render();});
   }
   function bottomTabs(){

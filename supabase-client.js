@@ -949,6 +949,29 @@ var WGSupa = (function () {
       if (userId) q += "&user_id=eq." + userId;
       return req("GET", q);
     },
+    uploadClockPhoto: function (blob, path) {
+      var u = api.user(); if (!u || !blob || !path)
+        return Promise.reject(new Error("photo upload unavailable"));
+      return ensureFreshSession(false).then(function () {
+        return fetch(cfg.url + "/storage/v1/object/clock-photos/" +
+          path.split("/").map(encodeURIComponent).join("/"), {
+          method: "POST",
+          headers: headers(true, { "Content-Type": "image/jpeg",
+            "x-upsert": "true" }),
+          body: blob
+        });
+      }).then(function (r) {
+        return r.text().then(function (txt) {
+          if (!r.ok) {
+            var data = null; try { data = txt ? JSON.parse(txt) : null; }
+            catch (e) { data = txt; }
+            var err = new Error(errorText(data, r.status));
+            err.status = r.status; err.data = data; throw err;
+          }
+          return path;
+        });
+      });
+    },
     insertRecord: function (rec) {
       rec.user_id = api.user() && api.user().id;
       return req("POST", "/rest/v1/records", rec, true,
