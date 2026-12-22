@@ -33,7 +33,7 @@ var WGSupa = (function () {
     return err;
   }
   function rawReq(method, path, body, auth, extraHeaders) {
-    var job = fetch(cfg.url + path, { method: method, headers: headers(auth !== false, extraHeaders),
+    return fetch(cfg.url + path, { method: method, headers: headers(auth !== false, extraHeaders),
       body: body ? JSON.stringify(body) : undefined }).then(function (r) {
       return r.text().then(function (txt) {
         var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
@@ -42,12 +42,6 @@ var WGSupa = (function () {
         return data;
       });
     });
-    return Promise.race([job, new Promise(function (_, reject) {
-      setTimeout(function () {
-        var err = new Error("Network timeout. Please try again.");
-        err.code = "NETWORK_TIMEOUT"; reject(err);
-      }, 13000);
-    })]);
   }
   function storeAuth(data) {
     if (data && data.access_token) {
@@ -642,23 +636,6 @@ var WGSupa = (function () {
           p_access: !!access
         });
     },
-    setOrgWeekStart: function (orgId, weekStart) {
-      if (!isUuid(orgId)) return Promise.resolve(null);
-      return req("POST", "/rest/v1/rpc/set_org_week_start",
-        { p_org: orgId, p_week_start: Number(weekStart) });
-    },
-    memberClockPolicies: function (orgId) {
-      if (!isUuid(orgId)) return Promise.resolve([]);
-      return req("POST", "/rest/v1/rpc/member_clock_policies",
-        { p_org: orgId });
-    },
-    setMemberClockPolicies: function (membershipId, photoPolicy, locationPolicy) {
-      return req("POST", "/rest/v1/rpc/set_member_clock_policies", {
-        p_membership: membershipId,
-        p_photo_policy: photoPolicy,
-        p_location_policy: locationPolicy
-      });
-    },
     financialMembers: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
       return req("POST", "/rest/v1/rpc/financial_members",
@@ -929,96 +906,6 @@ var WGSupa = (function () {
           throw e;
         });
     },
-
-    myClockRecords: function (orgId) {
-      var u = api.user();
-      if (!u || !isUuid(orgId)) return Promise.resolve([]);
-      var since = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
-      return req("GET", "/rest/v1/records?select=id,org_id,user_id,branch_id,type,record_date,hours,clock_in,clock_out,photo_path,clock_in_photo_path,clock_out_photo_path,lat,lng" +
-        "&org_id=eq." + orgId + "&user_id=eq." + u.id + "&type=eq.shift" +
-        "&or=(clock_out.is.null,record_date.gte." + since + ")&order=clock_in.desc&limit=50");
-    },
-    myClockTable: function (orgId, from, to) {
-      var u = api.user();
-      if (!u || !isUuid(orgId)) return Promise.resolve([]);
-      return req("GET", "/rest/v1/records?select=id,org_id,user_id,branch_id,type,record_date,hours,clock_in,clock_out" +
-        "&org_id=eq." + orgId + "&user_id=eq." + u.id + "&type=eq.shift" +
-        "&record_date=gte." + from + "&record_date=lte." + to +
-        "&order=clock_in.asc&limit=500");
-    },
-    myPayRecords: function (orgId, from, to) {
-      var u = api.user();
-      if (!u || !isUuid(orgId)) return Promise.resolve([]);
-      return req("GET", "/rest/v1/records?select=id,org_id,user_id,branch_id,type,record_date,hours,amount,cash,invoice,title,recurring,clock_in,clock_out" +
-        "&org_id=eq." + orgId + "&user_id=eq." + u.id +
-        "&or=(and(record_date.gte." + from + ",record_date.lte." + to + "),and(recurring.eq.true,record_date.lte." + to + "))" +
-        "&order=record_date.asc,clock_in.asc&limit=1000");
-    },
-    payItems: function (orgId) {
-      if (!isUuid(orgId)) return Promise.resolve([]);
-      return req("POST", "/rest/v1/rpc/list_pay_items", { p_org: orgId });
-    },
-    savePayItem: function (id, membershipId, type, title, amount, date, recurring) {
-      return req("POST", "/rest/v1/rpc/save_pay_item", {
-        p_id: id || null, p_membership: membershipId, p_type: type,
-        p_title: title, p_amount: amount, p_date: date,
-        p_recurring: !!recurring
-      });
-    },
-    deletePayItem: function (id) {
-      return req("POST", "/rest/v1/rpc/delete_pay_item", { p_id: id });
-    },
-    manualClockEmployees: function (orgId) {
-      if (!isUuid(orgId)) return Promise.resolve([]);
-      return req("POST", "/rest/v1/rpc/manual_clock_employees", { p_org: orgId });
-    },
-    saveManualClock: function (membershipId, branchId, date, timeIn, timeOut) {
-      return req("POST", "/rest/v1/rpc/save_manual_clock", {
-        p_membership: membershipId, p_branch: branchId || null,
-        p_date: date, p_in: timeIn, p_out: timeOut
-      });
-    },
-    saveOwnSale: function (id, orgId, branchId, date, invoice, amount, cash) {
-      return req("POST", "/rest/v1/rpc/save_own_sale", {
-        p_id: id || null, p_org: orgId,
-        p_branch: branchId || null, p_date: date,
-        p_invoice: invoice || "", p_amount: amount, p_cash: !!cash
-      });
-    },
-    deleteOwnSale: function (id) {
-      return req("POST", "/rest/v1/rpc/delete_own_sale", { p_id: id });
-    },
-    clockPunch: function (orgId, branchId, action, clientId, punchedAt, lat, lng, photoPath) {
-      return req("POST", "/rest/v1/rpc/clock_punch", {
-        p_org: orgId, p_branch: branchId || null, p_action: action,
-        p_client_id: clientId, p_punched_at: punchedAt,
-        p_lat: lat == null ? null : lat, p_lng: lng == null ? null : lng,
-        p_photo_path: photoPath || null
-      });
-    },
-    uploadClockPhoto: function (orgId, clientId, dataUrl) {
-      var u = api.user();
-      if (!u || !dataUrl) return Promise.reject(new Error("no photo"));
-      var path = orgId + "/" + u.id + "/" +
-        String(clientId).replace(/[^a-zA-Z0-9_-]/g, "_") + ".jpg";
-      var bytes = atob(String(dataUrl).split(",")[1] || "");
-      var arr = new Uint8Array(bytes.length);
-      for (var i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
-      return ensureFreshSession(false).then(function () {
-        return fetch(cfg.url + "/storage/v1/object/clock-photos/" +
-          path.split("/").map(encodeURIComponent).join("/"), {
-            method: "POST",
-            headers: headers(true, { "Content-Type": "image/jpeg", "x-upsert": "true" }),
-            body: new Blob([arr], { type: "image/jpeg" })
-          });
-      }).then(function (r) {
-        if (!r.ok) return r.text().then(function (txt) {
-          var err = new Error(txt || ("HTTP " + r.status));
-          err.status = r.status; throw err;
-        });
-        return path;
-      });
-    },
     /* Manager report rows; RLS scope decides whose records come back. */
     reportRecords: function (orgId, from, to, branchId, userId) {
       if ((orgId && !isUuid(orgId)) || (branchId && !isUuid(branchId)) ||
@@ -1041,6 +928,24 @@ var WGSupa = (function () {
       rows.forEach(function (r) { r.user_id = uid; });
       return req("POST", "/rest/v1/records?on_conflict=client_id", rows, true,
         { "Prefer": "resolution=ignore-duplicates,return=representation" });
+    },
+    /* ورژن 2.53: پاکسازی کل دیتا لازم نیست (Davoud) — removed;
+       only my own photos can be cleared. */
+    myPhotoRecords: function (orgId) {
+      var u = api.user(); if (!u || (orgId && !isUuid(orgId))) return Promise.resolve([]);
+      var q = "/rest/v1/records?select=id,photo_path&user_id=eq." + u.id +
+        "&photo_path=not.is.null" +
+        (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
+      return req("GET", q);
+    },
+    clearMyPhotos: function (orgId) {
+      var u = api.user(); if (!u) return Promise.reject(new Error("Sign in first"));
+      if (orgId && !isUuid(orgId)) return Promise.reject(emptyUuidError());
+      var q = "/rest/v1/records?user_id=eq." + u.id +
+        "&photo_path=not.is.null" +
+        (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
+      return req("PATCH", q, { photo_path: null }, true,
+        { "Prefer": "return=representation" });
     },
     rates: function (orgId, userId) {
       if (!isUuid(orgId) || !isUuid(userId)) return Promise.resolve([]);
