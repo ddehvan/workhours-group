@@ -530,6 +530,18 @@
      it to whoever loads first would keep the leak). Language is
      handled the same way in app.js. */
   var selectedOrgId = "", selectedSpace = "", orgTab = "clock", entryTabPending = true, entryFocusPending = false;
+  /* Update-refresh restore: snapshot taken just before an update
+     reload (see checkAppVersion below) so the user's place, open
+     sections and typed-but-unsaved fields survive the refresh.
+     Passwords and files are never snapshotted. */
+  var updateRestoreKey = "wg-update-restore:" + location.pathname;
+  var updateRestore = null;
+  try {
+    updateRestore = JSON.parse(sessionStorage.getItem(updateRestoreKey) || "null");
+    if (!updateRestore || Date.now() - (updateRestore.at || 0) > 10 * 60 * 1000)
+      updateRestore = null;
+  } catch (e) { updateRestore = null; }
+  var updateRestoreFieldsDone = {}, updateRestoreStateDone = false, updateRestoreScrollDone = false;
   /* ورژن 2.68: فضای شخصی موقتا حذف شد (Davoud Dec 21: «فضای
      شخصی را موقتا حذف کن»). UI/selection/recording are hidden and
      organizations only are used; the personal data model/code stays
@@ -583,7 +595,13 @@
       try { selectedOrgId=localStorage.getItem(prefKey("selected-org"))||"";
         selectedSpace=localStorage.getItem(prefKey("selected-space"))||"";
         if(!PERSONAL_SPACE_ENABLED&&selectedSpace==="personal") selectedSpace="";
-        orgTab="clock"; } catch(e) {}
+        orgTab="clock";
+        if(updateRestore && updateRestore.uid===uid){
+          if(updateRestore.orgTab) orgTab=updateRestore.orgTab;
+          if(updateRestore.selectedOrgId) selectedOrgId=updateRestore.selectedOrgId;
+          if(updateRestore.selectedSpace) selectedSpace=updateRestore.selectedSpace;
+          entryTabPending=false; entryFocusPending=false;
+        } } catch(e) {}
       pinnedOrgIds=storedIds(prefKey("pinned-orgs"));
       recentOrgIds=storedIds(prefKey("recent-orgs"));
     }
@@ -1709,13 +1727,24 @@
   var reportPeople=[], reportPersonId="", reportPersonOrgId="";
   var REPORT_PAGE=10, reportClockShown=REPORT_PAGE, reportSalesShown=REPORT_PAGE;
   var reportClockOpen=false, reportSalesOpen=false, reportPayItemsOpen=false, reportPayItemsShown=REPORT_PAGE;
+  if(updateRestore){
+    reportClockOpen=!!updateRestore.reportClockOpen;
+    reportSalesOpen=!!updateRestore.reportSalesOpen;
+    reportPayItemsOpen=!!updateRestore.reportPayItemsOpen;
+    if(updateRestore.reportClockShown)reportClockShown=updateRestore.reportClockShown;
+    if(updateRestore.reportSalesShown)reportSalesShown=updateRestore.reportSalesShown;
+    if(updateRestore.reportPayItemsShown)reportPayItemsShown=updateRestore.reportPayItemsShown;
+    if(updateRestore.clockPeriod)clockPeriod=updateRestore.clockPeriod;
+    if(typeof updateRestore.clockOffset==="number")clockOffset=updateRestore.clockOffset;
+    clockRangeFrom=updateRestore.clockRangeFrom||""; clockRangeTo=updateRestore.clockRangeTo||"";
+  }
   function resetReportShown(){reportClockShown=REPORT_PAGE;reportSalesShown=REPORT_PAGE;reportPayItemsShown=REPORT_PAGE;}
   function reportMoreHtml(kind,shown,total){
     if(total<=shown)return "";
     return '<p class="small">'+esc(t("memberCount").replace("{shown}",shown).replace("{total}",total))+'</p>'+
       '<button class="bigBtn light" type="button" data-report-more="'+kind+'">'+esc(t("showMore"))+'</button>';
   }
-  var listShown={};
+  var listShown=(updateRestore&&updateRestore.listShown)||{};
   function listPage(kind,rows,keepId){
     rows=rows||[];
     var key=kind+":"+(selectedOrgId||"");
@@ -3713,7 +3742,7 @@
      closed. Only a form the user just chose to edit (or the clock
      photo preview) opens itself; messages and field errors open
      their own fold. Open state survives rerenders. */
-  var sectionFoldOpen={};
+  var sectionFoldOpen=(updateRestore&&updateRestore.sectionFoldOpen)||{};
   function captureFoldState(){
     if(!host||!host.querySelectorAll)return;
     Array.prototype.forEach.call(host.querySelectorAll("details.sectionFold[data-section-fold]"),function(el){
@@ -3865,6 +3894,7 @@
       (u ? "" : "</section>") + (u ? spacesHtml() : "");
     applyCollapsibleSections();
     bind();
+    restoreUpdateState();
     if(entryFocusPending){
       var entryBtn=document.querySelector('[data-org-tab="'+orgTab+'"]');
       if(entryBtn){ entryFocusPending=false;
@@ -4932,11 +4962,176 @@
       if (r && r.blocked) return forceSignOut("blocked");
     }).catch(function () { accountGuardBusy = false; /* network: retry next poll */ });
   }
-  setInterval(checkAccountGuard, 30000);
+  /* Periodic check (every 30 seconds, and on return to the app):
+     1) the signed-in user still exists and is not blocked/deleted
+        (checkAccountGuard above; a blocked/deleted user is signed
+        out with the message), and
+     2) a newer app version has been published. If so, snapshot
+        the user's place first, then refresh; saved data is on the
+        server/local storage and typed fields, open sections, tab,
+        selected organization/person and scroll are restored after
+        the refresh. Never refresh mid clock-photo preview or while
+        a save is in flight; the next check retries. */
+  var updateReloading = false;
+  function snapshotUpdateState() {
+    try {
+      captureFoldState();
+      var fields = {};
+      Array.prototype.forEach.call(
+        document.querySelectorAll("input,select,textarea"),
+        function (el) {
+          var type = (el.type || "").toLowerCase();
+          if (type === "password" || type === "file") return;
+          var key = el.id ? "#" + el.id
+            : el.getAttribute("data-branch-check")
+              ? "branch:" + el.getAttribute("data-branch-check") + ":" + el.value
+              : el.name ? "name:" + el.name + ":" + el.value : "";
+          if (!key) return;
+          fields[key] = (type === "checkbox" || type === "radio")
+            ? { checked: !!el.checked } : { value: el.value };
+        });
+      var ae = document.activeElement;
+      var u = WGSupa.user();
+      sessionStorage.setItem(updateRestoreKey, JSON.stringify({
+        at: Date.now(), uid: (u && u.id) || "",
+        orgTab: orgTab, selectedOrgId: selectedOrgId,
+        selectedSpace: selectedSpace,
+        sectionFoldOpen: sectionFoldOpen,
+        reportClockOpen: reportClockOpen, reportSalesOpen: reportSalesOpen,
+        reportPayItemsOpen: reportPayItemsOpen,
+        reportClockShown: reportClockShown, reportSalesShown: reportSalesShown,
+        reportPayItemsShown: reportPayItemsShown, listShown: listShown,
+        clockPeriod: clockPeriod, clockOffset: clockOffset,
+        clockRangeFrom: clockRangeFrom, clockRangeTo: clockRangeTo,
+        reportPersonId: reportPersonId, reportPersonOrgId: reportPersonOrgId,
+        editingSaleId: editingSaleId, editingManualClockId: editingManualClockId,
+        editingPayItemId: editingPayItemId, editingOrgId: editingOrgId,
+        editingMemberId: editingMemberId,
+        accessTypeSel: accessTypeSel, accessRoleSel: accessRoleSel,
+        accessPersonSel: accessPersonSel,
+        inviteDraft: inviteDraft, memberFilters: memberFilters,
+        scrollY: window.scrollY || 0, fields: fields,
+        focusId: (ae && ae.id) || "",
+        selStart: ae && typeof ae.selectionStart === "number" ? ae.selectionStart : null,
+        selEnd: ae && typeof ae.selectionEnd === "number" ? ae.selectionEnd : null
+      }));
+    } catch (e) {}
+  }
+  function restoreUpdateState() {
+    if (!updateRestore) return;
+    var u = WGSupa.user();
+    if (updateRestore.uid && (!u || u.id !== updateRestore.uid)) return;
+    if (!updateRestoreStateDone) {
+      updateRestoreStateDone = true;
+      if (updateRestore.reportPersonId) {
+        reportPersonId = updateRestore.reportPersonId;
+        reportPersonOrgId = updateRestore.reportPersonOrgId || "";
+      }
+      editingSaleId = updateRestore.editingSaleId || "";
+      editingManualClockId = updateRestore.editingManualClockId || "";
+      editingPayItemId = updateRestore.editingPayItemId || "";
+      editingOrgId = updateRestore.editingOrgId || "";
+      editingMemberId = updateRestore.editingMemberId || null;
+      if (updateRestore.accessTypeSel) accessTypeSel = updateRestore.accessTypeSel;
+      if (updateRestore.accessRoleSel) accessRoleSel = updateRestore.accessRoleSel;
+      if (updateRestore.accessPersonSel) accessPersonSel = updateRestore.accessPersonSel;
+      if (updateRestore.inviteDraft) inviteDraft = updateRestore.inviteDraft;
+      if (updateRestore.memberFilters) memberFilters = updateRestore.memberFilters;
+    }
+    var fields = updateRestore.fields || {}, pending = false;
+    Object.keys(fields).forEach(function (key) {
+      if (updateRestoreFieldsDone[key]) return;
+      var el = null;
+      if (key.charAt(0) === "#") el = document.getElementById(key.slice(1));
+      else if (key.indexOf("branch:") === 0) {
+        var parts = key.split(":");
+        el = document.querySelector('[data-branch-check="' + parts[1] +
+          '"][value="' + parts.slice(2).join(":") + '"]');
+      } else if (key.indexOf("name:") === 0) {
+        var np = key.split(":");
+        el = document.querySelector('[name="' + np[1] + '"][value="' +
+          np.slice(2).join(":") + '"]');
+      }
+      if (!el) { pending = true; return; }
+      var f = fields[key];
+      if ("checked" in f) el.checked = !!f.checked;
+      else if (el.tagName === "SELECT" &&
+               !Array.prototype.some.call(el.options, function (o) {
+                 return o.value === f.value; })) { pending = true; return; }
+      else {
+        el.value = f.value;
+        /* Hybrid combo: sync its visible label to the restored value. */
+        if (el.id) {
+          var item = document.querySelector('[data-choice-id="' + el.id +
+            '"][data-choice-value="' + String(f.value).replace(/"/g, "") + '"]');
+          if (item) {
+            var label = document.querySelector('[data-choice-label="' + el.id + '"]');
+            if (label) label.textContent = item.getAttribute("data-choice-text");
+            var primary = document.querySelector('[data-choice-primary="' + el.id + '"]');
+            if (primary) primary.textContent =
+              item.getAttribute("data-choice-primary-text") ||
+              item.getAttribute("data-choice-text");
+            var meta = document.querySelector('[data-choice-meta="' + el.id + '"]');
+            if (meta) { meta.textContent = item.getAttribute("data-choice-meta-text") || "";
+              meta.hidden = !meta.textContent; }
+          }
+        }
+        if ((el.type || "").toLowerCase() !== "hidden")
+          try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+      }
+      updateRestoreFieldsDone[key] = true;
+    });
+    if (!updateRestoreScrollDone && (!u || spaces)) {
+      updateRestoreScrollDone = true;
+      var y = updateRestore.scrollY || 0, fid = updateRestore.focusId || "";
+      var ss = updateRestore.selStart, se = updateRestore.selEnd;
+      setTimeout(function () {
+        var fe = fid && document.getElementById(fid);
+        if (fe && fe.focus) {
+          try { fe.focus({ preventScroll: true }); } catch (e) { fe.focus(); }
+          if (ss != null && fe.setSelectionRange)
+            try { fe.setSelectionRange(ss, se == null ? ss : se); } catch (e) {}
+        }
+        if (y) window.scrollTo(0, y);
+      }, 60);
+    }
+    if (!pending && (!u || spaces)) {
+      updateRestore = null;
+      try { sessionStorage.removeItem(updateRestoreKey); } catch (e) {}
+    }
+  }
+  function currentAppVersion() {
+    var el = document.getElementById("versionLabel");
+    var m = el && String(el.textContent || "").match(/([0-9]+\.[0-9]+)/);
+    return m ? m[1] : "";
+  }
+  function checkAppVersion() {
+    if (updateReloading || document.hidden) return Promise.resolve();
+    if (clockPhotoPreview || clockBusy || saleBusy || payItemBusy ||
+        manualClockBusy) return Promise.resolve();
+    return fetch("app.js?wg-check=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r && r.ok ? r.text() : ""; })
+      .then(function (text) {
+        var m = String(text || "").match(
+          /version:"(?:Version|DEV|ورژن|Versiyon) ([0-9]+\.[0-9]+)"/);
+        if (!m || !currentAppVersion() || m[1] === currentAppVersion()) return;
+        updateReloading = true;
+        snapshotUpdateState();
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+          navigator.serviceWorker.getRegistration().then(function (reg) {
+            if (reg && reg.update) return reg.update();
+          }).catch(function () {}).then(function () { location.reload(); });
+          setTimeout(function () { location.reload(); }, 3000);
+        } else location.reload();
+      }).catch(function () { /* offline: retry next check */ });
+  }
+  if (navigator.serviceWorker)
+    navigator.serviceWorker.addEventListener("controllerchange", snapshotUpdateState);
+  setInterval(function () { checkAccountGuard(); checkAppVersion(); }, 30000);
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) checkAccountGuard();
+    if (!document.hidden) { checkAccountGuard(); checkAppVersion(); }
   });
-  window.addEventListener("focus", function(){ checkAccountGuard();
+  window.addEventListener("focus", function(){ checkAccountGuard(); checkAppVersion();
     /* ورژن 2.45: invite permission changed in settings (or a
        per-person exception) shows/hides دعوت‌ها on return to the
        portal, without reopening the app. Skip while typing. */
@@ -4944,7 +5139,7 @@
     if(spaces && WGSupa.user() && !(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)) &&
        Date.now()-lastFocusLoad>30000){ lastFocusLoad=Date.now(); loadSpaces(); }
   });
-  window.addEventListener("pageshow", checkAccountGuard);
+  window.addEventListener("pageshow", function(){ checkAccountGuard(); checkAppVersion(); });
   window.addEventListener("wg-account-blocked", function () { forceSignOut("blocked"); });
   window.addEventListener("wg-account-deleted", function () { forceSignOut("deleted"); });
   function loadSpaces() {

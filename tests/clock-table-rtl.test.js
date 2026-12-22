@@ -10,8 +10,8 @@ for(const dir of [root,dev]){
  ok(auth.includes('class="clockRecord"'),'record card rendered');
  ok(css.includes('.clockPunchPhoto img{display:block;width:100%'),'direct photo fills half card');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.67'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v206'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.80'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v81'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.68'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v207'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.81'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v82'),'DEV cache');
 console.log('clock-table-rtl',n,'checks passed');

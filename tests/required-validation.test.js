@@ -25,6 +25,6 @@ ok(auth.includes('fieldError("editOrgName-"+id'),"org edit");
 ok(auth.includes('fieldError(!f.first_name?"profileFirst":"profileLast"'),"profile");
 ok(read("styles.css").includes(".fieldInvalid{border-color:#d93636!important;background:#ffe3e3!important"),"red border and background until filled");
 ok(auth.includes("String(el.value||\"\").trim()"),"clears only when filled");
-ok(read("index.html").includes("Version 3.67"),"version");
-ok(read("sw.js").includes("workhours-group-v206"),"cache");
+ok(read("index.html").includes("Version 3.68"),"version");
+ok(read("sw.js").includes("workhours-group-v207"),"cache");
 console.log("required-validation tests passed:",n);
