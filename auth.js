@@ -724,7 +724,7 @@
     var empty = orgs.length ? "" : (spaces.owner
       ? '<p class="small">' + t("noOrgs") + "</p>"
       : '<div class="msg ok" role="status">' + esc(t("noOrgNotice").replace("{email}", (WGSupa.user()||{}).email || "")) + "</div>");
-    var nav=bottomNavHtml();
+    var nav=bottomNavHtml(normalizeOrgTab());
     /* ورژن 2.60: ساخت مجموعه داخل تب مجموعه‌ها است، نه در کارت
        فضاهای من که بالای همه‌ی تب‌ها (از جمله تنظیمات) دیده می‌شد
        (Davoud Dec 21: «این نباید در قسمت ساخت مجموعه ها باشد؟»). */
@@ -2576,16 +2576,35 @@
     clockPhotoCapturing=true;clockBusy=true;render();
     captureClockPhotoPreview(pending,capturePromise,null);
   }
+  function settingsHasContent(){
+    if(!spaces) return false;
+    if(spaces.owner) return true;
+    var o=activeOrg();
+    if(!o) return false;
+    /* Reset alone does not make Settings a real tab. Ordinary users
+       now have no week-start or report/photo-language control, so
+       their Settings tab is empty and must not be shown. */
+    return o.myRole==="manager"||canSelectReportPhotoLanguage()||
+      canManageOrg();
+  }
+  function tabHasContent(id){
+    if(id==="user") return true;
+    if(!spaces) return false;
+    var o=activeOrg();
+    if(id==="clock"||id==="report") return canClock();
+    if(id==="invites") return !!(o&&(canManageOrg()||canInvite()));
+    if(id==="orgs") return !!spaces.owner;
+    if(id==="branches") return canSeeBranchesTab();
+    if(id==="access") return !!(o&&canSeeAccessTab());
+    if(id==="settings") return settingsHasContent();
+    if(id==="backup")
+      return typeof WGRestore!=="undefined"&&backupDestOptions().length>0;
+    return false;
+  }
   function bottomTabs(){
-    /* ورژن 2.53 (Davoud Dec 20): «همه باید تنظیمات و پشتیبانگیری
-       داشته باشند» — every user/role has تنظیمات and پشتیبان tabs.
-       Settings content is personalized: مدیر فروش and others see
-       only their own personal settings (previous app menu, عینا);
-       مدیر مجموعه/مدیر برنامه also see their own organization
-       settings. دعوت‌ها still only with invite permission. */
     var backup=["backup",t("backupTab")];
     var settings=["settings",t("settings")];
-    if(!spaces) return [settings,backup,["user",t("userTab")]];
+    if(!spaces) return [["user",t("userTab")]];
     var tabs=[];
     if(canClock()) tabs.push(["clock",t("clockTab")],["report",t("reportTab")]);
     if(canManageOrg()||canInvite()) tabs.push(["invites",t("invites")]);
@@ -2593,6 +2612,13 @@
     if(canSeeBranchesTab()) tabs.push(["branches",t("branches")]);
     if(canSeeAccessTab()) tabs.push(["access",t("accessTab")]);
     tabs.push(settings,backup,["user",t("userTab")]);
+    /* Davoud Dec 22: «اگر تبی خالی بود نمایش داده نشود». */
+    return tabs.filter(function(tab){return tabHasContent(tab[0]);});
+  }
+  function normalizeOrgTab(tabs){
+    tabs=tabs||bottomTabs();
+    if(!tabs.some(function(tab){return tab[0]===orgTab;}))
+      orgTab=tabs[0][0];
     return tabs;
   }
   var NAV_ICONS={
@@ -2606,9 +2632,8 @@
     backup:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v4H4z"/><path d="M5.5 9.5v9h13v-9"/><path d="M12 12v6"/><path d="m9 15.5 3 3 3-3"/></svg>',
     user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>'
   };
-  function bottomNavHtml(){
-    var tabs=bottomTabs();
-    if(!tabs.some(function(tab){return tab[0]===orgTab;})) orgTab=tabs[0][0];
+  function bottomNavHtml(tabs){
+    tabs=normalizeOrgTab(tabs);
     return '<nav class="orgTabs bottomNav" dir="'+((lang()==="fa"||lang()==="ar")?"rtl":"ltr")+'" role="tablist" aria-label="'+esc(t("userTab"))+'">'+tabs.map(function(tab){
       return '<button type="button" role="tab" aria-selected="'+(orgTab===tab[0])+'" class="'+(orgTab===tab[0]?"on sel":"")+'" data-org-tab="'+tab[0]+'">'+(NAV_ICONS[tab[0]]||"")+'<span>'+esc(tab[1])+'</span></button>';
     }).join("")+'</nav>';
@@ -3156,16 +3181,17 @@
     });
   }
   function orgPanelsHtml(){
+    normalizeOrgTab();
     if(orgTab==="backup") return backupCardHtml();
     if(orgTab==="user") return userPanelHtml();
     var o=activeOrg();
-    if(orgTab==="branches"&&!canSeeBranchesTab()) orgTab=canClock()?"clock":"settings";
+    if(orgTab==="branches"&&!canSeeBranchesTab()){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="orgs") return organizationsHtml();
     if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
     if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
     if(orgTab==="access"&&o&&canSeeAccessTab())
       return accessHtml(o);
-    if(orgTab==="access") orgTab="settings";
+    if(orgTab==="access"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
       if(spaces&&spaces.owner) return ownerSettingsHtml();
       if(!o&&!PERSONAL_SPACE_ENABLED)
