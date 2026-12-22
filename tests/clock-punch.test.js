@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 3.07: بخش‌ها و گزارش برای کاربر عادی پنهان، ساعت ورود/خروج
+/* ورژن 3.08: بخش‌ها و گزارش برای کاربر عادی پنهان، ساعت ورود/خروج
    اصلی، عکس دو دوربینه، عکس/موقعیت پیش‌فرض فعال و تحت کنترل
    مدیر یا شخص دارای دسترسی ویرایش کاربر. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
@@ -8,11 +8,11 @@ const auth=read("auth.js"),client=read("supabase-client.js"),
   settings=read("personal-settings.js"),sql=read("supabase/clock-punch.sql"),
   schema=read("supabase/schema.sql"),setup=read("supabase/setup.sql");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 3.07"),"version");
+ok(read("index.html").includes("Version 3.08"),"version");
 ok(auth.includes("clockTableHtml(o)")&&auth.includes("clockWeekly")&&auth.includes("clockBiweekly")&&auth.includes("clockMonthly"),"own clock table weekly biweekly monthly");
 ok(client.includes("myClockTable: function"),"own clock table client");
 ok(auth.includes("data-clock-view")&&auth.includes("data-clock-period"),"clock table view navigation");
-ok(read("sw.js").includes("workhours-group-v146"),"cache");
+ok(read("sw.js").includes("workhours-group-v147"),"cache");
 ok(auth.includes('myPermsOf(o).view_branches||myPermsOf(o).manage_branches'),
   "branches view/access permission");
 ok(auth.includes('if(canSeeBranches()) tabs.push(["branches",t("branches")])'),
@@ -25,9 +25,9 @@ ok(auth.includes('function canSeeReports()')&&
 ok(auth.includes('var showReport=canSeeReports()')&&
   auth.includes('(showReport?\'<label class="f">\'+esc(ps("photoLang"))'),
   "report language hidden without report permission");
-ok(auth.includes('if(orgTab==="report"&&!canSeeReports()) orgTab="clock"'),
-  "stored report tab gated");
-ok(auth.includes('if(canClock()) tabs.push(["clock",t("clockTab")])'),
+ok(auth.includes('if(orgTab==="report"&&o&&canClock()) return payReportHtml(o)'),
+  "own report tab, org report language still gated");
+ok(auth.includes('if(canClock()) tabs.push(["clock",t("clockTab")],["report",t("myPayReport")])'),
   "main clock tab");
 ok(auth.indexOf('tabs.push(["clock"')<auth.indexOf('tabs.push(["invites"'),
   "clock tab first");
@@ -103,4 +103,8 @@ ok(panel.includes('var manager=!!(o&&!spaces.owner&&o.myRole==="manager")')&&
 ok(auth.includes('o.payroll_rules.weekStart')&&
   auth.includes('setOrgWeekStart(o.id,values.weekStart)')&&sql.includes('public.set_org_week_start'),
   "week start organization policy");
+ok(auth.includes("payReportHtml(o)")&&auth.includes("myPayReport"),"own pay sales report");
+ok(!auth.includes("payExcel")&&!auth.includes("exportPayReport"),"no Excel in own report");
+ok(auth.includes("canManagePayItems()")&&auth.includes("payItemsManageHtml(o)"),"deductions additions manager accountant permitted UI");
+ok(sql.includes("public.can_manage_pay_items")&&sql.includes("caller.role='accountant'")&&sql.includes("records_guard_pay_items"),"deductions additions server guard");
 console.log("clock-punch: "+n+" ok");

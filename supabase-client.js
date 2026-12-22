@@ -940,6 +940,28 @@ var WGSupa = (function () {
         "&record_date=gte." + from + "&record_date=lte." + to +
         "&order=clock_in.asc&limit=500");
     },
+    myPayRecords: function (orgId, from, to) {
+      var u = api.user();
+      if (!u || !isUuid(orgId)) return Promise.resolve([]);
+      return req("GET", "/rest/v1/records?select=id,org_id,user_id,branch_id,type,record_date,hours,amount,cash,invoice,title,recurring,clock_in,clock_out" +
+        "&org_id=eq." + orgId + "&user_id=eq." + u.id +
+        "&or=(and(record_date.gte." + from + ",record_date.lte." + to + "),and(recurring.eq.true,record_date.lte." + to + "))" +
+        "&order=record_date.asc,clock_in.asc&limit=1000");
+    },
+    payItems: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/list_pay_items", { p_org: orgId });
+    },
+    savePayItem: function (id, membershipId, type, title, amount, date, recurring) {
+      return req("POST", "/rest/v1/rpc/save_pay_item", {
+        p_id: id || null, p_membership: membershipId, p_type: type,
+        p_title: title, p_amount: amount, p_date: date,
+        p_recurring: !!recurring
+      });
+    },
+    deletePayItem: function (id) {
+      return req("POST", "/rest/v1/rpc/delete_pay_item", { p_id: id });
+    },
     clockPunch: function (orgId, branchId, action, clientId, punchedAt, lat, lng, photoPath) {
       return req("POST", "/rest/v1/rpc/clock_punch", {
         p_org: orgId, p_branch: branchId || null, p_action: action,

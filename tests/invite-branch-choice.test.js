@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 3.07: محدوده بخش چک‌لیست چندانتخابی است، نه کومبوباکس
+/* ورژن 3.08: محدوده بخش چک‌لیست چندانتخابی است، نه کومبوباکس
    تک‌انتخابی، و «(اختیاری)» از عنوان حذف شد (Davoud Dec 20:
    «امکان انتخاب داشته باشد مانند چک کومبو باکس یا چک لیست،
    اون اختیاری رو هم از عنوان حذف کن»). */
@@ -40,6 +40,6 @@ ok((auth.match(/allBranches:"/g) || []).length === 14, "all-departments in 14 la
 ok((auth.match(/inviteBranch:"/g) || []).length === 14, "scope label in 14 languages");
 ok((auth.match(/branchPickOne:"/g) || []).length === 14, "pick-one in 14 languages");
 ok((auth.match(/branchScopeSetup:"/g) || []).length === 14, "setup note in 14 languages");
-ok(read("index.html").includes("Version 3.07"), "version 2.68");
-ok(read("sw.js").includes("workhours-group-v146"), "cache v107");
+ok(read("index.html").includes("Version 3.08"), "version 2.68");
+ok(read("sw.js").includes("workhours-group-v147"), "cache v107");
 console.log("invite-branch-choice.test.js: " + n + " checks passed");
