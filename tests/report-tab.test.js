@@ -9,10 +9,10 @@ for(const dir of [root,dev]){
  ok(a.includes('function reportHtml(o)')&&a.includes('reportPersonHtml(o)+clockTableHtml(o)'),'reports together');
  ok(!a.includes('manualClockHtml(o)+clockTableHtml(o)'),'reports off main');
  ok(a.includes('orgTab==="report"&&o&&canClock()'),'report panel');
- ok(a.includes('clock_in_photo_path')&&a.includes('clock_out_photo_path')&&a.includes('data-clock-photo'),'photo buttons');
+ ok(a.includes('clock_in_photo_path')&&a.includes('clock_out_photo_path')&&a.includes('preloadClockPhotos')&&!a.includes('data-clock-photo'),'photos shown directly, no button');
  ok(c.includes('/storage/v1/object/sign/clock-photos/')&&c.includes('expiresIn: 3600'),'signed photo url');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.59'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.72'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.60'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.73'),'DEV version');
 ok(fs.readFileSync(path.join(root,'supabase/report-photo-view.sql'),'utf8').includes('clock_photos_read'),'photo read sql');
 console.log('report-tab',n,'checks passed');

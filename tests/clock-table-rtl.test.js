@@ -8,10 +8,10 @@ for(const dir of [root,dev]){
  ok(css.includes('.clockRecord{border:1.5px'),'roomy record card');
  ok(!auth.includes('<colgroup>'),'six-column table removed');
  ok(auth.includes('class="clockRecord"'),'record card rendered');
- ok(css.includes('width:min(52px,100%)'),'photo thumbnail fits');
+ ok(css.includes('.clockPunchPhoto img{display:block;width:100%'),'direct photo fills half card');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.59'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v198'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.72'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v73'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.60'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v199'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.73'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v74'),'DEV cache');
 console.log('clock-table-rtl',n,'checks passed');

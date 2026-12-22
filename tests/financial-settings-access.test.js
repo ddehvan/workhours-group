@@ -22,6 +22,6 @@ ok(!sql.includes("--"),"comment-free SQL");
 for(const f of ["access-tab-permission.sql","member-pay-settings.sql","schema.sql","setup.sql"]){
   ok(read("supabase/"+f).includes("public.\nfinancial_members")||read("supabase/"+f).includes("public.financial_members"),f+" canonical");
 }
-ok(read("index.html").includes("Version 3.59"),"version");
-ok(read("sw.js").includes("workhours-group-v198"),"cache");
+ok(read("index.html").includes("Version 3.60"),"version");
+ok(read("sw.js").includes("workhours-group-v199"),"cache");
 console.log("financial-settings-access:",n,"passed");

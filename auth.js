@@ -1696,7 +1696,7 @@
   var clockRows=[], clockTableRows=[], payReportRows=[], clockBusy=false, clockPeriod="week", clockOffset=0, clockRangeFrom="", clockRangeTo="";
   var clockBranchId="", clockBranchManual=false, clockGps=null, clockGpsAt=0, clockGpsOrg="", clockGpsPromise=null;
   var editingSaleId="", saleBusy=false;
-  var clockPhotoUrls={}, clockPhotoBusy={}, clockPhotoPreview=null, clockPhotoCapturing=false;
+  var clockPhotoUrls={}, clockPhotoBusy={}, clockPhotoFailed={}, clockPhotoPreview=null, clockPhotoCapturing=false;
   var payItemRows=[], payItemTargets=[], editingPayItemId="", payItemBusy=false;
   var manualClockTargets=[], manualClockRows=[], editingManualClockId="", manualClockBusy=false;
   var reportPeople=[], reportPersonId="", reportPersonOrgId="";
@@ -1879,6 +1879,7 @@
       });
       clockTableRows=payReportRows.filter(function(x){return x.type==="shift";})
         .sort(function(a,b){return String(a.clock_in||a.record_date).localeCompare(String(b.clock_in||b.record_date));});
+      preloadClockPhotos(clockTableRows);
     }).catch(function(e){
       if(selectedReportPerson(o).is_self){
         clockRows=clockRows||[];clockTableRows=clockTableRows||[];payReportRows=payReportRows||[];
@@ -1890,26 +1891,35 @@
   }
   function clockTime(v){ if(!v)return "—"; var d=new Date(v); return isNaN(d)?"—":String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
   function clockDuration(r){ if(!r.clock_in||!r.clock_out)return null; var ms=new Date(r.clock_out)-new Date(r.clock_in); return ms>=0?ms/3600000:null; }
-  function clockPhotoCellHtml(r){
-    var paths=[];
-    if(r.clock_in_photo_path)paths.push(["photoIn",r.clock_in_photo_path]);
-    if(r.clock_out_photo_path&&r.clock_out_photo_path!==r.clock_in_photo_path)paths.push(["photoOut",r.clock_out_photo_path]);
-    if(!paths.length&&r.photo_path)paths.push(["clockPhoto",r.photo_path]);
-    if(!paths.length)return "—";
-    return paths.map(function(x){
-      var path=x[1],url=clockPhotoUrls[path];
-      if(url)return '<a class="clockPhotoThumb" href="'+esc(url)+'" target="_blank" rel="noopener"><img src="'+esc(url)+'" alt="'+esc(t(x[0]))+'"><span>'+esc(t(x[0]))+'</span></a>';
-      return '<button type="button" class="smallBtn" data-clock-photo="'+esc(path)+'"'+(clockPhotoBusy[path]?" disabled":"")+'>'+esc(t("viewPhoto"))+' · '+esc(t(x[0]))+'</button>';
-    }).join("");
+  function clockPhotoPaths(r){
+    var inPath=r.clock_in_photo_path||(!r.clock_out_photo_path?r.photo_path:"")||"";
+    var outPath=r.clock_out_photo_path&&r.clock_out_photo_path!==inPath?r.clock_out_photo_path:"";
+    return {inPath:inPath,outPath:outPath};
   }
-  function viewClockPhoto(path){
-    if(!path||clockPhotoBusy[path])return;
-    clockPhotoBusy[path]=true;render();
-    WGSupa.clockPhotoUrl(path).then(function(url){
-      clockPhotoUrls[path]=url;clockPhotoBusy[path]=false;render();
-    }).catch(function(e){
-      clockPhotoBusy[path]=false;msgSeq++;msg=friendly(e);msgErr=true;lastActionSection="clockTableCard";render();
+  function preloadClockPhotos(rows){
+    var paths=[];
+    (rows||[]).forEach(function(r){
+      var x=clockPhotoPaths(r);
+      [x.inPath,x.outPath].forEach(function(path){
+        if(path&&paths.indexOf(path)<0)paths.push(path);
+      });
     });
+    paths.forEach(function(path){
+      if(clockPhotoUrls[path]||clockPhotoBusy[path]||clockPhotoFailed[path])return;
+      clockPhotoBusy[path]=true;
+      WGSupa.clockPhotoUrl(path).then(function(url){
+        clockPhotoUrls[path]=url;clockPhotoBusy[path]=false;render();
+      }).catch(function(){
+        clockPhotoBusy[path]=false;clockPhotoFailed[path]=true;render();
+      });
+    });
+  }
+  function clockPunchHtml(label,time,photoLabel,path){
+    var url=path?clockPhotoUrls[path]:"";
+    var photo=url?
+      '<figure class="clockPunchPhoto"><img src="'+esc(url)+'" alt="'+esc(photoLabel)+'"><figcaption>'+esc(photoLabel)+'</figcaption></figure>':
+      '<div class="clockPunchPhoto clockPunchPhotoEmpty" aria-label="'+esc(photoLabel)+'"><span>'+esc(photoLabel)+'</span><b>—</b></div>';
+    return '<section class="clockPunch"><div class="clockPunchHead"><span>'+esc(label)+'</span><b dir="ltr">'+esc(time)+'</b></div>'+photo+'</section>';
   }
   function clockTableHtml(o){
     var range=clockRange(o), total=0;
@@ -1924,11 +1934,14 @@
         '<div class="saleActions"><button class="smallBtn" type="button" data-edit-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("editBranch"))+'</button>'+
         (person.can_delete?'<button class="smallBtn danger" type="button" data-delete-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("deleteBranch"))+'</button>':"")+'</div>':"";
       var recorder=recordedByName(r);
+      var photos=clockPhotoPaths(r);
       return '<article class="clockRecord"><div class="clockRecordHead"><strong dir="ltr">'+esc(r.record_date||"")+'</strong><strong dir="ltr">'+(h==null?"—":h.toFixed(2))+' '+esc(t("clockHours"))+'</strong></div>'+
-        '<div class="clockRecordTimes"><span>'+esc(t("clockIn"))+' <b dir="ltr">'+clockTime(r.clock_in)+'</b></span><span>'+esc(t("clockOut"))+' <b dir="ltr">'+clockTime(r.clock_out)+'</b></span></div>'+
-        '<div class="clockRecordMeta">'+(branchName[r.branch_id]?'<span>'+esc(t("branches"))+': '+esc(branchName[r.branch_id])+'</span>':"")+
-        (recorder?'<span>'+esc(t("manualRecordedBy"))+': <bdi>'+esc(recorder)+'</bdi></span>':"")+'</div>'+
-        '<div class="clockRecordFoot"><div class="clockRecordPhoto">'+clockPhotoCellHtml(r)+'</div>'+actions+'</div></article>';
+        '<div class="clockRecordPunches">'+
+        clockPunchHtml(t("clockIn"),clockTime(r.clock_in),t("photoIn"),photos.inPath)+
+        clockPunchHtml(t("clockOut"),clockTime(r.clock_out),t("photoOut"),photos.outPath)+'</div>'+
+        ((branchName[r.branch_id]||recorder)?'<div class="clockRecordMeta">'+(branchName[r.branch_id]?'<span>'+esc(t("branches"))+': <bdi>'+esc(branchName[r.branch_id])+'</bdi></span>':"")+
+        (recorder?'<span>'+esc(t("manualRecordedBy"))+': <bdi>'+esc(recorder)+'</bdi></span>':"")+'</div>':"")+
+        actions+'</article>';
     }).join("");
     if(!body) body='<p class="small">'+esc(t("clockNone"))+'</p>';
     var periods=[["range","clockRange"],["week","clockWeekly"],["biweekly","clockBiweekly"],["month","clockMonthly"]];
@@ -3670,7 +3683,6 @@
       clockRangeFrom=from;clockRangeTo=to;clockPeriod="range";clockOffset=0;resetReportShown();
       loadClockRows().then(render);
     };
-    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-photo]"),function(btn){btn.onclick=function(){viewClockPhoto(btn.getAttribute("data-clock-photo"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-report-more]"),function(btn){btn.onclick=function(){
       if(btn.getAttribute("data-report-more")==="clock")reportClockShown+=REPORT_PAGE;
       else reportSalesShown+=REPORT_PAGE;
@@ -3678,7 +3690,7 @@
     if((b=document.getElementById("reportClockDetails")))(function(el){el.ontoggle=function(){reportClockOpen=el.open;};})(b);
     if((b=document.getElementById("reportSalesDetails")))(function(el){el.ontoggle=function(){reportSalesOpen=el.open;};})(b);
     if ((b = document.getElementById("reportPerson"))) (function(el){el.onchange = function(){
-      reportPersonId=el.value;rememberReportPerson(activeOrg(),el.value);resetReportShown();reportClockOpen=false;reportSalesOpen=false;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};render();
+      reportPersonId=el.value;rememberReportPerson(activeOrg(),el.value);resetReportShown();reportClockOpen=false;reportSalesOpen=false;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};clockPhotoBusy={};clockPhotoFailed={};render();
       loadClockRows().then(render);};})(b);
     if ((b = document.getElementById("saleCommission"))) {
       var commissionInput = b;

@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 3.12: بخش‌ها و گزارش برای کاربر عادی پنهان، ساعت ورود/خروج
+/* ورژن 3.14: بخش‌ها و گزارش برای کاربر عادی پنهان، ساعت ورود/خروج
    اصلی، عکس دو دوربینه، عکس/موقعیت پیش‌فرض فعال و تحت کنترل
    مدیر یا شخص دارای دسترسی ویرایش کاربر. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
@@ -8,11 +8,11 @@ const auth=read("auth.js"),client=read("supabase-client.js"),
   settings=read("personal-settings.js"),sql=read("supabase/clock-punch.sql"),
   schema=read("supabase/schema.sql"),setup=read("supabase/setup.sql");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 3.12"),"version");
+ok(read("index.html").includes("Version 3.60"),"version");
 ok(auth.includes("clockTableHtml(o)")&&auth.includes("clockWeekly")&&auth.includes("clockBiweekly")&&auth.includes("clockMonthly"),"own clock table weekly biweekly monthly");
 ok(client.includes("myClockTable: function"),"own clock table client");
 ok(auth.includes("data-clock-view")&&auth.includes("data-clock-period"),"clock table view navigation");
-ok(read("sw.js").includes("workhours-group-v151"),"cache");
+ok(read("sw.js").includes("workhours-group-v199"),"cache");
 ok(auth.includes('myPermsOf(o).view_branches||myPermsOf(o).manage_branches'),
   "branches view/access permission");
 ok(auth.includes('if(canSeeBranches()) tabs.push(["branches",t("branches")])'),
@@ -27,11 +27,11 @@ ok(auth.includes('var showReport=canSeeReports()')&&
   "report language hidden without report permission");
 ok(auth.includes('if(orgTab==="report"&&o&&canClock()) return payReportHtml(o)'),
   "own report tab, org report language still gated");
-ok(auth.includes('if(canClock()) tabs.push(["clock",t("clockTab")],["report",t("myPayReport")])'),
-  "main clock tab");
-ok(auth.indexOf('tabs.push(["clock"')<auth.indexOf('tabs.push(["invites"'),
-  "clock tab first");
-ok(auth.includes('orgTab="clock"'),"clock default/acceptance");
+ok(!auth.includes('tabs.push(["clock"')&&auth.includes('tabs.push(["report",t("myPayReport")])'),
+  "no clock tab, report tab");
+ok(auth.indexOf('tabs.push(["report"')<auth.indexOf('tabs.push(["invites"'),
+  "report tab first");
+ok(auth.includes('orgTab="report"'),"report default/acceptance");
 ok(auth.includes('id="clockPunchBtn"')&&auth.includes('t("todayTotal")'),
   "today status and punch button");
 ok(auth.includes('clockQueue()')&&auth.includes('pendingSync'),

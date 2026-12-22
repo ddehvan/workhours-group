@@ -18,6 +18,6 @@ ok(send.includes('var wantEmail=wasDraft||emailChanged'),"resends only when emai
 ok(send.includes('wasPending&&!emailChanged&&d.pendingExpiresAt'),"preserves expiry if email unchanged");
 ok(send.includes('return loadOrgData();'),"refreshes after save");
 ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(l=>ok(new RegExp(l+":\\{draftInvites:[\\s\\S]*?editPending:").test(auth),"strings "+l));
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.12"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v151"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.60"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v199"),"cache");
 console.log("pending-invite-edit tests passed:",n);

@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 3.12: همه تنظیمات و پشتیبان دارند + منوی تنظیمات برنامه
+/* ورژن 3.14: همه تنظیمات و پشتیبان دارند + منوی تنظیمات برنامه
    قبلی عینا اینجا است, personalized per user. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
@@ -38,7 +38,7 @@ langs.forEach(l=>ok(!P.STR[l].dangerZone,l+".no dangerZone"));
 ok(!auth.includes("clearAllDataBtn")&&!client.includes("deleteMyRecords"),"clear all data removed");
 langs.forEach(l=>ok(!P.STR[l].clearAllData,l+".no clearAllData"));
 ok(read("index.html").includes("personal-settings.js"),"script loaded");
-ok(read("index.html").includes("Version 3.12"),"version");
-ok(read("sw.js").includes("workhours-group-v151"),"cache");
+ok(read("index.html").includes("Version 3.60"),"version");
+ok(read("sw.js").includes("workhours-group-v199"),"cache");
 ok(read("sw.js").includes("personal-settings.js"),"sw shell");
 console.log("personal-settings tests passed:",n);

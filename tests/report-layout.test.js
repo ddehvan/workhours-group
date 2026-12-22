@@ -9,9 +9,11 @@ for(const dir of [root,dev]){
  ok(css.includes('.reportHeading{display:flex;flex-direction:column'),'name on own line under title');
  ok((auth.match(/reportHeading\("h[23]"/g)||[]).length>=5,'all selected-name headings use helper');
  ok(!auth.includes('" · "+reportPersonName(o)'),'no inline title-name concatenation');
- ok(auth.includes('clockRecordTimes')&&auth.includes('clockRecordMeta')&&auth.includes('clockRecordFoot'),'record rows separated');
- ok(auth.includes('manualRecordedBy')&&auth.includes('clockPhotoCellHtml(r)'),'recorder and photo kept');
+ ok(auth.includes('clockRecordPunches')&&auth.includes('clockPunchHtml')&&auth.includes('clockRecordMeta'),'record punches side by side');
+ ok(auth.includes('manualRecordedBy')&&auth.includes('preloadClockPhotos(clockTableRows)'),'recorder and direct photo kept');
+ ok(!auth.includes('data-clock-photo')&&!auth.includes('viewClockPhoto'),'no photo view button');
+ ok(css.includes('.clockRecordPunches{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)'),'photos side by side');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.59'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.72'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.60'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.73'),'DEV version');
 console.log('report-layout',n,'checks passed');
