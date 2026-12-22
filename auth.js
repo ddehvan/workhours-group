@@ -3639,6 +3639,28 @@
     if ((b = document.getElementById("reportPerson"))) b.onchange = function(){
       reportPersonId=b.value;editingSaleId="";editingManualClockId="";
       loadClockRows().then(render);};
+    if ((b = document.getElementById("saleCommission"))) {
+      var commissionInput = b;
+      var clampCommission = function(){
+        var cap = Number(commissionInput.max);
+        if (!isFinite(cap)) return;
+        if (commissionInput.value !== "" && Number(commissionInput.value) > cap) commissionInput.value = cap;
+        if (commissionInput.value !== "" && Number(commissionInput.value) < 0) commissionInput.value = 0;
+      };
+      commissionInput.addEventListener("beforeinput", function(ev){
+        var cap = Number(commissionInput.max);
+        if (!isFinite(cap) || !ev.data) return;
+        if (ev.data.indexOf("-") >= 0) { ev.preventDefault(); return; }
+        var start = commissionInput.selectionStart, end = commissionInput.selectionEnd;
+        if (start == null || end == null) return;
+        var next = commissionInput.value.slice(0, start) + ev.data + commissionInput.value.slice(end);
+        var num = Number(next);
+        if (next !== "" && next !== "." && isFinite(num) &&
+            (num > cap || num < 0)) ev.preventDefault();
+      });
+      commissionInput.addEventListener("input", clampCommission);
+      commissionInput.addEventListener("change", clampCommission);
+    }
     if ((b = document.getElementById("saleSaveBtn"))) b.onclick = saveOwnSale;
     if ((b = document.getElementById("saleCancelBtn"))) b.onclick = function(){editingSaleId="";render();};
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-sale]"),function(btn){btn.onclick=function(){editingSaleId=btn.getAttribute("data-edit-sale");if(selectedReportPerson(activeOrg()).is_self){orgTab="clock";savePref("org-tab",orgTab);}render();var el=document.getElementById("saleCard");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"smooth"});};});

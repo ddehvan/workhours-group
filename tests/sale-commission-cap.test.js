@@ -10,6 +10,10 @@ for(const dir of ['..','../../workhours-group-dev']){
  ok(auth.includes('commission_pct:commissionPct'),dir+' own sale saves pct');
  ok(auth.includes('r.commission_pct==null?pay.percent'),dir+' report per-sale pct');
  ok(client.includes('p_commission_pct'),dir+' report sale rpc pct');
+ ok(auth.includes('clampCommission'),dir+' commission clamp');
+ ok(auth.includes('addEventListener("beforeinput"'),dir+' commission beforeinput block');
+ ok(auth.includes('addEventListener("input", clampCommission)'),dir+' commission input clamp');
+ ok(auth.includes('Number(commissionInput.value) > cap) commissionInput.value = cap'),dir+' commission never above cap');
 }
 const sql=fs.readFileSync(path.join(__dirname,'../supabase/sale-commission-cap.sql'),'utf8');
 ok(sql.includes('add column if not exists\ncommission_pct'),'column');
