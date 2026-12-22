@@ -1,5 +1,5 @@
 "use strict";
-var CACHE = "workhours-group-v157";
+var CACHE = "workhours-group-v158";
 var SHELL = ["./", "index.html", "styles.css", "langnames.js", "app.js", "supabase-config.js", "supabase-client.js",
   "auth.js", "restore-backup.js", "password-policy.js", "profile-fields.js", "invite-template.js", "org-search.js", "member-search.js", "personal-settings.js", "manifest.webmanifest", "icon.svg", "icon-maskable.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", function (e) {
@@ -17,7 +17,7 @@ self.addEventListener("fetch", function (e) {
   // Never cache Supabase API/auth traffic.
   if (url.origin !== self.location.origin || e.request.method !== "GET") return;
   if (e.request.mode === "navigate") {
-    e.respondWith(fetch(e.request).then(function (r) {
+    e.respondWith(fetch(e.request, { cache: "no-store" }).then(function (r) {
       var copy = r.clone();
       caches.open(CACHE).then(function (c) { c.put("index.html", copy); });
       return r;
@@ -28,7 +28,7 @@ self.addEventListener("fetch", function (e) {
      Stale-while-revalidate mixed versions on the phone (new version label
      with old auth.js), which hid fixes like the pending-invite scoping. */
   if (/\.(js|css|html|webmanifest)$/.test(url.pathname)) {
-    e.respondWith(fetch(e.request).then(function (r) {
+    e.respondWith(fetch(e.request, { cache: "no-store" }).then(function (r) {
       if (r && r.ok) {
         var copy = r.clone();
         caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
