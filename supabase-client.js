@@ -983,6 +983,18 @@ var WGSupa = (function () {
         p_date: date, p_recurring: !!recurring
       });
     },
+    manualClockEmployees: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/manual_clock_employees",
+        { p_org: orgId });
+    },
+    saveManualClock: function (membershipId, branchId,
+                               date, clockIn, clockOut) {
+      return req("POST", "/rest/v1/rpc/save_manual_clock", {
+        p_membership: membershipId, p_branch: branchId || null,
+        p_date: date, p_in: clockIn, p_out: clockOut
+      });
+    },
     deletePayItem: function (id) {
       return req("POST", "/rest/v1/rpc/delete_pay_item",
         { p_id: id });

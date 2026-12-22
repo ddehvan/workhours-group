@@ -18,9 +18,9 @@ ok(!sql.includes("--"),"comment-free SQL");
 ok(sql.split("\n").every(x=>x.length<=38),"short SQL lines");
 for(const f of ["financial-settings-access.sql","schema.sql","setup.sql"])
   ok(read("supabase/"+f).includes("m.user_id = auth.uid()\nor public.\ncan_edit_financial_member(m.id)\nthen m.pay_settings"),f+" canonical own pay");
-ok(read("index.html").includes("Version 3.30"),"normal version");
-ok(read("sw.js").includes("workhours-group-v169"),"normal cache");
+ok(read("index.html").includes("Version 3.31"),"normal version");
+ok(read("sw.js").includes("workhours-group-v170"),"normal cache");
 const dev=path.join(root,"..","workhours-group-dev");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.43"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v44"),"DEV cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.44"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v45"),"DEV cache");
 console.log("own-pay-report tests passed:",n);
