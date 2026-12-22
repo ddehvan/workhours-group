@@ -12,8 +12,8 @@ for(const f of ['branch-scope.sql','descendant-actions.sql','invite-roles.sql','
  const defs=[...s.matchAll(/(drop function if exists|create( or replace)? function)\s+public\.org_members_below/g)]; const tail=s.slice(defs[defs.length-1].index);
  ok(tail.includes('platform_owner'),f+' canonical tail');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 2.92'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v131'),'normal cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 2.93'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v132'),'normal cache');
 console.log('platform-manager-member-list',n,'passed');
 
 ok(fix.includes('delete from public.memberships m'),'existing membership removed');

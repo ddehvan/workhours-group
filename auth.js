@@ -200,38 +200,38 @@
      (Davoud Dec 20: «چه کسی تعریف میکند که چه کسانی امکان دعوت دارند؟»
      «بله همین را میخواهم»). */
   var INVITE_ROLES_STR = {
-    en:{inviteRolesTitle:"Who can invite",inviteRolesNote:"Tick the roles that may invite people to this organization. The organization manager and the program manager can always invite. Everyone can only invite roles below their own.",canInviteRole:"can invite",saveInviteRoles:"Save who can invite",inviteRolesSaved:"Who can invite was saved for this organization."},
-    fa:{inviteRolesTitle:"چه کسانی امکان دعوت دارند",inviteRolesNote:"نقش‌هایی را تیک بزنید که می‌توانند به این مجموعه دعوت کنند. مدیر مجموعه و مدیر برنامه همیشه امکان دعوت دارند. هر کس فقط نقش‌های پایین‌تر از خودش را می‌تواند دعوت کند.",canInviteRole:"امکان دعوت دارد",saveInviteRoles:"ذخیره‌ی امکان دعوت",inviteRolesSaved:"امکان دعوت نقش‌ها برای این مجموعه ذخیره شد."},
-    tr:{inviteRolesTitle:"Kimler davet edebilir",inviteRolesNote:"Bu kuruluşa davet edebilecek rolleri işaretleyin. Kuruluş yöneticisi ve program yöneticisi her zaman davet edebilir. Herkes yalnızca kendi rolünün altındaki rolleri davet edebilir.",canInviteRole:"davet edebilir",saveInviteRoles:"Davet edebilenleri kaydet",inviteRolesSaved:"Kimlerin davet edebileceği bu kuruluş için kaydedildi."},
-    fr:{inviteRolesTitle:"Qui peut inviter",inviteRolesNote:"Cochez les rôles qui peuvent inviter dans cette organisation. Le responsable de l’organisation et le responsable du programme peuvent toujours inviter. Chacun ne peut inviter que des rôles inférieurs au sien.",canInviteRole:"peut inviter",saveInviteRoles:"Enregistrer qui peut inviter",inviteRolesSaved:"Qui peut inviter a été enregistré pour cette organisation."},
-    az:{inviteRolesTitle:"Kimlər dəvət edə bilər",inviteRolesNote:"Bu təşkilata dəvət edə bilən rolları işarələyin. Təşkilat rəhbəri və proqram rəhbəri həmişə dəvət edə bilər. Hər kəs yalnız öz rolundan aşağı rolları dəvət edə bilər.",canInviteRole:"dəvət edə bilər",saveInviteRoles:"Dəvət edə bilənləri yadda saxla",inviteRolesSaved:"Kimlərin dəvət edə biləcəyi bu təşkilat üçün yadda saxlanıldı."},
-    es:{inviteRolesTitle:"Quién puede invitar",inviteRolesNote:"Marque los roles que pueden invitar a esta organización. El gerente de la organización y el gerente del programa siempre pueden invitar. Cada persona solo puede invitar roles inferiores al suyo.",canInviteRole:"puede invitar",saveInviteRoles:"Guardar quién puede invitar",inviteRolesSaved:"Quién puede invitar se guardó para esta organización."},
-    ru:{inviteRolesTitle:"Кто может приглашать",inviteRolesNote:"Отметьте роли, которые могут приглашать в эту организацию. Руководитель организации и руководитель программы всегда могут приглашать. Каждый может приглашать только роли ниже своей.",canInviteRole:"может приглашать",saveInviteRoles:"Сохранить, кто может приглашать",inviteRolesSaved:"Кто может приглашать, сохранено для этой организации."},
-    ar:{inviteRolesTitle:"من يمكنه الدعوة",inviteRolesNote:"ضع علامة على الأدوار التي يمكنها الدعوة إلى هذه المنظمة. مدير المنظمة ومدير البرنامج يمكنهما الدعوة دائما. كل شخص يمكنه دعوة الأدوار الأدنى من دوره فقط.",canInviteRole:"يمكنه الدعوة",saveInviteRoles:"حفظ من يمكنه الدعوة",inviteRolesSaved:"تم حفظ من يمكنه الدعوة لهذه المنظمة."},
-    pa:{inviteRolesTitle:"ਕੌਣ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",inviteRolesNote:"ਉਹ ਭੂਮਿਕਾਵਾਂ ਚੁਣੋ ਜੋ ਇਸ ਸੰਸਥਾ ਵਿੱਚ ਸੱਦਾ ਦੇ ਸਕਦੀਆਂ ਹਨ। ਸੰਸਥਾ ਮੈਨੇਜਰ ਅਤੇ ਪ੍ਰੋਗਰਾਮ ਮੈਨੇਜਰ ਹਮੇਸ਼ਾ ਸੱਦਾ ਦੇ ਸਕਦੇ ਹਨ। ਹਰ ਕੋਈ ਸਿਰਫ਼ ਆਪਣੀ ਭੂਮਿਕਾ ਤੋਂ ਹੇਠਲੀਆਂ ਭੂਮਿਕਾਵਾਂ ਨੂੰ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ।",canInviteRole:"ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",saveInviteRoles:"ਸੰਭਾਲੋ ਕੌਣ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",inviteRolesSaved:"ਕੌਣ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ, ਇਸ ਸੰਸਥਾ ਲਈ ਸੰਭਾਲਿਆ ਗਿਆ।"},
-    hi:{inviteRolesTitle:"कौन आमंत्रित कर सकता है",inviteRolesNote:"वे भूमिकाएँ टिक करें जो इस संगठन में आमंत्रित कर सकती हैं। संगठन प्रबंधक और कार्यक्रम प्रबंधक हमेशा आमंत्रित कर सकते हैं। हर कोई केवल अपनी भूमिका से नीचे की भूमिकाओं को आमंत्रित कर सकता है।",canInviteRole:"आमंत्रित कर सकता है",saveInviteRoles:"सहेजें कौन आमंत्रित कर सकता है",inviteRolesSaved:"कौन आमंत्रित कर सकता है, इस संगठन के लिए सहेजा गया।"},
-    zh:{inviteRolesTitle:"谁可以邀请",inviteRolesNote:"勾选可以邀请他人加入此组织的角色。组织经理和程序经理始终可以邀请。每个人只能邀请低于自己角色的人。",canInviteRole:"可以邀请",saveInviteRoles:"保存谁可以邀请",inviteRolesSaved:"谁可以邀请已为此组织保存。"},
-    it:{inviteRolesTitle:"Chi può invitare",inviteRolesNote:"Seleziona i ruoli che possono invitare in questa organizzazione. Il responsabile dell’organizzazione e il responsabile del programma possono sempre invitare. Ognuno può invitare solo ruoli inferiori al proprio.",canInviteRole:"può invitare",saveInviteRoles:"Salva chi può invitare",inviteRolesSaved:"Chi può invitare è stato salvato per questa organizzazione."},
-    tl:{inviteRolesTitle:"Sino ang maaaring mag-imbita",inviteRolesNote:"Lagyan ng tsek ang mga role na maaaring mag-imbita sa organisasyong ito. Laging maaaring mag-imbita ang manager ng organisasyon at manager ng programa. Ang bawat isa ay maaari lamang mag-imbita ng mga role na mas mababa sa kanya.",canInviteRole:"maaaring mag-imbita",saveInviteRoles:"I-save kung sino ang maaaring mag-imbita",inviteRolesSaved:"Na-save para sa organisasyong ito kung sino ang maaaring mag-imbita."},
-    uk:{inviteRolesTitle:"Хто може запрошувати",inviteRolesNote:"Позначте ролі, які можуть запрошувати до цієї організації. Керівник організації та керівник програми завжди можуть запрошувати. Кожен може запрошувати лише ролі, нижчі за свою.",canInviteRole:"може запрошувати",saveInviteRoles:"Зберегти, хто може запрошувати",inviteRolesSaved:"Хто може запрошувати, збережено для цієї організації."}
+    en:{inviteRolesTitle:"Who can invite",inviteRolesNote:"Tick the roles that may invite people to this organization. The organization manager can always invite. Everyone can only invite roles below their own.",canInviteRole:"can invite",saveInviteRoles:"Save who can invite",inviteRolesSaved:"Who can invite was saved for this organization."},
+    fa:{inviteRolesTitle:"چه کسانی امکان دعوت دارند",inviteRolesNote:"نقش‌هایی را تیک بزنید که می‌توانند به این مجموعه دعوت کنند. مدیر مجموعه همیشه امکان دعوت دارد. هر کس فقط نقش‌های پایین‌تر از خودش را می‌تواند دعوت کند.",canInviteRole:"امکان دعوت دارد",saveInviteRoles:"ذخیره‌ی امکان دعوت",inviteRolesSaved:"امکان دعوت نقش‌ها برای این مجموعه ذخیره شد."},
+    tr:{inviteRolesTitle:"Kimler davet edebilir",inviteRolesNote:"Bu kuruluşa davet edebilecek rolleri işaretleyin. Kuruluş yöneticisi her zaman davet edebilir. Herkes yalnızca kendi rolünün altındaki rolleri davet edebilir.",canInviteRole:"davet edebilir",saveInviteRoles:"Davet edebilenleri kaydet",inviteRolesSaved:"Kimlerin davet edebileceği bu kuruluş için kaydedildi."},
+    fr:{inviteRolesTitle:"Qui peut inviter",inviteRolesNote:"Cochez les rôles qui peuvent inviter dans cette organisation. Le responsable de l’organisation peut toujours inviter. Chacun ne peut inviter que des rôles inférieurs au sien.",canInviteRole:"peut inviter",saveInviteRoles:"Enregistrer qui peut inviter",inviteRolesSaved:"Qui peut inviter a été enregistré pour cette organisation."},
+    az:{inviteRolesTitle:"Kimlər dəvət edə bilər",inviteRolesNote:"Bu təşkilata dəvət edə bilən rolları işarələyin. Təşkilat rəhbəri həmişə dəvət edə bilər. Hər kəs yalnız öz rolundan aşağı rolları dəvət edə bilər.",canInviteRole:"dəvət edə bilər",saveInviteRoles:"Dəvət edə bilənləri yadda saxla",inviteRolesSaved:"Kimlərin dəvət edə biləcəyi bu təşkilat üçün yadda saxlanıldı."},
+    es:{inviteRolesTitle:"Quién puede invitar",inviteRolesNote:"Marque los roles que pueden invitar a esta organización. El gerente de la organización siempre puede invitar. Cada persona solo puede invitar roles inferiores al suyo.",canInviteRole:"puede invitar",saveInviteRoles:"Guardar quién puede invitar",inviteRolesSaved:"Quién puede invitar se guardó para esta organización."},
+    ru:{inviteRolesTitle:"Кто может приглашать",inviteRolesNote:"Отметьте роли, которые могут приглашать в эту организацию. Руководитель организации всегда может приглашать. Каждый может приглашать только роли ниже своей.",canInviteRole:"может приглашать",saveInviteRoles:"Сохранить, кто может приглашать",inviteRolesSaved:"Кто может приглашать, сохранено для этой организации."},
+    ar:{inviteRolesTitle:"من يمكنه الدعوة",inviteRolesNote:"ضع علامة على الأدوار التي يمكنها الدعوة إلى هذه المنظمة. مدير المنظمة يمكنه الدعوة دائما. كل شخص يمكنه دعوة الأدوار الأدنى من دوره فقط.",canInviteRole:"يمكنه الدعوة",saveInviteRoles:"حفظ من يمكنه الدعوة",inviteRolesSaved:"تم حفظ من يمكنه الدعوة لهذه المنظمة."},
+    pa:{inviteRolesTitle:"ਕੌਣ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",inviteRolesNote:"ਉਹ ਭੂਮਿਕਾਵਾਂ ਚੁਣੋ ਜੋ ਇਸ ਸੰਸਥਾ ਵਿੱਚ ਸੱਦਾ ਦੇ ਸਕਦੀਆਂ ਹਨ। ਸੰਸਥਾ ਮੈਨੇਜਰ ਹਮੇਸ਼ਾ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ। ਹਰ ਕੋਈ ਸਿਰਫ਼ ਆਪਣੀ ਭੂਮਿਕਾ ਤੋਂ ਹੇਠਲੀਆਂ ਭੂਮਿਕਾਵਾਂ ਨੂੰ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ।",canInviteRole:"ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",saveInviteRoles:"ਸੰਭਾਲੋ ਕੌਣ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",inviteRolesSaved:"ਕੌਣ ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ, ਇਸ ਸੰਸਥਾ ਲਈ ਸੰਭਾਲਿਆ ਗਿਆ।"},
+    hi:{inviteRolesTitle:"कौन आमंत्रित कर सकता है",inviteRolesNote:"वे भूमिकाएँ टिक करें जो इस संगठन में आमंत्रित कर सकती हैं। संगठन प्रबंधक हमेशा आमंत्रित कर सकता है। हर कोई केवल अपनी भूमिका से नीचे की भूमिकाओं को आमंत्रित कर सकता है।",canInviteRole:"आमंत्रित कर सकता है",saveInviteRoles:"सहेजें कौन आमंत्रित कर सकता है",inviteRolesSaved:"कौन आमंत्रित कर सकता है, इस संगठन के लिए सहेजा गया।"},
+    zh:{inviteRolesTitle:"谁可以邀请",inviteRolesNote:"勾选可以邀请他人加入此组织的角色。组织经理始终可以邀请。每个人只能邀请低于自己角色的人。",canInviteRole:"可以邀请",saveInviteRoles:"保存谁可以邀请",inviteRolesSaved:"谁可以邀请已为此组织保存。"},
+    it:{inviteRolesTitle:"Chi può invitare",inviteRolesNote:"Seleziona i ruoli che possono invitare in questa organizzazione. Il responsabile dell’organizzazione può sempre invitare. Ognuno può invitare solo ruoli inferiori al proprio.",canInviteRole:"può invitare",saveInviteRoles:"Salva chi può invitare",inviteRolesSaved:"Chi può invitare è stato salvato per questa organizzazione."},
+    tl:{inviteRolesTitle:"Sino ang maaaring mag-imbita",inviteRolesNote:"Lagyan ng tsek ang mga role na maaaring mag-imbita sa organisasyong ito. Laging maaaring mag-imbita ang manager ng organisasyon. Ang bawat isa ay maaari lamang mag-imbita ng mga role na mas mababa sa kanya.",canInviteRole:"maaaring mag-imbita",saveInviteRoles:"I-save kung sino ang maaaring mag-imbita",inviteRolesSaved:"Na-save para sa organisasyong ito kung sino ang maaaring mag-imbita."},
+    uk:{inviteRolesTitle:"Хто може запрошувати",inviteRolesNote:"Позначте ролі, які можуть запрошувати до цієї організації. Керівник організації завжди може запрошувати. Кожен може запрошувати лише ролі, нижчі за свою.",canInviteRole:"може запрошувати",saveInviteRoles:"Зберегти, хто може запрошувати",inviteRolesSaved:"Хто може запрошувати, збережено для цієї організації."}
   };
   /* ورژن 2.45: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده هم هستند؛
      پیش‌فرض از تنظیمات مجموعه و نسبت به نقش، با استثنای شخصی. */
   var PERM_STR = {
-    en:{permTitle:"This person's permissions",permInviteCheck:"Can invite",permNote:"The checkbox default comes from the organization settings for this role. Changing it sets an exception for this person only; returning it to the default clears the exception.",permManageAccess:"Manage access",userPermsTitle:"User permissions",userPermsNote:"Set each person’s permissions here. Only the organization manager or program manager can grant access management.",saveUserPerms:"Save permissions",userPermsSaved:"Permissions saved.",noAccessUsers:"No user yet."},
-    fa:{permTitle:"دسترسی‌های این شخص",permInviteCheck:"امکان دعوت دارد",permNote:"تیک پیش‌فرض از تنظیمات مجموعه و نسبت به نقش برداشته می‌شود؛ تغییر آن برای این شخص استثنا می‌گذارد و برگرداندن به پیش‌فرض استثنا را پاک می‌کند.",permManageAccess:"مدیریت دسترسی‌ها",userPermsTitle:"دسترسی‌های کاربران",userPermsNote:"دسترسی هر شخص را اینجا تنظیم کنید. فقط مدیر مجموعه یا مدیر برنامه می‌تواند مدیریت دسترسی‌ها را بدهد.",saveUserPerms:"ذخیره دسترسی‌ها",userPermsSaved:"دسترسی‌ها ذخیره شد.",noAccessUsers:"هنوز کاربری نیست."},
-    tr:{permTitle:"Bu kişinin yetkileri",permInviteCheck:"Davet edebilir",permNote:"Onay kutusunun varsayılanı bu rol için kuruluş ayarlarından gelir. Değiştirmek yalnızca bu kişi için istisna koyar; varsayılana döndürmek istisnayı kaldırır.",permManageAccess:"İzinleri yönetme",userPermsTitle:"Kullanıcı izinleri",userPermsNote:"Her kişinin izinlerini burada ayarlayın. İzin yönetimini yalnızca kuruluş yöneticisi veya program yöneticisi verebilir.",saveUserPerms:"İzinleri kaydet",userPermsSaved:"İzinler kaydedildi.",noAccessUsers:"Henüz kullanıcı yok."},
-    fr:{permTitle:"Autorisations de cette personne",permInviteCheck:"Peut inviter",permNote:"La case par défaut vient des réglages de l’organisation pour ce rôle. La changer met une exception pour cette personne seulement ; revenir au défaut efface l’exception.",permManageAccess:"Gérer les autorisations",userPermsTitle:"Autorisations des utilisateurs",userPermsNote:"Réglez ici les autorisations de chaque personne. Seul le responsable de l’organisation ou du programme peut accorder la gestion des autorisations.",saveUserPerms:"Enregistrer les autorisations",userPermsSaved:"Autorisations enregistrées.",noAccessUsers:"Aucun utilisateur pour le moment."},
-    az:{permTitle:"Bu şəxsin icazələri",permInviteCheck:"Dəvət edə bilər",permNote:"İşarənin standartı bu rol üçün təşkilat ayarlarından gəlir. Dəyişmək yalnız bu şəxs üçün istisna qoyur; standarta qaytarmaq istisnanı silir.",permManageAccess:"İcazələri idarə etmək",userPermsTitle:"İstifadəçi icazələri",userPermsNote:"Hər şəxsin icazələrini burada təyin edin. İcazə idarəetməsini yalnız təşkilat rəhbəri və ya proqram rəhbəri verə bilər.",saveUserPerms:"İcazələri yadda saxla",userPermsSaved:"İcazələr yadda saxlanıldı.",noAccessUsers:"Hələ istifadəçi yoxdur."},
-    es:{permTitle:"Permisos de esta persona",permInviteCheck:"Puede invitar",permNote:"La casilla por defecto viene de los ajustes de la organización para este rol. Cambiarla pone una excepción solo para esta persona; volver al defecto borra la excepción.",permManageAccess:"Gestionar permisos",userPermsTitle:"Permisos de usuarios",userPermsNote:"Ajuste aquí los permisos de cada persona. Solo el gerente de la organización o del programa puede conceder la gestión de permisos.",saveUserPerms:"Guardar permisos",userPermsSaved:"Permisos guardados.",noAccessUsers:"Aún no hay usuarios."},
-    ru:{permTitle:"Права этого человека",permInviteCheck:"Может приглашать",permNote:"Галочка по умолчанию берётся из настроек организации для этой роли. Изменение делает исключение только для этого человека; возврат к значению по умолчанию убирает исключение.",permManageAccess:"Управление доступами",userPermsTitle:"Права пользователей",userPermsNote:"Настраивайте права каждого человека здесь. Управление доступами может дать только руководитель организации или программы.",saveUserPerms:"Сохранить права",userPermsSaved:"Права сохранены.",noAccessUsers:"Пользователей пока нет."},
-    ar:{permTitle:"صلاحيات هذا الشخص",permInviteCheck:"يمكنه الدعوة",permNote:"علامة الاختيار الافتراضية تأتي من إعدادات المنظمة لهذا الدور. تغييرها يضع استثناء لهذا الشخص فقط؛ وإعادتها إلى الافتراضي تمسح الاستثناء.",permManageAccess:"إدارة الصلاحيات",userPermsTitle:"صلاحيات المستخدمين",userPermsNote:"اضبط صلاحيات كل شخص هنا. لا يمكن منح إدارة الصلاحيات إلا لمدير المنظمة أو مدير البرنامج.",saveUserPerms:"حفظ الصلاحيات",userPermsSaved:"تم حفظ الصلاحيات.",noAccessUsers:"لا يوجد مستخدم بعد."},
-    pa:{permTitle:"ਇਸ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ",permInviteCheck:"ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",permNote:"ਚੈੱਕ ਦਾ ਡਿਫਾਲਟ ਇਸ ਭੂਮਿਕਾ ਲਈ ਸੰਸਥਾ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਤੋਂ ਆਉਂਦਾ ਹੈ। ਬਦਲਣ ਨਾਲ ਸਿਰਫ਼ ਇਸ ਵਿਅਕਤੀ ਲਈ ਛੋਟ ਲੱਗਦੀ ਹੈ; ਡਿਫਾਲਟ ਤੇ ਵਾਪਸ ਕਰਨ ਨਾਲ ਛੋਟ ਮਿਟ ਜਾਂਦੀ ਹੈ।",permManageAccess:"ਇਜਾਜ਼ਤਾਂ ਦਾ ਪ੍ਰਬੰਧ",userPermsTitle:"ਵਰਤੋਂਕਾਰ ਇਜਾਜ਼ਤਾਂ",userPermsNote:"ਹਰ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਇੱਥੇ ਤੈਅ ਕਰੋ। ਇਜਾਜ਼ਤ ਪ੍ਰਬੰਧ ਸਿਰਫ਼ ਸੰਸਥਾ ਮੈਨੇਜਰ ਜਾਂ ਪ੍ਰੋਗਰਾਮ ਮੈਨੇਜਰ ਦੇ ਸਕਦਾ ਹੈ।",saveUserPerms:"ਇਜਾਜ਼ਤਾਂ ਸੰਭਾਲੋ",userPermsSaved:"ਇਜਾਜ਼ਤਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ।",noAccessUsers:"ਅਜੇ ਕੋਈ ਵਰਤੋਂਕਾਰ ਨਹੀਂ।"},
-    hi:{permTitle:"इस व्यक्ति की अनुमतियाँ",permInviteCheck:"आमंत्रित कर सकता है",permNote:"चेक का डिफ़ॉल्ट इस भूमिका के लिए संगठन की सेटिंग से आता है। बदलने से केवल इस व्यक्ति के लिए अपवाद लगता है; डिफ़ॉल्ट पर लौटाने से अपवाद मिट जाता है।",permManageAccess:"अनुमतियाँ प्रबंधित करें",userPermsTitle:"उपयोगकर्ता अनुमतियाँ",userPermsNote:"हर व्यक्ति की अनुमतियाँ यहाँ तय करें। अनुमति प्रबंधन केवल संगठन प्रबंधक या कार्यक्रम प्रबंधक दे सकता है।",saveUserPerms:"अनुमतियाँ सहेजें",userPermsSaved:"अनुमतियाँ सहेजी गईं।",noAccessUsers:"अभी कोई उपयोगकर्ता नहीं है।"},
-    zh:{permTitle:"此人的权限",permInviteCheck:"可以邀请",permNote:"勾选默认值来自组织对该角色的设置。更改只为此人设置例外；恢复默认会清除例外。",permManageAccess:"管理权限",userPermsTitle:"用户权限",userPermsNote:"在此设置每个人的权限。只有组织经理或程序经理可以授予权限管理。",saveUserPerms:"保存权限",userPermsSaved:"权限已保存。",noAccessUsers:"尚无用户。"},
-    it:{permTitle:"Autorizzazioni di questa persona",permInviteCheck:"Può invitare",permNote:"La spunta predefinita viene dalle impostazioni dell’organizzazione per questo ruolo. Cambiarla mette un’eccezione solo per questa persona; tornare al predefinito cancella l’eccezione.",permManageAccess:"Gestisci permessi",userPermsTitle:"Permessi utenti",userPermsNote:"Imposta qui i permessi di ogni persona. Solo il responsabile dell’organizzazione o del programma può concedere la gestione dei permessi.",saveUserPerms:"Salva permessi",userPermsSaved:"Permessi salvati.",noAccessUsers:"Nessun utente per ora."},
-    tl:{permTitle:"Mga pahintulot ng taong ito",permInviteCheck:"Maaaring mag-imbita",permNote:"Ang default ng check ay galing sa settings ng organisasyon para sa role na ito. Ang pagbabago ay exception para sa taong ito lang; ang pagbabalik sa default ay nagbubura ng exception.",permManageAccess:"Pamahalaan ang mga pahintulot",userPermsTitle:"Mga pahintulot ng user",userPermsNote:"Itakda dito ang pahintulot ng bawat tao. Tanging manager ng organisasyon o programa ang maaaring magbigay ng pamamahala ng pahintulot.",saveUserPerms:"I-save ang mga pahintulot",userPermsSaved:"Na-save ang mga pahintulot.",noAccessUsers:"Wala pang user."},
-    uk:{permTitle:"Дозволи цієї людини",permInviteCheck:"Може запрошувати",permNote:"Позначка за замовчуванням береться з налаштувань організації для цієї ролі. Зміна робить виняток лише для цієї людини; повернення до значення за замовчуванням прибирає виняток.",permManageAccess:"Керування доступами",userPermsTitle:"Дозволи користувачів",userPermsNote:"Налаштовуйте дозволи кожної людини тут. Керування доступами може надати лише керівник організації або програми.",saveUserPerms:"Зберегти дозволи",userPermsSaved:"Дозволи збережено.",noAccessUsers:"Користувачів ще немає."}
+    en:{permTitle:"This person's permissions",permInviteCheck:"Can invite",permNote:"The checkbox default comes from the organization settings for this role. Changing it sets an exception for this person only; returning it to the default clears the exception.",permManageAccess:"Manage access",userPermsTitle:"User permissions",userPermsNote:"Set each person’s permissions here. Only the organization manager can grant access management.",saveUserPerms:"Save permissions",userPermsSaved:"Permissions saved.",noAccessUsers:"No user yet."},
+    fa:{permTitle:"دسترسی‌های این شخص",permInviteCheck:"امکان دعوت دارد",permNote:"تیک پیش‌فرض از تنظیمات مجموعه و نسبت به نقش برداشته می‌شود؛ تغییر آن برای این شخص استثنا می‌گذارد و برگرداندن به پیش‌فرض استثنا را پاک می‌کند.",permManageAccess:"مدیریت دسترسی‌ها",userPermsTitle:"دسترسی‌های کاربران",userPermsNote:"دسترسی هر شخص را اینجا تنظیم کنید. فقط مدیر مجموعه می‌تواند مدیریت دسترسی‌ها را بدهد.",saveUserPerms:"ذخیره دسترسی‌ها",userPermsSaved:"دسترسی‌ها ذخیره شد.",noAccessUsers:"هنوز کاربری نیست."},
+    tr:{permTitle:"Bu kişinin yetkileri",permInviteCheck:"Davet edebilir",permNote:"Onay kutusunun varsayılanı bu rol için kuruluş ayarlarından gelir. Değiştirmek yalnızca bu kişi için istisna koyar; varsayılana döndürmek istisnayı kaldırır.",permManageAccess:"İzinleri yönetme",userPermsTitle:"Kullanıcı izinleri",userPermsNote:"Her kişinin izinlerini burada ayarlayın. İzin yönetimini yalnızca kuruluş yöneticisi verebilir.",saveUserPerms:"İzinleri kaydet",userPermsSaved:"İzinler kaydedildi.",noAccessUsers:"Henüz kullanıcı yok."},
+    fr:{permTitle:"Autorisations de cette personne",permInviteCheck:"Peut inviter",permNote:"La case par défaut vient des réglages de l’organisation pour ce rôle. La changer met une exception pour cette personne seulement ; revenir au défaut efface l’exception.",permManageAccess:"Gérer les autorisations",userPermsTitle:"Autorisations des utilisateurs",userPermsNote:"Réglez ici les autorisations de chaque personne. Seul le responsable de l’organisation peut accorder la gestion des autorisations.",saveUserPerms:"Enregistrer les autorisations",userPermsSaved:"Autorisations enregistrées.",noAccessUsers:"Aucun utilisateur pour le moment."},
+    az:{permTitle:"Bu şəxsin icazələri",permInviteCheck:"Dəvət edə bilər",permNote:"İşarənin standartı bu rol üçün təşkilat ayarlarından gəlir. Dəyişmək yalnız bu şəxs üçün istisna qoyur; standarta qaytarmaq istisnanı silir.",permManageAccess:"İcazələri idarə etmək",userPermsTitle:"İstifadəçi icazələri",userPermsNote:"Hər şəxsin icazələrini burada təyin edin. İcazə idarəetməsini yalnız təşkilat rəhbəri verə bilər.",saveUserPerms:"İcazələri yadda saxla",userPermsSaved:"İcazələr yadda saxlanıldı.",noAccessUsers:"Hələ istifadəçi yoxdur."},
+    es:{permTitle:"Permisos de esta persona",permInviteCheck:"Puede invitar",permNote:"La casilla por defecto viene de los ajustes de la organización para este rol. Cambiarla pone una excepción solo para esta persona; volver al defecto borra la excepción.",permManageAccess:"Gestionar permisos",userPermsTitle:"Permisos de usuarios",userPermsNote:"Ajuste aquí los permisos de cada persona. Solo el gerente de la organización puede conceder la gestión de permisos.",saveUserPerms:"Guardar permisos",userPermsSaved:"Permisos guardados.",noAccessUsers:"Aún no hay usuarios."},
+    ru:{permTitle:"Права этого человека",permInviteCheck:"Может приглашать",permNote:"Галочка по умолчанию берётся из настроек организации для этой роли. Изменение делает исключение только для этого человека; возврат к значению по умолчанию убирает исключение.",permManageAccess:"Управление доступами",userPermsTitle:"Права пользователей",userPermsNote:"Настраивайте права каждого человека здесь. Управление доступами может дать только руководитель организации.",saveUserPerms:"Сохранить права",userPermsSaved:"Права сохранены.",noAccessUsers:"Пользователей пока нет."},
+    ar:{permTitle:"صلاحيات هذا الشخص",permInviteCheck:"يمكنه الدعوة",permNote:"علامة الاختيار الافتراضية تأتي من إعدادات المنظمة لهذا الدور. تغييرها يضع استثناء لهذا الشخص فقط؛ وإعادتها إلى الافتراضي تمسح الاستثناء.",permManageAccess:"إدارة الصلاحيات",userPermsTitle:"صلاحيات المستخدمين",userPermsNote:"اضبط صلاحيات كل شخص هنا. لا يمكن منح إدارة الصلاحيات إلا لمدير المنظمة.",saveUserPerms:"حفظ الصلاحيات",userPermsSaved:"تم حفظ الصلاحيات.",noAccessUsers:"لا يوجد مستخدم بعد."},
+    pa:{permTitle:"ਇਸ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ",permInviteCheck:"ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",permNote:"ਚੈੱਕ ਦਾ ਡਿਫਾਲਟ ਇਸ ਭੂਮਿਕਾ ਲਈ ਸੰਸਥਾ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਤੋਂ ਆਉਂਦਾ ਹੈ। ਬਦਲਣ ਨਾਲ ਸਿਰਫ਼ ਇਸ ਵਿਅਕਤੀ ਲਈ ਛੋਟ ਲੱਗਦੀ ਹੈ; ਡਿਫਾਲਟ ਤੇ ਵਾਪਸ ਕਰਨ ਨਾਲ ਛੋਟ ਮਿਟ ਜਾਂਦੀ ਹੈ।",permManageAccess:"ਇਜਾਜ਼ਤਾਂ ਦਾ ਪ੍ਰਬੰਧ",userPermsTitle:"ਵਰਤੋਂਕਾਰ ਇਜਾਜ਼ਤਾਂ",userPermsNote:"ਹਰ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਇੱਥੇ ਤੈਅ ਕਰੋ। ਇਜਾਜ਼ਤ ਪ੍ਰਬੰਧ ਸਿਰਫ਼ ਸੰਸਥਾ ਮੈਨੇਜਰ ਦੇ ਸਕਦਾ ਹੈ।",saveUserPerms:"ਇਜਾਜ਼ਤਾਂ ਸੰਭਾਲੋ",userPermsSaved:"ਇਜਾਜ਼ਤਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ।",noAccessUsers:"ਅਜੇ ਕੋਈ ਵਰਤੋਂਕਾਰ ਨਹੀਂ।"},
+    hi:{permTitle:"इस व्यक्ति की अनुमतियाँ",permInviteCheck:"आमंत्रित कर सकता है",permNote:"चेक का डिफ़ॉल्ट इस भूमिका के लिए संगठन की सेटिंग से आता है। बदलने से केवल इस व्यक्ति के लिए अपवाद लगता है; डिफ़ॉल्ट पर लौटाने से अपवाद मिट जाता है।",permManageAccess:"अनुमतियाँ प्रबंधित करें",userPermsTitle:"उपयोगकर्ता अनुमतियाँ",userPermsNote:"हर व्यक्ति की अनुमतियाँ यहाँ तय करें। अनुमति प्रबंधन केवल संगठन प्रबंधक दे सकता है।",saveUserPerms:"अनुमतियाँ सहेजें",userPermsSaved:"अनुमतियाँ सहेजी गईं।",noAccessUsers:"अभी कोई उपयोगकर्ता नहीं है।"},
+    zh:{permTitle:"此人的权限",permInviteCheck:"可以邀请",permNote:"勾选默认值来自组织对该角色的设置。更改只为此人设置例外；恢复默认会清除例外。",permManageAccess:"管理权限",userPermsTitle:"用户权限",userPermsNote:"在此设置每个人的权限。只有组织经理可以授予权限管理。",saveUserPerms:"保存权限",userPermsSaved:"权限已保存。",noAccessUsers:"尚无用户。"},
+    it:{permTitle:"Autorizzazioni di questa persona",permInviteCheck:"Può invitare",permNote:"La spunta predefinita viene dalle impostazioni dell’organizzazione per questo ruolo. Cambiarla mette un’eccezione solo per questa persona; tornare al predefinito cancella l’eccezione.",permManageAccess:"Gestisci permessi",userPermsTitle:"Permessi utenti",userPermsNote:"Imposta qui i permessi di ogni persona. Solo il responsabile dell’organizzazione può concedere la gestione dei permessi.",saveUserPerms:"Salva permessi",userPermsSaved:"Permessi salvati.",noAccessUsers:"Nessun utente per ora."},
+    tl:{permTitle:"Mga pahintulot ng taong ito",permInviteCheck:"Maaaring mag-imbita",permNote:"Ang default ng check ay galing sa settings ng organisasyon para sa role na ito. Ang pagbabago ay exception para sa taong ito lang; ang pagbabalik sa default ay nagbubura ng exception.",permManageAccess:"Pamahalaan ang mga pahintulot",userPermsTitle:"Mga pahintulot ng user",userPermsNote:"Itakda dito ang pahintulot ng bawat tao. Tanging manager ng organisasyon ang maaaring magbigay ng pamamahala ng pahintulot.",saveUserPerms:"I-save ang mga pahintulot",userPermsSaved:"Na-save ang mga pahintulot.",noAccessUsers:"Wala pang user."},
+    uk:{permTitle:"Дозволи цієї людини",permInviteCheck:"Може запрошувати",permNote:"Позначка за замовчуванням береться з налаштувань організації для цієї ролі. Зміна робить виняток лише для цієї людини; повернення до значення за замовчуванням прибирає виняток.",permManageAccess:"Керування доступами",userPermsTitle:"Дозволи користувачів",userPermsNote:"Налаштовуйте дозволи кожної людини тут. Керування доступами може надати лише керівник організації.",saveUserPerms:"Зберегти дозволи",userPermsSaved:"Дозволи збережено.",noAccessUsers:"Користувачів ще немає."}
   };
   /* ورژن 2.41: مدیر بالایی افراد زیری را با دعوت‌کننده‌شان می‌بیند
      (Davoud: «مدیر بالایی امکان مشاهده هم افراد زیری به همراه اینکه
@@ -815,7 +815,6 @@
   }
   function inviteRolesOf(o){
     if(o&&o.effectiveInviteRoles) return rolesFrom(o.effectiveInviteRoles);
-    if(spaces&&spaces.owner) return ownInviteRolesOf(o);
     if(o&&o.myRole==="manager") return ownInviteRolesOf(o);
     return rolesFrom(o&&o.payroll_rules&&o.payroll_rules.inviteRoles);
   }
@@ -851,13 +850,14 @@
     return perms&&typeof perms.manage_access==="boolean"?perms.manage_access:null;
   }
   function canManageAccess(){ var o=activeOrg();
-    if(!(spaces&&o)) return false;
-    if(spaces.owner) return true;
+    /* مدیر برنامه دسترسی‌ها، نقش‌های اختصاصی و اعضای مجموعه را
+       نمی‌بیند؛ فقط مدیر مجموعه یا شخص تعیین‌شده‌ی او. */
+    if(!(spaces&&o)||spaces.owner) return false;
     if(isOrgBlocked(o)) return false;
     if(o.myRole==="manager") return true;
     var ov=myManageAccessOverride(o);
     return ov!==null?ov:!!rolePermsOf(o,o.myRole).manage_access; }
-  function canDesignateAccess(){ return canManageOrg(); }
+  function canDesignateAccess(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole==="manager"); }
   /* ورژن 2.49: دسترسی‌های شخصی با چک‌باکس تنظیم می‌شوند نه
      کومبوباکس (Davoud Dec 20). تیک پیش‌فرض از تنظیمات مجموعه و
      نسبت به نقش است؛ تغییر آن استثنای شخصی می‌گذارد و برگرداندن
@@ -900,12 +900,12 @@
      other's children. مدیر مجموعه/مدیر برنامه see everyone.
      Server RPC enforces the rows. */
   function canSeeOrgMembers(){ var o=activeOrg();
-    return !!(spaces && o && (spaces.owner || canInvite() || canManageAccess())); }
+    return !!(spaces && o && !spaces.owner && (canInvite() || canManageAccess())); }
   /* Only roles below one's own in the hierarchy above. Employee
      may invite employee. */
   function inviteTargetRoles(org){
     var o=org||activeOrg();
-    if(spaces&&spaces.owner) return allRolesOf(o);
+    if(spaces&&spaces.owner) return ["manager"];
     if(!o) return ["employee"];
     if(o.myRole==="manager")
       return allRolesOf(o).filter(function(r){return r!=="manager";});
@@ -1325,6 +1325,7 @@
       '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+dev+reset;
   }
   function inviteRolesHtml(o){
+    if(!o||!canManageAccess()) return "";
     /* ورژن 2.53: show the governing copy (مدیر مجموعه), not a
        personal copy, so unchecking مدیر فروش really applies.
        ورژن 2.69: common roles + this organization's custom roles. */
@@ -1375,6 +1376,7 @@
       '</section>';
   }
   function userPermsHtml(o){
+    if(!o||!canManageAccess()) return "";
     var rows=(orgMemberRows||[]).filter(function(m){
       return m.membership_org_id===o.id && m.role!=="manager";});
     var designate=canDesignateAccess();
@@ -1402,6 +1404,7 @@
       '<p class="small">'+t("userPermsNote")+'</p>'+list+'</section>';
   }
   function accessHtml(o){
+    if(!o||!canManageAccess()) return "";
     return inviteRolesHtml(o)+customRolesHtml(o)+userPermsHtml(o);
   }
   function inviteLangOptions(){
@@ -1771,7 +1774,7 @@
       '<label class="f" for="memberEditEmail">'+t("memberEmail")+'</label>'+
       '<input id="memberEditEmail" name="member-email" type="email" inputmode="email" autocomplete="off" dir="ltr" required value="'+esc(memberEmail(m))+'">'+
       '<label class="f">'+t("inviteRole")+'</label>'+
-      choiceHtml("memberEditRole",(function(){var mo=memberOrg(m);var rs=allRolesOf(mo);if(m.role&&rs.indexOf(m.role)<0)rs.push(m.role);return rs.map(function(r){return {value:r,label:roleLabelFor(mo,r)};});})(),m.role,null,t("inviteRole"))+
+      choiceHtml("memberEditRole",(function(){var mo=memberOrg(m);var rs=isProgramManager()?["manager"]:allRolesOf(mo);if(!isProgramManager()&&m.role&&rs.indexOf(m.role)<0)rs.push(m.role);return rs.map(function(r){return {value:r,label:roleLabelFor(mo,r)};});})(),m.role,null,t("inviteRole"))+
       (showBranch?'<label class="f">'+t("inviteBranch")+'</label>'+
       branchChecklistHtml("memberEditBranch",branchIds):'')+
       memberPayHtml(m)+
@@ -1823,7 +1826,7 @@
     /* ورژن 2.66: registered-but-not-accepted people appear here
        as در انتظار تایید; draft/unregistered stay in draft/pending
        lists. After acceptance pending invitation disappears. */
-    var mine=memberRows.filter(isMyInviteeMember).filter(function(m){return !!m.user_id;}).filter(function(m){
+    var mine=memberRows.filter(isMyInviteeMember).filter(function(m){return !!m.user_id&&(!isProgramManager()||m.role==="manager");}).filter(function(m){
       var waiting=m.status==="waiting_acceptance" ||
         (!m.membership_id && Number(m.pending_count||0)>0);
       return waiting || (selOrg ? m.membership_org_id===selOrg.id
@@ -2073,7 +2076,7 @@
        Elina, invited by the second account), and vice versa. */
     var meEmail=String((WGSupa.user()||{}).email||"").toLowerCase();
     var mineInvite=function(i){return (!!meId&&i.invited_by===meId)||(!!meEmail&&String(i.invited_by_email||"").toLowerCase()===meEmail);};
-    var drafts=inviteRows.filter(function(i){return i.status==="draft"&&mineInvite(i);});
+    var drafts=inviteRows.filter(function(i){return i.status==="draft"&&mineInvite(i)&&(!isProgramManager()||i.role==="manager");});
     var draftList=drafts.length?drafts.map(function(i){
       var langLabel=WGInvite.languageLabel(lang(),i.language||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null);
       return '<div class="branchRow"><div><strong>'+esc(i.invitee_name||i.email)+'</strong> <span class="chip">'+t("draftInvites")+'</span>'+
@@ -2081,7 +2084,7 @@
       '<span><button class="smallBtn" type="button" data-edit-draft="'+esc(i.id)+'">'+t("editDraft")+'</button> '+
       '<button class="smallBtn danger" type="button" data-cancel-draft="'+esc(i.id)+'">'+t("cancelDraft")+'</button></span></div>';
     }).join(""):'<p class="small">'+t("noDraftInvites")+'</p>';
-    var pending=inviteRows.filter(function(i){return i.status==="pending"&&mineInvite(i);});
+    var pending=inviteRows.filter(function(i){return i.status==="pending"&&mineInvite(i)&&(!isProgramManager()||i.role==="manager");});
     var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=inviteManage;return '<div class="branchRow"><div><strong>'+esc(i.invitee_name||i.email)+'</strong><div class="small">'+esc(i.email)+' · '+esc(roleLabelFor(o,i.role))+(isProgramManager()?'':' · '+esc(branchNamesOf(memberBranchIds(i))))+'</div></div><span><button class="smallBtn" type="button" data-edit-pending="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("editPending")+'</button> '+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
     var d=ensureInviteDraft(o);
     var inviteForm=inviteManage?'<section class="card" id="inviteFormSection"><h2>'+t("invites")+' · '+esc(o.name)+'</h2>'+((spaces&&spaces.owner)?'<p class="small">'+t("transferNote")+'</p>':'')+(d.draftId?'<p class="small"><strong>'+t("draftInvites")+'</strong> · '+t("draftInviteNote")+'</p>':'')+(d.pendingEditId?'<p class="small"><strong>'+t("pendingInvites")+'</strong> · '+t("pendingEditNote")+'</p>':'')+
@@ -3012,7 +3015,7 @@
     var d=ensureInviteDraft(o);
     var email=document.getElementById("inviteEmail").value.trim();
     if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){fieldError("inviteEmail",t(email?"errInvalidEmail":"needEmail"));return;}
-    var role=document.getElementById("inviteRole").value;
+    var role=isProgramManager()?"manager":document.getElementById("inviteRole").value;
     if(role==="manager"&&!(spaces&&spaces.owner)){msgSeq++;msg=t("ownerOnlyOrg");msgErr=true;render();return;}
     var targetOrg=((d.draftId||d.pendingEditId)&&d.orgChoiceId&&orgById(d.orgChoiceId))||o;
     var branches=isProgramManager()?null:readBranchChecklist("inviteBranch");
@@ -3174,7 +3177,7 @@
           WGSupa.myUserSettings().catch(function(){return [];}),
           /* ورژن 2.62: only the selected organization's invite
              roles are read, not one request per organization. */
-          Promise.all(mine.filter(function(o){return o.id===selectedOrgId;}).map(function(o){
+          Promise.all(spaces.owner?[]:mine.filter(function(o){return o.id===selectedOrgId;}).map(function(o){
             return WGSupa.effectiveInviteRoles(o.id)
               .then(function(roles){ o.effectiveInviteRoles=roles||null; })
               .catch(function(){ o.effectiveInviteRoles=null; });
@@ -3182,7 +3185,7 @@
           /* ورژن 2.69: custom roles are per organization; load each
              visible organization's own list so invite/member edit
              never mixes another organization's roles. */
-          Promise.all(mine.map(function(o){
+          Promise.all(spaces.owner?mine.map(function(o){o.customRoles=[];o.customRolesSetup=false;return null;}):mine.map(function(o){
             return WGSupa.organizationRoles(o.id)
               .then(function(rows){ o.customRoles=rows||[]; o.customRolesSetup=false; })
               .catch(function(){ o.customRoles=[]; o.customRolesSetup=true; });

@@ -1,0 +1,21 @@
+"use strict";
+const assert=require("assert"),fs=require("fs"),path=require("path");
+const root=path.join(__dirname,"..");
+const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
+let n=0;function ok(c,m){assert.ok(c,m);n++}
+const fn=(name,next)=>auth.slice(auth.indexOf("function "+name),auth.indexOf("function "+next));
+ok(fn("canManageAccess","canDesignateAccess").includes("spaces.owner) return false"),"program manager has no access tab");
+ok(fn("canDesignateAccess","permInviteValue").includes('!spaces.owner')&&fn("canDesignateAccess","permInviteValue").includes('o.myRole==="manager"'),"only org manager designates");
+ok(fn("canSeeOrgMembers","inviteTargetRoles").includes("!spaces.owner"),"program manager sees no member list");
+ok(fn("inviteTargetRoles","myBranchScope").includes('return ["manager"]'),"program manager invites manager only");
+ok(fn("inviteRolesHtml","customRolePermHtml").includes("!canManageAccess()"),"invite permissions hidden");
+ok(fn("customRolesHtml","userPermsHtml").includes("!canManageAccess()"),"custom roles hidden");
+ok(fn("userPermsHtml","accessHtml").includes("!canManageAccess()"),"user permissions hidden");
+ok(auth.includes('!isProgramManager()||m.role==="manager"'),"own invitees manager only");
+ok(auth.includes('!isProgramManager()||i.role==="manager"'),"draft/pending manager only");
+ok(auth.includes('spaces.owner?mine.map(function(o){o.customRoles=[]'),"custom roles not loaded for program manager");
+ok(auth.includes('var role=isProgramManager()?"manager"'),"send forces manager role");
+ok(!auth.includes("مدیر مجموعه و مدیر برنامه همیشه امکان دعوت دارند"),"note updated");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.93"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v132"),"cache");
+console.log("program-manager-scope tests passed:",n);
