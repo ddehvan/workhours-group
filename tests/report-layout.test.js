@@ -7,11 +7,11 @@ for(const dir of [root,dev]){
  ok(auth.includes('function reportHeading(tag,title,name)'),'heading helper');
  ok(auth.includes('<bdi class="reportHeadingName">'),'name bidi-isolated, never orphan-wraps');
  ok(css.includes('.reportHeading{display:flex;flex-direction:column'),'name on own line under title');
- ok((auth.match(/reportHeading\("h[23]"/g)||[]).length>=6,'all selected-name headings use helper');
+ ok((auth.match(/reportHeading\("h[23]"/g)||[]).length>=5,'all selected-name headings use helper');
  ok(!auth.includes('" · "+reportPersonName(o)'),'no inline title-name concatenation');
  ok(auth.includes('clockRecordTimes')&&auth.includes('clockRecordMeta')&&auth.includes('clockRecordFoot'),'record rows separated');
  ok(auth.includes('manualRecordedBy')&&auth.includes('clockPhotoCellHtml(r)'),'recorder and photo kept');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.57'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.70'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.58'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.71'),'DEV version');
 console.log('report-layout',n,'checks passed');

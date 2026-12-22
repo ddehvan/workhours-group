@@ -2320,31 +2320,6 @@
           primary:b.name,meta:branchKindLabel(b)};}),
         branchId,t("saleBranch")):
       '<input type="hidden" id="manualClockBranch" value="">';
-    var list=(manualClockRows||[]).filter(function(r){
-      return !reportMode||r.membership_id===person.membership_id;
-    }).map(function(r){
-      var person=manualClockTargets.find(function(m){
-        return m.membership_id===r.membership_id;});
-      var name=r.name||r.email||
-        (person?(person.name||person.email):"");
-      return '<div class="payRecordRow"><div class="payRecordHead">'+
-        '<span>'+esc(name)+'</span><span dir="ltr">'+
-        esc(r.record_date||"")+'</span></div>'+
-        '<div class="small"><span dir="ltr">'+
-        esc(manualClockTime(r.clock_in,o)||"—")+' — '+
-        esc(manualClockTime(r.clock_out,o)||"—")+'</span>'+
-        (r.branch_name?' · '+esc(r.branch_name):"")+'</div>'+
-        (recordedByName(r)?'<div class="small">'+esc(t("manualRecordedBy"))+': '+esc(recordedByName(r))+'</div>':"")+
-        '<div class="saleActions">'+
-        '<button class="smallBtn" type="button" '+
-        'data-edit-manual-clock="'+esc(r.id)+'"'+
-        (manualClockBusy?" disabled":"")+'>'+
-        esc(t("editBranch"))+'</button>'+
-        '<button class="smallBtn danger" type="button" '+
-        'data-delete-manual-clock="'+esc(r.id)+'"'+
-        (manualClockBusy?" disabled":"")+'>'+
-        esc(t("deleteBranch"))+'</button></div></div>';
-    }).join("");
     return '<section class="card" id="manualClockCard">'+
       reportHeading("h2",t("manualClock"),reportMode&&!person.is_self?reportPersonName(o):"")+'<h3>'+
       esc(t(editing?"manualClockEdit":"manualClock"))+'</h3>'+
@@ -2373,9 +2348,6 @@
       (editing?'<button class="bigBtn light" '+
         'id="manualClockCancelBtn" type="button">'+
         esc(t("cancelEdit"))+'</button>':"")+
-      reportHeading("h3",t("manualClockList"),
-        reportMode&&!person.is_self?reportPersonName(o):"")+
-      (list||'<p class="small">'+esc(t("manualClockNone"))+'</p>')+
       '</section>';
   }
   function saveManualClock(){
