@@ -1,7 +1,7 @@
 "use strict";
-/* ورژن 3.03: همه تنظیمات مختص کاربر است و جدا ذخیره می‌شود.
+/* ورژن 3.04: همه تنظیمات مختص کاربر است و جدا ذخیره می‌شود.
    User 2 changing his settings must not change user 1's;
-   permissions/settings are not shown to everyone; ورژن 3.03: همه تنظیمات و پشتیبان دارند. */
+   permissions/settings are not shown to everyone; ورژن 3.04: همه تنظیمات و پشتیبان دارند. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js"),client=read("supabase-client.js"),
@@ -38,7 +38,7 @@ ok(sql.includes("where p.platform_owner"),"seed program manager copy");
 ok(sql.includes("where m.role = 'manager' and m.active"),"seed manager copy");
 ok(sql.includes("on conflict (user_id, org_id) do nothing"),"seed idempotent");
 
-/* ورژن 3.03: همه تنظیمات و پشتیبان دارند; content personalized,
+/* ورژن 3.04: همه تنظیمات و پشتیبان دارند; content personalized,
    org permissions only manager/owner, no template note for sales. */
 const tabs=auth.slice(auth.indexOf("function bottomTabs()"),auth.indexOf("var NAV_ICONS"));
 ok(tabs.includes('var settings=["settings",t("settings")]'),"settings tab for all");
@@ -52,6 +52,6 @@ ok(auth.includes("inviteDraft={orgId:\"\",name:\"\""),"draft reset on user chang
 ok(auth.includes("backupState={dest:\"\""),"backup form reset");
 ok(auth.includes("memberFilters={invitees:"),"filters reset");
 
-ok(read("index.html").includes("Version 3.03"),"version");
-ok(read("sw.js").includes("workhours-group-v142"),"cache");
+ok(read("index.html").includes("Version 3.04"),"version");
+ok(read("sw.js").includes("workhours-group-v143"),"cache");
 console.log("per-user-settings tests passed:",n);

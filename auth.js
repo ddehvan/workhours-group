@@ -1531,12 +1531,14 @@
       '<label class="f">3. '+t("accessPerson")+'</label>'+
       hybridChoiceHtml("accessPersonChoice",opts,id,
         t("accessPerson"),null,true);
-    if(canManageAccess()&&m.role!=="manager"&&!m.is_self){
+    if(canManageAccess()){
       var type=accessTypeOf(accessPersonTypeSel);
       var perms=memberPermsOf(o,m);
-      var accessOn=!!perms[type.access];
+      var fixedAccess=m.role==="manager";
+      var accessOn=fixedAccess||!!perms[type.access];
       var viewOn=accessOn||!!perms[type.view];
-      var grantLocked=!!type.managerGrant&&!canDesignateAccess();
+      var grantLocked=fixedAccess||
+        (!!type.managerGrant&&!canDesignateAccess());
       var typeOpts=ACCESS_TYPES.map(function(x){
         return {value:x.id,label:t(x.label),primary:t(x.label)};
       });
@@ -1552,11 +1554,13 @@
         'id="accessPersonAccessTick"'+(accessOn?" checked":"")+
         (grantLocked?" disabled":"")+'><span>'+
         t("accessAccess")+'</span></label>'+
-        (grantLocked?'<p class="small">'+
+        (fixedAccess?'<p class="small">'+
+          t("accessManagerFixed")+'</p>':
+          grantLocked?'<p class="small">'+
           t("accessOnlyManagerGrant")+'</p>':"")+
-        '<button class="bigBtn teal" type="button" '+
+        (fixedAccess?"":'<button class="bigBtn teal" type="button" '+
         'data-save-user-perms="'+esc(id)+'">'+
-        t("saveUserPerms")+'</button>';
+        t("saveUserPerms")+'</button>');
     }
     var finIds=(financialRows||[]).map(function(x){
       return x.membership_id||x.id;});

@@ -2,7 +2,7 @@ const fs=require("fs"),path=require("path"),assert=require("assert");
 const root=path.join(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8");
 let n=0;const ok=(c,m)=>{assert.ok(c,m);n++;};
 // Normal build remains its own 2.x channel and is not converted to DEV.
-ok(read("index.html").includes("Version 3.03"),"normal version untouched");
+ok(read("index.html").includes("Version 3.04"),"normal version untouched");
 ok(!read("index.html").includes("DEVELOPER BUILD"),"normal has no dev banner");
 ok(!read("auth.js").includes("diagnosticError"),"normal diagnostic reverted");
 const ownSettings=read("auth.js").slice(read("auth.js").indexOf("function ownerSettingsHtml()"),read("auth.js").indexOf("function accessMatrixHtml"));
