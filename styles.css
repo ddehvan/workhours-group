@@ -175,7 +175,7 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 .fieldTip{position:relative;margin-top:14px;background:#ffe3e3;border:2px solid #d93636;color:#8b1a1a;box-shadow:0 8px 22px rgba(139,26,26,.18);z-index:4}
 .fieldTip::before{content:"";position:absolute;top:-10px;inset-inline-start:28px;width:16px;height:16px;background:#ffe3e3;border-top:2px solid #d93636;border-inline-start:2px solid #d93636;transform:rotate(45deg)}
 
-.clockPeriods{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}.clockPeriods .smallBtn{flex:1}.clockPeriods .smallBtn.sel{background:#0e7c86;color:#fff;border-color:#0e7c86}.clockTableWrap{overflow-x:auto}.clockTableWrap table{min-width:520px}.clockTableWrap tfoot th{border-top:2px solid #9fd4c2}
+.clockPeriods{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}.clockPeriods .smallBtn{flex:1}.clockPeriods .smallBtn.sel{background:#0e7c86;color:#fff;border-color:#0e7c86}.clockRangeFields{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;margin:8px 0}.clockRangeFields input{margin-bottom:0}.clockRangeFields .smallBtn{grid-column:1/-1;background:#0e7c86;color:#fff;border-color:#0e7c86}@media(max-width:420px){.clockRangeFields{grid-template-columns:1fr}}.clockTableWrap{overflow-x:auto}.clockTableWrap table{min-width:520px}.clockTableWrap tfoot th{border-top:2px solid #9fd4c2}
 
 .paySummary{border:1px solid #bfe3d4;border-radius:16px;padding:6px 14px;background:#f4fbf7}
 .paySumLine{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #dcefe5}
