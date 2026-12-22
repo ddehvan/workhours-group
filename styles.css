@@ -174,3 +174,13 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 
 .fieldTip{position:relative;margin-top:14px;background:#ffe3e3;border:2px solid #d93636;color:#8b1a1a;box-shadow:0 8px 22px rgba(139,26,26,.18);z-index:4}
 .fieldTip::before{content:"";position:absolute;top:-10px;inset-inline-start:28px;width:16px;height:16px;background:#ffe3e3;border-top:2px solid #d93636;border-inline-start:2px solid #d93636;transform:rotate(45deg)}
+
+.clockStatus{font-size:26px;font-weight:900;color:#0b5560;text-align:center;padding:18px 8px}.clockStatus+.small{text-align:center}
+
+.clockViewTabs,.clockPeriodNav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:10px 0}
+.clockViewTabs .sel{background:#0b7285;color:#fff}
+.clockTableWrap{overflow-x:auto}
+.clockTable{width:100%;border-collapse:collapse;font-size:15px}
+.clockTable th,.clockTable td{padding:9px 6px;border-bottom:1px solid #d7e6ea;text-align:start;white-space:nowrap}
+.clockTable thead th{background:#e2f2f4;color:#0b5560}
+.clockTable tfoot th{background:#eef8f5}

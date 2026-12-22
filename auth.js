@@ -443,12 +443,28 @@
     tl:{searchChoice:"Maghanap...",noChoiceMatch:"Walang tumugma."},
     uk:{searchChoice:"Пошук...",noChoiceMatch:"Збігів не знайдено."}
   };
+  var CLOCK_STR={
+    en:{clockTab:"Main",clockTitle:"Clock in / out",clockIn:"Clock in",clockOut:"Clock out",todayStatus:"Today",notClockedIn:"Not clocked in",workingSince:"Working since {time}",clockedOutAt:"Clocked out at {time}",todayTotal:"Today total {time}",pendingSync:"Pending sync: {n}",clockBranch:"Department",clockSaved:"Clock time saved.",clockPending:"Saved on this phone; it will sync when online.",photoRequired:"Photo is required.",locationRequired:"Location is required.",outsideRadius:"You are outside the department radius.",noOpenShift:"No open shift to clock out.",clockSetup:"Clock needs the one-time database update. Please tell the manager.",clockBusy:"Please wait...",selectBranch:"Select department",employeePhoto:"Photo on clock in/out",employeeLocation:"Location on clock in/out",employeeClockPolicyNote:"Set by the organization manager or a person allowed to edit users. Photo is always saved inside the app; camera failure never blocks clocking.",clockTable:"My clock times",clockWeekly:"Weekly",clockBiweekly:"Biweekly",clockMonthly:"Monthly",clockDate:"Date",clockDuration:"Duration",clockTotal:"Total",clockPrevious:"Previous",clockNext:"Next",clockCurrentPeriod:"Current period",clockNoRows:"No clock times in this period.",myPayReport:"My pay & sales",payRange:"Date range",payFrom:"From date",payTo:"To date",payApply:"Show",payHours:"Hours",payBase:"Base pay",paySales:"Sales",payCommission:"Commission",payAdditions:"Additions",payDeductions:"Deductions",payNet:"Net pay",payCash:"Cash",payCard:"Card",payInvoice:"Invoice",payAmount:"Amount",payTitle:"Title",payRecurring:"Repeat monthly",payManageItems:"Manage deductions / additions",payEmployee:"Employee",paySaveItem:"Save item",payNoSales:"No sales in this period.",payNoItems:"No deductions or additions.",hr:"HR",manualClock:"Manual clock entry",manualSave:"Save manual time",addSale:"Add sale",saleSave:"Save sale",saleCash:"Cash sale, no tax charged",dualPhoto:"Rear photo with front selfie"},
+    fa:{clockTab:"اصلی",clockTitle:"ورود و خروج",clockIn:"ورود",clockOut:"خروج",todayStatus:"امروز",notClockedIn:"وارد نشده‌اید",workingSince:"از ساعت {time} در حال کار هستید",clockedOutAt:"خروج در ساعت {time}",todayTotal:"مجموع امروز {time}",pendingSync:"در انتظار ارسال: {n}",clockBranch:"بخش",clockSaved:"ساعت ثبت شد.",clockPending:"روی گوشی ذخیره شد؛ وقتی اینترنت وصل شود ارسال می‌شود.",photoRequired:"عکس لازم است.",locationRequired:"موقعیت لازم است.",outsideRadius:"خارج از شعاع مجاز بخش هستید.",noOpenShift:"ورود بازی برای خروج نیست.",clockSetup:"ثبت ساعت به به‌روزرسانی دیتابیس نیاز دارد. به مدیر بگویید.",clockBusy:"لطفا صبر کنید...",selectBranch:"بخش را انتخاب کنید",employeePhoto:"عکس هنگام ورود و خروج",employeeLocation:"موقعیت هنگام ورود و خروج",employeeClockPolicyNote:"مدیر مجموعه یا شخص دارای دسترسی ویرایش کاربر تعیین می‌کند. عکس همیشه داخل برنامه ذخیره می‌شود و خطای دوربین مانع ثبت ساعت نمی‌شود.",clockTable:"ساعت‌های ورود و خروج من",clockWeekly:"هفتگی",clockBiweekly:"دو هفته‌ای",clockMonthly:"ماهانه",clockDate:"تاریخ",clockDuration:"مدت",clockTotal:"مجموع",clockPrevious:"قبلی",clockNext:"بعدی",clockCurrentPeriod:"دوره فعلی",clockNoRows:"در این دوره ساعتی ثبت نشده است.",myPayReport:"حقوق و فروش من",payRange:"بازه تاریخ",payFrom:"از تاریخ",payTo:"تا تاریخ",payApply:"نمایش",payHours:"ساعت کار",payBase:"حقوق پایه",paySales:"فروش‌ها",payCommission:"پورسانت",payAdditions:"اضافات",payDeductions:"کسورات",payNet:"حقوق خالص",payCash:"نقدی",payCard:"کارتی",payInvoice:"شماره فاکتور",payAmount:"مبلغ",payTitle:"عنوان",payRecurring:"تکرار ماهانه",payManageItems:"مدیریت کسورات و اضافات",payEmployee:"کارمند",paySaveItem:"ذخیره مورد",payNoSales:"در این دوره فروشی ثبت نشده است.",payNoItems:"کسورات یا اضافاتی نیست.",hr:"منابع انسانی (HR)",manualClock:"ثبت دستی ساعت",manualSave:"ذخیره ساعت دستی",addSale:"افزودن فروش",saleSave:"ذخیره فروش",saleCash:"فروش نقدی است، تکس گرفته نشده",dualPhoto:"عکس عقب با سلفی جلو"},
+    tr:{clockTab:"Ana",clockTitle:"Giriş / çıkış",clockIn:"Giriş",clockOut:"Çıkış",todayStatus:"Bugün",notClockedIn:"Giriş yapılmadı",workingSince:"{time} saatinden beri çalışıyorsunuz",clockedOutAt:"Çıkış saati {time}",todayTotal:"Bugünkü toplam {time}",pendingSync:"Gönderim bekliyor: {n}",clockBranch:"Bölüm",clockSaved:"Saat kaydedildi.",clockPending:"Telefona kaydedildi; çevrimiçi olunca gönderilecek.",photoRequired:"Fotoğraf gerekli.",locationRequired:"Konum gerekli.",outsideRadius:"Bölüm yarıçapı dışındasınız.",noOpenShift:"Çıkış için açık vardiya yok.",clockSetup:"Saat kaydı veritabanı güncellemesi gerektiriyor. Yöneticiye söyleyin.",clockBusy:"Lütfen bekleyin...",selectBranch:"Bölüm seçin",employeePhoto:"Giriş/çıkışta fotoğraf",employeeLocation:"Giriş/çıkışta konum",employeeClockPolicyNote:"Kuruluş yöneticisi veya kullanıcı düzenleme yetkisi olan kişi belirler. Fotoğraf her zaman uygulama içinde kaydedilir; kamera hatası saat kaydını engellemez.",clockTable:"Giriş/çıkış saatlerim",clockWeekly:"Haftalık",clockBiweekly:"İki haftalık",clockMonthly:"Aylık",clockDate:"Tarih",clockDuration:"Süre",clockTotal:"Toplam",clockPrevious:"Önceki",clockNext:"Sonraki",clockCurrentPeriod:"Geçerli dönem",clockNoRows:"Bu dönemde saat kaydı yok.",myPayReport:"Ücret ve satışlarım",payRange:"Tarih aralığı",payFrom:"Başlangıç",payTo:"Bitiş",payApply:"Göster",payHours:"Saat",payBase:"Temel ücret",paySales:"Satışlar",payCommission:"Komisyon",payAdditions:"Ekler",payDeductions:"Kesintiler",payNet:"Net ücret",payCash:"Nakit",payCard:"Kart",payInvoice:"Fatura",payAmount:"Tutar",payTitle:"Başlık",payRecurring:"Her ay tekrarla",payManageItems:"Kesinti / ek yönetimi",payEmployee:"Çalışan",paySaveItem:"Kaydet",payNoSales:"Bu dönemde satış yok.",payNoItems:"Kesinti veya ek yok.",hr:"İnsan kaynakları (HR)",manualClock:"Manuel saat girişi",manualSave:"Manuel saati kaydet",addSale:"Satış ekle",saleSave:"Satışı kaydet",saleCash:"Nakit satış, vergi alınmadı",dualPhoto:"Arka fotoğraf ve ön selfie"},
+    fr:{clockTab:"Accueil",clockTitle:"Entrée / sortie",clockIn:"Entrée",clockOut:"Sortie",todayStatus:"Aujourd'hui",notClockedIn:"Pas encore entré",workingSince:"Au travail depuis {time}",clockedOutAt:"Sorti à {time}",todayTotal:"Total du jour {time}",pendingSync:"En attente d'envoi : {n}",clockBranch:"Département",clockSaved:"Heure enregistrée.",clockPending:"Enregistré sur le téléphone; envoi dès la connexion.",photoRequired:"Photo requise.",locationRequired:"Position requise.",outsideRadius:"Hors du rayon du département.",noOpenShift:"Aucun quart ouvert.",clockSetup:"Mise à jour de la base requise. Prévenez le gestionnaire.",clockBusy:"Veuillez patienter...",selectBranch:"Choisir le département",employeePhoto:"Photo à l'entrée/sortie",employeeLocation:"Position à l'entrée/sortie",employeeClockPolicyNote:"Défini par le gestionnaire ou une personne autorisée à modifier les utilisateurs. La photo est toujours enregistrée dans l’application; un échec de caméra ne bloque jamais le pointage.",clockTable:"Mes heures d’entrée/sortie",clockWeekly:"Hebdomadaire",clockBiweekly:"Aux deux semaines",clockMonthly:"Mensuel",clockDate:"Date",clockDuration:"Durée",clockTotal:"Total",clockPrevious:"Précédent",clockNext:"Suivant",clockCurrentPeriod:"Période actuelle",clockNoRows:"Aucune heure dans cette période.",dualPhoto:"Photo arrière et selfie"},
+    az:{clockTab:"Əsas",clockTitle:"Giriş / çıxış",clockIn:"Giriş",clockOut:"Çıxış",todayStatus:"Bu gün",notClockedIn:"Giriş edilməyib",workingSince:"{time} vaxtından işləyirsiniz",clockedOutAt:"Çıxış vaxtı {time}",todayTotal:"Bu gün cəmi {time}",pendingSync:"Göndərilmə gözləyir: {n}",clockBranch:"Bölmə",clockSaved:"Vaxt qeyd olundu.",clockPending:"Telefonda saxlandı; internet olanda göndəriləcək.",photoRequired:"Foto lazımdır.",locationRequired:"Məkan lazımdır.",outsideRadius:"Bölmə radiusundan kənardasınız.",noOpenShift:"Açıq növbə yoxdur.",clockSetup:"Verilənlər bazası yenilənməlidir. Menecerə deyin.",clockBusy:"Gözləyin...",selectBranch:"Bölmə seçin",employeePhoto:"Giriş/çıxışda foto",employeeLocation:"Giriş/çıxışda məkan",employeeClockPolicyNote:"Təşkilat meneceri və ya istifadəçi redaktəsinə icazəsi olan şəxs müəyyən edir. Foto həmişə proqram daxilində saxlanır; kamera xətası vaxt qeydini dayandırmır.",clockTable:"Giriş/çıxış vaxtlarım",clockWeekly:"Həftəlik",clockBiweekly:"İki həftəlik",clockMonthly:"Aylıq",clockDate:"Tarix",clockDuration:"Müddət",clockTotal:"Cəmi",clockPrevious:"Əvvəlki",clockNext:"Növbəti",clockCurrentPeriod:"Cari dövr",clockNoRows:"Bu dövrdə vaxt qeydi yoxdur.",dualPhoto:"Arxa foto və ön selfi"},
+    es:{clockTab:"Inicio",clockTitle:"Entrada / salida",clockIn:"Entrada",clockOut:"Salida",todayStatus:"Hoy",notClockedIn:"Sin entrada",workingSince:"Trabajando desde {time}",clockedOutAt:"Salida a las {time}",todayTotal:"Total de hoy {time}",pendingSync:"Pendiente de envío: {n}",clockBranch:"Departamento",clockSaved:"Hora guardada.",clockPending:"Guardado en el teléfono; se enviará al conectarse.",photoRequired:"Foto requerida.",locationRequired:"Ubicación requerida.",outsideRadius:"Fuera del radio del departamento.",noOpenShift:"No hay turno abierto.",clockSetup:"Se requiere actualizar la base de datos. Avise al gerente.",clockBusy:"Espere...",selectBranch:"Seleccione departamento",employeePhoto:"Foto al marcar entrada/salida",employeeLocation:"Ubicación al marcar entrada/salida",employeeClockPolicyNote:"Lo define el gerente o una persona autorizada a editar usuarios. La foto siempre se guarda dentro de la aplicación; un fallo de cámara nunca bloquea el registro.",clockTable:"Mis horas de entrada/salida",clockWeekly:"Semanal",clockBiweekly:"Quincenal",clockMonthly:"Mensual",clockDate:"Fecha",clockDuration:"Duración",clockTotal:"Total",clockPrevious:"Anterior",clockNext:"Siguiente",clockCurrentPeriod:"Período actual",clockNoRows:"No hay horas en este período.",dualPhoto:"Foto trasera y selfie"},
+    ru:{clockTab:"Главная",clockTitle:"Приход / уход",clockIn:"Приход",clockOut:"Уход",todayStatus:"Сегодня",notClockedIn:"Приход не отмечен",workingSince:"Работаете с {time}",clockedOutAt:"Уход в {time}",todayTotal:"Итого сегодня {time}",pendingSync:"Ожидает отправки: {n}",clockBranch:"Отдел",clockSaved:"Время сохранено.",clockPending:"Сохранено на телефоне; отправится при связи.",photoRequired:"Нужно фото.",locationRequired:"Нужно местоположение.",outsideRadius:"Вы вне радиуса отдела.",noOpenShift:"Нет открытой смены.",clockSetup:"Нужно обновление базы данных. Сообщите менеджеру.",clockBusy:"Подождите...",selectBranch:"Выберите отдел",employeePhoto:"Фото при приходе/уходе",employeeLocation:"Местоположение при приходе/уходе",employeeClockPolicyNote:"Определяет менеджер организации или лицо с правом редактирования пользователей. Фото всегда сохраняется внутри приложения; сбой камеры не блокирует отметку.",clockTable:"Мои часы прихода/ухода",clockWeekly:"Неделя",clockBiweekly:"Две недели",clockMonthly:"Месяц",clockDate:"Дата",clockDuration:"Длительность",clockTotal:"Итого",clockPrevious:"Назад",clockNext:"Вперёд",clockCurrentPeriod:"Текущий период",clockNoRows:"В этом периоде нет отметок.",dualPhoto:"Заднее фото и селфи"},
+    ar:{clockTab:"الرئيسية",clockTitle:"الدخول / الخروج",clockIn:"دخول",clockOut:"خروج",todayStatus:"اليوم",notClockedIn:"لم تسجل الدخول",workingSince:"تعمل منذ {time}",clockedOutAt:"الخروج في {time}",todayTotal:"مجموع اليوم {time}",pendingSync:"بانتظار الإرسال: {n}",clockBranch:"القسم",clockSaved:"تم حفظ الوقت.",clockPending:"حفظ على الهاتف وسيُرسل عند الاتصال.",photoRequired:"الصورة مطلوبة.",locationRequired:"الموقع مطلوب.",outsideRadius:"أنت خارج نطاق القسم.",noOpenShift:"لا توجد وردية مفتوحة.",clockSetup:"يلزم تحديث قاعدة البيانات. أخبر المدير.",clockBusy:"انتظر...",selectBranch:"اختر القسم",employeePhoto:"صورة عند الدخول/الخروج",employeeLocation:"الموقع عند الدخول/الخروج",employeeClockPolicyNote:"يحدده مدير المنظمة أو شخص مخول بتعديل المستخدمين. تحفظ الصورة دائما داخل التطبيق؛ فشل الكاميرا لا يمنع تسجيل الوقت.",clockTable:"أوقات دخولي وخروجي",clockWeekly:"أسبوعي",clockBiweekly:"كل أسبوعين",clockMonthly:"شهري",clockDate:"التاريخ",clockDuration:"المدة",clockTotal:"المجموع",clockPrevious:"السابق",clockNext:"التالي",clockCurrentPeriod:"الفترة الحالية",clockNoRows:"لا توجد أوقات في هذه الفترة.",dualPhoto:"صورة خلفية وسيلفي"},
+    pa:{clockTab:"ਮੁੱਖ",clockTitle:"ਇਨ / ਆਊਟ",clockIn:"ਇਨ",clockOut:"ਆਊਟ",todayStatus:"ਅੱਜ",notClockedIn:"ਇਨ ਨਹੀਂ ਕੀਤਾ",workingSince:"{time} ਤੋਂ ਕੰਮ ਕਰ ਰਹੇ ਹੋ",clockedOutAt:"ਆਊਟ ਸਮਾਂ {time}",todayTotal:"ਅੱਜ ਕੁੱਲ {time}",pendingSync:"ਭੇਜਣਾ ਬਾਕੀ: {n}",clockBranch:"ਵਿਭਾਗ",clockSaved:"ਸਮਾਂ ਸੇਵ ਹੋਇਆ।",clockPending:"ਫੋਨ ਵਿੱਚ ਸੇਵ ਹੈ; ਔਨਲਾਈਨ ਹੋਣ ਤੇ ਭੇਜਿਆ ਜਾਵੇਗਾ।",photoRequired:"ਫੋਟੋ ਲਾਜ਼ਮੀ ਹੈ।",locationRequired:"ਸਥਾਨ ਲਾਜ਼ਮੀ ਹੈ।",outsideRadius:"ਤੁਸੀਂ ਵਿਭਾਗ ਦੇ ਘੇਰੇ ਤੋਂ ਬਾਹਰ ਹੋ।",noOpenShift:"ਖੁੱਲ੍ਹੀ ਸ਼ਿਫਟ ਨਹੀਂ ਹੈ।",clockSetup:"ਡਾਟਾਬੇਸ ਅੱਪਡੇਟ ਚਾਹੀਦਾ ਹੈ। ਮੈਨੇਜਰ ਨੂੰ ਦੱਸੋ।",clockBusy:"ਉਡੀਕ ਕਰੋ...",selectBranch:"ਵਿਭਾਗ ਚੁਣੋ",employeePhoto:"ਇਨ/ਆਊਟ ’ਤੇ ਫੋਟੋ",employeeLocation:"ਇਨ/ਆਊਟ ’ਤੇ ਸਥਾਨ",employeeClockPolicyNote:"ਸੰਸਥਾ ਮੈਨੇਜਰ ਜਾਂ ਵਰਤੋਂਕਾਰ ਸੋਧਣ ਦੀ ਇਜਾਜ਼ਤ ਵਾਲਾ ਵਿਅਕਤੀ ਤੈਅ ਕਰਦਾ ਹੈ। ਫੋਟੋ ਹਮੇਸ਼ਾ ਐਪ ਦੇ ਅੰਦਰ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ; ਕੈਮਰਾ ਫੇਲ੍ਹ ਹੋਣ ਨਾਲ ਸਮਾਂ ਨਹੀਂ ਰੁਕਦਾ।",clockTable:"ਮੇਰੇ ਇਨ/ਆਊਟ ਸਮੇਂ",clockWeekly:"ਹਫ਼ਤਾਵਾਰੀ",clockBiweekly:"ਦੋ ਹਫ਼ਤੇ",clockMonthly:"ਮਹੀਨਾਵਾਰੀ",clockDate:"ਮਿਤੀ",clockDuration:"ਮਿਆਦ",clockTotal:"ਕੁੱਲ",clockPrevious:"ਪਿਛਲਾ",clockNext:"ਅਗਲਾ",clockCurrentPeriod:"ਮੌਜੂਦਾ ਸਮਾਂ",clockNoRows:"ਇਸ ਸਮੇਂ ਵਿੱਚ ਕੋਈ ਸਮਾਂ ਦਰਜ ਨਹੀਂ।",dualPhoto:"ਪਿਛਲੀ ਫੋਟੋ ਅਤੇ ਸੈਲਫੀ"},
+    hi:{clockTab:"मुख्य",clockTitle:"इन / आउट",clockIn:"इन",clockOut:"आउट",todayStatus:"आज",notClockedIn:"इन नहीं किया",workingSince:"{time} से काम कर रहे हैं",clockedOutAt:"आउट समय {time}",todayTotal:"आज कुल {time}",pendingSync:"भेजना बाकी: {n}",clockBranch:"विभाग",clockSaved:"समय सेव हुआ।",clockPending:"फ़ोन में सेव है; ऑनलाइन होने पर भेजा जाएगा।",photoRequired:"फ़ोटो आवश्यक है।",locationRequired:"स्थान आवश्यक है।",outsideRadius:"आप विभाग की सीमा से बाहर हैं।",noOpenShift:"खुली शिफ्ट नहीं है।",clockSetup:"डेटाबेस अपडेट चाहिए। मैनेजर को बताएं।",clockBusy:"प्रतीक्षा करें...",selectBranch:"विभाग चुनें",employeePhoto:"इन/आउट पर फ़ोटो",employeeLocation:"इन/आउट पर स्थान",employeeClockPolicyNote:"संगठन प्रबंधक या उपयोगकर्ता संपादन अनुमति वाला व्यक्ति तय करता है। फ़ोटो हमेशा ऐप के अंदर सहेजी जाती है; कैमरा विफलता समय दर्ज करना नहीं रोकती।",clockTable:"मेरे इन/आउट समय",clockWeekly:"साप्ताहिक",clockBiweekly:"दो सप्ताह",clockMonthly:"मासिक",clockDate:"तारीख",clockDuration:"अवधि",clockTotal:"कुल",clockPrevious:"पिछला",clockNext:"अगला",clockCurrentPeriod:"वर्तमान अवधि",clockNoRows:"इस अवधि में कोई समय दर्ज नहीं है।",dualPhoto:"पीछे की फ़ोटो और सेल्फी"},
+    zh:{clockTab:"主页",clockTitle:"上班 / 下班",clockIn:"上班",clockOut:"下班",todayStatus:"今天",notClockedIn:"尚未上班打卡",workingSince:"自 {time} 工作中",clockedOutAt:"下班时间 {time}",todayTotal:"今天总计 {time}",pendingSync:"待发送：{n}",clockBranch:"部门",clockSaved:"时间已保存。",clockPending:"已保存在手机；联网后发送。",photoRequired:"需要照片。",locationRequired:"需要位置。",outsideRadius:"您在部门范围外。",noOpenShift:"没有未结束的班次。",clockSetup:"需要更新数据库，请告诉经理。",clockBusy:"请稍候...",selectBranch:"选择部门",employeePhoto:"上班/下班打卡照片",employeeLocation:"上班/下班打卡位置",employeeClockPolicyNote:"由组织经理或有权编辑用户的人设定。照片始终保存在应用内；相机失败不会阻止打卡。",clockTable:"我的上下班时间",clockWeekly:"每周",clockBiweekly:"每两周",clockMonthly:"每月",clockDate:"日期",clockDuration:"时长",clockTotal:"总计",clockPrevious:"上一期",clockNext:"下一期",clockCurrentPeriod:"本期",clockNoRows:"本期没有打卡记录。",dualPhoto:"后置照片和自拍"},
+    it:{clockTab:"Home",clockTitle:"Entrata / uscita",clockIn:"Entrata",clockOut:"Uscita",todayStatus:"Oggi",notClockedIn:"Entrata non registrata",workingSince:"Al lavoro dalle {time}",clockedOutAt:"Uscita alle {time}",todayTotal:"Totale oggi {time}",pendingSync:"In attesa di invio: {n}",clockBranch:"Reparto",clockSaved:"Ora salvata.",clockPending:"Salvato sul telefono; invio appena online.",photoRequired:"Foto richiesta.",locationRequired:"Posizione richiesta.",outsideRadius:"Fuori dal raggio del reparto.",noOpenShift:"Nessun turno aperto.",clockSetup:"Aggiornamento database richiesto. Avvisa il manager.",clockBusy:"Attendere...",selectBranch:"Seleziona reparto",employeePhoto:"Foto all'entrata/uscita",employeeLocation:"Posizione all'entrata/uscita",employeeClockPolicyNote:"Definito dal manager o da una persona autorizzata a modificare gli utenti. La foto è sempre salvata nell’app; un errore della fotocamera non blocca mai la timbratura.",clockTable:"I miei orari di entrata/uscita",clockWeekly:"Settimanale",clockBiweekly:"Ogni due settimane",clockMonthly:"Mensile",clockDate:"Data",clockDuration:"Durata",clockTotal:"Totale",clockPrevious:"Precedente",clockNext:"Successivo",clockCurrentPeriod:"Periodo attuale",clockNoRows:"Nessun orario in questo periodo.",dualPhoto:"Foto posteriore e selfie"},
+    tl:{clockTab:"Home",clockTitle:"Time in / out",clockIn:"Time in",clockOut:"Time out",todayStatus:"Ngayon",notClockedIn:"Hindi pa naka-time in",workingSince:"Nagtatrabaho mula {time}",clockedOutAt:"Time out {time}",todayTotal:"Kabuuan ngayon {time}",pendingSync:"Naghihintay ipadala: {n}",clockBranch:"Departamento",clockSaved:"Na-save ang oras.",clockPending:"Na-save sa telepono; ipapadala kapag online.",photoRequired:"Kailangan ang litrato.",locationRequired:"Kailangan ang lokasyon.",outsideRadius:"Nasa labas ka ng radius ng departamento.",noOpenShift:"Walang bukas na shift.",clockSetup:"Kailangan i-update ang database. Sabihin sa manager.",clockBusy:"Maghintay...",selectBranch:"Piliin ang departamento",employeePhoto:"Litrato sa time in/out",employeeLocation:"Lokasyon sa time in/out",employeeClockPolicyNote:"Itinatakda ng manager o ng taong pinapayagang mag-edit ng users. Laging naka-save ang litrato sa loob ng app; hindi hinaharang ng camera failure ang time in/out.",clockTable:"Aking time in/out",clockWeekly:"Lingguhan",clockBiweekly:"Dalawang linggo",clockMonthly:"Buwanan",clockDate:"Petsa",clockDuration:"Tagal",clockTotal:"Kabuuan",clockPrevious:"Nakaraan",clockNext:"Susunod",clockCurrentPeriod:"Kasalukuyang panahon",clockNoRows:"Walang oras sa panahong ito.",dualPhoto:"Likod na litrato at selfie"},
+    uk:{clockTab:"Головна",clockTitle:"Прихід / відхід",clockIn:"Прихід",clockOut:"Відхід",todayStatus:"Сьогодні",notClockedIn:"Прихід не відмічено",workingSince:"Працюєте з {time}",clockedOutAt:"Відхід о {time}",todayTotal:"Разом сьогодні {time}",pendingSync:"Очікує надсилання: {n}",clockBranch:"Відділ",clockSaved:"Час збережено.",clockPending:"Збережено на телефоні; надішлеться за наявності зв'язку.",photoRequired:"Потрібне фото.",locationRequired:"Потрібне місцезнаходження.",outsideRadius:"Ви поза радіусом відділу.",noOpenShift:"Немає відкритої зміни.",clockSetup:"Потрібне оновлення бази даних. Повідомте менеджера.",clockBusy:"Зачекайте...",selectBranch:"Оберіть відділ",employeePhoto:"Фото на початку/кінці роботи",employeeLocation:"Місцезнаходження на початку/кінці роботи",employeeClockPolicyNote:"Визнач��є менеджер організації або особа з правом редагування користувачів. Фото завжди зберігається всередині застосунку; збій камери не блокує відмітку.",clockTable:"Мої години приходу/відходу",clockWeekly:"Тиждень",clockBiweekly:"Два тижні",clockMonthly:"Місяць",clockDate:"Дата",clockDuration:"Тривалість",clockTotal:"Разом",clockPrevious:"Попередній",clockNext:"Наступний",clockCurrentPeriod:"Поточний період",clockNoRows:"У цьому періоді немає відміток.",dualPhoto:"Заднє фото і селфі"}
+  };
   var COMMON_ROLE_STR={
     en:{salesperson:"Salesperson",warehouse_worker:"Warehouse worker",driver:"Driver",installer:"Installer",commonRolesTitle:"Common roles",commonRolesNote:"These roles exist in every organization. The program manager is separate and is not an organization role.",customRolesTitle:"Custom roles for this organization",customRolesNote:"Only this organization sees these roles. Its manager can create, edit and delete them.",customRoleName:"Custom role name",customRoleLevel:"Hierarchy level (1 is highest below the organization manager)",customRolePerms:"Permissions",permViewMembers:"View members",permViewReports:"View reports",permEditRecords:"Edit records",permDeleteRecords:"Delete records",permManageBranches:"Manage departments",permExportPayroll:"Export payroll",addCustomRole:"Add custom role",saveCustomRole:"Save custom role",customRoleSaved:"Custom role saved.",customRoleDeleted:"Custom role deleted.",confirmDeleteCustomRole:"Delete custom role {name}?",customRoleNameRequired:"Enter the custom role name.",customRoleSetup:"Custom roles need the one-time database update in supabase/custom-roles.sql. Run that file once in Supabase SQL Editor, then try again.",customRoleInUse:"This custom role is still used by a member or invitation. Change their role first, then delete it.",noCustomRoles:"No custom role yet.",roleLevel:"Level {level}",accessType:"Access type",accessRole:"Role",accessPerson:"Person",accessView:"View",accessAccess:"Access",accessSave:"Save access",accessSaved:"Access saved.",accessNote:"Choose an access type and a role. Access automatically includes view. These are role defaults for new users; personal exceptions stay.",accessManagerFixed:"The organization manager always has view and access.",accessCommonRole:"Common role",accessCustomRole:"Custom role",accessInvite:"Invitations",accessMembers:"Members",accessReports:"Reports and payroll export",accessRecords:"Records",accessDeleteRecords:"Delete records",accessBranches:"Departments",accessFinancial:"Financial settings",accessManage:"Access management",accessOnlyManagerGrant:"Only the organization manager can grant this access."},
     fa:{salesperson:"فروشنده",warehouse_worker:"انباردار",driver:"راننده",installer:"نصاب",commonRolesTitle:"نقش‌های عمومی",commonRolesNote:"این نقش‌ها در همه‌ی مجموعه‌ها هستند. مدیر برنامه جدا است و نقش مجموعه نیست.",customRolesTitle:"نقش‌های اختصاصی این مجموعه",customRolesNote:"فقط همین مجموعه این نقش‌ها را می‌بیند. مدیر همین مجموعه می‌تواند آن‌ها را بسازد، ویرایش و حذف کند.",customRoleName:"نام نقش اختصاصی",customRoleLevel:"سطح سلسله‌مراتب (۱ بالاترین سطح زیر مدیر مجموعه است)",customRolePerms:"دسترسی‌ها",permViewMembers:"دیدن اعضا",permViewReports:"دیدن گزارش‌ها",permEditRecords:"ویرایش رکوردها",permDeleteRecords:"حذف رکوردها",permManageBranches:"مدیریت بخش‌ها",permExportPayroll:"خروجی حقوق",addCustomRole:"افزودن نقش اختصاصی",saveCustomRole:"ذخیره نقش اختصاصی",customRoleSaved:"نقش اختصاصی ذخیره شد.",customRoleDeleted:"نقش اختصاصی حذف شد.",confirmDeleteCustomRole:"نقش اختصاصی {name} حذف شود؟",customRoleNameRequired:"نام نقش اختصاصی را وارد کنید.",customRoleSetup:"نقش‌های اختصاصی به به‌روزرسانی یک‌باره دیتابیس در supabase/custom-roles.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.",customRoleInUse:"این نقش اختصاصی هنوز برای یک عضو یا دعوتنامه استفاده می‌شود. اول نقش او را عوض کنید، بعد حذف کنید.",noCustomRoles:"هنوز نقش اختصاصی نیست.",roleLevel:"سطح {level}",accessType:"نوع دسترسی",accessRole:"نقش",accessPerson:"شخص",accessView:"مشاهده",accessAccess:"دسترسی",accessSave:"ذخیره دسترسی",accessSaved:"دسترسی ذخیره شد.",accessNote:"نوع دسترسی و نقش را انتخاب کنید. دسترسی، مشاهده را خودکار شامل می‌شود. این‌ها پیش‌فرض نقش برای کاربران جدید است و استثنای شخصی می‌ماند.",accessManagerFixed:"مدیر مجموعه همیشه مشاهده و دسترسی دارد.",accessCommonRole:"نقش عمومی",accessCustomRole:"نقش اختصاصی",accessInvite:"دعوت‌ها",accessMembers:"اعضا",accessReports:"گزارش‌ها و خروجی حقوق",accessRecords:"رکوردها",accessDeleteRecords:"حذف رکوردها",accessBranches:"بخش‌ها",accessFinancial:"تنظیمات مالی",accessManage:"مدیریت دسترسی‌ها",accessOnlyManagerGrant:"فقط مدیر مجموعه می‌تواند این دسترسی را بدهد."},
     tr:{salesperson:"Satış elemanı",warehouse_worker:"Depo görevlisi",driver:"Şoför",installer:"Montajcı",commonRolesTitle:"Genel roller",commonRolesNote:"Bu roller her kuruluşta vardır. Program yöneticisi ayrıdır ve kuruluş rolü değildir.",customRolesTitle:"Bu kuruluşa özel roller",customRolesNote:"Bu rolleri yalnızca bu kuruluş görür. Yöneticisi oluşturabilir, düzenleyebilir ve silebilir.",customRoleName:"Özel rol adı",customRoleLevel:"Hiyerarşi seviyesi (1, kuruluş yöneticisinin altındaki en yüksek seviyedir)",customRolePerms:"İzinler",permViewMembers:"Üyeleri görme",permViewReports:"Raporları görme",permEditRecords:"Kayıtları düzenleme",permDeleteRecords:"Kayıtları silme",permManageBranches:"Bölümleri yönetme",permExportPayroll:"Ücret çıktısı",addCustomRole:"Özel rol ekle",saveCustomRole:"Özel rolü kaydet",customRoleSaved:"Özel rol kaydedildi.",customRoleDeleted:"Özel rol silindi.",confirmDeleteCustomRole:"{name} özel rolü silinsin mi?",customRoleNameRequired:"Özel rol adını girin.",customRoleSetup:"Özel roller için supabase/custom-roles.sql dosyasındaki tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar deneyin.",customRoleInUse:"Bu özel rol hâlâ bir üye veya davette kullanılıyor. Önce rolünü değiştirin, sonra silin.",noCustomRoles:"Henüz özel rol yok.",roleLevel:"Seviye {level}"}
   };
-  function t(k) { return (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
+  function t(k) { return (CLOCK_STR[lang()] && CLOCK_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || CLOCK_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
   function friendly(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -511,7 +527,7 @@
     }
     lastActionAnchor="";
   },true);
-  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], financialRows = [], financialLoadFailed = false, editingFinancialId = null, editingBranch = null, editingMemberId = null, editingCustomRoleId = null, accessTypeSel = "invite", accessRoleSel = "employee", accessPersonSel = "", accessPersonTypeSel = "invite", memberAccessPermRows = [], inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
+  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], financialRows = [], financialLoadFailed = false, editingFinancialId = null, editingBranch = null, editingMemberId = null, editingCustomRoleId = null, accessTypeSel = "invite", accessRoleSel = "employee", accessPersonSel = "", accessPersonTypeSel = "invite", memberAccessPermRows = [], memberClockPolicyRows = [], inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
   var inviteEmailState = {};
   /* ورژن 2.35: پشتیبان‌گیری / برگرداندن پشتیبان (restore-backup.js) */
   var backupState = {dest:"",branch:"",branches:{},parsed:null,fileName:"",
@@ -528,7 +544,7 @@
      removed (not migrated: whose pin it was is unknown, and giving
      it to whoever loads first would keep the leak). Language is
      handled the same way in app.js. */
-  var selectedOrgId = "", selectedSpace = "", orgTab = "invites";
+  var selectedOrgId = "", selectedSpace = "", orgTab = "report";
   /* ورژن 2.68: فضای شخصی موقتا حذف شد (Davoud Dec 21: «فضای
      شخصی را موقتا حذف کن»). UI/selection/recording are hidden and
      organizations only are used; the personal data model/code stays
@@ -564,7 +580,7 @@
     try { ["wg-pinned-orgs","wg-recent-orgs","wg-selected-org",
       "wg-selected-space","wg-org-tab"].forEach(function(k){
         localStorage.removeItem(k); }); } catch(e) {}
-    selectedOrgId=""; selectedSpace=""; orgTab="invites";
+    selectedOrgId=""; selectedSpace=""; orgTab="report";
     pinnedOrgIds=[]; recentOrgIds=[];
     /* ورژن 2.51: همه تنظیمات مختص کاربر است و جدا ذخیره می‌شود
        (Davoud Dec 20: «کاربر ۲ تنظیمات را دستکاری میکند تنظیمات
@@ -583,8 +599,8 @@
       try { selectedOrgId=localStorage.getItem(prefKey("selected-org"))||"";
         selectedSpace=localStorage.getItem(prefKey("selected-space"))||"";
         if(!PERSONAL_SPACE_ENABLED&&selectedSpace==="personal") selectedSpace="";
-        orgTab=localStorage.getItem(prefKey("org-tab"))||"invites"; } catch(e) {}
-      if(["invites","branches","orgs","access","settings","backup","user"].indexOf(orgTab)<0) orgTab="invites";
+        orgTab=localStorage.getItem(prefKey("org-tab"))||"report"; } catch(e) {}
+      if(["report","clock","invites","branches","orgs","access","settings","backup","user"].indexOf(orgTab)<0) orgTab="report";
       pinnedOrgIds=storedIds(prefKey("pinned-orgs"));
       recentOrgIds=storedIds(prefKey("recent-orgs"));
     }
@@ -595,6 +611,7 @@
     savePref("recent-orgs", JSON.stringify(recentOrgIds));
   }
   loadUserPrefs();
+  try{window.addEventListener("online",function(){syncClockQueue().then(loadClockRows).then(render);});}catch(e){}
   var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},settingsLang:"",settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:""};
   /* Personal invitation link (?invite=<uuid>): registration shows only for
      a valid pending invitation; public landing is sign-in only. */
@@ -743,10 +760,10 @@
      its manager (Settings checkboxes, stored in
      organizations.payroll_rules.inviteRoles). Default: مدیر فروش on,
      others off. مدیر مجموعه and مدیر برنامه always can invite. */
-  var INVITE_ROLE_KEYS=["assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"];
+  var INVITE_ROLE_KEYS=["assistant_manager","sales_manager","store_manager","supervisor","accountant","hr","salesperson","warehouse_worker","driver","installer","employee"];
   /* ورژن 2.69: نقش‌های عمومی همه‌ی مجموعه‌ها. مدیر برنامه جدا و
      ثابت است؛ مدیر مجموعه بالاترین نقش داخل مجموعه است. */
-  var ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,salesperson:6,warehouse_worker:7,driver:8,installer:9,employee:10};
+  var ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,hr:6,salesperson:7,warehouse_worker:8,driver:9,installer:10,employee:11};
   var ROLE_PERM_KEYS=["can_invite","manage_access","edit_financial_settings","view_members","view_reports","edit_records","delete_records","manage_branches","export_payroll","view_invitees","manage_members","view_records","view_branches","view_financial_settings","view_access"];
   var ACCESS_TYPES=[
     {id:"invite",label:"accessInvite",view:"view_invitees",access:"can_invite"},
@@ -765,6 +782,7 @@
     store_manager:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
     supervisor:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
     accountant:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:true},
+    hr:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
     salesperson:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
     warehouse_worker:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
     driver:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
@@ -907,6 +925,35 @@
     var ov=myManageAccessOverride(o);
     return !!myPermsOf(o).manage_access; }
   function canDesignateAccess(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole==="manager"); }
+  function canEditUsers(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||myPermsOf(o).manage_members)); }
+  function canSeeReports(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||myPermsOf(o).view_reports||myPermsOf(o).export_payroll)); }
+  function canManagePayItems(){
+    var o=activeOrg(), p=o?myPermsOf(o):{};
+    return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&
+      (o.myRole==="manager"||o.myRole==="accountant"||
+       p.edit_financial_settings||p.edit_records||p.manage_members));
+  }
+  function canManualClock(){
+    var o=activeOrg(), p=o?myPermsOf(o):{};
+    return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&
+      (["manager","assistant_manager","accountant","hr","store_manager"]
+        .indexOf(o.myRole)>=0||p.edit_records||p.manage_members));
+  }
+  function clockPolicyOf(m){
+    var id=m&&(m.membership_id||m.id);
+    var row=(memberClockPolicyRows||[]).find(function(x){return x.membership_id===id;});
+    return {photo_policy:(row&&row.photo_policy)||(m&&m.photo_policy)||"required",
+      location_policy:(row&&row.location_policy)||(m&&m.location_policy)||"required"};
+  }
+  function clockPolicyHtml(m,prefix){
+    if(!m||!(m.membership_id||m.fromOrgMembers)) return "";
+    var pol=clockPolicyOf(m);
+    return '<label class="checkRow"><input type="checkbox" id="'+prefix+'PhotoPolicy"'+
+      (pol.photo_policy!=="off"?" checked":"")+'><span>'+esc(t("employeePhoto"))+'</span></label>'+
+      '<label class="checkRow"><input type="checkbox" id="'+prefix+'LocationPolicy"'+
+      (pol.location_policy!=="off"?" checked":"")+'><span>'+esc(t("employeeLocation"))+'</span></label>'+
+      '<p class="small">'+esc(t("employeeClockPolicyNote"))+'</p>';
+  }
   function myFinancialOverride(o){
     var perms=o&&o.membership&&o.membership.perms;
     return perms&&typeof perms.edit_financial_settings==="boolean"?perms.edit_financial_settings:null;
@@ -1017,8 +1064,8 @@
   /* Departments belong to the organization manager. The program manager
      (platform owner) never sees or manages them, even with a deputy
      membership in the organization. */
-  function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||rolePermsOf(o,o.myRole).manage_branches)); }
-  function canSeeBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }
+  function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||myPermsOf(o).manage_branches)); }
+  function canSeeBranches(org){ var o=org||activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole&&(o.myRole==="manager"||myPermsOf(o).view_branches||myPermsOf(o).manage_branches)); }
   /* ورژن 2.58: مدیر برنامه شعبه‌ها را اصلا نمی‌بیند (Davoud Dec 21:
      «پس نباید شعبه ها را هم ببینم») — no محدوده بخش checklist in
      invite/edit forms, no branch names anywhere for him; inviting
@@ -1027,6 +1074,615 @@
   function canCreateBranch(){ return canManageBranches(); }
   function canCreateStorage(){ return canManageBranches(); }
   function canWriteBranchRow(b){ return canManageBranches(); }
+
+  var clockRows=[], clockTableRows=[], payReportRows=[], payItemRows=[], reportView="range", reportOffset=0, reportFrom="", reportTo="", payItemEmployeeSel="", editingPayItemId=null, manualEmployeeSel="", manualClockRows=[], editingSaleId=null, clockView="weekly", clockPeriodOffset=0, clockBusy=false, clockBranchSel="", clockSyncBusy=false;
+  function canClock(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }
+  function clockAllowedBranches(o){
+    o=o||activeOrg(); if(!o) return [];
+    var scope=myBranchScope();
+    return scope?branchRows.filter(function(b){return scope.indexOf(b.id)>=0;}):branchRows.slice();
+  }
+  function orgDateKey(date,o){
+    try{ return new Intl.DateTimeFormat("en-CA",{timeZone:(o&&o.timezone)||"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit"}).format(date); }
+    catch(e){ return date.toISOString().slice(0,10); }
+  }
+  function orgTimeText(value,o){
+    if(!value) return "";
+    try{ return new Intl.DateTimeFormat(lang(),{timeZone:(o&&o.timezone)||"America/Toronto",hour:"2-digit",minute:"2-digit"}).format(new Date(value)); }
+    catch(e){ return new Date(value).toLocaleTimeString(); }
+  }
+  function clockQueue(){
+    try{ var q=JSON.parse(localStorage.getItem(prefKey("clock-queue")||"")||"[]");
+      return Array.isArray(q)?q:[]; }catch(e){ return []; }
+  }
+  function saveClockQueue(q){
+    try{ localStorage.setItem(prefKey("clock-queue"),JSON.stringify(q)); return true; }
+    catch(e){
+      var slim=(q||[]).map(function(x){
+        var y=Object.assign({},x); delete y.photo_data; return y;
+      });
+      try{ localStorage.setItem(prefKey("clock-queue"),JSON.stringify(slim)); return true; }
+      catch(e2){ return false; }
+    }
+  }
+  function clockPendingFor(o){
+    return clockQueue().filter(function(x){return x.org_id===(o&&o.id);});
+  }
+  function clockOpenShift(o){
+    var pending=clockPendingFor(o), open=null;
+    (clockRows||[]).forEach(function(r){
+      if(r.clock_in&&!r.clock_out&&(!open||r.clock_in>open.clock_in))open=r;
+    });
+    pending.forEach(function(x){
+      if(x.action==="in"&&!open)
+        open={clock_in:x.punched_at,branch_id:x.branch_id,pending:true};
+      else if(x.action==="out"&&open)open=null;
+    });
+    return open;
+  }
+  function clockTodayRows(o){
+    var today=orgDateKey(new Date(),o);
+    return (clockRows||[]).filter(function(r){return r.record_date===today;});
+  }
+  function clockDurationText(ms){
+    var mins=Math.max(0,Math.round(ms/60000));
+    return Math.floor(mins/60)+":"+String(mins%60).padStart(2,"0");
+  }
+
+  function clockDateParse(key){
+    var p=String(key||"").split("-").map(Number);
+    return new Date(Date.UTC(p[0],(p[1]||1)-1,p[2]||1));
+  }
+  function clockDateAdd(key,days){
+    var d=clockDateParse(key); d.setUTCDate(d.getUTCDate()+days);
+    return d.toISOString().slice(0,10);
+  }
+  function periodForView(o,view,offset){
+    var savedView=clockView,savedOffset=clockPeriodOffset;
+    clockView=view;clockPeriodOffset=offset;
+    var period=clockPeriod(o);
+    clockView=savedView;clockPeriodOffset=savedOffset;
+    return period;
+  }
+  function clockPeriod(o){
+    var today=orgDateKey(new Date(),o), settings=personalSettings();
+    if(clockView==="monthly"){
+      var p=today.split("-").map(Number);
+      var first=new Date(Date.UTC(p[0],p[1]-1+clockPeriodOffset,1));
+      var last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0));
+      return {from:first.toISOString().slice(0,10),to:last.toISOString().slice(0,10)};
+    }
+    if(clockView==="biweekly"){
+      var anchor=/^\d{4}-\d{2}-\d{2}$/.test(settings.anchor||"")?settings.anchor:today;
+      var diff=Math.floor((clockDateParse(today)-clockDateParse(anchor))/86400000);
+      var start=clockDateAdd(anchor,Math.floor(diff/14)*14+clockPeriodOffset*14);
+      return {from:start,to:clockDateAdd(start,13)};
+    }
+    var dow=clockDateParse(today).getUTCDay();
+    var back=(dow-Number(settings.weekStart)+7)%7;
+    var weekStart=clockDateAdd(today,-back+clockPeriodOffset*7);
+    return {from:weekStart,to:clockDateAdd(weekStart,6)};
+  }
+  function clockTableDisplayRows(o,period){
+    var rows=(clockTableRows||[]).map(function(r){
+      return Object.assign({},r);
+    });
+    clockPendingFor(o).forEach(function(x){
+      var date=orgDateKey(new Date(x.punched_at),o);
+      if(date<period.from||date>period.to)return;
+      if(x.action==="in"){
+        rows.push({record_date:date,branch_id:x.branch_id,
+          clock_in:x.punched_at,clock_out:null,pending:true});
+      }else{
+        var open=null;
+        rows.forEach(function(r){
+          if(r.clock_in&&!r.clock_out&&(!open||r.clock_in>open.clock_in))open=r;
+        });
+        if(open){open.clock_out=x.punched_at;open.pending=true;}
+      }
+    });
+    return rows.sort(function(a,b){
+      return String(a.clock_in||"").localeCompare(String(b.clock_in||""));
+    });
+  }
+  function clockTableHtml(o){
+    var period=clockPeriod(o), rows=clockTableDisplayRows(o,period), total=0;
+    var body=rows.map(function(r){
+      var ms=r.clock_in&&r.clock_out?
+        new Date(r.clock_out)-new Date(r.clock_in):
+        r.clock_in?Date.now()-new Date(r.clock_in):0;
+      if(ms>0)total+=ms;
+      var branch=branchRows.find(function(b){return b.id===r.branch_id;});
+      return '<tr><td dir="ltr">'+esc(r.record_date||orgDateKey(new Date(r.clock_in),o))+'</td>'+
+        '<td>'+esc(branch?branch.name:"")+'</td>'+
+        '<td dir="ltr">'+esc(orgTimeText(r.clock_in,o))+'</td>'+
+        '<td dir="ltr">'+esc(r.clock_out?orgTimeText(r.clock_out,o):"—")+'</td>'+
+        '<td dir="ltr">'+esc(clockDurationText(ms))+(r.pending?" •":"")+'</td></tr>';
+    }).join("");
+    var views=[["weekly","clockWeekly"],["biweekly","clockBiweekly"],["monthly","clockMonthly"]];
+    return '<h3>'+esc(t("clockTable"))+'</h3>'+
+      '<div class="clockViewTabs" role="tablist">'+views.map(function(v){
+        return '<button type="button" class="smallBtn'+(clockView===v[0]?" sel":"")+
+          '" data-clock-view="'+v[0]+'">'+esc(t(v[1]))+'</button>';
+      }).join("")+'</div>'+
+      '<div class="clockPeriodNav"><button type="button" class="smallBtn" data-clock-period="-1">'+
+      esc(t("clockPrevious"))+'</button><strong dir="ltr">'+esc(period.from)+' – '+esc(period.to)+
+      '</strong><button type="button" class="smallBtn" data-clock-period="1">'+
+      esc(t("clockNext"))+'</button>'+
+      (clockPeriodOffset?'<button type="button" class="smallBtn" data-clock-period="0">'+
+        esc(t("clockCurrentPeriod"))+'</button>':"")+'</div>'+
+      (rows.length?'<div class="clockTableWrap"><table class="clockTable"><thead><tr><th>'+
+        esc(t("clockDate"))+'</th><th>'+esc(t("clockBranch"))+'</th><th>'+esc(t("clockIn"))+
+        '</th><th>'+esc(t("clockOut"))+'</th><th>'+esc(t("clockDuration"))+
+        '</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><th colspan="4">'+
+        esc(t("clockTotal"))+'</th><th dir="ltr">'+esc(clockDurationText(total))+
+        '</th></tr></tfoot></table></div>':
+        '<p class="small">'+esc(t("clockNoRows"))+'</p>');
+  }
+
+  function reportPeriod(o){
+    if(reportView==="range"){
+      var today=orgDateKey(new Date(),o);
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(reportFrom))
+        reportFrom=today.slice(0,8)+"01";
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(reportTo))reportTo=today;
+      return {from:reportFrom<=reportTo?reportFrom:reportTo,
+        to:reportFrom<=reportTo?reportTo:reportFrom};
+    }
+    return periodForView(o,reportView,reportOffset);
+  }
+  function loadPayReport(){
+    var o=activeOrg(); if(!o||!canClock())return Promise.resolve();
+    var period=reportPeriod(o);
+    var jobs=[WGSupa.myPayRecords(o.id,period.from,period.to)
+      .then(function(r){payReportRows=r||[];})
+      .catch(function(){payReportRows=payReportRows||[];})];
+    if(canManagePayItems())jobs.push(WGSupa.payItems(o.id)
+      .then(function(r){payItemRows=r||[];})
+      .catch(function(){payItemRows=[];}));
+    return Promise.all(jobs);
+  }
+  function moneyText(v){
+    var o=activeOrg();
+    try{return new Intl.NumberFormat(lang(),{style:"currency",
+      currency:(o&&o.currency)||"CAD"}).format(Number(v)||0);}
+    catch(e){return "$"+(Number(v)||0).toFixed(2);}
+  }
+  function payItemCountInPeriod(r,period){
+    if(!r.recurring)
+      return r.record_date>=period.from&&r.record_date<=period.to?1:0;
+    var start=r.record_date.slice(0,7), count=0;
+    var y=Number(period.from.slice(0,4)),m=Number(period.from.slice(5,7));
+    var endY=Number(period.to.slice(0,4)),endM=Number(period.to.slice(5,7));
+    while(y<endY||(y===endY&&m<=endM)){
+      var key=y+"-"+String(m).padStart(2,"0");
+      if(key>=start)count++;
+      m++;if(m>12){m=1;y++;}
+    }
+    return count;
+  }
+  function payReportHtml(o){
+    var period=reportPeriod(o), settings=personalSettings();
+    var shifts=payReportRows.filter(function(r){return r.type==="shift";});
+    var sales=payReportRows.filter(function(r){return r.type==="sale";});
+    var hours=0;
+    shifts.forEach(function(r){
+      if(r.clock_in&&r.clock_out)
+        hours+=(new Date(r.clock_out)-new Date(r.clock_in))/3600000;
+      else if(r.hours!=null)hours+=Number(r.hours)||0;
+      else if(r.clock_in&&r.record_date===orgDateKey(new Date(),o))
+        hours+=(Date.now()-new Date(r.clock_in))/3600000;
+    });
+    var base=hours*(Number(settings.rate)||0);
+    var salesTotal=0,commission=0;
+    sales.forEach(function(r){
+      var amount=Number(r.amount)||0; salesTotal+=amount;
+      var preTax=r.cash?amount:amount/(1+(Number(settings.taxRate)||0)/100);
+      commission+=preTax*(Number(settings.percent)||0)/100;
+    });
+    var additions=0,deductions=0,itemRows=[];
+    payReportRows.filter(function(r){
+      return r.type==="addition"||r.type==="deduction";
+    }).forEach(function(r){
+      var count=payItemCountInPeriod(r,period);
+      if(!count)return;
+      var amount=(Number(r.amount)||0)*count;
+      if(r.type==="addition")additions+=amount;else deductions+=amount;
+      itemRows.push({r:r,amount:amount,count:count});
+    });
+    var net=base+commission+additions-deductions;
+    var views=[["range","payRange"],["weekly","clockWeekly"],
+      ["biweekly","clockBiweekly"],["monthly","clockMonthly"]];
+    var html='<section class="card" id="payReportCard"><h2>'+
+      esc(t("myPayReport"))+' · '+esc(o.name)+'</h2>'+
+      '<div class="clockViewTabs" role="tablist">'+views.map(function(v){
+        return '<button type="button" class="smallBtn'+
+          (reportView===v[0]?" sel":"")+'" data-report-view="'+v[0]+'">'+
+          esc(t(v[1]))+'</button>';
+      }).join("")+'</div>';
+    if(reportView==="range"){
+      html+='<label class="f" for="reportFrom">'+esc(t("payFrom"))+'</label>'+
+        '<input id="reportFrom" type="text" inputmode="numeric" dir="ltr" value="'+esc(period.from)+'">'+
+        '<label class="f" for="reportTo">'+esc(t("payTo"))+'</label>'+
+        '<input id="reportTo" type="text" inputmode="numeric" dir="ltr" value="'+esc(period.to)+'">'+
+        '<button type="button" class="bigBtn teal" id="reportApply">'+esc(t("payApply"))+'</button>';
+    }else{
+      html+='<div class="clockPeriodNav"><button type="button" class="smallBtn" data-report-period="-1">'+
+        esc(t("clockPrevious"))+'</button><strong dir="ltr">'+esc(period.from)+' – '+esc(period.to)+
+        '</strong><button type="button" class="smallBtn" data-report-period="1">'+
+        esc(t("clockNext"))+'</button>'+
+        (reportOffset?'<button type="button" class="smallBtn" data-report-period="0">'+
+          esc(t("clockCurrentPeriod"))+'</button>':"")+'</div>';
+    }
+    function row(label,value){
+      return '<div class="branchRow"><span>'+esc(label)+'</span><strong dir="ltr">'+
+        esc(value)+'</strong></div>';
+    }
+    html+=row(t("payHours"),clockDurationText(hours*3600000))+
+      row(t("payBase"),moneyText(base))+
+      row(t("paySales"),moneyText(salesTotal))+
+      row(t("payCommission"),moneyText(commission))+
+      row(t("payAdditions"),moneyText(additions))+
+      row(t("payDeductions"),moneyText(deductions))+
+      row(t("payNet"),moneyText(net))+
+      '<h3>'+esc(t("paySales"))+'</h3>'+
+      (sales.length?'<div class="clockTableWrap"><table class="clockTable"><thead><tr><th>'+
+        esc(t("clockDate"))+'</th><th>'+esc(t("payInvoice"))+'</th><th>'+
+        esc(t("payCash"))+' / '+esc(t("payCard"))+'</th><th>'+esc(t("payAmount"))+
+        '</th></tr></thead><tbody>'+sales.map(function(r){
+          return '<tr><td dir="ltr">'+esc(r.record_date)+'</td><td dir="ltr">'+
+            esc(r.invoice||"")+'</td><td>'+esc(t(r.cash?"payCash":"payCard"))+
+            '</td><td dir="ltr">'+esc(moneyText(r.amount))+' <button type="button" class="smallBtn" data-edit-sale="'+esc(r.id)+'">'+esc(t("editMember"))+'</button> <button type="button" class="smallBtn danger" data-delete-sale="'+esc(r.id)+'">'+esc(t("deleteBranch"))+'</button></td></tr>';
+        }).join("")+'</tbody></table></div>':
+        '<p class="small">'+esc(t("payNoSales"))+'</p>')+
+      addSaleHtml(o)+
+      '<h3>'+esc(t("payDeductions"))+' / '+esc(t("payAdditions"))+'</h3>'+
+      (itemRows.length?itemRows.map(function(x){
+        return '<div class="branchRow"><span>'+esc(x.r.title||"")+' · '+
+          esc(t(x.r.type==="addition"?"payAdditions":"payDeductions"))+
+          (x.count>1?' × '+x.count:"")+'</span><strong dir="ltr">'+
+          esc(moneyText(x.amount))+'</strong></div>';
+      }).join(""):'<p class="small">'+esc(t("payNoItems"))+'</p>');
+    if(canManagePayItems())html+=payItemsManageHtml(o);
+    return html+'</section>';
+  }
+  function payItemsManageHtml(o){
+    var people=accessPeople(o);
+    if((manualClockRows||[]).length)people=manualClockRows;
+    if(!people.length)people=(orgMemberRows||[]).map(function(m){
+      return {membership_id:m.membership_id,name:m.name,email:m.email,role:m.role};
+    });
+    if(!people.length)return "";
+    var ids=people.map(function(m){return m.membership_id||m.id;});
+    if(ids.indexOf(payItemEmployeeSel)<0)payItemEmployeeSel=ids[0];
+    var editing=(payItemRows||[]).find(function(r){return r.id===editingPayItemId;});
+    var opts=people.map(function(m){
+      var name=m.name||m.email||"";
+      return {value:m.membership_id||m.id,label:name,primary:name,
+        meta:(m.email||"")+" · "+roleLabelFor(o,m.role)};
+    });
+    var mine=(payItemRows||[]).filter(function(r){
+      return r.membership_id===payItemEmployeeSel;
+    });
+    return '<h3>'+esc(t("payManageItems"))+'</h3>'+
+      '<label class="f">'+esc(t("payEmployee"))+'</label>'+
+      hybridChoiceHtml("payItemEmployee",opts,payItemEmployeeSel,t("payEmployee"),null,true)+
+      '<label class="f">'+esc(t("payDeductions"))+' / '+esc(t("payAdditions"))+'</label>'+
+      hybridChoiceHtml("payItemType",[
+        {value:"deduction",label:t("payDeductions"),primary:t("payDeductions")},
+        {value:"addition",label:t("payAdditions"),primary:t("payAdditions")}
+      ],editing?editing.type:"deduction",t("payManageItems"))+
+      '<label class="f" for="payItemTitle">'+esc(t("payTitle"))+'</label>'+
+      '<input id="payItemTitle" autocomplete="off" value="'+esc(editing?editing.title||"":"")+'">'+
+      '<label class="f" for="payItemAmount">'+esc(t("payAmount"))+'</label>'+
+      '<input id="payItemAmount" type="number" min="0" step="0.01" inputmode="decimal" dir="ltr" value="'+
+      esc(editing?editing.amount:"")+'">'+
+      '<label class="f" for="payItemDate">'+esc(t("clockDate"))+'</label>'+
+      '<input id="payItemDate" type="text" inputmode="numeric" dir="ltr" value="'+
+      esc(editing?editing.record_date:orgDateKey(new Date(),o))+'">'+
+      '<label class="checkRow"><input type="checkbox" id="payItemRecurring"'+
+      (editing&&editing.recurring?" checked":"")+'><span>'+esc(t("payRecurring"))+'</span></label>'+
+      '<button type="button" class="bigBtn teal" id="payItemSave">'+esc(t("paySaveItem"))+'</button>'+
+      (editing?'<button type="button" class="bigBtn light" id="payItemCancel">'+
+        esc(t("cancelEdit"))+'</button>':"")+
+      (mine.length?mine.map(function(r){
+        return '<div class="branchRow"><span>'+esc(r.record_date)+' · '+
+          esc(r.title||"")+' · '+esc(t(r.type==="addition"?"payAdditions":"payDeductions"))+
+          (r.recurring?' · '+esc(t("payRecurring")):"")+'</span><span><strong dir="ltr">'+
+          esc(moneyText(r.amount))+'</strong> '+
+          '<button type="button" class="smallBtn" data-edit-pay-item="'+esc(r.id)+'">'+
+          esc(t("editMember"))+'</button> '+
+          '<button type="button" class="smallBtn danger" data-delete-pay-item="'+esc(r.id)+'">'+
+          esc(t("deleteBranch"))+'</button></span></div>';
+      }).join(""):'<p class="small">'+esc(t("payNoItems"))+'</p>');
+  }
+
+  function manualClockHtml(o){
+    if(!canManualClock())return "";
+    var people=(manualClockRows||[]).slice();
+    if(!people.length&&o.membership)people=[{membership_id:o.membership.id,
+      user_id:(WGSupa.user()||{}).id,name:inviterName(),
+      email:(WGSupa.user()||{}).email||"",role:o.myRole}];
+    var ids=people.map(function(m){return m.membership_id;});
+    if(ids.indexOf(manualEmployeeSel)<0)manualEmployeeSel=ids[0]||"";
+    var opts=people.map(function(m){
+      var name=m.name||m.email||"";
+      return {value:m.membership_id,label:name,primary:name,
+        meta:(m.email||"")+" · "+roleLabelFor(o,m.role)};
+    });
+    var branchOpts=[{value:"",label:t("allBranches"),primary:t("allBranches")}]
+      .concat(branchRows.map(function(b){
+        return {value:b.id,label:branchLabel(b),primary:b.name,meta:branchKindLabel(b)};
+      }));
+    return '<h3>'+esc(t("manualClock"))+'</h3>'+
+      '<label class="f">'+esc(t("payEmployee"))+'</label>'+
+      hybridChoiceHtml("manualEmployee",opts,manualEmployeeSel,t("payEmployee"),null,true)+
+      '<label class="f" for="manualDate">'+esc(t("clockDate"))+'</label>'+
+      '<input id="manualDate" type="text" inputmode="numeric" dir="ltr" value="'+
+      esc(orgDateKey(new Date(),o))+'">'+
+      '<label class="f" for="manualIn">'+esc(t("clockIn"))+'</label>'+
+      '<input id="manualIn" type="text" inputmode="numeric" dir="ltr" placeholder="09:00">'+
+      '<label class="f" for="manualOut">'+esc(t("clockOut"))+'</label>'+
+      '<input id="manualOut" type="text" inputmode="numeric" dir="ltr" placeholder="17:00">'+
+      (branchRows.length?'<label class="f">'+esc(t("clockBranch"))+'</label>'+
+        hybridChoiceHtml("manualBranch",branchOpts,"",t("clockBranch")):"")+
+      '<button type="button" class="bigBtn teal" id="manualClockSave">'+
+      esc(t("manualSave"))+'</button>';
+  }
+  function addSaleHtml(o){
+    var editing=(payReportRows||[]).find(function(r){return r.id===editingSaleId;});
+    var branchOpts=[{value:"",label:t("allBranches"),primary:t("allBranches")}]
+      .concat(clockAllowedBranches(o).map(function(b){
+        return {value:b.id,label:branchLabel(b),primary:b.name,meta:branchKindLabel(b)};
+      }));
+    return '<h3>'+esc(t("addSale"))+'</h3>'+
+      '<label class="f" for="saleDate">'+esc(t("clockDate"))+'</label>'+
+      '<input id="saleDate" type="text" inputmode="numeric" dir="ltr" value="'+
+      esc(editing?editing.record_date:orgDateKey(new Date(),o))+'">'+
+      '<label class="f" for="saleInvoice">'+esc(t("payInvoice"))+'</label>'+
+      '<input id="saleInvoice" autocomplete="off" dir="ltr" value="'+
+      esc(editing?editing.invoice||"":"")+'">'+
+      '<label class="f" for="saleAmount">'+esc(t("payAmount"))+'</label>'+
+      '<input id="saleAmount" type="number" min="0" step="0.01" inputmode="decimal" dir="ltr" value="'+
+      esc(editing?editing.amount:"")+'">'+
+      '<label class="checkRow"><input type="checkbox" id="saleCash"'+
+      (editing&&editing.cash?" checked":"")+'><span>'+esc(t("saleCash"))+'</span></label>'+
+      (clockAllowedBranches(o).length?'<label class="f">'+esc(t("clockBranch"))+'</label>'+
+        hybridChoiceHtml("saleBranch",branchOpts,editing?editing.branch_id||"":"",t("clockBranch")):"")+
+      '<button type="button" class="bigBtn teal" id="saleSave">'+esc(t("saleSave"))+'</button>'+
+      (editing?'<button type="button" class="bigBtn light" id="saleCancel">'+
+        esc(t("cancelEdit"))+'</button>':"");
+  }
+  function clockHtml(o){
+    if(!o||!canClock()) return "";
+    var rows=clockAllowedBranches(o), open=clockOpenShift(o);
+    if(!rows.some(function(b){return b.id===clockBranchSel;}))
+      clockBranchSel=open&&open.branch_id?open.branch_id:(rows[0]?rows[0].id:"");
+    var today=clockTodayRows(o), total=0, lastOut="";
+    today.forEach(function(r){
+      if(r.clock_in&&r.clock_out){
+        total+=new Date(r.clock_out)-new Date(r.clock_in);
+        if(r.clock_out>lastOut)lastOut=r.clock_out;
+      }
+    });
+    if(open)total+=Date.now()-new Date(open.clock_in);
+    var status=open?t("workingSince").replace("{time}",orgTimeText(open.clock_in,o)):
+      (lastOut?t("clockedOutAt").replace("{time}",orgTimeText(lastOut,o)):t("notClockedIn"));
+    var branchHtml=rows.length>1?
+      '<label class="f">'+t("clockBranch")+'</label>'+
+      hybridChoiceHtml("clockBranch",rows.map(function(b){
+        return {value:b.id,label:branchLabel(b),primary:b.name,meta:branchKindLabel(b)};
+      }),clockBranchSel,t("clockBranch")):
+      (rows.length?'<p class="small">'+esc(branchLabel(rows[0]))+'</p>':"");
+    var pending=clockPendingFor(o).length;
+    return '<section class="card" id="clockCard"><h2>'+t("clockTitle")+' · '+esc(o.name)+'</h2>'+
+      '<p class="small">'+t("todayStatus")+' · '+esc(orgDateKey(new Date(),o))+'</p>'+
+      '<div class="clockStatus">'+esc(status)+'</div>'+
+      '<p class="small">'+esc(t("todayTotal").replace("{time}",clockDurationText(total)))+'</p>'+
+      branchHtml+
+      '<button class="bigBtn '+(open?"danger":"teal")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+
+      esc(clockBusy?t("clockBusy"):t(open?"clockOut":"clockIn"))+'</button>'+
+      '<input type="file" id="clockPhotoInput" accept="image/*" capture="environment" hidden>'+
+      (pending?'<p class="small">'+esc(t("pendingSync").replace("{n}",pending))+'</p>':"")+
+      clockTableHtml(o)+manualClockHtml(o)+
+      '</section>';
+  }
+  function captureClockLocation(required){
+    return new Promise(function(resolve){
+      if(!navigator.geolocation){resolve(null);return;}
+      navigator.geolocation.getCurrentPosition(function(pos){
+        resolve({lat:pos.coords.latitude,lng:pos.coords.longitude});
+      },function(){resolve(null);},
+      {enableHighAccuracy:true,timeout:required?10000:6000,maximumAge:30000});
+    });
+  }
+  function stopStream(stream){
+    if(stream)stream.getTracks().forEach(function(x){x.stop();});
+  }
+  function grabVideoFrame(stream){
+    return new Promise(function(resolve){
+      var video=document.createElement("video");
+      video.muted=true;video.playsInline=true;video.srcObject=stream;
+      var done=false;
+      function finish(){
+        if(done)return;done=true;
+        try{
+          var w=video.videoWidth||640,h=video.videoHeight||480;
+          var c=document.createElement("canvas");c.width=w;c.height=h;
+          c.getContext("2d").drawImage(video,0,0,w,h);resolve(c);
+        }catch(e){resolve(null);}
+      }
+      video.onloadedmetadata=function(){
+        video.play().then(function(){setTimeout(finish,250);}).catch(finish);
+      };
+      setTimeout(finish,3000);
+    });
+  }
+  function cameraStream(facing){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+      return Promise.reject(new Error("camera unavailable"));
+    return navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:960}},
+      audio:false});
+  }
+  function captureDualPhoto(){
+    var rear=null,front=null;
+    return cameraStream("environment").then(function(stream){
+      rear=stream;
+      return cameraStream("user").then(function(stream2){
+        front=stream2;
+        return Promise.all([grabVideoFrame(rear),grabVideoFrame(front)]);
+      }).catch(function(){
+        return grabVideoFrame(rear).then(function(rearCanvas){
+          stopStream(rear);rear=null;
+          return cameraStream("user").then(function(stream2){
+            front=stream2;return grabVideoFrame(front);
+          }).then(function(frontCanvas){
+            return [rearCanvas,frontCanvas];
+          }).catch(function(){return [rearCanvas,null];});
+        });
+      });
+    }).catch(function(){
+      return cameraStream("user").then(function(stream){
+        front=stream;return grabVideoFrame(front);
+      }).then(function(frontCanvas){return [null,frontCanvas];})
+      .catch(function(){return [null,null];});
+    }).then(function(frames){
+      stopStream(rear);stopStream(front);return frames;
+    });
+  }
+  function compositeClockPhoto(frames,action,when,o,branch,loc){
+    var rear=frames&&frames[0],front=frames&&frames[1];
+    var main=rear||front;if(!main)return null;
+    var scale=Math.min(1,1280/main.width);
+    var w=Math.round(main.width*scale),h=Math.round(main.height*scale);
+    var c=document.createElement("canvas");c.width=w;c.height=h;
+    var ctx=c.getContext("2d");ctx.drawImage(main,0,0,w,h);
+    if(rear&&front){
+      var iw=Math.round(w*0.28),ih=Math.round(iw*front.height/front.width);
+      var ix=w-iw-16,iy=h-ih-58;
+      ctx.fillStyle="#fff";ctx.fillRect(ix-5,iy-5,iw+10,ih+10);
+      ctx.drawImage(front,ix,iy,iw,ih);
+    }
+    ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h-42,w,42);
+    ctx.fillStyle="#fff";ctx.font="700 20px sans-serif";
+    var stamp=orgDateKey(when,o)+" "+orgTimeText(when,o)+" · "+
+      t(action==="in"?"clockIn":"clockOut")+" · "+o.name+
+      (branch?" · "+branch.name:"")+
+      (loc?" · "+loc.lat.toFixed(5)+","+loc.lng.toFixed(5):"");
+    ctx.fillText(stamp,14,h-14,w-28);
+    return c.toDataURL("image/jpeg",0.82);
+  }
+  function clockErrorText(e){
+    var text=String((e&&e.message)||e||"");
+    if(/location_required/.test(text))return t("locationRequired");
+    if(/outside_branch_radius/.test(text))return t("outsideRadius");
+    if(/no_open_shift/.test(text))return t("noOpenShift");
+    if(/clock_punch|schema cache|function.*does not exist|404/.test(text))
+      return t("clockSetup");
+    return friendly(e);
+  }
+  function syncClockQueue(){
+    if(clockSyncBusy||!WGSupa.user())return Promise.resolve();
+    var q=clockQueue();if(!q.length)return Promise.resolve();
+    clockSyncBusy=true;
+    var item=q[0];
+    var send=function(photoPath){
+      return WGSupa.clockPunch(item.org_id,item.branch_id,item.action,
+        item.client_id,item.punched_at,item.lat,item.lng,photoPath);
+    };
+    var job=item.photo_data&&!item.photo_path?
+      WGSupa.uploadClockPhoto(item.org_id,item.client_id,item.photo_data)
+        .then(function(path){item.photo_path=path;return send(path);})
+      :send(item.photo_path||null);
+    return job.then(function(){
+      saveClockQueue(clockQueue().filter(function(x){
+        return x.client_id!==item.client_id;
+      }));
+      clockSyncBusy=false;
+      return syncClockQueue();
+    }).catch(function(e){
+      clockSyncBusy=false;
+      if(/failed to fetch|network/i.test(String(e&&e.message||e)))
+        return;
+      item.last_error=String(e&&e.message||e);
+      saveClockQueue(clockQueue().map(function(x){
+        return x.client_id===item.client_id?item:x;
+      }));
+    });
+  }
+  function loadClockRows(){
+    var o=activeOrg();
+    if(!o||!canClock()){clockRows=[];return Promise.resolve();}
+    return syncClockQueue().then(function(){
+      var period=clockPeriod(o);
+      return Promise.all([
+        WGSupa.myClockRecords(o.id),
+        WGSupa.myClockTable(o.id,period.from,period.to)
+      ]);
+    }).then(function(all){
+      clockRows=all[0]||[]; clockTableRows=all[1]||[];
+    })
+    .catch(function(){clockRows=clockRows||[];});
+  }
+  function doClockPunch(){
+    var o=activeOrg();if(!o||!canClock()||clockBusy)return;
+    var open=clockOpenShift(o),action=open?"out":"in";
+    var rows=clockAllowedBranches(o);
+    var branchId=(document.getElementById("clockBranch")||{}).value||
+      clockBranchSel||(open&&open.branch_id)||(rows[0]&&rows[0].id)||null;
+    if(branchRows.length&&!branchId){
+      msgSeq++;msg=t("selectBranch");msgErr=true;render();return;
+    }
+    var branch=branchRows.find(function(b){return b.id===branchId;})||null;
+    var when=new Date();
+    var m=o.membership||{};
+    var wantPhoto=m.photo_policy!=="off";
+    var wantLoc=m.location_policy!=="off";
+    clockBusy=true;render();
+    var locJob=wantLoc?captureClockLocation(
+      wantLoc):Promise.resolve(null);
+    var photoJob=wantPhoto?captureDualPhoto():Promise.resolve([null,null]);
+    Promise.all([locJob,photoJob]).then(function(parts){
+      var loc=parts[0];
+      if(wantLoc&&!loc)
+        throw new Error("location_required");
+      var photoData=null;
+      try{photoData=compositeClockPhoto(parts[1],action,when,o,branch,loc);}
+      catch(e){photoData=null;}
+      var clientId="clock:"+(WGSupa.user()||{}).id+":"+when.getTime()+":"+
+        Math.random().toString(36).slice(2,10);
+      var item={org_id:o.id,branch_id:branchId,action:action,
+        client_id:clientId,punched_at:when.toISOString(),
+        lat:loc?loc.lat:null,lng:loc?loc.lng:null,
+        photo_data:photoData,photo_path:null};
+      var upload=photoData?
+        WGSupa.uploadClockPhoto(o.id,clientId,photoData)
+          .then(function(path){item.photo_path=path;return path;})
+          .catch(function(){return null;})
+        :Promise.resolve(null);
+      return upload.then(function(path){
+        return WGSupa.clockPunch(o.id,branchId,action,clientId,
+          item.punched_at,item.lat,item.lng,path)
+          .then(function(){return false;})
+          .catch(function(e){
+            if(/failed to fetch|network/i.test(
+              String(e&&e.message||e))){
+              saveClockQueue(clockQueue().concat([item]));
+              return true;
+            }
+            throw e;
+          });
+      });
+    }).then(function(pending){
+      clockBusy=false;
+      msgSeq++;msg=t(pending?"clockPending":"clockSaved");msgErr=false;
+      return loadClockRows();
+    }).then(render).catch(function(e){
+      clockBusy=false;msgSeq++;msg=clockErrorText(e);msgErr=true;
+      lastActionSection="clockCard";render();
+    });
+  }
   function branchKindLabel(b){ if(!b) return ""; if(b.kind==="branch") return t("branch"); if(b.kind==="storage") return t("storage"); return b.kind||""; }
   /* ورژن 2.74: همه ارزهای رایج و همه منطقه‌های زمانی IANA
      با جستجو (Davoud Dec 21). Intl gives the complete lists;
@@ -1061,7 +1717,7 @@
     if(selected&&zones.indexOf(selected)<0)zones.unshift(selected);
     return zones.map(function(z){var parts=z.split("/");return {value:z,label:z.replace(/_/g," "),primary:(parts[parts.length-1]||z).replace(/_/g," "),meta:z.replace(/_/g," ")};});
   }
-  var ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"];
+  var ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","hr","salesperson","warehouse_worker","driver","installer","employee"];
   function choiceHtml(id, options, selected, fieldAttrs, title){
     return hybridChoiceHtml(id, options, selected, title || id, fieldAttrs);
   }
@@ -1070,7 +1726,8 @@
      closed field, bottom sheet, search where useful, clear, count
      and selected check. Closed height reduced at his request. */
   function hybridChoiceHtml(id, options, selected, title, fieldAttrs, forceSearch){
-    var cur=options.find(function(o){return o.value===selected;})||options[0];
+    options=Array.isArray(options)?options:[];
+    var cur=options.find(function(o){return o.value===selected;})||options[0]||{value:"",label:title||"",primary:title||""};
     var searchable=!!forceSearch||options.length>6;
     var count=t("memberCount").replace("{shown}",options.length).replace("{total}",options.length);
     return             '<div class="choiceWrap hybridChoice"><input type="hidden" id="'+id+'" '+(fieldAttrs||('name="'+esc(id)+'" autocomplete="off"'))+' value="'+esc(cur.value)+'">'+
@@ -1239,7 +1896,7 @@
   function inviteVars(o,langOverride,orgOverride){
     var d=ensureInviteDraft(o), L=langOverride||d.lang;
     o=orgOverride||(d.orgChoiceId&&orgById(d.orgChoiceId))||o;
-    var branchName=!isProgramManager()&&d.branches&&d.branches.length ? branchNamesOf(d.branches) : "";
+    var branchName=canSeeBranches()&&d.branches&&d.branches.length ? branchNamesOf(d.branches) : "";
     return { name:d.name||"", organization:o?o.name:"", role:isCustomRole(d.role)?roleLabelFor(o,d.role):WGInvite.roleLabel(L,d.role),
       branch:branchName||WGInvite.allBranchesLabel(L),
       link:(function(){var id=d.inviteId||((inviteRows.find(function(x){return x.status==="pending"&&String(x.email).toLowerCase()===String(d.email||"").toLowerCase();})||{}).id);return id?personalInviteLink(id):personalInviteLink("")+"?invite=...";})(),
@@ -1505,6 +2162,12 @@
       var id=r.membership_id||r.id;
       if(byId[id])byId[id].perms=r.perms||{};
     });
+    (memberClockPolicyRows||[]).forEach(function(r){
+      if(byId[r.membership_id]){
+        byId[r.membership_id].photo_policy=r.photo_policy;
+        byId[r.membership_id].location_policy=r.location_policy;
+      }
+    });
     return order.map(function(id){return byId[id];})
       .sort(function(a,b){
         if(!!a.is_self!==!!b.is_self)return a.is_self?-1:1;
@@ -1561,6 +2224,11 @@
         (fixedAccess?"":'<button class="bigBtn teal" type="button" '+
         'data-save-user-perms="'+esc(id)+'">'+
         t("saveUserPerms")+'</button>');
+    }
+    if(canManageAccess()||canEditUsers()){
+      html+='<h3>'+esc(t("employeePhoto"))+'</h3>'+clockPolicyHtml(m,"access")+
+        '<button class="bigBtn teal" type="button" data-save-clock-policy="'+esc(id)+'">'+
+        t("saveUserPerms")+'</button>';
     }
     var finIds=(financialRows||[]).map(function(x){
       return x.membership_id||x.id;});
@@ -1630,6 +2298,7 @@
     var settings=["settings",t("settings")];
     if(!spaces) return [settings,backup,["user",t("userTab")]];
     var tabs=[];
+    if(canClock()) tabs.push(["report",t("myPayReport")]);
     if(canManageOrg()||canInvite()) tabs.push(["invites",t("invites")]);
     if(spaces.owner) tabs.push(["orgs",t("orgsTab")]);
     if(canSeeBranches()) tabs.push(["branches",t("branches")]);
@@ -1638,9 +2307,11 @@
     return tabs;
   }
   var NAV_ICONS={
+    clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     invites:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4 7 8 6 8-6"/></svg>',
     branches:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 5.5 4h13L20 10.5"/><path d="M4 10.5a2.8 2.8 0 0 0 5.3 0 2.8 2.8 0 0 0 5.4 0 2.8 2.8 0 0 0 5.3 0"/><path d="M5.5 14v6h13v-6"/><path d="M9.5 20v-4h5v4"/></svg>',
     orgs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h4M8 11h4M8 15h4"/></svg>',
+    report:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
     access:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
     settings:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg>',
     backup:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v4H4z"/><path d="M5.5 9.5v9h13v-9"/><path d="M12 12v6"/><path d="m9 15.5 3 3 3-3"/></svg>',
@@ -1667,7 +2338,7 @@
   function backupDestLabel(){
     var o=backupDestOptions().find(function(x){return x.value===backupState.dest;});
     var label=o?o.label:(PERSONAL_SPACE_ENABLED?t("personal"):t("organizations"));
-    if(backupState.dest!=="personal"&&!isProgramManager()&&backupState.branch){
+    if(backupState.dest!=="personal"&&canSeeBranches(orgById(backupState.dest))&&backupState.branch){
       var b=(backupState.branches[backupState.dest]||[]).find(function(x){return x.id===backupState.branch;});
       if(b) label+=" · "+branchLabel(b);
     }
@@ -1691,8 +2362,8 @@
     var opts=backupDestOptions();
     if(!opts.some(function(o){return o.value===backupState.dest;}))
       backupState.dest=selectedOrgId||(PERSONAL_SPACE_ENABLED?"personal":"");
-    if(isProgramManager()) backupState.branch="";
-    var branches=backupState.dest==="personal"||isProgramManager()?[]:(backupState.branches[backupState.dest]||[]);
+    if(!canSeeBranches(orgById(backupState.dest))) backupState.branch="";
+    var branches=backupState.dest==="personal"||!canSeeBranches(orgById(backupState.dest))?[]:(backupState.branches[backupState.dest]||[]);
     var preview="";
     if(backupState.parsed){
       var rows=backupRows(), p=WGRestore.preview(rows);
@@ -1729,7 +2400,7 @@
     var dest=backupState.dest;
     /* Only a real organization UUID may fetch branches; an empty
        destination previously produced branches?org_id=eq. repeatedly. */
-    if(!WGSupa.isUuid(dest)||isProgramManager()||backupState.branches[dest]) return;
+    if(!WGSupa.isUuid(dest)||!canSeeBranches(orgById(dest))||backupState.branches[dest]) return;
     WGSupa.branches(dest).then(function(rows){
       backupState.branches[dest]=rows||[]; render();
     }).catch(function(){ backupState.branches[dest]=[]; });
@@ -1950,7 +2621,7 @@
   }
   function memberEditFormHtml(m){
     var p=m.profiles||{};
-    var branchIds=memberBranchIds(m); var nameParts=String(m.invitee_name||"").trim().split(/\s+/); var first=m.first_name||p.first_name||nameParts[0]||""; var last=m.last_name||p.last_name||nameParts.slice(1).join(" "); var showBranch=!isProgramManager()&&!!(selectedOrg()&&m.membership_org_id===selectedOrg().id&&(m.membership_id||m.pending_count||m.status==="pending"));
+    var branchIds=memberBranchIds(m); var nameParts=String(m.invitee_name||"").trim().split(/\s+/); var first=m.first_name||p.first_name||nameParts[0]||""; var last=m.last_name||p.last_name||nameParts.slice(1).join(" "); var showBranch=canSeeBranches()&&!!(selectedOrg()&&m.membership_org_id===selectedOrg().id&&(m.membership_id||m.pending_count||m.status==="pending"));
     /* ورژن 2.19: Davoud Dec 20 — no gender, no phone in invitee edit;
        email instead (prefilled, required). Name/role/بخش stay. */
     return '<div class="memberEditForm">'+
@@ -1964,6 +2635,7 @@
       choiceHtml("memberEditRole",(function(){var mo=memberOrg(m);var rs=isProgramManager()?["manager"]:allRolesOf(mo);if(!isProgramManager()&&m.role&&rs.indexOf(m.role)<0)rs.push(m.role);return rs.map(function(r){return {value:r,label:roleLabelFor(mo,r)};});})(),m.role,null,t("inviteRole"))+
       (showBranch?'<label class="f">'+t("inviteBranch")+'</label>'+
       branchChecklistHtml("memberEditBranch",branchIds):'')+
+      (!isProgramManager()?clockPolicyHtml(m,"memberEdit"):"")+
       inviteeOrgsHtml(m)+
       '<button class="bigBtn teal" type="button" data-save-member="'+esc(m.id)+'">'+t("saveMember")+'</button>'+
       '<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button></div>';
@@ -1983,15 +2655,15 @@
     return '<div class="memberFilters">'+
       '<input type="search" id="mf-'+key+'-q" data-member-filter="'+key+':q" autocomplete="off" placeholder="'+esc(t("memberSearch"))+'" aria-label="'+esc(t("memberSearch"))+'" value="'+esc(f.q)+'">'+
       sel("mf-"+key+"-role",t("inviteRole"),[{value:"",label:t("filterRole")}].concat(roles.map(function(r){return {value:r,label:roleLabelFor(selectedOrg(),r)};})),f.role)+
-      (!isProgramManager()&&branchRows.length?sel("mf-"+key+"-branch",t("inviteBranch"),[{value:"",label:t("filterBranch")}].concat(branchRows.map(function(b){return {value:b.id,label:branchLabel(b)};})),f.branch):"")+
+      (canSeeBranches()&&branchRows.length?sel("mf-"+key+"-branch",t("inviteBranch"),[{value:"",label:t("filterBranch")}].concat(branchRows.map(function(b){return {value:b.id,label:branchLabel(b)};})),f.branch):"")+
       (invs.length>1?sel("mf-"+key+"-inviter",t("invitedByLabel"),[{value:"",label:t("filterInviter")}].concat(invs.map(function(v){return {value:v,label:v};})),f.inviter):"")+
       '</div>';
   }
   function memberListPage(key, normRows){
     var f=memberFilters[key];
-    var b=isProgramManager()?null:branchRows.find(function(x){return x.id===f.branch;});
+    var b=!canSeeBranches()?null:branchRows.find(function(x){return x.id===f.branch;});
     var filtered=WGMemberSearch.filter(normRows,
-      {q:f.q,role:f.role,branch:isProgramManager()?"":f.branch,branchName:b?b.name:"",inviter:f.inviter});
+      {q:f.q,role:f.role,branch:!canSeeBranches()?"":f.branch,branchName:b?b.name:"",inviter:f.inviter});
     var pg=WGMemberSearch.page(filtered,f.shown);
     var footer='<p class="small">'+t("memberCount").replace("{shown}",pg.rows.length).replace("{total}",pg.total)+'</p>'+
       (pg.hasMore?'<button class="bigBtn light" type="button" data-member-more="'+key+'">'+t("showMore")+'</button>':"");
@@ -2052,7 +2724,7 @@
       var blocked=memberBlocked(m);
       return '<div class="branchRow"><div><strong>'+esc(m.display_name||m.email||"")+'</strong> <span class="chip">'+t(blocked?"memberBlocked":"memberActive")+'</span>'+
         '<div class="small">'+esc(m.email||"")+(m.email?' · ':'')+esc(roleLabelFor(memberOrg(m),m.role))+
-        (!isProgramManager()&&m0.branch_names?' · '+esc(m0.branch_names):'')+'</div>'+
+        (canSeeBranches()&&m0.branch_names?' · '+esc(m0.branch_names):'')+'</div>'+
         (inviter?'<div class="small">'+t("invitedByLabel")+': '+esc(inviter)+'</div>':'')+
         '</div>'+
         '<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span></div>'+
@@ -2066,7 +2738,6 @@
      personalized per user. In an organization values live in my
      own user_settings.personalSettings; in فضای شخصی they live in
      a per-user local copy. User 2 never changes user 1's. */
-  var personalPhotoCount=null, personalPhotoKey="";
   function ps(key){ return WGPersonalSettings.str(lang(),key); }
   function personalSettingsSaved(){
     var o=activeOrg();
@@ -2087,6 +2758,8 @@
     var selfRow=o&&(financialRows||[]).find(function(m){return m.membership_org_id===o.id&&m.is_self;});
     var pay=(selfRow&&selfRow.pay_settings)||(o&&o.membership&&o.membership.pay_settings);
     if(pay) Object.assign(v,WGPersonalSettings.normalizePay(pay,lang()));
+    if(o&&o.payroll_rules&&[0,1,6].indexOf(Number(o.payroll_rules.weekStart))>=0)
+      v.weekStart=Number(o.payroll_rules.weekStart);
     return v;
   }
   function savePersonalSettings(values){
@@ -2098,43 +2771,36 @@
         if(typeof wgRenderHeader==="function") wgRenderHeader();
       }
     };
-    if(o) return saveMySettings(o,{personalSettings:values}).then(done);
+    if(o){
+      var job=saveMySettings(o,{personalSettings:values});
+      if(o.myRole==="manager"&&!spaces.owner){
+        job=job.then(function(){
+          var rules=Object.assign({},o.payroll_rules||{},{weekStart:values.weekStart});
+          return WGSupa.setOrgWeekStart(o.id,values.weekStart).then(function(){
+            o.payroll_rules=rules;
+          });
+        });
+      }
+      return job.then(done);
+    }
     try{ localStorage.setItem(prefKey("personal-settings"),JSON.stringify(values)); }catch(e){}
     done(); return Promise.resolve(values);
   }
-  function loadPersonalPhotoCount(){
-    var o=activeOrg();
-    if(!o&&!PERSONAL_SPACE_ENABLED){ personalPhotoCount=0; return; }
-    var key=(o?o.id:"personal")+":"+(WGSupa.user()||{}).id;
-    if(personalPhotoKey===key) return;
-    personalPhotoKey=key; personalPhotoCount=null;
-    WGSupa.myPhotoRecords(o?o.id:null).then(function(rows){
-      if(personalPhotoKey!==key) return;
-      personalPhotoCount=(rows||[]).length; render();
-    }).catch(function(){ if(personalPhotoKey===key) personalPhotoCount=0; });
-  }
   function personalSettingsHtml(){
-    loadPersonalPhotoCount();
-    var v=personalSettings();
+    var v=personalSettings(), o=activeOrg();
+    var manager=!!(o&&!spaces.owner&&o.myRole==="manager");
+    var showReport=canSeeReports();
     var langOpts=WGPersonalSettings.LANGS.map(function(code){
       var label=(typeof WGLangNames!=="undefined"&&WGLangNames[lang()]&&WGLangNames[lang()][code])||code.toUpperCase();
       return {value:code,label:label,primary:label.replace(/\s*\([A-Z]{2}\)\s*$/,""),meta:code.toUpperCase()};});
-    var check=function(id,key,on){
-      return '<label class="checkRow"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'><span>'+esc(ps(key))+'</span></label>';};
-    var photoLabel=ps("inAppPhotos").replace("{count}",personalPhotoCount==null?"…":personalPhotoCount).replace("{size}","0 KB");
     return '<section class="card" id="settingsCard"><h2 id="settingsTitle">'+esc(ps("settingsTitle"))+'</h2>'+
-      '<label class="f">'+esc(ps("weekStart"))+'</label>'+
-      choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart),null,ps("weekStart"))+
-      check("photoOnPunchInput","photoOnPunch",v.photoOnPunch)+
-      check("locationOnPunchInput","locationOnPunch",v.locationOnPunch)+
-      check("savePhotoToGalleryInput","savePhotoToGallery",v.savePhotoToGallery)+
-      check("savePhotoInAppInput","savePhotoInApp",v.savePhotoInApp)+
-      '<label class="f">'+esc(ps("photoLang"))+'</label>'+hybridChoiceHtml("photoLangSelect",langOpts,v.photoLang,ps("photoLang"))+
+      (manager?'<label class="f">'+esc(ps("weekStart"))+'</label>'+
+      choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart),null,ps("weekStart")):"")+
+      (showReport?'<label class="f">'+esc(ps("photoLang"))+'</label>'+hybridChoiceHtml("photoLangSelect",langOpts,v.photoLang,ps("photoLang")):"")+
       '<div class="hint" id="punchCaptureHint">'+esc(ps("punchCaptureHint"))+'</div>'+
       '<div class="unsavedWarning" id="settingsUnsaved" role="status"></div>'+
-      '<button type="button" class="btn" id="saveSettingsBtn">'+esc(ps("saveSettings"))+'</button>'+
-      '<div class="hint" id="photoStorageLabel" style="margin-top:14px">'+esc(photoLabel)+'</div>'+
-      '<button type="button" class="btn danger" id="deleteAllPhotosBtn">'+esc(ps("deleteAllPhotos"))+'</button></section>'+
+      ((manager||showReport)?'<button type="button" class="btn" id="saveSettingsBtn">'+esc(ps("saveSettings"))+'</button>':"")+
+      '</section>'+
       '<section class="card" id="resetSettingsCard">'+
       '<p class="small">'+esc(ps("dangerHint"))+'</p>'+
       '<button type="button" class="bigBtn light" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
@@ -2143,11 +2809,11 @@
     var val=function(id){ var el=document.getElementById(id); return el?el.value:""; };
     var chk=function(id){ var el=document.getElementById(id); return !!(el&&el.checked); };
     var cur=personalSettings();
+    var weekEl=document.getElementById("weekStartSelect");
+    var photoLangEl=document.getElementById("photoLangSelect");
     return WGPersonalSettings.normalize({rate:cur.rate,percent:cur.percent,taxRate:cur.taxRate,
-      anchor:cur.anchor,weekStart:Number(val("weekStartSelect")),
-      photoOnPunch:chk("photoOnPunchInput"),locationOnPunch:chk("locationOnPunchInput"),
-      savePhotoToGallery:chk("savePhotoToGalleryInput"),savePhotoInApp:chk("savePhotoInAppInput"),
-      appLang:lang(),photoLang:val("photoLangSelect")},lang());
+      anchor:cur.anchor,weekStart:weekEl?Number(weekEl.value):cur.weekStart,
+      appLang:lang(),photoLang:photoLangEl?photoLangEl.value:cur.photoLang},lang());
   }
   function loadDraftIntoForm(inv){
     var o=selectedOrg(); if(!o||!inv)return;
@@ -2211,6 +2877,9 @@
     if(orgTab==="access"&&o&&canSeeAccessTab())
       return accessHtml(o);
     if(orgTab==="access") orgTab="settings";
+    if(orgTab==="report"&&o&&canClock()) return payReportHtml(o);
+    if(orgTab==="clock") orgTab="report";
+    if(orgTab==="clock"||orgTab==="branches"&&!canSeeBranches()) orgTab="settings";
     if(orgTab==="settings"){
       if(spaces&&spaces.owner) return ownerSettingsHtml();
       if(!o&&!PERSONAL_SPACE_ENABLED)
@@ -2258,14 +2927,14 @@
       '<button class="smallBtn danger" type="button" data-cancel-draft="'+esc(i.id)+'">'+t("cancelDraft")+'</button></span></div>';
     }).join(""):'<p class="small">'+t("noDraftInvites")+'</p>';
     var pending=inviteRows.filter(function(i){return i.status==="pending"&&mineInvite(i)&&(!isProgramManager()||i.role==="manager");});
-    var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=inviteManage;return '<div class="branchRow"><div><strong>'+esc(i.invitee_name||i.email)+'</strong><div class="small">'+esc(i.email)+' · '+esc(roleLabelFor(o,i.role))+(isProgramManager()?'':' · '+esc(branchNamesOf(memberBranchIds(i))))+'</div></div><span><button class="smallBtn" type="button" data-edit-pending="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("editPending")+'</button> '+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
+    var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=inviteManage;return '<div class="branchRow"><div><strong>'+esc(i.invitee_name||i.email)+'</strong><div class="small">'+esc(i.email)+' · '+esc(roleLabelFor(o,i.role))+(!canSeeBranches()?'':' · '+esc(branchNamesOf(memberBranchIds(i))))+'</div></div><span><button class="smallBtn" type="button" data-edit-pending="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("editPending")+'</button> '+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
     var d=ensureInviteDraft(o);
     var inviteForm=inviteManage?'<section class="card" id="inviteFormSection"><h2>'+t("invites")+' · '+esc(o.name)+'</h2>'+((spaces&&spaces.owner)?'<p class="small">'+t("transferNote")+'</p>':'')+(d.draftId?'<p class="small"><strong>'+t("draftInvites")+'</strong> · '+t("draftInviteNote")+'</p>':'')+(d.pendingEditId?'<p class="small"><strong>'+t("pendingInvites")+'</strong> · '+t("pendingEditNote")+'</p>':'')+
       '<label class="f" for="inviteName">'+t("inviteName")+'</label><input id="inviteName" name="invite-name" autocomplete="off" value="'+esc(d.name)+'">'+
       '<label class="f" for="inviteEmail">'+t("inviteEmail")+'</label><input id="inviteEmail" name="invite-email" type="email" inputmode="email" autocomplete="off" value="'+esc(d.email)+'">'+
       ((d.draftId||d.pendingEditId)?'<label class="f">'+t("orgName")+'</label>'+choiceHtml("inviteOrg",dedupeOrgs(spaces.orgs||[]).map(function(x){return {value:x.id,label:x.name,meta:x.currency||""};}),d.orgChoiceId||o.id,null,t("orgName")):'')+
       '<label class="f">'+t("inviteRole")+'</label>'+roleChoice(d.role,orgById(d.orgChoiceId)||o)+
-      (isProgramManager()?'':'<label class="f">'+t("inviteBranch")+'</label>'+branchChoice())+
+      (!canSeeBranches()?'':'<label class="f">'+t("inviteBranch")+'</label>'+branchChoice())+
       '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("inviteLangDefaultNote")+'</p>'+hybridChoiceHtml("inviteSendLang",inviteLangOptions(),d.lang,t("templateLang"))+
       (d.pendingEditId?'':(function(){var st=inviteEmailTickState(d);return '<label class="checkRow"><input type="checkbox" id="inviteEmailTick"'+((st.checked||d.draftId)?" checked":"")+((st.disabled||d.draftId)?" disabled":"")+'><span>'+t("inviteEmailTick")+'</span></label><p class="small" id="inviteEmailTickNote">'+t(st.member?"inviteEmailTickMember":"inviteEmailTickNew")+'</p>';})())+
       '<label class="f">'+t("preview")+'</label><div id="inviteSendPreview" class="previewBox" dir="auto">'+esc(invitePreviewText(o))+'</div>'+
@@ -2344,7 +3013,7 @@
     return v;
   }
   function msgFallbackSection(){
-    var ids={invites:["inviteFormSection","myInviteesCard","orgMembersCard","myInvitesCard"],
+    var ids={clock:["clockCard"],invites:["inviteFormSection","myInviteesCard","orgMembersCard","myInvitesCard"],
       orgs:["organizationsCard"],branches:["branchesCard"],
       access:["accessSettings"],
       settings:["settingsCard","inviteTemplateSettings","resetSettingsCard"],
@@ -2409,6 +3078,13 @@
       document.getElementById("headerUserEmail").textContent=u.email||""; }
   }
   function render() {
+    try { renderInner(); }
+    catch (e) {
+      try { host.innerHTML = '<section class="card" id="renderErrorCard"><div class="msg err" role="status">' + esc(friendly(e)) + '</div><button class="bigBtn teal" type="button" onclick="location.reload()">' + esc(t("signIn")) + '</button></section>'; }
+      catch (e2) { host.textContent = "Something went wrong. Please try again."; }
+    }
+  }
+  function renderInner() {
     loadUserPrefs();
     saveKeep();
     var u = WGSupa.user();
@@ -2557,6 +3233,7 @@
     };
 
     bindOrgRows(); bindOrgSearch();
+    if((b=document.getElementById("clockPunchBtn")))b.onclick=doClockPunch;
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msgSeq++;msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!confirm(t("confirmDeleteBranch")))return;var bid=btn.getAttribute("data-delete-branch");branchRows=branchRows.filter(function(x){return x.id!==bid;});editingBranch=null;render();WGSupa.deleteBranch(bid).then(function(){msgSeq++;msg=t("branchDeleted");msgErr=false;render();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;return loadOrgData().then(render);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-cancel-invite");});if(!inv||(inv.invited_by!==(WGSupa.user()||{}).id&&String(inv.invited_by_email||"").toLowerCase()!==String((WGSupa.user()||{}).email||"").toLowerCase()))return;var iid=btn.getAttribute("data-cancel-invite");inviteRows=inviteRows.filter(function(x){return x.id!==iid;});render();WGSupa.cancelInvitation(iid).then(function(){msgSeq++;msg=t("inviteCancelled");msgErr=false;render();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;return loadOrgData().then(render);});};});
@@ -2592,9 +3269,9 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-retry-invitees]"),function(btn){btn.onclick=function(){btn.disabled=true;loadOrgData().then(render).catch(function(){render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-member]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-member");var m=findMemberRow(id);if(m&&m._synthetic){ensureMemberLink(m).then(function(){editingMemberId=m.id;render();loadInviteeOrgs(m);}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});return;}editingMemberId=editingMemberId===id?null:id;render();if(editingMemberId&&m)loadInviteeOrgs(m);};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined);}).then(function(){editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined);}).then(function(){var photoEl=document.getElementById("memberEditPhotoPolicy"),locEl=document.getElementById("memberEditLocationPolicy");if(m.membership_id&&photoEl&&locEl)return WGSupa.setMemberClockPolicies(m.membership_id,photoEl.checked?"required":"off",locEl.checked?"required":"off");}).then(function(){editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||!canInvite()||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.inviteLinkInfo(inv.id).then(function(rw){var r2=Array.isArray(rw)?rw[0]:rw;return !!(r2&&r2.has_account);}).catch(function(){return knownExistingEmail(inv.email);}).then(function(existing){return WGSupa.sendInvitationEmail(inv.id,inviteSubject(orgById(inv.org_id)||o,inv.language),inviteTextFor(o,inv,existing));}).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+friendly(e)+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"branches";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab="report";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
     if((b=document.getElementById("branchLocate")))b.onclick=function(){if(!navigator.geolocation){msgSeq++;msg=t("locationFailed");msgErr=true;render();return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("branchLat").value=pos.coords.latitude.toFixed(6);document.getElementById("branchLng").value=pos.coords.longitude.toFixed(6);},function(){msgSeq++;msg=t("locationFailed");msgErr=true;render();});};
@@ -2651,6 +3328,13 @@
       var list=document.querySelector('[data-choice-list="'+id+'"]');
       if(list){Array.prototype.forEach.call(list.querySelectorAll(".choiceItem"),function(x){var on=x===item;x.classList.toggle("sel",on);x.classList.toggle("isSelected",on);x.setAttribute("aria-selected",on?"true":"false");var check=x.querySelector("[data-choice-check]")||x.lastElementChild;if(check)check.textContent=on?"✓":"";});}
       closeChoiceSheet(id);
+      if(id==="manualEmployee"){
+        manualEmployeeSel=item.getAttribute("data-choice-value");render();return;
+      }
+      if(id==="payItemEmployee"){
+        payItemEmployeeSel=item.getAttribute("data-choice-value");
+        editingPayItemId=null;render();return;
+      }
       if(id==="accessPersonChoice"){
         accessPersonSel=item.getAttribute("data-choice-value");
         editingFinancialId=null; render(); return;
@@ -2752,6 +3436,21 @@
     };
     if((b=document.getElementById("orgListMore")))b.onclick=function(){orgListShown+=WGMemberSearch.PAGE;render();};
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-user-perms]"),function(btn){btn.onclick=function(){var o=selectedOrg();if(!o||!canManageAccess())return;var id=btn.getAttribute("data-save-user-perms");var m=(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var type=accessTypeOf(accessPersonTypeSel);var viewEl=document.getElementById("accessPersonViewTick");var accessEl=document.getElementById("accessPersonAccessTick");var accessOn=!!(accessEl&&accessEl.checked);var viewOn=accessOn||!!(viewEl&&viewEl.checked);btn.disabled=true;WGSupa.setMemberAccessType(id,type.id,viewOn,accessOn).then(function(){var defaults=rolePermsOf(o,m.role);var over=Object.assign({},m.perms||{});[[type.view,viewOn],[type.access,accessOn]].forEach(function(pair){if(pair[1]===!!defaults[pair[0]])delete over[pair[0]];else over[pair[0]]=pair[1];});m.perms=over;var row=(memberAccessPermRows||[]).find(function(x){return x.membership_id===id;});if(row)row.perms=over;else memberAccessPermRows.push({membership_id:id,perms:over});msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    if((b=document.getElementById("manualClockSave")))b.onclick=function(){if(!canManualClock())return;var date=(document.getElementById("manualDate")||{}).value||"";var tin=((document.getElementById("manualIn")||{}).value||"").trim();var tout=((document.getElementById("manualOut")||{}).value||"").trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){fieldError("manualDate",t("clockDate"));return;}if(!/^\d{1,2}:\d{2}$/.test(tin)){fieldError("manualIn",t("clockIn"));return;}if(!/^\d{1,2}:\d{2}$/.test(tout)){fieldError("manualOut",t("clockOut"));return;}b.disabled=true;WGSupa.saveManualClock(manualEmployeeSel,(document.getElementById("manualBranch")||{}).value||null,date,tin,tout).then(function(){msgSeq++;msg=t("manualSave");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};
+    if((b=document.getElementById("saleSave")))b.onclick=function(){var date=(document.getElementById("saleDate")||{}).value||"";var amount=Number((document.getElementById("saleAmount")||{}).value);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){fieldError("saleDate",t("clockDate"));return;}if(!(amount>=0)){fieldError("saleAmount",t("payAmount"));return;}b.disabled=true;WGSupa.saveOwnSale(editingSaleId,activeOrg().id,(document.getElementById("saleBranch")||{}).value||null,date,((document.getElementById("saleInvoice")||{}).value||"").trim(),amount,!!(document.getElementById("saleCash")||{}).checked).then(function(){editingSaleId=null;msgSeq++;msg=t("saleSave");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};
+    if((b=document.getElementById("saleCancel")))b.onclick=function(){editingSaleId=null;render();};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-sale]"),function(btn){btn.onclick=function(){editingSaleId=btn.getAttribute("data-edit-sale");render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-sale]"),function(btn){btn.onclick=function(){if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteOwnSale(btn.getAttribute("data-delete-sale")).then(function(){editingSaleId=null;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-report-view]"),function(btn){btn.onclick=function(){reportView=btn.getAttribute("data-report-view");reportOffset=0;loadPayReport().then(render);};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-report-period]"),function(btn){btn.onclick=function(){var v=Number(btn.getAttribute("data-report-period"));reportOffset=v===0?0:reportOffset+v;loadPayReport().then(render);};});
+    if((b=document.getElementById("reportApply")))b.onclick=function(){reportFrom=(document.getElementById("reportFrom")||{}).value||"";reportTo=(document.getElementById("reportTo")||{}).value||"";loadPayReport().then(render);};
+    if((b=document.getElementById("payItemSave")))b.onclick=function(){if(!canManagePayItems())return;var title=((document.getElementById("payItemTitle")||{}).value||"").trim();var amount=Number((document.getElementById("payItemAmount")||{}).value);var date=(document.getElementById("payItemDate")||{}).value||"";if(!title){fieldError("payItemTitle",t("payTitle"));return;}if(!(amount>=0)){fieldError("payItemAmount",t("payAmount"));return;}if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){fieldError("payItemDate",t("clockDate"));return;}b.disabled=true;WGSupa.savePayItem(editingPayItemId,payItemEmployeeSel,(document.getElementById("payItemType")||{}).value||"deduction",title,amount,date,!!(document.getElementById("payItemRecurring")||{}).checked).then(function(){editingPayItemId=null;msgSeq++;msg=t("paySaveItem");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};
+    if((b=document.getElementById("payItemCancel")))b.onclick=function(){editingPayItemId=null;render();};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-pay-item]"),function(btn){btn.onclick=function(){editingPayItemId=btn.getAttribute("data-edit-pay-item");var r=(payItemRows||[]).find(function(x){return x.id===editingPayItemId;});if(r)payItemEmployeeSel=r.membership_id;render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-pay-item]"),function(btn){btn.onclick=function(){if(!canManagePayItems()||!confirm(t("confirmDeleteBranch")))return;WGSupa.deletePayItem(btn.getAttribute("data-delete-pay-item")).then(function(){editingPayItemId=null;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-view]"),function(btn){btn.onclick=function(){clockView=btn.getAttribute("data-clock-view");clockPeriodOffset=0;loadClockRows().then(render);};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-period]"),function(btn){btn.onclick=function(){var v=Number(btn.getAttribute("data-clock-period"));clockPeriodOffset=v===0?0:clockPeriodOffset+v;loadClockRows().then(render);};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-clock-policy]"),function(btn){btn.onclick=function(){if(!(canManageAccess()||canEditUsers()))return;var id=btn.getAttribute("data-save-clock-policy");var photoEl=document.getElementById("accessPhotoPolicy"),locEl=document.getElementById("accessLocationPolicy");if(!photoEl||!locEl)return;btn.disabled=true;WGSupa.setMemberClockPolicies(id,photoEl.checked?"required":"off",locEl.checked?"required":"off").then(function(){msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-financial");editingFinancialId=editingFinancialId===id?null:id;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-financial]"),function(btn){btn.onclick=function(){editingFinancialId=null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay;try{pay=readMemberPay("financialEdit");}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}btn.disabled=true;WGSupa.setMemberPaySettings(id,pay).then(function(){m.pay_settings=pay;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
@@ -2774,8 +3473,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-custom-role]"),function(btn){
       btn.onclick=function(){deleteCustomRole(btn.getAttribute("data-delete-custom-role"));};});
     /* ورژن 2.53: تنظیمات قبلی عینا، شخصی برای هر کاربر. */
-    ["photoOnPunchInput",
-     "locationOnPunchInput","savePhotoToGalleryInput","savePhotoInAppInput"].forEach(function(id){
+    [].forEach(function(id){
       var el=document.getElementById(id);
       if(el) el.addEventListener("input",function(){
         var w=document.getElementById("settingsUnsaved");
@@ -2797,14 +3495,6 @@
       savePersonalSettings(resetValues).then(function(){
         msgSeq++;msg=ps("resetSettingsDone"); msgErr=false; render();
       }).catch(function(e){ msgSeq++;msg=settingsSaveError(e); msgErr=true; render(); });
-    };
-    if((b=document.getElementById("deleteAllPhotosBtn")))b.onclick=function(){
-      var n=personalPhotoCount==null?0:personalPhotoCount;
-      if(!confirm(ps("confirmDeleteAllPhotos").replace("{count}",n).replace("{size}","0 KB"))) return;
-      var o=activeOrg();
-      WGSupa.clearMyPhotos(o?o.id:null).then(function(){
-        personalPhotoKey=""; personalPhotoCount=null; render();
-      }).catch(function(e){ msgSeq++;msg=friendly(e); msgErr=true; render(); });
     };
 
 
@@ -2987,10 +3677,13 @@
       var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[]; orgMemberRows=[]; financialRows=[]; financialLoadFailed=false;
       var jobs=[];
       if(o && WGSupa.isUuid(o.id) && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
-        if(canSeeBranches()) jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){branchRows=[];if(!preserveMsg){lastActionAnchor="";lastActionSection="branchesCard";msgSeq++;msg=friendly(e);msgErr=true;}}));
+        if(!isProgramManager()) jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){branchRows=[];if(!preserveMsg&&canSeeBranches()){lastActionAnchor="";lastActionSection="branchesCard";msgSeq++;msg=friendly(e);msgErr=true;}}));
         if(canSeeOrgMembers()) jobs.push(WGSupa.orgMembersBelow(o.id).then(function(r){orgMemberRows=r||[];}).catch(function(){orgMemberRows=[];}));
         if(canManageAccess()) jobs.push(WGSupa.memberAccessPerms(o.id).then(function(r){memberAccessPermRows=r||[];}).catch(function(){memberAccessPermRows=[];}));
+        if(!isProgramManager()&&(canInvite()||canManageAccess()||canEditUsers())) jobs.push(WGSupa.memberClockPolicies(o.id).then(function(r){memberClockPolicyRows=r||[];}).catch(function(){memberClockPolicyRows=[];}));
         if(!isProgramManager()) jobs.push(WGSupa.financialMembers(o.id).then(function(r){financialRows=r||[];financialLoadFailed=false;var self=financialRows.find(function(m){return m.is_self;});if(self&&o.membership)o.membership.pay_settings=self.pay_settings;}).catch(function(){financialRows=[];financialLoadFailed=!(o.membership&&o.membership.pay_settings);}));
+        if(canClock()) jobs.push(loadPayReport());
+        if(canManualClock()||canManagePayItems()) jobs.push(WGSupa.manualClockEmployees(o.id).then(function(r){manualClockRows=r||[];}).catch(function(){manualClockRows=[];}));
         if(canInvite()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
       }
       jobs.push(WGSupa.myAllInvitees().catch(function(){return WGSupa.myAllInvitees();}).then(function(r){memberRows=r||[];inviteeLoadFailed=false;}).catch(function(){return WGSupa.myInviteesFallback().then(function(r){memberRows=r||[];inviteeLoadFailed=true;}).catch(function(){memberRows=[];inviteeLoadFailed=true;});}));
@@ -3229,7 +3922,7 @@
     var role=isProgramManager()?"manager":document.getElementById("inviteRole").value;
     if(role==="manager"&&!(spaces&&spaces.owner)){msgSeq++;msg=t("ownerOnlyOrg");msgErr=true;render();return;}
     var targetOrg=((d.draftId||d.pendingEditId)&&d.orgChoiceId&&orgById(d.orgChoiceId))||o;
-    var branches=isProgramManager()?null:readBranchChecklist("inviteBranch");
+    var branches=!canSeeBranches()?null:readBranchChecklist("inviteBranch");
     if(branches&&!branches.length&&branchScopeRows().length){fieldError("inviteBranchList",t("branchPickOne"));return;}
     if(branches&&!branches.length) branches=null;
     var wasDraft=!!d.draftId;
