@@ -19,6 +19,6 @@ ok(sql.includes("can_manage_access_member"),"server permission");
 ok(sql.includes("set_member_permissions"),"server save");
 ok(sql.includes("manage_access_override"),"list returns override");
 ok(Math.max.apply(null,sql.split("\n").map(x=>x.length))<=38,"short SQL lines");
-ok(read("index.html").includes("Version 2.94"),"version");
-ok(read("sw.js").includes("workhours-group-v133"),"cache");
+ok(read("index.html").includes("Version 2.95"),"version");
+ok(read("sw.js").includes("workhours-group-v134"),"cache");
 console.log("access-tab tests passed:",n);

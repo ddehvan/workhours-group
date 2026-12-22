@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.94: complete currencies + all IANA timezones with search. */
+/* ورژن 2.95: complete currencies + all IANA timezones with search. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const root=path.join(__dirname,"..");
 const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
@@ -17,6 +17,11 @@ ok(auth.includes("zones.unshift(selected)"),"existing timezone kept");
 ok(auth.includes("data-choice-search"),"search in long choice lists");
 ok(auth.includes("data-choice-nomatch"),"no-match message");
 ok((auth.match(/searchChoice:/g)||[]).length>=14,"search label 14 languages");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.94"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v133"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.95"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v134"),"cache");
+ok(!auth.includes("ownerTimezone"),"no duplicate timezone section in Settings");
+ok((auth.match(/timezoneOptions\(/g)||[]).length===3,"timezone only create/edit");
+ok((auth.match(/currencyOptions\(/g)||[]).length===3,"currency only create/edit");
+ok(auth.includes('hybridChoiceHtml("newOrgLanguage"')&&auth.includes('hybridChoiceHtml("editOrgLanguage-"'),"organization language create/edit");
+ok(!auth.includes('hybridChoiceHtml("ownerLanguage"'),"no duplicate organization language in Settings");
 console.log("currency-timezone tests passed:",n);

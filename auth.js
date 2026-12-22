@@ -1305,21 +1305,15 @@
       (pg.hasMore?'<button class="bigBtn light" type="button" id="orgListMore">'+t("showMore")+'</button>':'')+
       '</section>';
   }
-  /* ورژن 2.55: برای مدیر برنامه تنظیمات شخصی حقوق/پورسانت/عکس
-     لازم نیست (Davoud Dec 20: «همه تنظیمات به غیر از برگشت به
-     تنظیمات اولیه متن دعوت منطقه زمانی»). Only reset, invite
-     text, timezone and چه کسانی امکان دعوت دارند stay. */
+  /* ورژن 2.95/DEV 1.11: timezone, currency and organization language
+     live only in organization create/edit (Davoud Dec 21). */
   function ownerSettingsHtml(){
     var o=selectedOrg();
-    var tz=o?'<section class="card" id="ownerTimezoneCard"><h2>'+t("timezone")+' · '+esc(o.name)+'</h2>'+
-      '<label class="f">'+t("timezone")+'</label>'+hybridChoiceHtml("ownerTimezone",timezoneOptions(o.timezone||"America/Toronto"),o.timezone||"America/Toronto",t("timezone"))+
-      '<button class="bigBtn teal" id="ownerTimezoneSave" type="button">'+t("saveOrg")+'</button></section>':"";
     var dev='<section class="card" id="developerCard"><h2>Developer</h2>'+
       '<p class="small">'+(lang()==="fa"?"نسخه دولوپر جدا است و خطاها را به زبان برنامه‌نویسی نشان می‌دهد.":"Separate developer build with programming-language errors.")+'</p>'+
       '<a class="bigBtn light" href="https://ddehvan.github.io/workhours-group-dev/">'+(lang()==="fa"?"باز کردن نسخه دولوپر":"Open developer build")+'</a></section>';
     if(!o) return dev;
-    return tz+
-      '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+dev;
+    return '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+dev;
   }
   function inviteRolesHtml(o){
     if(!o||!canManageAccess()) return "";
@@ -2171,7 +2165,7 @@
     var ids={invites:["inviteFormSection","myInviteesCard","orgMembersCard","myInvitesCard"],
       orgs:["organizationsCard"],branches:["branchesCard"],
       access:["inviteRolesSettings","customRolesSettings","userPermsSettings"],
-      settings:["settingsCard","inviteTemplateSettings","ownerTimezoneCard","dangerCard"],
+      settings:["settingsCard","inviteTemplateSettings","dangerCard"],
       backup:["backupCard"],user:["userCard"]};
     var list=(typeof orgTab!=="undefined"&&ids[orgTab])||[];
     for(var i=0;i<list.length;i++){var el=document.getElementById(list[i]);if(el)return el;}
@@ -2557,7 +2551,6 @@
       var again=document.getElementById("orgListSearch");if(again)again.focus();
     };
     if((b=document.getElementById("orgListMore")))b.onclick=function(){orgListShown+=WGMemberSearch.PAGE;render();};
-    if((b=document.getElementById("ownerTimezoneSave")))b.onclick=saveOwnerTimezone;
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-user-perms]"),function(btn){btn.onclick=function(){var o=selectedOrg();if(!o||!canManageAccess())return;var id=btn.getAttribute("data-save-user-perms");var m=(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var invEl=document.querySelector('[data-user-perm-invite="'+id+'"]');var accEl=document.querySelector('[data-user-perm-access="'+id+'"]');var canInv=permInviteValue(!!(invEl&&invEl.checked),o,m.role);var canAcc=canDesignateAccess()?permAccessValue(!!(accEl&&accEl.checked),o,m.role):undefined;btn.disabled=true;WGSupa.setMemberPermissions(id,canInv,canAcc).then(function(){msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("inviteRolesSave")))b.onclick=saveInviteRoles;
     if((b=document.getElementById("customRoleSave")))b.onclick=saveCustomRole;
@@ -2975,15 +2968,6 @@
         var row=Array.isArray(rows)?rows[0]:rows;
         if(!row) throw new Error(t("orgNameRequired"));
         Object.assign(o,row); if(inviteDraft.orgId===o.id) inviteDraft={}; editingOrgId=""; msgSeq++;msg=t("orgSaved");msgErr=false;render();
-      }).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});
-  }
-  function saveOwnerTimezone(){
-    var o=selectedOrg(); if(!o||!(spaces&&spaces.owner))return;
-    WGSupa.updateOrganization(o.id,{timezone:document.getElementById("ownerTimezone").value})
-      .then(function(rows){
-        var row=Array.isArray(rows)?rows[0]:rows;
-        if(row)Object.assign(o,row);
-        msgSeq++;msg=t("orgSaved");msgErr=false;render();
       }).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});
   }
   function inviteSubject(o,code){
