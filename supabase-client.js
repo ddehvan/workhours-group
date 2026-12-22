@@ -974,6 +974,30 @@ var WGSupa = (function () {
         });
       });
     },
+    clockPhotoUrl: function (path) {
+      if (!path) return Promise.reject(new Error("photo unavailable"));
+      return ensureFreshSession(false).then(function () {
+        return fetch(cfg.url + "/storage/v1/object/sign/clock-photos/" +
+          path.split("/").map(encodeURIComponent).join("/"), {
+          method: "POST",
+          headers: headers(true, { "Content-Type": "application/json" }),
+          body: JSON.stringify({ expiresIn: 3600 })
+        });
+      }).then(function (r) {
+        return r.text().then(function (txt) {
+          var data = null; try { data = txt ? JSON.parse(txt) : null; }
+          catch (e) { data = txt; }
+          if (!r.ok) {
+            var err = new Error(errorText(data, r.status));
+            err.status = r.status; err.data = data; throw err;
+          }
+          var signed = data && (data.signedURL || data.signedUrl);
+          if (!signed) throw new Error("photo unavailable");
+          return signed.indexOf("http") === 0 ? signed :
+            cfg.url + "/storage/v1" + (signed.charAt(0) === "/" ? "" : "/") + signed;
+        });
+      });
+    },
     insertRecord: function (rec) {
       rec.user_id = api.user() && api.user().id;
       return req("POST", "/rest/v1/records", rec, true,
