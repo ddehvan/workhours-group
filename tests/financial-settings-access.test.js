@@ -6,7 +6,7 @@ const auth=read("auth.js"),client=read("supabase-client.js");
 const sql=read("supabase/financial-settings-access.sql");
 ok(auth.includes('edit_financial_settings:true'),"manager financial default");
 ok(auth.includes('data-user-perm-financial'),"grant checkbox");
-ok(auth.includes('financialSettingsHtml'),"financial section");
+ok(auth.includes('accessPersonHtml'),"financial section");
 ok(auth.includes('canSeeAccessTab'),"financial-only access tab");
 ok(auth.includes('canEditOwnFinancial'),"own settings editable");
 ok(auth.includes('canEditFinancialMember(m)&&!m._payUnknown'),"member pay gated");
@@ -21,6 +21,6 @@ ok(!sql.includes("--"),"comment-free SQL");
 for(const f of ["access-tab-permission.sql","member-pay-settings.sql","schema.sql","setup.sql"]){
   ok(read("supabase/"+f).includes("public.\nfinancial_members")||read("supabase/"+f).includes("public.financial_members"),f+" canonical");
 }
-ok(read("index.html").includes("Version 3.00"),"version");
-ok(read("sw.js").includes("workhours-group-v139"),"cache");
+ok(read("index.html").includes("Version 3.01"),"version");
+ok(read("sw.js").includes("workhours-group-v140"),"cache");
 console.log("financial-settings-access:",n,"passed");

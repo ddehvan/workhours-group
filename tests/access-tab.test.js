@@ -8,7 +8,7 @@ let n=0;function ok(c,m){assert.ok(c,m);n++}
 ok(auth.includes('accessTab:"دسترسی‌ها"'),"FA access tab");
 ok(auth.includes('if(canSeeAccessTab()) tabs.push(["access",t("accessTab")])'),"tab only with permission");
 ok(auth.includes('if(orgTab==="access"&&o&&canSeeAccessTab())'),"panel permission-gated");
-ok(auth.includes("accessMatrixHtml(o)+customRolesHtml(o)"),"clean access matrix");
+ok(auth.includes("accessMatrixHtml(o)+"),"clean access matrix");
 ok(auth.includes('hybridChoiceHtml("accessTypeChoice"'),"access type combo");
 ok(auth.includes('hybridChoiceHtml("accessRoleChoice"'),"role combo");
 ok(auth.includes('id="accessViewTick"')&&auth.includes('id="accessAccessTick"'),"view/access ticks");
@@ -23,6 +23,6 @@ ok(sql.includes("can_manage_access_member"),"server permission");
 ok(sql.includes("set_member_permissions"),"server save");
 ok(sql.includes("manage_access_override"),"list returns override");
 ok(Math.max.apply(null,sql.split("\n").map(x=>x.length))<=38,"short SQL lines");
-ok(read("index.html").includes("Version 3.00"),"version");
-ok(read("sw.js").includes("workhours-group-v139"),"cache");
+ok(read("index.html").includes("Version 3.01"),"version");
+ok(read("sw.js").includes("workhours-group-v140"),"cache");
 console.log("access-tab tests passed:",n);

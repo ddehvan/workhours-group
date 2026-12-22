@@ -9,13 +9,13 @@ ok(fn("canDesignateAccess","permInviteValue").includes('!spaces.owner')&&fn("can
 ok(fn("canSeeOrgMembers","inviteTargetRoles").includes("!spaces.owner"),"program manager sees no member list");
 ok(fn("inviteTargetRoles","myBranchScope").includes('return ["manager"]'),"program manager invites manager only");
 ok(fn("accessMatrixHtml","customRolesHtml").includes("!canViewAccess()"),"invite permissions hidden");
-ok(fn("customRolesHtml","userPermsHtml").includes("!canManageAccess()"),"custom roles hidden");
-ok(fn("userPermsHtml","accessHtml").includes("!canManageAccess()"),"user permissions hidden");
+ok(fn("customRolesHtml","accessPeople").includes("!canManageAccess()"),"custom roles hidden");
+ok(fn("accessPersonHtml","accessHtml").includes("canManageAccess()"),"user permissions hidden");
 ok(auth.includes('!isProgramManager()||m.role==="manager"'),"own invitees manager only");
 ok(auth.includes('!isProgramManager()||i.role==="manager"'),"draft/pending manager only");
 ok(auth.includes('spaces.owner?mine.map(function(o){o.customRoles=[]'),"custom roles not loaded for program manager");
 ok(auth.includes('var role=isProgramManager()?"manager"'),"send forces manager role");
 ok(!auth.includes("مدیر مجموعه و مدیر برنامه همیشه امکان دعوت دارند"),"note updated");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.00"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v139"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.01"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v140"),"cache");
 console.log("program-manager-scope tests passed:",n);

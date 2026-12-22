@@ -444,8 +444,8 @@
     uk:{searchChoice:"Пошук...",noChoiceMatch:"Збігів не знайдено."}
   };
   var COMMON_ROLE_STR={
-    en:{salesperson:"Salesperson",warehouse_worker:"Warehouse worker",driver:"Driver",installer:"Installer",commonRolesTitle:"Common roles",commonRolesNote:"These roles exist in every organization. The program manager is separate and is not an organization role.",customRolesTitle:"Custom roles for this organization",customRolesNote:"Only this organization sees these roles. Its manager can create, edit and delete them.",customRoleName:"Custom role name",customRoleLevel:"Hierarchy level (1 is highest below the organization manager)",customRolePerms:"Permissions",permViewMembers:"View members",permViewReports:"View reports",permEditRecords:"Edit records",permDeleteRecords:"Delete records",permManageBranches:"Manage departments",permExportPayroll:"Export payroll",addCustomRole:"Add custom role",saveCustomRole:"Save custom role",customRoleSaved:"Custom role saved.",customRoleDeleted:"Custom role deleted.",confirmDeleteCustomRole:"Delete custom role {name}?",customRoleNameRequired:"Enter the custom role name.",customRoleSetup:"Custom roles need the one-time database update in supabase/custom-roles.sql. Run that file once in Supabase SQL Editor, then try again.",customRoleInUse:"This custom role is still used by a member or invitation. Change their role first, then delete it.",noCustomRoles:"No custom role yet.",roleLevel:"Level {level}",accessType:"Access type",accessRole:"Role",accessView:"View",accessAccess:"Access",accessSave:"Save access",accessSaved:"Access saved.",accessNote:"Choose an access type and a role. Access automatically includes view. These are role defaults for new users; personal exceptions stay.",accessManagerFixed:"The organization manager always has view and access.",accessCommonRole:"Common role",accessCustomRole:"Custom role",accessInvite:"Invitations",accessMembers:"Members",accessReports:"Reports and payroll export",accessRecords:"Records",accessDeleteRecords:"Delete records",accessBranches:"Departments",accessFinancial:"Financial settings",accessManage:"Access management",accessOnlyManagerGrant:"Only the organization manager can grant this access."},
-    fa:{salesperson:"فروشنده",warehouse_worker:"انباردار",driver:"راننده",installer:"نصاب",commonRolesTitle:"نقش‌های عمومی",commonRolesNote:"این نقش‌ها در همه‌ی مجموعه‌ها هستند. مدیر برنامه جدا است و نقش مجموعه نیست.",customRolesTitle:"نقش‌های اختصاصی این مجموعه",customRolesNote:"فقط همین مجموعه این نقش‌ها را می‌بیند. مدیر همین مجموعه می‌تواند آن‌ها را بسازد، ویرایش و حذف کند.",customRoleName:"نام نقش اختصاصی",customRoleLevel:"سطح سلسله‌مراتب (۱ بالاترین سطح زیر مدیر مجموعه است)",customRolePerms:"دسترسی‌ها",permViewMembers:"دیدن اعضا",permViewReports:"دیدن گزارش‌ها",permEditRecords:"ویرایش رکوردها",permDeleteRecords:"حذف رکوردها",permManageBranches:"مدیریت بخش‌ها",permExportPayroll:"خروجی حقوق",addCustomRole:"افزودن نقش اختصاصی",saveCustomRole:"ذخیره نقش اختصاصی",customRoleSaved:"نقش اختصاصی ذخیره شد.",customRoleDeleted:"نقش اختصاصی حذف شد.",confirmDeleteCustomRole:"نقش اختصاصی {name} حذف شود؟",customRoleNameRequired:"نام نقش اختصاصی را وارد کنید.",customRoleSetup:"نقش‌های اختصاصی به به‌روزرسانی یک‌باره دیتابیس در supabase/custom-roles.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.",customRoleInUse:"این نقش اختصاصی هنوز برای یک عضو یا دعوتنامه استفاده می‌شود. اول نقش او را عوض کنید، بعد حذف کنید.",noCustomRoles:"هنوز نقش اختصاصی نیست.",roleLevel:"سطح {level}",accessType:"نوع دسترسی",accessRole:"نقش",accessView:"مشاهده",accessAccess:"دسترسی",accessSave:"ذخیره دسترسی",accessSaved:"دسترسی ذخیره شد.",accessNote:"نوع دسترسی و نقش را انتخاب کنید. دسترسی، مشاهده را خودکار شامل می‌شود. این‌ها پیش‌فرض نقش برای کاربران جدید است و استثنای شخصی می‌ماند.",accessManagerFixed:"مدیر مجموعه همیشه مشاهده و دسترسی دارد.",accessCommonRole:"نقش عمومی",accessCustomRole:"نقش اختصاصی",accessInvite:"دعوت‌ها",accessMembers:"اعضا",accessReports:"گزارش‌ها و خروجی حقوق",accessRecords:"رکوردها",accessDeleteRecords:"حذف رکوردها",accessBranches:"بخش‌ها",accessFinancial:"تنظیمات مالی",accessManage:"مدیریت دسترسی‌ها",accessOnlyManagerGrant:"فقط مدیر مجموعه می‌تواند این دسترسی را بدهد."},
+    en:{salesperson:"Salesperson",warehouse_worker:"Warehouse worker",driver:"Driver",installer:"Installer",commonRolesTitle:"Common roles",commonRolesNote:"These roles exist in every organization. The program manager is separate and is not an organization role.",customRolesTitle:"Custom roles for this organization",customRolesNote:"Only this organization sees these roles. Its manager can create, edit and delete them.",customRoleName:"Custom role name",customRoleLevel:"Hierarchy level (1 is highest below the organization manager)",customRolePerms:"Permissions",permViewMembers:"View members",permViewReports:"View reports",permEditRecords:"Edit records",permDeleteRecords:"Delete records",permManageBranches:"Manage departments",permExportPayroll:"Export payroll",addCustomRole:"Add custom role",saveCustomRole:"Save custom role",customRoleSaved:"Custom role saved.",customRoleDeleted:"Custom role deleted.",confirmDeleteCustomRole:"Delete custom role {name}?",customRoleNameRequired:"Enter the custom role name.",customRoleSetup:"Custom roles need the one-time database update in supabase/custom-roles.sql. Run that file once in Supabase SQL Editor, then try again.",customRoleInUse:"This custom role is still used by a member or invitation. Change their role first, then delete it.",noCustomRoles:"No custom role yet.",roleLevel:"Level {level}",accessType:"Access type",accessRole:"Role",accessPerson:"Person",accessView:"View",accessAccess:"Access",accessSave:"Save access",accessSaved:"Access saved.",accessNote:"Choose an access type and a role. Access automatically includes view. These are role defaults for new users; personal exceptions stay.",accessManagerFixed:"The organization manager always has view and access.",accessCommonRole:"Common role",accessCustomRole:"Custom role",accessInvite:"Invitations",accessMembers:"Members",accessReports:"Reports and payroll export",accessRecords:"Records",accessDeleteRecords:"Delete records",accessBranches:"Departments",accessFinancial:"Financial settings",accessManage:"Access management",accessOnlyManagerGrant:"Only the organization manager can grant this access."},
+    fa:{salesperson:"فروشنده",warehouse_worker:"انباردار",driver:"راننده",installer:"نصاب",commonRolesTitle:"نقش‌های عمومی",commonRolesNote:"این نقش‌ها در همه‌ی مجموعه‌ها هستند. مدیر برنامه جدا است و نقش مجموعه نیست.",customRolesTitle:"نقش‌های اختصاصی این مجموعه",customRolesNote:"فقط همین مجموعه این نقش‌ها را می‌بیند. مدیر همین مجموعه می‌تواند آن‌ها را بسازد، ویرایش و حذف کند.",customRoleName:"نام نقش اختصاصی",customRoleLevel:"سطح سلسله‌مراتب (۱ بالاترین سطح زیر مدیر مجموعه است)",customRolePerms:"دسترسی‌ها",permViewMembers:"دیدن اعضا",permViewReports:"دیدن گزارش‌ها",permEditRecords:"ویرایش رکوردها",permDeleteRecords:"حذف رکوردها",permManageBranches:"مدیریت بخش‌ها",permExportPayroll:"خروجی حقوق",addCustomRole:"افزودن نقش اختصاصی",saveCustomRole:"ذخیره نقش اختصاصی",customRoleSaved:"نقش اختصاصی ذخیره شد.",customRoleDeleted:"نقش اختصاصی حذف شد.",confirmDeleteCustomRole:"نقش اختصاصی {name} حذف شود؟",customRoleNameRequired:"نام نقش اختصاصی را وارد کنید.",customRoleSetup:"نقش‌های اختصاصی به به‌روزرسانی یک‌باره دیتابیس در supabase/custom-roles.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.",customRoleInUse:"این نقش اختصاصی هنوز برای یک عضو یا دعوتنامه استفاده می‌شود. اول نقش او را عوض کنید، بعد حذف کنید.",noCustomRoles:"هنوز نقش اختصاصی نیست.",roleLevel:"سطح {level}",accessType:"نوع دسترسی",accessRole:"نقش",accessPerson:"شخص",accessView:"مشاهده",accessAccess:"دسترسی",accessSave:"ذخیره دسترسی",accessSaved:"دسترسی ذخیره شد.",accessNote:"نوع دسترسی و نقش را انتخاب کنید. دسترسی، مشاهده را خودکار شامل می‌شود. این‌ها پیش‌فرض نقش برای کاربران جدید است و استثنای شخصی می‌ماند.",accessManagerFixed:"مدیر مجموعه همیشه مشاهده و دسترسی دارد.",accessCommonRole:"نقش عمومی",accessCustomRole:"نقش اختصاصی",accessInvite:"دعوت‌ها",accessMembers:"اعضا",accessReports:"گزارش‌ها و خروجی حقوق",accessRecords:"رکوردها",accessDeleteRecords:"حذف رکوردها",accessBranches:"بخش‌ها",accessFinancial:"تنظیمات مالی",accessManage:"مدیریت دسترسی‌ها",accessOnlyManagerGrant:"فقط مدیر مجموعه می‌تواند این دسترسی را بدهد."},
     tr:{salesperson:"Satış elemanı",warehouse_worker:"Depo görevlisi",driver:"Şoför",installer:"Montajcı",commonRolesTitle:"Genel roller",commonRolesNote:"Bu roller her kuruluşta vardır. Program yöneticisi ayrıdır ve kuruluş rolü değildir.",customRolesTitle:"Bu kuruluşa özel roller",customRolesNote:"Bu rolleri yalnızca bu kuruluş görür. Yöneticisi oluşturabilir, düzenleyebilir ve silebilir.",customRoleName:"Özel rol adı",customRoleLevel:"Hiyerarşi seviyesi (1, kuruluş yöneticisinin altındaki en yüksek seviyedir)",customRolePerms:"İzinler",permViewMembers:"Üyeleri görme",permViewReports:"Raporları görme",permEditRecords:"Kayıtları düzenleme",permDeleteRecords:"Kayıtları silme",permManageBranches:"Bölümleri yönetme",permExportPayroll:"Ücret çıktısı",addCustomRole:"Özel rol ekle",saveCustomRole:"Özel rolü kaydet",customRoleSaved:"Özel rol kaydedildi.",customRoleDeleted:"Özel rol silindi.",confirmDeleteCustomRole:"{name} özel rolü silinsin mi?",customRoleNameRequired:"Özel rol adını girin.",customRoleSetup:"Özel roller için supabase/custom-roles.sql dosyasındaki tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar deneyin.",customRoleInUse:"Bu özel rol hâlâ bir üye veya davette kullanılıyor. Önce rolünü değiştirin, sonra silin.",noCustomRoles:"Henüz özel rol yok.",roleLevel:"Seviye {level}"}
   };
   function t(k) { return (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
@@ -511,7 +511,7 @@
     }
     lastActionAnchor="";
   },true);
-  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], financialRows = [], financialLoadFailed = false, editingFinancialId = null, editingBranch = null, editingMemberId = null, editingCustomRoleId = null, accessTypeSel = "invite", accessRoleSel = "employee", inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
+  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], financialRows = [], financialLoadFailed = false, editingFinancialId = null, editingBranch = null, editingMemberId = null, editingCustomRoleId = null, accessTypeSel = "invite", accessRoleSel = "employee", accessPersonSel = "", inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
   var inviteEmailState = {};
   /* ورژن 2.35: پشتیبان‌گیری / برگرداندن پشتیبان (restore-backup.js) */
   var backupState = {dest:"",branch:"",branches:{},parsed:null,fileName:"",
@@ -1045,9 +1045,9 @@
      بده عالی شد») — every combo uses it now: beautiful compact
      closed field, bottom sheet, search where useful, clear, count
      and selected check. Closed height reduced at his request. */
-  function hybridChoiceHtml(id, options, selected, title, fieldAttrs){
+  function hybridChoiceHtml(id, options, selected, title, fieldAttrs, forceSearch){
     var cur=options.find(function(o){return o.value===selected;})||options[0];
-    var searchable=options.length>6;
+    var searchable=!!forceSearch||options.length>6;
     var count=t("memberCount").replace("{shown}",options.length).replace("{total}",options.length);
     return             '<div class="choiceWrap hybridChoice"><input type="hidden" id="'+id+'" '+(fieldAttrs||('name="'+esc(id)+'" autocomplete="off"'))+' value="'+esc(cur.value)+'">'+
       '<button class="choiceBtn hybridChoiceBtn orgPickerBtn" type="button" data-choice-btn="'+id+'" data-hybrid-choice="1" aria-haspopup="dialog" aria-expanded="false" aria-label="'+esc(title)+'">'+
@@ -1409,8 +1409,7 @@
         primary:roleLabelFor(o,r),
         meta:t(custom?"accessCustomRole":"accessCommonRole")};
     });
-    return '<section class="card" id="accessMatrixSettings"><h2>'+
-      t("accessTab")+' · '+esc(o.name)+'</h2>'+
+    return '<div id="accessMatrixSettings">'+
       '<p class="small">'+t("accessNote")+'</p>'+
       '<label class="f">1. '+t("accessType")+'</label>'+
       hybridChoiceHtml("accessTypeChoice",typeOpts,type.id,t("accessType"))+
@@ -1427,15 +1426,15 @@
       (grantLocked&&editable?'<p class="small">'+
         t("accessOnlyManagerGrant")+'</p>':"")+
       '<button class="bigBtn teal" id="accessMatrixSave" type="button"'+
-      (editable?"":" disabled")+'>'+t("accessSave")+'</button></section>';
+      (editable?"":" disabled")+'>'+t("accessSave")+'</button></div>';
   }
   function customRolesHtml(o){
     if(!o||!canManageAccess()) return "";
     var selected=customRoleOf(o,accessRoleSel);
     var editing=selected||customRolesOf(o).find(function(r){
       return r.id===editingCustomRoleId;})||null;
-    return '<section class="card" id="customRolesSettings"><h2>'+
-      t("customRolesTitle")+' · '+esc(o.name)+'</h2>'+
+    return '<div id="customRolesSettings"><h3>'+
+      t("customRolesTitle")+'</h3>'+
       '<p class="small">'+t("customRolesNote")+'</p>'+
       '<label class="f" for="customRoleName">'+t("customRoleName")+'</label>'+
       '<input id="customRoleName" name="custom-role-name" autocomplete="off" maxlength="80" value="'+
@@ -1447,19 +1446,65 @@
       t(editing?"saveCustomRole":"addCustomRole")+'</button>'+
       (selected?'<button class="bigBtn light danger" type="button" data-delete-custom-role="'+
         esc(selected.id)+'">'+t("deleteBranch")+'</button>':"")+
-      '</section>';
+      '</div>';
   }
-  function userPermsHtml(o){
-    if(!o||!canManageAccess()) return "";
-    var rows=(orgMemberRows||[]).filter(function(m){
-      return m.membership_org_id===o.id && m.role!=="manager";});
-    var designate=canDesignateAccess();
-    var list=rows.length?rows.map(function(m){
-      var id=m.membership_id||m.id;
-      return '<div class="branchRow"><div><strong>'+
-        esc(m.name||m.email||"")+'</strong>'+
-        '<div class="small">'+esc(m.email||"")+' · '+
-        esc(roleLabelFor(o,m.role))+'</div>'+
+  function accessPeople(o){
+    var byId={}, order=[];
+    function add(m){
+      if(!m||m.membership_org_id!==o.id) return;
+      var id=m.membership_id||m.id; if(!id) return;
+      if(!byId[id]){ byId[id]={}; order.push(id); }
+      var old=byId[id];
+      byId[id]=Object.assign({},old,m);
+      if(old.name&&!m.name)byId[id].name=old.name;
+      if(old.email&&!m.email)byId[id].email=old.email;
+      if(old.role&&!m.role)byId[id].role=old.role;
+      if(old.pay_settings&&!m.pay_settings)
+        byId[id].pay_settings=old.pay_settings;
+      if(old.is_self)byId[id].is_self=true;
+    }
+    if(canManageAccess())
+      (orgMemberRows||[]).forEach(add);
+    (financialRows||[]).forEach(add);
+    if(!order.length&&o.membership&&hasFinancialView(o)){
+      var me=WGSupa.user()||{};
+      add({membership_id:o.membership.id,user_id:me.id,
+        name:inviterName(),email:me.email||"",role:o.myRole,
+        membership_org_id:o.id,
+        pay_settings:o.membership.pay_settings||null,is_self:true,
+        can_edit_financial:canEditOwnFinancial()});
+      (orgMemberRows||[]).forEach(function(m){
+        if(canEditFinancialMember(m))add(m);});
+    }
+    return order.map(function(id){return byId[id];})
+      .sort(function(a,b){
+        if(!!a.is_self!==!!b.is_self)return a.is_self?-1:1;
+        return String(a.name||a.email||"")
+          .localeCompare(String(b.name||b.email||""));});
+  }
+  function accessPersonHtml(o){
+    var people=accessPeople(o);
+    if(!people.length)
+      return '<p class="small">'+t("noAccessUsers")+'</p>';
+    var ids=people.map(function(m){return m.membership_id||m.id;});
+    if(ids.indexOf(accessPersonSel)<0)accessPersonSel=ids[0];
+    var m=people[ids.indexOf(accessPersonSel)];
+    var id=m.membership_id||m.id;
+    var opts=people.map(function(x){
+      var name=x.name||x.email||"";
+      var meta=(x.email||"")+(x.email?' · ':'')+
+        roleLabelFor(o,x.role)+(x.is_self?' · '+t("financialSelf"):'');
+      return {value:x.membership_id||x.id,
+        label:name+' '+meta,primary:name,meta:meta};
+    });
+    var html='<div id="accessPersonSettings"><h3>'+
+      t("userPermsTitle")+'</h3>'+
+      '<label class="f">3. '+t("accessPerson")+'</label>'+
+      hybridChoiceHtml("accessPersonChoice",opts,id,
+        t("accessPerson"),null,true);
+    if(canManageAccess()&&m.role!=="manager"){
+      var designate=canDesignateAccess();
+      html+='<p class="small">'+t("userPermsNote")+'</p>'+
         '<label class="checkRow"><input type="checkbox" '+
         'data-user-perm-invite="'+esc(id)+'"'+
         (memberPermChecked(m)?" checked":"")+'><span>'+
@@ -1473,42 +1518,40 @@
         'data-user-perm-financial="'+esc(id)+'"'+
         (memberFinancialChecked(m)?" checked":"")+
         (designate?"":" disabled")+'><span>'+
-        t("permEditFinancial")+'</span></label></div>'+
-        '<span><button class="smallBtn" type="button" '+
+        t("permEditFinancial")+'</span></label>'+
+        '<button class="bigBtn teal" type="button" '+
         'data-save-user-perms="'+esc(id)+'">'+
-        t("saveUserPerms")+'</button></span></div>';
-    }).join(""):'<p class="small">'+t("noAccessUsers")+'</p>';
-    return '<section class="card" id="userPermsSettings"><h2>'+
-      t("userPermsTitle")+' · '+esc(o.name)+'</h2>'+
-      '<p class="small">'+t("userPermsNote")+'</p>'+list+'</section>';
-  }
-  function financialSettingsHtml(o){
-    if(!o||!(canManageAccess()||hasFinancialView(o))) return "";
-    var rows=(financialRows||[]).filter(function(m){return m.membership_org_id===o.id;});
-    if(!rows.length&&o.membership){
-      var me=WGSupa.user()||{};
-      rows=[{membership_id:o.membership.id,user_id:me.id,name:inviterName(),email:me.email||"",role:o.myRole,membership_org_id:o.id,pay_settings:o.membership.pay_settings||null,is_self:true,can_edit_financial:canEditOwnFinancial()}];
-      (orgMemberRows||[]).forEach(function(m){ if(canEditFinancialMember(m)) rows.push(m); });
+        t("saveUserPerms")+'</button>';
     }
-    var list=rows.length?rows.map(function(m){
-      var id=m.membership_id||m.id;
-      return '<div class="branchRow"><div><strong>'+esc(m.name||m.email||"")+'</strong>'+
-        (m.is_self?' <span class="chip">'+t("financialSelf")+'</span>':'')+
-        '<div class="small">'+esc(m.email||"")+(m.email?' · ':'')+esc(roleLabelFor(o,m.role))+'</div></div>'+
-        '<span><button class="smallBtn" type="button" data-edit-financial="'+esc(id)+'">'+t("editFinancial")+'</button></span></div>'+
-        (editingFinancialId===id?'<div class="memberEditForm">'+memberPayHtml(m,"financialEdit")+
-          '<button class="bigBtn teal" type="button" data-save-financial="'+esc(id)+'">'+t("saveFinancial")+'</button>'+
-          '<button class="bigBtn light" type="button" data-cancel-financial="1">'+t("cancelEdit")+'</button></div>':'');
-    }).join(""):'<p class="small">'+t("noAccessUsers")+'</p>';
-    return '<section class="card" id="financialSettings"><h2>'+t("financialSettingsTitle")+' · '+esc(o.name)+'</h2>'+
-      '<p class="small">'+t("financialSettingsNote")+'</p>'+list+'</section>';
+    var finIds=(financialRows||[]).map(function(x){
+      return x.membership_id||x.id;});
+    var canFin=finIds.indexOf(id)>=0||canEditFinancialMember(m)||
+      (m.is_self&&canEditOwnFinancial());
+    if(canFin){
+      html+='<h3>'+t("financialSettingsTitle")+'</h3>'+
+        '<p class="small">'+t("financialSettingsNote")+'</p>'+
+        '<button class="bigBtn light" type="button" '+
+        'data-edit-financial="'+esc(id)+'">'+
+        t("editFinancial")+'</button>'+
+        (editingFinancialId===id?
+          '<div class="memberEditForm">'+
+          memberPayHtml(m,"financialEdit")+
+          '<button class="bigBtn teal" type="button" '+
+          'data-save-financial="'+esc(id)+'">'+
+          t("saveFinancial")+'</button>'+
+          '<button class="bigBtn light" type="button" '+
+          'data-cancel-financial="1">'+t("cancelEdit")+
+          '</button></div>':'');
+    }
+    return html+'</div>';
   }
   function accessHtml(o){
     if(!o||!canSeeAccessTab()) return "";
-    if(!canManageAccess())
-      return accessMatrixHtml(o)+financialSettingsHtml(o);
-    return accessMatrixHtml(o)+customRolesHtml(o)+
-      userPermsHtml(o)+financialSettingsHtml(o);
+    return '<section class="card" id="accessSettings"><h2>'+
+      t("accessTab")+' · '+esc(o.name)+'</h2>'+
+      accessMatrixHtml(o)+
+      (canManageAccess()?customRolesHtml(o):"")+
+      accessPersonHtml(o)+'</section>';
   }
   function inviteLangOptions(){
     return WGInvite.LANGUAGES.map(function(code){
@@ -2280,7 +2323,7 @@
   function msgFallbackSection(){
     var ids={invites:["inviteFormSection","myInviteesCard","orgMembersCard","myInvitesCard"],
       orgs:["organizationsCard"],branches:["branchesCard"],
-      access:["accessMatrixSettings","customRolesSettings","userPermsSettings","financialSettings"],
+      access:["accessSettings"],
       settings:["settingsCard","inviteTemplateSettings","dangerCard"],
       backup:["backupCard"],user:["userCard"]};
     var list=(typeof orgTab!=="undefined"&&ids[orgTab])||[];
@@ -2585,6 +2628,10 @@
       var list=document.querySelector('[data-choice-list="'+id+'"]');
       if(list){Array.prototype.forEach.call(list.querySelectorAll(".choiceItem"),function(x){var on=x===item;x.classList.toggle("sel",on);x.classList.toggle("isSelected",on);x.setAttribute("aria-selected",on?"true":"false");var check=x.querySelector("[data-choice-check]")||x.lastElementChild;if(check)check.textContent=on?"✓":"";});}
       closeChoiceSheet(id);
+      if(id==="accessPersonChoice"){
+        accessPersonSel=item.getAttribute("data-choice-value");
+        editingFinancialId=null; render(); return;
+      }
       if(id==="accessTypeChoice"||id==="accessRoleChoice"){
         if(id==="accessTypeChoice")
           accessTypeSel=item.getAttribute("data-choice-value");

@@ -1,4 +1,4 @@
-/* ورژن 3.00: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده؛ پیش‌فرض از
+/* ورژن 3.01: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده؛ پیش‌فرض از
    تنظیمات و نسبت به نقش، با استثنای شخصی. */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
@@ -6,7 +6,7 @@ const auth=fs.readFileSync("auth.js","utf8"),
  sql=fs.readFileSync("supabase/member-permissions.sql","utf8"),
  edge=fs.readFileSync("supabase/functions/send-invite-email/index.ts","utf8");
 ok(!auth.includes("invitePermInvite")&&!auth.includes("memberEditPermInvite"),"no perm controls in invite/edit forms");
-ok(auth.includes("userPermsHtml(o)")&&auth.includes("data-save-user-perms"),"user perms in access tab");
+ok(auth.includes("accessPersonHtml(o)")&&auth.includes("data-save-user-perms"),"user perms in access tab");
 ok(auth.includes("myCanInviteOverride"),"override read");
 ok(auth.includes("ov!==null?ov:roleCanInvite(o,o.myRole)"),"exception beats default");
 ok(auth.includes('type="checkbox" id="'),"checkbox not combobox");
@@ -26,8 +26,8 @@ ok(sql.includes("can_invite_member(org_id, auth.uid())"),"policy uses exception"
 ok(sql.includes("inv.perms"),"accept copies exception");
 ok(sql.includes("can_invite_override"),"lists return override");
 ok(edge.includes("m.perms?.can_invite"),"edge exception");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.00"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v139"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.01"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v140"),"cache");
 console.log("member-permissions",n,"ok");
 ok(!auth.includes("memberRows.length) return [[\"invites\""),"no invites tab from invitees alone");
 ok(auth.includes("دعوت‌ها still only with invite permission"),"bug note");
