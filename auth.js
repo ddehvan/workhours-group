@@ -1660,7 +1660,8 @@
      closed field, bottom sheet, search where useful, clear, count
      and selected check. Closed height reduced at his request. */
   function hybridChoiceHtml(id, options, selected, title, fieldAttrs, forceSearch){
-    var cur=options.find(function(o){return o.value===selected;})||options[0];
+    options=Array.isArray(options)?options:[];
+    var cur=options.find(function(o){return o.value===selected;})||options[0]||{value:"",label:title||"",primary:title||""};
     var searchable=!!forceSearch||options.length>6;
     var count=t("memberCount").replace("{shown}",options.length).replace("{total}",options.length);
     return             '<div class="choiceWrap hybridChoice"><input type="hidden" id="'+id+'" '+(fieldAttrs||('name="'+esc(id)+'" autocomplete="off"'))+' value="'+esc(cur.value)+'">'+
