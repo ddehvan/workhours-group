@@ -16,8 +16,8 @@ const sql=fs.readFileSync(path.join(root,'supabase/report-manual-recorded-by.sql
 ok(sql.includes('recorded_by uuid'),'recorded_by column');
 ok(sql.includes('new.recorded_by := coalesce('),'actor trigger');
 ok(sql.includes('recorded_by_name text'),'named recorder in list');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.56'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v195'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.69'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v70'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.57'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v196'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.70'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v71'),'DEV cache');
 console.log('report-manual-stay-recorded-by',n,'checks passed');

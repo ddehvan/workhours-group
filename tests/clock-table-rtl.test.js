@@ -4,15 +4,14 @@ let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
 for(const dir of [root,dev]){
  const css=fs.readFileSync(path.join(dir,'styles.css'),'utf8');
  const auth=fs.readFileSync(path.join(dir,'auth.js'),'utf8');
- ok(css.includes('.clockTableWrap{width:100%;overflow:visible}'),'no horizontal overflow');
- ok(css.includes('table-layout:fixed')&&css.includes('min-width:0'),'fixed full-width table');
- ok(!css.includes('.clockTableWrap table{min-width:520px}'),'old 520px minimum removed');
- ok(css.includes('.clockTableWrap .smallBtn{width:100%'),'photo button fits its column');
- ok(css.includes('width:min(52px,100%)'),'photo thumbnail fits its column');
- ok(auth.includes('<colgroup><col style="width:22%"><col style="width:13%"><col style="width:13%"><col style="width:11%"><col style="width:19%"><col style="width:22%"></colgroup>'),'all six columns sized');
+ ok(css.includes('.clockRecords{display:flex;flex-direction:column'),'records stacked, no cramped table');
+ ok(css.includes('.clockRecord{border:1.5px'),'roomy record card');
+ ok(!auth.includes('<colgroup>'),'six-column table removed');
+ ok(auth.includes('class="clockRecord"'),'record card rendered');
+ ok(css.includes('width:min(52px,100%)'),'photo thumbnail fits');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.43'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v182'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.56'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v57'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.57'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v196'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.70'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v71'),'DEV cache');
 console.log('clock-table-rtl',n,'checks passed');

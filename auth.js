@@ -1747,6 +1747,11 @@
     var m=selectedReportPerson(o);
     return m.name||m.email||"";
   }
+  function reportHeading(tag,title,name){
+    return '<'+tag+' class="reportHeading"><span>'+esc(title)+'</span>'+
+      (name?'<bdi class="reportHeadingName">'+esc(name)+'</bdi>':"")+
+      '</'+tag+'>';
+  }
   function rememberReportPerson(o,id){
     if(o&&id)savePref("report-person:"+o.id,id);
   }
@@ -1908,20 +1913,22 @@
         '<div class="saleActions"><button class="smallBtn" type="button" data-edit-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("editBranch"))+'</button>'+
         (person.can_delete?'<button class="smallBtn danger" type="button" data-delete-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("deleteBranch"))+'</button>':"")+'</div>':"";
       var recorder=recordedByName(r);
-      return '<tr><td dir="ltr">'+esc(r.record_date||"")+'</td><td dir="ltr">'+clockTime(r.clock_in)+'</td><td dir="ltr">'+clockTime(r.clock_out)+'</td><td dir="ltr">'+(h==null?"—":h.toFixed(2))+'</td><td>'+esc(branchName[r.branch_id]||"")+'</td><td>'+clockPhotoCellHtml(r)+
-        (recorder?'<div class="small">'+esc(t("manualRecordedBy"))+': '+esc(recorder)+'</div>':"")+actions+'</td></tr>';
+      return '<article class="clockRecord"><div class="clockRecordHead"><strong dir="ltr">'+esc(r.record_date||"")+'</strong><strong dir="ltr">'+(h==null?"—":h.toFixed(2))+' '+esc(t("clockHours"))+'</strong></div>'+
+        '<div class="clockRecordTimes"><span>'+esc(t("clockIn"))+' <b dir="ltr">'+clockTime(r.clock_in)+'</b></span><span>'+esc(t("clockOut"))+' <b dir="ltr">'+clockTime(r.clock_out)+'</b></span></div>'+
+        '<div class="clockRecordMeta">'+(branchName[r.branch_id]?'<span>'+esc(t("branches"))+': '+esc(branchName[r.branch_id])+'</span>':"")+
+        (recorder?'<span>'+esc(t("manualRecordedBy"))+': <bdi>'+esc(recorder)+'</bdi></span>':"")+'</div>'+
+        '<div class="clockRecordFoot"><div class="clockRecordPhoto">'+clockPhotoCellHtml(r)+'</div>'+actions+'</div></article>';
     }).join("");
-    if(!body) body='<tr><td colspan="6">'+esc(t("clockNone"))+'</td></tr>';
+    if(!body) body='<p class="small">'+esc(t("clockNone"))+'</p>';
     var periods=[["range","clockRange"],["week","clockWeekly"],["biweekly","clockBiweekly"],["month","clockMonthly"]];
     var periodNav=clockPeriod==="range"?
       '<div class="clockRangeFields"><div><label class="f" for="clockRangeFrom">'+esc(t("clockFrom"))+'</label><input id="clockRangeFrom" type="date" value="'+esc(range.from)+'"></div>'+
       '<div><label class="f" for="clockRangeTo">'+esc(t("clockTo"))+'</label><input id="clockRangeTo" type="date" value="'+esc(range.to)+'"></div>'+
       '<button type="button" class="smallBtn sel" id="clockRangeApply">'+esc(t("clockRangeApply"))+'</button></div>':
       '<div class="clockPeriods"><button type="button" class="smallBtn" data-clock-nav="-1">'+esc(t("clockPrev"))+'</button><span class="small" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn" data-clock-nav="1">'+esc(t("clockNext"))+'</button></div>';
-    return '<section class="card" id="clockTableCard"><h2>'+esc(person.is_self?t("clockTable"):t("reportClockOf")+" · "+reportPersonName(o))+'</h2>'+
+    return '<section class="card" id="clockTableCard">'+reportHeading("h2",person.is_self?t("clockTable"):t("reportClockOf"),person.is_self?"":reportPersonName(o))+
       '<div class="clockPeriods">'+periods.map(function(p){return '<button type="button" class="smallBtn'+(clockPeriod===p[0]?" sel":"")+'" data-clock-period="'+p[0]+'">'+esc(t(p[1]))+'</button>';}).join("")+'</div>'+periodNav+
-      '<div class="clockTableWrap"><table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:13%"><col style="width:11%"><col style="width:19%"><col style="width:22%"></colgroup><thead><tr><th>'+esc(t("clockDate"))+'</th><th>'+esc(t("clockIn"))+'</th><th>'+esc(t("clockOut"))+'</th><th>'+esc(t("clockHours"))+'</th><th>'+esc(t("branches"))+'</th><th>'+esc(t("clockPhoto"))+'</th></tr></thead><tbody>'+body+'</tbody>'+
-      '<tfoot><tr><th colspan="3">'+esc(t("clockTotal"))+'</th><th dir="ltr">'+total.toFixed(2)+'</th><th></th><th></th></tr></tfoot></table></div></section>';
+      '<div class="clockRecords">'+body+'<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+'</span><strong dir="ltr">'+total.toFixed(2)+'</strong></div></div></section>';
   }
 
   function payNum(v){ var n=Number(v); return isFinite(n)?n:0; }
@@ -2019,8 +2026,7 @@
           '</span></div></div>';
       }).join("");
     }
-    return '<section class="card" id="ownPayReportCard"><h2>'+esc(person.is_self?t("payReport"):t("reportPayOf")+" · "+reportPersonName(o))+
-      '</h2><p class="small" dir="ltr">'+range.from+' — '+range.to+'</p>'+
+    return '<section class="card" id="ownPayReportCard">'+reportHeading("h2",person.is_self?t("payReport"):t("reportPayOf"),person.is_self?"":reportPersonName(o))+'<p class="small" dir="ltr">'+range.from+' — '+range.to+'</p>'+
       '<div class="paySummary">'+
       paySumLine(t("payTotalHours"),hours.toFixed(2))+
       paySumLine(t("payBase")+" ("+payMoney(o,pay.rate)+")",payMoney(o,base))+
@@ -2029,7 +2035,7 @@
       paySumLine(t("payDeductions"),"-"+payMoney(o,deductions))+
       paySumLine(t("payAdditions"),"+"+payMoney(o,additions))+
       paySumLine(t("payNet"),payMoney(o,net),"net")+'</div>'+
-      '<h3>'+esc(person.is_self?t("paySales"):t("reportSalesOf")+" · "+reportPersonName(o))+'</h3>'+saleHtml+
+      reportHeading("h3",person.is_self?t("paySales"):t("reportSalesOf"),person.is_self?"":reportPersonName(o))+saleHtml+
       (dedRows.length?'<h3>'+esc(t("payDeductionList"))+'</h3>'+itemRows(dedRows,"-"):"")+
       (addRows.length?'<h3>'+esc(t("payAdditionList"))+'</h3>'+itemRows(addRows,"+"):"")+
       '</section>';
@@ -2067,8 +2073,8 @@
       '<input type="hidden" id="saleBranch" value="">'+
       (branchRows.length?'<p class="small">'+
         esc(t("branchPickOne"))+'</p>':"");
-    return '<section class="card" id="saleCard"><h2>'+
-      esc(t(editing?"saleEdit":"saleAdd")+(person.is_self?"":" · "+reportPersonName(o)))+'</h2>'+
+    return '<section class="card" id="saleCard">'+
+      reportHeading("h2",t(editing?"saleEdit":"saleAdd"),person.is_self?"":reportPersonName(o))+
       '<label class="f" for="saleDate">'+esc(t("saleDate"))+
       '</label><input id="saleDate" type="date" value="'+
       esc(editing?editing.record_date:clockTodayKey())+'">'+
@@ -2339,8 +2345,8 @@
         (manualClockBusy?" disabled":"")+'>'+
         esc(t("deleteBranch"))+'</button></div></div>';
     }).join("");
-    return '<section class="card" id="manualClockCard"><h2>'+
-      esc(t("manualClock")+(reportMode&&!person.is_self?" · "+reportPersonName(o):""))+'</h2><h3>'+
+    return '<section class="card" id="manualClockCard">'+
+      reportHeading("h2",t("manualClock"),reportMode&&!person.is_self?reportPersonName(o):"")+'<h3>'+
       esc(t(editing?"manualClockEdit":"manualClock"))+'</h3>'+
       (reportMode?
         '<input type="hidden" id="manualClockPerson" value="'+esc(targetId)+'">':
@@ -2367,9 +2373,8 @@
       (editing?'<button class="bigBtn light" '+
         'id="manualClockCancelBtn" type="button">'+
         esc(t("cancelEdit"))+'</button>':"")+
-      '<h3>'+esc(t("manualClockList")+
-        (reportMode&&!person.is_self?
-          " · "+reportPersonName(o):""))+'</h3>'+
+      reportHeading("h3",t("manualClockList"),
+        reportMode&&!person.is_self?reportPersonName(o):"")+
       (list||'<p class="small">'+esc(t("manualClockNone"))+'</p>')+
       '</section>';
   }

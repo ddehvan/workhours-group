@@ -23,8 +23,8 @@ for(const dir of [root,path.join(root,"..","workhours-group-dev")]){
   ok(!link.includes("set_member_pay_settings"),
      dir+" invitee edit does not save financial settings");
 }
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.56"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v195"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.57"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v196"),"cache");
 /* Behaviour: member/invitee Save paths complete without financial save. */
 global.WGSupabaseConfig={url:"https://example.supabase.co",publishableKey:"pub"};
 global.localStorage={getItem:()=>JSON.stringify({access_token:"t",refresh_token:"r",

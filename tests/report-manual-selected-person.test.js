@@ -12,17 +12,17 @@ for(const dir of [root,dev]){
  ok(a.includes('WGSupa.updateReportManualClock(editingManualClockId,'),'selected update RPC');
  ok(a.includes('(!reportMode||r.membership_id===person.membership_id)'),'editing/list selected only');
  ok(a.includes('var targetId=reportMode?person.membership_id:'),'target selected only');
- ok(a.includes('person.is_self?t("clockTable"):t("reportClockOf")+" · "+reportPersonName(o)'),'clock heading selected');
- ok(a.includes('person.is_self?t("payReport"):t("reportPayOf")+" · "+reportPersonName(o)'),'pay heading selected');
- ok(a.includes('person.is_self?t("paySales"):t("reportSalesOf")+" · "+reportPersonName(o)'),'sales heading selected');
+ ok(a.includes('reportHeading("h2",person.is_self?t("clockTable"):t("reportClockOf"),person.is_self?"":reportPersonName(o))'),'clock heading selected');
+ ok(a.includes('reportHeading("h2",person.is_self?t("payReport"):t("reportPayOf"),person.is_self?"":reportPersonName(o))'),'pay heading selected');
+ ok(a.includes('reportHeading("h3",person.is_self?t("paySales"):t("reportSalesOf"),person.is_self?"":reportPersonName(o))'),'sales heading selected');
  ok(c.includes('/rest/v1/rpc/save_report_manual_clock'),'client save endpoint');
  ok(c.includes('/rest/v1/rpc/update_report_manual_clock'),'client update endpoint');
 }
 const sql=fs.readFileSync(path.join(root,'supabase/report-manual-selected-person.sql'),'utf8');
 ok(sql.includes('row_out.user_id <> target.user_id'),'SQL selected user guard');
 ok(sql.includes('old_row.user_id <> target.user_id'),'SQL edit selected user guard');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.56'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v195'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.69'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v70'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.57'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v196'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.70'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v71'),'DEV cache');
 console.log('report-manual-selected-person',n,'checks passed');
