@@ -1,4 +1,4 @@
-/* ورژن 2.91: نقش‌های عمومی + نقش اختصاصی هر مجموعه */
+/* ورژن 2.92: نقش‌های عمومی + نقش اختصاصی هر مجموعه */
 const fs=require("fs");let n=0;
 function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8");
@@ -32,6 +32,6 @@ ok(sql.includes("custom_role_in_use"),"delete in-use guard");
 ok(sql.includes("guard_membership_role"),"membership role guard");
 ok(sql.includes("guard_invitation_role"),"invitation role guard");
 ok(setup.includes("public.organization_roles"),"fresh setup includes custom roles");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.91"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v130"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.92"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v131"),"cache");
 console.log("custom-roles",n,"ok");

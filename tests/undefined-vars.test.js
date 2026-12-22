@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.91: DEV 1.6 Save threw ReferenceError: linkId is not defined
+/* ورژن 2.92: DEV 1.6 Save threw ReferenceError: linkId is not defined
    (supabase-client.js:575:39). Root cause: the invitee-link pay block
    was duplicated into updateDescendantMember, where linkId does not
    exist, and updateMyInviteeLink never saved pay at all. A no-undef
@@ -27,8 +27,8 @@ for(const dir of [root,path.join(root,"dev")]){
   ok(link.includes("p_membership: null, p_link: linkId, p_pay: pay"),
      dir+" invitee-link pay uses link");
 }
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.91"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v130"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.92"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v131"),"cache");
 /* Behaviour: both Save paths complete and send pay exactly once. */
 global.WGSupabaseConfig={url:"https://example.supabase.co",publishableKey:"pub"};
 global.localStorage={getItem:()=>JSON.stringify({access_token:"t",refresh_token:"r",

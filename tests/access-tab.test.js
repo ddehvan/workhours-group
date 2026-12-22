@@ -1,0 +1,24 @@
+"use strict";
+const assert=require("assert"),fs=require("fs"),path=require("path");
+const root=path.join(__dirname,"..");
+const read=f=>fs.readFileSync(path.join(root,f),"utf8");
+const auth=read("auth.js"),client=read("supabase-client.js");
+const sql=read("supabase/access-tab-permission.sql");
+let n=0;function ok(c,m){assert.ok(c,m);n++}
+ok(auth.includes('accessTab:"دسترسی‌ها"'),"FA access tab");
+ok(auth.includes('if(canManageAccess()) tabs.push(["access",t("accessTab")])'),"tab only with permission");
+ok(auth.includes('if(orgTab==="access"&&o&&canManageAccess())'),"panel permission-gated");
+ok(auth.includes("return inviteRolesHtml(o)+customRolesHtml(o)+userPermsHtml(o)"),"all access controls together");
+ok(!auth.includes("invitePermInvite")&&!auth.includes("memberEditPermInvite"),"no access controls in invite/member edit");
+ok(!auth.includes("appLangSelect"),"app language removed from settings");
+ok(auth.includes('hybridChoiceHtml("photoLangSelect"'),"report/photo language kept");
+ok(auth.includes("manage_access"),"manage access permission");
+ok(auth.includes("canDesignateAccess"),"manager designates");
+ok(client.includes("set_member_permissions"),"client saves user perms");
+ok(sql.includes("can_manage_access_member"),"server permission");
+ok(sql.includes("set_member_permissions"),"server save");
+ok(sql.includes("manage_access_override"),"list returns override");
+ok(Math.max.apply(null,sql.split("\n").map(x=>x.length))<=38,"short SQL lines");
+ok(read("index.html").includes("Version 2.92"),"version");
+ok(read("sw.js").includes("workhours-group-v131"),"cache");
+console.log("access-tab tests passed:",n);

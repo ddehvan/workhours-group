@@ -17,7 +17,7 @@
       createOrg: "Create organization", orgName: "Organization name", currency: "Currency",
       timezone: "Timezone", managerEmail: "Manager invite email (optional)", create: "Create",
       created: "Organization created.", role: "Role",
-      branches:"Departments", selectOrg:"Select", selected:"Selected", addBranch:"Add department", editBranch:"Edit", branchName:"Name", branchType:"Type", branch:"Store", storage:"Warehouse", otherType:"Other type", customType:"Custom type name", customTypeRequired:"Enter the custom type name.", deptSetup:"Custom department types need the one-time database update in supabase/block-organization.sql. Run that file once in Supabase SQL Editor, then save again.", address:"Address (optional)", latitude:"Latitude (optional)", longitude:"Longitude (optional)", radius:"Allowed radius (metres)", useLocation:"Use my current location", saveBranch:"Save department", updateBranch:"Update department", cancelEdit:"Cancel edit", deleteBranch:"Delete", noBranches:"No departments yet. Add the first department below.", branchSaved:"Department saved.", branchUpdated:"Department updated.", branchDeleted:"Department deleted.", confirmDeleteBranch:"Delete this department?", branchNameRequired:"Enter a name.", badCoords:"Enter both latitude and longitude, or leave both empty.", badRadius:"Radius must be a positive number.", addressNotSaved:"Department saved, but address needs the one-time database update in supabase/invitations.sql.", locationFailed:"Location could not be read.", invites:"Invitations", inviteEmail:"Invite by email", inviteRole:"Role", inviteBranch:"Department scope", allBranches:"All departments", sendInvite:"Send invitation", inviteSaved:"Invitation saved. Copy or share the invitation message below so the person can open their link.", inviteEmailSent:"Invitation saved and emailed to {email}.", inviteEmailFailed:"Invitation saved, but the email was not sent. Copy or share the message, or finish the email setup.", emailInvite:"Send email", emailSending:"Sending email...", emailSentTo:"Email sent to {email}.", emailSendFailed:"Email was not sent. Copy or share the message instead.", pendingInvites:"Pending invitations", noPending:"No pending invitations.", cancelInvite:"Cancel invitation", inviteCancelled:"Invitation cancelled.", myInvites:"Invitations for me", acceptInvite:"Accept invitation", inviteAccepted:"Invitation accepted.", manager:"Organization manager", platformManager:"Platform manager", deleteOrg:"Delete organization", confirmDeleteOrg:"Delete {name} permanently? All its departments, memberships, invitations and records will be deleted. This cannot be undone.",  orgDeleted:"Organization deleted.", deleteSetup:"Deleting needs the one-time database update in supabase/block-organization.sql.", sales_manager:"Sales manager", accountant:"Accountant", store_manager:"Store manager", supervisor:"Supervisor", assistant_manager:"Assistant manager", employee:"Employee", inviteSetup:"Invitation acceptance needs the one-time database update in supabase/invitations.sql.", transferNote:"The invited person becomes the organization manager. The platform manager remains platform manager; no management transfer is needed.", editOrg:"Edit organization", saveOrg:"Save organization", orgSaved:"Organization saved.", orgNameRequired:"Enter the organization name.", inviteName:"Invitee name", inviteMsg:"Invitation message", templateLang:"Message language", templateText:"Message template (editable)", variables:"Automatic variables (tap to insert):", preview:"Preview", copyMsg:"Copy message", shareMsg:"Share message", saveTemplate:"Save template for this organization", resetTemplate:"Reset to default", templateSaved:"Template saved for this organization.", templateReset:"Template reset to default.", copied:"Message copied.", copyFailed:"Copy failed; select the preview text and copy it manually.", sendNote:"The invitation is emailed automatically. You can also copy or share this message.", settings:"Settings", templateLangNote:"Message language: controls only the invitation email/message for this organization, not the app menus. Language can be changed from the Settings section.", editTemplateSettings:"Edit invitation message in Settings", templateInSettings:"The invitation message template is in the Settings tab.", myInvitees:"People I invited", noMyInvitees:"You have not invited anyone to this organization yet.", memberActive:"Active", memberBlocked:"Blocked", removeMember:"Remove", blockMember:"Block", unblockMember:"Unblock", confirmRemoveMember:"Remove {name} from {org}? Only this organization membership is deleted; their account and other organizations stay.",confirmDeleteUser:"Delete {name} completely? Their whole account, all organization memberships and records are deleted and they can no longer sign in. This cannot be undone.",userDeleted:"{name} and their whole account were deleted.",blockedLoginMsg:"Your account is blocked. You cannot sign in. Please contact the program manager.",inviteeOrgs:"Their organizations",removeFromOrg:"Remove organization",confirmRemoveFromOrg:"Remove {name} from {org} only? Their account and other organizations stay.",memberAccountSetup:"This needs the one-time database update in supabase/delete-block-user.sql. Run that file once in Supabase SQL Editor, then try again.", confirmRemoveManager:" {name} is the organization manager. After removal the organization has no manager until you invite a new one.", confirmBlockMember:"Block {name}? Their whole account is blocked and they cannot sign in. You can unblock them later.", memberRemoved:"{name} was removed from {org}.", memberBlockedMsg:"{name} is blocked in {org}.", memberUnblockedMsg:"{name} is unblocked in {org}.", cannotRemoveSelf:"You cannot remove or block yourself.", editMember:"Edit", saveMember:"Save", memberSaved:"{name} was updated.", memberEditSetup:"Editing needs the one-time database update in supabase/edit-my-invitee.sql. Run that file once in Supabase SQL Editor, then save again.", memberSetup:"This needs the one-time database update in supabase/block-organization.sql. Run that file once in Supabase SQL Editor, then try again.",
+      branches:"Departments", selectOrg:"Select", selected:"Selected", addBranch:"Add department", editBranch:"Edit", branchName:"Name", branchType:"Type", branch:"Store", storage:"Warehouse", otherType:"Other type", customType:"Custom type name", customTypeRequired:"Enter the custom type name.", deptSetup:"Custom department types need the one-time database update in supabase/block-organization.sql. Run that file once in Supabase SQL Editor, then save again.", address:"Address (optional)", latitude:"Latitude (optional)", longitude:"Longitude (optional)", radius:"Allowed radius (metres)", useLocation:"Use my current location", saveBranch:"Save department", updateBranch:"Update department", cancelEdit:"Cancel edit", deleteBranch:"Delete", noBranches:"No departments yet. Add the first department below.", branchSaved:"Department saved.", branchUpdated:"Department updated.", branchDeleted:"Department deleted.", confirmDeleteBranch:"Delete this department?", branchNameRequired:"Enter a name.", badCoords:"Enter both latitude and longitude, or leave both empty.", badRadius:"Radius must be a positive number.", addressNotSaved:"Department saved, but address needs the one-time database update in supabase/invitations.sql.", locationFailed:"Location could not be read.", invites:"Invitations", inviteEmail:"Invite by email", inviteRole:"Role", inviteBranch:"Department scope", allBranches:"All departments", sendInvite:"Send invitation", inviteSaved:"Invitation saved. Copy or share the invitation message below so the person can open their link.", inviteEmailSent:"Invitation saved and emailed to {email}.", inviteEmailFailed:"Invitation saved, but the email was not sent. Copy or share the message, or finish the email setup.", emailInvite:"Send email", emailSending:"Sending email...", emailSentTo:"Email sent to {email}.", emailSendFailed:"Email was not sent. Copy or share the message instead.", pendingInvites:"Pending invitations", noPending:"No pending invitations.", cancelInvite:"Cancel invitation", inviteCancelled:"Invitation cancelled.", myInvites:"Invitations for me", acceptInvite:"Accept invitation", inviteAccepted:"Invitation accepted.", manager:"Organization manager", platformManager:"Platform manager", deleteOrg:"Delete organization", confirmDeleteOrg:"Delete {name} permanently? All its departments, memberships, invitations and records will be deleted. This cannot be undone.",  orgDeleted:"Organization deleted.", deleteSetup:"Deleting needs the one-time database update in supabase/block-organization.sql.", sales_manager:"Sales manager", accountant:"Accountant", store_manager:"Store manager", supervisor:"Supervisor", assistant_manager:"Assistant manager", employee:"Employee", inviteSetup:"Invitation acceptance needs the one-time database update in supabase/invitations.sql.", transferNote:"The invited person becomes the organization manager. The platform manager remains platform manager; no management transfer is needed.", editOrg:"Edit organization", saveOrg:"Save organization", orgSaved:"Organization saved.", orgNameRequired:"Enter the organization name.", inviteName:"Invitee name", inviteMsg:"Invitation message", templateLang:"Message language", templateText:"Message template (editable)", variables:"Automatic variables (tap to insert):", preview:"Preview", copyMsg:"Copy message", shareMsg:"Share message", saveTemplate:"Save template for this organization", resetTemplate:"Reset to default", templateSaved:"Template saved for this organization.", templateReset:"Template reset to default.", copied:"Message copied.", copyFailed:"Copy failed; select the preview text and copy it manually.", sendNote:"The invitation is emailed automatically. You can also copy or share this message.", settings:"Settings", templateLangNote:"Message language: controls only the invitation email/message for this organization, not the app menus. App language can be changed at the top of the page.", editTemplateSettings:"Edit invitation message in Settings", templateInSettings:"The invitation message template is in the Settings tab.", myInvitees:"People I invited", noMyInvitees:"You have not invited anyone to this organization yet.", memberActive:"Active", memberBlocked:"Blocked", removeMember:"Remove", blockMember:"Block", unblockMember:"Unblock", confirmRemoveMember:"Remove {name} from {org}? Only this organization membership is deleted; their account and other organizations stay.",confirmDeleteUser:"Delete {name} completely? Their whole account, all organization memberships and records are deleted and they can no longer sign in. This cannot be undone.",userDeleted:"{name} and their whole account were deleted.",blockedLoginMsg:"Your account is blocked. You cannot sign in. Please contact the program manager.",inviteeOrgs:"Their organizations",removeFromOrg:"Remove organization",confirmRemoveFromOrg:"Remove {name} from {org} only? Their account and other organizations stay.",memberAccountSetup:"This needs the one-time database update in supabase/delete-block-user.sql. Run that file once in Supabase SQL Editor, then try again.", confirmRemoveManager:" {name} is the organization manager. After removal the organization has no manager until you invite a new one.", confirmBlockMember:"Block {name}? Their whole account is blocked and they cannot sign in. You can unblock them later.", memberRemoved:"{name} was removed from {org}.", memberBlockedMsg:"{name} is blocked in {org}.", memberUnblockedMsg:"{name} is unblocked in {org}.", cannotRemoveSelf:"You cannot remove or block yourself.", editMember:"Edit", saveMember:"Save", memberSaved:"{name} was updated.", memberEditSetup:"Editing needs the one-time database update in supabase/edit-my-invitee.sql. Run that file once in Supabase SQL Editor, then save again.", memberSetup:"This needs the one-time database update in supabase/block-organization.sql. Run that file once in Supabase SQL Editor, then try again.",
       blockedOrg:"Blocked", blockOrg:"Block organization", unblockOrg:"Unblock organization", confirmBlockOrg:"Block this organization? Members and its manager will lose access until you unblock it. Data is preserved.", confirmUnblockOrg:"Unblock this organization and restore access?", orgBlockedMsg:"This organization is blocked by the platform owner. Access is closed; data is preserved.", orgNowBlocked:"Organization blocked. Members and its manager cannot access it; data is preserved.", orgUnblocked:"Organization unblocked. Access is restored.", blockSetup:"Blocking needs the one-time database update in supabase/block-organization.sql.", ownerOnlyOrg:"Only the platform owner can create or block organizations.", branchOwnerOnly:"The organization manager can create, edit and delete departments in this organization." },
     fa: { welcome: "به ساعت کاری گروهی خوش آمدید",
       intro: "ورود و خروج، ثبت فروش و محاسبه‌ی حقوق تیم شما. با ایمیل خودتان وارد شوید. اعضای جدید با لینک دعوت مخصوص خودشان می‌آیند.",
@@ -31,7 +31,7 @@
       createOrg: "ساخت مجموعه", orgName: "نام مجموعه", currency: "ارز",
       timezone: "منطقه‌ی زمانی", managerEmail: "ایمیل دعوت مدیر (اختیاری)", create: "بساز",
       created: "مجموعه ساخته شد.", role: "نقش",
-      branches:"بخش‌ها", selectOrg:"انتخاب", selected:"انتخاب‌شده", addBranch:"افزودن بخش", editBranch:"ویرایش", branchName:"نام", branchType:"نوع", branch:"مغازه", storage:"انبار", otherType:"نوع دیگر", customType:"نام نوع دلخواه", customTypeRequired:"نام نوع دلخواه را وارد کنید.", deptSetup:"نوع دلخواه بخش به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.", address:"آدرس (اختیاری)", latitude:"عرض جغرافیایی (اختیاری)", longitude:"طول جغرافیایی (اختیاری)", radius:"شعاع مجاز (متر)", useLocation:"استفاده از موقعیت فعلی من", saveBranch:"ذخیره بخش", updateBranch:"به‌روزرسانی بخش", cancelEdit:"لغو ویرایش", deleteBranch:"حذف", noBranches:"هنوز بخشی نیست. اولین بخش را پایین اضافه کنید.", branchSaved:"بخش ذخیره شد.", branchUpdated:"بخش به‌روزرسانی شد.", branchDeleted:"بخش حذف شد.", confirmDeleteBranch:"این بخش حذف شود؟", branchNameRequired:"نام را وارد کنید.", badCoords:"هر دو مختصات را وارد کنید یا هر دو را خالی بگذارید.", badRadius:"شعاع باید عدد مثبت باشد.", addressNotSaved:"بخش ذخیره شد، ولی آدرس به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", locationFailed:"موقعیت خوانده نشد.", invites:"دعوت‌ها", inviteEmail:"دعوت با ایمیل", inviteRole:"نقش", inviteBranch:"محدوده بخش", allBranches:"همه بخش‌ها", sendInvite:"ارسال دعوت", inviteSaved:"دعوت ذخیره شد. متن دعوت را کپی یا اشتراک‌گذاری کنید تا شخص لینک خودش را باز کند.", inviteEmailSent:"دعوت ذخیره و به {email} ایمیل شد.", inviteEmailFailed:"دعوت ذخیره شد، ولی ایمیل فرستاده نشد. متن را کپی یا اشتراک‌گذاری کنید، یا راه‌اندازی ایمیل را کامل کنید.", emailInvite:"ارسال ایمیل", emailSending:"در حال ارسال ایمیل...", emailSentTo:"ایمیل به {email} فرستاده شد.", emailSendFailed:"ایمیل فرستاده نشد. متن را کپی یا اشتراک‌گذاری کنید.", pendingInvites:"دعوت‌های در انتظار", noPending:"دعوت در انتظاری نیست.", cancelInvite:"لغو دعوت", inviteCancelled:"دعوت لغو شد.", myInvites:"دعوت‌های من", acceptInvite:"پذیرفتن دعوت", inviteAccepted:"دعوت پذیرفته شد.", manager:"مدیر مجموعه", platformManager:"مدیر برنامه", deleteOrg:"حذف مجموعه", confirmDeleteOrg:"مجموعه‌ی {name} برای همیشه حذف شود؟ همه بخش‌ها، عضویت‌ها، دعوت‌ها و رکوردهایش حذف می‌شود و برگشت ندارد.",  orgDeleted:"مجموعه حذف شد.", deleteSetup:"حذف مجموعه به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد.", sales_manager:"مدیر فروش", accountant:"حسابدار", store_manager:"مدیر فروشگاه", supervisor:"سرپرست", assistant_manager:"معاون مدیر", employee:"کارمند", inviteSetup:"پذیرش دعوت به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", transferNote:"شخص دعوت‌شده مدیر مجموعه می‌شود. مدیر برنامه همان مدیر برنامه می‌ماند و انتقال مدیریت لازم نیست.", editOrg:"ویرایش مجموعه", saveOrg:"ذخیره مجموعه", orgSaved:"مجموعه ذخیره شد.", orgNameRequired:"نام مجموعه را وارد کنید.", inviteName:"نام شخص دعوت‌شده", inviteMsg:"متن دعوت", templateLang:"زبان متن", templateText:"قالب متن (قابل ویرایش)", variables:"متغیرهای خودکار (برای درج بزنید):", preview:"پیش‌نمایش", copyMsg:"کپی متن", shareMsg:"اشتراک‌گذاری متن", saveTemplate:"ذخیره قالب برای این مجموعه", resetTemplate:"برگرداندن به حالت پیش‌فرض", templateSaved:"قالب برای این مجموعه ذخیره شد.", templateReset:"قالب به حالت پیش‌فرض برگشت.", copied:"متن کپی شد.", copyFailed:"کپی نشد؛ متن پیش‌نمایش را انتخاب و دستی کپی کنید.", sendNote:"دعوت خودکار ایمیل می‌شود. این متن را هم می‌توانید کپی یا اشتراک‌گذاری کنید.", settings:"تنظیمات", templateLangNote:"زبان متن: فقط زبان ایمیل و متن دعوت این مجموعه را تغییر می‌دهد، نه منوهای برنامه را. زبان از بخش تنظیمات قابل تغییر است.", editTemplateSettings:"ویرایش متن دعوت در تنظیمات", templateInSettings:"قالب متن دعوت در زبانه‌ی تنظیمات است.", myInvitees:"کسانی که من دعوت کرده‌ام", noMyInvitees:"هنوز کسی را به این مجموعه دعوت نکرده‌اید.", memberActive:"فعال", memberBlocked:"بلاک‌شده", removeMember:"حذف", blockMember:"بلاک", unblockMember:"رفع بلاک", confirmRemoveMember:"{name} از {org} حذف شود؟ فقط عضویتش در همین مجموعه حذف می‌شود؛ حسابش و مجموعه‌های دیگرش می‌ماند.",confirmDeleteUser:"{name} به‌طور کامل حذف شود؟ کل حسابش، عضویتش در همه‌ی مجموعه‌ها و رکوردهایش حذف می‌شود و دیگر نمی‌تواند وارد شود. این کار برگشت ندارد.",userDeleted:"{name} و کل حسابش حذف شد.",blockedLoginMsg:"حساب شما بلاک شده است و نمی‌توانید وارد شوید. با مدیر برنامه تماس بگیرید.",inviteeOrgs:"مجموعه‌های او",removeFromOrg:"حذف مجموعه",confirmRemoveFromOrg:"{name} فقط از {org} حذف شود؟ حسابش و مجموعه‌های دیگرش می‌ماند.",memberAccountSetup:"این کار به به‌روزرسانی یک‌باره دیتابیس در supabase/delete-block-user.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.", confirmRemoveManager:" {name} مدیر این مجموعه است. بعد از حذف، مجموعه مدیر ندارد تا وقتی مدیر جدید دعوت کنید.", confirmBlockMember:"{name} بلاک شود؟ کل حسابش بلاک می‌شود و نمی‌تواند وارد شود. بعداً می‌توانید رفع بلاک کنید.", memberRemoved:"{name} از {org} حذف شد.", memberBlockedMsg:"{name} در {org} بلاک شد.", memberUnblockedMsg:"بلاک {name} در {org} برداشته شد.", cannotRemoveSelf:"نمی‌توانید خودتان را حذف یا بلاک کنید.", editMember:"ویرایش", saveMember:"ذخیره", memberSaved:"{name} به‌روز شد.", memberEditSetup:"ویرایش به به‌روزرسانی یک‌باره دیتابیس در supabase/edit-my-invitee.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.", memberSetup:"این کار به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.",
+      branches:"بخش‌ها", selectOrg:"انتخاب", selected:"انتخاب‌شده", addBranch:"افزودن بخش", editBranch:"ویرایش", branchName:"نام", branchType:"نوع", branch:"مغازه", storage:"انبار", otherType:"نوع دیگر", customType:"نام نوع دلخواه", customTypeRequired:"نام نوع دلخواه را وارد کنید.", deptSetup:"نوع دلخواه بخش به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.", address:"آدرس (اختیاری)", latitude:"عرض جغرافیایی (اختیاری)", longitude:"طول جغرافیایی (اختیاری)", radius:"شعاع مجاز (متر)", useLocation:"استفاده از موقعیت فعلی من", saveBranch:"ذخیره بخش", updateBranch:"به‌روزرسانی بخش", cancelEdit:"لغو ویرایش", deleteBranch:"حذف", noBranches:"هنوز بخشی نیست. اولین بخش را پایین اضافه کنید.", branchSaved:"بخش ذخیره شد.", branchUpdated:"بخش به‌روزرسانی شد.", branchDeleted:"بخش حذف شد.", confirmDeleteBranch:"این بخش حذف شود؟", branchNameRequired:"نام را وارد کنید.", badCoords:"هر دو مختصات را وارد کنید یا هر دو را خالی بگذارید.", badRadius:"شعاع باید عدد مثبت باشد.", addressNotSaved:"بخش ذخیره شد، ولی آدرس به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", locationFailed:"موقعیت خوانده نشد.", invites:"دعوت‌ها", inviteEmail:"دعوت با ایمیل", inviteRole:"نقش", inviteBranch:"محدوده بخش", allBranches:"همه بخش‌ها", sendInvite:"ارسال دعوت", inviteSaved:"دعوت ذخیره شد. متن دعوت را کپی یا اشتراک‌گذاری کنید تا شخص لینک خودش را باز کند.", inviteEmailSent:"دعوت ذخیره و به {email} ایمیل شد.", inviteEmailFailed:"دعوت ذخیره شد، ولی ایمیل فرستاده نشد. متن را کپی یا اشتراک‌گذاری کنید، یا راه‌اندازی ایمیل را کامل کنید.", emailInvite:"ارسال ایمیل", emailSending:"در حال ارسال ایمیل...", emailSentTo:"ایمیل به {email} فرستاده شد.", emailSendFailed:"ایمیل فرستاده نشد. متن را کپی یا اشتراک‌گذاری کنید.", pendingInvites:"دعوت‌های در انتظار", noPending:"دعوت در انتظاری نیست.", cancelInvite:"لغو دعوت", inviteCancelled:"دعوت لغو شد.", myInvites:"دعوت‌های من", acceptInvite:"پذیرفتن دعوت", inviteAccepted:"دعوت پذیرفته شد.", manager:"مدیر مجموعه", platformManager:"مدیر برنامه", deleteOrg:"حذف مجموعه", confirmDeleteOrg:"مجموعه‌ی {name} برای همیشه حذف شود؟ همه بخش‌ها، عضویت‌ها، دعوت‌ها و رکوردهایش حذف می‌شود و برگشت ندارد.",  orgDeleted:"مجموعه حذف شد.", deleteSetup:"حذف مجموعه به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد.", sales_manager:"مدیر فروش", accountant:"حسابدار", store_manager:"مدیر فروشگاه", supervisor:"سرپرست", assistant_manager:"معاون مدیر", employee:"کارمند", inviteSetup:"پذیرش دعوت به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", transferNote:"شخص دعوت‌شده مدیر مجموعه می‌شود. مدیر برنامه همان مدیر برنامه می‌ماند و انتقال مدیریت لازم نیست.", editOrg:"ویرایش مجموعه", saveOrg:"ذخیره مجموعه", orgSaved:"مجموعه ذخیره شد.", orgNameRequired:"نام مجموعه را وارد کنید.", inviteName:"نام شخص دعوت‌شده", inviteMsg:"متن دعوت", templateLang:"زبان متن", templateText:"قالب متن (قابل ویرایش)", variables:"متغیرهای خودکار (برای درج بزنید):", preview:"پیش‌نمایش", copyMsg:"کپی متن", shareMsg:"اشتراک‌گذاری متن", saveTemplate:"ذخیره قالب برای این مجموعه", resetTemplate:"برگرداندن به حالت پیش‌فرض", templateSaved:"قالب برای این مجموعه ذخیره شد.", templateReset:"قالب به حالت پیش‌فرض برگشت.", copied:"متن کپی شد.", copyFailed:"کپی نشد؛ متن پیش‌نمایش را انتخاب و دستی کپی کنید.", sendNote:"دعوت خودکار ایمیل می‌شود. این متن را هم می‌توانید کپی یا اشتراک‌گذاری کنید.", settings:"تنظیمات", templateLangNote:"زبان متن: فقط زبان ایمیل و متن دعوت این مجموعه را تغییر می‌دهد، نه منوهای برنامه را. زبان برنامه از بالای صفحه قابل تغییر است.", editTemplateSettings:"ویرایش متن دعوت در تنظیمات", templateInSettings:"قالب متن دعوت در زبانه‌ی تنظیمات است.", myInvitees:"کسانی که من دعوت کرده‌ام", noMyInvitees:"هنوز کسی را به این مجموعه دعوت نکرده‌اید.", memberActive:"فعال", memberBlocked:"بلاک‌شده", removeMember:"حذف", blockMember:"بلاک", unblockMember:"رفع بلاک", confirmRemoveMember:"{name} از {org} حذف شود؟ فقط عضویتش در همین مجموعه حذف می‌شود؛ حسابش و مجموعه‌های دیگرش می‌ماند.",confirmDeleteUser:"{name} به‌طور کامل حذف شود؟ کل حسابش، عضویتش در همه‌ی مجموعه‌ها و رکوردهایش حذف می‌شود و دیگر نمی‌تواند وارد شود. این کار برگشت ندارد.",userDeleted:"{name} و کل حسابش حذف شد.",blockedLoginMsg:"حساب شما بلاک شده است و نمی‌توانید وارد شوید. با مدیر برنامه تماس بگیرید.",inviteeOrgs:"مجموعه‌های او",removeFromOrg:"حذف مجموعه",confirmRemoveFromOrg:"{name} فقط از {org} حذف شود؟ حسابش و مجموعه‌های دیگرش می‌ماند.",memberAccountSetup:"این کار به به‌روزرسانی یک‌باره دیتابیس در supabase/delete-block-user.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.", confirmRemoveManager:" {name} مدیر این مجموعه است. بعد از حذف، مجموعه مدیر ندارد تا وقتی مدیر جدید دعوت کنید.", confirmBlockMember:"{name} بلاک شود؟ کل حسابش بلاک می‌شود و نمی‌تواند وارد شود. بعداً می‌توانید رفع بلاک کنید.", memberRemoved:"{name} از {org} حذف شد.", memberBlockedMsg:"{name} در {org} بلاک شد.", memberUnblockedMsg:"بلاک {name} در {org} برداشته شد.", cannotRemoveSelf:"نمی‌توانید خودتان را حذف یا بلاک کنید.", editMember:"ویرایش", saveMember:"ذخیره", memberSaved:"{name} به‌روز شد.", memberEditSetup:"ویرایش به به‌روزرسانی یک‌باره دیتابیس در supabase/edit-my-invitee.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.", memberSetup:"این کار به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.",
       blockedOrg:"بلاک‌شده", blockOrg:"بلاک کردن مجموعه", unblockOrg:"رفع بلاک مجموعه", confirmBlockOrg:"این مجموعه بلاک شود؟ اعضا و مدیرش تا رفع بلاک دسترسی ندارند. اطلاعات حفظ می‌شود.", confirmUnblockOrg:"بلاک این مجموعه برداشته و دسترسی برگردد؟", orgBlockedMsg:"این مجموعه توسط مدیر اصلی برنامه بلاک شده است. دسترسی بسته است و اطلاعات حفظ شده.", orgNowBlocked:"مجموعه بلاک شد. اعضا و مدیرش دسترسی ندارند و اطلاعات حفظ شده است.", orgUnblocked:"بلاک مجموعه برداشته شد و دسترسی برگشت.", blockSetup:"بلاک مجموعه به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد.", ownerOnlyOrg:"ساخت و بلاک مجموعه فقط برای مدیر اصلی برنامه است.", branchOwnerOnly:"مدیر مجموعه می‌تواند بخش‌های این مجموعه را بسازد، ویرایش و حذف کند." },
     tr: { welcome: "Grup Çalışma Saatlerine hoş geldiniz",
       intro: "Giriş çıkış, satış kaydı ve ekibiniz için ücret hesaplama. E-postanızla giriş yapın. Yeni üyeler kendi davet bağlantılarıyla katılır.",
@@ -45,7 +45,7 @@
       createOrg: "Kuruluş oluştur", orgName: "Kuruluş adı", currency: "Para birimi",
       timezone: "Saat dilimi", managerEmail: "Yönetici davet e-postası (isteğe bağlı)", create: "Oluştur",
       created: "Kuruluş oluşturuldu.", role: "Rol",
-      branches:"Bölümler", selectOrg:"Seç", selected:"Seçili", addBranch:"Bölüm ekle", editBranch:"Düzenle", branchName:"Ad", branchType:"Tür", branch:"Mağaza", storage:"Depo", otherType:"Diğer tür", customType:"Özel tür adı", customTypeRequired:"Özel tür adını girin.", deptSetup:"Özel bölüm türleri için supabase/block-organization.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar kaydedin.", address:"Adres (isteğe bağlı)", latitude:"Enlem (isteğe bağlı)", longitude:"Boylam (isteğe bağlı)", radius:"İzin verilen yarıçap (metre)", useLocation:"Mevcut konumumu kullan", saveBranch:"Bölümü kaydet", updateBranch:"Bölümü güncelle", cancelEdit:"Düzenlemeyi iptal et", deleteBranch:"Sil", noBranches:"Henüz bölüm yok. İlk bölümü aşağıdan ekleyin.", branchSaved:"Bölüm kaydedildi.", branchUpdated:"Bölüm güncellendi.", branchDeleted:"Bölüm silindi.", confirmDeleteBranch:"Bu bölüm silinsin mi?", branchNameRequired:"Bir ad girin.", badCoords:"Enlem ve boylamın ikisini de girin veya ikisini de boş bırakın.", badRadius:"Yarıçap pozitif bir sayı olmalı.", addressNotSaved:"Bölüm kaydedildi ama adres için supabase/invitations.sql tek seferlik veritabanı güncellemesi gerekir.", locationFailed:"Konum okunamadı.", invites:"Davetler", inviteEmail:"E-posta ile davet et", inviteRole:"Rol", inviteBranch:"Bölüm kapsamı", allBranches:"Tüm bölümler", sendInvite:"Davet gönder", inviteSaved:"Davet kaydedildi. Kişinin kendi bağlantısını açması için davet mesajını kopyalayın veya paylaşın.", inviteEmailSent:"Davet kaydedildi ve {email} adresine e-posta gönderildi.", inviteEmailFailed:"Davet kaydedildi ama e-posta gönderilemedi. Mesajı kopyalayın veya paylaşın ya da e-posta kurulumunu tamamlayın.", emailInvite:"E-posta gönder", emailSending:"E-posta gönderiliyor...", emailSentTo:"E-posta {email} adresine gönderildi.", emailSendFailed:"E-posta gönderilemedi. Mesajı kopyalayın veya paylaşın.", pendingInvites:"Bekleyen davetler", noPending:"Bekleyen davet yok.", cancelInvite:"Daveti iptal et", inviteCancelled:"Davet iptal edildi.", myInvites:"Bana gelen davetler", acceptInvite:"Daveti kabul et", inviteAccepted:"Davet kabul edildi.", manager:"Kuruluş yöneticisi", platformManager:"Platform yöneticisi", deleteOrg:"Kuruluşu sil", confirmDeleteOrg:"{name} kalıcı olarak silinsin mi? Tüm bölümler, üyelikler, davetler ve kayıtlar silinir. Geri alınamaz.",  orgDeleted:"Kuruluş silindi.", deleteSetup:"Silme için supabase/block-organization.sql tek seferlik veritabanı güncellemesi gerekir.", sales_manager:"Satış yöneticisi", accountant:"Muhasebeci", store_manager:"Mağaza yöneticisi", supervisor:"Süpervizör", assistant_manager:"Yönetici yardımcısı", employee:"Çalışan", inviteSetup:"Davet kabulü için supabase/invitations.sql tek seferlik veritabanı güncellemesi gerekir.", transferNote:"Davet edilen kişi kuruluş yöneticisi olur. Platform yöneticisi platform yöneticisi olarak kalır; yönetim aktarımı gerekmez.", editOrg:"Kuruluşu düzenle", saveOrg:"Kuruluşu kaydet", orgSaved:"Kuruluş kaydedildi.", orgNameRequired:"Kuruluş adını girin.", inviteName:"Davet edilenin adı", inviteMsg:"Davet mesajı", templateLang:"Mesaj dili", templateText:"Mesaj şablonu (düzenlenebilir)", variables:"Otomatik değişkenler (eklemek için dokunun):", preview:"Önizleme", copyMsg:"Mesajı kopyala", shareMsg:"Mesajı paylaş", saveTemplate:"Şablonu bu kuruluş için kaydet", resetTemplate:"Varsayılana döndür", templateSaved:"Şablon bu kuruluş için kaydedildi.", templateReset:"Şablon varsayılana döndürüldü.", copied:"Mesaj kopyalandı.", copyFailed:"Kopyalanamadı; önizleme metnini seçip elle kopyalayın.", sendNote:"Davet otomatik e-posta ile gönderilir. Bu mesajı kopyalayıp paylaşabilirsiniz de.", settings:"Ayarlar", templateLangNote:"Mesaj dili: yalnızca bu kuruluşun davet e-postasını/mesajını değiştirir, uygulama menülerini değiştirmez. Dil, Ayarlar bölümünden değiştirilebilir.", editTemplateSettings:"Davet mesajını Ayarlar’da düzenle", templateInSettings:"Davet mesajı şablonu Ayarlar sekmesindedir.", myInvitees:"Davet ettiklerim", noMyInvitees:"Bu kuruluşa henüz kimseyi davet etmediniz.", memberActive:"Aktif", memberBlocked:"Engelli", removeMember:"Kaldır", blockMember:"Engelle", unblockMember:"Engeli kaldır", confirmRemoveMember:"{name}, {org} kuruluşundan kaldırılsın mı? Yalnızca bu üyelik silinir; hesabı ve diğer kuruluşları kalır.",confirmDeleteUser:"{name} tamamen silinsin mi? Hesabının tamamı, tüm kuruluş üyelikleri ve kayıtları silinir, artık giriş yapamaz. Bu geri alınamaz.",userDeleted:"{name} ve hesabının tamamı silindi.",blockedLoginMsg:"Hesabınız engellendi. Giriş yapamazsınız. Lütfen program yöneticisiyle iletişime geçin.",inviteeOrgs:"Kuruluşları",removeFromOrg:"Kuruluşu kaldır",confirmRemoveFromOrg:"{name} yalnızca {org} kuruluşundan kaldırılsın mı? Hesabı ve diğer kuruluşları kalır.",memberAccountSetup:"Bu işlem için supabase/delete-block-user.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar deneyin.", confirmRemoveManager:" {name} bu kuruluşun yöneticisi. Kaldırdıktan sonra yeni yönetici davet edene kadar kuruluş yöneticisiz kalır.", confirmBlockMember:"{name} engellensin mi? Hesabının tamamı engellenir ve giriş yapamaz. Sonra engeli kaldırabilirsiniz.", memberRemoved:"{name}, {org} kuruluşundan kaldırıldı.", memberBlockedMsg:"{name}, {org} içinde engellendi.", memberUnblockedMsg:"{name} için {org} engeli kaldırıldı.", cannotRemoveSelf:"Kendinizi kaldıramaz veya engelleyemezsiniz.", editMember:"Düzenle", saveMember:"Kaydet", memberSaved:"{name} güncellendi.", memberEditSetup:"Düzenleme için supabase/edit-my-invitee.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar kaydedin.", memberSetup:"Bu işlem için supabase/block-organization.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar deneyin.",
+      branches:"Bölümler", selectOrg:"Seç", selected:"Seçili", addBranch:"Bölüm ekle", editBranch:"Düzenle", branchName:"Ad", branchType:"Tür", branch:"Mağaza", storage:"Depo", otherType:"Diğer tür", customType:"Özel tür adı", customTypeRequired:"Özel tür adını girin.", deptSetup:"Özel bölüm türleri için supabase/block-organization.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar kaydedin.", address:"Adres (isteğe bağlı)", latitude:"Enlem (isteğe bağlı)", longitude:"Boylam (isteğe bağlı)", radius:"İzin verilen yarıçap (metre)", useLocation:"Mevcut konumumu kullan", saveBranch:"Bölümü kaydet", updateBranch:"Bölümü güncelle", cancelEdit:"Düzenlemeyi iptal et", deleteBranch:"Sil", noBranches:"Henüz bölüm yok. İlk bölümü aşağıdan ekleyin.", branchSaved:"Bölüm kaydedildi.", branchUpdated:"Bölüm güncellendi.", branchDeleted:"Bölüm silindi.", confirmDeleteBranch:"Bu bölüm silinsin mi?", branchNameRequired:"Bir ad girin.", badCoords:"Enlem ve boylamın ikisini de girin veya ikisini de boş bırakın.", badRadius:"Yarıçap pozitif bir sayı olmalı.", addressNotSaved:"Bölüm kaydedildi ama adres için supabase/invitations.sql tek seferlik veritabanı güncellemesi gerekir.", locationFailed:"Konum okunamadı.", invites:"Davetler", inviteEmail:"E-posta ile davet et", inviteRole:"Rol", inviteBranch:"Bölüm kapsamı", allBranches:"Tüm bölümler", sendInvite:"Davet gönder", inviteSaved:"Davet kaydedildi. Kişinin kendi bağlantısını açması için davet mesajını kopyalayın veya paylaşın.", inviteEmailSent:"Davet kaydedildi ve {email} adresine e-posta gönderildi.", inviteEmailFailed:"Davet kaydedildi ama e-posta gönderilemedi. Mesajı kopyalayın veya paylaşın ya da e-posta kurulumunu tamamlayın.", emailInvite:"E-posta gönder", emailSending:"E-posta gönderiliyor...", emailSentTo:"E-posta {email} adresine gönderildi.", emailSendFailed:"E-posta gönderilemedi. Mesajı kopyalayın veya paylaşın.", pendingInvites:"Bekleyen davetler", noPending:"Bekleyen davet yok.", cancelInvite:"Daveti iptal et", inviteCancelled:"Davet iptal edildi.", myInvites:"Bana gelen davetler", acceptInvite:"Daveti kabul et", inviteAccepted:"Davet kabul edildi.", manager:"Kuruluş yöneticisi", platformManager:"Platform yöneticisi", deleteOrg:"Kuruluşu sil", confirmDeleteOrg:"{name} kalıcı olarak silinsin mi? Tüm bölümler, üyelikler, davetler ve kayıtlar silinir. Geri alınamaz.",  orgDeleted:"Kuruluş silindi.", deleteSetup:"Silme için supabase/block-organization.sql tek seferlik veritabanı güncellemesi gerekir.", sales_manager:"Satış yöneticisi", accountant:"Muhasebeci", store_manager:"Mağaza yöneticisi", supervisor:"Süpervizör", assistant_manager:"Yönetici yardımcısı", employee:"Çalışan", inviteSetup:"Davet kabulü için supabase/invitations.sql tek seferlik veritabanı güncellemesi gerekir.", transferNote:"Davet edilen kişi kuruluş yöneticisi olur. Platform yöneticisi platform yöneticisi olarak kalır; yönetim aktarımı gerekmez.", editOrg:"Kuruluşu düzenle", saveOrg:"Kuruluşu kaydet", orgSaved:"Kuruluş kaydedildi.", orgNameRequired:"Kuruluş adını girin.", inviteName:"Davet edilenin adı", inviteMsg:"Davet mesajı", templateLang:"Mesaj dili", templateText:"Mesaj şablonu (düzenlenebilir)", variables:"Otomatik değişkenler (eklemek için dokunun):", preview:"Önizleme", copyMsg:"Mesajı kopyala", shareMsg:"Mesajı paylaş", saveTemplate:"Şablonu bu kuruluş için kaydet", resetTemplate:"Varsayılana döndür", templateSaved:"Şablon bu kuruluş için kaydedildi.", templateReset:"Şablon varsayılana döndürüldü.", copied:"Mesaj kopyalandı.", copyFailed:"Kopyalanamadı; önizleme metnini seçip elle kopyalayın.", sendNote:"Davet otomatik e-posta ile gönderilir. Bu mesajı kopyalayıp paylaşabilirsiniz de.", settings:"Ayarlar", templateLangNote:"Mesaj dili: yalnızca bu kuruluşun davet e-postasını/mesajını değiştirir, uygulama menülerini değiştirmez. Uygulama dili sayfanın üstünden değiştirilebilir.", editTemplateSettings:"Davet mesajını Ayarlar’da düzenle", templateInSettings:"Davet mesajı şablonu Ayarlar sekmesindedir.", myInvitees:"Davet ettiklerim", noMyInvitees:"Bu kuruluşa henüz kimseyi davet etmediniz.", memberActive:"Aktif", memberBlocked:"Engelli", removeMember:"Kaldır", blockMember:"Engelle", unblockMember:"Engeli kaldır", confirmRemoveMember:"{name}, {org} kuruluşundan kaldırılsın mı? Yalnızca bu üyelik silinir; hesabı ve diğer kuruluşları kalır.",confirmDeleteUser:"{name} tamamen silinsin mi? Hesabının tamamı, tüm kuruluş üyelikleri ve kayıtları silinir, artık giriş yapamaz. Bu geri alınamaz.",userDeleted:"{name} ve hesabının tamamı silindi.",blockedLoginMsg:"Hesabınız engellendi. Giriş yapamazsınız. Lütfen program yöneticisiyle iletişime geçin.",inviteeOrgs:"Kuruluşları",removeFromOrg:"Kuruluşu kaldır",confirmRemoveFromOrg:"{name} yalnızca {org} kuruluşundan kaldırılsın mı? Hesabı ve diğer kuruluşları kalır.",memberAccountSetup:"Bu işlem için supabase/delete-block-user.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar deneyin.", confirmRemoveManager:" {name} bu kuruluşun yöneticisi. Kaldırdıktan sonra yeni yönetici davet edene kadar kuruluş yöneticisiz kalır.", confirmBlockMember:"{name} engellensin mi? Hesabının tamamı engellenir ve giriş yapamaz. Sonra engeli kaldırabilirsiniz.", memberRemoved:"{name}, {org} kuruluşundan kaldırıldı.", memberBlockedMsg:"{name}, {org} içinde engellendi.", memberUnblockedMsg:"{name} için {org} engeli kaldırıldı.", cannotRemoveSelf:"Kendinizi kaldıramaz veya engelleyemezsiniz.", editMember:"Düzenle", saveMember:"Kaydet", memberSaved:"{name} güncellendi.", memberEditSetup:"Düzenleme için supabase/edit-my-invitee.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar kaydedin.", memberSetup:"Bu işlem için supabase/block-organization.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar deneyin.",
       blockedOrg:"Engellendi", blockOrg:"Kuruluşu engelle", unblockOrg:"Kuruluş engelini kaldır", confirmBlockOrg:"Bu kuruluş engellensin mi? Üyeler ve yöneticisi engel kaldırılana kadar erişemez. Veriler korunur.", confirmUnblockOrg:"Kuruluş engeli kaldırılıp erişim geri gelsin mi?", orgBlockedMsg:"Bu kuruluş platform sahibi tarafından engellendi. Erişim kapalı; veriler korunuyor.", orgNowBlocked:"Kuruluş engellendi. Üyeler ve yöneticisi erişemez; veriler korunuyor.", orgUnblocked:"Kuruluş engeli kaldırıldı. Erişim geri geldi.", blockSetup:"Engelleme için supabase/block-organization.sql tek seferlik veritabanı güncellemesi gerekir.", ownerOnlyOrg:"Kuruluş oluşturma ve engelleme yalnızca platform sahibine aittir.", branchOwnerOnly:"Kuruluş yöneticisi bu kuruluşun bölümlerini oluşturabilir, düzenleyebilir ve silebilir." }
   };
 
@@ -218,20 +218,20 @@
   /* ورژن 2.45: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده هم هستند؛
      پیش‌فرض از تنظیمات مجموعه و نسبت به نقش، با استثنای شخصی. */
   var PERM_STR = {
-    en:{permTitle:"This person's permissions",permInviteCheck:"Can invite",permNote:"The checkbox default comes from the organization settings for this role. Changing it sets an exception for this person only; returning it to the default clears the exception."},
-    fa:{permTitle:"دسترسی‌های این شخص",permInviteCheck:"امکان دعوت دارد",permNote:"تیک پیش‌فرض از تنظیمات مجموعه و نسبت به نقش برداشته می‌شود؛ تغییر آن برای این شخص استثنا می‌گذارد و برگرداندن به پیش‌فرض استثنا را پاک می‌کند."},
-    tr:{permTitle:"Bu kişinin yetkileri",permInviteCheck:"Davet edebilir",permNote:"Onay kutusunun varsayılanı bu rol için kuruluş ayarlarından gelir. Değiştirmek yalnızca bu kişi için istisna koyar; varsayılana döndürmek istisnayı kaldırır."},
-    fr:{permTitle:"Autorisations de cette personne",permInviteCheck:"Peut inviter",permNote:"La case par défaut vient des réglages de l’organisation pour ce rôle. La changer met une exception pour cette personne seulement ; revenir au défaut efface l’exception."},
-    az:{permTitle:"Bu şəxsin icazələri",permInviteCheck:"Dəvət edə bilər",permNote:"İşarənin standartı bu rol üçün təşkilat ayarlarından gəlir. Dəyişmək yalnız bu şəxs üçün istisna qoyur; standarta qaytarmaq istisnanı silir."},
-    es:{permTitle:"Permisos de esta persona",permInviteCheck:"Puede invitar",permNote:"La casilla por defecto viene de los ajustes de la organización para este rol. Cambiarla pone una excepción solo para esta persona; volver al defecto borra la excepción."},
-    ru:{permTitle:"Права этого человека",permInviteCheck:"Может приглашать",permNote:"Галочка по умолчанию берётся из настроек организации для этой роли. Изменение делает исключение только для этого человека; возврат к значению по умолчанию убирает исключение."},
-    ar:{permTitle:"صلاحيات هذا الشخص",permInviteCheck:"يمكنه الدعوة",permNote:"علامة الاختيار الافتراضية تأتي من إعدادات المنظمة لهذا الدور. تغييرها يضع استثناء لهذا الشخص فقط؛ وإعادتها إلى الافتراضي تمسح الاستثناء."},
-    pa:{permTitle:"ਇਸ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ",permInviteCheck:"ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",permNote:"ਚੈੱਕ ਦਾ ਡਿਫਾਲਟ ਇਸ ਭੂਮਿਕਾ ਲਈ ਸੰਸਥਾ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਤੋਂ ਆਉਂਦਾ ਹੈ। ਬਦਲਣ ਨਾਲ ਸਿਰਫ਼ ਇਸ ਵਿਅਕਤੀ ਲਈ ਛੋਟ ਲੱਗਦੀ ਹੈ; ਡਿਫਾਲਟ ਤੇ ਵਾਪਸ ਕਰਨ ਨਾਲ ਛੋਟ ਮਿਟ ਜਾਂਦੀ ਹੈ।"},
-    hi:{permTitle:"इस व्यक्ति की अनुमतियाँ",permInviteCheck:"आमंत्रित कर सकता है",permNote:"चेक का डिफ़ॉल्ट इस भूमिका के लिए संगठन की सेटिंग से आता है। बदलने से केवल इस व्यक्ति के लिए अपवाद लगता है; डिफ़ॉल्ट पर लौटाने से अपवाद मिट जाता है।"},
-    zh:{permTitle:"此人的权限",permInviteCheck:"可以邀请",permNote:"勾选默认值来自组织对该角色的设置。更改只为此人设置例外；恢复默认会清除例外。"},
-    it:{permTitle:"Autorizzazioni di questa persona",permInviteCheck:"Può invitare",permNote:"La spunta predefinita viene dalle impostazioni dell’organizzazione per questo ruolo. Cambiarla mette un’eccezione solo per questa persona; tornare al predefinito cancella l’eccezione."},
-    tl:{permTitle:"Mga pahintulot ng taong ito",permInviteCheck:"Maaaring mag-imbita",permNote:"Ang default ng check ay galing sa settings ng organisasyon para sa role na ito. Ang pagbabago ay exception para sa taong ito lang; ang pagbabalik sa default ay nagbubura ng exception."},
-    uk:{permTitle:"Дозволи цієї людини",permInviteCheck:"Може запрошувати",permNote:"Позначка за замовчуванням береться з налаштувань організації для цієї ролі. Зміна робить виняток лише для цієї людини; повернення до значення за замовчуванням прибирає виняток."}
+    en:{permTitle:"This person's permissions",permInviteCheck:"Can invite",permNote:"The checkbox default comes from the organization settings for this role. Changing it sets an exception for this person only; returning it to the default clears the exception.",permManageAccess:"Manage access",userPermsTitle:"User permissions",userPermsNote:"Set each person’s permissions here. Only the organization manager or program manager can grant access management.",saveUserPerms:"Save permissions",userPermsSaved:"Permissions saved.",noAccessUsers:"No user yet."},
+    fa:{permTitle:"دسترسی‌های این شخص",permInviteCheck:"امکان دعوت دارد",permNote:"تیک پیش‌فرض از تنظیمات مجموعه و نسبت به نقش برداشته می‌شود؛ تغییر آن برای این شخص استثنا می‌گذارد و برگرداندن به پیش‌فرض استثنا را پاک می‌کند.",permManageAccess:"مدیریت دسترسی‌ها",userPermsTitle:"دسترسی‌های کاربران",userPermsNote:"دسترسی هر شخص را اینجا تنظیم کنید. فقط مدیر مجموعه یا مدیر برنامه می‌تواند مدیریت دسترسی‌ها را بدهد.",saveUserPerms:"ذخیره دسترسی‌ها",userPermsSaved:"دسترسی‌ها ذخیره شد.",noAccessUsers:"هنوز کاربری نیست."},
+    tr:{permTitle:"Bu kişinin yetkileri",permInviteCheck:"Davet edebilir",permNote:"Onay kutusunun varsayılanı bu rol için kuruluş ayarlarından gelir. Değiştirmek yalnızca bu kişi için istisna koyar; varsayılana döndürmek istisnayı kaldırır.",permManageAccess:"İzinleri yönetme",userPermsTitle:"Kullanıcı izinleri",userPermsNote:"Her kişinin izinlerini burada ayarlayın. İzin yönetimini yalnızca kuruluş yöneticisi veya program yöneticisi verebilir.",saveUserPerms:"İzinleri kaydet",userPermsSaved:"İzinler kaydedildi.",noAccessUsers:"Henüz kullanıcı yok."},
+    fr:{permTitle:"Autorisations de cette personne",permInviteCheck:"Peut inviter",permNote:"La case par défaut vient des réglages de l’organisation pour ce rôle. La changer met une exception pour cette personne seulement ; revenir au défaut efface l’exception.",permManageAccess:"Gérer les autorisations",userPermsTitle:"Autorisations des utilisateurs",userPermsNote:"Réglez ici les autorisations de chaque personne. Seul le responsable de l’organisation ou du programme peut accorder la gestion des autorisations.",saveUserPerms:"Enregistrer les autorisations",userPermsSaved:"Autorisations enregistrées.",noAccessUsers:"Aucun utilisateur pour le moment."},
+    az:{permTitle:"Bu şəxsin icazələri",permInviteCheck:"Dəvət edə bilər",permNote:"İşarənin standartı bu rol üçün təşkilat ayarlarından gəlir. Dəyişmək yalnız bu şəxs üçün istisna qoyur; standarta qaytarmaq istisnanı silir.",permManageAccess:"İcazələri idarə etmək",userPermsTitle:"İstifadəçi icazələri",userPermsNote:"Hər şəxsin icazələrini burada təyin edin. İcazə idarəetməsini yalnız təşkilat rəhbəri və ya proqram rəhbəri verə bilər.",saveUserPerms:"İcazələri yadda saxla",userPermsSaved:"İcazələr yadda saxlanıldı.",noAccessUsers:"Hələ istifadəçi yoxdur."},
+    es:{permTitle:"Permisos de esta persona",permInviteCheck:"Puede invitar",permNote:"La casilla por defecto viene de los ajustes de la organización para este rol. Cambiarla pone una excepción solo para esta persona; volver al defecto borra la excepción.",permManageAccess:"Gestionar permisos",userPermsTitle:"Permisos de usuarios",userPermsNote:"Ajuste aquí los permisos de cada persona. Solo el gerente de la organización o del programa puede conceder la gestión de permisos.",saveUserPerms:"Guardar permisos",userPermsSaved:"Permisos guardados.",noAccessUsers:"Aún no hay usuarios."},
+    ru:{permTitle:"Права этого человека",permInviteCheck:"Может приглашать",permNote:"Галочка по умолчанию берётся из настроек организации для этой роли. Изменение делает исключение только для этого человека; возврат к значению по умолчанию убирает исключение.",permManageAccess:"Управление доступами",userPermsTitle:"Права пользователей",userPermsNote:"Настраивайте права каждого человека здесь. Управление доступами может дать только руководитель организации или программы.",saveUserPerms:"Сохранить права",userPermsSaved:"Права сохранены.",noAccessUsers:"Пользователей пока нет."},
+    ar:{permTitle:"صلاحيات هذا الشخص",permInviteCheck:"يمكنه الدعوة",permNote:"علامة الاختيار الافتراضية تأتي من إعدادات المنظمة لهذا الدور. تغييرها يضع استثناء لهذا الشخص فقط؛ وإعادتها إلى الافتراضي تمسح الاستثناء.",permManageAccess:"إدارة الصلاحيات",userPermsTitle:"صلاحيات المستخدمين",userPermsNote:"اضبط صلاحيات كل شخص هنا. لا يمكن منح إدارة الصلاحيات إلا لمدير المنظمة أو مدير البرنامج.",saveUserPerms:"حفظ الصلاحيات",userPermsSaved:"تم حفظ الصلاحيات.",noAccessUsers:"لا يوجد مستخدم بعد."},
+    pa:{permTitle:"ਇਸ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ",permInviteCheck:"ਸੱਦਾ ਦੇ ਸਕਦਾ ਹੈ",permNote:"ਚੈੱਕ ਦਾ ਡਿਫਾਲਟ ਇਸ ਭੂਮਿਕਾ ਲਈ ਸੰਸਥਾ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਤੋਂ ਆਉਂਦਾ ਹੈ। ਬਦਲਣ ਨਾਲ ਸਿਰਫ਼ ਇਸ ਵਿਅਕਤੀ ਲਈ ਛੋਟ ਲੱਗਦੀ ਹੈ; ਡਿਫਾਲਟ ਤੇ ਵਾਪਸ ਕਰਨ ਨਾਲ ਛੋਟ ਮਿਟ ਜਾਂਦੀ ਹੈ।",permManageAccess:"ਇਜਾਜ਼ਤਾਂ ਦਾ ਪ੍ਰਬੰਧ",userPermsTitle:"ਵਰਤੋਂਕਾਰ ਇਜਾਜ਼ਤਾਂ",userPermsNote:"ਹਰ ਵਿਅਕਤੀ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਇੱਥੇ ਤੈਅ ਕਰੋ। ਇਜਾਜ਼ਤ ਪ੍ਰਬੰਧ ਸਿਰਫ਼ ਸੰਸਥਾ ਮੈਨੇਜਰ ਜਾਂ ਪ੍ਰੋਗਰਾਮ ਮੈਨੇਜਰ ਦੇ ਸਕਦਾ ਹੈ।",saveUserPerms:"ਇਜਾਜ਼ਤਾਂ ਸੰਭਾਲੋ",userPermsSaved:"ਇਜਾਜ਼ਤਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ।",noAccessUsers:"ਅਜੇ ਕੋਈ ਵਰਤੋਂਕਾਰ ਨਹੀਂ।"},
+    hi:{permTitle:"इस व्यक्ति की अनुमतियाँ",permInviteCheck:"आमंत्रित कर सकता है",permNote:"चेक का डिफ़ॉल्ट इस भूमिका के लिए संगठन की सेटिंग से आता है। बदलने से केवल इस व्यक्ति के लिए अपवाद लगता है; डिफ़ॉल्ट पर लौटाने से अपवाद मिट जाता है।",permManageAccess:"अनुमतियाँ प्रबंधित करें",userPermsTitle:"उपयोगकर्ता अनुमतियाँ",userPermsNote:"हर व्यक्ति की अनुमतियाँ यहाँ तय करें। अनुमति प्रबंधन केवल संगठन प्रबंधक या कार्यक्रम प्रबंधक दे सकता है।",saveUserPerms:"अनुमतियाँ सहेजें",userPermsSaved:"अनुमतियाँ सहेजी गईं।",noAccessUsers:"अभी कोई उपयोगकर्ता नहीं है।"},
+    zh:{permTitle:"此人的权限",permInviteCheck:"可以邀请",permNote:"勾选默认值来自组织对该角色的设置。更改只为此人设置例外；恢复默认会清除例外。",permManageAccess:"管理权限",userPermsTitle:"用户权限",userPermsNote:"在此设置每个人的权限。只有组织经理或程序经理可以授予权限管理。",saveUserPerms:"保存权限",userPermsSaved:"权限已保存。",noAccessUsers:"尚无用户。"},
+    it:{permTitle:"Autorizzazioni di questa persona",permInviteCheck:"Può invitare",permNote:"La spunta predefinita viene dalle impostazioni dell’organizzazione per questo ruolo. Cambiarla mette un’eccezione solo per questa persona; tornare al predefinito cancella l’eccezione.",permManageAccess:"Gestisci permessi",userPermsTitle:"Permessi utenti",userPermsNote:"Imposta qui i permessi di ogni persona. Solo il responsabile dell’organizzazione o del programma può concedere la gestione dei permessi.",saveUserPerms:"Salva permessi",userPermsSaved:"Permessi salvati.",noAccessUsers:"Nessun utente per ora."},
+    tl:{permTitle:"Mga pahintulot ng taong ito",permInviteCheck:"Maaaring mag-imbita",permNote:"Ang default ng check ay galing sa settings ng organisasyon para sa role na ito. Ang pagbabago ay exception para sa taong ito lang; ang pagbabalik sa default ay nagbubura ng exception.",permManageAccess:"Pamahalaan ang mga pahintulot",userPermsTitle:"Mga pahintulot ng user",userPermsNote:"Itakda dito ang pahintulot ng bawat tao. Tanging manager ng organisasyon o programa ang maaaring magbigay ng pamamahala ng pahintulot.",saveUserPerms:"I-save ang mga pahintulot",userPermsSaved:"Na-save ang mga pahintulot.",noAccessUsers:"Wala pang user."},
+    uk:{permTitle:"Дозволи цієї людини",permInviteCheck:"Може запрошувати",permNote:"Позначка за замовчуванням береться з налаштувань організації для цієї ролі. Зміна робить виняток лише для цієї людини; повернення до значення за замовчуванням прибирає виняток.",permManageAccess:"Керування доступами",userPermsTitle:"Дозволи користувачів",userPermsNote:"Налаштовуйте дозволи кожної людини тут. Керування доступами може надати лише керівник організації або програми.",saveUserPerms:"Зберегти дозволи",userPermsSaved:"Дозволи збережено.",noAccessUsers:"Користувачів ще немає."}
   };
   /* ورژن 2.41: مدیر بالایی افراد زیری را با دعوت‌کننده‌شان می‌بیند
      (Davoud: «مدیر بالایی امکان مشاهده هم افراد زیری به همراه اینکه
@@ -390,20 +390,20 @@
   /* ورژن 2.55: مجموعه‌ها برای مدیر برنامه (Davoud Dec 20:
      «مجموعه ها را نشان دهد و حذف ویرایش و بلاک داشته باشد»). */
   var ORG_LIST_STR={
-    en:{orgsTab:"Organizations",orgListSearch:"Search organizations by name",orgListNoMatch:"No organization matches your search.",orgName:"Organization name",currency:"Currency",timezone:"Timezone",editOrg:"Edit organization",saveOrg:"Save organization",orgDelete:"Delete",orgBlock:"Block",orgUnblock:"Unblock",orgBlockedChip:"Blocked",closeSheet:"Close"},
-    fa:{orgsTab:"مجموعه‌ها",orgListSearch:"جستجوی مجموعه با نام",orgListNoMatch:"مجموعه‌ای با این جستجو پیدا نشد.",orgName:"نام مجموعه",currency:"ارز",timezone:"منطقه‌ی زمانی",editOrg:"ویرایش مجموعه",saveOrg:"ذخیره مجموعه",orgDelete:"حذف",orgBlock:"بلاک",orgUnblock:"رفع بلاک",orgBlockedChip:"بلاک‌شده",closeSheet:"بستن"},
-    tr:{orgsTab:"Kuruluşlar",orgListSearch:"Kuruluşları ada göre ara",orgListNoMatch:"Aramanızla eşleşen kuruluş yok.",orgName:"Kuruluş adı",currency:"Para birimi",timezone:"Saat dilimi",editOrg:"Kuruluşu düzenle",saveOrg:"Kuruluşu kaydet",orgDelete:"Sil",orgBlock:"Engelle",orgUnblock:"Engeli kaldır",orgBlockedChip:"Engellendi",closeSheet:"Kapat"},
-    fr:{orgsTab:"Organisations",orgListSearch:"Rechercher une organisation par nom",orgListNoMatch:"Aucune organisation ne correspond.",orgName:"Nom de l’organisation",currency:"Devise",timezone:"Fuseau horaire",editOrg:"Modifier l’organisation",saveOrg:"Enregistrer l’organisation",orgDelete:"Supprimer",orgBlock:"Bloquer",orgUnblock:"Débloquer",orgBlockedChip:"Bloquée",closeSheet:"Fermer"},
-    az:{orgsTab:"Təşkilatlar",orgListSearch:"Təşkilatı ada görə axtar",orgListNoMatch:"Axtarışa uyğun təşkilat yoxdur.",orgName:"Təşkilat adı",currency:"Valyuta",timezone:"Saat qurşağı",editOrg:"Təşkilatı redaktə et",saveOrg:"Təşkilatı yadda saxla",orgDelete:"Sil",orgBlock:"Blokla",orgUnblock:"Bloku aç",orgBlockedChip:"Bloklanıb",closeSheet:"Bağla"},
-    es:{orgsTab:"Organizaciones",orgListSearch:"Buscar organizaciones por nombre",orgListNoMatch:"Ninguna organización coincide.",orgName:"Nombre de la organización",currency:"Moneda",timezone:"Zona horaria",editOrg:"Editar organización",saveOrg:"Guardar organización",orgDelete:"Eliminar",orgBlock:"Bloquear",orgUnblock:"Desbloquear",orgBlockedChip:"Bloqueada",closeSheet:"Cerrar"},
-    ru:{orgsTab:"Организации",orgListSearch:"Поиск организации по названию",orgListNoMatch:"Организация не найдена.",orgName:"Название организации",currency:"Валюта",timezone:"Часовой пояс",editOrg:"Изменить организацию",saveOrg:"Сохранить организацию",orgDelete:"Удалить",orgBlock:"Заблокировать",orgUnblock:"Разблокировать",orgBlockedChip:"Заблокирована",closeSheet:"Закрыть"},
-    ar:{orgsTab:"المنظمات",orgListSearch:"ابحث عن منظمة بالاسم",orgListNoMatch:"لا توجد منظمة مطابقة.",orgName:"اسم المنظمة",currency:"العملة",timezone:"المنطقة الزمنية",editOrg:"تعديل المنظمة",saveOrg:"حفظ المنظمة",orgDelete:"حذف",orgBlock:"حظر",orgUnblock:"إلغاء الحظر",orgBlockedChip:"محظورة",closeSheet:"إغلاق"},
-    pa:{orgsTab:"ਸੰਸਥਾਵਾਂ",orgListSearch:"ਨਾਂ ਨਾਲ ਸੰਸਥਾ ਲੱਭੋ",orgListNoMatch:"ਕੋਈ ਸੰਸਥਾ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ।",orgName:"ਸੰਸਥਾ ਦਾ ਨਾਂ",currency:"ਮੁਦਰਾ",timezone:"ਸਮਾਂ ਖੇਤਰ",editOrg:"ਸੰਸਥਾ ਬਦਲੋ",saveOrg:"ਸੰਸਥਾ ਸੰਭਾਲੋ",orgDelete:"ਮਿਟਾਓ",orgBlock:"ਬਲਾਕ",orgUnblock:"ਬਲਾਕ ਹਟਾਓ",orgBlockedChip:"ਬਲਾਕ ਕੀਤੀ",closeSheet:"ਬੰਦ ਕਰੋ"},
-    hi:{orgsTab:"संगठन",orgListSearch:"नाम से संगठन खोजें",orgListNoMatch:"कोई संगठन मेल नहीं खाता।",orgName:"संगठन का नाम",currency:"मुद्रा",timezone:"समय क्षेत्र",editOrg:"संगठन बदलें",saveOrg:"संगठन सहेजें",orgDelete:"हटाएँ",orgBlock:"ब्लॉक",orgUnblock:"ब्लॉक हटाएँ",orgBlockedChip:"ब्लॉक किया गया",closeSheet:"बंद करें"},
-    zh:{orgsTab:"组织",orgListSearch:"按名称搜索组织",orgListNoMatch:"没有符合的组织。",orgName:"组织名称",currency:"货币",timezone:"时区",editOrg:"编辑组织",saveOrg:"保存组织",orgDelete:"删除",orgBlock:"封锁",orgUnblock:"解除封锁",orgBlockedChip:"已封锁",closeSheet:"关闭"},
-    it:{orgsTab:"Organizzazioni",orgListSearch:"Cerca organizzazioni per nome",orgListNoMatch:"Nessuna organizzazione corrisponde.",orgName:"Nome organizzazione",currency:"Valuta",timezone:"Fuso orario",editOrg:"Modifica organizzazione",saveOrg:"Salva organizzazione",orgDelete:"Elimina",orgBlock:"Blocca",orgUnblock:"Sblocca",orgBlockedChip:"Bloccata",closeSheet:"Chiudi"},
-    tl:{orgsTab:"Mga organisasyon",orgListSearch:"Maghanap ng organisasyon ayon sa pangalan",orgListNoMatch:"Walang organisasyong tumutugma.",orgName:"Pangalan ng organisasyon",currency:"Pera",timezone:"Time zone",editOrg:"I-edit ang organisasyon",saveOrg:"I-save ang organisasyon",orgDelete:"Tanggalin",orgBlock:"I-block",orgUnblock:"Alisin ang block",orgBlockedChip:"Naka-block",closeSheet:"Isara"},
-    uk:{orgsTab:"Організації",orgListSearch:"Пошук організації за назвою",orgListNoMatch:"Організацію не знайдено.",orgName:"Назва організації",currency:"Валюта",timezone:"Часовий пояс",editOrg:"Редагувати організацію",saveOrg:"Зберегти організацію",orgDelete:"Видалити",orgBlock:"Заблокувати",orgUnblock:"Розблокувати",orgBlockedChip:"Заблоковано",closeSheet:"Закрити"}
+    en:{accessTab:"Permissions",orgsTab:"Organizations",orgListSearch:"Search organizations by name",orgListNoMatch:"No organization matches your search.",orgName:"Organization name",currency:"Currency",timezone:"Timezone",editOrg:"Edit organization",saveOrg:"Save organization",orgDelete:"Delete",orgBlock:"Block",orgUnblock:"Unblock",orgBlockedChip:"Blocked",closeSheet:"Close"},
+    fa:{accessTab:"دسترسی‌ها",orgsTab:"مجموعه‌ها",orgListSearch:"جستجوی مجموعه با نام",orgListNoMatch:"مجموعه‌ای با این جستجو پیدا نشد.",orgName:"نام مجموعه",currency:"ارز",timezone:"منطقه‌ی زمانی",editOrg:"ویرایش مجموعه",saveOrg:"ذخیره مجموعه",orgDelete:"حذف",orgBlock:"بلاک",orgUnblock:"رفع بلاک",orgBlockedChip:"بلاک‌شده",closeSheet:"بستن"},
+    tr:{accessTab:"İzinler",orgsTab:"Kuruluşlar",orgListSearch:"Kuruluşları ada göre ara",orgListNoMatch:"Aramanızla eşleşen kuruluş yok.",orgName:"Kuruluş adı",currency:"Para birimi",timezone:"Saat dilimi",editOrg:"Kuruluşu düzenle",saveOrg:"Kuruluşu kaydet",orgDelete:"Sil",orgBlock:"Engelle",orgUnblock:"Engeli kaldır",orgBlockedChip:"Engellendi",closeSheet:"Kapat"},
+    fr:{accessTab:"Autorisations",orgsTab:"Organisations",orgListSearch:"Rechercher une organisation par nom",orgListNoMatch:"Aucune organisation ne correspond.",orgName:"Nom de l’organisation",currency:"Devise",timezone:"Fuseau horaire",editOrg:"Modifier l’organisation",saveOrg:"Enregistrer l’organisation",orgDelete:"Supprimer",orgBlock:"Bloquer",orgUnblock:"Débloquer",orgBlockedChip:"Bloquée",closeSheet:"Fermer"},
+    az:{accessTab:"İcazələr",orgsTab:"Təşkilatlar",orgListSearch:"Təşkilatı ada görə axtar",orgListNoMatch:"Axtarışa uyğun təşkilat yoxdur.",orgName:"Təşkilat adı",currency:"Valyuta",timezone:"Saat qurşağı",editOrg:"Təşkilatı redaktə et",saveOrg:"Təşkilatı yadda saxla",orgDelete:"Sil",orgBlock:"Blokla",orgUnblock:"Bloku aç",orgBlockedChip:"Bloklanıb",closeSheet:"Bağla"},
+    es:{accessTab:"Permisos",orgsTab:"Organizaciones",orgListSearch:"Buscar organizaciones por nombre",orgListNoMatch:"Ninguna organización coincide.",orgName:"Nombre de la organización",currency:"Moneda",timezone:"Zona horaria",editOrg:"Editar organización",saveOrg:"Guardar organización",orgDelete:"Eliminar",orgBlock:"Bloquear",orgUnblock:"Desbloquear",orgBlockedChip:"Bloqueada",closeSheet:"Cerrar"},
+    ru:{accessTab:"Разрешения",orgsTab:"Организации",orgListSearch:"Поиск организации по названию",orgListNoMatch:"Организация не найдена.",orgName:"Название организации",currency:"Валюта",timezone:"Часовой пояс",editOrg:"Изменить организацию",saveOrg:"Сохранить организацию",orgDelete:"Удалить",orgBlock:"Заблокировать",orgUnblock:"Разблокировать",orgBlockedChip:"Заблокирована",closeSheet:"Закрыть"},
+    ar:{accessTab:"الصلاحيات",orgsTab:"المنظمات",orgListSearch:"ابحث عن منظمة بالاسم",orgListNoMatch:"لا توجد منظمة مطابقة.",orgName:"اسم المنظمة",currency:"العملة",timezone:"المنطقة الزمنية",editOrg:"تعديل المنظمة",saveOrg:"حفظ المنظمة",orgDelete:"حذف",orgBlock:"حظر",orgUnblock:"إلغاء الحظر",orgBlockedChip:"محظورة",closeSheet:"إغلاق"},
+    pa:{accessTab:"ਇਜਾਜ਼ਤਾਂ",orgsTab:"ਸੰਸਥਾਵਾਂ",orgListSearch:"ਨਾਂ ਨਾਲ ਸੰਸਥਾ ਲੱਭੋ",orgListNoMatch:"ਕੋਈ ਸੰਸਥਾ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ।",orgName:"ਸੰਸਥਾ ਦਾ ਨਾਂ",currency:"ਮੁਦਰਾ",timezone:"ਸਮਾਂ ਖੇਤਰ",editOrg:"ਸੰਸਥਾ ਬਦਲੋ",saveOrg:"ਸੰਸਥਾ ਸੰਭਾਲੋ",orgDelete:"ਮਿਟਾਓ",orgBlock:"ਬਲਾਕ",orgUnblock:"ਬਲਾਕ ਹਟਾਓ",orgBlockedChip:"ਬਲਾਕ ਕੀਤੀ",closeSheet:"ਬੰਦ ਕਰੋ"},
+    hi:{accessTab:"अनुमतियाँ",orgsTab:"संगठन",orgListSearch:"नाम से संगठन खोजें",orgListNoMatch:"कोई संगठन मेल नहीं खाता।",orgName:"संगठन का नाम",currency:"मुद्रा",timezone:"समय क्षेत्र",editOrg:"संगठन बदलें",saveOrg:"संगठन सहेजें",orgDelete:"हटाएँ",orgBlock:"ब्लॉक",orgUnblock:"ब्लॉक हटाएँ",orgBlockedChip:"ब्लॉक किया गया",closeSheet:"बंद करें"},
+    zh:{accessTab:"权限",orgsTab:"组织",orgListSearch:"按名称搜索组织",orgListNoMatch:"没有符合的组织。",orgName:"组织名称",currency:"货币",timezone:"时区",editOrg:"编辑组织",saveOrg:"保存组织",orgDelete:"删除",orgBlock:"封锁",orgUnblock:"解除封锁",orgBlockedChip:"已封锁",closeSheet:"关闭"},
+    it:{accessTab:"Permessi",orgsTab:"Organizzazioni",orgListSearch:"Cerca organizzazioni per nome",orgListNoMatch:"Nessuna organizzazione corrisponde.",orgName:"Nome organizzazione",currency:"Valuta",timezone:"Fuso orario",editOrg:"Modifica organizzazione",saveOrg:"Salva organizzazione",orgDelete:"Elimina",orgBlock:"Blocca",orgUnblock:"Sblocca",orgBlockedChip:"Bloccata",closeSheet:"Chiudi"},
+    tl:{accessTab:"Pahintulot",orgsTab:"Mga organisasyon",orgListSearch:"Maghanap ng organisasyon ayon sa pangalan",orgListNoMatch:"Walang organisasyong tumutugma.",orgName:"Pangalan ng organisasyon",currency:"Pera",timezone:"Time zone",editOrg:"I-edit ang organisasyon",saveOrg:"I-save ang organisasyon",orgDelete:"Tanggalin",orgBlock:"I-block",orgUnblock:"Alisin ang block",orgBlockedChip:"Naka-block",closeSheet:"Isara"},
+    uk:{accessTab:"Дозволи",orgsTab:"Організації",orgListSearch:"Пошук організації за назвою",orgListNoMatch:"Організацію не знайдено.",orgName:"Назва організації",currency:"Валюта",timezone:"Часовий пояс",editOrg:"Редагувати організацію",saveOrg:"Зберегти організацію",orgDelete:"Видалити",orgBlock:"Заблокувати",orgUnblock:"Розблокувати",orgBlockedChip:"Заблоковано",closeSheet:"Закрити"}
   };
   /* ورژن 2.69: نقش‌های عمومی و اختصاصی مجموعه‌ها (Davoud Dec 21:
      «نقش های عمومی و همگانی را که در مجموعه ها وجود دارد وارد کن
@@ -571,7 +571,7 @@
        کاربر ۱ به هم میخورد»). Nothing of the previous signed-in
        user may leak into the next account on the same device:
        invite draft/template, filters, backup form, editing rows. */
-    inviteDraft={orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},settingsLang:"",settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:"",permInviteChecked:null};
+    inviteDraft={orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},settingsLang:"",settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:""};
     memberFilters={invitees:{q:"",role:"",branch:"",inviter:"",shown:50},orgMembers:{q:"",role:"",branch:"",inviter:"",shown:50}};
     backupState={dest:"",branch:"",branches:{},parsed:null,fileName:"",busy:false,status:"",statusErr:false,emailTick:false,email:""};
     orgSearch=""; orgPickerOpen=false; createOrgOpen=false;
@@ -584,7 +584,7 @@
         selectedSpace=localStorage.getItem(prefKey("selected-space"))||"";
         if(!PERSONAL_SPACE_ENABLED&&selectedSpace==="personal") selectedSpace="";
         orgTab=localStorage.getItem(prefKey("org-tab"))||"invites"; } catch(e) {}
-      if(["invites","branches","orgs","settings","backup","user"].indexOf(orgTab)<0) orgTab="invites";
+      if(["invites","branches","orgs","access","settings","backup","user"].indexOf(orgTab)<0) orgTab="invites";
       pinnedOrgIds=storedIds(prefKey("pinned-orgs"));
       recentOrgIds=storedIds(prefKey("recent-orgs"));
     }
@@ -595,7 +595,7 @@
     savePref("recent-orgs", JSON.stringify(recentOrgIds));
   }
   loadUserPrefs();
-  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},settingsLang:"",settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:"",permInviteChecked:null};
+  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},settingsLang:"",settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:""};
   /* Personal invitation link (?invite=<uuid>): registration shows only for
      a valid pending invitation; public landing is sign-in only. */
   var inviteLinkId=""; try{ inviteLinkId=new URLSearchParams(location.search).get("invite")||""; }catch(e){}
@@ -747,19 +747,19 @@
   /* ورژن 2.69: نقش‌های عمومی همه‌ی مجموعه‌ها. مدیر برنامه جدا و
      ثابت است؛ مدیر مجموعه بالاترین نقش داخل مجموعه است. */
   var ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,salesperson:6,warehouse_worker:7,driver:8,installer:9,employee:10};
-  var ROLE_PERM_KEYS=["can_invite","view_members","view_reports","edit_records","delete_records","manage_branches","export_payroll"];
+  var ROLE_PERM_KEYS=["can_invite","manage_access","view_members","view_reports","edit_records","delete_records","manage_branches","export_payroll"];
   var COMMON_ROLE_PERMS={
-    manager:{can_invite:true,view_members:true,view_reports:true,edit_records:true,delete_records:true,manage_branches:true,export_payroll:true},
-    assistant_manager:{can_invite:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
-    sales_manager:{can_invite:true,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
-    store_manager:{can_invite:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
-    supervisor:{can_invite:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    accountant:{can_invite:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:true},
-    salesperson:{can_invite:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    warehouse_worker:{can_invite:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    driver:{can_invite:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    installer:{can_invite:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    employee:{can_invite:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false}
+    manager:{can_invite:true,manage_access:true,view_members:true,view_reports:true,edit_records:true,delete_records:true,manage_branches:true,export_payroll:true},
+    assistant_manager:{can_invite:false,manage_access:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
+    sales_manager:{can_invite:true,manage_access:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
+    store_manager:{can_invite:false,manage_access:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
+    supervisor:{can_invite:false,manage_access:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
+    accountant:{can_invite:false,manage_access:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:true},
+    salesperson:{can_invite:false,manage_access:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
+    warehouse_worker:{can_invite:false,manage_access:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
+    driver:{can_invite:false,manage_access:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
+    installer:{can_invite:false,manage_access:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
+    employee:{can_invite:false,manage_access:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false}
   };
   function customRolesOf(o){ return (o&&o.customRoles)||[]; }
   function customRoleOf(o,role){
@@ -846,15 +846,22 @@
     if(o.myRole==="manager") return true;
     var ov=myCanInviteOverride(o);
     return ov!==null?ov:roleCanInvite(o,o.myRole); }
+  function myManageAccessOverride(o){
+    var perms=o&&o.membership&&o.membership.perms;
+    return perms&&typeof perms.manage_access==="boolean"?perms.manage_access:null;
+  }
+  function canManageAccess(){ var o=activeOrg();
+    if(!(spaces&&o)) return false;
+    if(spaces.owner) return true;
+    if(isOrgBlocked(o)) return false;
+    if(o.myRole==="manager") return true;
+    var ov=myManageAccessOverride(o);
+    return ov!==null?ov:!!rolePermsOf(o,o.myRole).manage_access; }
+  function canDesignateAccess(){ return canManageOrg(); }
   /* ورژن 2.49: دسترسی‌های شخصی با چک‌باکس تنظیم می‌شوند نه
      کومبوباکس (Davoud Dec 20). تیک پیش‌فرض از تنظیمات مجموعه و
      نسبت به نقش است؛ تغییر آن استثنای شخصی می‌گذارد و برگرداندن
      به پیش‌فرض استثنا را پاک می‌کند. */
-  function permInviteHtml(id,checked,role){
-    return '<label class="f">'+t("permTitle")+'</label>'+
-      '<label class="checkRow"><input type="checkbox" id="'+id+'"'+(checked?" checked":"")+(role==="manager"?" disabled":"")+'><span>'+t("permInviteCheck")+'</span></label>'+
-      '<p class="small">'+t("permNote")+'</p>';
-  }
   function permInviteValue(checked,o,role){
     return checked===defaultRoleCanInvite(o,role)?"":String(!!checked);
   }
@@ -871,16 +878,29 @@
     var ov=memberPermOverride(m);
     return ov!==null?ov:defaultRoleCanInvite(memberOrg(m),m&&m.role);
   }
-  function invitePermChecked(o,d){
-    return d.permInviteChecked===null||d.permInviteChecked===undefined
-      ?defaultRoleCanInvite(o,d.role):!!d.permInviteChecked;
+  function memberAccessOverride(m){
+    if(m&&typeof m.manage_access_override==="boolean")
+      return m.manage_access_override;
+    var perms=m&&m.perms;
+    return perms&&typeof perms.manage_access==="boolean"
+      ?perms.manage_access:null;
+  }
+  function memberAccessChecked(m){
+    if(m&&m.role==="manager") return true;
+    var ov=memberAccessOverride(m);
+    return ov!==null?ov:!!rolePermsOf(memberOrg(m),m&&m.role).manage_access;
+  }
+  function permAccessValue(checked,o,role){
+    if(role==="manager") return "";
+    return checked===!!rolePermsOf(o,role).manage_access
+      ?"":String(!!checked);
   }
   /* ورژن 2.41: each inviter views own invitees + descendants
      recursively, with inviter shown; peers do not see each
      other's children. مدیر مجموعه/مدیر برنامه see everyone.
      Server RPC enforces the rows. */
   function canSeeOrgMembers(){ var o=activeOrg();
-    return !!(spaces && o && (spaces.owner || canInvite())); }
+    return !!(spaces && o && (spaces.owner || canInvite() || canManageAccess())); }
   /* Only roles below one's own in the hierarchy above. Employee
      may invite employee. */
   function inviteTargetRoles(org){
@@ -1067,7 +1087,7 @@
   function ensureInviteDraft(o){
     if(!o) return inviteDraft;
     if(inviteDraft.orgId!==o.id){
-      inviteDraft={orgId:o.id,name:"",email:"",role:"manager",branches:null,lang:defaultInviteLang(o),texts:{},settingsLang:defaultInviteLang(o),settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",orgChoiceId:o.id,emailMember:false,emailTick:false,emailTickFor:"",permInviteChecked:null};
+      inviteDraft={orgId:o.id,name:"",email:"",role:"manager",branches:null,lang:defaultInviteLang(o),texts:{},settingsLang:defaultInviteLang(o),settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",orgChoiceId:o.id,emailMember:false,emailTick:false,emailTickFor:""};
     }
     if(!inviteDraft.orgChoiceId) inviteDraft.orgChoiceId=o.id;
     if(!inviteDraft.lang) applyOrgInviteLang(inviteDraft,orgById(inviteDraft.orgChoiceId)||o);
@@ -1301,7 +1321,7 @@
       '<p class="small">'+(lang()==="fa"?"نسخه دولوپر جدا است و خطاها را به زبان برنامه‌نویسی نشان می‌دهد. نسخه عادی پیام ساده نشان می‌دهد.":"Separate developer build with programming-language errors. Normal Payroll keeps simple messages.")+'</p>'+
       '<a class="bigBtn light" href="dev/">'+(lang()==="fa"?"باز کردن نسخه دولوپر":"Open developer build")+'</a></section>';
     if(!o) return dev+reset;
-    return tz+inviteRolesHtml(o)+customRolesHtml(o)+
+    return tz+
       '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+dev+reset;
   }
   function inviteRolesHtml(o){
@@ -1321,7 +1341,7 @@
   }
   function customRolePermHtml(role){
     var perms=role?rolePermsOf(selectedOrg(),role.role_key):{};
-    var labels={can_invite:"permInviteCheck",view_members:"permViewMembers",
+    var labels={can_invite:"permInviteCheck",manage_access:"permManageAccess",view_members:"permViewMembers",
       view_reports:"permViewReports",edit_records:"permEditRecords",
       delete_records:"permDeleteRecords",manage_branches:"permManageBranches",
       export_payroll:"permExportPayroll"};
@@ -1332,7 +1352,7 @@
       }).join("");
   }
   function customRolesHtml(o){
-    if(!o||!canManageOrg()) return "";
+    if(!o||!canManageAccess()) return "";
     var rows=customRolesOf(o);
     var editing=rows.find(function(r){return r.id===editingCustomRoleId;})||null;
     var list=rows.length?rows.map(function(r){
@@ -1353,6 +1373,36 @@
       '<button class="bigBtn teal" id="customRoleSave" type="button">'+t(editing?"saveCustomRole":"addCustomRole")+'</button>'+
       (editing?'<button class="bigBtn light" id="customRoleCancel" type="button">'+t("cancelEdit")+'</button>':'')+
       '</section>';
+  }
+  function userPermsHtml(o){
+    var rows=(orgMemberRows||[]).filter(function(m){
+      return m.membership_org_id===o.id && m.role!=="manager";});
+    var designate=canDesignateAccess();
+    var list=rows.length?rows.map(function(m){
+      var id=m.membership_id||m.id;
+      return '<div class="branchRow"><div><strong>'+
+        esc(m.name||m.email||"")+'</strong>'+
+        '<div class="small">'+esc(m.email||"")+' · '+
+        esc(roleLabelFor(o,m.role))+'</div>'+
+        '<label class="checkRow"><input type="checkbox" '+
+        'data-user-perm-invite="'+esc(id)+'"'+
+        (memberPermChecked(m)?" checked":"")+'><span>'+
+        t("permInviteCheck")+'</span></label>'+
+        '<label class="checkRow"><input type="checkbox" '+
+        'data-user-perm-access="'+esc(id)+'"'+
+        (memberAccessChecked(m)?" checked":"")+
+        (designate?"":" disabled")+'><span>'+
+        t("permManageAccess")+'</span></label></div>'+
+        '<span><button class="smallBtn" type="button" '+
+        'data-save-user-perms="'+esc(id)+'">'+
+        t("saveUserPerms")+'</button></span></div>';
+    }).join(""):'<p class="small">'+t("noAccessUsers")+'</p>';
+    return '<section class="card" id="userPermsSettings"><h2>'+
+      t("userPermsTitle")+' · '+esc(o.name)+'</h2>'+
+      '<p class="small">'+t("userPermsNote")+'</p>'+list+'</section>';
+  }
+  function accessHtml(o){
+    return inviteRolesHtml(o)+customRolesHtml(o)+userPermsHtml(o);
   }
   function inviteLangOptions(){
     return WGInvite.LANGUAGES.map(function(code){
@@ -1395,6 +1445,7 @@
     if(canManageOrg()||canInvite()) tabs.push(["invites",t("invites")]);
     if(spaces.owner) tabs.push(["orgs",t("orgsTab")]);
     if(canSeeBranches()) tabs.push(["branches",t("branches")]);
+    if(canManageAccess()) tabs.push(["access",t("accessTab")]);
     tabs.push(settings,backup,["user",t("userTab")]);
     return tabs;
   }
@@ -1402,6 +1453,7 @@
     invites:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4 7 8 6 8-6"/></svg>',
     branches:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 5.5 4h13L20 10.5"/><path d="M4 10.5a2.8 2.8 0 0 0 5.3 0 2.8 2.8 0 0 0 5.4 0 2.8 2.8 0 0 0 5.3 0"/><path d="M5.5 14v6h13v-6"/><path d="M9.5 20v-4h5v4"/></svg>',
     orgs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h4M8 11h4M8 15h4"/></svg>',
+    access:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
     settings:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg>',
     backup:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v4H4z"/><path d="M5.5 9.5v9h13v-9"/><path d="M12 12v6"/><path d="m9 15.5 3 3 3-3"/></svg>',
     user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>'
@@ -1722,7 +1774,7 @@
       choiceHtml("memberEditRole",(function(){var mo=memberOrg(m);var rs=allRolesOf(mo);if(m.role&&rs.indexOf(m.role)<0)rs.push(m.role);return rs.map(function(r){return {value:r,label:roleLabelFor(mo,r)};});})(),m.role,null,t("inviteRole"))+
       (showBranch?'<label class="f">'+t("inviteBranch")+'</label>'+
       branchChecklistHtml("memberEditBranch",branchIds):'')+
-      permInviteHtml("memberEditPermInvite",memberPermChecked(m),m.role)+memberPayHtml(m)+
+      memberPayHtml(m)+
       inviteeOrgsHtml(m)+
       '<button class="bigBtn teal" type="button" data-save-member="'+esc(m.id)+'">'+t("saveMember")+'</button>'+
       '<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button></div>';
@@ -1896,7 +1948,6 @@
       check("locationOnPunchInput","locationOnPunch",v.locationOnPunch)+
       check("savePhotoToGalleryInput","savePhotoToGallery",v.savePhotoToGallery)+
       check("savePhotoInAppInput","savePhotoInApp",v.savePhotoInApp)+
-      '<label class="f">'+esc(ps("appLanguage"))+'</label>'+hybridChoiceHtml("appLangSelect",langOpts,v.appLang,ps("appLanguage"))+
       '<label class="f">'+esc(ps("photoLang"))+'</label>'+hybridChoiceHtml("photoLangSelect",langOpts,v.photoLang,ps("photoLang"))+
       '<div class="hint" id="punchCaptureHint">'+esc(ps("punchCaptureHint"))+'</div>'+
       '<div class="unsavedWarning" id="settingsUnsaved" role="status"></div>'+
@@ -1920,7 +1971,7 @@
       anchor:payReadOnly()?personalSettings().anchor:val("anchorInput"),weekStart:Number(val("weekStartSelect")),
       photoOnPunch:chk("photoOnPunchInput"),locationOnPunch:chk("locationOnPunchInput"),
       savePhotoToGallery:chk("savePhotoToGalleryInput"),savePhotoInApp:chk("savePhotoInAppInput"),
-      appLang:val("appLangSelect"),photoLang:val("photoLangSelect")},lang());
+      appLang:lang(),photoLang:val("photoLangSelect")},lang());
   }
   function loadDraftIntoForm(inv){
     var o=selectedOrg(); if(!o||!inv)return;
@@ -1960,7 +2011,7 @@
     d.pendingEditId=""; d.pendingOriginalEmail=""; d.pendingExpiresAt="";
     d.inviteId=""; d.name=""; d.email=""; d.role="manager"; d.branches=null;
     d.orgChoiceId=o.id; d.emailMember=false; d.emailTick=false; d.emailTickFor="";
-    d.permInviteChecked=null; applyOrgInviteLang(d,o); render();
+    applyOrgInviteLang(d,o); render();
   }
   function cancelDraftById(id){
     var inv=inviteRows.find(function(x){return x.id===id;});
@@ -1981,13 +2032,16 @@
     if(orgTab==="user") return userPanelHtml();
     var o=activeOrg();
     if(orgTab==="orgs") return organizationsHtml();
+    if(orgTab==="access"&&o&&canManageAccess())
+      return accessHtml(o);
+    if(orgTab==="access") orgTab="settings";
     if(orgTab==="settings"){
       if(spaces&&spaces.owner) return ownerSettingsHtml();
       if(!o&&!PERSONAL_SPACE_ENABLED)
         return '<section class="card" id="settingsCard"><h2>'+t("settings")+'</h2><div class="msg err" role="status">'+esc(t("noOrgsUser"))+'</div></section>';
       var personal=personalSettingsHtml();
       if(!o||!canManageOrg()) return personal;
-      return personal+inviteRolesHtml(o)+customRolesHtml(o)+
+      return personal+
         '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
     }
     if(!o) return "";
@@ -2036,7 +2090,6 @@
       ((d.draftId||d.pendingEditId)?'<label class="f">'+t("orgName")+'</label>'+choiceHtml("inviteOrg",dedupeOrgs(spaces.orgs||[]).map(function(x){return {value:x.id,label:x.name,meta:x.currency||""};}),d.orgChoiceId||o.id,null,t("orgName")):'')+
       '<label class="f">'+t("inviteRole")+'</label>'+roleChoice(d.role,orgById(d.orgChoiceId)||o)+
       (isProgramManager()?'':'<label class="f">'+t("inviteBranch")+'</label>'+branchChoice())+
-      permInviteHtml("invitePermInvite",invitePermChecked(o,d),d.role)+
       '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("inviteLangDefaultNote")+'</p>'+hybridChoiceHtml("inviteSendLang",inviteLangOptions(),d.lang,t("templateLang"))+
       (d.pendingEditId?'':(function(){var st=inviteEmailTickState(d);return '<label class="checkRow"><input type="checkbox" id="inviteEmailTick"'+((st.checked||d.draftId)?" checked":"")+((st.disabled||d.draftId)?" disabled":"")+'><span>'+t("inviteEmailTick")+'</span></label><p class="small" id="inviteEmailTickNote">'+t(st.member?"inviteEmailTickMember":"inviteEmailTickNew")+'</p>';})())+
       '<label class="f">'+t("preview")+'</label><div id="inviteSendPreview" class="previewBox" dir="auto">'+esc(invitePreviewText(o))+'</div>'+
@@ -2117,7 +2170,8 @@
   function msgFallbackSection(){
     var ids={invites:["inviteFormSection","myInviteesCard","orgMembersCard","myInvitesCard"],
       orgs:["organizationsCard"],branches:["branchesCard"],
-      settings:["settingsCard","inviteTemplateSettings","inviteRolesSettings","customRolesSettings","ownerTimezoneCard","dangerCard"],
+      access:["inviteRolesSettings","customRolesSettings","userPermsSettings"],
+      settings:["settingsCard","inviteTemplateSettings","ownerTimezoneCard","dangerCard"],
       backup:["backupCard"],user:["userCard"]};
     var list=(typeof orgTab!=="undefined"&&ids[orgTab])||[];
     for(var i=0;i<list.length;i++){var el=document.getElementById(list[i]);if(el)return el;}
@@ -2362,7 +2416,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-retry-invitees]"),function(btn){btn.onclick=function(){btn.disabled=true;loadOrgData().then(render).catch(function(){render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-member]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-member");var m=findMemberRow(id);if(m&&m._synthetic){ensureMemberLink(m).then(function(){editingMemberId=m.id;render();loadInviteeOrgs(m);}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});return;}editingMemberId=editingMemberId===id?null:id;render();if(editingMemberId&&m)loadInviteeOrgs(m);};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var pay;try{pay=readMemberPay();}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,permInviteValue((document.getElementById("memberEditPermInvite")||{}).checked,selectedOrg(),roleEl?roleEl.value:m.role),pay):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,permInviteValue((document.getElementById("memberEditPermInvite")||{}).checked,selectedOrg(),roleEl?roleEl.value:m.role),pay);}).then(function(){editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=/set_member_pay_settings|pay_settings/i.test(e.message||"")?ps("paySetup"):/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var pay;try{pay=readMemberPay();}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined,pay):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined,pay);}).then(function(){editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=/set_member_pay_settings|pay_settings/i.test(e.message||"")?ps("paySetup"):/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||!canInvite()||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.inviteLinkInfo(inv.id).then(function(rw){var r2=Array.isArray(rw)?rw[0]:rw;return !!(r2&&r2.has_account);}).catch(function(){return knownExistingEmail(inv.email);}).then(function(existing){return WGSupa.sendInvitationEmail(inv.id,inviteSubject(orgById(inv.org_id)||o,inv.language),inviteTextFor(o,inv,existing));}).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+friendly(e)+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"branches";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
@@ -2446,18 +2500,9 @@
         render(); return;
       }
       if(id==="branchKind"){ var w=document.getElementById("branchCustomWrap"); if(w) w.hidden=item.getAttribute("data-choice-value")!=="custom"; }
-      if(id==="inviteRole"){
-        var po=selectedOrg(), pd=ensureInviteDraft(po), pc=document.getElementById("invitePermInvite");
-        if(pc){ pc.checked=invitePermChecked(po,Object.assign({},pd,{role:item.getAttribute("data-choice-value")})); pc.disabled=item.getAttribute("data-choice-value")==="manager"; }
-        updateInvitePreview();
-      }
-      if(id==="memberEditRole"){
-        var mc=document.getElementById("memberEditPermInvite"), mr=item.getAttribute("data-choice-value");
-        if(mc&&mc.getAttribute("data-perm-exception")==null){ mc.checked=defaultRoleCanInvite(selectedOrg(),mr); }
-        if(mc) mc.disabled=mr==="manager";
-      }
+      if(id==="inviteRole") updateInvitePreview();
       if(id==="supaGender") updatePwState();
-      if(["weekStartSelect","appLangSelect","photoLangSelect"].indexOf(id)>=0){
+      if(["weekStartSelect","photoLangSelect"].indexOf(id)>=0){
         var w=document.getElementById("settingsUnsaved");
         if(w) w.textContent=ps("unsavedSettings"); }
     };});
@@ -2470,7 +2515,6 @@
       });
     });
     if((b=document.getElementById("inviteEmailTick")))b.onchange=function(){syncInviteDraftFromDom();};
-    if((b=document.getElementById("invitePermInvite")))b.onchange=function(){var o=selectedOrg(),d=ensureInviteDraft(o);syncInviteDraftFromDom();d.permInviteChecked=b.checked===defaultRoleCanInvite(o,d.role)?null:b.checked;};
     Array.prototype.forEach.call(document.querySelectorAll("[data-branch-all],[data-branch-check]"),function(el){el.onchange=function(){
       var prefix=el.getAttribute("data-branch-all")||el.getAttribute("data-branch-check");
       var allEl=document.getElementById(prefix+"All");
@@ -2479,8 +2523,6 @@
       if(el!==allEl&&el.checked&&allEl) allEl.checked=false;
       if(prefix==="inviteBranch") updateInvitePreview();
     };});
-    if((b=document.getElementById("memberEditPermInvite")))b.onchange=function(){var r=(document.getElementById("memberEditRole")||{}).value;if(b.checked===defaultRoleCanInvite(selectedOrg(),r))b.removeAttribute("data-perm-exception");else b.setAttribute("data-perm-exception",String(b.checked));};
-    if((b=document.getElementById("memberEditPermInvite"))){var r0=(document.getElementById("memberEditRole")||{}).value;if(b.checked!==defaultRoleCanInvite(selectedOrg(),r0))b.setAttribute("data-perm-exception",String(b.checked));}
     if(document.getElementById("inviteEmailTick")) checkInviteEmailMember();
     Array.prototype.forEach.call(document.querySelectorAll("[data-insert-var]"),function(btn){btn.onclick=function(){
       var ta=document.getElementById("inviteTemplate"); if(!ta)return;
@@ -2516,6 +2558,7 @@
     };
     if((b=document.getElementById("orgListMore")))b.onclick=function(){orgListShown+=WGMemberSearch.PAGE;render();};
     if((b=document.getElementById("ownerTimezoneSave")))b.onclick=saveOwnerTimezone;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-user-perms]"),function(btn){btn.onclick=function(){var o=selectedOrg();if(!o||!canManageAccess())return;var id=btn.getAttribute("data-save-user-perms");var m=(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var invEl=document.querySelector('[data-user-perm-invite="'+id+'"]');var accEl=document.querySelector('[data-user-perm-access="'+id+'"]');var canInv=permInviteValue(!!(invEl&&invEl.checked),o,m.role);var canAcc=canDesignateAccess()?permAccessValue(!!(accEl&&accEl.checked),o,m.role):undefined;btn.disabled=true;WGSupa.setMemberPermissions(id,canInv,canAcc).then(function(){msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("inviteRolesSave")))b.onclick=saveInviteRoles;
     if((b=document.getElementById("customRoleSave")))b.onclick=saveCustomRole;
     if((b=document.getElementById("customRoleCancel")))b.onclick=function(){editingCustomRoleId=null;render();};
@@ -2831,7 +2874,7 @@
     return friendly(e);
   }
   function saveCustomRole(){
-    var o=selectedOrg(); if(!o||!canManageOrg())return;
+    var o=selectedOrg(); if(!o||!canManageAccess())return;
     var name=((document.getElementById("customRoleName")||{}).value||"").trim();
     var level=parseInt((document.getElementById("customRoleLevel")||{}).value,10);
     if(!name){fieldError("customRoleName",t("customRoleNameRequired"));return;}
@@ -2874,7 +2917,7 @@
     });
   }
   function deleteCustomRole(id){
-    var o=selectedOrg(); if(!o||!canManageOrg())return;
+    var o=selectedOrg(); if(!o||!canManageAccess())return;
     var role=customRolesOf(o).find(function(r){return r.id===id;});
     if(!role)return;
     if(!confirm(t("confirmDeleteCustomRole").replace("{name}",role.name)))return;
@@ -2887,7 +2930,7 @@
     });
   }
   function saveInviteRoles(){
-    var o=selectedOrg(); if(!o||!canManageOrg())return;
+    var o=selectedOrg(); if(!o||!canManageAccess())return;
     var roles={};
     Array.prototype.forEach.call(document.querySelectorAll("[data-invite-role]"),function(el){
       roles[el.getAttribute("data-invite-role")]=!!el.checked;
@@ -2975,7 +3018,6 @@
     var branches=isProgramManager()?null:readBranchChecklist("inviteBranch");
     if(branches&&!branches.length&&branchScopeRows().length){fieldError("inviteBranchList",t("branchPickOne"));return;}
     if(branches&&!branches.length) branches=null;
-    var perm=permInviteValue(document.getElementById("invitePermInvite")?document.getElementById("invitePermInvite").checked:roleCanInvite(targetOrg,role),targetOrg,role);
     var wasDraft=!!d.draftId;
     var wasPending=!!d.pendingEditId;
     var emailChanged=wasPending&&email.trim().toLowerCase()!==String(d.pendingOriginalEmail||"").trim().toLowerCase();
@@ -2987,11 +3029,9 @@
         invitee_name:String(d.name||"").trim(),language:d.lang,
         branch_id:branches?branches[0]:null,branch_ids:branches,
         expires_at:(wasPending&&!emailChanged&&d.pendingExpiresAt)?d.pendingExpiresAt:new Date(Date.now()+7*24*60*60*1000).toISOString()};
-      if(perm==="true"||perm==="false") row.perms={can_invite:perm==="true"};
-      else row.perms=null;
       save=WGSupa.updateInvitation(d.draftId||d.pendingEditId,row);
     } else {
-      save=WGSupa.invite(o.id,email,role,branches,perm,
+      save=WGSupa.invite(o.id,email,role,branches,"",
         {status:"pending",name:d.name,language:d.lang});
     }
     save.then(function(rows){

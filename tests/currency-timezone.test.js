@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.91: complete currencies + all IANA timezones with search. */
+/* ورژن 2.92: complete currencies + all IANA timezones with search. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const root=path.join(__dirname,"..");
 const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
@@ -17,6 +17,6 @@ ok(auth.includes("zones.unshift(selected)"),"existing timezone kept");
 ok(auth.includes("data-choice-search"),"search in long choice lists");
 ok(auth.includes("data-choice-nomatch"),"no-match message");
 ok((auth.match(/searchChoice:/g)||[]).length>=14,"search label 14 languages");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.91"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v130"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.92"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v131"),"cache");
 console.log("currency-timezone tests passed:",n);

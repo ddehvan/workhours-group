@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.91: Davoud approved hybrid selector for ALL combos,
+/* ورژن 2.92: Davoud approved hybrid selector for ALL combos,
    with reduced closed-field height. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const root=path.join(__dirname,"..");
@@ -20,7 +20,7 @@ ok(auth.includes("data-choice-clear"),"clear search");
 ok(auth.includes("data-choice-count"),"count");
 ok(auth.includes("data-choice-check"),"selected check");
 ok(auth.includes("options.length>6"),"search where useful");
-for(const id of ["newOrgCurrency","newOrgTz","newOrgLanguage","editOrgCurrency-","editOrgTz-","editOrgLanguage-","ownerTimezone","inviteTemplateLang","appLangSelect","photoLangSelect","inviteSendLang","backupDest","backupBranch"])
+for(const id of ["newOrgCurrency","newOrgTz","newOrgLanguage","editOrgCurrency-","editOrgTz-","editOrgLanguage-","ownerTimezone","inviteTemplateLang","photoLangSelect","inviteSendLang","backupDest","backupBranch"])
   ok(auth.includes('hybridChoiceHtml("'+id),id+" hybrid");
 for(const id of ["inviteRole","memberEditRole","weekStartSelect","branchKind","inviteOrg"])
   ok(auth.includes('choiceHtml("'+id),id+" hybrid via choiceHtml");
@@ -31,6 +31,7 @@ ok(auth.includes("data-pin-org"),"organization pin kept");
 ok(auth.includes('id="orgSearch"'),"organization search kept");
 ok(css.includes(".hybridChoiceBtn{min-height:58px"),"reduced closed height");
 ok(css.includes("min-height:56px"),"reduced mobile height");
-ok(index.includes("Version 2.91"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v130"),"cache");
+ok(!auth.includes("appLangSelect"),"app language only at top");
+ok(index.includes("Version 2.92"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v131"),"cache");
 console.log("hybrid-selector tests passed:",n);

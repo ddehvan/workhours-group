@@ -597,6 +597,7 @@ var WGSupa = (function () {
           p_branches: branchIds && branchIds.length ? branchIds : null
         }).then(function () { return r; });
       }).then(function (r) {
+        if (permInvite === undefined) return r;
         return req("POST", "/rest/v1/rpc/set_member_can_invite", {
           p_membership: membershipId, p_link: null,
           p_can_invite: permInvite === "true" ? true :
@@ -608,6 +609,16 @@ var WGSupa = (function () {
         return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
           p_membership: membershipId, p_link: null, p_pay: pay
         }).then(function () { return r; });
+      });
+    },
+    setMemberPermissions: function (membershipId, canInvite, manageAccess) {
+      return req("POST", "/rest/v1/rpc/set_member_permissions", {
+        p_membership: membershipId,
+        p_can_invite: canInvite === "true" ? true :
+          canInvite === "false" ? false : null,
+        p_manage_access: manageAccess === "true" ? true :
+          manageAccess === "false" ? false : null,
+        p_manage_access_set: manageAccess !== undefined
       });
     },
     deleteDescendantUser: function (membershipId) {
@@ -659,6 +670,7 @@ var WGSupa = (function () {
           p_branches: branchIds && branchIds.length ? branchIds : null
         }).then(function () { return r; });
       }).then(function (r) {
+        if (permInvite === undefined) return r;
         return req("POST", "/rest/v1/rpc/set_member_can_invite", {
           p_membership: null, p_link: linkId,
           p_can_invite: permInvite === "true" ? true :
