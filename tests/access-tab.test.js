@@ -23,6 +23,6 @@ ok(sql.includes("can_manage_access_member"),"server permission");
 ok(fs.readFileSync("supabase/member-access-matrix.sql","utf8").includes("set_member_access_type"),"server save");
 ok(sql.includes("manage_access_override"),"list returns override");
 ok(Math.max.apply(null,sql.split("\n").map(x=>x.length))<=38,"short SQL lines");
-ok(read("index.html").includes("Version 3.69"),"version");
-ok(read("sw.js").includes("workhours-group-v208"),"cache");
+ok(read("index.html").includes("Version 3.70"),"version");
+ok(read("sw.js").includes("workhours-group-v209"),"cache");
 console.log("access-tab tests passed:",n);

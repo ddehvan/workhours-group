@@ -65,8 +65,8 @@ has('id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomp
 has('id="inviteName" name="invite-name" autocomplete="off"', "invitee name no autofill");
 
 /* Version + cache bump. */
-assert.ok(index.includes("Version 3.69"), "index version 2.68"); n++;
-assert.ok(app.includes('version:"ورژن 3.69"'), "FA ورژن 3.14"); n++;
-assert.ok(sw.includes("workhours-group-v208"), "cache v107"); n++;
+assert.ok(index.includes("Version 3.70"), "index version 2.68"); n++;
+assert.ok(app.includes('version:"ورژن 3.70"'), "FA ورژن 3.14"); n++;
+assert.ok(sw.includes("workhours-group-v209"), "cache v107"); n++;
 
 console.log("autofill tests passed:", n);

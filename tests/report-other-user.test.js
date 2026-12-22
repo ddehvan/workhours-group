@@ -23,11 +23,11 @@ ok(!sql.includes('--'),'comment-free sql');
 ok(sql.split('\n').every(x=>x.length<=60),'short sql lines');
 for(const f of ['schema.sql','setup.sql','report-photo-view.sql'])
  ok(fs.readFileSync(path.join(root,'supabase',f),'utf8').includes('save_report_sale'),f+' canonical');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.69'),'normal version');
-ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.69'),'normal header');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v208'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.82'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 1.82'),'DEV header');
-ok(fs.readFileSync(path.join(dev,'auth.js'),'utf8').includes('[DEV 1.82 ERROR]'),'DEV diagnostic');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v83'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.70'),'normal version');
+ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.70'),'normal header');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v209'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.83'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 1.83'),'DEV header');
+ok(fs.readFileSync(path.join(dev,'auth.js'),'utf8').includes('[DEV 1.83 ERROR]'),'DEV diagnostic');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v84'),'DEV cache');
 console.log('report-other-user',n,'checks passed');
