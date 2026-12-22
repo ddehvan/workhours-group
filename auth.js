@@ -2403,13 +2403,48 @@
       return pair;
     });
   }
-  function dualCameraBlob(o,branchId,isOut,when){
+  /* Photo stamp words follow the saved report/photo language
+     (set by manager/report-permitted person), never the app
+     language: app fa + photoLang tr stamps "Giriş", not "ورود"
+     (Davoud Dec 22). */
+  var CLOCK_STAMP_STR={
+    en:["Clock in","Clock out","Location"],fa:["ورود","خروج","موقعیت"],
+    tr:["Giriş","Çıkış","Konum"],fr:["Entrée","Sortie","Position"],
+    es:["Entrada","Salida","Ubicación"],ru:["Вход","Выход","Местоположение"],
+    az:["Giriş","Çıxış","Məkan"],ar:["دخول","خروج","الموقع"],
+    pa:["ਆਮਦ","ਰਵਾਨਗੀ","ਸਥਾਨ"],hi:["प्रवेश","निकास","स्थान"],
+    zh:["上班","下班","位置"],it:["Entrata","Uscita","Posizione"],
+    tl:["Pasok","Labas","Lokasyon"],uk:["Вхід","Вихід","Місцезнаходження"]};
+  function clockStampText(o,branchId,isOut,when,gps){
+    var photoLang=personalSettings().photoLang||"en";
+    var words=CLOCK_STAMP_STR[photoLang]||CLOCK_STAMP_STR.en;
+    var branch=(branchRows||[]).find(function(b){return b.id===branchId;});
+    var place=branch?branch.name:o.name;
+    var loc="";
+    if(!(o&&o.membership&&o.membership.location_policy==="off")){
+      if(gps&&isFinite(gps.lat)&&isFinite(gps.lng))
+        loc=Number(gps.lat).toFixed(6)+", "+Number(gps.lng).toFixed(6);
+      else if(branch&&branch.address) loc=branch.address;
+      else if(branch&&branch.lat!=null&&branch.lng!=null)
+        loc=Number(branch.lat).toFixed(6)+", "+Number(branch.lng).toFixed(6);
+    }
+    return {photoLang:photoLang,
+      line1:clockDateKey(when)+"  "+clockTime(when.toISOString())+"  "+
+        words[isOut?1:0]+"  "+place,
+      line2:loc?words[2]+": "+loc:""};
+  }
+  function dualCameraBlob(o,branchId,isOut,when,gpsPromise){
     var policy=(o&&o.membership&&o.membership.photo_policy)||"required";
     if(policy==="off")return Promise.resolve(null);
-    return captureDualCamera().then(function(pair){
+    /* Camera starts in the tap; GPS is awaited only for the stamp
+       text, with the same short race as the punch itself. */
+    var gpsRace=Promise.race([Promise.resolve(gpsPromise).catch(function(){return null;}),
+      new Promise(function(resolve){setTimeout(function(){resolve(clockGps);},1200);})]);
+    return Promise.all([captureDualCamera(),gpsRace]).then(function(res){
+      var pair=res[0],gps=res[1];
       var rear=pair[0],front=pair[1],main=rear||front;
       if(!main)throw clockPhotoError("clock_photo_capture",new Error("no camera frame"));
-      var w=main.width,h=main.height,band=Math.max(54,Math.round(h*0.11));
+      var w=main.width,h=main.height,band=Math.max(88,Math.round(h*0.17));
       var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
       var ctx=canvas.getContext("2d");ctx.drawImage(main,0,0,w,h);
       if(rear&&front){
@@ -2419,12 +2454,16 @@
         ctx.drawImage(front,ix,iy,iw,ih);
       }
       ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h-band,w,band);
-      ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";
-      ctx.font="bold "+Math.max(22,Math.round(band*0.34))+"px sans-serif";
-      var branch=(branchRows||[]).find(function(b){return b.id===branchId;});
-      var label=clockTodayKey()+"  "+clockTime(when.toISOString())+"  "+
-        t(isOut?"clockOut":"clockIn")+"  "+(branch?branch.name:o.name);
-      ctx.fillText(label,18,h-band/2,w-36);
+      var stamp=clockStampText(o,branchId,isOut,when,gps);
+      var rtl=stamp.photoLang==="fa"||stamp.photoLang==="ar";
+      ctx.fillStyle="#ffffff";ctx.textAlign=rtl?"right":"left";ctx.textBaseline="middle";
+      ctx.font="bold "+Math.max(22,Math.round(band*0.30))+"px sans-serif";
+      var stampX=rtl?w-18:18;
+      if(stamp.line2){
+        ctx.fillText(stamp.line1,stampX,h-band*0.72,w-36);
+        ctx.font="bold "+Math.max(18,Math.round(band*0.24))+"px sans-serif";
+        ctx.fillText(stamp.line2,stampX,h-band*0.28,w-36);
+      }else ctx.fillText(stamp.line1,stampX,h-band/2,w-36);
       return new Promise(function(resolve,reject){
         if(canvas.toBlob)canvas.toBlob(function(blob){
           if(blob)resolve(blob);
@@ -2501,7 +2540,7 @@
       branchId:previous.branchId,gpsPromise:previous.gpsPromise};
     /* Start the camera in this tap, before render, for user activation.
        The previous photo stays available if retaking fails. */
-    var capturePromise=dualCameraBlob(pending.o,pending.branchId,pending.isOut,pending.when);
+    var capturePromise=dualCameraBlob(pending.o,pending.branchId,pending.isOut,pending.when,previous.gpsPromise);
     clockPhotoPreview=null;clockPhotoCapturing=true;clockBusy=true;render();
     captureClockPhotoPreview(pending,capturePromise,previous);
   }
@@ -2570,9 +2609,9 @@
        button, so the permission request keeps user activation.
        Nothing uploads and the punch does not complete until the
        user keeps the previewed photo. */
-    var capturePromise=dualCameraBlob(o,branchId,isOut,when);
     pending.gpsPromise=Promise.race([ensureClockGps(o),
       new Promise(function(resolve){setTimeout(function(){resolve(clockGps);},1200);})]);
+    var capturePromise=dualCameraBlob(o,branchId,isOut,when,pending.gpsPromise);
     clockPhotoCapturing=true;clockBusy=true;render();
     captureClockPhotoPreview(pending,capturePromise,null);
   }
