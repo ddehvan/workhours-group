@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 3.02: DEV 1.6 Save threw ReferenceError: linkId is not defined
+/* ورژن 3.03: DEV 1.6 Save threw ReferenceError: linkId is not defined
    (supabase-client.js:575:39). Root cause: the invitee-link pay block
    was duplicated into updateDescendantMember, where linkId does not
    exist, and updateMyInviteeLink never saved pay at all. A no-undef
@@ -13,7 +13,7 @@ for(const dir of [root,path.join(root,"..","workhours-group-dev")]){
   ok(!auth.includes('t(mine.length?"noMemberMatch":"noMyInvitees")'),
      dir+" no undefined mine in inviteeOrgsHtml");
   ok(auth.includes('t("inviteeNoOrg")'),dir+" empty org list message");
-  const descEnd=[client.indexOf("setMemberPermissions:"),client.indexOf("deleteDescendantUser:")].filter(x=>x>client.indexOf("updateDescendantMember:")).sort((a,b)=>a-b)[0];
+  const descEnd=[client.indexOf("memberAccessPerms:"),client.indexOf("deleteDescendantUser:")].filter(x=>x>client.indexOf("updateDescendantMember:")).sort((a,b)=>a-b)[0];
   const desc=client.slice(client.indexOf("updateDescendantMember:"),descEnd);
   const link=client.slice(client.indexOf("updateMyInviteeLink:"),
     client.indexOf("deleteMyInviteeLink:"));
@@ -23,8 +23,8 @@ for(const dir of [root,path.join(root,"..","workhours-group-dev")]){
   ok(!link.includes("set_member_pay_settings"),
      dir+" invitee edit does not save financial settings");
 }
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.02"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v141"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.03"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v142"),"cache");
 /* Behaviour: member/invitee Save paths complete without financial save. */
 global.WGSupabaseConfig={url:"https://example.supabase.co",publishableKey:"pub"};
 global.localStorage={getItem:()=>JSON.stringify({access_token:"t",refresh_token:"r",

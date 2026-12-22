@@ -621,22 +621,20 @@ var WGSupa = (function () {
         }).then(function () { return r; });
       });
     },
-    setMemberPermissions: function (membershipId, canInvite, manageAccess, editFinancial) {
-      return req("POST", "/rest/v1/rpc/set_member_permissions", {
-        p_membership: membershipId,
-        p_can_invite: canInvite === "true" ? true :
-          canInvite === "false" ? false : null,
-        p_manage_access: manageAccess === "true" ? true :
-          manageAccess === "false" ? false : null,
-        p_manage_access_set: manageAccess !== undefined
-      }).then(function (r) {
-        if (editFinancial === undefined) return r;
-        return req("POST", "/rest/v1/rpc/set_member_financial_permission", {
+    memberAccessPerms: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST",
+        "/rest/v1/rpc/member_access_perms",
+        { p_org: orgId });
+    },
+    setMemberAccessType: function (membershipId, type, view, access) {
+      return req("POST",
+        "/rest/v1/rpc/set_member_access_type", {
           p_membership: membershipId,
-          p_edit_financial: editFinancial === "true" ? true :
-            editFinancial === "false" ? false : null
-        }).then(function () { return r; });
-      });
+          p_type: type,
+          p_view: !!view,
+          p_access: !!access
+        });
     },
     financialMembers: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);

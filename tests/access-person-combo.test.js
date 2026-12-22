@@ -11,6 +11,6 @@ ok(auth.indexOf('accessTypeChoice')<auth.indexOf('accessRoleChoice'),"defaults f
 ok(auth.indexOf('accessRoleChoice')<auth.indexOf('accessPersonChoice'),"person after role");
 ok(auth.includes('data-save-user-perms'),"per-user save kept");
 ok(auth.includes('data-save-financial'),"financial save kept");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.02"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v141"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.03"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v142"),"cache");
 console.log("access-person-combo",n,"ok");

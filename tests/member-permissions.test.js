@@ -1,4 +1,4 @@
-/* ورژن 3.02: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده؛ پیش‌فرض از
+/* ورژن 3.03: دسترسی‌ها در فرم دعوت و ویرایش دعوت‌شده؛ پیش‌فرض از
    تنظیمات و نسبت به نقش، با استثنای شخصی. */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
@@ -19,15 +19,15 @@ for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","
   ok(new RegExp(lang+":\\{permTitle:").test(auth),"i18n "+lang);
 ok(auth.includes("امکان دعوت دارد"),"fa checkbox label");
 ok(client.includes("row.perms = { can_invite:"),"invitation carries exception");
-ok(client.includes("set_member_permissions"),"access tab saves exceptions");
+ok(client.includes("set_member_access_type"),"access tab saves exceptions");
 ok(sql.includes("can_invite_member"),"server effective permission");
 ok(sql.includes("perms.can_invite")||sql.includes("perms -> 'can_invite'"),"sql override");
 ok(sql.includes("can_invite_member(org_id, auth.uid())"),"policy uses exception");
 ok(sql.includes("inv.perms"),"accept copies exception");
 ok(sql.includes("can_invite_override"),"lists return override");
 ok(edge.includes("m.perms?.can_invite"),"edge exception");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.02"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v141"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.03"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v142"),"cache");
 console.log("member-permissions",n,"ok");
 ok(!auth.includes("memberRows.length) return [[\"invites\""),"no invites tab from invitees alone");
 ok(auth.includes("دعوت‌ها still only with invite permission"),"bug note");

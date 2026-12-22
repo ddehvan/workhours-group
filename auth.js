@@ -511,7 +511,7 @@
     }
     lastActionAnchor="";
   },true);
-  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], financialRows = [], financialLoadFailed = false, editingFinancialId = null, editingBranch = null, editingMemberId = null, editingCustomRoleId = null, accessTypeSel = "invite", accessRoleSel = "employee", accessPersonSel = "", inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
+  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], financialRows = [], financialLoadFailed = false, editingFinancialId = null, editingBranch = null, editingMemberId = null, editingCustomRoleId = null, accessTypeSel = "invite", accessRoleSel = "employee", accessPersonSel = "", accessPersonTypeSel = "invite", memberAccessPermRows = [], inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
   var inviteEmailState = {};
   /* ورژن 2.35: پشتیبان‌گیری / برگرداندن پشتیبان (restore-backup.js) */
   var backupState = {dest:"",branch:"",branches:{},parsed:null,fileName:"",
@@ -801,6 +801,30 @@
   function accessTypeOf(id){
     return ACCESS_TYPES.find(function(x){return x.id===id;})||ACCESS_TYPES[0];
   }
+  function memberPermsOf(o,m){
+    var perms=Object.assign({},rolePermsOf(o,m&&m.role));
+    var over=Object.assign({},(m&&m.perms)||{});
+    if(typeof (m&&m.can_invite_override)==="boolean")
+      over.can_invite=m.can_invite_override;
+    if(typeof (m&&m.manage_access_override)==="boolean")
+      over.manage_access=m.manage_access_override;
+    if(typeof (m&&m.edit_financial_override)==="boolean")
+      over.edit_financial_settings=m.edit_financial_override;
+    ACCESS_TYPES.forEach(function(x){
+      [x.view,x.access].forEach(function(k){
+        if(typeof over[k]==="boolean")perms[k]=over[k];
+      });
+      if(perms[x.access])perms[x.view]=true;
+    });
+    if(m&&m.role==="manager")ACCESS_TYPES.forEach(function(x){
+      perms[x.view]=true;perms[x.access]=true;
+    });
+    return perms;
+  }
+  function myPermsOf(o){
+    return memberPermsOf(o,{role:o&&o.myRole,
+      perms:o&&o.membership&&o.membership.perms});
+  }
   function roleLabelFor(o,role){
     var c=customRoleOf(o,role);
     if(c) return c.name;
@@ -881,7 +905,7 @@
     if(isOrgBlocked(o)) return false;
     if(o.myRole==="manager") return true;
     var ov=myManageAccessOverride(o);
-    return ov!==null?ov:!!rolePermsOf(o,o.myRole).manage_access; }
+    return !!myPermsOf(o).manage_access; }
   function canDesignateAccess(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole==="manager"); }
   function myFinancialOverride(o){
     var perms=o&&o.membership&&o.membership.perms;
@@ -892,15 +916,15 @@
     if(!(spaces&&o)||spaces.owner||isOrgBlocked(o)) return false;
     if(o.myRole==="manager") return true;
     var ov=myFinancialOverride(o);
-    return ov!==null?ov:!!rolePermsOf(o,o.myRole).edit_financial_settings;
+    return !!myPermsOf(o).edit_financial_settings;
   }
   function canViewAccess(){ var o=activeOrg();
     if(!(spaces&&o)||spaces.owner||isOrgBlocked(o)) return false;
-    return canManageAccess()||!!rolePermsOf(o,o.myRole).view_access; }
+    return canManageAccess()||!!myPermsOf(o).view_access; }
   function hasFinancialView(o){ o=o||activeOrg();
     if(!(spaces&&o)||spaces.owner||isOrgBlocked(o)) return false;
     return hasFinancialPermission(o)||
-      !!rolePermsOf(o,o.myRole).view_financial_settings; }
+      !!myPermsOf(o).view_financial_settings; }
   function canSeeAccessTab(){
     return canViewAccess()||hasFinancialView(); }
   function canEditOwnFinancial(){ var o=activeOrg(); return !!(o&&!spaces.owner&&(o.myRole==="manager"||hasFinancialPermission(o))); }
@@ -1461,6 +1485,7 @@
       if(old.role&&!m.role)byId[id].role=old.role;
       if(old.pay_settings&&!m.pay_settings)
         byId[id].pay_settings=old.pay_settings;
+      if(old.perms&&!m.perms)byId[id].perms=old.perms;
       if(old.is_self)byId[id].is_self=true;
     }
     if(canManageAccess())
@@ -1476,6 +1501,10 @@
       (orgMemberRows||[]).forEach(function(m){
         if(canEditFinancialMember(m))add(m);});
     }
+    (memberAccessPermRows||[]).forEach(function(r){
+      var id=r.membership_id||r.id;
+      if(byId[id])byId[id].perms=r.perms||{};
+    });
     return order.map(function(id){return byId[id];})
       .sort(function(a,b){
         if(!!a.is_self!==!!b.is_self)return a.is_self?-1:1;
@@ -1502,23 +1531,29 @@
       '<label class="f">3. '+t("accessPerson")+'</label>'+
       hybridChoiceHtml("accessPersonChoice",opts,id,
         t("accessPerson"),null,true);
-    if(canManageAccess()&&m.role!=="manager"){
-      var designate=canDesignateAccess();
+    if(canManageAccess()&&m.role!=="manager"&&!m.is_self){
+      var type=accessTypeOf(accessPersonTypeSel);
+      var perms=memberPermsOf(o,m);
+      var accessOn=!!perms[type.access];
+      var viewOn=accessOn||!!perms[type.view];
+      var grantLocked=!!type.managerGrant&&!canDesignateAccess();
+      var typeOpts=ACCESS_TYPES.map(function(x){
+        return {value:x.id,label:t(x.label),primary:t(x.label)};
+      });
       html+='<p class="small">'+t("userPermsNote")+'</p>'+
+        '<label class="f">'+t("accessType")+'</label>'+
+        hybridChoiceHtml("accessPersonTypeChoice",typeOpts,type.id,
+          t("accessType"))+
         '<label class="checkRow"><input type="checkbox" '+
-        'data-user-perm-invite="'+esc(id)+'"'+
-        (memberPermChecked(m)?" checked":"")+'><span>'+
-        t("permInviteCheck")+'</span></label>'+
+        'id="accessPersonViewTick"'+(viewOn?" checked":"")+
+        ((grantLocked||accessOn)?" disabled":"")+'><span>'+
+        t("accessView")+'</span></label>'+
         '<label class="checkRow"><input type="checkbox" '+
-        'data-user-perm-access="'+esc(id)+'"'+
-        (memberAccessChecked(m)?" checked":"")+
-        (designate?"":" disabled")+'><span>'+
-        t("permManageAccess")+'</span></label>'+
-        '<label class="checkRow"><input type="checkbox" '+
-        'data-user-perm-financial="'+esc(id)+'"'+
-        (memberFinancialChecked(m)?" checked":"")+
-        (designate?"":" disabled")+'><span>'+
-        t("permEditFinancial")+'</span></label>'+
+        'id="accessPersonAccessTick"'+(accessOn?" checked":"")+
+        (grantLocked?" disabled":"")+'><span>'+
+        t("accessAccess")+'</span></label>'+
+        (grantLocked?'<p class="small">'+
+          t("accessOnlyManagerGrant")+'</p>':"")+
         '<button class="bigBtn teal" type="button" '+
         'data-save-user-perms="'+esc(id)+'">'+
         t("saveUserPerms")+'</button>';
@@ -2631,6 +2666,10 @@
         accessPersonSel=item.getAttribute("data-choice-value");
         editingFinancialId=null; render(); return;
       }
+      if(id==="accessPersonTypeChoice"){
+        accessPersonTypeSel=item.getAttribute("data-choice-value");
+        render(); return;
+      }
       if(id==="accessTypeChoice"||id==="accessRoleChoice"){
         if(id==="accessTypeChoice")
           accessTypeSel=item.getAttribute("data-choice-value");
@@ -2723,15 +2762,20 @@
       var again=document.getElementById("orgListSearch");if(again)again.focus();
     };
     if((b=document.getElementById("orgListMore")))b.onclick=function(){orgListShown+=WGMemberSearch.PAGE;render();};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-user-perms]"),function(btn){btn.onclick=function(){var o=selectedOrg();if(!o||!canManageAccess())return;var id=btn.getAttribute("data-save-user-perms");var m=(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var invEl=document.querySelector('[data-user-perm-invite="'+id+'"]');var accEl=document.querySelector('[data-user-perm-access="'+id+'"]');var finEl=document.querySelector('[data-user-perm-financial="'+id+'"]');var canInv=permInviteValue(!!(invEl&&invEl.checked),o,m.role);var canAcc=canDesignateAccess()?permAccessValue(!!(accEl&&accEl.checked),o,m.role):undefined;var canFin=canDesignateAccess()?permFinancialValue(!!(finEl&&finEl.checked),o,m.role):undefined;btn.disabled=true;WGSupa.setMemberPermissions(id,canInv,canAcc,canFin).then(function(){msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-user-perms]"),function(btn){btn.onclick=function(){var o=selectedOrg();if(!o||!canManageAccess())return;var id=btn.getAttribute("data-save-user-perms");var m=(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var type=accessTypeOf(accessPersonTypeSel);var viewEl=document.getElementById("accessPersonViewTick");var accessEl=document.getElementById("accessPersonAccessTick");var accessOn=!!(accessEl&&accessEl.checked);var viewOn=accessOn||!!(viewEl&&viewEl.checked);btn.disabled=true;WGSupa.setMemberAccessType(id,type.id,viewOn,accessOn).then(function(){var defaults=rolePermsOf(o,m.role);var over=Object.assign({},m.perms||{});[[type.view,viewOn],[type.access,accessOn]].forEach(function(pair){if(pair[1]===!!defaults[pair[0]])delete over[pair[0]];else over[pair[0]]=pair[1];});m.perms=over;var row=(memberAccessPermRows||[]).find(function(x){return x.membership_id===id;});if(row)row.perms=over;else memberAccessPermRows.push({membership_id:id,perms:over});msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-financial");editingFinancialId=editingFinancialId===id?null:id;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-financial]"),function(btn){btn.onclick=function(){editingFinancialId=null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay;try{pay=readMemberPay("financialEdit");}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}btn.disabled=true;WGSupa.setMemberPaySettings(id,pay).then(function(){m.pay_settings=pay;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
-    if((b=document.getElementById("accessAccessTick")))b.onchange=function(){
-      var v=document.getElementById("accessViewTick");
-      if(v){ if(b.checked){v.checked=true;v.disabled=true;}
-        else v.disabled=false; }
-    };
+    [["accessAccessTick","accessViewTick"],
+     ["accessPersonAccessTick","accessPersonViewTick"]]
+    .forEach(function(pair){
+      var a=document.getElementById(pair[0]);
+      if(a)a.onchange=function(){
+        var v=document.getElementById(pair[1]);
+        if(v){ if(a.checked){v.checked=true;v.disabled=true;}
+          else v.disabled=false; }
+      };
+    });
     if((b=document.getElementById("accessMatrixSave")))b.onclick=saveAccessMatrix;
     if((b=document.getElementById("customRoleSave")))b.onclick=saveCustomRole;
     if((b=document.getElementById("customRoleCancel")))b.onclick=function(){editingCustomRoleId=null;render();};
@@ -2964,6 +3008,7 @@
       if(o && WGSupa.isUuid(o.id) && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
         if(canSeeBranches()) jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){branchRows=[];if(!preserveMsg){lastActionAnchor="";lastActionSection="branchesCard";msgSeq++;msg=friendly(e);msgErr=true;}}));
         if(canSeeOrgMembers()) jobs.push(WGSupa.orgMembersBelow(o.id).then(function(r){orgMemberRows=r||[];}).catch(function(){orgMemberRows=[];}));
+        if(canManageAccess()) jobs.push(WGSupa.memberAccessPerms(o.id).then(function(r){memberAccessPermRows=r||[];}).catch(function(){memberAccessPermRows=[];}));
         if(!isProgramManager()) jobs.push(WGSupa.financialMembers(o.id).then(function(r){financialRows=r||[];financialLoadFailed=false;var self=financialRows.find(function(m){return m.is_self;});if(self&&o.membership)o.membership.pay_settings=self.pay_settings;}).catch(function(){financialRows=[];financialLoadFailed=!(o.membership&&o.membership.pay_settings);}));
         if(canInvite()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
       }
