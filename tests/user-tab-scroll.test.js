@@ -1,0 +1,17 @@
+"use strict";
+const assert=require("assert"),fs=require("fs");
+let n=0;
+const auth=fs.readFileSync(__dirname+"/../auth.js","utf8");
+const index=fs.readFileSync(__dirname+"/../index.html","utf8");
+const app=fs.readFileSync(__dirname+"/../app.js","utf8");
+const sw=fs.readFileSync(__dirname+"/../sw.js","utf8");
+assert.ok(auth.includes("function scrollUserPanel()"),"helper");n++;
+assert.ok(auth.includes('if(profileMissing().length){ window.scrollTo({top:0,behavior:"smooth"}); return; }'),"incomplete top");n++;
+assert.ok(auth.includes('document.getElementById("supaOut")'),"complete logout");n++;
+assert.ok(auth.includes("out.getBoundingClientRect().bottom+window.scrollY-window.innerHeight+120"),"logout above bottom nav");n++;
+assert.ok(auth.includes('if(orgTab==="user") scrollUserPanel();'),"user tab uses helper");n++;
+assert.ok(auth.includes('render(); scrollUserPanel();'),"header user uses helper");n++;
+assert.ok(index.includes("Version 3.44"),"version");n++;
+assert.ok(app.includes('version:"ورژن 3.44"'),"fa version");n++;
+assert.ok(sw.includes("workhours-group-v183"),"cache");n++;
+console.log("user-tab-scroll.test.js: "+n+" checks passed");

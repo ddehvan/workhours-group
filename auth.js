@@ -1254,6 +1254,15 @@
     var u=WGSupa.user()||{};
     return WGProfile.missing(spaces&&spaces.profile, u.user_metadata);
   }
+  /* Davoud Dec 22: User tab opens at top while profile is incomplete;
+     with a complete profile it lands at the bottom, on Sign out. */
+  function scrollUserPanel(){
+    if(profileMissing().length){ window.scrollTo({top:0,behavior:"smooth"}); return; }
+    var out=document.getElementById("supaOut");
+    if(!out){ window.scrollTo({top:0,behavior:"smooth"}); return; }
+    var y=out.getBoundingClientRect().bottom+window.scrollY-window.innerHeight+120;
+    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+  }
   function genderChoice(id, selected){
     return choiceHtml(id, [{value:"",label:t("selectGender")},
       {value:"female",label:t("genderFemale")},
@@ -3594,11 +3603,13 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-org-tab]"),function(btn){btn.onclick=function(){
       syncInviteDraftFromDom(); orgTab=btn.getAttribute("data-org-tab");
       savePref("org-tab",orgTab);
-      render(); window.scrollTo({top:0,behavior:"smooth"});
+      render();
+      if(orgTab==="user") scrollUserPanel();
+      else window.scrollTo({top:0,behavior:"smooth"});
     };});
     if((b=document.getElementById("headerUser")))b.onclick=function(){
       orgTab="user"; savePref("org-tab",orgTab);
-      render(); window.scrollTo({top:0,behavior:"smooth"});
+      render(); scrollUserPanel();
     };
     if((b=document.getElementById("openTemplateSettings")))b.onclick=function(){
       syncInviteDraftFromDom(); orgTab="settings";
