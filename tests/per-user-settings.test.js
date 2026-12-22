@@ -1,7 +1,7 @@
 "use strict";
-/* ورژن 3.05: همه تنظیمات مختص کاربر است و جدا ذخیره می‌شود.
+/* ورژن 3.06: همه تنظیمات مختص کاربر است و جدا ذخیره می‌شود.
    User 2 changing his settings must not change user 1's;
-   permissions/settings are not shown to everyone; ورژن 3.05: همه تنظیمات و پشتیبان دارند. */
+   permissions/settings are not shown to everyone; ورژن 3.06: همه تنظیمات و پشتیبان دارند. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js"),client=read("supabase-client.js"),
@@ -21,7 +21,7 @@ ok(client.includes("{ user_id: u.id, org_id: orgId, settings: settings || {} }")
 /* Saves never touch the shared organization row. */
 ok(auth.includes("setRolePermissions(o.id,role,perms)"),"role defaults governing copy");
 ok(auth.includes("saveMySettings(o,{inviteTemplates:templates,inviteTemplateLang:d.settingsLang})"),"template saved for this organization");
-ok(!auth.includes("updateOrganization(o.id,{payroll_rules"),"no shared settings write");
+ok(!auth.includes("updateOrganization(o.id,{payroll_rules")&&auth.includes("setOrgWeekStart(o.id,values.weekStart)"),"only manager week-start org policy write");
 ok(sql.includes("create policy orgs_owner_update"),"org row owner only");
 ok(sql.includes("drop policy if exists orgs_manager_update"),"manager cannot edit shared row");
 
@@ -38,7 +38,7 @@ ok(sql.includes("where p.platform_owner"),"seed program manager copy");
 ok(sql.includes("where m.role = 'manager' and m.active"),"seed manager copy");
 ok(sql.includes("on conflict (user_id, org_id) do nothing"),"seed idempotent");
 
-/* ورژن 3.05: همه تنظیمات و پشتیبان دارند; content personalized,
+/* ورژن 3.06: همه تنظیمات و پشتیبان دارند; content personalized,
    org permissions only manager/owner, no template note for sales. */
 const tabs=auth.slice(auth.indexOf("function bottomTabs()"),auth.indexOf("var NAV_ICONS"));
 ok(tabs.includes('var settings=["settings",t("settings")]'),"settings tab for all");
@@ -52,6 +52,6 @@ ok(auth.includes("inviteDraft={orgId:\"\",name:\"\""),"draft reset on user chang
 ok(auth.includes("backupState={dest:\"\""),"backup form reset");
 ok(auth.includes("memberFilters={invitees:"),"filters reset");
 
-ok(read("index.html").includes("Version 3.05"),"version");
-ok(read("sw.js").includes("workhours-group-v144"),"cache");
+ok(read("index.html").includes("Version 3.06"),"version");
+ok(read("sw.js").includes("workhours-group-v145"),"cache");
 console.log("per-user-settings tests passed:",n);

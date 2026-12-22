@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 3.05: محدوده بخش چک‌لیست چندانتخابی است، نه کومبوباکس
+/* ورژن 3.06: محدوده بخش چک‌لیست چندانتخابی است، نه کومبوباکس
    تک‌انتخابی، و «(اختیاری)» از عنوان حذف شد (Davoud Dec 20:
    «امکان انتخاب داشته باشد مانند چک کومبو باکس یا چک لیست،
    اون اختیاری رو هم از عنوان حذف کن»). */
@@ -27,7 +27,7 @@ ok(!/inviteBranch:"[^"]*[（(]/.test(auth), "no optional in any language title")
 ok(auth.includes("function readBranchChecklist(prefix)"), "read checked ids");
 ok(auth.includes("function memberBranchIds(m)"), "member branch ids");
 ok(auth.includes("branchNamesOf(memberBranchIds(i))"), "pending list shows بخش‌ها");
-ok(auth.includes('var branches=isProgramManager()?null:readBranchChecklist("inviteBranch");'), "selected branches read on send, owner scope null");
+ok(auth.includes('var branches=!canSeeBranches()?null:readBranchChecklist("inviteBranch");'), "selected branches read on send, owner scope null");
 ok(auth.includes("WGSupa.invite(o.id,email,role,branches,"), "branches passed to invite");
 ok(client.includes("branch_ids: ids"), "branch_ids saved on invitation");
 ok(client.includes("branch_id: ids ? ids[0] : null"), "first branch kept for compat");
@@ -40,6 +40,6 @@ ok((auth.match(/allBranches:"/g) || []).length === 14, "all-departments in 14 la
 ok((auth.match(/inviteBranch:"/g) || []).length === 14, "scope label in 14 languages");
 ok((auth.match(/branchPickOne:"/g) || []).length === 14, "pick-one in 14 languages");
 ok((auth.match(/branchScopeSetup:"/g) || []).length === 14, "setup note in 14 languages");
-ok(read("index.html").includes("Version 3.05"), "version 2.68");
-ok(read("sw.js").includes("workhours-group-v144"), "cache v107");
+ok(read("index.html").includes("Version 3.06"), "version 2.68");
+ok(read("sw.js").includes("workhours-group-v145"), "cache v107");
 console.log("invite-branch-choice.test.js: " + n + " checks passed");

@@ -16,16 +16,16 @@ function has(s, m) { ok(auth.includes(s), m); }
 function lacks(s, m) { ok(!auth.includes(s), m); }
 
 /* Program manager (platform owner) gating */
-has('function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||rolePermsOf(o,o.myRole).manage_branches)); }',
-  "org manager or manage-branches role manages departments, owner excluded");
-has('function canSeeBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }',
-  "program manager cannot see departments even as deputy");
+has('function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||myPermsOf(o).manage_branches)); }',
+  "org manager or designated manage-branches person manages departments, owner excluded");
+has('function canSeeBranches(org){ var o=org||activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole&&(o.myRole==="manager"||myPermsOf(o).view_branches||myPermsOf(o).manage_branches)); }',
+  "ordinary user without branches view/access cannot see departments");
 has('if(canSeeBranches()) tabs.push(["branches",t("branches")]);',
   "departments tab only when visible");
 has('if(!tabs.some(function(tab){return tab[0]===orgTab;})) orgTab=tabs[0][0];',
   "stored branches tab falls back for program manager");
-has('if(canSeeBranches()) jobs.push(WGSupa.branches(o.id)',
-  "2.64: branch rows not loaded for program manager at all");
+has('if(!isProgramManager()) jobs.push(WGSupa.branches(o.id)',
+  "branch rows load for clock scope, UI info still permission-gated");
 has('var branchesPanel=showBranches?', "no departments panel for program manager");
 lacks('function canManageBranches(){ return canManageOrg(); }', "old owner-inclusive gating gone");
 

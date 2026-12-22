@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 3.05: empty organization name tapped بساز gave no
+/* ورژن 3.06: empty organization name tapped بساز gave no
    notification (silent return). Required validation is red,
    in place under the field, focused, never silent. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
@@ -25,6 +25,6 @@ ok(auth.includes('fieldError("editOrgName-"+id'),"org edit");
 ok(auth.includes('fieldError(!f.first_name?"profileFirst":"profileLast"'),"profile");
 ok(read("styles.css").includes(".fieldInvalid{border-color:#d93636!important;background:#ffe3e3!important"),"red border and background until filled");
 ok(auth.includes("String(el.value||\"\").trim()"),"clears only when filled");
-ok(read("index.html").includes("Version 3.05"),"version");
-ok(read("sw.js").includes("workhours-group-v144"),"cache");
+ok(read("index.html").includes("Version 3.06"),"version");
+ok(read("sw.js").includes("workhours-group-v145"),"cache");
 console.log("required-validation tests passed:",n);
