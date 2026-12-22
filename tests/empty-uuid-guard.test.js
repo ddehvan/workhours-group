@@ -12,8 +12,8 @@ ok(auth.includes("if(!WGSupa.isUuid(dest)"),"backup branches only for valid org"
 ok(auth.includes("WGSupa.isUuid(o.id)"),"loadOrgData branches only for valid org");
 ok(auth.includes("loadOrgData({preserveMsg:true}).catch(function(){})"),"reload cannot replace save success");
 ok(auth.includes('msg=t("memberSaved")'),"member save success retained");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.70"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v209"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.71"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v210"),"cache");
 // Behaviour: branches("") and other empty-UUID reads make no fetch call.
 global.WGSupabaseConfig={url:"https://example.supabase.co",publishableKey:"pub"};
 global.localStorage={getItem:()=>JSON.stringify({access_token:"t",refresh_token:"r",expires_at:Date.now()+3600000,user:{id:"123e4567-e89b-42d3-a456-426614174000",email:"a@example.com"}}),setItem:()=>{},removeItem:()=>{}};

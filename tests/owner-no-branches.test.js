@@ -7,8 +7,8 @@ const assert = require("assert"), fs = require("fs"), path = require("path");
 const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const auth = read("auth.js");
 let n = 0; function ok(c, m) { assert.ok(c, m); n++; }
-ok(read("index.html").includes("Version 3.70"), "version 2.68");
-ok(read("sw.js").includes("workhours-group-v209"), "cache v107");
+ok(read("index.html").includes("Version 3.71"), "version 2.68");
+ok(read("sw.js").includes("workhours-group-v210"), "cache v107");
 ok(auth.includes("function isProgramManager(){ return !!(spaces&&spaces.owner); }"), "helper");
 ok(auth.includes("(!canSeeBranches()?'':'<label class=\"f\">'+t(\"inviteBranch\")+'</label>'+branchChoice())"),
    "invite form hides branch checklist without branches permission");

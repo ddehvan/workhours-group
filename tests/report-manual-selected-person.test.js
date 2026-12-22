@@ -21,8 +21,8 @@ for(const dir of [root,dev]){
 const sql=fs.readFileSync(path.join(root,'supabase/report-manual-selected-person.sql'),'utf8');
 ok(sql.includes('row_out.user_id <> target.user_id'),'SQL selected user guard');
 ok(sql.includes('old_row.user_id <> target.user_id'),'SQL edit selected user guard');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.70'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v209'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.83'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v84'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.71'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v210'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.84'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v85'),'DEV cache');
 console.log('report-manual-selected-person',n,'checks passed');

@@ -3872,7 +3872,7 @@
     syncHeaderUser(u);
     syncHeaderSpaces(u);
     host.innerHTML = (u ? "" : publicHtml()) +
-      (u ? "" : '<section class="card" id="authSection"><h2>' + t(signupForm ? "signUp" : "signInTitle") + "</h2>") +
+      (u ? "" : '<section class="card" id="authSection" data-no-fold="1"><h2>' + t(signupForm ? "signUp" : "signInTitle") + "</h2>") +
       (u ? "" : '<p class="small">' + esc(status) + "</p>") +
       (u ? ""
          : (inviteLink && inviteLink.state==="invalid" ? '<p class="small">' + t("inviteLinkInvalid") + "</p>" : "") +

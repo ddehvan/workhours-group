@@ -32,7 +32,7 @@ ok(client.includes("invited_by_email: String((api.user()"),"invite row stores in
   const m=auth.match(new RegExp(l+":\\{managerInviteSelf:"));
   ok(!!m,"managerInviteSelf in "+l);
 });
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.70"),"version");
-ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 3.70"'),"FA ورژن");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v209"),"cache v107");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.71"),"version");
+ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 3.71"'),"FA ورژن");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v210"),"cache v107");
 console.log("create-org-manager-invite tests passed:",n);

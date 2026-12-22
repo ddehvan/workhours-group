@@ -17,8 +17,8 @@ for(const dir of [root,dev]){
  ok(auth.includes('reportClockOpen=el.open')&&auth.includes('reportSalesOpen=el.open'),'fold state kept on rerender');
  ok(fs.readFileSync(path.join(dir,'styles.css'),'utf8').includes('.reportFold>summary'),'fold styling');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.70'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v209'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.83'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v84'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.71'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v210'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.84'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v85'),'DEV cache');
 console.log('report-show-more',n,'checks passed');
