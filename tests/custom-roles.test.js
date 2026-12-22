@@ -1,4 +1,4 @@
-/* ورژن 2.99: نقش‌های عمومی + نقش اختصاصی هر مجموعه */
+/* ورژن 3.00: نقش‌های عمومی + نقش اختصاصی هر مجموعه */
 const fs=require("fs");let n=0;
 function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8");
@@ -14,11 +14,11 @@ for(const fa of ["مدیر مجموعه","معاون مدیر","مدیر فرو�
   ok(auth.includes(fa)||tpl.includes(fa),"fa role "+fa);
 ok(auth.includes("COMMON_ROLE_PERMS"),"common default permissions");
 ok(auth.includes("customRolesHtml(o)"),"custom role settings");
-ok(auth.includes("data-custom-role-perm"),"permission checkboxes");
+ok(auth.includes("accessMatrixHtml(o)"),"custom perms via matrix");
 ok(auth.includes("customRoleLevel"),"hierarchy level field");
 ok(auth.includes("allRolesOf(o)"),"invite roles include custom");
 ok(auth.includes("roleLabelFor(memberOrg(m),m.role)"),"member edit/list custom label");
-ok(auth.includes("customRolesOf(o).map"),"invite permission settings include custom");
+ok(auth.includes("allRolesOf(o)"),"role combo includes custom");
 ok(client.includes("/rest/v1/organization_roles?org_id=eq."),"load only org custom roles");
 ok(client.includes("createOrganizationRole"),"create custom role");
 ok(client.includes("updateOrganizationRole"),"edit custom role");
@@ -32,6 +32,6 @@ ok(sql.includes("custom_role_in_use"),"delete in-use guard");
 ok(sql.includes("guard_membership_role"),"membership role guard");
 ok(sql.includes("guard_invitation_role"),"invitation role guard");
 ok(setup.includes("public.organization_roles"),"fresh setup includes custom roles");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.99"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v138"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.00"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v139"),"cache");
 console.log("custom-roles",n,"ok");

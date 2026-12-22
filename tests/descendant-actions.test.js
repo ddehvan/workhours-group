@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.99: higher manager sees all descendants (Maryam invited
+/* ورژن 3.00: higher manager sees all descendants (Maryam invited
    by Elina) with ویرایش/حذف/بلاک/ارسال دعوتنامه, not only direct
    invitees. Ancestors + org manager + program manager. */
 const fs = require("fs");
@@ -62,6 +62,6 @@ ok(sql.includes("blocked boolean"), "members rpc returns blocked");
 ok(!sql.includes("public.shifts") && !sql.includes("group_members") &&
    !sql.includes("workspace_id") && !sql.includes("group_invites"),
   "no dropped table names");
-ok(fs.readFileSync("index.html", "utf8").includes("Version 2.99"), "version");
-ok(fs.readFileSync("sw.js", "utf8").includes("workhours-group-v138"), "cache");
+ok(fs.readFileSync("index.html", "utf8").includes("Version 3.00"), "version");
+ok(fs.readFileSync("sw.js", "utf8").includes("workhours-group-v139"), "cache");
 console.log("descendant-actions", n, "ok");

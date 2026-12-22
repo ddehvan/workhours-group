@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.99: fresh app (no user at all) -> registration form first,
+/* ورژن 3.00: fresh app (no user at all) -> registration form first,
    first registered user becomes program manager; afterwards
    registration is invite-only again. */
 const fs = require("fs");
@@ -13,8 +13,8 @@ const auth = read("auth.js");
 const client = read("supabase-client.js");
 const sql = read("supabase/first-run-bootstrap.sql");
 
-ok(read("index.html").includes("Version 2.99"), "version 2.68");
-ok(read("sw.js").includes("workhours-group-v138"), "cache v107");
+ok(read("index.html").includes("Version 3.00"), "version 2.68");
+ok(read("sw.js").includes("workhours-group-v139"), "cache v107");
 
 // detection: anon boolean RPC, only when signed out and no invite link
 ok(client.includes('/rest/v1/rpc/app_needs_bootstrap'), "bootstrap RPC called");

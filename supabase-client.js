@@ -403,6 +403,18 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/set_effective_invite_roles",
         { p_org: orgId, p_roles: roles || {} });
     },
+    effectiveRolePermissions: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve(null);
+      return req("POST",
+        "/rest/v1/rpc/effective_role_permissions",
+        { p_org: orgId });
+    },
+    setRolePermissions: function (orgId, role, perms) {
+      return req("POST",
+        "/rest/v1/rpc/set_role_permissions",
+        { p_org: orgId, p_role: role,
+          p_perms: perms || {} });
+    },
     updateOrganization: function (id, row) {
       return req("PATCH", "/rest/v1/organizations?id=eq." + id, row,
         true, { "Prefer": "return=representation" });

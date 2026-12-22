@@ -444,8 +444,8 @@
     uk:{searchChoice:"Пошук...",noChoiceMatch:"Збігів не знайдено."}
   };
   var COMMON_ROLE_STR={
-    en:{salesperson:"Salesperson",warehouse_worker:"Warehouse worker",driver:"Driver",installer:"Installer",commonRolesTitle:"Common roles",commonRolesNote:"These roles exist in every organization. The program manager is separate and is not an organization role.",customRolesTitle:"Custom roles for this organization",customRolesNote:"Only this organization sees these roles. Its manager can create, edit and delete them.",customRoleName:"Custom role name",customRoleLevel:"Hierarchy level (1 is highest below the organization manager)",customRolePerms:"Permissions",permViewMembers:"View members",permViewReports:"View reports",permEditRecords:"Edit records",permDeleteRecords:"Delete records",permManageBranches:"Manage departments",permExportPayroll:"Export payroll",addCustomRole:"Add custom role",saveCustomRole:"Save custom role",customRoleSaved:"Custom role saved.",customRoleDeleted:"Custom role deleted.",confirmDeleteCustomRole:"Delete custom role {name}?",customRoleNameRequired:"Enter the custom role name.",customRoleSetup:"Custom roles need the one-time database update in supabase/custom-roles.sql. Run that file once in Supabase SQL Editor, then try again.",customRoleInUse:"This custom role is still used by a member or invitation. Change their role first, then delete it.",noCustomRoles:"No custom role yet.",roleLevel:"Level {level}"},
-    fa:{salesperson:"فروشنده",warehouse_worker:"انباردار",driver:"راننده",installer:"نصاب",commonRolesTitle:"نقش‌های عمومی",commonRolesNote:"این نقش‌ها در همه‌ی مجموعه‌ها هستند. مدیر برنامه جدا است و نقش مجموعه نیست.",customRolesTitle:"نقش‌های اختصاصی این مجموعه",customRolesNote:"فقط همین مجموعه این نقش‌ها را می‌بیند. مدیر همین مجموعه می‌تواند آن‌ها را بسازد، ویرایش و حذف کند.",customRoleName:"نام نقش اختصاصی",customRoleLevel:"سطح سلسله‌مراتب (۱ بالاترین سطح زیر مدیر مجموعه است)",customRolePerms:"دسترسی‌ها",permViewMembers:"دیدن اعضا",permViewReports:"دیدن گزارش‌ها",permEditRecords:"ویرایش رکوردها",permDeleteRecords:"حذف رکوردها",permManageBranches:"مدیریت بخش‌ها",permExportPayroll:"خروجی حقوق",addCustomRole:"افزودن نقش اختصاصی",saveCustomRole:"ذخیره نقش اختصاصی",customRoleSaved:"نقش اختصاصی ذخیره شد.",customRoleDeleted:"نقش اختصاصی حذف شد.",confirmDeleteCustomRole:"نقش اختصاصی {name} حذف شود؟",customRoleNameRequired:"نام نقش اختصاصی را وارد کنید.",customRoleSetup:"نقش‌های اختصاصی به به‌روزرسانی یک‌باره دیتابیس در supabase/custom-roles.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.",customRoleInUse:"این نقش اختصاصی هنوز برای یک عضو یا دعوتنامه استفاده می‌شود. اول نقش او را عوض کنید، بعد حذف کنید.",noCustomRoles:"هنوز نقش اختصاصی نیست.",roleLevel:"سطح {level}"},
+    en:{salesperson:"Salesperson",warehouse_worker:"Warehouse worker",driver:"Driver",installer:"Installer",commonRolesTitle:"Common roles",commonRolesNote:"These roles exist in every organization. The program manager is separate and is not an organization role.",customRolesTitle:"Custom roles for this organization",customRolesNote:"Only this organization sees these roles. Its manager can create, edit and delete them.",customRoleName:"Custom role name",customRoleLevel:"Hierarchy level (1 is highest below the organization manager)",customRolePerms:"Permissions",permViewMembers:"View members",permViewReports:"View reports",permEditRecords:"Edit records",permDeleteRecords:"Delete records",permManageBranches:"Manage departments",permExportPayroll:"Export payroll",addCustomRole:"Add custom role",saveCustomRole:"Save custom role",customRoleSaved:"Custom role saved.",customRoleDeleted:"Custom role deleted.",confirmDeleteCustomRole:"Delete custom role {name}?",customRoleNameRequired:"Enter the custom role name.",customRoleSetup:"Custom roles need the one-time database update in supabase/custom-roles.sql. Run that file once in Supabase SQL Editor, then try again.",customRoleInUse:"This custom role is still used by a member or invitation. Change their role first, then delete it.",noCustomRoles:"No custom role yet.",roleLevel:"Level {level}",accessType:"Access type",accessRole:"Role",accessView:"View",accessAccess:"Access",accessSave:"Save access",accessSaved:"Access saved.",accessNote:"Choose an access type and a role. Access automatically includes view. These are role defaults for new users; personal exceptions stay.",accessManagerFixed:"The organization manager always has view and access.",accessCommonRole:"Common role",accessCustomRole:"Custom role",accessInvite:"Invitations",accessMembers:"Members",accessReports:"Reports and payroll export",accessRecords:"Records",accessDeleteRecords:"Delete records",accessBranches:"Departments",accessFinancial:"Financial settings",accessManage:"Access management",accessOnlyManagerGrant:"Only the organization manager can grant this access."},
+    fa:{salesperson:"فروشنده",warehouse_worker:"انباردار",driver:"راننده",installer:"نصاب",commonRolesTitle:"نقش‌های عمومی",commonRolesNote:"این نقش‌ها در همه‌ی مجموعه‌ها هستند. مدیر برنامه جدا است و نقش مجموعه نیست.",customRolesTitle:"نقش‌های اختصاصی این مجموعه",customRolesNote:"فقط همین مجموعه این نقش‌ها را می‌بیند. مدیر همین مجموعه می‌تواند آن‌ها را بسازد، ویرایش و حذف کند.",customRoleName:"نام نقش اختصاصی",customRoleLevel:"سطح سلسله‌مراتب (۱ بالاترین سطح زیر مدیر مجموعه است)",customRolePerms:"دسترسی‌ها",permViewMembers:"دیدن اعضا",permViewReports:"دیدن گزارش‌ها",permEditRecords:"ویرایش رکوردها",permDeleteRecords:"حذف رکوردها",permManageBranches:"مدیریت بخش‌ها",permExportPayroll:"خروجی حقوق",addCustomRole:"افزودن نقش اختصاصی",saveCustomRole:"ذخیره نقش اختصاصی",customRoleSaved:"نقش اختصاصی ذخیره شد.",customRoleDeleted:"نقش اختصاصی حذف شد.",confirmDeleteCustomRole:"نقش اختصاصی {name} حذف شود؟",customRoleNameRequired:"نام نقش اختصاصی را وارد کنید.",customRoleSetup:"نقش‌های اختصاصی به به‌روزرسانی یک‌باره دیتابیس در supabase/custom-roles.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.",customRoleInUse:"این نقش اختصاصی هنوز برای یک عضو یا دعوتنامه استفاده می‌شود. اول نقش او را عوض کنید، بعد حذف کنید.",noCustomRoles:"هنوز نقش اختصاصی نیست.",roleLevel:"سطح {level}",accessType:"نوع دسترسی",accessRole:"نقش",accessView:"مشاهده",accessAccess:"دسترسی",accessSave:"ذخیره دسترسی",accessSaved:"دسترسی ذخیره شد.",accessNote:"نوع دسترسی و نقش را انتخاب کنید. دسترسی، مشاهده را خودکار شامل می‌شود. این‌ها پیش‌فرض نقش برای کاربران جدید است و استثنای شخصی می‌ماند.",accessManagerFixed:"مدیر مجموعه همیشه مشاهده و دسترسی دارد.",accessCommonRole:"نقش عمومی",accessCustomRole:"نقش اختصاصی",accessInvite:"دعوت‌ها",accessMembers:"اعضا",accessReports:"گزارش‌ها و خروجی حقوق",accessRecords:"رکوردها",accessDeleteRecords:"حذف رکوردها",accessBranches:"بخش‌ها",accessFinancial:"تنظیمات مالی",accessManage:"مدیریت دسترسی‌ها",accessOnlyManagerGrant:"فقط مدیر مجموعه می‌تواند این دسترسی را بدهد."},
     tr:{salesperson:"Satış elemanı",warehouse_worker:"Depo görevlisi",driver:"Şoför",installer:"Montajcı",commonRolesTitle:"Genel roller",commonRolesNote:"Bu roller her kuruluşta vardır. Program yöneticisi ayrıdır ve kuruluş rolü değildir.",customRolesTitle:"Bu kuruluşa özel roller",customRolesNote:"Bu rolleri yalnızca bu kuruluş görür. Yöneticisi oluşturabilir, düzenleyebilir ve silebilir.",customRoleName:"Özel rol adı",customRoleLevel:"Hiyerarşi seviyesi (1, kuruluş yöneticisinin altındaki en yüksek seviyedir)",customRolePerms:"İzinler",permViewMembers:"Üyeleri görme",permViewReports:"Raporları görme",permEditRecords:"Kayıtları düzenleme",permDeleteRecords:"Kayıtları silme",permManageBranches:"Bölümleri yönetme",permExportPayroll:"Ücret çıktısı",addCustomRole:"Özel rol ekle",saveCustomRole:"Özel rolü kaydet",customRoleSaved:"Özel rol kaydedildi.",customRoleDeleted:"Özel rol silindi.",confirmDeleteCustomRole:"{name} özel rolü silinsin mi?",customRoleNameRequired:"Özel rol adını girin.",customRoleSetup:"Özel roller için supabase/custom-roles.sql dosyasındaki tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor’da bir kez çalıştırıp tekrar deneyin.",customRoleInUse:"Bu özel rol hâlâ bir üye veya davette kullanılıyor. Önce rolünü değiştirin, sonra silin.",noCustomRoles:"Henüz özel rol yok.",roleLevel:"Seviye {level}"}
   };
   function t(k) { return (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || k; }
@@ -511,7 +511,7 @@
     }
     lastActionAnchor="";
   },true);
-  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], financialRows = [], financialLoadFailed = false, editingFinancialId = null, editingBranch = null, editingMemberId = null, editingCustomRoleId = null, inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
+  var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], financialRows = [], financialLoadFailed = false, editingFinancialId = null, editingBranch = null, editingMemberId = null, editingCustomRoleId = null, accessTypeSel = "invite", accessRoleSel = "employee", inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
   var inviteEmailState = {};
   /* ورژن 2.35: پشتیبان‌گیری / برگرداندن پشتیبان (restore-backup.js) */
   var backupState = {dest:"",branch:"",branches:{},parsed:null,fileName:"",
@@ -576,7 +576,7 @@
     backupState={dest:"",branch:"",branches:{},parsed:null,fileName:"",busy:false,status:"",statusErr:false,emailTick:false,email:""};
     orgSearch=""; orgPickerOpen=false; createOrgOpen=false;
     orgListSearch=""; orgListShown=50; editingOrgId="";
-    editingBranch=null; editingMemberId=null; editingCustomRoleId=null; inviteeOrgRows={};
+    editingBranch=null; editingMemberId=null; editingCustomRoleId=null; accessTypeSel="invite"; accessRoleSel="employee"; inviteeOrgRows={};
     inviteEmailState={}; branchRows=[]; inviteRows=[]; orgMemberRows=[];
     personalPhotoCount=null; personalPhotoKey="";
     if(uid){
@@ -747,7 +747,17 @@
   /* ورژن 2.69: نقش‌های عمومی همه‌ی مجموعه‌ها. مدیر برنامه جدا و
      ثابت است؛ مدیر مجموعه بالاترین نقش داخل مجموعه است. */
   var ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,salesperson:6,warehouse_worker:7,driver:8,installer:9,employee:10};
-  var ROLE_PERM_KEYS=["can_invite","manage_access","edit_financial_settings","view_members","view_reports","edit_records","delete_records","manage_branches","export_payroll"];
+  var ROLE_PERM_KEYS=["can_invite","manage_access","edit_financial_settings","view_members","view_reports","edit_records","delete_records","manage_branches","export_payroll","view_invitees","manage_members","view_records","view_branches","view_financial_settings","view_access"];
+  var ACCESS_TYPES=[
+    {id:"invite",label:"accessInvite",view:"view_invitees",access:"can_invite"},
+    {id:"members",label:"accessMembers",view:"view_members",access:"manage_members"},
+    {id:"reports",label:"accessReports",view:"view_reports",access:"export_payroll"},
+    {id:"records",label:"accessRecords",view:"view_records",access:"edit_records"},
+    {id:"delete_records",label:"accessDeleteRecords",view:"view_records",access:"delete_records"},
+    {id:"branches",label:"accessBranches",view:"view_branches",access:"manage_branches"},
+    {id:"financial",label:"accessFinancial",view:"view_financial_settings",access:"edit_financial_settings",managerGrant:true},
+    {id:"access",label:"accessManage",view:"view_access",access:"manage_access",managerGrant:true}
+  ];
   var COMMON_ROLE_PERMS={
     manager:{can_invite:true,manage_access:true,edit_financial_settings:true,view_members:true,view_reports:true,edit_records:true,delete_records:true,manage_branches:true,export_payroll:true},
     assistant_manager:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
@@ -773,8 +783,23 @@
   }
   function rolePermsOf(o,role){
     var c=customRoleOf(o,role);
-    if(c) return Object.assign({},c.perms||{},{can_invite:!!c.can_invite});
-    return COMMON_ROLE_PERMS[role]||{};
+    var base=c?Object.assign({},c.perms||{},{can_invite:!!c.can_invite}):
+      Object.assign({},COMMON_ROLE_PERMS[role]||{});
+    var policy=(o&&o.effectiveRolePermissions)||
+      ((o&&o.mySettings&&o.mySettings.rolePermissions)||{});
+    if(policy&&policy[role]) Object.assign(base,policy[role]);
+    if(o&&role!=="manager"){
+      var inv=inviteRolesOf(o);
+      if(role in inv) base.can_invite=!!inv[role];
+    }
+    ACCESS_TYPES.forEach(function(x){
+      if(base[x.access]) base[x.view]=true;
+    });
+    if(role==="manager") ROLE_PERM_KEYS.forEach(function(k){base[k]=true;});
+    return base;
+  }
+  function accessTypeOf(id){
+    return ACCESS_TYPES.find(function(x){return x.id===id;})||ACCESS_TYPES[0];
   }
   function roleLabelFor(o,role){
     var c=customRoleOf(o,role);
@@ -869,7 +894,15 @@
     var ov=myFinancialOverride(o);
     return ov!==null?ov:!!rolePermsOf(o,o.myRole).edit_financial_settings;
   }
-  function canSeeAccessTab(){ return canManageAccess()||hasFinancialPermission(); }
+  function canViewAccess(){ var o=activeOrg();
+    if(!(spaces&&o)||spaces.owner||isOrgBlocked(o)) return false;
+    return canManageAccess()||!!rolePermsOf(o,o.myRole).view_access; }
+  function hasFinancialView(o){ o=o||activeOrg();
+    if(!(spaces&&o)||spaces.owner||isOrgBlocked(o)) return false;
+    return hasFinancialPermission(o)||
+      !!rolePermsOf(o,o.myRole).view_financial_settings; }
+  function canSeeAccessTab(){
+    return canViewAccess()||hasFinancialView(); }
   function canEditOwnFinancial(){ var o=activeOrg(); return !!(o&&!spaces.owner&&(o.myRole==="manager"||hasFinancialPermission(o))); }
   function memberFinancialOverride(m){
     if(m&&typeof m.edit_financial_override==="boolean") return m.edit_financial_override;
@@ -1357,55 +1390,63 @@
     if(!o) return reset+dev;
     return '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+reset+dev;
   }
-  function inviteRolesHtml(o){
-    if(!o||!canManageAccess()) return "";
-    /* ورژن 2.53: show the governing copy (مدیر مجموعه), not a
-       personal copy, so unchecking مدیر فروش really applies.
-       ورژن 2.69: common roles + this organization's custom roles. */
-    var roles=inviteRolesOf(o);
-    var keys=INVITE_ROLE_KEYS.concat(customRolesOf(o).map(function(r){return r.role_key;}));
-    return '<section class="card" id="inviteRolesSettings"><h2>'+t("inviteRolesTitle")+' · '+esc(o.name)+'</h2>'+
-      '<p class="small">'+t("inviteRolesNote")+'</p>'+
-      '<h3>'+t("commonRolesTitle")+'</h3><p class="small">'+t("commonRolesNote")+'</p>'+
-      keys.map(function(r){
-        var checked=(r in roles)?!!roles[r]:!!rolePermsOf(o,r).can_invite;
-        return '<label class="checkRow"><input type="checkbox" data-invite-role="'+esc(r)+'"'+(checked?" checked":"")+'><span>'+esc(roleLabelFor(o,r))+' — '+t("canInviteRole")+'</span></label>';
-      }).join("")+
-      '<button class="bigBtn teal" id="inviteRolesSave" type="button">'+t("saveInviteRoles")+'</button></section>';
-  }
-  function customRolePermHtml(role){
-    var perms=role?rolePermsOf(selectedOrg(),role.role_key):{};
-    var labels={can_invite:"permInviteCheck",manage_access:"permManageAccess",edit_financial_settings:"permEditFinancial",view_members:"permViewMembers",
-      view_reports:"permViewReports",edit_records:"permEditRecords",
-      delete_records:"permDeleteRecords",manage_branches:"permManageBranches",
-      export_payroll:"permExportPayroll"};
-    return '<label class="f">'+t("customRolePerms")+'</label>'+
-      ROLE_PERM_KEYS.map(function(k){
-        return '<label class="checkRow"><input type="checkbox" data-custom-role-perm="'+k+'"'+
-          (perms[k]?" checked":"")+'><span>'+t(labels[k])+'</span></label>';
-      }).join("");
+  function accessMatrixHtml(o){
+    if(!o||!canViewAccess()) return "";
+    var type=accessTypeOf(accessTypeSel);
+    var roles=allRolesOf(o);
+    if(roles.indexOf(accessRoleSel)<0) accessRoleSel="employee";
+    var perms=rolePermsOf(o,accessRoleSel);
+    var accessOn=!!perms[type.access];
+    var viewOn=accessOn||!!perms[type.view];
+    var editable=canManageAccess()&&accessRoleSel!=="manager";
+    var grantLocked=!!type.managerGrant&&!canDesignateAccess();
+    var typeOpts=ACCESS_TYPES.map(function(x){
+      return {value:x.id,label:t(x.label),primary:t(x.label)};
+    });
+    var roleOpts=roles.map(function(r){
+      var custom=isCustomRole(r);
+      return {value:r,label:roleLabelFor(o,r),
+        primary:roleLabelFor(o,r),
+        meta:t(custom?"accessCustomRole":"accessCommonRole")};
+    });
+    return '<section class="card" id="accessMatrixSettings"><h2>'+
+      t("accessTab")+' · '+esc(o.name)+'</h2>'+
+      '<p class="small">'+t("accessNote")+'</p>'+
+      '<label class="f">1. '+t("accessType")+'</label>'+
+      hybridChoiceHtml("accessTypeChoice",typeOpts,type.id,t("accessType"))+
+      '<label class="f">2. '+t("accessRole")+'</label>'+
+      hybridChoiceHtml("accessRoleChoice",roleOpts,accessRoleSel,t("accessRole"))+
+      '<label class="checkRow"><input type="checkbox" id="accessViewTick"'+
+      (viewOn?" checked":"")+((!editable||accessOn)?" disabled":"")+
+      '><span>'+t("accessView")+'</span></label>'+
+      '<label class="checkRow"><input type="checkbox" id="accessAccessTick"'+
+      (accessOn?" checked":"")+((!editable||grantLocked)?" disabled":"")+
+      '><span>'+t("accessAccess")+'</span></label>'+
+      (accessRoleSel==="manager"?'<p class="small">'+
+        t("accessManagerFixed")+'</p>':"")+
+      (grantLocked&&editable?'<p class="small">'+
+        t("accessOnlyManagerGrant")+'</p>':"")+
+      '<button class="bigBtn teal" id="accessMatrixSave" type="button"'+
+      (editable?"":" disabled")+'>'+t("accessSave")+'</button></section>';
   }
   function customRolesHtml(o){
     if(!o||!canManageAccess()) return "";
-    var rows=customRolesOf(o);
-    var editing=rows.find(function(r){return r.id===editingCustomRoleId;})||null;
-    var list=rows.length?rows.map(function(r){
-      return '<div class="branchRow"><div><strong>'+esc(r.name)+'</strong>'+
-        '<div class="small">'+esc(t("roleLevel").replace("{level}",r.rank_level))+
-        (r.can_invite?' · '+esc(t("canInviteRole")):'')+'</div></div>'+
-        '<span><button class="smallBtn" type="button" data-edit-custom-role="'+esc(r.id)+'">'+t("editMember")+'</button> '+
-        '<button class="smallBtn danger" type="button" data-delete-custom-role="'+esc(r.id)+'">'+t("deleteBranch")+'</button></span></div>';
-    }).join(""):'<p class="small">'+t("noCustomRoles")+'</p>';
-    return '<section class="card" id="customRolesSettings"><h2>'+t("customRolesTitle")+' · '+esc(o.name)+'</h2>'+
-      '<p class="small">'+t("customRolesNote")+'</p>'+list+
-      '<h3 style="margin-top:16px">'+t(editing?"saveCustomRole":"addCustomRole")+'</h3>'+
+    var selected=customRoleOf(o,accessRoleSel);
+    var editing=selected||customRolesOf(o).find(function(r){
+      return r.id===editingCustomRoleId;})||null;
+    return '<section class="card" id="customRolesSettings"><h2>'+
+      t("customRolesTitle")+' · '+esc(o.name)+'</h2>'+
+      '<p class="small">'+t("customRolesNote")+'</p>'+
       '<label class="f" for="customRoleName">'+t("customRoleName")+'</label>'+
-      '<input id="customRoleName" name="custom-role-name" autocomplete="off" maxlength="80" value="'+esc(editing?editing.name:"")+'">'+
+      '<input id="customRoleName" name="custom-role-name" autocomplete="off" maxlength="80" value="'+
+      esc(editing?editing.name:"")+'">'+
       '<label class="f" for="customRoleLevel">'+t("customRoleLevel")+'</label>'+
-      '<input id="customRoleLevel" name="custom-role-level" type="number" min="1" max="20" step="1" inputmode="numeric" value="'+esc(editing?editing.rank_level:9)+'">'+
-      customRolePermHtml(editing)+
-      '<button class="bigBtn teal" id="customRoleSave" type="button">'+t(editing?"saveCustomRole":"addCustomRole")+'</button>'+
-      (editing?'<button class="bigBtn light" id="customRoleCancel" type="button">'+t("cancelEdit")+'</button>':'')+
+      '<input id="customRoleLevel" name="custom-role-level" type="number" min="1" max="20" step="1" inputmode="numeric" value="'+
+      esc(editing?editing.rank_level:9)+'">'+
+      '<button class="bigBtn teal" id="customRoleSave" type="button">'+
+      t(editing?"saveCustomRole":"addCustomRole")+'</button>'+
+      (selected?'<button class="bigBtn light danger" type="button" data-delete-custom-role="'+
+        esc(selected.id)+'">'+t("deleteBranch")+'</button>':"")+
       '</section>';
   }
   function userPermsHtml(o){
@@ -1442,7 +1483,7 @@
       '<p class="small">'+t("userPermsNote")+'</p>'+list+'</section>';
   }
   function financialSettingsHtml(o){
-    if(!o||!(canManageAccess()||hasFinancialPermission(o))) return "";
+    if(!o||!(canManageAccess()||hasFinancialView(o))) return "";
     var rows=(financialRows||[]).filter(function(m){return m.membership_org_id===o.id;});
     if(!rows.length&&o.membership){
       var me=WGSupa.user()||{};
@@ -1464,8 +1505,10 @@
   }
   function accessHtml(o){
     if(!o||!canSeeAccessTab()) return "";
-    if(!canManageAccess()) return financialSettingsHtml(o);
-    return inviteRolesHtml(o)+customRolesHtml(o)+userPermsHtml(o)+financialSettingsHtml(o);
+    if(!canManageAccess())
+      return accessMatrixHtml(o)+financialSettingsHtml(o);
+    return accessMatrixHtml(o)+customRolesHtml(o)+
+      userPermsHtml(o)+financialSettingsHtml(o);
   }
   function inviteLangOptions(){
     return WGInvite.LANGUAGES.map(function(code){
@@ -2237,7 +2280,7 @@
   function msgFallbackSection(){
     var ids={invites:["inviteFormSection","myInviteesCard","orgMembersCard","myInvitesCard"],
       orgs:["organizationsCard"],branches:["branchesCard"],
-      access:["financialSettings","inviteRolesSettings","customRolesSettings","userPermsSettings"],
+      access:["accessMatrixSettings","customRolesSettings","userPermsSettings","financialSettings"],
       settings:["settingsCard","inviteTemplateSettings","dangerCard"],
       backup:["backupCard"],user:["userCard"]};
     var list=(typeof orgTab!=="undefined"&&ids[orgTab])||[];
@@ -2542,6 +2585,16 @@
       var list=document.querySelector('[data-choice-list="'+id+'"]');
       if(list){Array.prototype.forEach.call(list.querySelectorAll(".choiceItem"),function(x){var on=x===item;x.classList.toggle("sel",on);x.classList.toggle("isSelected",on);x.setAttribute("aria-selected",on?"true":"false");var check=x.querySelector("[data-choice-check]")||x.lastElementChild;if(check)check.textContent=on?"✓":"";});}
       closeChoiceSheet(id);
+      if(id==="accessTypeChoice"||id==="accessRoleChoice"){
+        if(id==="accessTypeChoice")
+          accessTypeSel=item.getAttribute("data-choice-value");
+        else {
+          accessRoleSel=item.getAttribute("data-choice-value");
+          var cr=customRoleOf(selectedOrg(),accessRoleSel);
+          editingCustomRoleId=cr?cr.id:null;
+        }
+        render(); return;
+      }
       if(id==="inviteTemplateLang"){
         syncInviteDraftFromDom();
         var o=selectedOrg(), d=ensureInviteDraft(o);
@@ -2628,7 +2681,12 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-financial");editingFinancialId=editingFinancialId===id?null:id;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-financial]"),function(btn){btn.onclick=function(){editingFinancialId=null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay;try{pay=readMemberPay("financialEdit");}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}btn.disabled=true;WGSupa.setMemberPaySettings(id,pay).then(function(){m.pay_settings=pay;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
-    if((b=document.getElementById("inviteRolesSave")))b.onclick=saveInviteRoles;
+    if((b=document.getElementById("accessAccessTick")))b.onchange=function(){
+      var v=document.getElementById("accessViewTick");
+      if(v){ if(b.checked){v.checked=true;v.disabled=true;}
+        else v.disabled=false; }
+    };
+    if((b=document.getElementById("accessMatrixSave")))b.onclick=saveAccessMatrix;
     if((b=document.getElementById("customRoleSave")))b.onclick=saveCustomRole;
     if((b=document.getElementById("customRoleCancel")))b.onclick=function(){editingCustomRoleId=null;render();};
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-custom-role]"),function(btn){
@@ -2959,13 +3017,10 @@
     if(!name){fieldError("customRoleName",t("customRoleNameRequired"));return;}
     if(!level||level<1)level=9;
     if(level>20)level=20;
-    var perms={};
-    Array.prototype.forEach.call(
-      document.querySelectorAll("[data-custom-role-perm]"),function(el){
-        perms[el.getAttribute("data-custom-role-perm")]=!!el.checked;
-      });
-    var editing=customRolesOf(o).find(function(r){
-      return r.id===editingCustomRoleId;})||null;
+    var editing=customRoleOf(o,accessRoleSel)||
+      customRolesOf(o).find(function(r){
+        return r.id===editingCustomRoleId;})||null;
+    var perms=Object.assign({},editing?rolePermsOf(o,editing.role_key):{});
     var row={org_id:o.id,name:name.slice(0,80),rank_level:level,
       perms:perms,can_invite:!!perms.can_invite,
       updated_at:new Date().toISOString()};
@@ -2989,7 +3044,8 @@
           .sort(function(a,b){return a.rank_level-b.rank_level||
             a.name.localeCompare(b.name);});
       }
-      editingCustomRoleId=null;
+      editingCustomRoleId=saved&&saved.id?saved.id:null;
+      if(saved&&saved.role_key)accessRoleSel=saved.role_key;
       msgSeq++;msg=t("customRoleSaved");msgErr=false;render();
     }).catch(function(e){
       msgSeq++;msg=customRoleError(e);msgErr=true;render();
@@ -3003,40 +3059,56 @@
     WGSupa.deleteOrganizationRole(id).then(function(){
       o.customRoles=customRolesOf(o).filter(function(r){return r.id!==id;});
       if(editingCustomRoleId===id)editingCustomRoleId=null;
+      if(accessRoleSel===role.role_key)accessRoleSel="employee";
       msgSeq++;msg=t("customRoleDeleted");msgErr=false;render();
     }).catch(function(e){
       msgSeq++;msg=customRoleError(e);msgErr=true;render();
     });
   }
-  function saveInviteRoles(){
+  function saveAccessMatrix(){
     var o=selectedOrg(); if(!o||!canManageAccess())return;
-    var roles={};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-invite-role]"),function(el){
-      roles[el.getAttribute("data-invite-role")]=!!el.checked;
-    });
-    customRolesOf(o).forEach(function(r){
-      if(r.role_key in roles && !!r.can_invite!==!!roles[r.role_key]){
-        r.can_invite=!!roles[r.role_key];
-        r.perms=Object.assign({},r.perms||{},{can_invite:r.can_invite});
-        WGSupa.updateOrganizationRole(r.id,
-          {can_invite:r.can_invite,perms:r.perms,
-           updated_at:new Date().toISOString()}).catch(function(){});
+    var type=accessTypeOf(accessTypeSel), role=accessRoleSel;
+    if(role==="manager")return;
+    var viewEl=document.getElementById("accessViewTick");
+    var accessEl=document.getElementById("accessAccessTick");
+    var perms=Object.assign({},rolePermsOf(o,role));
+    perms[type.access]=!!(accessEl&&accessEl.checked);
+    perms[type.view]=perms[type.access]||!!(viewEl&&viewEl.checked);
+    var done=function(saved){
+      if(saved&&typeof saved==="object"&&!Array.isArray(saved))
+        o.effectiveRolePermissions=saved;
+      var policy=Object.assign({},o.effectiveRolePermissions||{});
+      policy[role]=perms; o.effectiveRolePermissions=policy;
+      if(type.access==="can_invite"){
+        var roles=Object.assign({},inviteRolesOf(o));
+        roles[role]=perms.can_invite; o.effectiveInviteRoles=roles;
       }
-    });
-    WGSupa.setEffectiveInviteRoles(o.id,roles).then(function(saved){
-      o.effectiveInviteRoles=saved||roles;
-      if(o.myRole==="manager") o.mySettings=Object.assign({},mySettingsOf(o),{inviteRoles:roles});
-      msgSeq++;msg=t("inviteRolesSaved");msgErr=false;render();
-    }).catch(function(e){
-      /* Pre-SQL fallback: مدیر مجموعه saving his own copy already
-         governs; مدیر برنامه needs invite-roles-govern.sql. */
-      if(o.myRole==="manager"){
-        saveMySettings(o,{inviteRoles:roles}).then(function(){
-          o.effectiveInviteRoles=roles;
-          msgSeq++;msg=t("inviteRolesSaved");msgErr=false;render();
-        }).catch(function(e2){msgSeq++;msg=settingsSaveError(e2);msgErr=true;render();});
-      } else { msgSeq++;msg=settingsSaveError(e); msgErr=true; render(); }
-    });
+      var cr=customRoleOf(o,role);
+      if(cr){cr.perms=perms;cr.can_invite=!!perms.can_invite;}
+      msgSeq++;msg=t("accessSaved");msgErr=false;render();
+    };
+    var fallback=function(){
+      var cr=customRoleOf(o,role);
+      if(cr)return WGSupa.updateOrganizationRole(cr.id,
+        {perms:perms,can_invite:!!perms.can_invite,
+         updated_at:new Date().toISOString()}).then(done);
+      if(o.myRole!=="manager")throw new Error(t("errAuthGeneric"));
+      var policy=Object.assign({},
+        mySettingsOf(o).rolePermissions||{});
+      policy[role]=perms;
+      var patch={rolePermissions:policy};
+      if(type.access==="can_invite"){
+        var roles=Object.assign({},inviteRolesOf(o));
+        roles[role]=perms.can_invite; patch.inviteRoles=roles;
+      }
+      return saveMySettings(o,patch).then(function(){done(policy);});
+    };
+    WGSupa.setRolePermissions(o.id,role,perms)
+      .then(done)
+      .catch(function(){return fallback();})
+      .catch(function(e){
+        msgSeq++;msg=settingsSaveError(e);msgErr=true;render();
+      });
   }
   function orgById(id){ return ((spaces&&spaces.orgs)||[]).find(function(o){return o.id===id;}); }
   function saveOrgEdit(id){
@@ -3245,9 +3317,14 @@
           /* ورژن 2.62: only the selected organization's invite
              roles are read, not one request per organization. */
           Promise.all(spaces.owner?[]:mine.filter(function(o){return o.id===selectedOrgId;}).map(function(o){
-            return WGSupa.effectiveInviteRoles(o.id)
-              .then(function(roles){ o.effectiveInviteRoles=roles||null; })
-              .catch(function(){ o.effectiveInviteRoles=null; });
+            return Promise.all([
+              WGSupa.effectiveInviteRoles(o.id)
+                .then(function(roles){ o.effectiveInviteRoles=roles||null; })
+                .catch(function(){ o.effectiveInviteRoles=null; }),
+              WGSupa.effectiveRolePermissions(o.id)
+                .then(function(p){ o.effectiveRolePermissions=p||null; })
+                .catch(function(){ o.effectiveRolePermissions=null; })
+            ]);
           })),
           /* ورژن 2.69: custom roles are per organization; load each
              visible organization's own list so invite/member edit

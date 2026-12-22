@@ -1,4 +1,4 @@
-/* ورژن 2.99: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند */
+/* ورژن 3.00: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
  sql=fs.readFileSync("supabase/invite-roles.sql","utf8"),
@@ -6,13 +6,13 @@ const auth=fs.readFileSync("auth.js","utf8"),
 ok(auth.includes('INVITE_ROLE_KEYS=["assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"]'),"checkbox roles");
 ok(auth.includes('r==="sales_manager"'),"default sales on");
 ok(auth.includes("function inviteRolesOf(o)"),"roles of org");
-ok(auth.includes("var roles=inviteRolesOf(o);"),"settings show governing copy");
-ok(auth.includes("setEffectiveInviteRoles(o.id,roles)"),"saved to governing copy");
+ok(auth.includes("inviteRolesOf(o)"),"governing copy");
+ok(auth.includes("setRolePermissions(o.id,role,perms)"),"saved via matrix");
 ok(auth.includes("roleCanInvite(o,o.myRole)"),"canInvite uses setting");
-ok(auth.includes('data-invite-role="'),"checkboxes in settings");
-ok(auth.includes("inviteRolesHtml(o)"),"settings card");
-ok(auth.includes("function saveInviteRoles()"),"save handler");
-ok(auth.includes("canManageOrg())return"),"manager/owner saves");
+ok(auth.includes('accessTypeSel = "invite"'),"invite in access matrix");
+ok(auth.includes("accessMatrixHtml(o)"),"access card");
+ok(auth.includes("function saveAccessMatrix()"),"save handler");
+ok(auth.includes("canManageAccess())return"),"manager/designated saves");
 ok(auth.includes("function inviteTargetRoles(org)"),"below own role");
 ok(!auth.includes('r!=="accountant"'),"accountant below supervisor, invitable by higher roles");
 ok(auth.includes("ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,salesperson:6,warehouse_worker:7,driver:8,installer:9,employee:10}"),"hierarchy rank");
@@ -30,8 +30,8 @@ ok(fs.readFileSync("supabase/per-user-settings.sql","utf8").includes("orgs_owner
 ok(sql.includes("can_invite_role(m.org_id, m.role)"),"email check any inviter");
 ok(edge.includes("user_settings?org_id="),"edge reads manager personal copy");
 ok(edge.includes('m.role === "sales_manager"'),"edge default sales");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.99"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v138"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.00"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v139"),"cache");
 ok(auth.includes("function canSeeOrgMembers()"),"higher manager sees below");
 ok(auth.includes("orgMembersHtml()"),"members list");
 ok(auth.includes('t("invitedByLabel")'),"inviter shown");
@@ -44,7 +44,7 @@ ok(sql.includes("me.my_role = 'manager'"),"manager sees all");
 ok(sql.includes("inviter_email"),"inviter email");
 for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"])
   ok(new RegExp(lang+":\\{orgMembersTitle:").test(auth),"members i18n "+lang);
-/* ورژن 2.99 bug: unchecking مدیر فروش must apply immediately. */
+/* ورژن 3.00 bug: unchecking مدیر فروش must apply immediately. */
 const govern=fs.readFileSync("supabase/invite-roles-govern.sql","utf8");
 ok(govern.includes("set_effective_invite_roles"),"govern rpc");
 ok(govern.includes("m.role = 'manager' and m.active"),"manager copy governs");

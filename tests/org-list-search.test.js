@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.99: organization search in مجموعه‌ها tab + selector
+/* ورژن 3.00: organization search in مجموعه‌ها tab + selector
    (Davoud Dec 21: typed wobd, both organizations stayed 2/2). */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const root=path.join(__dirname,"..");
@@ -22,7 +22,7 @@ ok(auth.includes("orgListSearch=ev.target.value"),"input event reads typed value
 ok(!auth.includes('orgListSearch=b.value'),"shared b closure bug gone");
 ok(auth.includes('orgListClear.onclick')&&auth.includes('orgListSearch=""'),"clear restores list");
 ok(auth.includes('id="orgSearchClear"')&&auth.includes("orgSearch=input.value"),"selector search + clear");
-ok(read("index.html").includes("Version 2.99"),"version");
-ok(read("app.js").includes('version:"ورژن 2.99"'),"FA ورژن");
-ok(read("sw.js").includes("workhours-group-v138"),"cache");
+ok(read("index.html").includes("Version 3.00"),"version");
+ok(read("app.js").includes('version:"ورژن 3.00"'),"FA ورژن");
+ok(read("sw.js").includes("workhours-group-v139"),"cache");
 console.log("org-list-search tests passed:",n);

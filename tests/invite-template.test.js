@@ -36,7 +36,7 @@ eq(WGInvite.languageLabel("fa", "fr", WGLangNames), "فرانسه (FR)", "Persia
 eq(WGInvite.languageLabel("fa", "uk", WGLangNames), "اوکراینی (UK)", "Persian UI Ukrainian label");
 console.log("invite-template tests passed:", n);
 
-/* ورژن 2.99: send-invite section shows invite-text language + live preview */
+/* ورژن 3.00: send-invite section shows invite-text language + live preview */
 const authJs = fs.readFileSync(__dirname + "/../auth.js", "utf8");
 assert.ok(authJs.includes('hybridChoiceHtml("inviteSendLang",inviteLangOptions(),d.lang'), "send section language selector synced to draft"); n++;
 assert.ok(authJs.includes('id="inviteSendPreview"'), "send section preview box"); n++;
