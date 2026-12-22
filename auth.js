@@ -1700,6 +1700,14 @@
   var payItemRows=[], payItemTargets=[], editingPayItemId="", payItemBusy=false;
   var manualClockTargets=[], manualClockRows=[], editingManualClockId="", manualClockBusy=false;
   var reportPeople=[], reportPersonId="", reportPersonOrgId="";
+  var REPORT_PAGE=10, reportClockShown=REPORT_PAGE, reportSalesShown=REPORT_PAGE;
+  var reportClockOpen=false, reportSalesOpen=false;
+  function resetReportShown(){reportClockShown=REPORT_PAGE;reportSalesShown=REPORT_PAGE;}
+  function reportMoreHtml(kind,shown,total){
+    if(total<=shown)return "";
+    return '<p class="small">'+esc(t("memberCount").replace("{shown}",shown).replace("{total}",total))+'</p>'+
+      '<button class="bigBtn light" type="button" data-report-more="'+kind+'">'+esc(t("showMore"))+'</button>';
+  }
   function canClock(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }
   function canManagePayItems(o){
     o=o||activeOrg();
@@ -1907,8 +1915,11 @@
     var range=clockRange(o), total=0;
     var branchName={}; (branchRows||[]).forEach(function(b){branchName[b.id]=b.name;});
     var person=selectedReportPerson(o);
-    var body=clockTableRows.filter(function(r){return !person.user_id||!r.user_id||r.user_id===person.user_id;}).map(function(r){
-      var h=clockDuration(r); if(h!=null)total+=h;
+    var clockRowsAll=clockTableRows.filter(function(r){return !person.user_id||!r.user_id||r.user_id===person.user_id;});
+    clockRowsAll.forEach(function(r){var h=clockDuration(r);if(h!=null)total+=h;});
+    var clockShown=Math.min(reportClockShown,clockRowsAll.length);
+    var body=clockRowsAll.slice(0,clockShown).map(function(r){
+      var h=clockDuration(r);
       var actions=(person.is_self?canManualClock(o):person.can_manage)?
         '<div class="saleActions"><button class="smallBtn" type="button" data-edit-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("editBranch"))+'</button>'+
         (person.can_delete?'<button class="smallBtn danger" type="button" data-delete-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("deleteBranch"))+'</button>':"")+'</div>':"";
@@ -1926,9 +1937,9 @@
       '<div><label class="f" for="clockRangeTo">'+esc(t("clockTo"))+'</label><input id="clockRangeTo" type="date" value="'+esc(range.to)+'"></div>'+
       '<button type="button" class="smallBtn sel" id="clockRangeApply">'+esc(t("clockRangeApply"))+'</button></div>':
       '<div class="clockPeriods"><button type="button" class="smallBtn" data-clock-nav="-1">'+esc(t("clockPrev"))+'</button><span class="small" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn" data-clock-nav="1">'+esc(t("clockNext"))+'</button></div>';
-    return '<section class="card" id="clockTableCard">'+reportHeading("h2",person.is_self?t("clockTable"):t("reportClockOf"),person.is_self?"":reportPersonName(o))+
+    return '<section class="card" id="clockTableCard"><details class="reportFold" id="reportClockDetails"'+(reportClockOpen?" open":"")+'><summary>'+reportHeading("h2",person.is_self?t("clockTable"):t("reportClockOf"),person.is_self?"":reportPersonName(o))+'<span class="reportFoldTotal" dir="ltr">'+total.toFixed(2)+' '+esc(t("clockHours"))+'</span></summary>'+
       '<div class="clockPeriods">'+periods.map(function(p){return '<button type="button" class="smallBtn'+(clockPeriod===p[0]?" sel":"")+'" data-clock-period="'+p[0]+'">'+esc(t(p[1]))+'</button>';}).join("")+'</div>'+periodNav+
-      '<div class="clockRecords">'+body+'<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+'</span><strong dir="ltr">'+total.toFixed(2)+'</strong></div></div></section>';
+      '<div class="clockRecords">'+body+reportMoreHtml("clock",clockShown,clockRowsAll.length)+'<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+'</span><strong dir="ltr">'+total.toFixed(2)+'</strong></div></div></details></section>';
   }
 
   function payNum(v){ var n=Number(v); return isFinite(n)?n:0; }
@@ -2001,7 +2012,8 @@
     var net=base+commission-deductions+additions;
     var range=clockRange(o);
     var branchName={}; (branchRows||[]).forEach(function(b){branchName[b.id]=b.name;});
-    var saleHtml=sales.length?sales.map(function(r){
+    var salesShown=Math.min(reportSalesShown,sales.length);
+    var saleHtml=sales.length?sales.slice(0,salesShown).map(function(r){
       return '<div class="payRecordRow"><div class="payRecordHead"><span>'+
         esc(r.invoice?t("payInvoice")+" "+r.invoice:t("payNoInvoice"))+
         ' · <span dir="ltr">'+esc(r.record_date||"")+'</span></span><span dir="ltr">'+
@@ -2035,7 +2047,7 @@
       paySumLine(t("payDeductions"),"-"+payMoney(o,deductions))+
       paySumLine(t("payAdditions"),"+"+payMoney(o,additions))+
       paySumLine(t("payNet"),payMoney(o,net),"net")+'</div>'+
-      reportHeading("h3",person.is_self?t("paySales"):t("reportSalesOf"),person.is_self?"":reportPersonName(o))+saleHtml+
+      '<details class="reportFold" id="reportSalesDetails"'+(reportSalesOpen?" open":"")+'><summary>'+reportHeading("h3",person.is_self?t("paySales"):t("reportSalesOf"),person.is_self?"":reportPersonName(o))+'</summary>'+saleHtml+reportMoreHtml("sales",salesShown,sales.length)+'</details>'+
       (dedRows.length?'<h3>'+esc(t("payDeductionList"))+'</h3>'+itemRows(dedRows,"-"):"")+
       (addRows.length?'<h3>'+esc(t("payAdditionList"))+'</h3>'+itemRows(addRows,"+"):"")+
       '</section>';
@@ -3648,19 +3660,25 @@
     if ((b = document.getElementById("clockPhotoKeepBtn"))) b.onclick = keepClockPhoto;
     if ((b = document.getElementById("clockPhotoRetakeBtn"))) b.onclick = retakeClockPhoto;
     if ((b = document.getElementById("clockBranch"))) (function(el){el.onchange = function(){clockBranchId=el.value;clockBranchManual=true;};})(b);
-    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-period]"),function(btn){btn.onclick=function(){clockPeriod=btn.getAttribute("data-clock-period");clockOffset=0;loadClockRows().then(render);};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-nav]"),function(btn){btn.onclick=function(){clockOffset+=Number(btn.getAttribute("data-clock-nav"))||0;loadClockRows().then(render);};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-period]"),function(btn){btn.onclick=function(){clockPeriod=btn.getAttribute("data-clock-period");clockOffset=0;resetReportShown();loadClockRows().then(render);};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-nav]"),function(btn){btn.onclick=function(){clockOffset+=Number(btn.getAttribute("data-clock-nav"))||0;resetReportShown();loadClockRows().then(render);};});
     if ((b = document.getElementById("clockRangeApply"))) b.onclick = function(){
       var fromEl=document.getElementById("clockRangeFrom"),toEl=document.getElementById("clockRangeTo");
       var from=fromEl?fromEl.value:"",to=toEl?toEl.value:"";
       if(!clockValidKey(from)){fieldError("clockRangeFrom",t("clockRangeInvalid"));return;}
       if(!clockValidKey(to)||from>to){fieldError("clockRangeTo",t("clockRangeInvalid"));return;}
-      clockRangeFrom=from;clockRangeTo=to;clockPeriod="range";clockOffset=0;
+      clockRangeFrom=from;clockRangeTo=to;clockPeriod="range";clockOffset=0;resetReportShown();
       loadClockRows().then(render);
     };
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-photo]"),function(btn){btn.onclick=function(){viewClockPhoto(btn.getAttribute("data-clock-photo"));};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-report-more]"),function(btn){btn.onclick=function(){
+      if(btn.getAttribute("data-report-more")==="clock")reportClockShown+=REPORT_PAGE;
+      else reportSalesShown+=REPORT_PAGE;
+      render();};});
+    if((b=document.getElementById("reportClockDetails")))(function(el){el.ontoggle=function(){reportClockOpen=el.open;};})(b);
+    if((b=document.getElementById("reportSalesDetails")))(function(el){el.ontoggle=function(){reportSalesOpen=el.open;};})(b);
     if ((b = document.getElementById("reportPerson"))) (function(el){el.onchange = function(){
-      reportPersonId=el.value;rememberReportPerson(activeOrg(),el.value);editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};render();
+      reportPersonId=el.value;rememberReportPerson(activeOrg(),el.value);resetReportShown();reportClockOpen=false;reportSalesOpen=false;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};render();
       loadClockRows().then(render);};})(b);
     if ((b = document.getElementById("saleCommission"))) {
       var commissionInput = b;

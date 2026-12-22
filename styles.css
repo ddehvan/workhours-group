@@ -204,3 +204,5 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 .clockRecord .smallBtn{width:auto;padding:9px 14px;font-size:14px}
 .clockRecordTotal{border-top:2px solid #9fd4c2;padding:10px 2px 0;font-size:17px;color:#0b5560}
 @media(max-width:420px){.clockRecord{padding:11px}.clockRecordHead,.clockRecordTimes{font-size:15.5px}.clockRecordFoot{align-items:center}}
+
+.reportFold>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.reportFold>summary::-webkit-details-marker{display:none}.reportFold>summary::after{content:"▾";font-size:1.3em;line-height:1.2;color:#33665c}.reportFold[open]>summary::after{content:"▴"}.reportFoldTotal{font-weight:800;color:#33665c;white-space:nowrap;padding-top:4px}

@@ -12,6 +12,6 @@ for(const dir of [root,dev]){
  ok(auth.includes('clockRecordTimes')&&auth.includes('clockRecordMeta')&&auth.includes('clockRecordFoot'),'record rows separated');
  ok(auth.includes('manualRecordedBy')&&auth.includes('clockPhotoCellHtml(r)'),'recorder and photo kept');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.58'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.71'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.59'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.72'),'DEV version');
 console.log('report-layout',n,'checks passed');
