@@ -22,7 +22,7 @@ const ids=["settingsCard","weekStartSelect","photoLangSelect","punchCaptureHint"
 let pos=-1; ids.forEach(id=>{const i=panel.indexOf(id); ok(i>pos,"order "+id); pos=i;});
 /* All roles: settings + backup tabs; org settings manager/owner only. */
 const tabs=auth.slice(auth.indexOf("function bottomTabs()"),auth.indexOf("var NAV_ICONS"));
-ok(tabs.includes('tabs.push(settings,backup,["user",t("userTab")])'),"all roles tabs");
+ok(tabs.includes('tabs.push(settings,["user",t("userTab")])'),"all roles tabs");
 ok(auth.includes('if(orgTab==="settings")'),"settings routing");
 ok(auth.includes('if(!o||!canManageOrg()) return personal;'),"sales/employee personal only");
 ok(!auth.includes("appLangSelect"),"app language removed from settings");
@@ -38,7 +38,7 @@ langs.forEach(l=>ok(!P.STR[l].dangerZone,l+".no dangerZone"));
 ok(!auth.includes("clearAllDataBtn")&&!client.includes("deleteMyRecords"),"clear all data removed");
 langs.forEach(l=>ok(!P.STR[l].clearAllData,l+".no clearAllData"));
 ok(read("index.html").includes("personal-settings.js"),"script loaded");
-ok(read("index.html").includes("Version 3.68"),"version");
-ok(read("sw.js").includes("workhours-group-v207"),"cache");
+ok(read("index.html").includes("Version 3.69"),"version");
+ok(read("sw.js").includes("workhours-group-v208"),"cache");
 ok(read("sw.js").includes("personal-settings.js"),"sw shell");
 console.log("personal-settings tests passed:",n);

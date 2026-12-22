@@ -6,7 +6,7 @@ const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
 const client=fs.readFileSync(path.join(root,"supabase-client.js"),"utf8");
 const index=fs.readFileSync(path.join(root,"index.html"),"utf8");
 let n=0; const ok=(c,m)=>{assert.ok(c,m);n++;};
-ok(index.includes("Version 3.68"),"version 2.68");
+ok(index.includes("Version 3.69"),"version 2.68");
 const langs=["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"];
 const block=auth.slice(auth.indexOf("var AUTH_ERR_STR"),auth.indexOf("function lang()"));
 for(const l of langs){ ok(new RegExp("\\b"+l+":\\{errEmailNotConfirmed:").test(block),"AUTH_ERR_STR "+l); }

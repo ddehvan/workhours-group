@@ -17,8 +17,8 @@ for(const dir of [root,dev]){
  ok(css.includes('.headerSpaces .orgPicker{'),'compact header selector layout');
  ok(css.includes('header{')&&css.includes('z-index:90'),'header sheet above bottom nav');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.68'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v207'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.81'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v82'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.69'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v208'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.82'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v83'),'DEV cache');
 console.log('header-spaces',n,'checks passed');

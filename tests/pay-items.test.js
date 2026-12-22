@@ -27,9 +27,9 @@ ok(!sql.includes("--"),"comment-free SQL");
 ok(sql.split("\n").every(x=>x.length<=38),"short SQL lines");
 for(const f of ["schema.sql","setup.sql"])
  ok(fs.readFileSync(path.join(root,"supabase",f),"utf8").includes("records_guard_pay_items"),f+" canonical");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.68"),"normal version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v207"),"normal cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.69"),"normal version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v208"),"normal cache");
 const dev=path.join(root,"..","workhours-group-dev");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.81"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v82"),"DEV cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.82"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v83"),"DEV cache");
 console.log("pay-items tests passed:",n);

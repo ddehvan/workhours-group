@@ -13,6 +13,6 @@ ok(auth.includes("Number(gps.lat).toFixed(6)"),"stamp GPS coordinates");
 ok(auth.includes('location_policy==="off"'),"location off respected");
 ok(auth.includes("dualCameraBlob(o,branchId,isOut,when,pending.gpsPromise)"),"punch passes GPS to stamp");
 ok(auth.includes("previous.gpsPromise"),"retake passes GPS to stamp");
-ok(read("index.html").includes("Version 3.68"),"version");
-ok(read("sw.js").includes("workhours-group-v207"),"cache");
+ok(read("index.html").includes("Version 3.69"),"version");
+ok(read("sw.js").includes("workhours-group-v208"),"cache");
 console.log("photo-stamp-language tests passed:",n);

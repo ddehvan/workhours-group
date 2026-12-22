@@ -12,6 +12,6 @@ ok(auth.includes("WGSupa.setOrgWeekStart(o.id,values.weekStart)"),"manager saves
 ok(client.includes('"/rest/v1/rpc/set_org_week_start"'),"client RPC");
 ok(sql.includes("public.my_role(p_org)<>'manager'"),"server manager gate");
 ok(sql.includes("update public.organizations"),"organization row");
-ok(read("index.html").includes("Version 3.68"),"version");
-ok(read("sw.js").includes("workhours-group-v207"),"cache");
+ok(read("index.html").includes("Version 3.69"),"version");
+ok(read("sw.js").includes("workhours-group-v208"),"cache");
 console.log("week-start-policy tests passed:",n);

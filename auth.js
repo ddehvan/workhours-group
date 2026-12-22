@@ -390,20 +390,20 @@
   /* ورژن 2.55: مجموعه‌ها برای مدیر برنامه (Davoud Dec 20:
      «مجموعه ها را نشان دهد و حذف ویرایش و بلاک داشته باشد»). */
   var ORG_LIST_STR={
-    en:{accessTab:"Permissions",orgsTab:"Organizations",orgListSearch:"Search organizations by name",orgListNoMatch:"No organization matches your search.",orgName:"Organization name",currency:"Currency",timezone:"Timezone",editOrg:"Edit organization",saveOrg:"Save organization",orgDelete:"Delete",orgBlock:"Block",orgUnblock:"Unblock",orgBlockedChip:"Blocked",closeSheet:"Close"},
-    fa:{accessTab:"دسترسی‌ها",orgsTab:"مجموعه‌ها",orgListSearch:"جستجوی مجموعه با نام",orgListNoMatch:"مجموعه‌ای با این جستجو پیدا نشد.",orgName:"نام مجموعه",currency:"ارز",timezone:"منطقه‌ی زمانی",editOrg:"ویرایش مجموعه",saveOrg:"ذخیره مجموعه",orgDelete:"حذف",orgBlock:"بلاک",orgUnblock:"رفع بلاک",orgBlockedChip:"بلاک‌شده",closeSheet:"بستن"},
-    tr:{accessTab:"İzinler",orgsTab:"Kuruluşlar",orgListSearch:"Kuruluşları ada göre ara",orgListNoMatch:"Aramanızla eşleşen kuruluş yok.",orgName:"Kuruluş adı",currency:"Para birimi",timezone:"Saat dilimi",editOrg:"Kuruluşu düzenle",saveOrg:"Kuruluşu kaydet",orgDelete:"Sil",orgBlock:"Engelle",orgUnblock:"Engeli kaldır",orgBlockedChip:"Engellendi",closeSheet:"Kapat"},
-    fr:{accessTab:"Autorisations",orgsTab:"Organisations",orgListSearch:"Rechercher une organisation par nom",orgListNoMatch:"Aucune organisation ne correspond.",orgName:"Nom de l’organisation",currency:"Devise",timezone:"Fuseau horaire",editOrg:"Modifier l’organisation",saveOrg:"Enregistrer l’organisation",orgDelete:"Supprimer",orgBlock:"Bloquer",orgUnblock:"Débloquer",orgBlockedChip:"Bloquée",closeSheet:"Fermer"},
-    az:{accessTab:"İcazələr",orgsTab:"Təşkilatlar",orgListSearch:"Təşkilatı ada görə axtar",orgListNoMatch:"Axtarışa uyğun təşkilat yoxdur.",orgName:"Təşkilat adı",currency:"Valyuta",timezone:"Saat qurşağı",editOrg:"Təşkilatı redaktə et",saveOrg:"Təşkilatı yadda saxla",orgDelete:"Sil",orgBlock:"Blokla",orgUnblock:"Bloku aç",orgBlockedChip:"Bloklanıb",closeSheet:"Bağla"},
-    es:{accessTab:"Permisos",orgsTab:"Organizaciones",orgListSearch:"Buscar organizaciones por nombre",orgListNoMatch:"Ninguna organización coincide.",orgName:"Nombre de la organización",currency:"Moneda",timezone:"Zona horaria",editOrg:"Editar organización",saveOrg:"Guardar organización",orgDelete:"Eliminar",orgBlock:"Bloquear",orgUnblock:"Desbloquear",orgBlockedChip:"Bloqueada",closeSheet:"Cerrar"},
-    ru:{accessTab:"Разрешения",orgsTab:"Организации",orgListSearch:"Поиск организации по названию",orgListNoMatch:"Организация не найдена.",orgName:"Название организации",currency:"Валюта",timezone:"Часовой пояс",editOrg:"Изменить организацию",saveOrg:"Сохранить организацию",orgDelete:"Удалить",orgBlock:"Заблокировать",orgUnblock:"Разблокировать",orgBlockedChip:"Заблокирована",closeSheet:"Закрыть"},
-    ar:{accessTab:"الصلاحيات",orgsTab:"المنظمات",orgListSearch:"ابحث عن منظمة بالاسم",orgListNoMatch:"لا توجد منظمة مطابقة.",orgName:"اسم المنظمة",currency:"العملة",timezone:"المنطقة الزمنية",editOrg:"تعديل المنظمة",saveOrg:"حفظ المنظمة",orgDelete:"حذف",orgBlock:"حظر",orgUnblock:"إلغاء الحظر",orgBlockedChip:"محظورة",closeSheet:"إغلاق"},
-    pa:{accessTab:"ਇਜਾਜ਼ਤਾਂ",orgsTab:"ਸੰਸਥਾਵਾਂ",orgListSearch:"ਨਾਂ ਨਾਲ ਸੰਸਥਾ ਲੱਭੋ",orgListNoMatch:"ਕੋਈ ਸੰਸਥਾ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ।",orgName:"ਸੰਸਥਾ ਦਾ ਨਾਂ",currency:"ਮੁਦਰਾ",timezone:"ਸਮਾਂ ਖੇਤਰ",editOrg:"ਸੰਸਥਾ ਬਦਲੋ",saveOrg:"ਸੰਸਥਾ ਸੰਭਾਲੋ",orgDelete:"ਮਿਟਾਓ",orgBlock:"ਬਲਾਕ",orgUnblock:"ਬਲਾਕ ਹਟਾਓ",orgBlockedChip:"ਬਲਾਕ ਕੀਤੀ",closeSheet:"ਬੰਦ ਕਰੋ"},
-    hi:{accessTab:"अनुमतियाँ",orgsTab:"संगठन",orgListSearch:"नाम से संगठन खोजें",orgListNoMatch:"कोई संगठन मेल नहीं खाता।",orgName:"संगठन का नाम",currency:"मुद्रा",timezone:"समय क्षेत्र",editOrg:"संगठन बदलें",saveOrg:"संगठन सहेजें",orgDelete:"हटाएँ",orgBlock:"ब्लॉक",orgUnblock:"ब्लॉक हटाएँ",orgBlockedChip:"ब्लॉक किया गया",closeSheet:"बंद करें"},
-    zh:{accessTab:"权限",orgsTab:"组织",orgListSearch:"按名称搜索组织",orgListNoMatch:"没有符合的组织。",orgName:"组织名称",currency:"货币",timezone:"时区",editOrg:"编辑组织",saveOrg:"保存组织",orgDelete:"删除",orgBlock:"封锁",orgUnblock:"解除封锁",orgBlockedChip:"已封锁",closeSheet:"关闭"},
-    it:{accessTab:"Permessi",orgsTab:"Organizzazioni",orgListSearch:"Cerca organizzazioni per nome",orgListNoMatch:"Nessuna organizzazione corrisponde.",orgName:"Nome organizzazione",currency:"Valuta",timezone:"Fuso orario",editOrg:"Modifica organizzazione",saveOrg:"Salva organizzazione",orgDelete:"Elimina",orgBlock:"Blocca",orgUnblock:"Sblocca",orgBlockedChip:"Bloccata",closeSheet:"Chiudi"},
-    tl:{accessTab:"Pahintulot",orgsTab:"Mga organisasyon",orgListSearch:"Maghanap ng organisasyon ayon sa pangalan",orgListNoMatch:"Walang organisasyong tumutugma.",orgName:"Pangalan ng organisasyon",currency:"Pera",timezone:"Time zone",editOrg:"I-edit ang organisasyon",saveOrg:"I-save ang organisasyon",orgDelete:"Tanggalin",orgBlock:"I-block",orgUnblock:"Alisin ang block",orgBlockedChip:"Naka-block",closeSheet:"Isara"},
-    uk:{accessTab:"Дозволи",orgsTab:"Організації",orgListSearch:"Пошук організації за назвою",orgListNoMatch:"Організацію не знайдено.",orgName:"Назва організації",currency:"Валюта",timezone:"Часовий пояс",editOrg:"Редагувати організацію",saveOrg:"Зберегти організацію",orgDelete:"Видалити",orgBlock:"Заблокувати",orgUnblock:"Розблокувати",orgBlockedChip:"Заблоковано",closeSheet:"Закрити"}
+    en:{accessTab:"Permissions",definitionsTab:"Definitions",orgsTab:"Organizations",orgListSearch:"Search organizations by name",orgListNoMatch:"No organization matches your search.",orgName:"Organization name",currency:"Currency",timezone:"Timezone",editOrg:"Edit organization",saveOrg:"Save organization",orgDelete:"Delete",orgBlock:"Block",orgUnblock:"Unblock",orgBlockedChip:"Blocked",closeSheet:"Close"},
+    fa:{accessTab:"دسترسی‌ها",definitionsTab:"تعاریف",orgsTab:"مجموعه‌ها",orgListSearch:"جستجوی مجموعه با نام",orgListNoMatch:"مجموعه‌ای با این جستجو پیدا نشد.",orgName:"نام مجموعه",currency:"ارز",timezone:"منطقه‌ی زمانی",editOrg:"ویرایش مجموعه",saveOrg:"ذخیره مجموعه",orgDelete:"حذف",orgBlock:"بلاک",orgUnblock:"رفع بلاک",orgBlockedChip:"بلاک‌شده",closeSheet:"بستن"},
+    tr:{accessTab:"İzinler",definitionsTab:"Tanımlar",orgsTab:"Kuruluşlar",orgListSearch:"Kuruluşları ada göre ara",orgListNoMatch:"Aramanızla eşleşen kuruluş yok.",orgName:"Kuruluş adı",currency:"Para birimi",timezone:"Saat dilimi",editOrg:"Kuruluşu düzenle",saveOrg:"Kuruluşu kaydet",orgDelete:"Sil",orgBlock:"Engelle",orgUnblock:"Engeli kaldır",orgBlockedChip:"Engellendi",closeSheet:"Kapat"},
+    fr:{accessTab:"Autorisations",definitionsTab:"Définitions",orgsTab:"Organisations",orgListSearch:"Rechercher une organisation par nom",orgListNoMatch:"Aucune organisation ne correspond.",orgName:"Nom de l’organisation",currency:"Devise",timezone:"Fuseau horaire",editOrg:"Modifier l’organisation",saveOrg:"Enregistrer l’organisation",orgDelete:"Supprimer",orgBlock:"Bloquer",orgUnblock:"Débloquer",orgBlockedChip:"Bloquée",closeSheet:"Fermer"},
+    az:{accessTab:"İcazələr",definitionsTab:"Təriflər",orgsTab:"Təşkilatlar",orgListSearch:"Təşkilatı ada görə axtar",orgListNoMatch:"Axtarışa uyğun təşkilat yoxdur.",orgName:"Təşkilat adı",currency:"Valyuta",timezone:"Saat qurşağı",editOrg:"Təşkilatı redaktə et",saveOrg:"Təşkilatı yadda saxla",orgDelete:"Sil",orgBlock:"Blokla",orgUnblock:"Bloku aç",orgBlockedChip:"Bloklanıb",closeSheet:"Bağla"},
+    es:{accessTab:"Permisos",definitionsTab:"Definiciones",orgsTab:"Organizaciones",orgListSearch:"Buscar organizaciones por nombre",orgListNoMatch:"Ninguna organización coincide.",orgName:"Nombre de la organización",currency:"Moneda",timezone:"Zona horaria",editOrg:"Editar organización",saveOrg:"Guardar organización",orgDelete:"Eliminar",orgBlock:"Bloquear",orgUnblock:"Desbloquear",orgBlockedChip:"Bloqueada",closeSheet:"Cerrar"},
+    ru:{accessTab:"Разрешения",definitionsTab:"Определения",orgsTab:"Организации",orgListSearch:"Поиск организации по названию",orgListNoMatch:"Организация не найдена.",orgName:"Название организации",currency:"Валюта",timezone:"Часовой пояс",editOrg:"Изменить организацию",saveOrg:"Сохранить организацию",orgDelete:"Удалить",orgBlock:"Заблокировать",orgUnblock:"Разблокировать",orgBlockedChip:"Заблокирована",closeSheet:"Закрыть"},
+    ar:{accessTab:"الصلاحيات",definitionsTab:"التعريفات",orgsTab:"المنظمات",orgListSearch:"ابحث عن منظمة بالاسم",orgListNoMatch:"لا توجد منظمة مطابقة.",orgName:"اسم المنظمة",currency:"العملة",timezone:"المنطقة الزمنية",editOrg:"تعديل المنظمة",saveOrg:"حفظ المنظمة",orgDelete:"حذف",orgBlock:"حظر",orgUnblock:"إلغاء الحظر",orgBlockedChip:"محظورة",closeSheet:"إغلاق"},
+    pa:{accessTab:"ਇਜਾਜ਼ਤਾਂ",definitionsTab:"ਪਰਿਭਾਸ਼ਾਵਾਂ",orgsTab:"ਸੰਸਥਾਵਾਂ",orgListSearch:"ਨਾਂ ਨਾਲ ਸੰਸਥਾ ਲੱਭੋ",orgListNoMatch:"ਕੋਈ ਸੰਸਥਾ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ।",orgName:"ਸੰਸਥਾ ਦਾ ਨਾਂ",currency:"ਮੁਦਰਾ",timezone:"ਸਮਾਂ ਖੇਤਰ",editOrg:"ਸੰਸਥਾ ਬਦਲੋ",saveOrg:"ਸੰਸਥਾ ਸੰਭਾਲੋ",orgDelete:"ਮਿਟਾਓ",orgBlock:"ਬਲਾਕ",orgUnblock:"ਬਲਾਕ ਹਟਾਓ",orgBlockedChip:"ਬਲਾਕ ਕੀਤੀ",closeSheet:"ਬੰਦ ਕਰੋ"},
+    hi:{accessTab:"अनुमतियाँ",definitionsTab:"परिभाषाएँ",orgsTab:"संगठन",orgListSearch:"नाम से संगठन खोजें",orgListNoMatch:"कोई संगठन मेल नहीं खाता।",orgName:"संगठन का नाम",currency:"मुद्रा",timezone:"समय क्षेत्र",editOrg:"संगठन बदलें",saveOrg:"संगठन सहेजें",orgDelete:"हटाएँ",orgBlock:"ब्लॉक",orgUnblock:"ब्लॉक हटाएँ",orgBlockedChip:"ब्लॉक किया गया",closeSheet:"बंद करें"},
+    zh:{accessTab:"权限",definitionsTab:"定义",orgsTab:"组织",orgListSearch:"按名称搜索组织",orgListNoMatch:"没有符合的组织。",orgName:"组织名称",currency:"货币",timezone:"时区",editOrg:"编辑组织",saveOrg:"保存组织",orgDelete:"删除",orgBlock:"封锁",orgUnblock:"解除封锁",orgBlockedChip:"已封锁",closeSheet:"关闭"},
+    it:{accessTab:"Permessi",definitionsTab:"Definizioni",orgsTab:"Organizzazioni",orgListSearch:"Cerca organizzazioni per nome",orgListNoMatch:"Nessuna organizzazione corrisponde.",orgName:"Nome organizzazione",currency:"Valuta",timezone:"Fuso orario",editOrg:"Modifica organizzazione",saveOrg:"Salva organizzazione",orgDelete:"Elimina",orgBlock:"Blocca",orgUnblock:"Sblocca",orgBlockedChip:"Bloccata",closeSheet:"Chiudi"},
+    tl:{accessTab:"Pahintulot",definitionsTab:"Kahulugan",orgsTab:"Mga organisasyon",orgListSearch:"Maghanap ng organisasyon ayon sa pangalan",orgListNoMatch:"Walang organisasyong tumutugma.",orgName:"Pangalan ng organisasyon",currency:"Pera",timezone:"Time zone",editOrg:"I-edit ang organisasyon",saveOrg:"I-save ang organisasyon",orgDelete:"Tanggalin",orgBlock:"I-block",orgUnblock:"Alisin ang block",orgBlockedChip:"Naka-block",closeSheet:"Isara"},
+    uk:{accessTab:"Дозволи",definitionsTab:"Визначення",orgsTab:"Організації",orgListSearch:"Пошук організації за назвою",orgListNoMatch:"Організацію не знайдено.",orgName:"Назва організації",currency:"Валюта",timezone:"Часовий пояс",editOrg:"Редагувати організацію",saveOrg:"Зберегти організацію",orgDelete:"Видалити",orgBlock:"Заблокувати",orgUnblock:"Розблокувати",orgBlockedChip:"Заблоковано",closeSheet:"Закрити"}
   };
   /* ورژن 2.69: نقش‌های عمومی و اختصاصی مجموعه‌ها (Davoud Dec 21:
      «نقش های عمومی و همگانی را که در مجموعه ها وجود دارد وارد کن
@@ -1003,6 +1003,10 @@
       !!myPermsOf(o).view_financial_settings; }
   function canSeeAccessTab(){
     return canViewAccess()||hasFinancialView(); }
+  /* ورژن 3.69: «تعاریف» جای بخش‌ها و دسترسی‌ها است؛ پشتیبان
+     فعلا تب ندارد (Davoud Dec 22). */
+  function canSeeDefinitionsTab(){ var o=activeOrg();
+    return !!(o&&(canManageBranches()||canSeeAccessTab())); }
   function canEditOwnFinancial(){ var o=activeOrg(); return !!(o&&!spaces.owner&&(o.myRole==="manager"||hasFinancialPermission(o))); }
   function memberFinancialOverride(m){
     if(m&&typeof m.edit_financial_override==="boolean") return m.edit_financial_override;
@@ -2961,7 +2965,7 @@
        now have no week-start or report/photo-language control, so
        their Settings tab is empty and must not be shown. */
     return o.myRole==="manager"||canSelectReportPhotoLanguage()||
-      canManageOrg()||canManageBranches();
+      canManageOrg();
   }
   function tabHasContent(id){
     if(id==="user") return true;
@@ -2970,32 +2974,31 @@
     if(id==="clock"||id==="report") return canClock();
     if(id==="invites") return !!(o&&(canManageOrg()||canInvite()));
     if(id==="orgs") return !!spaces.owner;
-    if(id==="access") return !!(o&&canSeeAccessTab());
+    if(id==="definitions") return canSeeDefinitionsTab();
     if(id==="settings") return settingsHasContent();
-    if(id==="backup")
-      return typeof WGRestore!=="undefined"&&backupDestOptions().length>0;
     return false;
   }
   function bottomTabs(){
-    var backup=["backup",t("backupTab")];
     var settings=["settings",t("settings")];
     if(!spaces) return [["user",t("userTab")]];
     var tabs=[];
     if(canClock()) tabs.push(["clock",t("clockTab")],["report",t("reportTab")]);
     if(canManageOrg()||canInvite()) tabs.push(["invites",t("invites")]);
     if(spaces.owner) tabs.push(["orgs",t("orgsTab")]);
-    if(canSeeAccessTab()) tabs.push(["access",t("accessTab")]);
-    tabs.push(settings,backup,["user",t("userTab")]);
+    if(canSeeDefinitionsTab())
+      tabs.push(["definitions",t("definitionsTab")]);
+    tabs.push(settings,["user",t("userTab")]);
     /* Davoud Dec 22: «اگر تبی خالی بود نمایش داده نشود». */
     return tabs.filter(function(tab){return tabHasContent(tab[0]);});
   }
   function normalizeOrgTab(tabs){
     tabs=tabs||bottomTabs();
-    /* ورژن 3.67: بخش‌ها داخل تنظیمات است؛ تب ذخیره‌شده‌ی قبلی
-       به تنظیمات می‌رود، نه صفحه‌ی خالی. */
-    if(orgTab==="branches")
-      orgTab=tabs.some(function(tab){return tab[0]==="settings";})?
-        "settings":tabs[0][0];
+    /* ورژن 3.69: تب‌های قبلی بخش‌ها/دسترسی‌ها به «تعاریف»
+       می‌روند و پشتیبان فعلا حذف شده است؛ نه صفحه‌ی خالی. */
+    if(orgTab==="branches"||orgTab==="access")
+      orgTab=tabs.some(function(tab){return tab[0]==="definitions";})?
+        "definitions":tabs[0][0];
+    if(orgTab==="backup") orgTab=tabs[0][0];
     if(!tabs.some(function(tab){return tab[0]===orgTab;}))
       orgTab=tabs[0][0];
     return tabs;
@@ -3005,9 +3008,8 @@
     report:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8 17V9M12 17V6M16 17v-5"/></svg>',
     invites:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4 7 8 6 8-6"/></svg>',
     orgs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h4M8 11h4M8 15h4"/></svg>',
-    access:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+    definitions:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
     settings:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg>',
-    backup:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v4H4z"/><path d="M5.5 9.5v9h13v-9"/><path d="M12 12v6"/><path d="m9 15.5 3 3 3-3"/></svg>',
     user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>'
   };
   function bottomNavHtml(tabs){
@@ -3581,23 +3583,22 @@
   }
   function orgPanelsHtml(){
     normalizeOrgTab();
-    if(orgTab==="backup") return backupCardHtml();
     if(orgTab==="user") return userPanelHtml();
     var o=activeOrg();
     if(orgTab==="orgs") return organizationsHtml();
     if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
     if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
-    if(orgTab==="access"&&o&&canSeeAccessTab())
-      return accessHtml(o);
-    if(orgTab==="access"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
+    if(orgTab==="definitions"&&o&&canSeeDefinitionsTab())
+      return (canManageBranches()?branchesPanelHtml(o):"")+
+        accessHtml(o);
+    if(orgTab==="definitions"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
       if(spaces&&spaces.owner) return ownerSettingsHtml();
       if(!o&&!PERSONAL_SPACE_ENABLED)
         return '<section class="card" id="settingsCard"><h2>'+t("settings")+'</h2><div class="msg err" role="status">'+esc(t("noOrgsUser"))+'</div></section>';
       var personal=personalSettingsHtml();
-      var branches=o&&canManageBranches()?branchesPanelHtml(o):"";
-      if(!o||!canManageOrg()) return personal+branches;
-      return personal+branches+
+      if(!o||!canManageOrg()) return personal;
+      return personal+
         '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
     }
     if(!o) return "";

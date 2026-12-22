@@ -13,7 +13,7 @@ ok(auth.includes('type="checkbox" id="'),"checkbox not combobox");
 ok(!auth.includes("permInviteOptions")&&!auth.includes("permInviteDefault"),"no perm combobox");
 ok(auth.includes("permInviteValue"),"exception clears at default");
 ok(auth.includes("checked===defaultRoleCanInvite(o,role)?\"\"")||auth.includes('checked===defaultRoleCanInvite(o,role)?""'),"back to default clears");
-ok(auth.includes("canManageAccess()")&&auth.includes('["access",t("accessTab")]'),"access tab permission-gated");
+ok(auth.includes("canManageAccess()")&&auth.includes('["definitions",t("definitionsTab")]'),"definitions tab permission-gated");
 ok(auth.includes("memberPermChecked"),"edit default from role settings");
 for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"])
   ok(new RegExp(lang+":\\{permTitle:").test(auth),"i18n "+lang);
@@ -26,7 +26,7 @@ ok(sql.includes("can_invite_member(org_id, auth.uid())"),"policy uses exception"
 ok(sql.includes("inv.perms"),"accept copies exception");
 ok(sql.includes("can_invite_override"),"lists return override");
 ok(edge.includes("m.perms?.can_invite"),"edge exception");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.68"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v207"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.69"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v208"),"cache");
 console.log("member-permissions",n,"ok");
 ok(!auth.includes("memberRows.length) return [[\"invites\""),"no invites tab from invitees alone");

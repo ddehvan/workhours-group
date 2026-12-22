@@ -4,9 +4,9 @@ for(const root of ['../','../../workhours-group-dev/']){
  assert(!s.includes('tabs.push(["branches"'),'no branches tab');
  assert(!s.includes('canSeeBranchesTab'),'no branches-tab helper');
  assert(s.includes('function branchesPanelHtml(o)'),'branches panel extracted');
- assert(s.includes('var branches=o&&canManageBranches()?branchesPanelHtml(o):"";'),'branches rendered in settings for permitted users');
- assert(s.includes('canManageOrg()||canManageBranches()'),'settings tab shown when branches permitted');
- assert(s.includes('if(orgTab==="branches")'),'saved branches tab redirected');
+ assert(s.includes('canManageBranches()?branchesPanelHtml(o):""'),'branches rendered in definitions for permitted users');
+ assert(s.includes('canManageBranches()||canSeeAccessTab()'),'definitions shown when branches/access permitted');
+ assert(s.includes('if(orgTab==="branches"||orgTab==="access")'),'saved branches tab redirected');
  assert(s.includes('id="branchesCard"')&&s.includes('id="branchSave"'),'branch list/form preserved');
 }
-console.log('branches-in-settings: 14 checks passed');
+console.log('branches-in-definitions: 14 checks passed');
