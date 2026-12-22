@@ -3,8 +3,8 @@ const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js"),client=read("supabase-client.js"),sql=read("supabase/clock-punch.sql");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 3.51"),"version");
-ok(read("sw.js").includes("workhours-group-v190"),"cache");
+ok(read("index.html").includes("Version 3.52"),"version");
+ok(read("sw.js").includes("workhours-group-v191"),"cache");
 ok(auth.includes("allowedClockBranches")&&auth.includes("myBranchScope()"),"only allowed branches");
 ok(auth.includes("nearestClockBranch")&&auth.includes("ensureClockGps")&&auth.includes("clockBranchManual"),"GPS nearest default, manual change kept");
 ok(auth.includes('id="clockBranch"')&&auth.includes("clockBranchManual=true"),"branch select changeable");
