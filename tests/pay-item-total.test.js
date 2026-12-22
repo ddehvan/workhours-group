@@ -12,7 +12,7 @@ for(const dir of [root,dev]){
  ok(auth.includes('payItemAmountInRange'),'range amount');
  ok(auth.includes('payItemScheduleText(o,r)'),'schedule shown');
  ok(auth.includes('payItemByMonths')&&auth.includes('تعداد ماه را وارد می‌کنم'),'choose months');
- ok(auth.includes('final<=monthly*0.1'),'small remainder merges previous');
+ ok(auth.includes('final<100'),'small remainder merges previous');
  ok(auth.includes('installment_count'),'months stored');
  ok(auth.includes('totalAmount=recurring&&totalText'),'optional total');
  ok(client.includes('p_total_amount'),'client total');
@@ -27,8 +27,8 @@ ok(!sql.includes('--'),'comment free');
 ok(sql.split('\n').every(x=>x.length<=38),'short lines');
 for(const f of ['pay-items.sql','report-pay-items.sql','schema.sql','setup.sql'])
  ok(fs.readFileSync(path.join(root,'supabase',f),'utf8').includes('records_total_amount_check'),f+' canonical');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.62'),'version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v201'),'cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.75'),'dev version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v76'),'dev cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.63'),'version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v202'),'cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.76'),'dev version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v77'),'dev cache');
 console.log('pay-item-total',n,'checks passed');

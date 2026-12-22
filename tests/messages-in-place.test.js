@@ -64,7 +64,7 @@ ok(css.includes(".backupStatus.err{display:block;background:#ffe3e3;border:2px s
 ok(auth.includes('class="pwMismatch msg err"'),"password mismatch red in place");
 ok(!auth.includes('role="alert"'),"no alert role boxes");
 
-ok(read("index.html").includes("Version 3.62"),"version");
+ok(read("index.html").includes("Version 3.63"),"version");
 ok(read("app.js").includes('version:"ورژن 3.14"'),"FA ورژن");
-ok(read("sw.js").includes("workhours-group-v201"),"cache");
+ok(read("sw.js").includes("workhours-group-v202"),"cache");
 console.log("messages-in-place tests passed:",n);
