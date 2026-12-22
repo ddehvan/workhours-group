@@ -11,7 +11,7 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
  ok(auth.includes("hr:{can_invite:false"),dir+" HR perms");
  ok(auth.includes('["manager","assistant_manager","accountant","hr","store_manager"]'),dir+" manual roles");
  ok(auth.includes("p.edit_records||p.manage_members"),dir+" record access");
- ok(auth.includes("manualClockHtml(o)"),dir+" manual card");
+ ok(auth.includes("manualClockHtml(o,true)"),dir+" manual card");
  ok(auth.includes('hybridChoiceHtml("manualClockPerson"'),dir+" person choice");
  ok(auth.includes('id="manualClockIn"')&&auth.includes('id="manualClockOut"'),dir+" times");
  ok(client.includes("manualClockEmployees")&&client.includes("saveManualClock"),dir+" client rpc");
@@ -32,9 +32,9 @@ ok(!sql.includes("--"),"comment-free SQL");
 ok(sql.split("\n").every(x=>x.length<=38),"short SQL lines");
 for(const f of ["schema.sql","setup.sql"])
  ok(fs.readFileSync(path.join(root,"supabase",f),"utf8").includes("manual_clock_closed"),f+" canonical");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.50"),"normal version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v189"),"normal cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.51"),"normal version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v190"),"normal cache");
 const dev=path.join(root,"..","workhours-group-dev");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.63"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v64"),"DEV cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.64"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v65"),"DEV cache");
 console.log("manual-clock tests passed:",n);

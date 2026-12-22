@@ -2443,7 +2443,7 @@
         '<button class="bigBtn light" id="clockPhotoRetakeBtn" type="button">'+esc(t("clockPhotoRetake"))+'</button></div>';
     return '<section class="card" id="clockCard"><h2>'+esc(t("clockTitle"))+' · '+esc(o.name)+'</h2>'+
       '<p class="small">'+esc(clockTodayKey())+'</p><div class="clockStatus">'+esc(status)+'</div>'+branchHtml+
-      '<button class="bigBtn '+(open?"danger":"teal")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+esc(t(open?"clockOut":"clockIn"))+'</button>'+previewHtml+'</section>'+saleFormHtml(o)+payItemsManageHtml(o)+manualClockHtml(o);
+      '<button class="bigBtn '+(open?"danger":"teal")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+esc(t(open?"clockOut":"clockIn"))+'</button>'+previewHtml+'</section>'+saleFormHtml(o)+payItemsManageHtml(o);
   }
   function reportPersonHtml(o){
     if(!canReportOthers(o)||reportPeople.length<2)return "";
