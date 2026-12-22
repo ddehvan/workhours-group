@@ -1,5 +1,11 @@
 begin;
 alter table public.memberships
+add column if not exists
+photo_policy text not null default 'required';
+alter table public.memberships
+add column if not exists
+location_policy text not null default 'required';
+alter table public.memberships
 alter column photo_policy
 set default 'required';
 alter table public.memberships

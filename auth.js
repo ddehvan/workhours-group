@@ -3078,6 +3078,15 @@
       document.getElementById("headerUserEmail").textContent=u.email||""; }
   }
   function render() {
+    try { renderInner(); }
+    catch (e) {
+      /* Never a blank page: a render error shows an in-page
+         message with a reload button instead of empty space. */
+      try { host.innerHTML = '<section class="card" id="renderErrorCard"><div class="msg err" role="status">' + esc(friendly(e)) + '</div><button class="bigBtn teal" type="button" onclick="location.reload()">' + esc(t("signIn")) + '</button></section>'; }
+      catch (e2) { host.textContent = "Something went wrong. Please try again."; }
+    }
+  }
+  function renderInner() {
     loadUserPrefs();
     saveKeep();
     var u = WGSupa.user();
