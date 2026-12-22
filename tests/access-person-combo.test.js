@@ -14,6 +14,6 @@ ok(!auth.includes('canManageAccess()&&m.role!=="manager"&&!m.is_self'),"initial 
 ok(auth.includes('var fixedAccess=m.role==="manager"'),"manager access fixed");
 ok(auth.includes('accessManagerFixed'),"manager fixed note");
 ok(auth.includes('data-save-financial'),"financial save kept");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.65"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v204"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.66"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v205"),"cache");
 console.log("access-person-combo",n,"ok");

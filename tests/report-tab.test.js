@@ -12,7 +12,7 @@ for(const dir of [root,dev]){
  ok(a.includes('clock_in_photo_path')&&a.includes('clock_out_photo_path')&&a.includes('preloadClockPhotos')&&!a.includes('data-clock-photo'),'photos shown directly, no button');
  ok(c.includes('/storage/v1/object/sign/clock-photos/')&&c.includes('expiresIn: 3600'),'signed photo url');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.65'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.78'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.66'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.79'),'DEV version');
 ok(fs.readFileSync(path.join(root,'supabase/report-photo-view.sql'),'utf8').includes('clock_photos_read'),'photo read sql');
 console.log('report-tab',n,'checks passed');

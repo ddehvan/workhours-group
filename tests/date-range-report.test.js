@@ -12,8 +12,8 @@ for(const dir of [root,dev]){
   ok(a.includes('from>to')&&a.includes('fieldError("clockRangeTo"'),'reversed range rejected in place');
   ok(c.includes('.clockRangeFields{display:grid'),'range fields styled');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.65'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v204'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.78'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v79'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.66'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v205'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.79'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v80'),'DEV cache');
 console.log('date-range-report',n,'checks passed');

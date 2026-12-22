@@ -711,24 +711,32 @@
       '<div class="orgItems" id="orgRows">' + orgItemsHtml() + '</div>' +
       '</div></div></div>';
     return '<div class="orgPicker hybridChoice" id="orgPicker" data-hybrid-org-choice="1">' +
-      '<label class="f" for="orgPickerBtn">' + t("currentSpace") + '</label>' +
+      '<label class="f" for="orgPickerBtn">' + t("mySpaces") + '</label>' +
       '<button class="orgPickerBtn hybridChoiceBtn" id="orgPickerBtn" data-hybrid-choice="1" type="button" aria-haspopup="dialog" aria-expanded="' + orgPickerOpen + '">' +
       '<span class="orgPickerText"><strong>' + esc(currentSpaceLabel()) + '</strong>' +
       '<span>' + esc(currentSpaceMeta()) + '</span></span>' +
       '<span class="orgPickerChevron" aria-hidden="true">▾</span></button>' + sheet + '</div>';
   }
-  function spacesHtml() {
-    if (!spaces) return '<p class="small">' + t("checking") + "</p>";
+  /* ورژن 3.66: فضاهای من روی هدر است و تاشو نیست؛ انتخاب
+     شخص در گزارش هم همیشه دیده می‌شود و تاشو نیست. */
+  function headerSpacesHtml() {
+    if (!spaces) return '<p class="small headerSpacesChecking">' + t("checking") + "</p>";
     var orgs = spaces.orgs || [];
     normalizeSelectedSpace(orgs);
     var empty = orgs.length ? "" : (spaces.owner
       ? '<p class="small">' + t("noOrgs") + "</p>"
       : '<div class="msg ok" role="status">' + esc(t("noOrgNotice").replace("{email}", (WGSupa.user()||{}).email || "")) + "</div>");
+    return orgPickerHtml(orgs) + empty;
+  }
+  function syncHeaderSpaces(u){
+    var el=document.getElementById("headerSpaces"); if(!el)return;
+    el.hidden=!u;
+    el.innerHTML=u?headerSpacesHtml():"";
+  }
+  function spacesHtml() {
+    if (!spaces) return "";
     var nav=bottomNavHtml(normalizeOrgTab());
-    /* ورژن 2.60: ساخت مجموعه داخل تب مجموعه‌ها است، نه در کارت
-       فضاهای من که بالای همه‌ی تب‌ها (از جمله تنظیمات) دیده می‌شد
-       (Davoud Dec 21: «این نباید در قسمت ساخت مجموعه ها باشد؟»). */
-    return '<section class="card" id="spacesCard"><h2>' + t("mySpaces") + "</h2>" + orgPickerHtml(orgs) + empty + "</section>" + myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"") + nav;
+    return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"") + nav;
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
@@ -2596,7 +2604,7 @@
   function reportPersonHtml(o){
     if(!canReportOthers(o)||reportPeople.length<2)return "";
     var person=selectedReportPerson(o);
-    return '<section class="card" id="reportPersonCard"><h2>'+
+    return '<section class="card" id="reportPersonCard" data-no-fold="1"><h2>'+
       esc(t("reportTab"))+'</h2><label class="f">'+
       esc(t("reportPerson"))+'</label>'+
       hybridChoiceHtml("reportPerson",reportPeople.map(function(m){
@@ -3672,7 +3680,7 @@
       backup:["backupCard"],user:["userCard"]};
     var list=(typeof orgTab!=="undefined"&&ids[orgTab])||[];
     for(var i=0;i<list.length;i++){var el=document.getElementById(list[i]);if(el)return el;}
-    return document.getElementById("authForm")||document.getElementById("spacesCard")||
+    return document.getElementById("authForm")||
       host.querySelector("section.card")||host;
   }
   function placeMessage(scroll){
@@ -3749,6 +3757,7 @@
       return {h:h,card:card,ordinal:ordinal,key:key};
     });
     items.reverse().forEach(function(item){
+      if(item.card&&item.card.getAttribute&&item.card.getAttribute("data-no-fold"))return;
       var h=item.h,parent=h.parentNode;
       if(!parent||(h.closest&&h.closest("summary")))return;
       if(parent.classList&&parent.classList.contains("sectionFold"))return;
@@ -3830,6 +3839,7 @@
     var u = WGSupa.user();
     var signupForm = canRegister() && !inviteLogin;
     syncHeaderUser(u);
+    syncHeaderSpaces(u);
     host.innerHTML = (u ? "" : publicHtml()) +
       (u ? "" : '<section class="card" id="authSection"><h2>' + t(signupForm ? "signUp" : "signInTitle") + "</h2>") +
       (u ? "" : '<p class="small">' + esc(status) + "</p>") +

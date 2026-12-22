@@ -22,7 +22,7 @@ ok(auth.includes("orgListSearch=ev.target.value"),"input event reads typed value
 ok(!auth.includes('orgListSearch=b.value'),"shared b closure bug gone");
 ok(auth.includes('orgListClear.onclick')&&auth.includes('orgListSearch=""'),"clear restores list");
 ok(auth.includes('id="orgSearchClear"')&&auth.includes("orgSearch=input.value"),"selector search + clear");
-ok(read("index.html").includes("Version 3.65"),"version");
-ok(read("app.js").includes('version:"ورژن 3.65"'),"FA ورژن");
-ok(read("sw.js").includes("workhours-group-v204"),"cache");
+ok(read("index.html").includes("Version 3.66"),"version");
+ok(read("app.js").includes('version:"ورژن 3.66"'),"FA ورژن");
+ok(read("sw.js").includes("workhours-group-v205"),"cache");
 console.log("org-list-search tests passed:",n);

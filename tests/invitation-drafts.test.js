@@ -36,6 +36,6 @@ ok(Math.max.apply(null,sql.split("\n").map(x=>x.length))<=38,"SQL short lines");
 ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(l=>{
   ok(new RegExp(l+":\\{draftInvites:").test(auth),"draft strings "+l);
 });
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.65"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v204"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.66"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v205"),"cache");
 console.log("invitation-drafts tests passed:",n);

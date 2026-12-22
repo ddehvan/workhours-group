@@ -56,7 +56,7 @@ for (const key of ["inviteLinkInvalid:", "inviteLinkFor:", "inviteLinkSetup:"]) 
   const count = auth.split(key).length - 1;
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
-ok(sw.includes("workhours-group-v204"), "cache v107");
+ok(sw.includes("workhours-group-v205"), "cache v107");
 
 /* ورژن 3.14 regression: Davoud reopened the app and the create-account
    form was back for dehvan.davoud@gmail.com (account exists, Berre
@@ -98,7 +98,7 @@ ok(auth.includes("esc(signupForm && inviteCanRegister() ? inviteLink.email : kee
    "email value always from invite link on create form");
 ok(css.includes("input.lockedEmail") && css.includes("background:#e9eded"),
    "locked email grey background");
-ok(read("index.html").includes("Version 3.65"), "version 2.68 label");
+ok(read("index.html").includes("Version 3.66"), "version 2.68 label");
 console.log("invite-link.test.js: " + n + " checks passed");
 
 /* ورژن 3.14: go-to-login from invite registration */

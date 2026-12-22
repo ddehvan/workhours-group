@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f2fbf7;color:#12312b;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
-header{background:linear-gradient(135deg,#d9f6e8,#d6f0fb);padding:14px 16px 10px;border-bottom:3px solid #19a37a;position:sticky;top:0;z-index:5}
+header{background:linear-gradient(135deg,#d9f6e8,#d6f0fb);padding:14px 16px 10px;border-bottom:3px solid #19a37a;position:sticky;top:0;z-index:90}
 h1{margin:0;font-size:24px;color:#0b5560}
 .sub{font-size:14px;color:#33665c;margin-top:2px}
 .titleRow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.titleRow>div:first-child{min-width:0}.comboWrap{flex:none}
@@ -212,3 +212,16 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 .reportFold>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.reportFold>summary::-webkit-details-marker{display:none}.reportFold>summary::after{content:"▾";font-size:1.3em;line-height:1.2;color:#33665c}.reportFold[open]>summary::after{content:"▴"}.reportFoldTotal{font-weight:800;color:#33665c;white-space:nowrap;padding-top:4px}
 
 .sectionFold>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.sectionFold>summary::-webkit-details-marker{display:none}.sectionFold>summary::after{content:"▾";font-size:1.3em;line-height:1.2;color:#33665c;flex:0 0 auto}.sectionFold[open]>summary::after{content:"▴"}.sectionFold>summary>h2,.sectionFold>summary>h3{flex:1 1 auto;min-width:0}.sectionFold:not([open])>summary>h2,.sectionFold:not([open])>summary>h3{margin-bottom:0}
+
+/* ورژن 3.66: فضاهای من داخل هدر، همیشه دیده می‌شود و تاشو نیست. */
+.headerSpaces{margin-top:9px}
+.headerSpaces .orgPicker{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}
+.headerSpaces .orgPicker>label{margin:0;white-space:nowrap;color:#0b5560}
+.headerSpaces .orgPickerBtn{padding:7px 12px;border-radius:14px;min-width:0}
+.headerSpaces .orgPickerText{min-width:0}
+.headerSpaces .orgPickerText strong{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.headerSpaces .orgPickerText span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.headerSpaces .orgPickerChevron{width:32px;height:32px}
+.headerSpaces .msg,.headerSpaces>p{margin:8px 0 0}
+.headerSpacesChecking{font-weight:700}
+#reportPersonCard{padding-bottom:12px}
