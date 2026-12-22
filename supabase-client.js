@@ -1053,6 +1053,32 @@ var WGSupa = (function () {
         p_date: date, p_recurring: !!recurring
       });
     },
+    reportPeople: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/report_people",
+        { p_org: orgId });
+    },
+    reportPersonRecords: function (membershipId, from, to) {
+      if (!isUuid(membershipId)) return Promise.resolve([]);
+      return req("POST",
+        "/rest/v1/rpc/report_person_records", {
+          p_membership: membershipId,
+          p_from: from, p_to: to
+        });
+    },
+    saveReportSale: function (id, membershipId, branchId,
+                              date, invoice, amount, cash) {
+      return req("POST", "/rest/v1/rpc/save_report_sale", {
+        p_id: id || null, p_membership: membershipId,
+        p_branch: branchId || null, p_date: date,
+        p_invoice: invoice || null, p_amount: amount,
+        p_cash: !!cash
+      });
+    },
+    deleteReportSale: function (id) {
+      return req("POST", "/rest/v1/rpc/delete_report_sale",
+        { p_id: id });
+    },
     manualClockEmployees: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
       return req("POST", "/rest/v1/rpc/manual_clock_employees",

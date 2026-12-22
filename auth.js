@@ -5,7 +5,7 @@
   var host = document.getElementById("authCard");
   if (!host || typeof WGSupa === "undefined") return;
   var STR = {
-    en: { manualClock:"Manual clock entry",manualClockPerson:"Person",manualClockDate:"Date",manualClockIn:"Clock in time",manualClockOut:"Clock out time",manualClockSave:"Save manual time",manualClockSaved:"Manual time saved.",manualClockEdit:"Edit clock time",manualClockList:"Clock times",manualClockNone:"No clock times yet.",manualClockDeleted:"Clock time deleted.",manualClockDeleteConfirm:"Delete this clock time?",manualClockPersonRequired:"Choose a person.",manualClockDateRequired:"Enter the date.",manualClockTimeRequired:"Enter both times.",payItemsManage:"Manage deductions and additions",payItemPerson:"Person",payItemType:"Type",payDeduction:"Deduction",payAddition:"Addition",payItemTitle:"Title",payItemAmount:"Amount",payItemDate:"Date",payItemRecurring:"Repeat every month",payItemAdd:"Add deduction / addition",payItemEdit:"Edit deduction / addition",payItemSave:"Save",payItemSaved:"Saved.",payItemDeleted:"Deleted.",payItemDeleteConfirm:"Delete this item?",payItemNone:"No deductions or additions yet.",payItemTitleRequired:"Enter a title.",payItemAmountRequired:"Enter an amount greater than zero.",payItemDateRequired:"Enter the date.",payItemPersonRequired:"Choose a person.",payReport:"My pay and sales report",payTotalHours:"Total hours",payBase:"Base amount (hours × hourly rate)",paySalesTotal:"Sales total",payCommission:"Commission",payDeductions:"Total deductions",payAdditions:"Total additions",payNet:"Net pay",paySales:"My sales",payNoSales:"No sales in this period.",payCash:"Cash",payCard:"Card",payTax:"Tax",payInvoice:"Invoice",payNoInvoice:"No invoice",payDeductionList:"Deductions",payAdditionList:"Additions",saleAdd:"Add sale",saleEdit:"Edit sale",saleSave:"Save sale",saleSaved:"Sale saved.",saleDeleted:"Sale deleted.",saleAmount:"Amount",saleDate:"Sale date",saleKind:"Payment type",saleCashNote:"Cash sale, no tax charged",saleCardNote:"Card sale, tax included",saleBranch:"Department",saleDeleteConfirm:"Delete this sale?",saleAmountRequired:"Enter an amount greater than zero.",saleDateRequired:"Enter the sale date.",reportTab:"Report",clockPhoto:"Photo",viewPhoto:"View photo",photoIn:"In photo",photoOut:"Out photo",clockTab:"Main",clockTitle:"Clock in / out",clockIn:"Clock in",clockOut:"Clock out",clockWorking:"You are clocked in",clockNotIn:"Not clocked in",clockSaved:"Clock time saved.",clockPhotoFailed:"Clock time saved, but the photo was not saved.",clockPhotoPreview:"Check your photo",clockPhotoKeep:"Use this photo",clockPhotoRetake:"Retake",clockPhotoTaking:"Taking photo...",clockTable:"My clock times",clockWeekly:"Weekly",clockBiweekly:"Biweekly",clockMonthly:"Monthly",clockRange:"Date range",clockFrom:"From date",clockTo:"To date",clockRangeApply:"Show",clockRangeInvalid:"Choose a valid from and to date.",clockDate:"Date",clockHours:"Hours",clockTotal:"Total",clockNone:"No clock times in this period.",clockPrev:"Previous",clockNext:"Next", welcome: "Welcome to Work Hours Group",
+    en: { manualClock:"Manual clock entry",manualClockPerson:"Person",manualClockDate:"Date",manualClockIn:"Clock in time",manualClockOut:"Clock out time",manualClockSave:"Save manual time",manualClockSaved:"Manual time saved.",manualClockEdit:"Edit clock time",manualClockList:"Clock times",manualClockNone:"No clock times yet.",manualClockDeleted:"Clock time deleted.",manualClockDeleteConfirm:"Delete this clock time?",manualClockPersonRequired:"Choose a person.",manualClockDateRequired:"Enter the date.",manualClockTimeRequired:"Enter both times.",payItemsManage:"Manage deductions and additions",payItemPerson:"Person",payItemType:"Type",payDeduction:"Deduction",payAddition:"Addition",payItemTitle:"Title",payItemAmount:"Amount",payItemDate:"Date",payItemRecurring:"Repeat every month",payItemAdd:"Add deduction / addition",payItemEdit:"Edit deduction / addition",payItemSave:"Save",payItemSaved:"Saved.",payItemDeleted:"Deleted.",payItemDeleteConfirm:"Delete this item?",payItemNone:"No deductions or additions yet.",payItemTitleRequired:"Enter a title.",payItemAmountRequired:"Enter an amount greater than zero.",payItemDateRequired:"Enter the date.",payItemPersonRequired:"Choose a person.",payReport:"My pay and sales report",payTotalHours:"Total hours",payBase:"Base amount (hours × hourly rate)",paySalesTotal:"Sales total",payCommission:"Commission",payDeductions:"Total deductions",payAdditions:"Total additions",payNet:"Net pay",paySales:"My sales",payNoSales:"No sales in this period.",payCash:"Cash",payCard:"Card",payTax:"Tax",payInvoice:"Invoice",payNoInvoice:"No invoice",payDeductionList:"Deductions",payAdditionList:"Additions",saleAdd:"Add sale",saleEdit:"Edit sale",saleSave:"Save sale",saleSaved:"Sale saved.",saleDeleted:"Sale deleted.",saleAmount:"Amount",saleDate:"Sale date",saleKind:"Payment type",saleCashNote:"Cash sale, no tax charged",saleCardNote:"Card sale, tax included",saleBranch:"Department",saleDeleteConfirm:"Delete this sale?",saleAmountRequired:"Enter an amount greater than zero.",saleDateRequired:"Enter the sale date.",reportTab:"Report",reportPerson:"Person",reportClockOf:"Clock times",reportPayOf:"Pay and sales report",reportSalesOf:"Sales",clockPhoto:"Photo",viewPhoto:"View photo",photoIn:"In photo",photoOut:"Out photo",clockTab:"Main",clockTitle:"Clock in / out",clockIn:"Clock in",clockOut:"Clock out",clockWorking:"You are clocked in",clockNotIn:"Not clocked in",clockSaved:"Clock time saved.",clockPhotoFailed:"Clock time saved, but the photo was not saved.",clockPhotoPreview:"Check your photo",clockPhotoKeep:"Use this photo",clockPhotoRetake:"Retake",clockPhotoTaking:"Taking photo...",clockTable:"My clock times",clockWeekly:"Weekly",clockBiweekly:"Biweekly",clockMonthly:"Monthly",clockRange:"Date range",clockFrom:"From date",clockTo:"To date",clockRangeApply:"Show",clockRangeInvalid:"Choose a valid from and to date.",clockDate:"Date",clockHours:"Hours",clockTotal:"Total",clockNone:"No clock times in this period.",clockPrev:"Previous",clockNext:"Next", welcome: "Welcome to Work Hours Group",
       intro: "Clock in and out, record sales, and calculate pay for your team. Sign in with your email. New team members join with their personal invitation link.",
       signInTitle: "Sign in", checking: "Checking server...",
       connected: "Server connected.", sessionExpired: "Your session expired. Please sign in again.", tablesMissing: "Server reachable, but tables are not ready yet.",
@@ -19,7 +19,7 @@
       created: "Organization created.", role: "Role",
       branches:"Departments", selectOrg:"Select", selected:"Selected", addBranch:"Add department", editBranch:"Edit", branchName:"Name", branchType:"Type", branch:"Store", storage:"Warehouse", otherType:"Other type", customType:"Custom type name", customTypeRequired:"Enter the custom type name.", deptSetup:"Custom department types need the one-time database update in supabase/block-organization.sql. Run that file once in Supabase SQL Editor, then save again.", address:"Address (optional)", latitude:"Latitude (optional)", longitude:"Longitude (optional)", radius:"Allowed radius (metres)", useLocation:"Use my current location", saveBranch:"Save department", updateBranch:"Update department", cancelEdit:"Cancel edit", deleteBranch:"Delete", noBranches:"No departments yet. Add the first department below.", branchSaved:"Department saved.", branchUpdated:"Department updated.", branchDeleted:"Department deleted.", confirmDeleteBranch:"Delete this department?", branchNameRequired:"Enter a name.", badCoords:"Enter both latitude and longitude, or leave both empty.", badRadius:"Radius must be a positive number.", addressNotSaved:"Department saved, but address needs the one-time database update in supabase/invitations.sql.", locationFailed:"Location could not be read.", invites:"Invitations", inviteEmail:"Invite by email", inviteRole:"Role", inviteBranch:"Department scope", allBranches:"All departments", sendInvite:"Send invitation", inviteSaved:"Invitation saved. Copy or share the invitation message below so the person can open their link.", inviteEmailSent:"Invitation saved and emailed to {email}.", inviteEmailFailed:"Invitation saved, but the email was not sent. Copy or share the message, or finish the email setup.", emailInvite:"Send email", emailSending:"Sending email...", emailSentTo:"Email sent to {email}.", emailSendFailed:"Email was not sent. Copy or share the message instead.", pendingInvites:"Pending invitations", noPending:"No pending invitations.", cancelInvite:"Cancel invitation", inviteCancelled:"Invitation cancelled.", myInvites:"Invitations for me", acceptInvite:"Accept invitation", inviteAccepted:"Invitation accepted.", manager:"Organization manager", platformManager:"Platform manager", deleteOrg:"Delete organization", confirmDeleteOrg:"Delete {name} permanently? All its departments, memberships, invitations and records will be deleted. This cannot be undone.",  orgDeleted:"Organization deleted.", deleteSetup:"Deleting needs the one-time database update in supabase/block-organization.sql.", sales_manager:"Sales manager", accountant:"Accountant", store_manager:"Store manager", supervisor:"Supervisor", assistant_manager:"Assistant manager", employee:"Employee", inviteSetup:"Invitation acceptance needs the one-time database update in supabase/invitations.sql.", transferNote:"The invited person becomes the organization manager. The platform manager remains platform manager; no management transfer is needed.", editOrg:"Edit organization", saveOrg:"Save organization", orgSaved:"Organization saved.", orgNameRequired:"Enter the organization name.", inviteName:"Invitee name", inviteMsg:"Invitation message", templateLang:"Message language", templateText:"Message template (editable)", variables:"Automatic variables (tap to insert):", preview:"Preview", copyMsg:"Copy message", shareMsg:"Share message", saveTemplate:"Save template for this organization", resetTemplate:"Reset to default", templateSaved:"Template saved for this organization.", templateReset:"Template reset to default.", copied:"Message copied.", copyFailed:"Copy failed; select the preview text and copy it manually.", sendNote:"The invitation is emailed automatically. You can also copy or share this message.", settings:"Settings", templateLangNote:"Message language: controls only the invitation email/message for this organization, not the app menus. App language can be changed at the top of the page.", editTemplateSettings:"Edit invitation message in Settings", templateInSettings:"The invitation message template is in the Settings tab.", myInvitees:"People I invited", noMyInvitees:"You have not invited anyone to this organization yet.", memberActive:"Active", memberBlocked:"Blocked", removeMember:"Remove", blockMember:"Block", unblockMember:"Unblock", confirmRemoveMember:"Remove {name} from {org}? Only this organization membership is deleted; their account and other organizations stay.",confirmDeleteUser:"Delete {name} completely? Their whole account, all organization memberships and records are deleted and they can no longer sign in. This cannot be undone.",userDeleted:"{name} and their whole account were deleted.",blockedLoginMsg:"Your account is blocked. You cannot sign in. Please contact the program manager.",inviteeOrgs:"Their organizations",removeFromOrg:"Remove organization",confirmRemoveFromOrg:"Remove {name} from {org} only? Their account and other organizations stay.",memberAccountSetup:"This needs the one-time database update in supabase/delete-block-user.sql. Run that file once in Supabase SQL Editor, then try again.", confirmRemoveManager:" {name} is the organization manager. After removal the organization has no manager until you invite a new one.", confirmBlockMember:"Block {name}? Their whole account is blocked and they cannot sign in. You can unblock them later.", memberRemoved:"{name} was removed from {org}.", memberBlockedMsg:"{name} is blocked in {org}.", memberUnblockedMsg:"{name} is unblocked in {org}.", cannotRemoveSelf:"You cannot remove or block yourself.", editMember:"Edit", saveMember:"Save", memberSaved:"{name} was updated.", memberEditSetup:"Editing needs the one-time database update in supabase/edit-my-invitee.sql. Run that file once in Supabase SQL Editor, then save again.", memberSetup:"This needs the one-time database update in supabase/block-organization.sql. Run that file once in Supabase SQL Editor, then try again.",
       blockedOrg:"Blocked", blockOrg:"Block organization", unblockOrg:"Unblock organization", confirmBlockOrg:"Block this organization? Members and its manager will lose access until you unblock it. Data is preserved.", confirmUnblockOrg:"Unblock this organization and restore access?", orgBlockedMsg:"This organization is blocked by the platform owner. Access is closed; data is preserved.", orgNowBlocked:"Organization blocked. Members and its manager cannot access it; data is preserved.", orgUnblocked:"Organization unblocked. Access is restored.", blockSetup:"Blocking needs the one-time database update in supabase/block-organization.sql.", ownerOnlyOrg:"Only the platform owner can create or block organizations.", branchOwnerOnly:"The organization manager can create, edit and delete departments in this organization." },
-    fa: { manualClock:"ثبت دستی ورود و خروج",manualClockPerson:"شخص",manualClockDate:"تاریخ",manualClockIn:"ساعت ورود",manualClockOut:"ساعت خروج",manualClockSave:"ذخیره ساعت دستی",manualClockSaved:"ساعت دستی ذخیره شد.",manualClockEdit:"ویرایش ساعت",manualClockList:"ساعت‌های ورود و خروج",manualClockNone:"هنوز ساعتی نیست.",manualClockDeleted:"ساعت حذف شد.",manualClockDeleteConfirm:"این ساعت حذف شود؟",manualClockPersonRequired:"شخص را انتخاب کنید.",manualClockDateRequired:"تاریخ را وارد کنید.",manualClockTimeRequired:"هر دو ساعت را وارد کنید.",payItemsManage:"مدیریت کسورات و اضافات",payItemPerson:"شخص",payItemType:"نوع",payDeduction:"کسورات",payAddition:"اضافات",payItemTitle:"عنوان",payItemAmount:"مبلغ",payItemDate:"تاریخ",payItemRecurring:"هر ماه تکرار شود",payItemAdd:"افزودن کسورات / اضافات",payItemEdit:"ویرایش کسورات / اضافات",payItemSave:"ذخیره",payItemSaved:"ذخیره شد.",payItemDeleted:"حذف شد.",payItemDeleteConfirm:"این مورد حذف شود؟",payItemNone:"هنوز کسورات یا اضافاتی نیست.",payItemTitleRequired:"عنوان را وارد کنید.",payItemAmountRequired:"مبلغ بزرگ‌تر از صفر وارد کنید.",payItemDateRequired:"تاریخ را وارد کنید.",payItemPersonRequired:"شخص را انتخاب کنید.",payReport:"گزارش حقوق و فروش من",payTotalHours:"مجموع ساعت",payBase:"مبلغ پایه (ساعت × نرخ ساعتی)",paySalesTotal:"جمع فروش",payCommission:"پورسانت",payDeductions:"جمع کسورات",payAdditions:"جمع اضافات",payNet:"مبلغ خالص",paySales:"فروش‌های من",payNoSales:"در این دوره فروشی نیست.",payCash:"نقدی",payCard:"کارتی",payTax:"تکس",payInvoice:"فاکتور",payNoInvoice:"بدون فاکتور",payDeductionList:"کسورات",payAdditionList:"اضافات",saleAdd:"افزودن فروش",saleEdit:"ویرایش فروش",saleSave:"ذخیره فروش",saleSaved:"فروش ذخیره شد.",saleDeleted:"فروش حذف شد.",saleAmount:"مبلغ",saleDate:"تاریخ فروش",saleKind:"نوع پرداخت",saleCashNote:"فروش نقدی است، تکس گرفته نشده",saleCardNote:"فروش کارتی است، تکس داخل مبلغ است",saleBranch:"بخش",saleDeleteConfirm:"این فروش حذف شود؟",saleAmountRequired:"مبلغ بزرگ‌تر از صفر وارد کنید.",saleDateRequired:"تاریخ فروش را وارد کنید.",reportTab:"گزارش",clockPhoto:"عکس",viewPhoto:"دیدن عکس",photoIn:"عکس ورود",photoOut:"عکس خروج",clockTab:"اصلی",clockTitle:"ورود و خروج",clockIn:"ورود",clockOut:"خروج",clockWorking:"وارد شده‌اید",clockNotIn:"وارد نشده‌اید",clockSaved:"ساعت ثبت شد.",clockPhotoFailed:"ساعت ثبت شد، ولی عکس ذخیره نشد.",clockPhotoPreview:"عکس را بررسی کنید",clockPhotoKeep:"همین عکس باشد",clockPhotoRetake:"دوباره گرفتن",clockPhotoTaking:"در حال گرفتن عکس...",clockTable:"ساعت‌های ورود و خروج من",clockWeekly:"هفتگی",clockBiweekly:"دو هفته‌ای",clockMonthly:"ماهانه",clockRange:"از تاریخ تا تاریخ",clockFrom:"از تاریخ",clockTo:"تا تاریخ",clockRangeApply:"نمایش",clockRangeInvalid:"از تاریخ و تا تاریخ درست انتخاب کنید.",clockDate:"تاریخ",clockHours:"ساعت",clockTotal:"جمع",clockNone:"در این دوره ساعت ورود و خروجی نیست.",clockPrev:"قبلی",clockNext:"بعدی", welcome: "به ساعت کاری گروهی خوش آمدید",
+    fa: { manualClock:"ثبت دستی ورود و خروج",manualClockPerson:"شخص",manualClockDate:"تاریخ",manualClockIn:"ساعت ورود",manualClockOut:"ساعت خروج",manualClockSave:"ذخیره ساعت دستی",manualClockSaved:"ساعت دستی ذخیره شد.",manualClockEdit:"ویرایش ساعت",manualClockList:"ساعت‌های ورود و خروج",manualClockNone:"هنوز ساعتی نیست.",manualClockDeleted:"ساعت حذف شد.",manualClockDeleteConfirm:"این ساعت حذف شود؟",manualClockPersonRequired:"شخص را انتخاب کنید.",manualClockDateRequired:"تاریخ را وارد کنید.",manualClockTimeRequired:"هر دو ساعت را وارد کنید.",payItemsManage:"مدیریت کسورات و اضافات",payItemPerson:"شخص",payItemType:"نوع",payDeduction:"کسورات",payAddition:"اضافات",payItemTitle:"عنوان",payItemAmount:"مبلغ",payItemDate:"تاریخ",payItemRecurring:"هر ماه تکرار شود",payItemAdd:"افزودن کسورات / اضافات",payItemEdit:"ویرایش کسورات / اضافات",payItemSave:"ذخیره",payItemSaved:"ذخیره شد.",payItemDeleted:"حذف شد.",payItemDeleteConfirm:"این مورد حذف شود؟",payItemNone:"هنوز کسورات یا اضافاتی نیست.",payItemTitleRequired:"عنوان را وارد کنید.",payItemAmountRequired:"مبلغ بزرگ‌تر از صفر وارد کنید.",payItemDateRequired:"تاریخ را وارد کنید.",payItemPersonRequired:"شخص را انتخاب کنید.",payReport:"گزارش حقوق و فروش من",payTotalHours:"مجموع ساعت",payBase:"مبلغ پایه (ساعت × نرخ ساعتی)",paySalesTotal:"جمع فروش",payCommission:"پورسانت",payDeductions:"جمع کسورات",payAdditions:"جمع اضافات",payNet:"مبلغ خالص",paySales:"فروش‌های من",payNoSales:"در این دوره فروشی نیست.",payCash:"نقدی",payCard:"کارتی",payTax:"تکس",payInvoice:"فاکتور",payNoInvoice:"بدون فاکتور",payDeductionList:"کسورات",payAdditionList:"اضافات",saleAdd:"افزودن فروش",saleEdit:"ویرایش فروش",saleSave:"ذخیره فروش",saleSaved:"فروش ذخیره شد.",saleDeleted:"فروش حذف شد.",saleAmount:"مبلغ",saleDate:"تاریخ فروش",saleKind:"نوع پرداخت",saleCashNote:"فروش نقدی است، تکس گرفته نشده",saleCardNote:"فروش کارتی است، تکس داخل مبلغ است",saleBranch:"بخش",saleDeleteConfirm:"این فروش حذف شود؟",saleAmountRequired:"مبلغ بزرگ‌تر از صفر وارد کنید.",saleDateRequired:"تاریخ فروش را وارد کنید.",reportTab:"گزارش",reportPerson:"شخص",reportClockOf:"ساعت‌های ورود و خروج",reportPayOf:"گزارش حقوق و فروش",reportSalesOf:"فروش‌ها",clockPhoto:"عکس",viewPhoto:"دیدن عکس",photoIn:"عکس ورود",photoOut:"عکس خروج",clockTab:"اصلی",clockTitle:"ورود و خروج",clockIn:"ورود",clockOut:"خروج",clockWorking:"وارد شده‌اید",clockNotIn:"وارد نشده‌اید",clockSaved:"ساعت ثبت شد.",clockPhotoFailed:"ساعت ثبت شد، ولی عکس ذخیره نشد.",clockPhotoPreview:"عکس را بررسی کنید",clockPhotoKeep:"همین عکس باشد",clockPhotoRetake:"دوباره گرفتن",clockPhotoTaking:"در حال گرفتن عکس...",clockTable:"ساعت‌های ورود و خروج من",clockWeekly:"هفتگی",clockBiweekly:"دو هفته‌ای",clockMonthly:"ماهانه",clockRange:"از تاریخ تا تاریخ",clockFrom:"از تاریخ",clockTo:"تا تاریخ",clockRangeApply:"نمایش",clockRangeInvalid:"از تاریخ و تا تاریخ درست انتخاب کنید.",clockDate:"تاریخ",clockHours:"ساعت",clockTotal:"جمع",clockNone:"در این دوره ساعت ورود و خروجی نیست.",clockPrev:"قبلی",clockNext:"بعدی", welcome: "به ساعت کاری گروهی خوش آمدید",
       intro: "ورود و خروج، ثبت فروش و محاسبه‌ی حقوق تیم شما. با ایمیل خودتان وارد شوید. اعضای جدید با لینک دعوت مخصوص خودشان می‌آیند.",
       signInTitle: "ورود", checking: "در حال بررسی سرور...",
       connected: "سرور وصل است.", sessionExpired: "نشست شما تمام شده است. لطفاً دوباره وارد شوید.", tablesMissing: "سرور در دسترس است، ولی جدول‌ها هنوز آماده نیستند.",
@@ -33,7 +33,7 @@
       created: "مجموعه ساخته شد.", role: "نقش",
       branches:"بخش‌ها", selectOrg:"انتخاب", selected:"انتخاب‌شده", addBranch:"افزودن بخش", editBranch:"ویرایش", branchName:"نام", branchType:"نوع", branch:"مغازه", storage:"انبار", otherType:"نوع دیگر", customType:"نام نوع دلخواه", customTypeRequired:"نام نوع دلخواه را وارد کنید.", deptSetup:"نوع دلخواه بخش به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.", address:"آدرس (اختیاری)", latitude:"عرض جغرافیایی (اختیاری)", longitude:"طول جغرافیایی (اختیاری)", radius:"شعاع مجاز (متر)", useLocation:"استفاده از موقعیت فعلی من", saveBranch:"ذخیره بخش", updateBranch:"به‌روزرسانی بخش", cancelEdit:"لغو ویرایش", deleteBranch:"حذف", noBranches:"هنوز بخشی نیست. اولین بخش را پایین اضافه کنید.", branchSaved:"بخش ذخیره شد.", branchUpdated:"بخش به‌روزرسانی شد.", branchDeleted:"بخش حذف شد.", confirmDeleteBranch:"این بخش حذف شود؟", branchNameRequired:"نام را وارد کنید.", badCoords:"هر دو مختصات را وارد کنید یا هر دو را خالی بگذارید.", badRadius:"شعاع باید عدد مثبت باشد.", addressNotSaved:"بخش ذخیره شد، ولی آدرس به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", locationFailed:"موقعیت خوانده نشد.", invites:"دعوت‌ها", inviteEmail:"دعوت با ایمیل", inviteRole:"نقش", inviteBranch:"محدوده بخش", allBranches:"همه بخش‌ها", sendInvite:"ارسال دعوت", inviteSaved:"دعوت ذخیره شد. متن دعوت را کپی یا اشتراک‌گذاری کنید تا شخص لینک خودش را باز کند.", inviteEmailSent:"دعوت ذخیره و به {email} ایمیل شد.", inviteEmailFailed:"دعوت ذخیره شد، ولی ایمیل فرستاده نشد. متن را کپی یا اشتراک‌گذاری کنید، یا راه‌اندازی ایمیل را کامل کنید.", emailInvite:"ارسال ایمیل", emailSending:"در حال ارسال ایمیل...", emailSentTo:"ایمیل به {email} فرستاده شد.", emailSendFailed:"ایمیل فرستاده نشد. متن را کپی یا اشتراک‌گذاری کنید.", pendingInvites:"دعوت‌های در انتظار", noPending:"دعوت در انتظاری نیست.", cancelInvite:"لغو دعوت", inviteCancelled:"دعوت لغو شد.", myInvites:"دعوت‌های من", acceptInvite:"پذیرفتن دعوت", inviteAccepted:"دعوت پذیرفته شد.", manager:"مدیر مجموعه", platformManager:"مدیر برنامه", deleteOrg:"حذف مجموعه", confirmDeleteOrg:"مجموعه‌ی {name} برای همیشه حذف شود؟ همه بخش‌ها، عضویت‌ها، دعوت‌ها و رکوردهایش حذف می‌شود و برگشت ندارد.",  orgDeleted:"مجموعه حذف شد.", deleteSetup:"حذف مجموعه به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد.", sales_manager:"مدیر فروش", accountant:"حسابدار", store_manager:"مدیر فروشگاه", supervisor:"سرپرست", assistant_manager:"معاون مدیر", employee:"کارمند", inviteSetup:"پذیرش دعوت به به‌روزرسانی یک‌باره دیتابیس در supabase/invitations.sql نیاز دارد.", transferNote:"شخص دعوت‌شده مدیر مجموعه می‌شود. مدیر برنامه همان مدیر برنامه می‌ماند و انتقال مدیریت لازم نیست.", editOrg:"ویرایش مجموعه", saveOrg:"ذخیره مجموعه", orgSaved:"مجموعه ذخیره شد.", orgNameRequired:"نام مجموعه را وارد کنید.", inviteName:"نام شخص دعوت‌شده", inviteMsg:"متن دعوت", templateLang:"زبان متن", templateText:"قالب متن (قابل ویرایش)", variables:"متغیرهای خودکار (برای درج بزنید):", preview:"پیش‌نمایش", copyMsg:"کپی متن", shareMsg:"اشتراک‌گذاری متن", saveTemplate:"ذخیره قالب برای این مجموعه", resetTemplate:"برگرداندن به حالت پیش‌فرض", templateSaved:"قالب برای این مجموعه ذخیره شد.", templateReset:"قالب به حالت پیش‌فرض برگشت.", copied:"متن کپی شد.", copyFailed:"کپی نشد؛ متن پیش‌نمایش را انتخاب و دستی کپی کنید.", sendNote:"دعوت خودکار ایمیل می‌شود. این متن را هم می‌توانید کپی یا اشتراک‌گذاری کنید.", settings:"تنظیمات", templateLangNote:"زبان متن: فقط زبان ایمیل و متن دعوت این مجموعه را تغییر می‌دهد، نه منوهای برنامه را. زبان برنامه از بالای صفحه قابل تغییر است.", editTemplateSettings:"ویرایش متن دعوت در تنظیمات", templateInSettings:"قالب متن دعوت در زبانه‌ی تنظیمات است.", myInvitees:"کسانی که من دعوت کرده‌ام", noMyInvitees:"هنوز کسی را به این مجموعه دعوت نکرده‌اید.", memberActive:"فعال", memberBlocked:"بلاک‌شده", removeMember:"حذف", blockMember:"بلاک", unblockMember:"رفع بلاک", confirmRemoveMember:"{name} از {org} حذف شود؟ فقط عضویتش در همین مجموعه حذف می‌شود؛ حسابش و مجموعه‌های دیگرش می‌ماند.",confirmDeleteUser:"{name} به‌طور کامل حذف شود؟ کل حسابش، عضویتش در همه‌ی مجموعه‌ها و رکوردهایش حذف می‌شود و دیگر نمی‌تواند وارد شود. این کار برگشت ندارد.",userDeleted:"{name} و کل حسابش حذف شد.",blockedLoginMsg:"حساب شما بلاک شده است و نمی‌توانید وارد شوید. با مدیر برنامه تماس بگیرید.",inviteeOrgs:"مجموعه‌های او",removeFromOrg:"حذف مجموعه",confirmRemoveFromOrg:"{name} فقط از {org} حذف شود؟ حسابش و مجموعه‌های دیگرش می‌ماند.",memberAccountSetup:"این کار به به‌روزرسانی یک‌باره دیتابیس در supabase/delete-block-user.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.", confirmRemoveManager:" {name} مدیر این مجموعه است. بعد از حذف، مجموعه مدیر ندارد تا وقتی مدیر جدید دعوت کنید.", confirmBlockMember:"{name} بلاک شود؟ کل حسابش بلاک می‌شود و نمی‌تواند وارد شود. بعداً می‌توانید رفع بلاک کنید.", memberRemoved:"{name} از {org} حذف شد.", memberBlockedMsg:"{name} در {org} بلاک شد.", memberUnblockedMsg:"بلاک {name} در {org} برداشته شد.", cannotRemoveSelf:"نمی‌توانید خودتان را حذف یا بلاک کنید.", editMember:"ویرایش", saveMember:"ذخیره", memberSaved:"{name} به‌روز شد.", memberEditSetup:"ویرایش به به‌روزرسانی یک‌باره دیتابیس در supabase/edit-my-invitee.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.", memberSetup:"این کار به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره تلاش کنید.",
       blockedOrg:"بلاک‌شده", blockOrg:"بلاک کردن مجموعه", unblockOrg:"رفع بلاک مجموعه", confirmBlockOrg:"این مجموعه بلاک شود؟ اعضا و مدیرش تا رفع بلاک دسترسی ندارند. اطلاعات حفظ می‌شود.", confirmUnblockOrg:"بلاک این مجموعه برداشته و دسترسی برگردد؟", orgBlockedMsg:"این مجموعه توسط مدیر اصلی برنامه بلاک شده است. دسترسی بسته است و اطلاعات حفظ شده.", orgNowBlocked:"مجموعه بلاک شد. اعضا و مدیرش دسترسی ندارند و اطلاعات حفظ شده است.", orgUnblocked:"بلاک مجموعه برداشته شد و دسترسی برگشت.", blockSetup:"بلاک مجموعه به به‌روزرسانی یک‌باره دیتابیس در supabase/block-organization.sql نیاز دارد.", ownerOnlyOrg:"ساخت و بلاک مجموعه فقط برای مدیر اصلی برنامه است.", branchOwnerOnly:"مدیر مجموعه می‌تواند بخش‌های این مجموعه را بسازد، ویرایش و حذف کند." },
-    tr: { manualClock:"Elle giriş çıkış kaydı",manualClockPerson:"Kişi",manualClockDate:"Tarih",manualClockIn:"Giriş saati",manualClockOut:"Çıkış saati",manualClockSave:"Elle saati kaydet",manualClockSaved:"Elle saat kaydedildi.",manualClockEdit:"Saati düzenle",manualClockList:"Giriş çıkış saatleri",manualClockNone:"Henüz saat yok.",manualClockDeleted:"Saat silindi.",manualClockDeleteConfirm:"Bu saat silinsin mi?",manualClockPersonRequired:"Kişi seçin.",manualClockDateRequired:"Tarihi girin.",manualClockTimeRequired:"İki saati de girin.",payItemsManage:"Kesinti ve ekleri yönet",payItemPerson:"Kişi",payItemType:"Tür",payDeduction:"Kesinti",payAddition:"Ek",payItemTitle:"Başlık",payItemAmount:"Tutar",payItemDate:"Tarih",payItemRecurring:"Her ay tekrarla",payItemAdd:"Kesinti / ek ekle",payItemEdit:"Kesinti / eki düzenle",payItemSave:"Kaydet",payItemSaved:"Kaydedildi.",payItemDeleted:"Silindi.",payItemDeleteConfirm:"Bu kayıt silinsin mi?",payItemNone:"Henüz kesinti veya ek yok.",payItemTitleRequired:"Başlık girin.",payItemAmountRequired:"Sıfırdan büyük tutar girin.",payItemDateRequired:"Tarihi girin.",payItemPersonRequired:"Kişi seçin.",payReport:"Ücret ve satış raporum",payTotalHours:"Toplam saat",payBase:"Temel tutar (saat × saat ücreti)",paySalesTotal:"Satış toplamı",payCommission:"Komisyon",payDeductions:"Toplam kesintiler",payAdditions:"Toplam ekler",payNet:"Net tutar",paySales:"Satışlarım",payNoSales:"Bu dönemde satış yok.",payCash:"Nakit",payCard:"Kart",payTax:"Vergi",payInvoice:"Fatura",payNoInvoice:"Faturasız",payDeductionList:"Kesintiler",payAdditionList:"Ekler",saleAdd:"Satış ekle",saleEdit:"Satışı düzenle",saleSave:"Satışı kaydet",saleSaved:"Satış kaydedildi.",saleDeleted:"Satış silindi.",saleAmount:"Tutar",saleDate:"Satış tarihi",saleKind:"Ödeme türü",saleCashNote:"Nakit satış, vergi alınmadı",saleCardNote:"Kartlı satış, vergi tutara dahil",saleBranch:"Bölüm",saleDeleteConfirm:"Bu satış silinsin mi?",saleAmountRequired:"Sıfırdan büyük bir tutar girin.",saleDateRequired:"Satış tarihini girin.",reportTab:"Rapor",clockPhoto:"Fotoğraf",viewPhoto:"Fotoğrafı gör",photoIn:"Giriş fotoğrafı",photoOut:"Çıkış fotoğrafı",clockTab:"Ana",clockTitle:"Giriş / çıkış",clockIn:"Giriş",clockOut:"Çıkış",clockWorking:"Giriş yaptınız",clockNotIn:"Giriş yapılmadı",clockSaved:"Saat kaydedildi.",clockPhotoFailed:"Saat kaydedildi, ancak fotoğraf kaydedilemedi.",clockPhotoPreview:"Fotoğrafınızı kontrol edin",clockPhotoKeep:"Bu fotoğrafı kullan",clockPhotoRetake:"Yeniden çek",clockPhotoTaking:"Fotoğraf çekiliyor...",clockTable:"Giriş çıkış saatlerim",clockWeekly:"Haftalık",clockBiweekly:"İki haftalık",clockMonthly:"Aylık",clockRange:"Tarih aralığı",clockFrom:"Başlangıç tarihi",clockTo:"Bitiş tarihi",clockRangeApply:"Göster",clockRangeInvalid:"Geçerli başlangıç ve bitiş tarihi seçin.",clockDate:"Tarih",clockHours:"Saat",clockTotal:"Toplam",clockNone:"Bu dönemde giriş çıkış yok.",clockPrev:"Önceki",clockNext:"Sonraki", welcome: "Grup Çalışma Saatlerine hoş geldiniz",
+    tr: { manualClock:"Elle giriş çıkış kaydı",manualClockPerson:"Kişi",manualClockDate:"Tarih",manualClockIn:"Giriş saati",manualClockOut:"Çıkış saati",manualClockSave:"Elle saati kaydet",manualClockSaved:"Elle saat kaydedildi.",manualClockEdit:"Saati düzenle",manualClockList:"Giriş çıkış saatleri",manualClockNone:"Henüz saat yok.",manualClockDeleted:"Saat silindi.",manualClockDeleteConfirm:"Bu saat silinsin mi?",manualClockPersonRequired:"Kişi seçin.",manualClockDateRequired:"Tarihi girin.",manualClockTimeRequired:"İki saati de girin.",payItemsManage:"Kesinti ve ekleri yönet",payItemPerson:"Kişi",payItemType:"Tür",payDeduction:"Kesinti",payAddition:"Ek",payItemTitle:"Başlık",payItemAmount:"Tutar",payItemDate:"Tarih",payItemRecurring:"Her ay tekrarla",payItemAdd:"Kesinti / ek ekle",payItemEdit:"Kesinti / eki düzenle",payItemSave:"Kaydet",payItemSaved:"Kaydedildi.",payItemDeleted:"Silindi.",payItemDeleteConfirm:"Bu kayıt silinsin mi?",payItemNone:"Henüz kesinti veya ek yok.",payItemTitleRequired:"Başlık girin.",payItemAmountRequired:"Sıfırdan büyük tutar girin.",payItemDateRequired:"Tarihi girin.",payItemPersonRequired:"Kişi seçin.",payReport:"Ücret ve satış raporum",payTotalHours:"Toplam saat",payBase:"Temel tutar (saat × saat ücreti)",paySalesTotal:"Satış toplamı",payCommission:"Komisyon",payDeductions:"Toplam kesintiler",payAdditions:"Toplam ekler",payNet:"Net tutar",paySales:"Satışlarım",payNoSales:"Bu dönemde satış yok.",payCash:"Nakit",payCard:"Kart",payTax:"Vergi",payInvoice:"Fatura",payNoInvoice:"Faturasız",payDeductionList:"Kesintiler",payAdditionList:"Ekler",saleAdd:"Satış ekle",saleEdit:"Satışı düzenle",saleSave:"Satışı kaydet",saleSaved:"Satış kaydedildi.",saleDeleted:"Satış silindi.",saleAmount:"Tutar",saleDate:"Satış tarihi",saleKind:"Ödeme türü",saleCashNote:"Nakit satış, vergi alınmadı",saleCardNote:"Kartlı satış, vergi tutara dahil",saleBranch:"Bölüm",saleDeleteConfirm:"Bu satış silinsin mi?",saleAmountRequired:"Sıfırdan büyük bir tutar girin.",saleDateRequired:"Satış tarihini girin.",reportTab:"Rapor",reportPerson:"Kişi",reportClockOf:"Giriş çıkış saatleri",reportPayOf:"Ücret ve satış raporu",reportSalesOf:"Satışlar",clockPhoto:"Fotoğraf",viewPhoto:"Fotoğrafı gör",photoIn:"Giriş fotoğrafı",photoOut:"Çıkış fotoğrafı",clockTab:"Ana",clockTitle:"Giriş / çıkış",clockIn:"Giriş",clockOut:"Çıkış",clockWorking:"Giriş yaptınız",clockNotIn:"Giriş yapılmadı",clockSaved:"Saat kaydedildi.",clockPhotoFailed:"Saat kaydedildi, ancak fotoğraf kaydedilemedi.",clockPhotoPreview:"Fotoğrafınızı kontrol edin",clockPhotoKeep:"Bu fotoğrafı kullan",clockPhotoRetake:"Yeniden çek",clockPhotoTaking:"Fotoğraf çekiliyor...",clockTable:"Giriş çıkış saatlerim",clockWeekly:"Haftalık",clockBiweekly:"İki haftalık",clockMonthly:"Aylık",clockRange:"Tarih aralığı",clockFrom:"Başlangıç tarihi",clockTo:"Bitiş tarihi",clockRangeApply:"Göster",clockRangeInvalid:"Geçerli başlangıç ve bitiş tarihi seçin.",clockDate:"Tarih",clockHours:"Saat",clockTotal:"Toplam",clockNone:"Bu dönemde giriş çıkış yok.",clockPrev:"Önceki",clockNext:"Sonraki", welcome: "Grup Çalışma Saatlerine hoş geldiniz",
       intro: "Giriş çıkış, satış kaydı ve ekibiniz için ücret hesaplama. E-postanızla giriş yapın. Yeni üyeler kendi davet bağlantılarıyla katılır.",
       signInTitle: "Giriş", checking: "Sunucu kontrol ediliyor...",
       connected: "Sunucu bağlı.", sessionExpired: "Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.", tablesMissing: "Sunucuya ulaşılıyor ama tablolar hazır değil.",
@@ -1701,6 +1701,7 @@
   var clockPhotoUrls={}, clockPhotoBusy={}, clockPhotoPreview=null, clockPhotoCapturing=false;
   var payItemRows=[], payItemTargets=[], editingPayItemId="", payItemBusy=false;
   var manualClockTargets=[], manualClockRows=[], editingManualClockId="", manualClockBusy=false;
+  var reportPeople=[], reportPersonId="", reportPersonOrgId="";
   function canClock(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }
   function canManagePayItems(o){
     o=o||activeOrg();
@@ -1724,6 +1725,40 @@
     if(["manager","assistant_manager","accountant","hr","store_manager"].indexOf(o.myRole)>=0) return true;
     var p=myPermsOf(o);
     return !!(p.edit_records||p.manage_members);
+  }
+  function canReportOthers(o){
+    o=o||activeOrg();
+    if(!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole)) return false;
+    if(["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","hr"].indexOf(o.myRole)>=0) return true;
+    var p=myPermsOf(o);
+    return !!(p.view_reports||p.export_payroll||p.edit_records||p.delete_records||p.manage_members);
+  }
+  function selectedReportPerson(o){
+    o=o||activeOrg();
+    var found=(reportPeople||[]).find(function(m){return m.membership_id===reportPersonId;});
+    if(found)return found;
+    var uid=(WGSupa.user()||{}).id;
+    return {membership_id:o&&o.membership&&o.membership.id,user_id:uid,
+      name:"",email:(WGSupa.user()||{}).email||"",role:o&&o.myRole,
+      scope:o&&o.membership&&o.membership.scope,branch_ids:[],
+      is_self:true,can_manage:true,can_delete:true,pay_settings:null};
+  }
+  function reportPersonName(o){
+    var m=selectedReportPerson(o);
+    return m.name||m.email||"";
+  }
+  function loadReportPeople(){
+    var o=activeOrg();
+    if(!o||!canReportOthers(o)){reportPeople=[];reportPersonId="";reportPersonOrgId=o?o.id:"";return Promise.resolve();}
+    if(reportPersonOrgId!==o.id){reportPersonId="";editingSaleId="";editingManualClockId="";}
+    reportPersonOrgId=o.id;
+    return WGSupa.reportPeople(o.id).then(function(rows){
+      reportPeople=rows||[];
+      if(!reportPeople.some(function(m){return m.membership_id===reportPersonId;})){
+        var self=reportPeople.find(function(m){return m.is_self;});
+        reportPersonId=self?self.membership_id:((reportPeople[0]||{}).membership_id||"");
+      }
+    }).catch(function(){reportPeople=[];reportPersonId="";});
   }
   function loadManualClockTargets(){
     var o=activeOrg();
@@ -1781,10 +1816,18 @@
   function loadClockRows(){
     var o=activeOrg(); if(!o||!canClock()){clockRows=[];clockTableRows=[];payReportRows=[];return Promise.resolve();}
     var today=clockTodayKey(), range=clockRange(o), uid=(WGSupa.user()||{}).id;
+    var person=selectedReportPerson(o);
+    var reportJob=person.is_self||!person.membership_id?
+      Promise.all([
+        WGSupa.reportRecords(o.id,range.from,range.to,null,uid),
+        WGSupa.reportRecords(o.id,"2000-01-01",range.to,null,uid)]):
+      Promise.all([
+        WGSupa.reportPersonRecords(person.membership_id,range.from,range.to),
+        WGSupa.reportPersonRecords(person.membership_id,"2000-01-01",range.to)]);
     return Promise.all([
       WGSupa.openClockRecord(o.id,uid),
-      WGSupa.reportRecords(o.id,range.from,range.to,null,uid),
-      WGSupa.reportRecords(o.id,"2000-01-01",range.to,null,uid)
+      reportJob.then(function(x){return x[0];}),
+      reportJob.then(function(x){return x[1];})
     ]).then(function(all){
       clockRows=all[0]?[all[0]]:[];
       payReportRows=(all[1]||[]).slice()
@@ -1796,7 +1839,14 @@
       });
       clockTableRows=payReportRows.filter(function(x){return x.type==="shift";})
         .sort(function(a,b){return String(a.clock_in||a.record_date).localeCompare(String(b.clock_in||b.record_date));});
-    }).catch(function(){clockRows=clockRows||[];clockTableRows=clockTableRows||[];payReportRows=payReportRows||[];});
+    }).catch(function(e){
+      if(selectedReportPerson(o).is_self){
+        clockRows=clockRows||[];clockTableRows=clockTableRows||[];payReportRows=payReportRows||[];
+      }else{
+        clockTableRows=[];payReportRows=[];msgSeq++;msg=friendly(e);msgErr=true;
+        lastActionSection="reportPersonCard";
+      }
+    });
   }
   function clockTime(v){ if(!v)return "—"; var d=new Date(v); return isNaN(d)?"—":String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
   function clockDuration(r){ if(!r.clock_in||!r.clock_out)return null; var ms=new Date(r.clock_out)-new Date(r.clock_in); return ms>=0?ms/3600000:null; }
@@ -1824,9 +1874,13 @@
   function clockTableHtml(o){
     var range=clockRange(o), total=0;
     var branchName={}; (branchRows||[]).forEach(function(b){branchName[b.id]=b.name;});
+    var person=selectedReportPerson(o);
     var body=clockTableRows.map(function(r){
       var h=clockDuration(r); if(h!=null)total+=h;
-      return '<tr><td dir="ltr">'+esc(r.record_date||"")+'</td><td dir="ltr">'+clockTime(r.clock_in)+'</td><td dir="ltr">'+clockTime(r.clock_out)+'</td><td dir="ltr">'+(h==null?"—":h.toFixed(2))+'</td><td>'+esc(branchName[r.branch_id]||"")+'</td><td>'+clockPhotoCellHtml(r)+'</td></tr>';
+      var actions=(person.is_self?canManualClock(o):person.can_manage)?
+        '<div class="saleActions"><button class="smallBtn" type="button" data-edit-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("editBranch"))+'</button>'+
+        (person.can_delete?'<button class="smallBtn danger" type="button" data-delete-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("deleteBranch"))+'</button>':"")+'</div>':"";
+      return '<tr><td dir="ltr">'+esc(r.record_date||"")+'</td><td dir="ltr">'+clockTime(r.clock_in)+'</td><td dir="ltr">'+clockTime(r.clock_out)+'</td><td dir="ltr">'+(h==null?"—":h.toFixed(2))+'</td><td>'+esc(branchName[r.branch_id]||"")+'</td><td>'+clockPhotoCellHtml(r)+actions+'</td></tr>';
     }).join("");
     if(!body) body='<tr><td colspan="6">'+esc(t("clockNone"))+'</td></tr>';
     var periods=[["range","clockRange"],["week","clockWeekly"],["biweekly","clockBiweekly"],["month","clockMonthly"]];
@@ -1835,7 +1889,7 @@
       '<div><label class="f" for="clockRangeTo">'+esc(t("clockTo"))+'</label><input id="clockRangeTo" type="date" value="'+esc(range.to)+'"></div>'+
       '<button type="button" class="smallBtn sel" id="clockRangeApply">'+esc(t("clockRangeApply"))+'</button></div>':
       '<div class="clockPeriods"><button type="button" class="smallBtn" data-clock-nav="-1">'+esc(t("clockPrev"))+'</button><span class="small" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn" data-clock-nav="1">'+esc(t("clockNext"))+'</button></div>';
-    return '<section class="card" id="clockTableCard"><h2>'+esc(t("clockTable"))+'</h2>'+
+    return '<section class="card" id="clockTableCard"><h2>'+esc(person.is_self?t("clockTable"):t("reportClockOf")+" · "+reportPersonName(o))+'</h2>'+
       '<div class="clockPeriods">'+periods.map(function(p){return '<button type="button" class="smallBtn'+(clockPeriod===p[0]?" sel":"")+'" data-clock-period="'+p[0]+'">'+esc(t(p[1]))+'</button>';}).join("")+'</div>'+periodNav+
       '<div class="clockTableWrap"><table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:13%"><col style="width:11%"><col style="width:19%"><col style="width:22%"></colgroup><thead><tr><th>'+esc(t("clockDate"))+'</th><th>'+esc(t("clockIn"))+'</th><th>'+esc(t("clockOut"))+'</th><th>'+esc(t("clockHours"))+'</th><th>'+esc(t("branches"))+'</th><th>'+esc(t("clockPhoto"))+'</th></tr></thead><tbody>'+body+'</tbody>'+
       '<tfoot><tr><th colspan="3">'+esc(t("clockTotal"))+'</th><th dir="ltr">'+total.toFixed(2)+'</th><th></th><th></th></tr></tfoot></table></div></section>';
@@ -1870,7 +1924,11 @@
     return Math.max(0,(+b[0]-+a[0])*12+(+b[1]-+a[1])+1);
   }
   function ownPayReportHtml(o){
-    var pay=personalSettings(), rows=payReportRows||[];
+    var person=selectedReportPerson(o);
+    var pay=person.is_self?personalSettings():
+      Object.assign(WGPersonalSettings.normalize(null,lang()),
+        WGPersonalSettings.normalizePay(person.pay_settings||{},lang()));
+    var rows=payReportRows||[];
     var hours=0,salesTotal=0,commission=0,deductions=0,additions=0;
     var sales=[],dedRows=[],addRows=[];
     rows.forEach(function(r){
@@ -1903,8 +1961,8 @@
         '<span dir="ltr">'+esc(payMoney(o,paySaleTax(r,pay.taxRate)))+'</span> · '+
         esc(t("payCommission"))+': <span dir="ltr">'+
         esc(payMoney(o,paySaleCommission(r,pay)))+'</span></div>'+
-        '<div class="saleActions"><button class="smallBtn" type="button" data-edit-sale="'+esc(r.id)+'"'+(saleBusy?" disabled":"")+'>'+esc(t("editBranch"))+'</button>'+
-        '<button class="smallBtn danger" type="button" data-delete-sale="'+esc(r.id)+'"'+(saleBusy?" disabled":"")+'>'+esc(t("deleteBranch"))+'</button></div></div>';
+        (person.can_manage?'<div class="saleActions"><button class="smallBtn" type="button" data-edit-sale="'+esc(r.id)+'"'+(saleBusy?" disabled":"")+'>'+esc(t("editBranch"))+'</button>'+
+        (person.can_delete?'<button class="smallBtn danger" type="button" data-delete-sale="'+esc(r.id)+'"'+(saleBusy?" disabled":"")+'>'+esc(t("deleteBranch"))+'</button>':"")+'</div>':"")+'</div>';
     }).join(""):'<p class="small">'+esc(t("payNoSales"))+'</p>';
     function itemRows(list,sign){
       return list.map(function(r){
@@ -1917,7 +1975,7 @@
           '</span></div></div>';
       }).join("");
     }
-    return '<section class="card" id="ownPayReportCard"><h2>'+esc(t("payReport"))+
+    return '<section class="card" id="ownPayReportCard"><h2>'+esc(person.is_self?t("payReport"):t("reportPayOf")+" · "+reportPersonName(o))+
       '</h2><p class="small" dir="ltr">'+range.from+' — '+range.to+'</p>'+
       '<div class="paySummary">'+
       paySumLine(t("payTotalHours"),hours.toFixed(2))+
@@ -1927,16 +1985,29 @@
       paySumLine(t("payDeductions"),"-"+payMoney(o,deductions))+
       paySumLine(t("payAdditions"),"+"+payMoney(o,additions))+
       paySumLine(t("payNet"),payMoney(o,net),"net")+'</div>'+
-      '<h3>'+esc(t("paySales"))+'</h3>'+saleHtml+
+      '<h3>'+esc(person.is_self?t("paySales"):t("reportSalesOf")+" · "+reportPersonName(o))+'</h3>'+saleHtml+
       (dedRows.length?'<h3>'+esc(t("payDeductionList"))+'</h3>'+itemRows(dedRows,"-"):"")+
       (addRows.length?'<h3>'+esc(t("payAdditionList"))+'</h3>'+itemRows(addRows,"+"):"")+
       '</section>';
   }
 
-  function saleFormHtml(o){
+  function reportBranchRows(o){
+    var person=selectedReportPerson(o), rows=branchScopeRows().slice();
+    if(!person.is_self&&person.scope==="branch")
+      rows=rows.filter(function(b){return (person.branch_ids||[]).indexOf(b.id)>=0;});
+    return rows;
+  }
+  function saleFormHtml(o,reportMode){
+    var person=reportMode?selectedReportPerson(o):
+      {is_self:true,user_id:(WGSupa.user()||{}).id};
     var editing=(payReportRows||[]).find(function(r){
-      return r.id===editingSaleId&&r.type==="sale";});
-    var rows=branchScopeRows();
+      return r.id===editingSaleId&&r.type==="sale"&&
+        r.user_id===person.user_id;});
+    var rows=reportMode?reportBranchRows(o):branchScopeRows();
+    if(editing&&editing.branch_id&&!rows.some(function(b){return b.id===editing.branch_id;})){
+      var oldBranch=(branchRows||[]).find(function(b){return b.id===editing.branch_id;});
+      if(oldBranch)rows.push(oldBranch);
+    }
     var branchId=editing&&rows.some(function(b){
       return b.id===editing.branch_id;})?editing.branch_id:
       (rows[0]&&rows[0].id)||"";
@@ -1950,7 +2021,7 @@
       (branchRows.length?'<p class="small">'+
         esc(t("branchPickOne"))+'</p>':"");
     return '<section class="card" id="saleCard"><h2>'+
-      esc(t(editing?"saleEdit":"saleAdd"))+'</h2>'+
+      esc(t(editing?"saleEdit":"saleAdd")+(person.is_self?"":" · "+reportPersonName(o)))+'</h2>'+
       '<label class="f" for="saleDate">'+esc(t("saleDate"))+
       '</label><input id="saleDate" type="date" value="'+
       esc(editing?editing.record_date:clockTodayKey())+'">'+
@@ -1984,7 +2055,9 @@
       fieldError("saleDate",t("saleDateRequired"));return;}
     if(!isFinite(amount)||amount<=0){
       fieldError("saleAmount",t("saleAmountRequired"));return;}
-    if(branchRows.length&&!branchId){
+    var person=selectedReportPerson(o);
+    var reportMode=orgTab==="report"&&!person.is_self;
+    if((reportMode?reportBranchRows(o):branchScopeRows()).length&&!branchId){
       fieldError("saleBranch",t("branchPickOne"));return;}
     var row={org_id:o.id,branch_id:branchId,type:"sale",
       record_date:date,
@@ -1993,7 +2066,10 @@
       amount:amount,
       cash:(document.getElementById("saleKind")||{}).value!=="card"};
     saleBusy=true; render();
-    var job=editingSaleId?WGSupa.updateOwnSale(editingSaleId,row):
+    var job=reportMode?
+      WGSupa.saveReportSale(editingSaleId||null,person.membership_id,
+        branchId,date,row.invoice,amount,row.cash):
+      editingSaleId?WGSupa.updateOwnSale(editingSaleId,row):
       WGSupa.insertRecord(Object.assign({client_id:"sale:"+
         Date.now()+":"+Math.random().toString(36).slice(2)},row));
     job.then(function(){
@@ -2009,7 +2085,8 @@
     if(!o||!canClock()||saleBusy||!confirm(t("saleDeleteConfirm")))
       return;
     saleBusy=true; render();
-    WGSupa.deleteOwnSale(id,o.id).then(function(){
+    (selectedReportPerson(o).is_self?
+      WGSupa.deleteOwnSale(id,o.id):WGSupa.deleteReportSale(id)).then(function(){
       if(editingSaleId===id)editingSaleId="";
       saleBusy=false;msgSeq++;msg=t("saleDeleted");msgErr=false;
       lastActionSection="ownPayReportCard";return loadClockRows();
@@ -2137,18 +2214,29 @@
     }catch(e){}
     return clockTime(v)==="—"?"":clockTime(v);
   }
-  function manualClockHtml(o){
+  function manualClockHtml(o,reportMode){
+    var person=selectedReportPerson(o);
+    if(reportMode&&!person.can_manage)return "";
     if(!canManualClock(o)||!manualClockTargets.length)return "";
     var editing=(manualClockRows||[]).find(function(r){
       return r.id===editingManualClockId;});
+    if(!editing&&editingManualClockId){
+      var reportRow=(clockTableRows||[]).find(function(r){
+        return r.id===editingManualClockId;});
+      if(reportRow)editing=Object.assign({},reportRow,{
+        membership_id:person.membership_id,
+        branch_name:((branchRows||[]).find(function(b){
+          return b.id===reportRow.branch_id;})||{}).name||""});
+    }
     var targetId=editing?editing.membership_id:
+      reportMode?person.membership_id:
       manualClockTargets[0].membership_id;
     var personOpts=manualClockTargets.map(function(m){
       var label=(m.name||m.email||"")+" · "+roleLabelFor(o,m.role);
       return {value:m.membership_id,label:label,
         primary:m.name||m.email||"",meta:roleLabelFor(o,m.role)};
     });
-    var rows=branchScopeRows().slice();
+    var rows=reportMode?reportBranchRows(o):branchScopeRows().slice();
     if(editing&&editing.branch_id&&!rows.some(function(b){
       return b.id===editing.branch_id;}))
       rows.push({id:editing.branch_id,
@@ -2162,7 +2250,9 @@
           primary:b.name,meta:branchKindLabel(b)};}),
         branchId,t("saleBranch")):
       '<input type="hidden" id="manualClockBranch" value="">';
-    var list=(manualClockRows||[]).map(function(r){
+    var list=(manualClockRows||[]).filter(function(r){
+      return !reportMode||r.membership_id===person.membership_id;
+    }).map(function(r){
       var person=manualClockTargets.find(function(m){
         return m.membership_id===r.membership_id;});
       var name=r.name||r.email||
@@ -2185,11 +2275,13 @@
         esc(t("deleteBranch"))+'</button></div></div>';
     }).join("");
     return '<section class="card" id="manualClockCard"><h2>'+
-      esc(t("manualClock"))+'</h2><h3>'+
+      esc(t("manualClock")+(reportMode&&!person.is_self?" · "+reportPersonName(o):""))+'</h2><h3>'+
       esc(t(editing?"manualClockEdit":"manualClock"))+'</h3>'+
-      '<label class="f">'+esc(t("manualClockPerson"))+'</label>'+
-      hybridChoiceHtml("manualClockPerson",personOpts,
-        targetId,t("manualClockPerson"))+
+      (reportMode?
+        '<input type="hidden" id="manualClockPerson" value="'+esc(targetId)+'">':
+        '<label class="f">'+esc(t("manualClockPerson"))+'</label>'+
+        hybridChoiceHtml("manualClockPerson",personOpts,
+          targetId,t("manualClockPerson")))+
       '<label class="f" for="manualClockDate">'+
       esc(t("manualClockDate"))+'</label>'+
       '<input id="manualClockDate" type="date" value="'+
@@ -2319,8 +2411,25 @@
       '<p class="small">'+esc(clockTodayKey())+'</p><div class="clockStatus">'+esc(status)+'</div>'+branchHtml+
       '<button class="bigBtn '+(open?"danger":"teal")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+esc(t(open?"clockOut":"clockIn"))+'</button>'+previewHtml+'</section>'+saleFormHtml(o)+payItemsManageHtml(o)+manualClockHtml(o);
   }
+  function reportPersonHtml(o){
+    if(!canReportOthers(o)||reportPeople.length<2)return "";
+    var person=selectedReportPerson(o);
+    return '<section class="card" id="reportPersonCard"><h2>'+
+      esc(t("reportTab"))+'</h2><label class="f">'+
+      esc(t("reportPerson"))+'</label>'+
+      hybridChoiceHtml("reportPerson",reportPeople.map(function(m){
+        var name=m.name||m.email||"";
+        return {value:m.membership_id,
+          label:name+" · "+roleLabelFor(o,m.role),
+          primary:name,meta:roleLabelFor(o,m.role)};
+      }),person.membership_id,t("reportPerson"))+'</section>';
+  }
   function reportHtml(o){
-    return clockTableHtml(o)+ownPayReportHtml(o);
+    var person=selectedReportPerson(o);
+    var actions=!person.is_self&&person.can_manage?
+      saleFormHtml(o,true)+manualClockHtml(o,true):"";
+    return reportPersonHtml(o)+clockTableHtml(o)+
+      ownPayReportHtml(o)+actions;
   }
 
   /* Dual-camera trial: rear is the main photo and the front selfie is
@@ -3493,9 +3602,12 @@
       loadClockRows().then(render);
     };
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-photo]"),function(btn){btn.onclick=function(){viewClockPhoto(btn.getAttribute("data-clock-photo"));};});
+    if ((b = document.getElementById("reportPerson"))) b.onchange = function(){
+      reportPersonId=b.value;editingSaleId="";editingManualClockId="";
+      loadClockRows().then(render);};
     if ((b = document.getElementById("saleSaveBtn"))) b.onclick = saveOwnSale;
     if ((b = document.getElementById("saleCancelBtn"))) b.onclick = function(){editingSaleId="";render();};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-sale]"),function(btn){btn.onclick=function(){editingSaleId=btn.getAttribute("data-edit-sale");orgTab="clock";savePref("org-tab",orgTab);render();var el=document.getElementById("saleCard");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"smooth"});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-sale]"),function(btn){btn.onclick=function(){editingSaleId=btn.getAttribute("data-edit-sale");if(selectedReportPerson(activeOrg()).is_self){orgTab="clock";savePref("org-tab",orgTab);}render();var el=document.getElementById("saleCard");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"smooth"});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-sale]"),function(btn){btn.onclick=function(){deleteOwnSale(btn.getAttribute("data-delete-sale"));};});
     if ((b = document.getElementById("manualClockSaveBtn"))) b.onclick = saveManualClock;
     if ((b = document.getElementById("manualClockCancelBtn"))) b.onclick = function(){editingManualClockId="";render();};
@@ -4050,7 +4162,8 @@
         if(canManageAccess()||canEditUsers()) jobs.push(WGSupa.memberPhotoPolicies(o.id).then(function(r){photoPolicyRows=r||[];}).catch(function(){photoPolicyRows=[];}));
         if(canManageAccess()||canEditUsers()) jobs.push(WGSupa.memberLocationPolicies(o.id).then(function(r){locationPolicyRows=r||[];}).catch(function(){locationPolicyRows=[];}));
         if(!isProgramManager()) jobs.push(WGSupa.financialMembers(o.id).then(function(r){financialRows=r||[];financialLoadFailed=false;var self=financialRows.find(function(m){return m.is_self;});if(self&&o.membership)o.membership.pay_settings=self.pay_settings;}).catch(function(){financialRows=[];financialLoadFailed=!(o.membership&&o.membership.pay_settings);}));
-        if(canClock()) jobs.push(loadClockRows());
+        if(canClock()) jobs.push(canReportOthers(o)?
+          loadReportPeople().then(loadClockRows):loadClockRows());
         if(canManagePayItems(o)) jobs.push(loadPayItems());
         if(canManualClock(o)) jobs.push(loadManualClockTargets());
         if(canInvite()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
