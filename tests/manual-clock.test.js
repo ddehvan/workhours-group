@@ -32,9 +32,9 @@ ok(!sql.includes("--"),"comment-free SQL");
 ok(sql.split("\n").every(x=>x.length<=38),"short SQL lines");
 for(const f of ["schema.sql","setup.sql"])
  ok(fs.readFileSync(path.join(root,"supabase",f),"utf8").includes("manual_clock_closed"),f+" canonical");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.45"),"normal version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v184"),"normal cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.46"),"normal version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v185"),"normal cache");
 const dev=path.join(root,"..","workhours-group-dev");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.58"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v59"),"DEV cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.59"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v60"),"DEV cache");
 console.log("manual-clock tests passed:",n);

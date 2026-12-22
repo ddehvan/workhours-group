@@ -1,0 +1,25 @@
+const fs=require('fs'),path=require('path');
+let n=0;function ok(c,m){n++;if(!c)throw new Error(m);}
+for(const dir of ['..','../../workhours-group-dev']){
+ const auth=fs.readFileSync(path.join(__dirname,dir,'auth.js'),'utf8');
+ const client=fs.readFileSync(path.join(__dirname,dir,'supabase-client.js'),'utf8');
+ ok(auth.includes('id="saleCommission"'),dir+' commission field');
+ ok(auth.includes('max="\'+')&&auth.includes('commissionCap'),dir+' max cap');
+ ok(auth.includes('commissionValue=editing')&&auth.includes(':commissionCap'),dir+' default cap');
+ ok(auth.includes('commissionPct>commissionCap'),dir+' client validation');
+ ok(auth.includes('commission_pct:commissionPct'),dir+' own sale saves pct');
+ ok(auth.includes('r.commission_pct==null?pay.percent'),dir+' report per-sale pct');
+ ok(client.includes('p_commission_pct'),dir+' report sale rpc pct');
+}
+const sql=fs.readFileSync(path.join(__dirname,'../supabase/sale-commission-cap.sql'),'utf8');
+ok(sql.includes('add column if not exists\ncommission_pct'),'column');
+ok(sql.includes('guard_sale_commission_cap'),'trigger');
+ok(sql.includes("raise exception\n'commission_above_cap'"),'server reject above cap');
+ok(sql.includes('new.commission_pct := v_cap'),'null defaults cap');
+ok(sql.includes('commission_cap numeric'),'report people cap');
+ok(sql.includes('p_commission_pct > v_cap'),'rpc cap');
+for(const f of ['schema.sql','setup.sql','report-other-user.sql','own-sale.sql']){
+ const s=fs.readFileSync(path.join(__dirname,'../supabase',f),'utf8');
+ ok(s.includes('guard_sale_commission_cap'),f+' canonical cap');
+}
+console.log('sale-commission-cap',n,'checks passed');
