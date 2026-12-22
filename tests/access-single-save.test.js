@@ -52,10 +52,10 @@ for (const [name, base] of [["normal", root], ["DEV", dev]]) {
     name + " old separate handlers removed");
 }
 
-ok(read(root, "index.html").includes("Version 3.55"), "normal version");
-ok(read(root, "app.js").includes("ورژن 3.55"), "normal Persian version");
-ok(read(root, "sw.js").includes("workhours-group-v194"), "normal cache");
-ok(read(dev, "index.html").includes("DEV 1.68"), "DEV version");
-ok(read(dev, "app.js").includes("DEV 1.68"), "DEV app version");
-ok(read(dev, "sw.js").includes("workhours-group-dev-v69"), "DEV cache");
+ok(read(root, "index.html").includes("Version 3.56"), "normal version");
+ok(read(root, "app.js").includes("ورژن 3.56"), "normal Persian version");
+ok(read(root, "sw.js").includes("workhours-group-v195"), "normal cache");
+ok(read(dev, "index.html").includes("DEV 1.69"), "DEV version");
+ok(read(dev, "app.js").includes("DEV 1.69"), "DEV app version");
+ok(read(dev, "sw.js").includes("workhours-group-dev-v70"), "DEV cache");
 console.log("access-single-save: " + n + " ok");

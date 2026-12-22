@@ -23,11 +23,11 @@ for(const dir of [root,dev]){
  ok(!a.includes('orgTab=canClock()?"clock":"settings"'),'no fallback to possibly empty Settings');
  ok(!a.includes('if(orgTab==="access") orgTab="settings";'),'access fallback not empty Settings');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.55'),'normal version');
-ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.55'),'normal header version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v194'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.68'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 1.68'),'DEV header version');
-ok(fs.readFileSync(path.join(dev,'auth.js'),'utf8').includes('[DEV 1.68 ERROR]'),'DEV diagnostic version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v69'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.56'),'normal version');
+ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.56'),'normal header version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v195'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.69'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 1.69'),'DEV header version');
+ok(fs.readFileSync(path.join(dev,'auth.js'),'utf8').includes('[DEV 1.69 ERROR]'),'DEV diagnostic version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v70'),'DEV cache');
 console.log('empty-tabs',n,'checks passed');
