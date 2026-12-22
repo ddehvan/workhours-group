@@ -3641,11 +3641,17 @@
       loadClockRows().then(render);};
     if ((b = document.getElementById("saleCommission"))) {
       var commissionInput = b;
+      var lastValidCommission = commissionInput.value;
       var clampCommission = function(){
         var cap = Number(commissionInput.max);
         if (!isFinite(cap)) return;
-        if (commissionInput.value !== "" && Number(commissionInput.value) > cap) commissionInput.value = cap;
-        if (commissionInput.value !== "" && Number(commissionInput.value) < 0) commissionInput.value = 0;
+        var num = Number(commissionInput.value);
+        if (commissionInput.value === "" ||
+            (isFinite(num) && num >= 0 && num <= cap)) {
+          lastValidCommission = commissionInput.value;
+        } else {
+          commissionInput.value = lastValidCommission;
+        }
       };
       commissionInput.addEventListener("beforeinput", function(ev){
         var cap = Number(commissionInput.max);
@@ -3657,6 +3663,19 @@
         var num = Number(next);
         if (next !== "" && next !== "." && isFinite(num) &&
             (num > cap || num < 0)) ev.preventDefault();
+      });
+      commissionInput.addEventListener("paste", function(ev){
+        var cap = Number(commissionInput.max);
+        var text = ev.clipboardData &&
+          ev.clipboardData.getData("text");
+        if (!isFinite(cap) || !text) return;
+        var start = commissionInput.selectionStart, end = commissionInput.selectionEnd;
+        var next = (start == null || end == null) ? text :
+          commissionInput.value.slice(0, start) + text +
+          commissionInput.value.slice(end);
+        var num = Number(next);
+        if (!isFinite(num) || num > cap || num < 0)
+          ev.preventDefault();
       });
       commissionInput.addEventListener("input", clampCommission);
       commissionInput.addEventListener("change", clampCommission);

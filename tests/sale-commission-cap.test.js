@@ -13,7 +13,9 @@ for(const dir of ['..','../../workhours-group-dev']){
  ok(auth.includes('clampCommission'),dir+' commission clamp');
  ok(auth.includes('addEventListener("beforeinput"'),dir+' commission beforeinput block');
  ok(auth.includes('addEventListener("input", clampCommission)'),dir+' commission input clamp');
- ok(auth.includes('Number(commissionInput.value) > cap) commissionInput.value = cap'),dir+' commission never above cap');
+ ok(auth.includes('commissionInput.value = lastValidCommission'),dir+' commission paste/type reverts');
+ ok(auth.includes('addEventListener("paste"'),dir+' commission paste blocked');
+ ok(auth.includes('commissionPct>commissionCap'),dir+' save error above cap');
 }
 const sql=fs.readFileSync(path.join(__dirname,'../supabase/sale-commission-cap.sql'),'utf8');
 ok(sql.includes('add column if not exists\ncommission_pct'),'column');

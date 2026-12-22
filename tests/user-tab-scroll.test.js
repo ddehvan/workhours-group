@@ -11,7 +11,7 @@ assert.ok(auth.includes('document.getElementById("supaOut")'),"complete logout")
 assert.ok(auth.includes("out.getBoundingClientRect().bottom+window.scrollY-window.innerHeight+120"),"logout above bottom nav");n++;
 assert.ok(auth.includes('if(orgTab==="user") scrollUserPanel();'),"user tab uses helper");n++;
 assert.ok(auth.includes('render(); scrollUserPanel();'),"header user uses helper");n++;
-assert.ok(index.includes("Version 3.48"),"version");n++;
-assert.ok(app.includes('version:"ورژن 3.48"'),"fa version");n++;
-assert.ok(sw.includes("workhours-group-v187"),"cache");n++;
+assert.ok(index.includes("Version 3.49"),"version");n++;
+assert.ok(app.includes('version:"ورژن 3.49"'),"fa version");n++;
+assert.ok(sw.includes("workhours-group-v188"),"cache");n++;
 console.log("user-tab-scroll.test.js: "+n+" checks passed");
