@@ -1591,6 +1591,8 @@
       '<label class="f">3. '+t("accessPerson")+'</label>'+
       hybridChoiceHtml("accessPersonChoice",opts,id,
         t("accessPerson"),null,true);
+    var canSaveAccessType=false,canSavePhoto=false,
+      canSaveLocation=false;
     if(canManageAccess()){
       var type=accessTypeOf(accessPersonTypeSel);
       var perms=memberPermsOf(o,m);
@@ -1617,24 +1619,20 @@
         (fixedAccess?'<p class="small">'+
           t("accessManagerFixed")+'</p>':
           grantLocked?'<p class="small">'+
-          t("accessOnlyManagerGrant")+'</p>':"")+
-        (fixedAccess?"":'<button class="bigBtn teal" type="button" '+
-        'data-save-user-perms="'+esc(id)+'">'+
-        t("saveUserPerms")+'</button>');
+          t("accessOnlyManagerGrant")+'</p>':"");
+      canSaveAccessType=!fixedAccess&&!grantLocked;
     }
     if(canManageAccess()){
+      canSavePhoto=canSetPhotoPolicy(m);
+      canSaveLocation=canSetLocationPolicy(m);
       html+='<h3>'+esc(ps("photoOnPunch"))+'</h3>'+
-        photoPolicyHtml(m,"accessPhotoPolicyTick")+
-        (canSetPhotoPolicy(m)?
-          '<button class="bigBtn teal" type="button" '+
-          'data-save-photo-policy="'+esc(id)+'">'+
-          t("saveUserPerms")+'</button>':"");
+        photoPolicyHtml(m,"accessPhotoPolicyTick");
       html+='<h3>'+esc(ps("locationOnPunch"))+'</h3>'+
-        locationPolicyHtml(m,"accessLocationPolicyTick")+
-        (canSetLocationPolicy(m)?
-          '<button class="bigBtn teal" type="button" '+
-          'data-save-location-policy="'+esc(id)+'">'+
-          t("saveUserPerms")+'</button>':"");
+        locationPolicyHtml(m,"accessLocationPolicyTick");
+      if(canSaveAccessType||canSavePhoto||canSaveLocation)
+        html+='<button class="bigBtn teal" type="button" '+
+          'data-save-access-card="'+esc(id)+'">'+
+          t("saveUserPerms")+'</button>';
     }
     var finIds=(financialRows||[]).map(function(x){
       return x.membership_id||x.id;});
@@ -4001,9 +3999,80 @@
       var again=document.getElementById("orgListSearch");if(again)again.focus();
     };
     if((b=document.getElementById("orgListMore")))b.onclick=function(){orgListShown+=WGMemberSearch.PAGE;render();};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-user-perms]"),function(btn){btn.onclick=function(){var o=selectedOrg();if(!o||!canManageAccess())return;var id=btn.getAttribute("data-save-user-perms");var m=(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var type=accessTypeOf(accessPersonTypeSel);var viewEl=document.getElementById("accessPersonViewTick");var accessEl=document.getElementById("accessPersonAccessTick");var accessOn=!!(accessEl&&accessEl.checked);var viewOn=accessOn||!!(viewEl&&viewEl.checked);btn.disabled=true;WGSupa.setMemberAccessType(id,type.id,viewOn,accessOn).then(function(){var defaults=rolePermsOf(o,m.role);var over=Object.assign({},m.perms||{});[[type.view,viewOn],[type.access,accessOn]].forEach(function(pair){if(pair[1]===!!defaults[pair[0]])delete over[pair[0]];else over[pair[0]]=pair[1];});m.perms=over;var row=(memberAccessPermRows||[]).find(function(x){return x.membership_id===id;});if(row)row.perms=over;else memberAccessPermRows.push({membership_id:id,perms:over});msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-photo-policy]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-photo-policy");var el=document.getElementById("accessPhotoPolicyTick");if(!el)return;btn.disabled=true;WGSupa.setMemberPhotoPolicy(id,el.checked?"required":"off").then(function(r){var row=Array.isArray(r)?r[0]:r;var old=(photoPolicyRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(old&&row)Object.assign(old,row);else if(row)photoPolicyRows.push(row);msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-location-policy]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-location-policy");var el=document.getElementById("accessLocationPolicyTick");if(!el)return;btn.disabled=true;WGSupa.setMemberLocationPolicy(id,el.checked?"required":"off").then(function(r){var row=Array.isArray(r)?r[0]:r;var old=(locationPolicyRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(old&&row)Object.assign(old,row);else if(row)locationPolicyRows.push(row);msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-access-card]"),function(btn){btn.onclick=function(){
+      var o=selectedOrg();if(!o||!canManageAccess())return;
+      var id=btn.getAttribute("data-save-access-card");
+      var m=accessPeople(o).find(function(x){
+        return (x.membership_id||x.id)===id;});
+      if(!m)return;
+      var type=accessTypeOf(accessPersonTypeSel);
+      var fixedAccess=m.role==="manager";
+      var grantLocked=fixedAccess||
+        (!!type.managerGrant&&!canDesignateAccess());
+      var jobs=[];
+      var photoEl=document.getElementById("accessPhotoPolicyTick");
+      if(photoEl&&canSetPhotoPolicy(m))jobs.push(function(){
+        return WGSupa.setMemberPhotoPolicy(id,
+          photoEl.checked?"required":"off").then(function(r){
+          var row=Array.isArray(r)?r[0]:r;
+          var old=(photoPolicyRows||[]).find(function(x){
+            return (x.membership_id||x.id)===id;});
+          if(old&&row)Object.assign(old,row);
+          else if(row)photoPolicyRows.push(row);
+        });});
+      var locationEl=document.getElementById(
+        "accessLocationPolicyTick");
+      if(locationEl&&canSetLocationPolicy(m))jobs.push(function(){
+        return WGSupa.setMemberLocationPolicy(id,
+          locationEl.checked?"required":"off").then(function(r){
+          var row=Array.isArray(r)?r[0]:r;
+          var old=(locationPolicyRows||[]).find(function(x){
+            return (x.membership_id||x.id)===id;});
+          if(old&&row)Object.assign(old,row);
+          else if(row)locationPolicyRows.push(row);
+        });});
+      if(!grantLocked){
+        var viewEl=document.getElementById("accessPersonViewTick");
+        var accessEl=document.getElementById(
+          "accessPersonAccessTick");
+        var accessOn=!!(accessEl&&accessEl.checked);
+        var viewOn=accessOn||!!(viewEl&&viewEl.checked);
+        jobs.push(function(){
+          return WGSupa.setMemberAccessType(id,type.id,viewOn,
+            accessOn).then(function(){
+            var defaults=rolePermsOf(o,m.role);
+            var over=Object.assign({},m.perms||{});
+            [[type.view,viewOn],[type.access,accessOn]]
+              .forEach(function(pair){
+                if(pair[1]===!!defaults[pair[0]])
+                  delete over[pair[0]];
+                else over[pair[0]]=pair[1];});
+            m.perms=over;
+            var orgRow=(orgMemberRows||[]).find(function(x){
+              return (x.membership_id||x.id)===id;});
+            if(orgRow)orgRow.perms=over;
+            var row=(memberAccessPermRows||[]).find(function(x){
+              return x.membership_id===id;});
+            if(row)row.perms=over;
+            else memberAccessPermRows.push(
+              {membership_id:id,perms:over});
+          });});
+      }
+      if(!jobs.length)return;
+      btn.disabled=true;
+      var firstError=null,chain=Promise.resolve();
+      jobs.forEach(function(job){
+        chain=chain.then(job).catch(function(e){
+          if(!firstError)firstError=e;});});
+      chain.then(function(){
+        if(firstError)throw firstError;
+        msgSeq++;msg=t("userPermsSaved");msgErr=false;
+        return loadOrgData({preserveMsg:true}).catch(function(){});
+      }).then(render).catch(function(e){
+        msgSeq++;msg=friendly(e);msgErr=true;
+        return loadOrgData({preserveMsg:true})
+          .catch(function(){}).then(render);});
+    };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-financial");editingFinancialId=editingFinancialId===id?null:id;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-financial]"),function(btn){btn.onclick=function(){editingFinancialId=null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay;try{pay=readMemberPay("financialEdit");}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}btn.disabled=true;WGSupa.setMemberPaySettings(id,pay).then(function(){m.pay_settings=pay;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
