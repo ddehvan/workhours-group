@@ -1017,7 +1017,8 @@
   /* Departments belong to the organization manager. The program manager
      (platform owner) never sees or manages them, even with a deputy
      membership in the organization. */
-  function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||rolePermsOf(o,o.myRole).manage_branches)); }
+  function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||myPermsOf(o).manage_branches)); }
+  function canSeeBranchesTab(){ return canManageBranches(); }
   function canSeeBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }
   /* ورژن 2.58: مدیر برنامه شعبه‌ها را اصلا نمی‌بیند (Davoud Dec 21:
      «پس نباید شعبه ها را هم ببینم») — no محدوده بخش checklist in
@@ -1665,7 +1666,7 @@
     if(canClock()) tabs.push(["clock",t("clockTab")]);
     if(canManageOrg()||canInvite()) tabs.push(["invites",t("invites")]);
     if(spaces.owner) tabs.push(["orgs",t("orgsTab")]);
-    if(canSeeBranches()) tabs.push(["branches",t("branches")]);
+    if(canSeeBranchesTab()) tabs.push(["branches",t("branches")]);
     if(canSeeAccessTab()) tabs.push(["access",t("accessTab")]);
     tabs.push(settings,backup,["user",t("userTab")]);
     return tabs;
@@ -2241,6 +2242,7 @@
     if(orgTab==="backup") return backupCardHtml();
     if(orgTab==="user") return userPanelHtml();
     var o=activeOrg();
+    if(orgTab==="branches"&&!canSeeBranchesTab()) orgTab=canClock()?"clock":"settings";
     if(orgTab==="orgs") return organizationsHtml();
     if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
     if(orgTab==="access"&&o&&canSeeAccessTab())
@@ -2259,7 +2261,7 @@
     if(isOrgBlocked(o) && !(spaces&&spaces.owner))
       return '<section class="card blockedOrg" id="blockedOrgCard"><h2>'+esc(o.name)+' · '+t("blockedOrg")+'</h2><p>'+t("orgBlockedMsg")+'</p></section>';
     var manage=canManageOrg(); var inviteManage=canInvite();
-    var showBranches=canSeeBranches();
+    var showBranches=canSeeBranchesTab();
     var list=branchRows.length?branchRows.map(function(b){
       return '<div class="branchRow"><div><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small">'+esc(b.address||"")+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||300)+' m</div></div>'+
       (canWriteBranchRow(b)?'<span><button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button> <button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button></span>':'')+'</div>';
