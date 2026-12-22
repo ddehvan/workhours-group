@@ -1688,8 +1688,8 @@
   }
   function myInvitesHtml(){
     if(!myInviteRows.length && !inviteSetupNeeded) return "";
-    var rows=myInviteRows.map(function(inv){return '<div class="spaceRow"><span>'+esc(inv.org_name||"")+' · '+esc(roleLabelFor(orgById(inv.org_id)||selectedOrg(),inv.role))+'</span><button class="smallBtn" type="button" data-accept-invite="'+esc(inv.id)+'">'+t("acceptInvite")+'</button></div>';}).join("");
-    return '<section class="card" id="myInvitesCard"><h2>'+t("myInvites")+'</h2>'+rows+(inviteSetupNeeded?'<div class="msg err" role="status">'+esc(t("errAuthGeneric"))+'</div>':'')+'</section>';
+    var page=listPage("myInvites",myInviteRows); var rows=page.rows.map(function(inv){return '<div class="spaceRow"><span>'+esc(inv.org_name||"")+' · '+esc(roleLabelFor(orgById(inv.org_id)||selectedOrg(),inv.role))+'</span><button class="smallBtn" type="button" data-accept-invite="'+esc(inv.id)+'">'+t("acceptInvite")+'</button></div>';}).join("");
+    return '<section class="card" id="myInvitesCard"><h2>'+t("myInvites")+'</h2>'+rows+page.moreHtml+(inviteSetupNeeded?'<div class="msg err" role="status">'+esc(t("errAuthGeneric"))+'</div>':'')+'</section>';
   }
 
   /* Minimal clock in/out only (rollback base + clock). */
@@ -1707,6 +1707,19 @@
     if(total<=shown)return "";
     return '<p class="small">'+esc(t("memberCount").replace("{shown}",shown).replace("{total}",total))+'</p>'+
       '<button class="bigBtn light" type="button" data-report-more="'+kind+'">'+esc(t("showMore"))+'</button>';
+  }
+  var listShown={};
+  function listPage(kind,rows,keepId){
+    rows=rows||[];
+    var key=kind+":"+(selectedOrgId||"");
+    var shown=Math.min(listShown[key]||REPORT_PAGE,rows.length);
+    var out=rows.slice(0,shown);
+    if(keepId&&!out.some(function(r){return r.id===keepId;})){
+      var keep=rows.find(function(r){return r.id===keepId;});
+      if(keep)out.push(keep);
+    }
+    return {rows:out,shown:out.length,total:rows.length,
+      moreHtml:rows.length>shown?'<p class="small">'+esc(t("memberCount").replace("{shown}",out.length).replace("{total}",rows.length))+'</p><button class="bigBtn light" type="button" data-list-more="'+kind+'">'+esc(t("showMore"))+'</button>':""};
   }
   function canClock(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }
   function canManagePayItems(o){
@@ -3533,10 +3546,10 @@
       return '<section class="card blockedOrg" id="blockedOrgCard"><h2>'+esc(o.name)+' · '+t("blockedOrg")+'</h2><p>'+t("orgBlockedMsg")+'</p></section>';
     var manage=canManageOrg(); var inviteManage=canInvite();
     var showBranches=canSeeBranchesTab();
-    var list=branchRows.length?branchRows.map(function(b){
+    var branchPage=listPage("branches",branchRows,editingBranch&&editingBranch.id); var list=branchPage.rows.length?branchPage.rows.map(function(b){
       return '<div class="branchRow"><div><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small">'+esc(b.address||"")+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||300)+' m</div></div>'+
       (canWriteBranchRow(b)?'<span><button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button> <button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button></span>':'')+'</div>';
-    }).join(""):'<p class="small">'+t("noBranches")+'</p>';
+    }).join("")+branchPage.moreHtml:'<p class="small">'+t("noBranches")+'</p>';
     var e=editingBranch||{};
     var kindOptions=[{value:"branch",label:t("branch")},{value:"storage",label:t("storage")},{value:"custom",label:t("otherType")}];
     var kindSel=(e.kind==="branch"||e.kind==="storage")?e.kind:(e.kind?"custom":"branch");
@@ -3557,16 +3570,16 @@
        Elina, invited by the second account), and vice versa. */
     var meEmail=String((WGSupa.user()||{}).email||"").toLowerCase();
     var mineInvite=function(i){return (!!meId&&i.invited_by===meId)||(!!meEmail&&String(i.invited_by_email||"").toLowerCase()===meEmail);};
-    var drafts=inviteRows.filter(function(i){return i.status==="draft"&&mineInvite(i)&&(!isProgramManager()||i.role==="manager");});
-    var draftList=drafts.length?drafts.map(function(i){
+    var inviteDraftNow=ensureInviteDraft(o); var drafts=inviteRows.filter(function(i){return i.status==="draft"&&mineInvite(i)&&(!isProgramManager()||i.role==="manager");});
+    var draftPage=listPage("draftInvites",drafts,inviteDraftNow.draftId); var draftList=draftPage.rows.length?draftPage.rows.map(function(i){
       var langLabel=WGInvite.languageLabel(lang(),i.language||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null);
       return '<div class="branchRow"><div><strong>'+esc(i.invitee_name||i.email)+'</strong> <span class="chip">'+t("draftInvites")+'</span>'+
       '<div class="small">'+esc(i.email)+' · '+esc(roleLabelFor(o,i.role))+' · '+esc(o.name)+' · '+esc(langLabel)+'</div></div>'+
       '<span><button class="smallBtn" type="button" data-edit-draft="'+esc(i.id)+'">'+t("editDraft")+'</button> '+
       '<button class="smallBtn danger" type="button" data-cancel-draft="'+esc(i.id)+'">'+t("cancelDraft")+'</button></span></div>';
-    }).join(""):'<p class="small">'+t("noDraftInvites")+'</p>';
+    }).join("")+draftPage.moreHtml:'<p class="small">'+t("noDraftInvites")+'</p>';
     var pending=inviteRows.filter(function(i){return i.status==="pending"&&mineInvite(i)&&(!isProgramManager()||i.role==="manager");});
-    var invList=pending.length?pending.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=inviteManage;return '<div class="branchRow"><div><strong>'+esc(i.invitee_name||i.email)+'</strong><div class="small">'+esc(i.email)+' · '+esc(roleLabelFor(o,i.role))+(isProgramManager()?'':' · '+esc(branchNamesOf(memberBranchIds(i))))+'</div></div><span><button class="smallBtn" type="button" data-edit-pending="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("editPending")+'</button> '+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join(""):'<p class="small">'+t("noPending")+'</p>';
+    var pendingPage=listPage("pendingInvites",pending,inviteDraftNow.pendingEditId); var invList=pendingPage.rows.length?pendingPage.rows.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=inviteManage;return '<div class="branchRow"><div><strong>'+esc(i.invitee_name||i.email)+'</strong><div class="small">'+esc(i.email)+' · '+esc(roleLabelFor(o,i.role))+(isProgramManager()?'':' · '+esc(branchNamesOf(memberBranchIds(i))))+'</div></div><span><button class="smallBtn" type="button" data-edit-pending="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("editPending")+'</button> '+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join("")+pendingPage.moreHtml:'<p class="small">'+t("noPending")+'</p>';
     var d=ensureInviteDraft(o);
     var inviteForm=inviteManage?'<section class="card" id="inviteFormSection"><h2>'+t("invites")+' · '+esc(o.name)+'</h2>'+((spaces&&spaces.owner)?'<p class="small">'+t("transferNote")+'</p>':'')+(d.draftId?'<p class="small"><strong>'+t("draftInvites")+'</strong> · '+t("draftInviteNote")+'</p>':'')+(d.pendingEditId?'<p class="small"><strong>'+t("pendingInvites")+'</strong> · '+t("pendingEditNote")+'</p>':'')+
       '<label class="f" for="inviteName">'+t("inviteName")+'</label><input id="inviteName" name="invite-name" autocomplete="off" value="'+esc(d.name)+'">'+
@@ -3679,10 +3692,102 @@
       var sec=(lastActionSection&&document.getElementById(lastActionSection))||msgFallbackSection();
       if(sec)sec.appendChild(el); else host.appendChild(el);
     }
+    openFoldAncestors(el);
     if(scroll&&el.getBoundingClientRect){
       var r=el.getBoundingClientRect(),vh=window.innerHeight||600;
       if((r.top<70||r.bottom>vh-90)&&el.scrollIntoView)
         el.scrollIntoView({block:"center",behavior:"smooth"});
+    }
+  }
+
+  /* ورژن 3.64: every section heading folds. Primary actions and
+     active edit forms start open; lists and secondary forms start
+     closed. Open state survives rerenders, so typed forms are not
+     hidden again by a refresh. Existing report folds keep their
+     own state and totals. */
+  var sectionFoldOpen={};
+  function foldTitle(h){
+    var first=h.querySelector?h.querySelector("span"):null;
+    return String((first&&h.classList.contains("reportHeading")?first.textContent:h.textContent)||"")
+      .replace(/\s+/g," ").trim();
+  }
+  function foldDefaultOpen(card,ordinal,h){
+    var id=card?(card.id||""):"";
+    if(h.closest&&h.closest("#clockPhotoPreview"))return true;
+    if(id==="saleCard")return !!editingSaleId;
+    if(id==="manualClockCard")return !!editingManualClockId;
+    if(id==="payItemsCard")return !!editingPayItemId;
+    if(id==="organizationsCard"&&ordinal>0)return !!editingOrgId;
+    if(id==="userCard"&&ordinal===1)return !!profileMissing().length;
+    if(id==="userCard"&&ordinal>1)return false;
+    if(id==="inviteFormSection"&&ordinal>0)return false;
+    if(id==="branchesCard"&&ordinal>0)return !!editingBranch;
+    if(id==="accessSettings"&&ordinal>0)
+      return !!(typeof editingFinancialId!=="undefined"&&editingFinancialId&&
+        foldTitle(h)===t("financialSettingsTitle"));
+    if(["authSection","spacesCard","myInvitesCard","organizationsCard",
+      "accessSettings","inviteFormSection","branchesCard","clockCard",
+      "reportPersonCard","ownPayReportCard","backupCard","settingsCard",
+      "blockedOrgCard","userCard","myInviteesCard","orgMembersCard"]
+      .indexOf(id)>=0)return ordinal===0;
+    return false;
+  }
+  function applyCollapsibleSections(){
+    if(!host||!host.querySelectorAll)return;
+    var headings=Array.prototype.slice.call(
+      host.querySelectorAll("section.card h2,section.card h3,div.card h2,div.card h3,section.hero h2"));
+    var counts={};
+    var items=headings.map(function(h){
+      var card=h.closest?h.closest("section.card,div.card,section.hero"):null;
+      var cardKey=card?(card.id||card.className):"page";
+      var ordinal=counts[cardKey]||0; counts[cardKey]=ordinal+1;
+      var parent=h.parentNode;
+      var key=(parent&&parent.id&&parent!==card)
+        ?parent.id+":"+foldTitle(h)
+        :cardKey+":"+ordinal+":"+h.tagName;
+      return {h:h,card:card,ordinal:ordinal,key:key};
+    });
+    items.reverse().forEach(function(item){
+      var h=item.h,parent=h.parentNode;
+      if(!parent||(h.closest&&h.closest("summary")))return;
+      if(parent.classList&&parent.classList.contains("sectionFold"))return;
+      var details=document.createElement("details");
+      details.className="sectionFold";
+      details.setAttribute("data-section-fold",item.key);
+      var forced=foldDefaultOpen(item.card,item.ordinal,h)&&
+        (item.card&&["saleCard","manualClockCard","payItemsCard"].indexOf(item.card.id)>=0||
+         h.closest&&h.closest("#clockPhotoPreview")||
+         item.card&&item.card.id==="organizationsCard"&&item.ordinal>0||
+         item.card&&item.card.id==="branchesCard"&&item.ordinal>0);
+      details.open=forced||(item.key in sectionFoldOpen
+        ?!!sectionFoldOpen[item.key]
+        :foldDefaultOpen(item.card,item.ordinal,h));
+      var summary=document.createElement("summary");
+      parent.insertBefore(details,h);
+      summary.appendChild(h);
+      details.appendChild(summary);
+      var node=details.nextSibling;
+      while(node){
+        var next=node.nextSibling;
+        if(node.nodeType===1&&/^H[23]$/.test(node.tagName))break;
+        if(h.tagName==="H3"&&node.nodeType===1&&node.tagName==="DETAILS"&&node.classList&&
+           (node.classList.contains("sectionFold")||
+            node.classList.contains("reportFold")))break;
+        if(node.nodeType===1&&node.hasAttribute&&
+           node.hasAttribute("data-save-access-card"))break;
+        details.appendChild(node);
+        node=next;
+      }
+      details.ontoggle=function(){
+        sectionFoldOpen[item.key]=details.open;
+      };
+    });
+  }
+  function openFoldAncestors(el){
+    var node=el;
+    while(node&&node!==host){
+      if(node.tagName==="DETAILS")node.open=true;
+      node=node.parentNode;
     }
   }
   function renderInPlaceMessage(){ render(); }
@@ -3704,6 +3809,7 @@
       var anchor=(f.parentNode.classList&&
         f.parentNode.classList.contains("passWrap"))?f.parentNode:f;
       anchor.parentNode.insertBefore(el,anchor.nextSibling);
+      openFoldAncestors(f);
       f.setAttribute("aria-invalid","true");
       if(f.classList)f.classList.add("fieldInvalid");
       if(f.focus)try{f.focus({preventScroll:true});}catch(e){f.focus();}
@@ -3744,6 +3850,7 @@
                        : (canRegister() ? '<button class="bigBtn" id="supaBackRegister" type="button">' + t("backToRegister") + "</button>" : "")) +
            "</form>") +
       (u ? "" : "</section>") + (u ? spacesHtml() : "");
+    applyCollapsibleSections();
     bind();
     if(entryFocusPending){
       var entryBtn=document.querySelector('[data-org-tab="'+orgTab+'"]');
@@ -3776,6 +3883,9 @@
       else if(btn.getAttribute("data-report-more")==="payItems")reportPayItemsShown+=REPORT_PAGE;
       else reportSalesShown+=REPORT_PAGE;
       render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-list-more]"),function(btn){btn.onclick=function(){
+      var key=btn.getAttribute("data-list-more")+":"+(selectedOrgId||"");
+      listShown[key]=(listShown[key]||REPORT_PAGE)+REPORT_PAGE;render();};});
     if((b=document.getElementById("reportClockDetails")))(function(el){el.ontoggle=function(){reportClockOpen=el.open;};})(b);
     if((b=document.getElementById("reportSalesDetails")))(function(el){el.ontoggle=function(){reportSalesOpen=el.open;};})(b);
     if((b=document.getElementById("reportPayItemsDetails")))(function(el){el.ontoggle=function(){reportPayItemsOpen=el.open;};})(b);

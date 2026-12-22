@@ -26,7 +26,7 @@ ok(sql.includes("can_invite_member(org_id, auth.uid())"),"policy uses exception"
 ok(sql.includes("inv.perms"),"accept copies exception");
 ok(sql.includes("can_invite_override"),"lists return override");
 ok(edge.includes("m.perms?.can_invite"),"edge exception");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.63"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v202"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.64"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v203"),"cache");
 console.log("member-permissions",n,"ok");
 ok(!auth.includes("memberRows.length) return [[\"invites\""),"no invites tab from invitees alone");

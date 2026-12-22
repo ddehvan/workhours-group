@@ -210,3 +210,5 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 @media(max-width:420px){.clockRecord{padding:11px}.clockRecordHead,.clockPunchHead{font-size:15.5px}.clockRecordPunches{gap:8px}.clockPunch{padding:8px}.clockRecordMeta{grid-template-columns:1fr}}
 
 .reportFold>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.reportFold>summary::-webkit-details-marker{display:none}.reportFold>summary::after{content:"▾";font-size:1.3em;line-height:1.2;color:#33665c}.reportFold[open]>summary::after{content:"▴"}.reportFoldTotal{font-weight:800;color:#33665c;white-space:nowrap;padding-top:4px}
+
+.sectionFold>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.sectionFold>summary::-webkit-details-marker{display:none}.sectionFold>summary::after{content:"▾";font-size:1.3em;line-height:1.2;color:#33665c;flex:0 0 auto}.sectionFold[open]>summary::after{content:"▴"}.sectionFold>summary>h2,.sectionFold>summary>h3{flex:1 1 auto;min-width:0}.sectionFold:not([open])>summary>h2,.sectionFold:not([open])>summary>h3{margin-bottom:0}
