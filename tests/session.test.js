@@ -50,7 +50,7 @@ function session(expiresAt) {
       if (apiCalls === 1) return resp(false, 401, { code: "PGRST303", message: "JWT expired" });
       return resp(true, 200, []);
     });
-    await api.branches("org1");
+    await api.branches("123e4567-e89b-42d3-a456-426614174000");
     t("401 refreshes once and retries", apiCalls === 2 && refreshCalls === 1);
   }
   // 3) Refresh failure clears session and raises friendly-code error.
@@ -58,7 +58,7 @@ function session(expiresAt) {
     const store = { "wg-supa-session": session(Date.now() - 1000) };
     const api = loadClient(store, () => resp(false, 400, { message: "Invalid Refresh Token" }));
     let err = null;
-    try { await api.branches("org1"); } catch (e) { err = e; }
+    try { await api.branches("123e4567-e89b-42d3-a456-426614174000"); } catch (e) { err = e; }
     t("refresh failure is SESSION_EXPIRED", !!(err && err.sessionExpired && err.code === "SESSION_EXPIRED"));
     t("refresh failure clears session", !("wg-supa-session" in store) && api.user() === null);
     t("no raw JWT text in error", !!err && !/jwt/i.test(err.message));

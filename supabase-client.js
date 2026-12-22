@@ -73,7 +73,39 @@ var WGSupa = (function () {
     if (!force && !expiring) return Promise.resolve(s);
     return refreshSession();
   }
+  /* 2.91/DEV 1.7: never send an empty/invalid UUID to PostgREST.
+     Logs showed repeated GET branches?org_id=eq. (22P02), including
+     after a member save whose RPCs had already succeeded (204); the
+     reload error then replaced the success message in the UI. */
+  function isUuid(v) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(v || ""));
+  }
+  var UUID_COLUMNS = "id|org_id|user_id|branch_id|membership_id|invited_by|inviter_id|invitee_id|manager_id|created_by|supervisor_id|blocked_by";
+  function hasEmptyUuidPath(path) {
+    var re = new RegExp("(?:^|[?&,(])(?:" + UUID_COLUMNS + ")[=.]eq\\.(?:undefined|null)?(?=&|\\)|,|$)");
+    return re.test(String(path || ""));
+  }
+  function hasEmptyUuidBody(value, key) {
+    if (Array.isArray(value))
+      return value.some(function (v) { return hasEmptyUuidBody(v, key); });
+    if (value && typeof value === "object")
+      return Object.keys(value).some(function (k) {
+        return hasEmptyUuidBody(value[k], k);
+      });
+    var uuidKey = new RegExp("^(?:" + UUID_COLUMNS + "|p_org|p_user|p_branch|p_membership|p_link|p_invitation|p_new_manager|p_target_membership)$").test(String(key || ""));
+    return uuidKey && typeof value === "string" &&
+      /^(?:|undefined|null)$/i.test(value.trim());
+  }
+  function emptyUuidError() {
+    var err = new Error("EMPTY_UUID_QUERY");
+    err.code = "EMPTY_UUID_QUERY"; err.emptyUuid = true;
+    return err;
+  }
   function req(method, path, body, auth, extraHeaders, retried) {
+    if (hasEmptyUuidPath(path) || hasEmptyUuidBody(body)) {
+      return method === "GET" ? Promise.resolve([]) :
+        Promise.reject(emptyUuidError());
+    }
     var useAuth = auth !== false;
     /* ورژن 2.45: before any server write, re-check the account so a
        user blocked/deleted while signed in cannot keep acting until
@@ -123,6 +155,7 @@ var WGSupa = (function () {
   }
   var api = {
     configured: function () { return !!(cfg.url && cfg.publishableKey); },
+    isUuid: isUuid,
     session: session,
     user: function () { var s = session(); return s ? s.user : null; },
     /* Reachability + email-auth check, no secrets. */
@@ -355,6 +388,7 @@ var WGSupa = (function () {
         true, { "Prefer": "resolution=merge-duplicates,return=representation" });
     },
     effectiveInviteRoles: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve(null);
       return req("POST", "/rest/v1/rpc/effective_invite_roles",
         { p_org: orgId });
     },
@@ -375,11 +409,15 @@ var WGSupa = (function () {
           scope: scope || "self", active: true },
         true, { "Prefer": "return=representation" });
     },
-    branches: function (orgId) { return req("GET", "/rest/v1/branches?org_id=eq." + orgId + "&select=*&order=name"); },
+    branches: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("GET", "/rest/v1/branches?org_id=eq." + orgId + "&select=*&order=name");
+    },
     /* ورژن 2.69: نقش‌های اختصاصی هر مجموعه. RLS keeps each
        organization's custom roles inside that organization; only
        its مدیر مجموعه (or مدیر برنامه) can create/edit/delete. */
     organizationRoles: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
       return req("GET", "/rest/v1/organization_roles?org_id=eq." + orgId +
         "&select=*&order=rank_level.asc,name.asc");
     },
@@ -437,6 +475,7 @@ var WGSupa = (function () {
     /* Members of one organization with profile name/email. The app shows
        the program manager only rows whose invited_by is himself. */
     orgMembers: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
       /* Embedded profile/email join can fail on RLS/FK shape; never let
          that empty the list silently, fall back to plain memberships. */
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
@@ -532,6 +571,7 @@ var WGSupa = (function () {
     /* ورژن 2.41: members below the signed-in manager, with inviter.
        Server RPC enforces manager=all, sales_manager=below him. */
     orgMembersBelow: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
       return req("POST", "/rest/v1/rpc/org_members_below", { p_org: orgId });
     },
     /* ورژن 2.41: ancestor/org-manager/program-manager actions on
@@ -567,12 +607,6 @@ var WGSupa = (function () {
         if (!pay) return r;
         return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
           p_membership: membershipId, p_link: null, p_pay: pay
-        }).then(function () { return r; });
-      }).then(function (r) {
-        /* ورژن 2.54: تنظیمات حقوق را پدر تنظیم می‌کند. */
-        if (!pay) return r;
-        return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
-          p_membership: null, p_link: linkId, p_pay: pay
         }).then(function () { return r; });
       });
     },
@@ -629,6 +663,12 @@ var WGSupa = (function () {
           p_membership: null, p_link: linkId,
           p_can_invite: permInvite === "true" ? true :
             permInvite === "false" ? false : null
+        }).then(function () { return r; });
+      }).then(function (r) {
+        /* ورژن 2.54: تنظیمات حقوق را پدر تنظیم می‌کند. */
+        if (!pay) return r;
+        return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
+          p_membership: null, p_link: linkId, p_pay: pay
         }).then(function () { return r; });
       });
     },
@@ -800,6 +840,7 @@ var WGSupa = (function () {
         { status: blocked ? "blocked" : "active", active: !blocked }, true,
         { "Prefer": "return=representation" }); },
     employees: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
       return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=*,profiles(display_name)&order=role"); },
     /* ورژن 2.45: per-person invite-permission exception travels on
        the invitation (perms.can_invite) and lands on the membership
@@ -834,6 +875,8 @@ var WGSupa = (function () {
     },
     /* Manager report rows; RLS scope decides whose records come back. */
     reportRecords: function (orgId, from, to, branchId, userId) {
+      if ((orgId && !isUuid(orgId)) || (branchId && !isUuid(branchId)) ||
+          (userId && !isUuid(userId))) return Promise.resolve([]);
       var q = "/rest/v1/records?select=*&record_date=gte." + from + "&record_date=lte." + to + "&order=record_date";
       q += orgId ? "&org_id=eq." + orgId : "&org_id=is.null";
       if (branchId) q += "&branch_id=eq." + branchId;
@@ -856,7 +899,7 @@ var WGSupa = (function () {
     /* ورژن 2.53: پاکسازی کل دیتا لازم نیست (Davoud) — removed;
        only my own photos can be cleared. */
     myPhotoRecords: function (orgId) {
-      var u = api.user(); if (!u) return Promise.resolve([]);
+      var u = api.user(); if (!u || (orgId && !isUuid(orgId))) return Promise.resolve([]);
       var q = "/rest/v1/records?select=id,photo_path&user_id=eq." + u.id +
         "&photo_path=not.is.null" +
         (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
@@ -864,6 +907,7 @@ var WGSupa = (function () {
     },
     clearMyPhotos: function (orgId) {
       var u = api.user(); if (!u) return Promise.reject(new Error("Sign in first"));
+      if (orgId && !isUuid(orgId)) return Promise.reject(emptyUuidError());
       var q = "/rest/v1/records?user_id=eq." + u.id +
         "&photo_path=not.is.null" +
         (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
@@ -871,6 +915,7 @@ var WGSupa = (function () {
         { "Prefer": "return=representation" });
     },
     rates: function (orgId, userId) {
+      if (!isUuid(orgId) || !isUuid(userId)) return Promise.resolve([]);
       return req("GET", "/rest/v1/rates?org_id=eq." + orgId + "&user_id=eq." + userId + "&select=*&order=effective_from"); }
   };
   return api;

@@ -469,13 +469,13 @@
     if (/failed to fetch|networkerror|load failed|network request failed/.test(hay)) return t("errNetwork");
     return t("errAuthGeneric");
   }
-  /* DEV 1.2 only: programming-language diagnostics. The normal
+  /* DEV 1.3 only: programming-language diagnostics. The normal
      build keeps simple in-place messages. */
   function diagnosticError(e, step) {
     var d=(e&&e.data&&typeof e.data==="object")?e.data:{};
     function part(v){ return v==null?"":(typeof v==="object"?JSON.stringify(v):String(v)); }
     var stack=part(e&&e.stack).split("\n").slice(0,4).join(" | ");
-    var lines=["[DEV 1.2 ERROR]",
+    var lines=["[DEV 1.3 ERROR]",
       "step: "+step,
       "location: auth.js / "+step,
       "http_status: "+part(e&&e.status),
@@ -1671,7 +1671,7 @@
       return '<div class="branchRow"><div><strong>'+esc(r.org_name)+'</strong> <span class="chip">'+esc(t(r.status==="blocked"?"memberBlocked":"memberActive"))+'</span>'+
         '<div class="small">'+esc(roleLabelFor(selectedOrg(),r.role))+'</div></div>'+
         '<button class="smallBtn danger" type="button" data-remove-org-member="'+esc(r.membership_id)+'" data-anchor-member="'+esc(m.id)+'" data-member-name="'+esc(name)+'" data-org-name="'+esc(r.org_name)+'">'+t("removeFromOrg")+'</button></div>';
-    }).join(""):'<p class="small">'+t(mine.length?"noMemberMatch":"noMyInvitees")+'</p>';
+    }).join(""):'<p class="small">'+t("inviteeNoOrg")+'</p>';
     return '<label class="f">'+t("inviteeOrgs")+'</label>'+list;
   }
   function loadInviteeOrgs(m){
@@ -2082,7 +2082,7 @@
   }
   /* ورژن 2.82: in-place message placement (see msgSeq note). */
   function cleanMsgText(text){
-    /* DEV 1.2: never sanitize diagnostics. In DEV 1.0 this normal-build
+    /* DEV 1.3: never sanitize diagnostics. In DEV 1.0 this normal-build
        cleaner matched words such as "constraint" inside the diagnostic
        payload and replaced the whole accept error with the simple
        Persian generic message. */
@@ -2090,7 +2090,7 @@
   }
   function diagnosticText(text,step){
     var v=String(text||"");
-    if(v.indexOf("[DEV 1.2 ERROR]")===0)return v;
+    if(v.indexOf("[DEV 1.3 ERROR]")===0)return v;
     return diagnosticError(new Error(v),step||"ui error");
   }
   function msgFallbackSection(){

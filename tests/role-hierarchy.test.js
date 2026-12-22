@@ -1,4 +1,4 @@
-/* ورژن 2.89: سلسله‌مراتب نقش‌ها + مدیر برنامه در همه مجموعه‌ها فقط مدیر برنامه */
+/* ورژن 2.91: سلسله‌مراتب نقش‌ها + مدیر برنامه در همه مجموعه‌ها فقط مدیر برنامه */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
  sql=fs.readFileSync("supabase/role-hierarchy.sql","utf8"),
@@ -25,6 +25,6 @@ ok(auth.includes('" · " + myRoleLabel(o)'),"current space meta separated label"
 ok(auth.includes("roleLabelFor(o,o.myRole)"),"membership/custom role label for non-owner");
 ok(auth.includes("orgMemberRows.filter(function(m0){return m0.user_id!==meId&&!m0.platform_owner;})"),"owner hidden from members list");
 ok(auth.includes('function canSeeBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner'),"no بخش‌ها for program manager");
-ok(fs.readFileSync("index.html","utf8").includes("Version 2.89"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v128"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 2.91"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v130"),"cache");
 console.log("role-hierarchy",n,"ok");

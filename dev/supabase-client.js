@@ -568,12 +568,6 @@ var WGSupa = (function () {
         return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
           p_membership: membershipId, p_link: null, p_pay: pay
         }).then(function () { return r; });
-      }).then(function (r) {
-        /* ورژن 2.54: تنظیمات حقوق را پدر تنظیم می‌کند. */
-        if (!pay) return r;
-        return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
-          p_membership: null, p_link: linkId, p_pay: pay
-        }).then(function () { return r; });
       });
     },
     deleteDescendantUser: function (membershipId) {
@@ -629,6 +623,12 @@ var WGSupa = (function () {
           p_membership: null, p_link: linkId,
           p_can_invite: permInvite === "true" ? true :
             permInvite === "false" ? false : null
+        }).then(function () { return r; });
+      }).then(function (r) {
+        /* ورژن 2.54: تنظیمات حقوق را پدر تنظیم می‌کند. */
+        if (!pay) return r;
+        return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
+          p_membership: null, p_link: linkId, p_pay: pay
         }).then(function () { return r; });
       });
     },
