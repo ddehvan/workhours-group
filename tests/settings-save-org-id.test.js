@@ -16,6 +16,6 @@ for(const f of fs.readdirSync(path.join(root,"supabase"))){
   if(s.includes("guard_user_pay_settings")&&f!=="settings-save-org-id-fix.sql")
     ok(s.trimEnd().endsWith(canon.trimEnd()),f+" canonical tail");
 }
-ok(read("index.html").includes("Version 3.60"),"version");
-ok(read("sw.js").includes("workhours-group-v199"),"cache");
+ok(read("index.html").includes("Version 3.61"),"version");
+ok(read("sw.js").includes("workhours-group-v200"),"cache");
 console.log("settings-save-org-id:",n,"passed");

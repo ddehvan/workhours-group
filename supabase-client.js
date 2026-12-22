@@ -1045,6 +1045,14 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/list_pay_items",
         { p_org: orgId });
     },
+    listReportPayItems: function (orgId, membershipId) {
+      if (!isUuid(orgId) || !isUuid(membershipId))
+        return Promise.resolve([]);
+      return req("POST",
+        "/rest/v1/rpc/list_report_pay_items", {
+          p_org: orgId, p_membership: membershipId
+        });
+    },
     savePayItem: function (id, membershipId, type, title,
                            amount, date, recurring) {
       return req("POST", "/rest/v1/rpc/save_pay_item", {

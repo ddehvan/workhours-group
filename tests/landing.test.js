@@ -24,8 +24,8 @@ ok(!auth.includes("E-postanızla kayıt olun"), "TR intro has no open registrati
 ok(!auth.includes("supaResend"), "no resend-confirmation button");
 ok(!auth.includes('t("resend")'), "no resend label rendered");
 
-ok(index.includes("Version 3.60"), "version 2.68");
-ok(sw.includes("workhours-group-v199"), "cache v107");
+ok(index.includes("Version 3.61"), "version 2.68");
+ok(sw.includes("workhours-group-v200"), "cache v107");
 // Prototype 2.0: no button-like chips on the welcome card
 ok(!auth.includes("chips:"), "no chips strings in any language");
 ok(!auth.includes('t("chips")'), "welcome card does not render chips");
