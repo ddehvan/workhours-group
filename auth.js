@@ -1076,7 +1076,6 @@
      (platform owner) never sees or manages them, even with a deputy
      membership in the organization. */
   function canManageBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||myPermsOf(o).manage_branches)); }
-  function canSeeBranchesTab(){ return canManageBranches(); }
   function canSeeBranches(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }
   /* ورژن 2.58: مدیر برنامه شعبه‌ها را اصلا نمی‌بیند (Davoud Dec 21:
      «پس نباید شعبه ها را هم ببینم») — no محدوده بخش checklist in
@@ -2933,7 +2932,7 @@
        now have no week-start or report/photo-language control, so
        their Settings tab is empty and must not be shown. */
     return o.myRole==="manager"||canSelectReportPhotoLanguage()||
-      canManageOrg();
+      canManageOrg()||canManageBranches();
   }
   function tabHasContent(id){
     if(id==="user") return true;
@@ -2942,7 +2941,6 @@
     if(id==="clock"||id==="report") return canClock();
     if(id==="invites") return !!(o&&(canManageOrg()||canInvite()));
     if(id==="orgs") return !!spaces.owner;
-    if(id==="branches") return canSeeBranchesTab();
     if(id==="access") return !!(o&&canSeeAccessTab());
     if(id==="settings") return settingsHasContent();
     if(id==="backup")
@@ -2957,7 +2955,6 @@
     if(canClock()) tabs.push(["clock",t("clockTab")],["report",t("reportTab")]);
     if(canManageOrg()||canInvite()) tabs.push(["invites",t("invites")]);
     if(spaces.owner) tabs.push(["orgs",t("orgsTab")]);
-    if(canSeeBranchesTab()) tabs.push(["branches",t("branches")]);
     if(canSeeAccessTab()) tabs.push(["access",t("accessTab")]);
     tabs.push(settings,backup,["user",t("userTab")]);
     /* Davoud Dec 22: «اگر تبی خالی بود نمایش داده نشود». */
@@ -2965,6 +2962,11 @@
   }
   function normalizeOrgTab(tabs){
     tabs=tabs||bottomTabs();
+    /* ورژن 3.67: بخش‌ها داخل تنظیمات است؛ تب ذخیره‌شده‌ی قبلی
+       به تنظیمات می‌رود، نه صفحه‌ی خالی. */
+    if(orgTab==="branches")
+      orgTab=tabs.some(function(tab){return tab[0]==="settings";})?
+        "settings":tabs[0][0];
     if(!tabs.some(function(tab){return tab[0]===orgTab;}))
       orgTab=tabs[0][0];
     return tabs;
@@ -2973,7 +2975,6 @@
     clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     report:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8 17V9M12 17V6M16 17v-5"/></svg>',
     invites:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4 7 8 6 8-6"/></svg>',
-    branches:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 5.5 4h13L20 10.5"/><path d="M4 10.5a2.8 2.8 0 0 0 5.3 0 2.8 2.8 0 0 0 5.4 0 2.8 2.8 0 0 0 5.3 0"/><path d="M5.5 14v6h13v-6"/><path d="M9.5 20v-4h5v4"/></svg>',
     orgs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h4M8 11h4M8 15h4"/></svg>',
     access:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
     settings:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg>',
@@ -3528,32 +3529,7 @@
       msgErr=true;return loadOrgData().then(render);
     });
   }
-  function orgPanelsHtml(){
-    normalizeOrgTab();
-    if(orgTab==="backup") return backupCardHtml();
-    if(orgTab==="user") return userPanelHtml();
-    var o=activeOrg();
-    if(orgTab==="branches"&&!canSeeBranchesTab()){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
-    if(orgTab==="orgs") return organizationsHtml();
-    if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
-    if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
-    if(orgTab==="access"&&o&&canSeeAccessTab())
-      return accessHtml(o);
-    if(orgTab==="access"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
-    if(orgTab==="settings"){
-      if(spaces&&spaces.owner) return ownerSettingsHtml();
-      if(!o&&!PERSONAL_SPACE_ENABLED)
-        return '<section class="card" id="settingsCard"><h2>'+t("settings")+'</h2><div class="msg err" role="status">'+esc(t("noOrgsUser"))+'</div></section>';
-      var personal=personalSettingsHtml();
-      if(!o||!canManageOrg()) return personal;
-      return personal+
-        '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
-    }
-    if(!o) return "";
-    if(isOrgBlocked(o) && !(spaces&&spaces.owner))
-      return '<section class="card blockedOrg" id="blockedOrgCard"><h2>'+esc(o.name)+' · '+t("blockedOrg")+'</h2><p>'+t("orgBlockedMsg")+'</p></section>';
-    var manage=canManageOrg(); var inviteManage=canInvite();
-    var showBranches=canSeeBranchesTab();
+  function branchesPanelHtml(o){
     var branchPage=listPage("branches",branchRows,editingBranch&&editingBranch.id); var list=branchPage.rows.length?branchPage.rows.map(function(b){
       return '<div class="branchRow"><div><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small">'+esc(b.address||"")+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||300)+' m</div></div>'+
       (canWriteBranchRow(b)?'<span><button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button> <button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button></span>':'')+'</div>';
@@ -3572,6 +3548,33 @@
       '<label class="f">'+t("radius")+'</label><input id="branchRadius" name="radius" autocomplete="off" type="number" min="1" step="1" value="'+esc(e.radius_m||300)+'">'+
       '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
+    return '<section class="card" id="branchesCard"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>';
+  }
+  function orgPanelsHtml(){
+    normalizeOrgTab();
+    if(orgTab==="backup") return backupCardHtml();
+    if(orgTab==="user") return userPanelHtml();
+    var o=activeOrg();
+    if(orgTab==="orgs") return organizationsHtml();
+    if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
+    if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
+    if(orgTab==="access"&&o&&canSeeAccessTab())
+      return accessHtml(o);
+    if(orgTab==="access"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
+    if(orgTab==="settings"){
+      if(spaces&&spaces.owner) return ownerSettingsHtml();
+      if(!o&&!PERSONAL_SPACE_ENABLED)
+        return '<section class="card" id="settingsCard"><h2>'+t("settings")+'</h2><div class="msg err" role="status">'+esc(t("noOrgsUser"))+'</div></section>';
+      var personal=personalSettingsHtml();
+      var branches=o&&canManageBranches()?branchesPanelHtml(o):"";
+      if(!o||!canManageOrg()) return personal+branches;
+      return personal+branches+
+        '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
+    }
+    if(!o) return "";
+    if(isOrgBlocked(o) && !(spaces&&spaces.owner))
+      return '<section class="card blockedOrg" id="blockedOrgCard"><h2>'+esc(o.name)+' · '+t("blockedOrg")+'</h2><p>'+t("orgBlockedMsg")+'</p></section>';
+    var manage=canManageOrg(); var inviteManage=canInvite();
     var meId=(WGSupa.user()||{}).id;
     /* Pending list is scoped to invitations the signed-in user created:
        the program manager does not see the org manager's invitees (e.g.
@@ -3604,9 +3607,7 @@
       '<button class="bigBtn light" id="openTemplateSettings" type="button">'+t("editTemplateSettings")+'</button>':'')+
       '<h2 style="margin-top:16px">'+t("draftInvites")+'</h2><p class="small">'+t("draftInviteNote")+'</p>'+draftList+
       '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2><p class="small">'+t("pendingSentNote")+'</p>'+invList+'</section>':'';
-    var branchesPanel=showBranches?'<section class="card" id="branchesCard"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>':"";
-    if(orgTab==="branches") return branchesPanel;
-    return inviteManage?inviteForm:branchesPanel;
+    return inviteManage?inviteForm:"";
   }
   var EYE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   var EYE_OFF = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -4109,7 +4110,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var photoEl=document.getElementById("memberEditPhotoPolicy");var locationEl=document.getElementById("memberEditLocationPolicy");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined):WGSupa.updateMyInviteeLink(m.id,f,roleEl?roleEl.value:m.role,branchIds,!!branchList,undefined);}).then(function(){if(photoEl&&m.membership_id)return WGSupa.setMemberPhotoPolicy(m.membership_id,photoEl.checked?"required":"off");}).then(function(){if(locationEl&&m.membership_id)return WGSupa.setMemberLocationPolicy(m.membership_id,locationEl.checked?"required":"off");}).then(function(){editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||!canInvite()||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.inviteLinkInfo(inv.id).then(function(rw){var r2=Array.isArray(rw)?rw[0]:rw;return !!(r2&&r2.has_account);}).catch(function(){return knownExistingEmail(inv.email);}).then(function(existing){return WGSupa.sendInvitationEmail(inv.id,inviteSubject(orgById(inv.org_id)||o,inv.language),inviteTextFor(o,inv,existing));}).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+friendly(e)+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"branches";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"clock";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
     if((b=document.getElementById("branchLocate")))b.onclick=function(){if(!navigator.geolocation){msgSeq++;msg=t("locationFailed");msgErr=true;render();return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("branchLat").value=pos.coords.latitude.toFixed(6);document.getElementById("branchLng").value=pos.coords.longitude.toFixed(6);},function(){msgSeq++;msg=t("locationFailed");msgErr=true;render();});};

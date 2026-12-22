@@ -25,8 +25,8 @@ ok(auth.includes("orgSheetBackdrop")&&auth.includes('id="orgSheetClose"'),"sheet
 ok(css.includes(".orgSheet{")&&css.includes("max-height:84dvh"),"sheet fits screen");
 ok(css.includes("touch-action:pan-y")&&css.includes("-webkit-overflow-scrolling:touch"),"smooth touch scroll");
 ok(auth.includes('document.body.style.overflow=orgPickerOpen?"hidden":""'),"body lock while sheet open");
-ok(read("index.html").includes("Version 3.66"),"version");
-ok(read("sw.js").includes("workhours-group-v205"),"cache");
+ok(read("index.html").includes("Version 3.67"),"version");
+ok(read("sw.js").includes("workhours-group-v206"),"cache");
 console.log("org-list-owner-settings tests passed:",n);
 
 ok(!own.includes("ownerTimezone"),"owner settings has no duplicate timezone");

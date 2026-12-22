@@ -11,11 +11,11 @@ for(const dir of [root,dev]){
  ok(a.includes('if(reportMode&&!person.can_manage)return "";'),'manual permission kept');
  ok(a.includes('if(!canManualClock(o)||!manualClockTargets.length)return "";'),'manual authorization kept');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.66'),'normal version');
-ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.66'),'normal header');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v205'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.79'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 1.79'),'DEV header');
-ok(fs.readFileSync(path.join(dev,'auth.js'),'utf8').includes('[DEV 1.79 ERROR]'),'DEV diagnostic');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v80'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.67'),'normal version');
+ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.67'),'normal header');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v206'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.80'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 1.80'),'DEV header');
+ok(fs.readFileSync(path.join(dev,'auth.js'),'utf8').includes('[DEV 1.80 ERROR]'),'DEV diagnostic');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v81'),'DEV cache');
 console.log('report-manual-sale-selected',n,'checks passed');

@@ -32,6 +32,6 @@ ok(sql.includes("custom_role_in_use"),"delete in-use guard");
 ok(sql.includes("guard_membership_role"),"membership role guard");
 ok(sql.includes("guard_invitation_role"),"invitation role guard");
 ok(setup.includes("public.organization_roles"),"fresh setup includes custom roles");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.66"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v205"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.67"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v206"),"cache");
 console.log("custom-roles",n,"ok");

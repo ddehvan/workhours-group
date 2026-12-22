@@ -12,7 +12,7 @@ for(const dir of [root,dev]){
  ok(tabs.includes('Reset alone does not make Settings a real tab'),'ordinary reset-only settings empty');
  ok(tabs.includes('if(id==="clock"||id==="report") return canClock();'),'clock/report content gate');
  ok(tabs.includes('if(id==="invites") return !!(o&&(canManageOrg()||canInvite()));'),'invites content gate');
- ok(tabs.includes('if(id==="branches") return canSeeBranchesTab();'),'branches content gate');
+ ok(!tabs.includes('["branches"'),'no branches tab');
  ok(tabs.includes('if(id==="access") return !!(o&&canSeeAccessTab());'),'access content gate');
  ok(tabs.includes('backupDestOptions().length>0'),'backup destination content gate');
  ok(tabs.includes('return tabs.filter(function(tab){return tabHasContent(tab[0]);});'),'empty tabs filtered');
@@ -23,11 +23,11 @@ for(const dir of [root,dev]){
  ok(!a.includes('orgTab=canClock()?"clock":"settings"'),'no fallback to possibly empty Settings');
  ok(!a.includes('if(orgTab==="access") orgTab="settings";'),'access fallback not empty Settings');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.66'),'normal version');
-ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.66'),'normal header version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v205'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.79'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 1.79'),'DEV header version');
-ok(fs.readFileSync(path.join(dev,'auth.js'),'utf8').includes('[DEV 1.79 ERROR]'),'DEV diagnostic version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v80'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.67'),'normal version');
+ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.67'),'normal header version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v206'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.80'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 1.80'),'DEV header version');
+ok(fs.readFileSync(path.join(dev,'auth.js'),'utf8').includes('[DEV 1.80 ERROR]'),'DEV diagnostic version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v81'),'DEV cache');
 console.log('empty-tabs',n,'checks passed');

@@ -3,8 +3,8 @@ const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js"),client=read("supabase-client.js");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 3.66"),"version");
-ok(read("sw.js").includes("workhours-group-v205"),"cache");
+ok(read("index.html").includes("Version 3.67"),"version");
+ok(read("sw.js").includes("workhours-group-v206"),"cache");
 ok(auth.includes('Promise.allSettled([cameraStream("environment"),cameraStream("user")])'),
   "simultaneous rear and front attempt");
 ok(auth.includes('one("user",true)')&&auth.includes('one("environment",false)'),
