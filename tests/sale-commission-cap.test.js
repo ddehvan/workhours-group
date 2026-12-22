@@ -18,8 +18,13 @@ ok(sql.includes("raise exception\n'commission_above_cap'"),'server reject above 
 ok(sql.includes('new.commission_pct := v_cap'),'null defaults cap');
 ok(sql.includes('commission_cap numeric'),'report people cap');
 ok(sql.includes('p_commission_pct > v_cap'),'rpc cap');
+ok(sql.includes('if auth.uid() is null'),'guard own sale null auth bypass');
+ok(sql.includes('is distinct from auth.uid()'),'guard own sale null-safe compare');
+ok(sql.indexOf('public.guard_own_sale()')<sql.indexOf('update public.records r'),'fixed guard before backfill');
+ok(sql.includes("'app.own_sale','1',true"),'backfill own sale flag');
 for(const f of ['schema.sql','setup.sql','report-other-user.sql','own-sale.sql']){
  const s=fs.readFileSync(path.join(__dirname,'../supabase',f),'utf8');
  ok(s.includes('guard_sale_commission_cap'),f+' canonical cap');
+ ok(!s.includes('or v_row.user_id <> auth.uid()'),f+' no old guard');
 }
 console.log('sale-commission-cap',n,'checks passed');
