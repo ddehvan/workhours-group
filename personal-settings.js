@@ -459,7 +459,7 @@ var WGPersonalSettings = (function () {
       anchor: /^\d{4}-\d{2}-\d{2}$/.test(s.anchor || "") ? s.anchor : d.anchor,
       weekStart: [0, 1, 6].indexOf(Number(s.weekStart)) >= 0 ? Number(s.weekStart) : d.weekStart,
       photoOnPunch: true,
-      locationOnPunch: s.locationOnPunch !== false,
+      locationOnPunch: true,
       savePhotoToGallery: s.savePhotoToGallery !== false,
       savePhotoInApp: true,
       appLang: LANGS.indexOf(s.appLang) >= 0 ? s.appLang : d.appLang,

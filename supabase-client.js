@@ -649,6 +649,19 @@ var WGSupa = (function () {
           p_photo_policy: policy === "off" ? "off" : "required"
         });
     },
+    memberLocationPolicies: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST",
+        "/rest/v1/rpc/member_location_policies",
+        { p_org: orgId });
+    },
+    setMemberLocationPolicy: function (membershipId, policy) {
+      return req("POST",
+        "/rest/v1/rpc/set_member_location_policy", {
+          p_membership: membershipId,
+          p_location_policy: policy === "off" ? "off" : "required"
+        });
+    },
     financialMembers: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
       return req("POST", "/rest/v1/rpc/financial_members",

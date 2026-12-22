@@ -1,0 +1,10 @@
+const fs=require("fs"),assert=require("assert");
+const auth=fs.readFileSync("auth.js","utf8"),client=fs.readFileSync("supabase-client.js","utf8"),settings=fs.readFileSync("personal-settings.js","utf8"),sql=fs.readFileSync("supabase/location-policy.sql","utf8");
+assert(!auth.includes("locationOnPunchInput"),"user location toggle removed");
+assert(auth.includes("locationOnPunch:true"),"location default active");
+assert(settings.includes("locationOnPunch: true"),"saved user setting cannot disable location");
+assert(auth.includes('locationPolicyHtml(m,"accessLocationPolicyTick")'),"access per-person location");
+assert(auth.includes('locationPolicyHtml(m,"memberEditLocationPolicy")'),"member edit location");
+assert(client.includes("member_location_policies")&&client.includes("set_member_location_policy"),"location RPC client");
+assert(sql.includes("default 'required'")&&sql.includes("can_set_location_policy")&&sql.includes("guard_location_policy"),"location SQL default and guard");
+console.log("location-policy ok");
