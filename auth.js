@@ -1823,7 +1823,7 @@
       '<div class="clockPeriods"><button type="button" class="smallBtn" data-clock-nav="-1">'+esc(t("clockPrev"))+'</button><span class="small" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn" data-clock-nav="1">'+esc(t("clockNext"))+'</button></div>';
     return '<section class="card" id="clockTableCard"><h2>'+esc(t("clockTable"))+'</h2>'+
       '<div class="clockPeriods">'+periods.map(function(p){return '<button type="button" class="smallBtn'+(clockPeriod===p[0]?" sel":"")+'" data-clock-period="'+p[0]+'">'+esc(t(p[1]))+'</button>';}).join("")+'</div>'+periodNav+
-      '<div class="clockTableWrap"><table><thead><tr><th>'+esc(t("clockDate"))+'</th><th>'+esc(t("clockIn"))+'</th><th>'+esc(t("clockOut"))+'</th><th>'+esc(t("clockHours"))+'</th><th>'+esc(t("branches"))+'</th><th>'+esc(t("clockPhoto"))+'</th></tr></thead><tbody>'+body+'</tbody>'+
+      '<div class="clockTableWrap"><table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:13%"><col style="width:11%"><col style="width:19%"><col style="width:22%"></colgroup><thead><tr><th>'+esc(t("clockDate"))+'</th><th>'+esc(t("clockIn"))+'</th><th>'+esc(t("clockOut"))+'</th><th>'+esc(t("clockHours"))+'</th><th>'+esc(t("branches"))+'</th><th>'+esc(t("clockPhoto"))+'</th></tr></thead><tbody>'+body+'</tbody>'+
       '<tfoot><tr><th colspan="3">'+esc(t("clockTotal"))+'</th><th dir="ltr">'+total.toFixed(2)+'</th><th></th><th></th></tr></tfoot></table></div></section>';
   }
 
