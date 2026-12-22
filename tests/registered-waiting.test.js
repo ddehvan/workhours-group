@@ -16,8 +16,8 @@ ok(auth.includes('t(pending?"waitingAcceptance"'),"UI waiting chip");
 ok(auth.includes('waitingAcceptance:"در انتظار تایید"'),"Persian label");
 ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"].forEach(l=>{
  ok(new RegExp(l+":\\{draftInvites:[^}]*waitingAcceptance:").test(auth),"label "+l);});
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.95"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v134"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.96"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v135"),"cache");
 ok(sql.includes("sync_invitee_link_org"),"backfill missing link");
 ok(sql.includes("public.user_emails e"),"match secondary email");
 ok(auth.includes('m.status==="waiting_acceptance" ||'),"waiting regardless org");

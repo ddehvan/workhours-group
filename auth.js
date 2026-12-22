@@ -1305,15 +1305,18 @@
       (pg.hasMore?'<button class="bigBtn light" type="button" id="orgListMore">'+t("showMore")+'</button>':'')+
       '</section>';
   }
-  /* ورژن 2.95/DEV 1.11: timezone, currency and organization language
+  /* ورژن 2.96/DEV 1.11: timezone, currency and organization language
      live only in organization create/edit (Davoud Dec 21). */
   function ownerSettingsHtml(){
     var o=selectedOrg();
     var dev='<section class="card" id="developerCard"><h2>Developer</h2>'+
       '<p class="small">'+(lang()==="fa"?"نسخه دولوپر جدا است و خطاها را به زبان برنامه‌نویسی نشان می‌دهد.":"Separate developer build with programming-language errors.")+'</p>'+
       '<a class="bigBtn light" href="https://ddehvan.github.io/workhours-group-dev/">'+(lang()==="fa"?"باز کردن نسخه دولوپر":"Open developer build")+'</a></section>';
-    if(!o) return dev;
-    return '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+dev;
+    var reset='<section class="card" id="resetSettingsCard">'+
+      '<p class="small">'+esc(ps("dangerHint"))+'</p>'+
+      '<button type="button" class="bigBtn light" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
+    if(!o) return reset+dev;
+    return '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+reset+dev;
   }
   function inviteRolesHtml(o){
     if(!o||!canManageAccess()) return "";

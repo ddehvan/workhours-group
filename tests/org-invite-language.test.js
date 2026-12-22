@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 2.95: invitation language/template separate per organization. */
+/* ورژن 2.96: invitation language/template separate per organization. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const root=path.join(__dirname,"..");
 const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
@@ -26,6 +26,6 @@ ok(auth.includes("settingsLang"),"settings language separate from send draft");
 ok(auth.includes("saveMySettings(o,{inviteTemplates:templates,inviteTemplateLang:d.settingsLang})"),"save keyed to selected org");
 ok(auth.includes("inviteSubject(orgById(inv.org_id)||o,inv.language)"),"resend subject uses invitation org/language");
 ok(auth.includes("language:d.lang"),"send stores chosen language");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.95"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v134"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 2.96"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v135"),"cache");
 console.log("org-invite-language tests passed:",n);
