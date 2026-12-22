@@ -1682,6 +1682,7 @@
 
   /* Minimal clock in/out only (rollback base + clock). */
   var clockRows=[], clockTableRows=[], payReportRows=[], clockBusy=false, clockPeriod="week", clockOffset=0;
+  var clockBranchId="", clockBranchManual=false, clockGps=null, clockGpsAt=0, clockGpsOrg="", clockGpsPromise=null;
   var editingSaleId="", saleBusy=false;
   var payItemRows=[], payItemTargets=[], editingPayItemId="", payItemBusy=false;
   var manualClockTargets=[], manualClockBusy=false;
@@ -1741,11 +1742,11 @@
     var o=activeOrg(); if(!o||!canClock()){clockRows=[];clockTableRows=[];payReportRows=[];return Promise.resolve();}
     var today=clockTodayKey(), range=clockRange(o), uid=(WGSupa.user()||{}).id;
     return Promise.all([
-      WGSupa.reportRecords(o.id,today,today,null,uid),
+      WGSupa.openClockRecord(o.id,uid),
       WGSupa.reportRecords(o.id,range.from,range.to,null,uid),
       WGSupa.reportRecords(o.id,"2000-01-01",range.to,null,uid)
     ]).then(function(all){
-      clockRows=(all[0]||[]).filter(function(x){return x.type==="shift";});
+      clockRows=all[0]?[all[0]]:[];
       payReportRows=(all[1]||[]).slice()
         .sort(function(a,b){return String(a.record_date||"").localeCompare(String(b.record_date||""));});
       (all[2]||[]).forEach(function(x){
@@ -2117,11 +2118,49 @@
       manualClockBusy=false;msgSeq++;msg=friendly(e);msgErr=true;
       lastActionSection="manualClockCard";render();});
   }
+  function allowedClockBranches(o){
+    var rows=(branchRows||[]).slice(), scope=myBranchScope();
+    if(scope) rows=rows.filter(function(b){return scope.indexOf(b.id)>=0;});
+    return rows;
+  }
+  function clockDistanceM(a,b){
+    if(!a||b.lat==null||b.lng==null)return Infinity;
+    var r=6371000,la1=a.lat*Math.PI/180,la2=Number(b.lat)*Math.PI/180;
+    var dla=la2-la1,dlo=(Number(b.lng)-a.lng)*Math.PI/180;
+    var h=Math.sin(dla/2)*Math.sin(dla/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dlo/2)*Math.sin(dlo/2);
+    return 2*r*Math.asin(Math.min(1,Math.sqrt(h)));
+  }
+  function nearestClockBranch(o,rows){
+    if(!clockGps)return null; var best=null,bd=Infinity;
+    (rows||allowedClockBranches(o)).forEach(function(b){var d=clockDistanceM(clockGps,b);if(d<bd){bd=d;best=b;}});
+    return isFinite(bd)?best:null;
+  }
+  function ensureClockGps(o){
+    if(!o||!canClock()||(o.membership&&o.membership.location_policy==="off"))return Promise.resolve(null);
+    if(clockGps&&clockGpsOrg===o.id&&Date.now()-clockGpsAt<120000)return Promise.resolve(clockGps);
+    if(clockGpsPromise&&clockGpsOrg===o.id)return clockGpsPromise;
+    if(!navigator.geolocation)return Promise.resolve(null);
+    clockGpsOrg=o.id;
+    clockGpsPromise=new Promise(function(resolve){
+      navigator.geolocation.getCurrentPosition(function(pos){
+        clockGps={lat:pos.coords.latitude,lng:pos.coords.longitude};clockGpsAt=Date.now();clockGpsPromise=null;
+        if(!clockBranchManual){var near=nearestClockBranch(o);if(near&&near.id!==clockBranchId){clockBranchId=near.id;render();}}
+        resolve(clockGps);
+      },function(){clockGpsAt=Date.now();clockGpsPromise=null;resolve(null);},
+      {enableHighAccuracy:false,timeout:2500,maximumAge:60000});
+    });
+    return clockGpsPromise;
+  }
   function clockOpen(){ var open=null; clockRows.forEach(function(r){ if(r.clock_in&&!r.clock_out&&(!open||r.clock_in>open.clock_in))open=r; }); return open; }
   function clockHtml(o){
     var open=clockOpen();
-    var rows=branchRows||[];
-    var branchHtml=rows.length>1?'<label class="f">'+esc(t("branches"))+'</label><select id="clockBranch">'+rows.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.name)+'</option>';}).join("")+'</select>':(rows.length?'<p class="small">'+esc(rows[0].name)+'</p>':"");
+    var rows=allowedClockBranches(o);
+    ensureClockGps(o);
+    var near=nearestClockBranch(o,rows);
+    if(!clockBranchManual&&near)clockBranchId=near.id;
+    if(!rows.some(function(b){return b.id===clockBranchId;}))
+      clockBranchId=(open&&rows.some(function(b){return b.id===open.branch_id;})?open.branch_id:(rows[0]&&rows[0].id)||"");
+    var branchHtml=rows.length?'<label class="f" for="clockBranch">'+esc(t("branches"))+'</label><select id="clockBranch">'+rows.map(function(b){return '<option value="'+esc(b.id)+'"'+(b.id===clockBranchId?" selected":"")+'>'+esc(b.name)+'</option>';}).join("")+'</select>':"";
     var status=open?t("clockWorking"):t("clockNotIn");
     return '<section class="card" id="clockCard"><h2>'+esc(t("clockTitle"))+' · '+esc(o.name)+'</h2>'+
       '<p class="small">'+esc(clockTodayKey())+'</p><div class="clockStatus">'+esc(status)+'</div>'+branchHtml+
@@ -2144,21 +2183,21 @@
       return Promise.reject(new Error("camera unavailable"));
     return clockPhotoTimeout(navigator.mediaDevices.getUserMedia({
       audio:false,video:{facingMode:{ideal:facing},
-        width:{ideal:1280},height:{ideal:960}}}),4500);
+        width:{ideal:960},height:{ideal:720}}}),3000);
   }
   function captureCameraCanvas(stream,mirror){
     return new Promise(function(resolve){
       var video=document.createElement("video"),done=false;
       function finish(canvas){if(done)return;done=true;stopCameraStream(stream);
         try{video.pause();video.srcObject=null;}catch(e){}resolve(canvas||null);}
-      var timer=setTimeout(function(){finish(null);},3500);
+      var timer=setTimeout(function(){finish(null);},1800);
       video.muted=true;video.playsInline=true;video.setAttribute("playsinline","");
       video.onloadedmetadata=function(){
         var play=video.play();if(play&&play.catch)play.catch(function(){});
         setTimeout(function(){
           try{
-            var vw=video.videoWidth||1280,vh=video.videoHeight||960;
-            var scale=Math.min(1,1280/Math.max(vw,vh));
+            var vw=video.videoWidth||960,vh=video.videoHeight||720;
+            var scale=Math.min(1,960/Math.max(vw,vh));
             var canvas=document.createElement("canvas");
             canvas.width=Math.max(1,Math.round(vw*scale));
             canvas.height=Math.max(1,Math.round(vh*scale));
@@ -2167,7 +2206,7 @@
             ctx.drawImage(video,0,0,canvas.width,canvas.height);
             clearTimeout(timer);finish(canvas);
           }catch(e){clearTimeout(timer);finish(null);}
-        },250);
+        },120);
       };
       video.onerror=function(){clearTimeout(timer);finish(null);};
       try{video.srcObject=stream;}catch(e){clearTimeout(timer);finish(null);}
@@ -2187,13 +2226,9 @@
         return Promise.all([captureCameraCanvas(rearStream,false),
           captureCameraCanvas(frontStream,true)]);
       }
-      var rearP=rearStream?captureCameraCanvas(rearStream,false):
-        captureOneCamera("environment",false);
-      return rearP.then(function(rear){
-        var frontP=frontStream?captureCameraCanvas(frontStream,true):
-          captureOneCamera("user",true);
-        return frontP.then(function(front){return [rear,front];});
-      });
+      if(rearStream)return captureCameraCanvas(rearStream,false).then(function(rear){return [rear,null];});
+      if(frontStream)return captureCameraCanvas(frontStream,true).then(function(front){return [null,front];});
+      return captureOneCamera("user",true).then(function(front){return [null,front];});
     }).catch(function(){return [null,null];});
   }
   function dualCameraBlob(o,branchId,isOut,when){
@@ -2233,35 +2268,54 @@
   }
   function doClockPunch(){
     var o=activeOrg(); if(!o||!canClock()||clockBusy)return;
-    var open=clockOpen(), when=new Date(), now=when.toISOString();
-    var branchId=(document.getElementById("clockBranch")||{}).value||(open&&open.branch_id)||(branchRows[0]&&branchRows[0].id)||null;
+    var open=clockOpen(), isOut=!!open, when=new Date(), now=when.toISOString();
+    var rows=allowedClockBranches(o);
+    var branchId=(document.getElementById("clockBranch")||{}).value||clockBranchId||(open&&open.branch_id)||(rows[0]&&rows[0].id)||null;
+    if(rows.length&&!rows.some(function(b){return b.id===branchId;}))branchId=rows[0].id;
+    clockBranchId=branchId||"";
     clockBusy=true; render();
-    dualCameraBlob(o,branchId,!!open,when).catch(function(){return null;})
-    .then(function(blob){return uploadDualCameraPhoto(o,blob,!!open);})
-    .catch(function(){return null;})
-    .then(function(photoPath){
-      function save(withSeparate){
-        if(open){
-          var row={clock_out:now};
-          if(photoPath){row.photo_path=photoPath;
-            if(withSeparate)row.clock_out_photo_path=photoPath;}
-          return WGSupa.request("PATCH","/rest/v1/records?id=eq."+open.id,row,
-            {"Prefer":"return=representation"});
+    /* Photo starts at the tap (permission request is visible) but the
+       punch itself is saved in parallel; upload/attach runs after. */
+    var photoPromise=dualCameraBlob(o,branchId,isOut,when).catch(function(){return null;})
+      .then(function(blob){return uploadDualCameraPhoto(o,blob,isOut);})
+      .catch(function(){return null;});
+    var gpsPromise=Promise.race([ensureClockGps(o),
+      new Promise(function(resolve){setTimeout(function(){resolve(clockGps);},1200);})]);
+    gpsPromise.then(function(gps){
+      var clientId="shift:"+(isOut?"out:":"in:")+Date.now()+":"+Math.random().toString(36).slice(2);
+      function fallback(){
+        if(isOut){
+          return WGSupa.request("PATCH","/rest/v1/records?id=eq."+open.id,
+            {clock_out:now,branch_id:branchId,lat:gps?gps.lat:open.lat,lng:gps?gps.lng:open.lng},
+            {"Prefer":"return=representation"}).then(function(r){
+              var row=Array.isArray(r)?r[0]:r;
+              if(!row||!row.clock_out)throw new Error("clock_out_not_saved");
+              return row;});
         }
-        var rec={client_id:"shift:"+Date.now()+":"+Math.random().toString(36).slice(2),
-          org_id:o.id,branch_id:branchId,type:"shift",
-          record_date:clockTodayKey(),clock_in:now};
-        if(photoPath){rec.photo_path=photoPath;
-          if(withSeparate)rec.clock_in_photo_path=photoPath;}
-        return WGSupa.insertRecord(rec);
+        return WGSupa.insertRecord({client_id:clientId,org_id:o.id,branch_id:branchId,
+          type:"shift",record_date:clockTodayKey(),clock_in:now,
+          lat:gps?gps.lat:null,lng:gps?gps.lng:null}).then(function(r){
+            var row=Array.isArray(r)?r[0]:r;
+            if(!row||!row.clock_in)throw new Error("clock_in_not_saved");
+            return row;});
       }
-      return save(!!photoPath).catch(function(e){
-        if(photoPath&&/clock_(in|out)_photo_path|column|schema cache/i.test(e.message||""))
-          return save(false);
-        throw e;
-      });
-    }).then(function(){clockBusy=false;msgSeq++;msg=t("clockSaved");msgErr=false;return loadClockRows();})
-      .then(render).catch(function(e){clockBusy=false;msgSeq++;msg=friendly(e);msgErr=true;lastActionSection="clockCard";render();});
+      return WGSupa.clockPunch(o.id,branchId,isOut?"out":"in",clientId,now,
+        gps?gps.lat:null,gps?gps.lng:null).catch(function(e){
+          if(/clock_punch|function|schema cache|404/i.test((e&&e.message)||""))return fallback();
+          throw e;});
+    }).then(function(row){
+      if(!row||(isOut?!row.clock_out:!!row.clock_out))
+        throw new Error(isOut?"clock_out_not_saved":"clock_in_not_saved");
+      clockBusy=false;msgSeq++;msg=t("clockSaved");msgErr=false;lastActionSection="clockCard";
+      clockRows=isOut?[]:[row];
+      render();
+      photoPromise.then(function(path){
+        if(path&&WGSupa.attachClockPhoto)
+          return WGSupa.attachClockPhoto(row.id,isOut?"out":"in",path);
+      }).catch(function(){});
+      return loadClockRows().then(render).catch(function(){});
+    }).catch(function(e){
+      clockBusy=false;msgSeq++;msg=friendly(e);msgErr=true;lastActionSection="clockCard";render();});
   }
   function bottomTabs(){
     /* ورژن 2.53 (Davoud Dec 20): «همه باید تنظیمات و پشتیبانگیری
@@ -3084,6 +3138,7 @@
   function bind() {
     var b;
     if ((b = document.getElementById("clockPunchBtn"))) b.onclick = doClockPunch;
+    if ((b = document.getElementById("clockBranch"))) b.onchange = function(){clockBranchId=b.value;clockBranchManual=true;};
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-period]"),function(btn){btn.onclick=function(){clockPeriod=btn.getAttribute("data-clock-period");clockOffset=0;loadClockRows().then(render);};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-nav]"),function(btn){btn.onclick=function(){clockOffset+=Number(btn.getAttribute("data-clock-nav"))||0;loadClockRows().then(render);};});
     if ((b = document.getElementById("saleSaveBtn"))) b.onclick = saveOwnSale;

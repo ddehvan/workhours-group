@@ -3,23 +3,21 @@ const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js"),client=read("supabase-client.js");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 3.32"),"version");
-ok(read("sw.js").includes("workhours-group-v171"),"cache");
+ok(read("index.html").includes("Version 3.33"),"version");
+ok(read("sw.js").includes("workhours-group-v172"),"cache");
 ok(auth.includes('Promise.allSettled([cameraStream("environment"),cameraStream("user")])'),
   "simultaneous rear and front attempt");
-ok(auth.includes('captureOneCamera("environment",false)')&&
-   auth.includes('captureOneCamera("user",true)'),
-  "sequential fallback");
+ok(auth.includes('captureOneCamera("user",true)'),
+  "front fallback only when both simultaneous streams fail");
 ok(auth.includes("var iw=Math.round(w*0.28)")&&
    auth.includes("var ix=w-iw-16,iy=h-ih-band-12"),
   "selfie small bottom-right above stamp");
 ok(auth.includes('policy==="off"'),"manager photo policy off respected");
-ok(auth.includes("dualCameraBlob(o,branchId,!!open,when).catch(function(){return null;})")&&
-   auth.includes(".catch(function(){return null;})"),
-  "camera/upload failure never blocks clock");
-ok(auth.includes("clock_in_photo_path")&&auth.includes("clock_out_photo_path")&&
-   auth.includes("return save(false)"),
-  "separate photo paths with old-schema fallback");
+ok(auth.includes("var photoPromise=dualCameraBlob(o,branchId,isOut,when)")&&
+   auth.includes("attachClockPhoto(row.id"),
+  "photo parallel to punch, attached after");
+ok(auth.includes("clock_out_not_saved"),
+  "empty clock-out update is an error, not success");
 ok(client.includes("uploadClockPhoto: function")&&
    client.includes("/storage/v1/object/clock-photos/"),
   "private clock photo upload");

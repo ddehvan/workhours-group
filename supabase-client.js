@@ -977,6 +977,27 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/records", rec, true,
         { "Prefer": "return=representation" });
     },
+    openClockRecord: function (orgId, userId) {
+      if (!isUuid(orgId) || !isUuid(userId)) return Promise.resolve(null);
+      return req("GET", "/rest/v1/records?select=*&org_id=eq." + orgId +
+        "&user_id=eq." + userId + "&type=eq.shift&clock_out=is.null" +
+        "&order=clock_in.desc&limit=1").then(function (rows) {
+          return rows && rows.length ? rows[0] : null;
+        });
+    },
+    clockPunch: function (orgId, branchId, action, clientId, punchedAt, lat, lng) {
+      return req("POST", "/rest/v1/rpc/clock_punch", {
+        p_org: orgId, p_branch: branchId || null, p_action: action,
+        p_client_id: clientId, p_punched_at: punchedAt,
+        p_lat: lat == null ? null : lat, p_lng: lng == null ? null : lng,
+        p_photo_path: null
+      });
+    },
+    attachClockPhoto: function (recordId, action, path) {
+      return req("POST", "/rest/v1/rpc/attach_clock_photo", {
+        p_record: recordId, p_action: action, p_photo_path: path
+      });
+    },
     updateOwnSale: function (id, row) {
       var u = api.user(); if (!u || !isUuid(id) || !isUuid(row.org_id))
         return Promise.reject(emptyUuidError());

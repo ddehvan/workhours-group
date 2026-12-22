@@ -1,0 +1,20 @@
+"use strict";
+const assert=require("assert"),fs=require("fs"),path=require("path");
+const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
+const auth=read("auth.js"),client=read("supabase-client.js"),sql=read("supabase/clock-punch.sql");
+let n=0;function ok(c,m){assert.ok(c,m);n++}
+ok(read("index.html").includes("Version 3.33"),"version");
+ok(read("sw.js").includes("workhours-group-v172"),"cache");
+ok(auth.includes("allowedClockBranches")&&auth.includes("myBranchScope()"),"only allowed branches");
+ok(auth.includes("nearestClockBranch")&&auth.includes("ensureClockGps")&&auth.includes("clockBranchManual"),"GPS nearest default, manual change kept");
+ok(auth.includes('id="clockBranch"')&&auth.includes("clockBranchManual=true"),"branch select changeable");
+ok(client.includes("openClockRecord: function")&&auth.includes("WGSupa.openClockRecord"),"open shift any date");
+ok(client.includes("clockPunch: function")&&auth.includes("WGSupa.clockPunch"),"security-definer punch RPC");
+ok(auth.includes("clockRows=isOut?[]:[row]"),"button state from returned row immediately");
+ok(auth.includes("clock_out_not_saved"),"zero-row clock out not reported saved");
+ok(auth.includes("var photoPromise=dualCameraBlob")&&auth.indexOf("var photoPromise")<auth.indexOf("WGSupa.clockPunch"),"photo starts at tap, punch not waiting upload");
+ok(!sql.includes("public.groups"),"no nonexistent groups table");
+ok(sql.includes("public.organizations")&&sql.includes("public.attach_clock_photo"),"audited tables + photo attach");
+ok(!sql.includes("location_required")&&!sql.includes("outside_branch_radius"),"GPS failure/radius never blocks punch");
+ok(sql.includes("branch_not_allowed"),"allowed branch enforced server-side");
+console.log("clock-fix: "+n+" ok");
