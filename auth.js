@@ -578,7 +578,6 @@
     orgListSearch=""; orgListShown=50; editingOrgId="";
     editingBranch=null; editingMemberId=null; editingCustomRoleId=null; accessTypeSel="invite"; accessRoleSel="employee"; inviteeOrgRows={};
     inviteEmailState={}; branchRows=[]; inviteRows=[]; orgMemberRows=[];
-    personalPhotoCount=null; personalPhotoKey="";
     if(uid){
       try { selectedOrgId=localStorage.getItem(prefKey("selected-org"))||"";
         selectedSpace=localStorage.getItem(prefKey("selected-space"))||"";
@@ -2101,7 +2100,6 @@
      personalized per user. In an organization values live in my
      own user_settings.personalSettings; in فضای شخصی they live in
      a per-user local copy. User 2 never changes user 1's. */
-  var personalPhotoCount=null, personalPhotoKey="";
   function ps(key){ return WGPersonalSettings.str(lang(),key); }
   function personalSettingsSaved(){
     var o=activeOrg();
@@ -2137,26 +2135,13 @@
     try{ localStorage.setItem(prefKey("personal-settings"),JSON.stringify(values)); }catch(e){}
     done(); return Promise.resolve(values);
   }
-  function loadPersonalPhotoCount(){
-    var o=activeOrg();
-    if(!o&&!PERSONAL_SPACE_ENABLED){ personalPhotoCount=0; return; }
-    var key=(o?o.id:"personal")+":"+(WGSupa.user()||{}).id;
-    if(personalPhotoKey===key) return;
-    personalPhotoKey=key; personalPhotoCount=null;
-    WGSupa.myPhotoRecords(o?o.id:null).then(function(rows){
-      if(personalPhotoKey!==key) return;
-      personalPhotoCount=(rows||[]).length; render();
-    }).catch(function(){ if(personalPhotoKey===key) personalPhotoCount=0; });
-  }
   function personalSettingsHtml(){
-    loadPersonalPhotoCount();
     var v=personalSettings();
     var langOpts=WGPersonalSettings.LANGS.map(function(code){
       var label=(typeof WGLangNames!=="undefined"&&WGLangNames[lang()]&&WGLangNames[lang()][code])||code.toUpperCase();
       return {value:code,label:label,primary:label.replace(/\s*\([A-Z]{2}\)\s*$/,""),meta:code.toUpperCase()};});
     var check=function(id,key,on){
       return '<label class="checkRow"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'><span>'+esc(ps(key))+'</span></label>';};
-    var photoLabel=ps("inAppPhotos").replace("{count}",personalPhotoCount==null?"…":personalPhotoCount).replace("{size}","0 KB");
     return '<section class="card" id="settingsCard"><h2 id="settingsTitle">'+esc(ps("settingsTitle"))+'</h2>'+
       '<label class="f">'+esc(ps("weekStart"))+'</label>'+
       choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart),null,ps("weekStart"))+
@@ -2167,8 +2152,7 @@
       '<div class="hint" id="punchCaptureHint">'+esc(ps("punchCaptureHint"))+'</div>'+
       '<div class="unsavedWarning" id="settingsUnsaved" role="status"></div>'+
       '<button type="button" class="btn" id="saveSettingsBtn">'+esc(ps("saveSettings"))+'</button>'+
-      '<div class="hint" id="photoStorageLabel" style="margin-top:14px">'+esc(photoLabel)+'</div>'+
-      '<button type="button" class="btn danger" id="deleteAllPhotosBtn">'+esc(ps("deleteAllPhotos"))+'</button></section>'+
+      '</section>'+
       '<section class="card" id="resetSettingsCard">'+
       '<p class="small">'+esc(ps("dangerHint"))+'</p>'+
       '<button type="button" class="bigBtn light" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
@@ -2834,14 +2818,6 @@
       savePersonalSettings(resetValues).then(function(){
         msgSeq++;msg=ps("resetSettingsDone"); msgErr=false; render();
       }).catch(function(e){ msgSeq++;msg=settingsSaveError(e); msgErr=true; render(); });
-    };
-    if((b=document.getElementById("deleteAllPhotosBtn")))b.onclick=function(){
-      var n=personalPhotoCount==null?0:personalPhotoCount;
-      if(!confirm(ps("confirmDeleteAllPhotos").replace("{count}",n).replace("{size}","0 KB"))) return;
-      var o=activeOrg();
-      WGSupa.clearMyPhotos(o?o.id:null).then(function(){
-        personalPhotoKey=""; personalPhotoCount=null; render();
-      }).catch(function(e){ msgSeq++;msg=friendly(e); msgErr=true; render(); });
     };
 
 
