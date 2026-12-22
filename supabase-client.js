@@ -962,6 +962,26 @@ var WGSupa = (function () {
     deletePayItem: function (id) {
       return req("POST", "/rest/v1/rpc/delete_pay_item", { p_id: id });
     },
+    manualClockEmployees: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/manual_clock_employees", { p_org: orgId });
+    },
+    saveManualClock: function (membershipId, branchId, date, timeIn, timeOut) {
+      return req("POST", "/rest/v1/rpc/save_manual_clock", {
+        p_membership: membershipId, p_branch: branchId || null,
+        p_date: date, p_in: timeIn, p_out: timeOut
+      });
+    },
+    saveOwnSale: function (id, orgId, branchId, date, invoice, amount, cash) {
+      return req("POST", "/rest/v1/rpc/save_own_sale", {
+        p_id: id || null, p_org: orgId,
+        p_branch: branchId || null, p_date: date,
+        p_invoice: invoice || "", p_amount: amount, p_cash: !!cash
+      });
+    },
+    deleteOwnSale: function (id) {
+      return req("POST", "/rest/v1/rpc/delete_own_sale", { p_id: id });
+    },
     clockPunch: function (orgId, branchId, action, clientId, punchedAt, lat, lng, photoPath) {
       return req("POST", "/rest/v1/rpc/clock_punch", {
         p_org: orgId, p_branch: branchId || null, p_action: action,

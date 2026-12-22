@@ -73,6 +73,7 @@ role in (
 'store_manager',
 'supervisor',
 'accountant',
+'hr',
 'salesperson',
 'warehouse_worker',
 'driver',
@@ -94,11 +95,12 @@ when 'sales_manager' then 2
 when 'store_manager' then 3
 when 'supervisor' then 4
 when 'accountant' then 5
-when 'salesperson' then 6
-when 'warehouse_worker' then 7
-when 'driver' then 8
-when 'installer' then 9
-when 'employee' then 10
+when 'hr' then 6
+when 'salesperson' then 7
+when 'warehouse_worker' then 8
+when 'driver' then 9
+when 'installer' then 10
+when 'employee' then 11
 else 99
 end;
 $$;
@@ -148,6 +150,7 @@ select p_role in (
 'store_manager',
 'supervisor',
 'accountant',
+'hr',
 'salesperson',
 'warehouse_worker',
 'driver',
@@ -1133,6 +1136,7 @@ select p_role in (
 'store_manager',
 'supervisor',
 'accountant',
+'hr',
 'salesperson',
 'warehouse_worker',
 'driver',
@@ -4170,6 +4174,7 @@ if p_role not in (
 'store_manager',
 'supervisor',
 'accountant',
+'hr',
 'salesperson',
 'warehouse_worker',
 'driver',

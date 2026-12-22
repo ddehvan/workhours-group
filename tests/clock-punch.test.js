@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 3.09: بخش‌ها و گزارش برای کاربر عادی پنهان، ساعت ورود/خروج
+/* ورژن 3.10: بخش‌ها و گزارش برای کاربر عادی پنهان، ساعت ورود/خروج
    اصلی، عکس دو دوربینه، عکس/موقعیت پیش‌فرض فعال و تحت کنترل
    مدیر یا شخص دارای دسترسی ویرایش کاربر. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
@@ -8,11 +8,11 @@ const auth=read("auth.js"),client=read("supabase-client.js"),
   settings=read("personal-settings.js"),sql=read("supabase/clock-punch.sql"),
   schema=read("supabase/schema.sql"),setup=read("supabase/setup.sql");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 3.09"),"version");
+ok(read("index.html").includes("Version 3.10"),"version");
 ok(auth.includes("clockTableHtml(o)")&&auth.includes("clockWeekly")&&auth.includes("clockBiweekly")&&auth.includes("clockMonthly"),"own clock table weekly biweekly monthly");
 ok(client.includes("myClockTable: function"),"own clock table client");
 ok(auth.includes("data-clock-view")&&auth.includes("data-clock-period"),"clock table view navigation");
-ok(read("sw.js").includes("workhours-group-v148"),"cache");
+ok(read("sw.js").includes("workhours-group-v149"),"cache");
 ok(auth.includes('myPermsOf(o).view_branches||myPermsOf(o).manage_branches'),
   "branches view/access permission");
 ok(auth.includes('if(canSeeBranches()) tabs.push(["branches",t("branches")])'),
@@ -108,3 +108,17 @@ ok(!auth.includes("payExcel")&&!auth.includes("exportPayReport"),"no Excel in ow
 ok(auth.includes("canManagePayItems()")&&auth.includes("payItemsManageHtml(o)"),"deductions additions manager accountant permitted UI");
 ok(sql.includes("public.can_manage_pay_items")&&sql.includes("caller.role='accountant'")&&sql.includes("records_guard_pay_items"),"deductions additions server guard");
 console.log("clock-punch: "+n+" ok");
+
+{
+ const sql=fs.readFileSync(__dirname+'/../supabase/clock-punch.sql','utf8');
+ assert(sql.includes('can_manual_clock'));
+ assert(sql.includes("'assistant_manager','accountant'"));
+ assert(sql.includes("'hr','store_manager'"));
+ assert(sql.includes('save_manual_clock'));
+ assert(sql.includes('save_own_sale'));
+ assert(sql.includes('records_guard_shift_sale'));
+ assert(auth.includes('canManualClock'));
+ assert(auth.includes('manualClockHtml'));
+ assert(auth.includes('addSaleHtml'));
+ assert(auth.includes('"hr"'));
+}

@@ -15,6 +15,6 @@ ok(client.includes("r.invitation_id = r._invitationId"),"fallback keeps invitati
 ok(sql.includes("public.ensure_my_invitee_link"),"ensure link SQL");
 ok(sql.includes("select lower(au.email)"),"qualified auth email no OUT ambiguity");
 ok(!sql.includes("select lower(email)\ninto v_email\nfrom auth.users\nwhere id = auth.uid();"),"ambiguous query removed");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.09"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v148"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.10"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v149"),"cache");
 console.log("waiting-actions tests passed:",n);

@@ -444,9 +444,9 @@
     uk:{searchChoice:"Пошук...",noChoiceMatch:"Збігів не знайдено."}
   };
   var CLOCK_STR={
-    en:{clockTab:"Main",clockTitle:"Clock in / out",clockIn:"Clock in",clockOut:"Clock out",todayStatus:"Today",notClockedIn:"Not clocked in",workingSince:"Working since {time}",clockedOutAt:"Clocked out at {time}",todayTotal:"Today total {time}",pendingSync:"Pending sync: {n}",clockBranch:"Department",clockSaved:"Clock time saved.",clockPending:"Saved on this phone; it will sync when online.",photoRequired:"Photo is required.",locationRequired:"Location is required.",outsideRadius:"You are outside the department radius.",noOpenShift:"No open shift to clock out.",clockSetup:"Clock needs the one-time database update. Please tell the manager.",clockBusy:"Please wait...",selectBranch:"Select department",employeePhoto:"Photo on clock in/out",employeeLocation:"Location on clock in/out",employeeClockPolicyNote:"Set by the organization manager or a person allowed to edit users. Photo is always saved inside the app; camera failure never blocks clocking.",clockTable:"My clock times",clockWeekly:"Weekly",clockBiweekly:"Biweekly",clockMonthly:"Monthly",clockDate:"Date",clockDuration:"Duration",clockTotal:"Total",clockPrevious:"Previous",clockNext:"Next",clockCurrentPeriod:"Current period",clockNoRows:"No clock times in this period.",myPayReport:"My pay & sales",payRange:"Date range",payFrom:"From date",payTo:"To date",payApply:"Show",payHours:"Hours",payBase:"Base pay",paySales:"Sales",payCommission:"Commission",payAdditions:"Additions",payDeductions:"Deductions",payNet:"Net pay",payCash:"Cash",payCard:"Card",payInvoice:"Invoice",payAmount:"Amount",payTitle:"Title",payRecurring:"Repeat monthly",payManageItems:"Manage deductions / additions",payEmployee:"Employee",paySaveItem:"Save item",payNoSales:"No sales in this period.",payNoItems:"No deductions or additions.",dualPhoto:"Rear photo with front selfie"},
-    fa:{clockTab:"اصلی",clockTitle:"ورود و خروج",clockIn:"ورود",clockOut:"خروج",todayStatus:"امروز",notClockedIn:"وارد نشده‌اید",workingSince:"از ساعت {time} در حال کار هستید",clockedOutAt:"خروج در ساعت {time}",todayTotal:"مجموع امروز {time}",pendingSync:"در انتظار ارسال: {n}",clockBranch:"بخش",clockSaved:"ساعت ثبت شد.",clockPending:"روی گوشی ذخیره شد؛ وقتی اینترنت وصل شود ارسال می‌شود.",photoRequired:"عکس لازم است.",locationRequired:"موقعیت لازم است.",outsideRadius:"خارج از شعاع مجاز بخش هستید.",noOpenShift:"ورود بازی برای خروج نیست.",clockSetup:"ثبت ساعت به به‌روزرسانی دیتابیس نیاز دارد. به مدیر بگویید.",clockBusy:"لطفا صبر کنید...",selectBranch:"بخش را انتخاب کنید",employeePhoto:"عکس هنگام ورود و خروج",employeeLocation:"موقعیت هنگام ورود و خروج",employeeClockPolicyNote:"مدیر مجموعه یا شخص دارای دسترسی ویرایش کاربر تعیین می‌کند. عکس همیشه داخل برنامه ذخیره می‌شود و خطای دوربین مانع ثبت ساعت نمی‌شود.",clockTable:"ساعت‌های ورود و خروج من",clockWeekly:"هفتگی",clockBiweekly:"دو هفته‌ای",clockMonthly:"ماهانه",clockDate:"تاریخ",clockDuration:"مدت",clockTotal:"مجموع",clockPrevious:"قبلی",clockNext:"بعدی",clockCurrentPeriod:"دوره فعلی",clockNoRows:"در این دوره ساعتی ثبت نشده است.",myPayReport:"حقوق و فروش من",payRange:"بازه تاریخ",payFrom:"از تاریخ",payTo:"تا تاریخ",payApply:"نمایش",payHours:"ساعت کار",payBase:"حقوق پایه",paySales:"فروش‌ها",payCommission:"پورسانت",payAdditions:"اضافات",payDeductions:"کسورات",payNet:"حقوق خالص",payCash:"نقدی",payCard:"کارتی",payInvoice:"شماره فاکتور",payAmount:"مبلغ",payTitle:"عنوان",payRecurring:"تکرار ماهانه",payManageItems:"مدیریت کسورات و اضافات",payEmployee:"کارمند",paySaveItem:"ذخیره مورد",payNoSales:"در این دوره فروشی ثبت نشده است.",payNoItems:"کسورات یا اضافاتی نیست.",dualPhoto:"عکس عقب با سلفی جلو"},
-    tr:{clockTab:"Ana",clockTitle:"Giriş / çıkış",clockIn:"Giriş",clockOut:"Çıkış",todayStatus:"Bugün",notClockedIn:"Giriş yapılmadı",workingSince:"{time} saatinden beri çalışıyorsunuz",clockedOutAt:"Çıkış saati {time}",todayTotal:"Bugünkü toplam {time}",pendingSync:"Gönderim bekliyor: {n}",clockBranch:"Bölüm",clockSaved:"Saat kaydedildi.",clockPending:"Telefona kaydedildi; çevrimiçi olunca gönderilecek.",photoRequired:"Fotoğraf gerekli.",locationRequired:"Konum gerekli.",outsideRadius:"Bölüm yarıçapı dışındasınız.",noOpenShift:"Çıkış için açık vardiya yok.",clockSetup:"Saat kaydı veritabanı güncellemesi gerektiriyor. Yöneticiye söyleyin.",clockBusy:"Lütfen bekleyin...",selectBranch:"Bölüm seçin",employeePhoto:"Giriş/çıkışta fotoğraf",employeeLocation:"Giriş/çıkışta konum",employeeClockPolicyNote:"Kuruluş yöneticisi veya kullanıcı düzenleme yetkisi olan kişi belirler. Fotoğraf her zaman uygulama içinde kaydedilir; kamera hatası saat kaydını engellemez.",clockTable:"Giriş/çıkış saatlerim",clockWeekly:"Haftalık",clockBiweekly:"İki haftalık",clockMonthly:"Aylık",clockDate:"Tarih",clockDuration:"Süre",clockTotal:"Toplam",clockPrevious:"Önceki",clockNext:"Sonraki",clockCurrentPeriod:"Geçerli dönem",clockNoRows:"Bu dönemde saat kaydı yok.",myPayReport:"Ücret ve satışlarım",payRange:"Tarih aralığı",payFrom:"Başlangıç",payTo:"Bitiş",payApply:"Göster",payHours:"Saat",payBase:"Temel ücret",paySales:"Satışlar",payCommission:"Komisyon",payAdditions:"Ekler",payDeductions:"Kesintiler",payNet:"Net ücret",payCash:"Nakit",payCard:"Kart",payInvoice:"Fatura",payAmount:"Tutar",payTitle:"Başlık",payRecurring:"Her ay tekrarla",payManageItems:"Kesinti / ek yönetimi",payEmployee:"Çalışan",paySaveItem:"Kaydet",payNoSales:"Bu dönemde satış yok.",payNoItems:"Kesinti veya ek yok.",dualPhoto:"Arka fotoğraf ve ön selfie"},
+    en:{clockTab:"Main",clockTitle:"Clock in / out",clockIn:"Clock in",clockOut:"Clock out",todayStatus:"Today",notClockedIn:"Not clocked in",workingSince:"Working since {time}",clockedOutAt:"Clocked out at {time}",todayTotal:"Today total {time}",pendingSync:"Pending sync: {n}",clockBranch:"Department",clockSaved:"Clock time saved.",clockPending:"Saved on this phone; it will sync when online.",photoRequired:"Photo is required.",locationRequired:"Location is required.",outsideRadius:"You are outside the department radius.",noOpenShift:"No open shift to clock out.",clockSetup:"Clock needs the one-time database update. Please tell the manager.",clockBusy:"Please wait...",selectBranch:"Select department",employeePhoto:"Photo on clock in/out",employeeLocation:"Location on clock in/out",employeeClockPolicyNote:"Set by the organization manager or a person allowed to edit users. Photo is always saved inside the app; camera failure never blocks clocking.",clockTable:"My clock times",clockWeekly:"Weekly",clockBiweekly:"Biweekly",clockMonthly:"Monthly",clockDate:"Date",clockDuration:"Duration",clockTotal:"Total",clockPrevious:"Previous",clockNext:"Next",clockCurrentPeriod:"Current period",clockNoRows:"No clock times in this period.",myPayReport:"My pay & sales",payRange:"Date range",payFrom:"From date",payTo:"To date",payApply:"Show",payHours:"Hours",payBase:"Base pay",paySales:"Sales",payCommission:"Commission",payAdditions:"Additions",payDeductions:"Deductions",payNet:"Net pay",payCash:"Cash",payCard:"Card",payInvoice:"Invoice",payAmount:"Amount",payTitle:"Title",payRecurring:"Repeat monthly",payManageItems:"Manage deductions / additions",payEmployee:"Employee",paySaveItem:"Save item",payNoSales:"No sales in this period.",payNoItems:"No deductions or additions.",hr:"HR",manualClock:"Manual clock entry",manualSave:"Save manual time",addSale:"Add sale",saleSave:"Save sale",saleCash:"Cash sale, no tax charged",dualPhoto:"Rear photo with front selfie"},
+    fa:{clockTab:"اصلی",clockTitle:"ورود و خروج",clockIn:"ورود",clockOut:"خروج",todayStatus:"امروز",notClockedIn:"وارد نشده‌اید",workingSince:"از ساعت {time} در حال کار هستید",clockedOutAt:"خروج در ساعت {time}",todayTotal:"مجموع امروز {time}",pendingSync:"در انتظار ارسال: {n}",clockBranch:"بخش",clockSaved:"ساعت ثبت شد.",clockPending:"روی گوشی ذخیره شد؛ وقتی اینترنت وصل شود ارسال می‌شود.",photoRequired:"عکس لازم است.",locationRequired:"موقعیت لازم است.",outsideRadius:"خارج از شعاع مجاز بخش هستید.",noOpenShift:"ورود بازی برای خروج نیست.",clockSetup:"ثبت ساعت به به‌روزرسانی دیتابیس نیاز دارد. به مدیر بگویید.",clockBusy:"لطفا صبر کنید...",selectBranch:"بخش را انتخاب کنید",employeePhoto:"عکس هنگام ورود و خروج",employeeLocation:"موقعیت هنگام ورود و خروج",employeeClockPolicyNote:"مدیر مجموعه یا شخص دارای دسترسی ویرایش کاربر تعیین می‌کند. عکس همیشه داخل برنامه ذخیره می‌شود و خطای دوربین مانع ثبت ساعت نمی‌شود.",clockTable:"ساعت‌های ورود و خروج من",clockWeekly:"هفتگی",clockBiweekly:"دو هفته‌ای",clockMonthly:"ماهانه",clockDate:"تاریخ",clockDuration:"مدت",clockTotal:"مجموع",clockPrevious:"قبلی",clockNext:"بعدی",clockCurrentPeriod:"دوره فعلی",clockNoRows:"در این دوره ساعتی ثبت نشده است.",myPayReport:"حقوق و فروش من",payRange:"بازه تاریخ",payFrom:"از تاریخ",payTo:"تا تاریخ",payApply:"نمایش",payHours:"ساعت کار",payBase:"حقوق پایه",paySales:"فروش‌ها",payCommission:"پورسانت",payAdditions:"اضافات",payDeductions:"کسورات",payNet:"حقوق خالص",payCash:"نقدی",payCard:"کارتی",payInvoice:"شماره فاکتور",payAmount:"مبلغ",payTitle:"عنوان",payRecurring:"تکرار ماهانه",payManageItems:"مدیریت کسورات و اضافات",payEmployee:"کارمند",paySaveItem:"ذخیره مورد",payNoSales:"در این دوره فروشی ثبت نشده است.",payNoItems:"کسورات یا اضافاتی نیست.",hr:"منابع انسانی (HR)",manualClock:"ثبت دستی ساعت",manualSave:"ذخیره ساعت دستی",addSale:"افزودن فروش",saleSave:"ذخیره فروش",saleCash:"فروش نقدی است، تکس گرفته نشده",dualPhoto:"عکس عقب با سلفی جلو"},
+    tr:{clockTab:"Ana",clockTitle:"Giriş / çıkış",clockIn:"Giriş",clockOut:"Çıkış",todayStatus:"Bugün",notClockedIn:"Giriş yapılmadı",workingSince:"{time} saatinden beri çalışıyorsunuz",clockedOutAt:"Çıkış saati {time}",todayTotal:"Bugünkü toplam {time}",pendingSync:"Gönderim bekliyor: {n}",clockBranch:"Bölüm",clockSaved:"Saat kaydedildi.",clockPending:"Telefona kaydedildi; çevrimiçi olunca gönderilecek.",photoRequired:"Fotoğraf gerekli.",locationRequired:"Konum gerekli.",outsideRadius:"Bölüm yarıçapı dışındasınız.",noOpenShift:"Çıkış için açık vardiya yok.",clockSetup:"Saat kaydı veritabanı güncellemesi gerektiriyor. Yöneticiye söyleyin.",clockBusy:"Lütfen bekleyin...",selectBranch:"Bölüm seçin",employeePhoto:"Giriş/çıkışta fotoğraf",employeeLocation:"Giriş/çıkışta konum",employeeClockPolicyNote:"Kuruluş yöneticisi veya kullanıcı düzenleme yetkisi olan kişi belirler. Fotoğraf her zaman uygulama içinde kaydedilir; kamera hatası saat kaydını engellemez.",clockTable:"Giriş/çıkış saatlerim",clockWeekly:"Haftalık",clockBiweekly:"İki haftalık",clockMonthly:"Aylık",clockDate:"Tarih",clockDuration:"Süre",clockTotal:"Toplam",clockPrevious:"Önceki",clockNext:"Sonraki",clockCurrentPeriod:"Geçerli dönem",clockNoRows:"Bu dönemde saat kaydı yok.",myPayReport:"Ücret ve satışlarım",payRange:"Tarih aralığı",payFrom:"Başlangıç",payTo:"Bitiş",payApply:"Göster",payHours:"Saat",payBase:"Temel ücret",paySales:"Satışlar",payCommission:"Komisyon",payAdditions:"Ekler",payDeductions:"Kesintiler",payNet:"Net ücret",payCash:"Nakit",payCard:"Kart",payInvoice:"Fatura",payAmount:"Tutar",payTitle:"Başlık",payRecurring:"Her ay tekrarla",payManageItems:"Kesinti / ek yönetimi",payEmployee:"Çalışan",paySaveItem:"Kaydet",payNoSales:"Bu dönemde satış yok.",payNoItems:"Kesinti veya ek yok.",hr:"İnsan kaynakları (HR)",manualClock:"Manuel saat girişi",manualSave:"Manuel saati kaydet",addSale:"Satış ekle",saleSave:"Satışı kaydet",saleCash:"Nakit satış, vergi alınmadı",dualPhoto:"Arka fotoğraf ve ön selfie"},
     fr:{clockTab:"Accueil",clockTitle:"Entrée / sortie",clockIn:"Entrée",clockOut:"Sortie",todayStatus:"Aujourd'hui",notClockedIn:"Pas encore entré",workingSince:"Au travail depuis {time}",clockedOutAt:"Sorti à {time}",todayTotal:"Total du jour {time}",pendingSync:"En attente d'envoi : {n}",clockBranch:"Département",clockSaved:"Heure enregistrée.",clockPending:"Enregistré sur le téléphone; envoi dès la connexion.",photoRequired:"Photo requise.",locationRequired:"Position requise.",outsideRadius:"Hors du rayon du département.",noOpenShift:"Aucun quart ouvert.",clockSetup:"Mise à jour de la base requise. Prévenez le gestionnaire.",clockBusy:"Veuillez patienter...",selectBranch:"Choisir le département",employeePhoto:"Photo à l'entrée/sortie",employeeLocation:"Position à l'entrée/sortie",employeeClockPolicyNote:"Défini par le gestionnaire ou une personne autorisée à modifier les utilisateurs. La photo est toujours enregistrée dans l’application; un échec de caméra ne bloque jamais le pointage.",clockTable:"Mes heures d’entrée/sortie",clockWeekly:"Hebdomadaire",clockBiweekly:"Aux deux semaines",clockMonthly:"Mensuel",clockDate:"Date",clockDuration:"Durée",clockTotal:"Total",clockPrevious:"Précédent",clockNext:"Suivant",clockCurrentPeriod:"Période actuelle",clockNoRows:"Aucune heure dans cette période.",dualPhoto:"Photo arrière et selfie"},
     az:{clockTab:"Əsas",clockTitle:"Giriş / çıxış",clockIn:"Giriş",clockOut:"Çıxış",todayStatus:"Bu gün",notClockedIn:"Giriş edilməyib",workingSince:"{time} vaxtından işləyirsiniz",clockedOutAt:"Çıxış vaxtı {time}",todayTotal:"Bu gün cəmi {time}",pendingSync:"Göndərilmə gözləyir: {n}",clockBranch:"Bölmə",clockSaved:"Vaxt qeyd olundu.",clockPending:"Telefonda saxlandı; internet olanda göndəriləcək.",photoRequired:"Foto lazımdır.",locationRequired:"Məkan lazımdır.",outsideRadius:"Bölmə radiusundan kənardasınız.",noOpenShift:"Açıq növbə yoxdur.",clockSetup:"Verilənlər bazası yenilənməlidir. Menecerə deyin.",clockBusy:"Gözləyin...",selectBranch:"Bölmə seçin",employeePhoto:"Giriş/çıxışda foto",employeeLocation:"Giriş/çıxışda məkan",employeeClockPolicyNote:"Təşkilat meneceri və ya istifadəçi redaktəsinə icazəsi olan şəxs müəyyən edir. Foto həmişə proqram daxilində saxlanır; kamera xətası vaxt qeydini dayandırmır.",clockTable:"Giriş/çıxış vaxtlarım",clockWeekly:"Həftəlik",clockBiweekly:"İki həftəlik",clockMonthly:"Aylıq",clockDate:"Tarix",clockDuration:"Müddət",clockTotal:"Cəmi",clockPrevious:"Əvvəlki",clockNext:"Növbəti",clockCurrentPeriod:"Cari dövr",clockNoRows:"Bu dövrdə vaxt qeydi yoxdur.",dualPhoto:"Arxa foto və ön selfi"},
     es:{clockTab:"Inicio",clockTitle:"Entrada / salida",clockIn:"Entrada",clockOut:"Salida",todayStatus:"Hoy",notClockedIn:"Sin entrada",workingSince:"Trabajando desde {time}",clockedOutAt:"Salida a las {time}",todayTotal:"Total de hoy {time}",pendingSync:"Pendiente de envío: {n}",clockBranch:"Departamento",clockSaved:"Hora guardada.",clockPending:"Guardado en el teléfono; se enviará al conectarse.",photoRequired:"Foto requerida.",locationRequired:"Ubicación requerida.",outsideRadius:"Fuera del radio del departamento.",noOpenShift:"No hay turno abierto.",clockSetup:"Se requiere actualizar la base de datos. Avise al gerente.",clockBusy:"Espere...",selectBranch:"Seleccione departamento",employeePhoto:"Foto al marcar entrada/salida",employeeLocation:"Ubicación al marcar entrada/salida",employeeClockPolicyNote:"Lo define el gerente o una persona autorizada a editar usuarios. La foto siempre se guarda dentro de la aplicación; un fallo de cámara nunca bloquea el registro.",clockTable:"Mis horas de entrada/salida",clockWeekly:"Semanal",clockBiweekly:"Quincenal",clockMonthly:"Mensual",clockDate:"Fecha",clockDuration:"Duración",clockTotal:"Total",clockPrevious:"Anterior",clockNext:"Siguiente",clockCurrentPeriod:"Período actual",clockNoRows:"No hay horas en este período.",dualPhoto:"Foto trasera y selfie"},
@@ -760,10 +760,10 @@
      its manager (Settings checkboxes, stored in
      organizations.payroll_rules.inviteRoles). Default: مدیر فروش on,
      others off. مدیر مجموعه and مدیر برنامه always can invite. */
-  var INVITE_ROLE_KEYS=["assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"];
+  var INVITE_ROLE_KEYS=["assistant_manager","sales_manager","store_manager","supervisor","accountant","hr","salesperson","warehouse_worker","driver","installer","employee"];
   /* ورژن 2.69: نقش‌های عمومی همه‌ی مجموعه‌ها. مدیر برنامه جدا و
      ثابت است؛ مدیر مجموعه بالاترین نقش داخل مجموعه است. */
-  var ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,salesperson:6,warehouse_worker:7,driver:8,installer:9,employee:10};
+  var ROLE_RANK={manager:0,assistant_manager:1,sales_manager:2,store_manager:3,supervisor:4,accountant:5,hr:6,salesperson:7,warehouse_worker:8,driver:9,installer:10,employee:11};
   var ROLE_PERM_KEYS=["can_invite","manage_access","edit_financial_settings","view_members","view_reports","edit_records","delete_records","manage_branches","export_payroll","view_invitees","manage_members","view_records","view_branches","view_financial_settings","view_access"];
   var ACCESS_TYPES=[
     {id:"invite",label:"accessInvite",view:"view_invitees",access:"can_invite"},
@@ -782,6 +782,7 @@
     store_manager:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
     supervisor:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
     accountant:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:true},
+    hr:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
     salesperson:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
     warehouse_worker:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
     driver:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
@@ -932,6 +933,12 @@
       (o.myRole==="manager"||o.myRole==="accountant"||
        p.edit_financial_settings||p.edit_records||p.manage_members));
   }
+  function canManualClock(){
+    var o=activeOrg(), p=o?myPermsOf(o):{};
+    return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&
+      (["manager","assistant_manager","accountant","hr","store_manager"]
+        .indexOf(o.myRole)>=0||p.edit_records||p.manage_members));
+  }
   function clockPolicyOf(m){
     var id=m&&(m.membership_id||m.id);
     var row=(memberClockPolicyRows||[]).find(function(x){return x.membership_id===id;});
@@ -1068,7 +1075,7 @@
   function canCreateStorage(){ return canManageBranches(); }
   function canWriteBranchRow(b){ return canManageBranches(); }
 
-  var clockRows=[], clockTableRows=[], payReportRows=[], payItemRows=[], reportView="range", reportOffset=0, reportFrom="", reportTo="", payItemEmployeeSel="", editingPayItemId=null, clockView="weekly", clockPeriodOffset=0, clockBusy=false, clockBranchSel="", clockSyncBusy=false;
+  var clockRows=[], clockTableRows=[], payReportRows=[], payItemRows=[], reportView="range", reportOffset=0, reportFrom="", reportTo="", payItemEmployeeSel="", editingPayItemId=null, manualEmployeeSel="", manualClockRows=[], editingSaleId=null, clockView="weekly", clockPeriodOffset=0, clockBusy=false, clockBranchSel="", clockSyncBusy=false;
   function canClock(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole); }
   function clockAllowedBranches(o){
     o=o||activeOrg(); if(!o) return [];
@@ -1325,9 +1332,10 @@
         '</th></tr></thead><tbody>'+sales.map(function(r){
           return '<tr><td dir="ltr">'+esc(r.record_date)+'</td><td dir="ltr">'+
             esc(r.invoice||"")+'</td><td>'+esc(t(r.cash?"payCash":"payCard"))+
-            '</td><td dir="ltr">'+esc(moneyText(r.amount))+'</td></tr>';
+            '</td><td dir="ltr">'+esc(moneyText(r.amount))+' <button type="button" class="smallBtn" data-edit-sale="'+esc(r.id)+'">'+esc(t("editMember"))+'</button> <button type="button" class="smallBtn danger" data-delete-sale="'+esc(r.id)+'">'+esc(t("deleteBranch"))+'</button></td></tr>';
         }).join("")+'</tbody></table></div>':
         '<p class="small">'+esc(t("payNoSales"))+'</p>')+
+      addSaleHtml(o)+
       '<h3>'+esc(t("payDeductions"))+' / '+esc(t("payAdditions"))+'</h3>'+
       (itemRows.length?itemRows.map(function(x){
         return '<div class="branchRow"><span>'+esc(x.r.title||"")+' · '+
@@ -1340,6 +1348,7 @@
   }
   function payItemsManageHtml(o){
     var people=accessPeople(o);
+    if((manualClockRows||[]).length)people=manualClockRows;
     if(!people.length)people=(orgMemberRows||[]).map(function(m){
       return {membership_id:m.membership_id,name:m.name,email:m.email,role:m.role};
     });
@@ -1387,6 +1396,63 @@
           esc(t("deleteBranch"))+'</button></span></div>';
       }).join(""):'<p class="small">'+esc(t("payNoItems"))+'</p>');
   }
+
+  function manualClockHtml(o){
+    if(!canManualClock())return "";
+    var people=(manualClockRows||[]).slice();
+    if(!people.length&&o.membership)people=[{membership_id:o.membership.id,
+      user_id:(WGSupa.user()||{}).id,name:inviterName(),
+      email:(WGSupa.user()||{}).email||"",role:o.myRole}];
+    var ids=people.map(function(m){return m.membership_id;});
+    if(ids.indexOf(manualEmployeeSel)<0)manualEmployeeSel=ids[0]||"";
+    var opts=people.map(function(m){
+      var name=m.name||m.email||"";
+      return {value:m.membership_id,label:name,primary:name,
+        meta:(m.email||"")+" · "+roleLabelFor(o,m.role)};
+    });
+    var branchOpts=[{value:"",label:t("allBranches"),primary:t("allBranches")}]
+      .concat(branchRows.map(function(b){
+        return {value:b.id,label:branchLabel(b),primary:b.name,meta:branchKindLabel(b)};
+      }));
+    return '<h3>'+esc(t("manualClock"))+'</h3>'+
+      '<label class="f">'+esc(t("payEmployee"))+'</label>'+
+      hybridChoiceHtml("manualEmployee",opts,manualEmployeeSel,t("payEmployee"),null,true)+
+      '<label class="f" for="manualDate">'+esc(t("clockDate"))+'</label>'+
+      '<input id="manualDate" type="text" inputmode="numeric" dir="ltr" value="'+
+      esc(orgDateKey(new Date(),o))+'">'+
+      '<label class="f" for="manualIn">'+esc(t("clockIn"))+'</label>'+
+      '<input id="manualIn" type="text" inputmode="numeric" dir="ltr" placeholder="09:00">'+
+      '<label class="f" for="manualOut">'+esc(t("clockOut"))+'</label>'+
+      '<input id="manualOut" type="text" inputmode="numeric" dir="ltr" placeholder="17:00">'+
+      (branchRows.length?'<label class="f">'+esc(t("clockBranch"))+'</label>'+
+        hybridChoiceHtml("manualBranch",branchOpts,"",t("clockBranch")):"")+
+      '<button type="button" class="bigBtn teal" id="manualClockSave">'+
+      esc(t("manualSave"))+'</button>';
+  }
+  function addSaleHtml(o){
+    var editing=(payReportRows||[]).find(function(r){return r.id===editingSaleId;});
+    var branchOpts=[{value:"",label:t("allBranches"),primary:t("allBranches")}]
+      .concat(clockAllowedBranches(o).map(function(b){
+        return {value:b.id,label:branchLabel(b),primary:b.name,meta:branchKindLabel(b)};
+      }));
+    return '<h3>'+esc(t("addSale"))+'</h3>'+
+      '<label class="f" for="saleDate">'+esc(t("clockDate"))+'</label>'+
+      '<input id="saleDate" type="text" inputmode="numeric" dir="ltr" value="'+
+      esc(editing?editing.record_date:orgDateKey(new Date(),o))+'">'+
+      '<label class="f" for="saleInvoice">'+esc(t("payInvoice"))+'</label>'+
+      '<input id="saleInvoice" autocomplete="off" dir="ltr" value="'+
+      esc(editing?editing.invoice||"":"")+'">'+
+      '<label class="f" for="saleAmount">'+esc(t("payAmount"))+'</label>'+
+      '<input id="saleAmount" type="number" min="0" step="0.01" inputmode="decimal" dir="ltr" value="'+
+      esc(editing?editing.amount:"")+'">'+
+      '<label class="checkRow"><input type="checkbox" id="saleCash"'+
+      (editing&&editing.cash?" checked":"")+'><span>'+esc(t("saleCash"))+'</span></label>'+
+      (clockAllowedBranches(o).length?'<label class="f">'+esc(t("clockBranch"))+'</label>'+
+        hybridChoiceHtml("saleBranch",branchOpts,editing?editing.branch_id||"":"",t("clockBranch")):"")+
+      '<button type="button" class="bigBtn teal" id="saleSave">'+esc(t("saleSave"))+'</button>'+
+      (editing?'<button type="button" class="bigBtn light" id="saleCancel">'+
+        esc(t("cancelEdit"))+'</button>':"");
+  }
   function clockHtml(o){
     if(!o||!canClock()) return "";
     var rows=clockAllowedBranches(o), open=clockOpenShift(o);
@@ -1418,7 +1484,7 @@
       esc(clockBusy?t("clockBusy"):t(open?"clockOut":"clockIn"))+'</button>'+
       '<input type="file" id="clockPhotoInput" accept="image/*" capture="environment" hidden>'+
       (pending?'<p class="small">'+esc(t("pendingSync").replace("{n}",pending))+'</p>':"")+
-      clockTableHtml(o)+
+      clockTableHtml(o)+manualClockHtml(o)+
       '</section>';
   }
   function captureClockLocation(required){
@@ -1651,7 +1717,7 @@
     if(selected&&zones.indexOf(selected)<0)zones.unshift(selected);
     return zones.map(function(z){var parts=z.split("/");return {value:z,label:z.replace(/_/g," "),primary:(parts[parts.length-1]||z).replace(/_/g," "),meta:z.replace(/_/g," ")};});
   }
-  var ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"];
+  var ROLES=["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","hr","salesperson","warehouse_worker","driver","installer","employee"];
   function choiceHtml(id, options, selected, fieldAttrs, title){
     return hybridChoiceHtml(id, options, selected, title || id, fieldAttrs);
   }
@@ -3255,6 +3321,9 @@
       var list=document.querySelector('[data-choice-list="'+id+'"]');
       if(list){Array.prototype.forEach.call(list.querySelectorAll(".choiceItem"),function(x){var on=x===item;x.classList.toggle("sel",on);x.classList.toggle("isSelected",on);x.setAttribute("aria-selected",on?"true":"false");var check=x.querySelector("[data-choice-check]")||x.lastElementChild;if(check)check.textContent=on?"✓":"";});}
       closeChoiceSheet(id);
+      if(id==="manualEmployee"){
+        manualEmployeeSel=item.getAttribute("data-choice-value");render();return;
+      }
       if(id==="payItemEmployee"){
         payItemEmployeeSel=item.getAttribute("data-choice-value");
         editingPayItemId=null;render();return;
@@ -3360,6 +3429,11 @@
     };
     if((b=document.getElementById("orgListMore")))b.onclick=function(){orgListShown+=WGMemberSearch.PAGE;render();};
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-user-perms]"),function(btn){btn.onclick=function(){var o=selectedOrg();if(!o||!canManageAccess())return;var id=btn.getAttribute("data-save-user-perms");var m=(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var type=accessTypeOf(accessPersonTypeSel);var viewEl=document.getElementById("accessPersonViewTick");var accessEl=document.getElementById("accessPersonAccessTick");var accessOn=!!(accessEl&&accessEl.checked);var viewOn=accessOn||!!(viewEl&&viewEl.checked);btn.disabled=true;WGSupa.setMemberAccessType(id,type.id,viewOn,accessOn).then(function(){var defaults=rolePermsOf(o,m.role);var over=Object.assign({},m.perms||{});[[type.view,viewOn],[type.access,accessOn]].forEach(function(pair){if(pair[1]===!!defaults[pair[0]])delete over[pair[0]];else over[pair[0]]=pair[1];});m.perms=over;var row=(memberAccessPermRows||[]).find(function(x){return x.membership_id===id;});if(row)row.perms=over;else memberAccessPermRows.push({membership_id:id,perms:over});msgSeq++;msg=t("userPermsSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    if((b=document.getElementById("manualClockSave")))b.onclick=function(){if(!canManualClock())return;var date=(document.getElementById("manualDate")||{}).value||"";var tin=((document.getElementById("manualIn")||{}).value||"").trim();var tout=((document.getElementById("manualOut")||{}).value||"").trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){fieldError("manualDate",t("clockDate"));return;}if(!/^\d{1,2}:\d{2}$/.test(tin)){fieldError("manualIn",t("clockIn"));return;}if(!/^\d{1,2}:\d{2}$/.test(tout)){fieldError("manualOut",t("clockOut"));return;}b.disabled=true;WGSupa.saveManualClock(manualEmployeeSel,(document.getElementById("manualBranch")||{}).value||null,date,tin,tout).then(function(){msgSeq++;msg=t("manualSave");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};
+    if((b=document.getElementById("saleSave")))b.onclick=function(){var date=(document.getElementById("saleDate")||{}).value||"";var amount=Number((document.getElementById("saleAmount")||{}).value);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){fieldError("saleDate",t("clockDate"));return;}if(!(amount>=0)){fieldError("saleAmount",t("payAmount"));return;}b.disabled=true;WGSupa.saveOwnSale(editingSaleId,activeOrg().id,(document.getElementById("saleBranch")||{}).value||null,date,((document.getElementById("saleInvoice")||{}).value||"").trim(),amount,!!(document.getElementById("saleCash")||{}).checked).then(function(){editingSaleId=null;msgSeq++;msg=t("saleSave");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};
+    if((b=document.getElementById("saleCancel")))b.onclick=function(){editingSaleId=null;render();};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-sale]"),function(btn){btn.onclick=function(){editingSaleId=btn.getAttribute("data-edit-sale");render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-sale]"),function(btn){btn.onclick=function(){if(!confirm(t("confirmDeleteBranch")))return;WGSupa.deleteOwnSale(btn.getAttribute("data-delete-sale")).then(function(){editingSaleId=null;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-report-view]"),function(btn){btn.onclick=function(){reportView=btn.getAttribute("data-report-view");reportOffset=0;loadPayReport().then(render);};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-report-period]"),function(btn){btn.onclick=function(){var v=Number(btn.getAttribute("data-report-period"));reportOffset=v===0?0:reportOffset+v;loadPayReport().then(render);};});
     if((b=document.getElementById("reportApply")))b.onclick=function(){reportFrom=(document.getElementById("reportFrom")||{}).value||"";reportTo=(document.getElementById("reportTo")||{}).value||"";loadPayReport().then(render);};
@@ -3603,6 +3677,7 @@
         if(!isProgramManager()) jobs.push(WGSupa.financialMembers(o.id).then(function(r){financialRows=r||[];financialLoadFailed=false;var self=financialRows.find(function(m){return m.is_self;});if(self&&o.membership)o.membership.pay_settings=self.pay_settings;}).catch(function(){financialRows=[];financialLoadFailed=!(o.membership&&o.membership.pay_settings);}));
         if(canClock()) jobs.push(loadClockRows());
         if(canClock()) jobs.push(loadPayReport());
+        if(canManualClock()||canManagePayItems()) jobs.push(WGSupa.manualClockEmployees(o.id).then(function(r){manualClockRows=r||[];}).catch(function(){manualClockRows=[];}));
         if(canInvite()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
       }
       jobs.push(WGSupa.myAllInvitees().catch(function(){return WGSupa.myAllInvitees();}).then(function(r){memberRows=r||[];inviteeLoadFailed=false;}).catch(function(){return WGSupa.myInviteesFallback().then(function(r){memberRows=r||[];inviteeLoadFailed=true;}).catch(function(){memberRows=[];inviteeLoadFailed=true;});}));

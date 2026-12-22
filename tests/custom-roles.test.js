@@ -1,4 +1,4 @@
-/* ورژن 3.09: نقش‌های عمومی + نقش اختصاصی هر مجموعه */
+/* ورژن 3.10: نقش‌های عمومی + نقش اختصاصی هر مجموعه */
 const fs=require("fs");let n=0;
 function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8");
@@ -6,7 +6,7 @@ const client=fs.readFileSync("supabase-client.js","utf8");
 const tpl=fs.readFileSync("invite-template.js","utf8");
 const sql=fs.readFileSync("supabase/custom-roles.sql","utf8");
 const setup=fs.readFileSync("supabase/setup.sql","utf8");
-for(const role of ["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","salesperson","warehouse_worker","driver","installer","employee"]){
+for(const role of ["manager","assistant_manager","sales_manager","store_manager","supervisor","accountant","hr","salesperson","warehouse_worker","driver","installer","employee"]){
   ok(auth.includes(role+":"),"common rank "+role);
   ok(sql.includes("'"+role+"'"),"sql common role "+role);
 }
@@ -32,6 +32,6 @@ ok(sql.includes("custom_role_in_use"),"delete in-use guard");
 ok(sql.includes("guard_membership_role"),"membership role guard");
 ok(sql.includes("guard_invitation_role"),"invitation role guard");
 ok(setup.includes("public.organization_roles"),"fresh setup includes custom roles");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.09"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v148"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.10"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v149"),"cache");
 console.log("custom-roles",n,"ok");
