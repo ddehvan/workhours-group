@@ -2149,7 +2149,6 @@
       check("locationOnPunchInput","locationOnPunch",v.locationOnPunch)+
       check("savePhotoInAppInput","savePhotoInApp",v.savePhotoInApp)+
       '<label class="f">'+esc(ps("photoLang"))+'</label>'+hybridChoiceHtml("photoLangSelect",langOpts,v.photoLang,ps("photoLang"))+
-      '<div class="hint" id="punchCaptureHint">'+esc(ps("punchCaptureHint"))+'</div>'+
       '<div class="unsavedWarning" id="settingsUnsaved" role="status"></div>'+
       '<button type="button" class="btn" id="saveSettingsBtn">'+esc(ps("saveSettings"))+'</button>'+
       '</section>'+
