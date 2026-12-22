@@ -148,7 +148,6 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 /* ورژن 2.52: previous-app settings menu عینا */
 .btn.danger{background:#c62828;color:#fff}
 .unsavedWarning{margin-top:12px}.unsavedWarning:not(:empty){background:#ffe3e3;border:2px solid #d93636;border-radius:12px;padding:10px 12px;font-weight:700}
-.dangerZone{border:2px solid #ef9a9a}
 
 .choiceSearch{position:sticky;top:0;z-index:2;width:100%;box-sizing:border-box;font-size:18px;padding:14px;border:2px solid #0b5560;border-radius:12px;background:#fff;color:#12312b;margin-bottom:6px}
 .choiceNoMatch{padding:10px}

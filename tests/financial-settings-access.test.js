@@ -9,7 +9,8 @@ ok(auth.includes('data-user-perm-financial'),"grant checkbox");
 ok(auth.includes('accessPersonHtml'),"financial section");
 ok(auth.includes('canSeeAccessTab'),"financial-only access tab");
 ok(auth.includes('canEditOwnFinancial'),"own settings editable");
-ok(auth.includes('canEditFinancialMember(m)&&!m._payUnknown'),"member pay gated");
+ok(!auth.includes("memberPayHtml(m)"),"no financial fields in member edit");
+ok(auth.includes('memberPayHtml(m,"financialEdit")'),"financial only access selected person");
 ok(client.includes('/rpc/financial_members'),"financial RPC client");
 ok(client.includes('/rpc/set_member_financial_permission'),"grant RPC client");
 ok(sql.includes('can_edit_financial_member'),"server rule");
@@ -21,6 +22,6 @@ ok(!sql.includes("--"),"comment-free SQL");
 for(const f of ["access-tab-permission.sql","member-pay-settings.sql","schema.sql","setup.sql"]){
   ok(read("supabase/"+f).includes("public.\nfinancial_members")||read("supabase/"+f).includes("public.financial_members"),f+" canonical");
 }
-ok(read("index.html").includes("Version 3.01"),"version");
-ok(read("sw.js").includes("workhours-group-v140"),"cache");
+ok(read("index.html").includes("Version 3.02"),"version");
+ok(read("sw.js").includes("workhours-group-v141"),"cache");
 console.log("financial-settings-access:",n,"passed");

@@ -1,4 +1,4 @@
-/* ورژن 3.01: مدیر فروش امکان دعوت دارد + کمبوی مجموعه کامل دیده شود */
+/* ورژن 3.02: مدیر فروش امکان دعوت دارد + کمبوی مجموعه کامل دیده شود */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),css=fs.readFileSync("styles.css","utf8"),
  sql=fs.readFileSync("supabase/sales-manager-invite.sql","utf8"),
@@ -17,6 +17,6 @@ ok(edge.includes('m.role === "sales_manager"'),"edge email sales");
 ok(css.includes("max-height:84dvh"),"sheet fits height");
 ok(css.includes("overflow-y:auto"),"picker internal scroll");
 ok(auth.includes("orgSheetBackdrop"),"sheet replaces dropdown");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.01"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v140"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.02"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v141"),"cache");
 console.log("sales-manager-invite",n,"ok");

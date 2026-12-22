@@ -596,7 +596,7 @@ var WGSupa = (function () {
     /* ورژن 2.50: محدوده بخش چندانتخابی است؛ branchIds آرایه است
        (null یعنی همه بخش‌ها) و set_member_branches آن را ذخیره
        می‌کند. RPC قدیمی فقط برای نام/ایمیل/نقش صدا زده می‌شود. */
-    updateDescendantMember: function (membershipId, profile, role, branchIds, branchSet, permInvite, pay) {
+    updateDescendantMember: function (membershipId, profile, role, branchIds, branchSet, permInvite) {
       var f = profile || {};
       return req("POST", "/rest/v1/rpc/update_descendant_member", {
         p_membership: membershipId,
@@ -618,12 +618,6 @@ var WGSupa = (function () {
           p_membership: membershipId, p_link: null,
           p_can_invite: permInvite === "true" ? true :
             permInvite === "false" ? false : null
-        }).then(function () { return r; });
-      }).then(function (r) {
-        /* ورژن 2.54: تنظیمات حقوق را پدر تنظیم می‌کند. */
-        if (!pay) return r;
-        return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
-          p_membership: membershipId, p_link: null, p_pay: pay
         }).then(function () { return r; });
       });
     },
@@ -686,7 +680,7 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/claim_my_invitee",
         { p_email: String(email || "").trim().toLowerCase() });
     },
-    updateMyInviteeLink: function (linkId, profile, role, branchIds, branchSet, permInvite, pay) {
+    updateMyInviteeLink: function (linkId, profile, role, branchIds, branchSet, permInvite) {
       var f = profile || {};
       return req("POST", "/rest/v1/rpc/update_my_invitee_link", {
         p_link: linkId,
@@ -708,12 +702,6 @@ var WGSupa = (function () {
           p_membership: null, p_link: linkId,
           p_can_invite: permInvite === "true" ? true :
             permInvite === "false" ? false : null
-        }).then(function () { return r; });
-      }).then(function (r) {
-        /* ورژن 2.54: تنظیمات حقوق را پدر تنظیم می‌کند. */
-        if (!pay) return r;
-        return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
-          p_membership: null, p_link: linkId, p_pay: pay
         }).then(function () { return r; });
       });
     },
