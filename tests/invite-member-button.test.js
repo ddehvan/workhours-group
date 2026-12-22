@@ -21,6 +21,6 @@ ok(handler.includes('getElementById("inviteFormSection")'), "scrolls to form");
 ok(!handler.includes("sendInvite()") && !handler.includes("sendInvitationEmail"),
    "does not auto-send, waits for ارسال");
 ok(auth.includes('id="inviteFormSection"'), "form section anchor");
-ok(read("index.html").includes("Version 3.61"), "version 2.68");
-ok(read("sw.js").includes("workhours-group-v200"), "cache v107");
+ok(read("index.html").includes("Version 3.62"), "version 2.68");
+ok(read("sw.js").includes("workhours-group-v201"), "cache v107");
 console.log("invite-member-button tests passed:", n);

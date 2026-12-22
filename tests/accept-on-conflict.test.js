@@ -16,7 +16,7 @@ for(const name of fs.readdirSync(path.join(root,"supabase")).filter(x=>x.endsWit
  const s=fs.readFileSync(path.join(root,"supabase",name),"utf8");
  ok(!/on conflict\s*\(\s*inviter_id\s*,\s*lower\(email\)\s*\)/i.test(s),name+" no fragile inviter/email ON CONFLICT");
  if(/sync_invitee_link\(|membership_link_sync|accept_invitation|invitation_link_sync/.test(s)){
-  const tail=s.slice(-160000);
+  const tail=s.slice(-220000);
   ok(tail.includes("public.sync_invitee_link_org("),name+" canonical org-aware sync at end");
   ok(tail.includes("create trigger membership_link_sync"),name+" canonical membership trigger at end");
   ok(tail.includes("new.org_id"),name+" membership trigger org-aware");

@@ -1054,11 +1054,14 @@ var WGSupa = (function () {
         });
     },
     savePayItem: function (id, membershipId, type, title,
-                           amount, date, recurring) {
+                           amount, date, recurring, totalAmount, months) {
       return req("POST", "/rest/v1/rpc/save_pay_item", {
         p_id: id || null, p_membership: membershipId,
         p_type: type, p_title: title, p_amount: amount,
-        p_date: date, p_recurring: !!recurring
+        p_date: date, p_recurring: !!recurring,
+        p_total_amount: recurring && totalAmount != null ?
+          totalAmount : null,
+        p_installment_count: recurring && months ? months : null
       });
     },
     reportPeople: function (orgId) {

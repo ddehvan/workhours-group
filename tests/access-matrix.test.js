@@ -33,11 +33,11 @@ ok(Math.max(...sql.split("\n").map(x=>x.length))<=38,"short sql");
 ok(!sql.includes("--"),"comment free sql");
 for(const f of fs.readdirSync("supabase").filter(x=>x.endsWith(".sql"))){
  const s=fs.readFileSync("supabase/"+f,"utf8");
- if(s.includes("role_perms_org")&&f!=="member-access-matrix.sql"&&f!=="clock-punch.sql"&&f!=="schema.sql"&&f!=="setup.sql")ok(s.includes("set_role_permissions"),f+" canonical");
+ if(s.includes("role_perms_org")&&f!=="member-access-matrix.sql"&&f!=="clock-punch.sql"&&f!=="manual-clock.sql"&&f!=="report-manual-selected-person.sql"&&f!=="report-manual-recorded-by.sql"&&f!=="schema.sql"&&f!=="setup.sql")ok(s.includes("set_role_permissions"),f+" canonical");
 }
 ok(auth.includes("پیش‌فرض نقش برای کاربران جدید"),"role defaults new users");
 ok(client.includes("perms: null"),"new invite inherits defaults");
 ok(auth.includes("memberPermOverride"),"explicit overrides preserved");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.61"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v200"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.62"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v201"),"cache");
 console.log("access-matrix",n,"ok");

@@ -7,6 +7,6 @@ for(const f of ['supabase-client.js','../workhours-group-dev/supabase-client.js'
  assert(!s.split('\n').find(l=>l.includes('MEMBERSHIP_COLS =')).includes('pay_settings'));
  assert(s.includes('current_password: currentPassword'),'password current_password');
 }
-assert(fs.readFileSync('index.html','utf8').includes('Version 3.61'));
-assert(fs.readFileSync('../workhours-group-dev/index.html','utf8').includes('DEV 1.74'));
+assert(fs.readFileSync('index.html','utf8').includes('Version 3.62'));
+assert(fs.readFileSync('../workhours-group-dev/index.html','utf8').includes('DEV 1.75'));
 console.log('pay-settings-select ok');

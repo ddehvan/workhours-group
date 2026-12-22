@@ -26,6 +26,6 @@ ok(auth.includes("settingsLang"),"settings language separate from send draft");
 ok(auth.includes("saveMySettings(o,{inviteTemplates:templates,inviteTemplateLang:d.settingsLang})"),"save keyed to selected org");
 ok(auth.includes("inviteSubject(orgById(inv.org_id)||o,inv.language)"),"resend subject uses invitation org/language");
 ok(auth.includes("language:d.lang"),"send stores chosen language");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.61"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v200"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.62"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v201"),"cache");
 console.log("org-invite-language tests passed:",n);

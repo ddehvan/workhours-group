@@ -19,7 +19,7 @@ ok(auth.includes("spaces.orgs=spaces.orgs.filter"),"org delete optimistic, no lo
 const delOrg=auth.slice(auth.indexOf("function deleteOrg("),auth.indexOf("function deleteOrg(")+1600);
 ok(!delOrg.includes("msg=t(\"orgDeleted\");msgErr=false;return loadSpaces()"),
   "org delete success does not full-reload spaces");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.61"),"version");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.62"),"version");
 ok(fs.readFileSync(path.join(root,"app.js"),"utf8").includes('version:"ورژن 3.14"'),"FA ورژن");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v200"),"cache v107");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v201"),"cache v107");
 console.log("speed-delete tests passed:",n);
