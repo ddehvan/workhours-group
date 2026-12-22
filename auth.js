@@ -1734,7 +1734,9 @@
   function selectedReportPerson(o){
     o=o||activeOrg();
     var found=(reportPeople||[]).find(function(m){return m.membership_id===reportPersonId;});
-    if(found)return found;
+    if(found)return Object.assign({},found,{
+      is_self:!!found.user_id&&
+        found.user_id===(WGSupa.user()||{}).id});
     var uid=(WGSupa.user()||{}).id;
     return {membership_id:o&&o.membership&&o.membership.id,user_id:uid,
       name:"",email:(WGSupa.user()||{}).email||"",role:o&&o.myRole,
@@ -2251,7 +2253,8 @@
     if(reportMode&&!person.can_manage)return "";
     if(!canManualClock(o)||!manualClockTargets.length)return "";
     var editing=(manualClockRows||[]).find(function(r){
-      return r.id===editingManualClockId;});
+      return r.id===editingManualClockId&&
+        (!reportMode||r.membership_id===person.membership_id);});
     if(!editing&&editingManualClockId){
       var reportRow=(clockTableRows||[]).find(function(r){
         return r.id===editingManualClockId;});
@@ -2260,8 +2263,8 @@
         branch_name:((branchRows||[]).find(function(b){
           return b.id===reportRow.branch_id;})||{}).name||""});
     }
-    var targetId=editing?editing.membership_id:
-      reportMode?person.membership_id:
+    var targetId=reportMode?person.membership_id:
+      editing?editing.membership_id:
       manualClockTargets[0].membership_id;
     var personOpts=manualClockTargets.map(function(m){
       var label=(m.name||m.email||"")+" · "+roleLabelFor(o,m.role);
@@ -2334,14 +2337,19 @@
       (editing?'<button class="bigBtn light" '+
         'id="manualClockCancelBtn" type="button">'+
         esc(t("cancelEdit"))+'</button>':"")+
-      '<h3>'+esc(t("manualClockList"))+'</h3>'+
+      '<h3>'+esc(t("manualClockList")+
+        (reportMode&&!person.is_self?
+          " · "+reportPersonName(o):""))+'</h3>'+
       (list||'<p class="small">'+esc(t("manualClockNone"))+'</p>')+
       '</section>';
   }
   function saveManualClock(){
     var o=activeOrg();
     if(!o||!canManualClock(o)||manualClockBusy)return;
-    var person=(document.getElementById("manualClockPerson")||{}).value||"";
+    var reportMode=orgTab==="report";
+    var selectedPerson=selectedReportPerson(o);
+    var person=reportMode?selectedPerson.membership_id:
+      (document.getElementById("manualClockPerson")||{}).value||"";
     var date=(document.getElementById("manualClockDate")||{}).value||"";
     var tin=(document.getElementById("manualClockIn")||{}).value||"";
     var tout=(document.getElementById("manualClockOut")||{}).value||"";
@@ -2356,7 +2364,11 @@
     if(branchScopeRows().length&&!branchId){
       fieldError("manualClockBranch",t("branchPickOne"));return;}
     manualClockBusy=true;render();
-    var job=editingManualClockId?
+    var job=reportMode?(editingManualClockId?
+      WGSupa.updateReportManualClock(editingManualClockId,
+        person,branchId,date,tin,tout):
+      WGSupa.saveReportManualClock(person,branchId,date,tin,tout)):
+      editingManualClockId?
       WGSupa.updateManualClock(editingManualClockId,
         person,branchId,date,tin,tout):
       WGSupa.saveManualClock(person,branchId,date,tin,tout);
@@ -3623,7 +3635,7 @@
     if ((b = document.getElementById("clockPunchBtn"))) b.onclick = doClockPunch;
     if ((b = document.getElementById("clockPhotoKeepBtn"))) b.onclick = keepClockPhoto;
     if ((b = document.getElementById("clockPhotoRetakeBtn"))) b.onclick = retakeClockPhoto;
-    if ((b = document.getElementById("clockBranch"))) b.onchange = function(){clockBranchId=b.value;clockBranchManual=true;};
+    if ((b = document.getElementById("clockBranch"))) (function(el){el.onchange = function(){clockBranchId=el.value;clockBranchManual=true;};})(b);
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-period]"),function(btn){btn.onclick=function(){clockPeriod=btn.getAttribute("data-clock-period");clockOffset=0;loadClockRows().then(render);};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-nav]"),function(btn){btn.onclick=function(){clockOffset+=Number(btn.getAttribute("data-clock-nav"))||0;loadClockRows().then(render);};});
     if ((b = document.getElementById("clockRangeApply"))) b.onclick = function(){
@@ -3635,9 +3647,9 @@
       loadClockRows().then(render);
     };
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-photo]"),function(btn){btn.onclick=function(){viewClockPhoto(btn.getAttribute("data-clock-photo"));};});
-    if ((b = document.getElementById("reportPerson"))) b.onchange = function(){
-      reportPersonId=b.value;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};render();
-      loadClockRows().then(render);};
+    if ((b = document.getElementById("reportPerson"))) (function(el){el.onchange = function(){
+      reportPersonId=el.value;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};render();
+      loadClockRows().then(render);};})(b);
     if ((b = document.getElementById("saleCommission"))) {
       var commissionInput = b;
       var lastValidCommission = commissionInput.value;
@@ -3893,7 +3905,8 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-choice-id]"),function(item){item.onclick=function(){
       var id=item.getAttribute("data-choice-id"), input=document.getElementById(id);
-      if(input){input.value=item.getAttribute("data-choice-value");input.dispatchEvent(new Event("change",{bubbles:true}));}
+      if(input){input.value=item.getAttribute("data-choice-value");input.dispatchEvent(new Event("change",{bubbles:true}));
+        if(document.getElementById(id)!==input)return;}
       var label=document.querySelector('[data-choice-label="'+id+'"]'); if(label)label.textContent=item.getAttribute("data-choice-text");
       var primary=document.querySelector('[data-choice-primary="'+id+'"]'); if(primary)primary.textContent=item.getAttribute("data-choice-primary-text")||item.getAttribute("data-choice-text");
       var meta=document.querySelector('[data-choice-meta="'+id+'"]'); if(meta){meta.textContent=item.getAttribute("data-choice-meta-text")||"";meta.hidden=!meta.textContent;}

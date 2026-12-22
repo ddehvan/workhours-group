@@ -1094,6 +1094,21 @@ var WGSupa = (function () {
         p_date: date, p_in: clockIn, p_out: clockOut
       });
     },
+    saveReportManualClock: function (membershipId, branchId,
+                                     date, clockIn, clockOut) {
+      return req("POST", "/rest/v1/rpc/save_report_manual_clock", {
+        p_membership: membershipId, p_branch: branchId || null,
+        p_date: date, p_in: clockIn, p_out: clockOut
+      });
+    },
+    updateReportManualClock: function (id, membershipId, branchId,
+                                       date, clockIn, clockOut) {
+      return req("POST", "/rest/v1/rpc/update_report_manual_clock", {
+        p_id: id, p_membership: membershipId,
+        p_branch: branchId || null, p_date: date,
+        p_in: clockIn, p_out: clockOut
+      });
+    },
     listManualClock: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
       return req("POST", "/rest/v1/rpc/list_manual_clock",
