@@ -448,7 +448,7 @@ var WGPersonalSettings = (function () {
   function defaults(appLang) {
     return { rate: 0, percent: 0, taxRate: 13, anchor: today(), weekStart: 1,
       photoOnPunch: true, locationOnPunch: true, savePhotoToGallery: true,
-      savePhotoInApp: false, appLang: LANGS.indexOf(appLang) >= 0 ? appLang : "en",
+      savePhotoInApp: true, appLang: LANGS.indexOf(appLang) >= 0 ? appLang : "en",
       photoLang: "en" };
   }
   function num(v, d) { var n = Number(v); return isFinite(n) && n >= 0 ? n : d; }
@@ -461,7 +461,7 @@ var WGPersonalSettings = (function () {
       photoOnPunch: s.photoOnPunch !== false,
       locationOnPunch: s.locationOnPunch !== false,
       savePhotoToGallery: s.savePhotoToGallery !== false,
-      savePhotoInApp: s.savePhotoInApp === true,
+      savePhotoInApp: true,
       appLang: LANGS.indexOf(s.appLang) >= 0 ? s.appLang : d.appLang,
       photoLang: LANGS.indexOf(s.photoLang) >= 0 ? s.photoLang : d.appLang };
   }

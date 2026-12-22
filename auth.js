@@ -2147,7 +2147,6 @@
       choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart),null,ps("weekStart"))+
       check("photoOnPunchInput","photoOnPunch",v.photoOnPunch)+
       check("locationOnPunchInput","locationOnPunch",v.locationOnPunch)+
-      check("savePhotoInAppInput","savePhotoInApp",v.savePhotoInApp)+
       '<label class="f">'+esc(ps("photoLang"))+'</label>'+hybridChoiceHtml("photoLangSelect",langOpts,v.photoLang,ps("photoLang"))+
       '<div class="unsavedWarning" id="settingsUnsaved" role="status"></div>'+
       '<button type="button" class="btn" id="saveSettingsBtn">'+esc(ps("saveSettings"))+'</button>'+
@@ -2163,7 +2162,7 @@
     return WGPersonalSettings.normalize({rate:cur.rate,percent:cur.percent,taxRate:cur.taxRate,
       anchor:cur.anchor,weekStart:Number(val("weekStartSelect")),
       photoOnPunch:chk("photoOnPunchInput"),locationOnPunch:chk("locationOnPunchInput"),
-      savePhotoToGallery:cur.savePhotoToGallery,savePhotoInApp:chk("savePhotoInAppInput"),
+      savePhotoToGallery:cur.savePhotoToGallery,savePhotoInApp:true,
       appLang:lang(),photoLang:val("photoLangSelect")},lang());
   }
   function loadDraftIntoForm(inv){
@@ -2795,7 +2794,7 @@
       btn.onclick=function(){deleteCustomRole(btn.getAttribute("data-delete-custom-role"));};});
     /* ورژن 2.53: تنظیمات قبلی عینا، شخصی برای هر کاربر. */
     ["photoOnPunchInput",
-     "locationOnPunchInput","savePhotoInAppInput"].forEach(function(id){
+     "locationOnPunchInput"].forEach(function(id){
       var el=document.getElementById(id);
       if(el) el.addEventListener("input",function(){
         var w=document.getElementById("settingsUnsaved");
