@@ -8,10 +8,14 @@ for(const dir of [root,dev]){
  ok(auth.includes('section.card h2,section.card h3,div.card h2,div.card h3,section.hero h2'),'every card heading');
  ok(auth.includes('applyCollapsibleSections();\n    bind();'),'applied before binding');
  ok(auth.includes('sectionFoldOpen[item.key]=details.open'),'open state survives rerender');
- ok(auth.includes('"clockCard"'),'clock starts open');
+ ok(!auth.includes('"clockCard","\n      "reportPersonCard"'),'no primary section starts open');
+ ok(auth.includes('every fold starts\n     closed'),'all folds closed by default');
  ok(auth.includes('id==="saleCard")return !!editingSaleId'),'sale edit starts open');
  ok(auth.includes('id==="manualClockCard")return !!editingManualClockId'),'manual edit starts open');
- ok(auth.includes('profileMissing().length'),'incomplete profile starts open');
+ ok(!auth.includes('id==="userCard"&&ordinal===1'),'profile fold also starts closed');
+ ok(auth.includes('function captureFoldState()'),'fold state captured before rerender');
+ ok(auth.includes('function render() {\n    captureFoldState();'),'tab switch keeps opened section open');
+ ok(auth.includes('reportClockOpen=!!el.open'),'report fold state captured');
  ok(auth.includes('openFoldAncestors(el)'),'message opens its fold');
  ok(auth.includes('openFoldAncestors(f)'),'field error opens its fold');
  ok(auth.includes('data-save-access-card'),'access save stays outside photo/location folds');
@@ -23,8 +27,8 @@ for(const dir of [root,dev]){
  ok(css.includes('.sectionFold>summary'),'fold heading styling');
  ok(css.includes('.sectionFold[open]>summary::after'),'open arrow');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.64'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v203'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.77'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v78'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.65'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v204'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.78'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v79'),'DEV cache');
 console.log('collapsible-sections',n,'checks passed');

@@ -16,8 +16,8 @@ ok(canon.includes("exception\nwhen others then"),"claim cannot rollback accept")
 ok(!canon.includes("--"),"copy-safe no comments");
 ok(Math.max.apply(null,canon.split("\n").map(x=>x.length))<=38,"short SQL lines");
 ok(client.includes("return call().catch(function(){return call();})"),"accept retried once");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.64"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v203"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.65"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v204"),"cache");
 const settingsCanon=fs.readFileSync(path.join(root,"supabase/settings-save-org-id-fix.sql"),"utf8").trimEnd();
 const draftCanon=fs.readFileSync(path.join(root,"supabase/delete-user-draft-invitations.sql"),"utf8").trimEnd();
 const memberCanon=fs.readFileSync(path.join(root,"supabase/platform-manager-member-list-fix.sql"),"utf8").trimEnd();

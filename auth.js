@@ -3700,12 +3700,21 @@
     }
   }
 
-  /* ورژن 3.64: every section heading folds. Primary actions and
-     active edit forms start open; lists and secondary forms start
-     closed. Open state survives rerenders, so typed forms are not
-     hidden again by a refresh. Existing report folds keep their
-     own state and totals. */
+  /* ورژن 3.65: every section heading folds and every fold starts
+     closed. Only a form the user just chose to edit (or the clock
+     photo preview) opens itself; messages and field errors open
+     their own fold. Open state survives rerenders. */
   var sectionFoldOpen={};
+  function captureFoldState(){
+    if(!host||!host.querySelectorAll)return;
+    Array.prototype.forEach.call(host.querySelectorAll("details.sectionFold[data-section-fold]"),function(el){
+      sectionFoldOpen[el.getAttribute("data-section-fold")]=!!el.open;
+    });
+    var el;
+    if((el=document.getElementById("reportClockDetails")))reportClockOpen=!!el.open;
+    if((el=document.getElementById("reportSalesDetails")))reportSalesOpen=!!el.open;
+    if((el=document.getElementById("reportPayItemsDetails")))reportPayItemsOpen=!!el.open;
+  }
   function foldTitle(h){
     var first=h.querySelector?h.querySelector("span"):null;
     return String((first&&h.classList.contains("reportHeading")?first.textContent:h.textContent)||"")
@@ -3718,18 +3727,10 @@
     if(id==="manualClockCard")return !!editingManualClockId;
     if(id==="payItemsCard")return !!editingPayItemId;
     if(id==="organizationsCard"&&ordinal>0)return !!editingOrgId;
-    if(id==="userCard"&&ordinal===1)return !!profileMissing().length;
-    if(id==="userCard"&&ordinal>1)return false;
-    if(id==="inviteFormSection"&&ordinal>0)return false;
     if(id==="branchesCard"&&ordinal>0)return !!editingBranch;
     if(id==="accessSettings"&&ordinal>0)
       return !!(typeof editingFinancialId!=="undefined"&&editingFinancialId&&
         foldTitle(h)===t("financialSettingsTitle"));
-    if(["authSection","spacesCard","myInvitesCard","organizationsCard",
-      "accessSettings","inviteFormSection","branchesCard","clockCard",
-      "reportPersonCard","ownPayReportCard","backupCard","settingsCard",
-      "blockedOrgCard","userCard","myInviteesCard","orgMembersCard"]
-      .indexOf(id)>=0)return ordinal===0;
     return false;
   }
   function applyCollapsibleSections(){
@@ -3823,6 +3824,7 @@
       document.getElementById("headerUserEmail").textContent=u.email||""; }
   }
   function render() {
+    captureFoldState();
     loadUserPrefs();
     saveKeep();
     var u = WGSupa.user();

@@ -27,8 +27,8 @@ ok(!sql.includes('--'),'comment free');
 ok(sql.split('\n').every(x=>x.length<=38),'short lines');
 for(const f of ['pay-items.sql','report-pay-items.sql','schema.sql','setup.sql'])
  ok(fs.readFileSync(path.join(root,'supabase',f),'utf8').includes('records_total_amount_check'),f+' canonical');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.64'),'version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v203'),'cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.77'),'dev version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v78'),'dev cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.65'),'version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v204'),'cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.78'),'dev version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v79'),'dev cache');
 console.log('pay-item-total',n,'checks passed');

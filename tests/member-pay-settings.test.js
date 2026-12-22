@@ -35,6 +35,6 @@ ok(sql.includes("inv.pay_settings"),"accept copies pay");
 ok(sql.includes("pay_settings jsonb"),"lists return pay");
 ok(fs.readFileSync("supabase/schema.sql","utf8").includes("set_member_pay_settings"),"schema");
 ok(fs.readFileSync("supabase/setup.sql","utf8").includes("set_member_pay_settings"),"setup");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.64"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v203"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.65"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v204"),"cache");
 console.log("member-pay-settings",n,"ok");
