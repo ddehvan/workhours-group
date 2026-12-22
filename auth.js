@@ -2121,18 +2121,8 @@
       return {value:code,label:label,primary:label.replace(/\s*\([A-Z]{2}\)\s*$/,""),meta:code.toUpperCase()};});
     var check=function(id,key,on){
       return '<label class="checkRow"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'><span>'+esc(ps(key))+'</span></label>';};
-    var ro=payReadOnly()?' readonly aria-readonly="true"':"";
     var photoLabel=ps("inAppPhotos").replace("{count}",personalPhotoCount==null?"…":personalPhotoCount).replace("{size}","0 KB");
     return '<section class="card" id="settingsCard"><h2 id="settingsTitle">'+esc(ps("settingsTitle"))+'</h2>'+
-      '<label class="f" for="rateInput">'+esc(ps("hourlyRate"))+'</label>'+
-      '<input type="number" id="rateInput" min="0" step="0.01" inputmode="decimal" placeholder="25" value="'+esc(v.rate||"")+'"'+ro+'>'+
-      '<label class="f" for="percentInput">'+esc(ps("commissionPercent"))+'</label>'+
-      '<input type="number" id="percentInput" min="0" step="0.01" inputmode="decimal" placeholder="5" value="'+esc(v.percent||"")+'"'+ro+'>'+
-      '<label class="f" for="taxRateInput">'+esc(ps("taxRate"))+'</label>'+
-      '<input type="number" id="taxRateInput" min="0" step="0.01" inputmode="decimal" placeholder="13" value="'+esc(v.taxRate)+'"'+ro+'>'+
-      '<label class="f" for="anchorInput">'+esc(ps("anchor"))+'</label>'+
-      '<input type="text" id="anchorInput" inputmode="numeric" placeholder="YYYY-MM-DD" dir="ltr" autocomplete="off" value="'+esc(v.anchor)+'"'+ro+'>'+
-      (payReadOnly()?'<p class="small">'+esc(ps("payByParent"))+'</p>':"")+
       '<label class="f">'+esc(ps("weekStart"))+'</label>'+
       choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart),null,ps("weekStart"))+
       check("photoOnPunchInput","photoOnPunch",v.photoOnPunch)+
@@ -2152,14 +2142,9 @@
   function readPersonalSettingsForm(){
     var val=function(id){ var el=document.getElementById(id); return el?el.value:""; };
     var chk=function(id){ var el=document.getElementById(id); return !!(el&&el.checked); };
-    var rate=Number(val("rateInput")||0), percent=Number(val("percentInput")||0),
-        tax=Number(val("taxRateInput")||0);
-    if(!isFinite(rate)||rate<0) throw new Error(ps("enterRate"));
-    if(!isFinite(percent)||percent<0) throw new Error(ps("enterPercent"));
-    if(!isFinite(tax)||tax<0) throw new Error(ps("enterTaxRate"));
-    if(payReadOnly()){var cur=personalSettings();rate=cur.rate;percent=cur.percent;tax=cur.taxRate;}
-    return WGPersonalSettings.normalize({rate:rate,percent:percent,taxRate:tax,
-      anchor:payReadOnly()?personalSettings().anchor:val("anchorInput"),weekStart:Number(val("weekStartSelect")),
+    var cur=personalSettings();
+    return WGPersonalSettings.normalize({rate:cur.rate,percent:cur.percent,taxRate:cur.taxRate,
+      anchor:cur.anchor,weekStart:Number(val("weekStartSelect")),
       photoOnPunch:chk("photoOnPunchInput"),locationOnPunch:chk("locationOnPunchInput"),
       savePhotoToGallery:chk("savePhotoToGalleryInput"),savePhotoInApp:chk("savePhotoInAppInput"),
       appLang:lang(),photoLang:val("photoLangSelect")},lang());
@@ -2789,7 +2774,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-custom-role]"),function(btn){
       btn.onclick=function(){deleteCustomRole(btn.getAttribute("data-delete-custom-role"));};});
     /* ورژن 2.53: تنظیمات قبلی عینا، شخصی برای هر کاربر. */
-    ["rateInput","percentInput","taxRateInput","anchorInput","photoOnPunchInput",
+    ["photoOnPunchInput",
      "locationOnPunchInput","savePhotoToGalleryInput","savePhotoInAppInput"].forEach(function(id){
       var el=document.getElementById(id);
       if(el) el.addEventListener("input",function(){
@@ -2802,22 +2787,14 @@
     if((b=document.getElementById("saveSettingsBtn")))b.onclick=function(){
       var values; try{ values=readPersonalSettingsForm(); }
       catch(e){ msgSeq++;msg=e.message; msgErr=true; render(); return; }
-      var o=activeOrg(), pay=WGPersonalSettings.normalizePay(values,lang());
-      var savePay=(o&&canEditOwnFinancial()&&o.membership&&o.membership.id)
-        ? WGSupa.setMemberPaySettings(o.membership.id,pay).then(function(){o.membership.pay_settings=pay;})
-        : Promise.resolve();
-      savePay.then(function(){return savePersonalSettings(values);}).then(function(){
+      savePersonalSettings(values).then(function(){
         msgSeq++;msg=ps("settingsSaved"); msgErr=false; render();
       }).catch(function(e){ msgSeq++;msg=settingsSaveError(e); msgErr=true; render(); });
     };
     if((b=document.getElementById("resetSettingsBtn")))b.onclick=function(){
       if(!confirm(ps("confirmResetSettings"))) return;
-      var resetValues=Object.assign(WGPersonalSettings.defaults("en"),payReadOnly()?WGPersonalSettings.normalizePay(personalSettings(),lang()):{});
-      var ro=activeOrg(), resetPay=WGPersonalSettings.normalizePay(resetValues,lang());
-      var resetSave=(ro&&canEditOwnFinancial()&&ro.membership&&ro.membership.id)
-        ? WGSupa.setMemberPaySettings(ro.membership.id,resetPay).then(function(){ro.membership.pay_settings=resetPay;})
-        : Promise.resolve();
-      resetSave.then(function(){return savePersonalSettings(resetValues);}).then(function(){
+      var resetValues=Object.assign(WGPersonalSettings.defaults("en"),WGPersonalSettings.normalizePay(personalSettings(),lang()));
+      savePersonalSettings(resetValues).then(function(){
         msgSeq++;msg=ps("resetSettingsDone"); msgErr=false; render();
       }).catch(function(e){ msgSeq++;msg=settingsSaveError(e); msgErr=true; render(); });
     };

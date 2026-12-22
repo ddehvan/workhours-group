@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 3.04: همه تنظیمات و پشتیبان دارند + منوی تنظیمات برنامه
+/* ورژن 3.05: همه تنظیمات و پشتیبان دارند + منوی تنظیمات برنامه
    قبلی عینا اینجا است, personalized per user. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
@@ -18,7 +18,7 @@ const v=P.normalize({rate:25,percent:5,taxRate:13,anchor:"2026-12-21",weekStart:
 ok(v.rate===25&&v.weekStart===6&&v.appLang==="fa"&&v.photoLang==="tr","normalize");
 /* Exact previous-app field ids/order in the settings panel. */
 const panel=auth.slice(auth.indexOf("function personalSettingsHtml()"),auth.indexOf("function readPersonalSettingsForm()"));
-const ids=["settingsCard","rateInput","percentInput","taxRateInput","anchorInput","weekStartSelect","photoOnPunchInput","locationOnPunchInput","savePhotoToGalleryInput","savePhotoInAppInput","photoLangSelect","punchCaptureHint","settingsUnsaved","saveSettingsBtn","photoStorageLabel","deleteAllPhotosBtn","resetSettingsCard","resetSettingsBtn"];
+const ids=["settingsCard","weekStartSelect","photoOnPunchInput","locationOnPunchInput","savePhotoToGalleryInput","savePhotoInAppInput","photoLangSelect","punchCaptureHint","settingsUnsaved","saveSettingsBtn","photoStorageLabel","deleteAllPhotosBtn","resetSettingsCard","resetSettingsBtn"];
 let pos=-1; ids.forEach(id=>{const i=panel.indexOf(id); ok(i>pos,"order "+id); pos=i;});
 /* All roles: settings + backup tabs; org settings manager/owner only. */
 const tabs=auth.slice(auth.indexOf("function bottomTabs()"),auth.indexOf("var NAV_ICONS"));
@@ -38,7 +38,7 @@ langs.forEach(l=>ok(!P.STR[l].dangerZone,l+".no dangerZone"));
 ok(!auth.includes("clearAllDataBtn")&&!client.includes("deleteMyRecords"),"clear all data removed");
 langs.forEach(l=>ok(!P.STR[l].clearAllData,l+".no clearAllData"));
 ok(read("index.html").includes("personal-settings.js"),"script loaded");
-ok(read("index.html").includes("Version 3.04"),"version");
-ok(read("sw.js").includes("workhours-group-v143"),"cache");
+ok(read("index.html").includes("Version 3.05"),"version");
+ok(read("sw.js").includes("workhours-group-v144"),"cache");
 ok(read("sw.js").includes("personal-settings.js"),"sw shell");
 console.log("personal-settings tests passed:",n);

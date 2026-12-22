@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('assert');
+const s=fs.readFileSync(__dirname+'/../auth.js','utf8');
+const start=s.indexOf('function personalSettingsHtml()');
+const end=s.indexOf('function readPersonalSettingsForm()',start);
+const html=s.slice(start,end);
+for(const id of ['rateInput','percentInput','taxRateInput','anchorInput']) assert(!html.includes(id),id);
+assert(s.includes('data-edit-financial'));
+assert(!s.includes('var savePay='));
+assert(!s.includes('var resetSave='));
+console.log('settings-no-financial ok');

@@ -16,6 +16,6 @@ ok(auth.includes('!isProgramManager()||i.role==="manager"'),"draft/pending manag
 ok(auth.includes('spaces.owner?mine.map(function(o){o.customRoles=[]'),"custom roles not loaded for program manager");
 ok(auth.includes('var role=isProgramManager()?"manager"'),"send forces manager role");
 ok(!auth.includes("مدیر مجموعه و مدیر برنامه همیشه امکان دعوت دارند"),"note updated");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.04"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v143"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.05"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v144"),"cache");
 console.log("program-manager-scope tests passed:",n);

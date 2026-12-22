@@ -7,7 +7,7 @@ const sql = fs.readFileSync(path.join(root, "supabase/email-has-account.sql"), "
 let n = 0;
 function has(s, m, src) { assert.ok((src || auth).includes(s), m); n++; }
 
-// ورژن 3.04 (Davoud): «در دعوتنامه یک تیک ارسال ایمیل میخواهم که اگر
+// ورژن 3.05 (Davoud): «در دعوتنامه یک تیک ارسال ایمیل میخواهم که اگر
 // ایمیل عضو باشد فعال شود و پیشفرض آنچک شود و اگر ایمیل عضو نباشد،
 // چک و غیر فعال شود».
 has('id="inviteEmailTick"', "email tick in invitation form");

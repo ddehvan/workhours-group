@@ -1,4 +1,4 @@
-/* ورژن 3.04: 1000 members must stay findable (Davoud). */
+/* ورژن 3.05: 1000 members must stay findable (Davoud). */
 const fs=require("fs"), assert=require("assert");
 global.WGOrgSearch=require("../org-search.js");
 const M=require("../member-search.js");
@@ -22,7 +22,7 @@ ok(auth.includes("memberFilterControls")&&auth.includes("data-member-more"),"con
 ok(auth.includes('memberListPage("invitees"')&&auth.includes('memberListPage("orgMembers"'),"both lists");
 for(const k of ["memberSearch","filterRole","filterBranch","filterInviter","showMore","memberCount","noMemberMatch"])
   ok((auth.match(new RegExp(k+":","g"))||[]).length>=14,k+" 14 languages");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.04"),"version");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.05"),"version");
 ok(fs.readFileSync("index.html","utf8").includes("member-search.js"),"script loaded");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v143"),"cache");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v144"),"cache");
 console.log("member-search: "+n+" ok");

@@ -1,5 +1,5 @@
 "use strict";
-/* ورژن 3.04: تنظیمات حقوق پورسانت و غیره توسط پدرها انجام می‌شود. */
+/* ورژن 3.05: تنظیمات حقوق پورسانت و غیره توسط پدرها انجام می‌شود. */
 const fs=require("fs");let n=0;function ok(c,m){if(!c){console.error("FAIL",m);process.exit(1)}n++}
 const auth=fs.readFileSync("auth.js","utf8"),
  client=fs.readFileSync("supabase-client.js","utf8"),
@@ -21,8 +21,7 @@ ok(auth.includes("pay_settings:m.pay_settings"),"org list pay");
 /* Own settings read-only in an organization, overlay parent values. */
 ok(auth.includes("function payReadOnly()"),"readonly rule");
 ok(auth.includes("o.membership.pay_settings"),"overlay membership pay");
-ok((auth.match(/\+ro\+/g)||[]).length===4,"four readonly inputs");
-ok(auth.includes('ps("payByParent")'),"readonly note");
+ok(!auth.includes("rateInput"),"no financial inputs in settings");
 ok(auth.includes("normalizePay(personalSettings(),lang())"),"reset keeps pay");
 /* Client + server enforcement. */
 ok((client.match(/set_member_pay_settings/g)||[]).length===1,"only access financial save path");
@@ -36,6 +35,6 @@ ok(sql.includes("inv.pay_settings"),"accept copies pay");
 ok(sql.includes("pay_settings jsonb"),"lists return pay");
 ok(fs.readFileSync("supabase/schema.sql","utf8").includes("set_member_pay_settings"),"schema");
 ok(fs.readFileSync("supabase/setup.sql","utf8").includes("set_member_pay_settings"),"setup");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.04"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v143"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.05"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v144"),"cache");
 console.log("member-pay-settings",n,"ok");
