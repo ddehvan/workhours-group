@@ -965,6 +965,28 @@ var WGSupa = (function () {
           return rows;
         });
     },
+    payItemTargets: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/pay_item_targets",
+        { p_org: orgId });
+    },
+    listPayItems: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/list_pay_items",
+        { p_org: orgId });
+    },
+    savePayItem: function (id, membershipId, type, title,
+                           amount, date, recurring) {
+      return req("POST", "/rest/v1/rpc/save_pay_item", {
+        p_id: id || null, p_membership: membershipId,
+        p_type: type, p_title: title, p_amount: amount,
+        p_date: date, p_recurring: !!recurring
+      });
+    },
+    deletePayItem: function (id) {
+      return req("POST", "/rest/v1/rpc/delete_pay_item",
+        { p_id: id });
+    },
     deleteOwnSale: function (id, orgId) {
       var u = api.user(); if (!u || !isUuid(id) || !isUuid(orgId))
         return Promise.reject(emptyUuidError());

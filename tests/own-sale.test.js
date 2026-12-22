@@ -21,9 +21,9 @@ ok(!sql.includes("--"),"comment-free SQL");
 ok(sql.split("\n").every(x=>x.length<=38),"short SQL lines");
 for(const f of ["schema.sql","setup.sql"])
  ok(fs.readFileSync(path.join(root,"supabase",f),"utf8").includes("records_update_own_sale"),f+" canonical");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.29"),"normal version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v168"),"normal cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.30"),"normal version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v169"),"normal cache");
 const dev=path.join(root,"..","workhours-group-dev");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.42"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v43"),"DEV cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.43"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v44"),"DEV cache");
 console.log("own-sale tests passed:",n);
