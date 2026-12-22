@@ -186,3 +186,5 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 .saleActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 
 .clockPhotoThumb{display:inline-flex;flex-direction:column;gap:3px;align-items:center;margin:2px;color:inherit;text-decoration:none;font-size:.78rem}.clockPhotoThumb img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #b9d8d2}
+
+.clockPhotoPreview{margin-top:14px;padding:14px;border:2px solid #9fd4c2;border-radius:16px;background:#f4fbf7;text-align:center}.clockPhotoPreview h3{margin:0 0 10px;color:#075e68}.clockPhotoPreview img{display:block;width:100%;max-height:62dvh;object-fit:contain;border-radius:12px;background:#12312b}.clockPhotoPreview .msg{white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}
