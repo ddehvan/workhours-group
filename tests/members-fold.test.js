@@ -1,0 +1,24 @@
+const fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..'),dev=path.join(root,'..','workhours-group-dev');
+let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
+for(const dir of [root,dev]){
+ const a=fs.readFileSync(path.join(dir,'auth.js'),'utf8');
+ const start=a.indexOf('function accessHtml(o)'),end=a.indexOf('function inviteLangOptions()',start);
+ const body=a.slice(start,end);
+ ok(body.includes('id="orgMembersFold"')&&!body.includes('orgMembersFold" open'),'members fold closed default');
+ ok(body.indexOf('accessPersonHtml(o,"combo")')<body.indexOf('memberAccessFold'),'combo at top');
+ for(const id of ['memberAccessFold','memberFinancialEditFold','memberClockFold','memberSalesFold','memberFinancialFold','memberUserRoleFold'])
+  ok((body.match(new RegExp(id,'g'))||[]).length===1,id+' once');
+ ok(body.includes('t("accessTab")')&&body.includes('t("editFinancial")')&&body.includes('t("clockTitle")'),'access/financial-edit/clock titles');
+ ok(body.includes('t("reportSalesOf")')&&body.includes('t("financialSettingsTitle")')&&body.includes('t("memberUserRoleSettings")'),'sales/financial/user-role titles');
+ ok(body.includes('orgMembersHtml(true)+myInviteesHtml()'),'members+invitees inside fold');
+ ok(a.includes('memberUserRoleSettings:"تنظیمات کاربر و نقش"'),'FA user-role title');
+ ok((a.match(/memberUserRoleSettings:/g)||[]).length===14,'user-role title 14 languages');
+ const r=a.slice(a.indexOf('function reportHtml(o)'),a.indexOf('function reportHtml(o)')+600);
+ ok(r.includes('canSeeAccessTab()||canSeeOrgMembers()')&&r.includes('return reportPersonHtml(o);'),'report no duplicates for members managers');
+ ok(a.includes('orgTab==="invites"&&spaces&&spaces.owner?myInviteesHtml()'),'invitees not scattered in invites tab');
+ ok(a.includes('h.closest(".memberOuterFold,.memberNestedFold")'),'no auto-fold inside member folds');
+}
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.83'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.96'),'DEV version');
+console.log('members-fold',n,'checks passed');
