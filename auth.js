@@ -773,7 +773,7 @@
     var nav=bottomNavHtml(normalizeOrgTab());
     /* ورژن 3.78: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
     if(orgTab==="clock") return orgPanelsHtml() + myInvitesHtml() + nav;
-    return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"&&spaces&&spaces.owner?myInviteesHtml():"") + nav;
+    return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"&&canInvite()?myInviteesHtml():"") + nav;
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
@@ -2771,7 +2771,7 @@
        Returns "" for a user who cannot see members; their own
        pay report then stands alone in the report tab. */
     if(!(canSeeAccessTab()||canSeeOrgMembers()))return "";
-    var body=orgMembersHtml(true)+myInviteesHtml();
+    var body=orgMembersHtml(true);
     return body?memberNestedFold("memberListFold",
       t("memberListTitle"),body):"";
   }
@@ -3967,7 +3967,7 @@
       while(node){
         var next=node.nextSibling;
         if(node.nodeType===1&&/^H[23]$/.test(node.tagName))break;
-        if(h.tagName==="H3"&&node.nodeType===1&&node.tagName==="DETAILS"&&node.classList&&
+        if(node.nodeType===1&&node.tagName==="DETAILS"&&node.classList&&
            (node.classList.contains("sectionFold")||
             node.classList.contains("reportFold")))break;
         if(node.nodeType===1&&node.tagName==="SECTION")break;
