@@ -1641,8 +1641,7 @@
     if(part==="combo")return combo;
     var html='<div id="accessPersonSettings"><h3>'+
       t("accessTab")+'</h3>';
-    var canSaveAccessType=false,canSavePhoto=false,
-      canSaveLocation=false;
+    var canSaveAccessType=false;
     if(canManageAccess()){
       var type=accessTypeOf(accessPersonTypeSel);
       var perms=memberPermsOf(o,m);
@@ -1672,18 +1671,12 @@
           t("accessOnlyManagerGrant")+'</p>':"");
       canSaveAccessType=!fixedAccess&&!grantLocked;
     }
-    if(canManageAccess()){
-      canSavePhoto=canSetPhotoPolicy(m);
-      canSaveLocation=canSetLocationPolicy(m);
-      /* Photo/location are controls inside the user-permissions
-         fold, not separate section headings (Davoud Dec 22). */
-      html+=photoPolicyHtml(m,"accessPhotoPolicyTick")+
-        locationPolicyHtml(m,"accessLocationPolicyTick");
-      if(canSaveAccessType||canSavePhoto||canSaveLocation)
-        html+='<button class="bigBtn teal" type="button" '+
-          'data-save-access-card="'+esc(id)+'">'+
-          t("saveUserPerms")+'</button>';
-    }
+    /* Davoud Dec 23: photo/location ticks are not in دسترسی‌ها;
+       they live in تنظیمات کاربر و نقش for the selected user. */
+    if(canManageAccess()&&canSaveAccessType)
+      html+='<button class="bigBtn teal" type="button" '+
+        'data-save-access-card="'+esc(id)+'">'+
+        t("saveUserPerms")+'</button>';
     var finIds=(financialRows||[]).map(function(x){
       return x.membership_id||x.id;});
     var canFin=finIds.indexOf(id)>=0||canEditFinancialMember(m)||
@@ -1720,10 +1713,19 @@
     if(!m||m.user_id===me){
       var person=(accessPeople(o)||[]).find(function(x){
         return (x.membership_id||x.id)===accessPersonSel;})||{};
+      var selfM={membership_id:accessPersonSel,
+        membership_org_id:o.id,role:person.role||o.myRole};
+      var ticks=(canSetPhotoPolicy(selfM)?
+          photoPolicyHtml(selfM,"memberEditPhotoPolicy"):"")+
+        (canSetLocationPolicy(selfM)?
+          locationPolicyHtml(selfM,"memberEditLocationPolicy"):"");
       return '<p class="small"><bdi>'+
         esc(person.name||person.email||"")+'</bdi>'+
         (person.email?' · <bdi>'+esc(person.email)+'</bdi>':"")+
-        ' · '+esc(roleLabelFor(o,person.role||""))+'</p>';
+        ' · '+esc(roleLabelFor(o,person.role||""))+'</p>'+ticks+
+        (ticks?'<button class="bigBtn teal" type="button" '+
+          'data-save-photo-location="'+esc(accessPersonSel)+'">'+
+          t("saveMember")+'</button>':"");
     }
     if(memberFoldOpen.memberUserRoleFold&&
        !(m.id in inviteeOrgRows))loadInviteeOrgs(m);
@@ -4433,6 +4435,20 @@
       var again=document.getElementById("orgListSearch");if(again)again.focus();
     };
     if((b=document.getElementById("orgListMore")))b.onclick=function(){orgListShown+=WGMemberSearch.PAGE;render();};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-photo-location]"),function(btn){btn.onclick=function(){
+      var id=btn.getAttribute("data-save-photo-location");
+      var photoEl=document.getElementById("memberEditPhotoPolicy");
+      var locationEl=document.getElementById("memberEditLocationPolicy");
+      btn.disabled=true;
+      var chain=Promise.resolve();
+      if(photoEl)chain=chain.then(function(){
+        return WGSupa.setMemberPhotoPolicy(id,photoEl.checked?"required":"off");});
+      if(locationEl)chain=chain.then(function(){
+        return WGSupa.setMemberLocationPolicy(id,locationEl.checked?"required":"off");});
+      chain.then(function(){msgSeq++;msg=t("memberSaved").replace("{name}","");msgErr=false;
+        return loadOrgData({preserveMsg:true}).catch(function(){});})
+      .then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});
+    };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-access-card]"),function(btn){btn.onclick=function(){
       var o=selectedOrg();if(!o||!canManageAccess())return;
       var id=btn.getAttribute("data-save-access-card");
@@ -4444,27 +4460,6 @@
       var grantLocked=fixedAccess||
         (!!type.managerGrant&&!canDesignateAccess());
       var jobs=[];
-      var photoEl=document.getElementById("accessPhotoPolicyTick");
-      if(photoEl&&canSetPhotoPolicy(m))jobs.push(function(){
-        return WGSupa.setMemberPhotoPolicy(id,
-          photoEl.checked?"required":"off").then(function(r){
-          var row=Array.isArray(r)?r[0]:r;
-          var old=(photoPolicyRows||[]).find(function(x){
-            return (x.membership_id||x.id)===id;});
-          if(old&&row)Object.assign(old,row);
-          else if(row)photoPolicyRows.push(row);
-        });});
-      var locationEl=document.getElementById(
-        "accessLocationPolicyTick");
-      if(locationEl&&canSetLocationPolicy(m))jobs.push(function(){
-        return WGSupa.setMemberLocationPolicy(id,
-          locationEl.checked?"required":"off").then(function(r){
-          var row=Array.isArray(r)?r[0]:r;
-          var old=(locationPolicyRows||[]).find(function(x){
-            return (x.membership_id||x.id)===id;});
-          if(old&&row)Object.assign(old,row);
-          else if(row)locationPolicyRows.push(row);
-        });});
       if(!grantLocked){
         var viewEl=document.getElementById("accessPersonViewTick");
         var accessEl=document.getElementById(

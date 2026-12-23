@@ -29,6 +29,6 @@ for(const dir of [root,dev]){
  ok(body.includes('if(editingManualClockId)memberFoldOpen.memberManualClockFold=true'),'manual fold opens when editing');
  ok(a.includes('h.closest(".memberOuterFold,.memberNestedFold")'),'no auto-fold inside member folds');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.86'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.99'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.87'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.00'),'DEV version');
 console.log('members-fold',n,'checks passed');
