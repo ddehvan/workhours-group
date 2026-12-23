@@ -24,3 +24,9 @@ for(const src of [auth,devAuth]){
   ok(!src.includes('isProgramManager()?["manager"]:allRolesOf'),"manager-only edit default gone");
 }
 console.log("demoted-manager edit-role tests passed");
+/* 4.26: one manager only — promoting demotes previous to معاون */
+const sql=fs.readFileSync(path.join(root,"supabase","one-manager.sql"),"utf8");
+ok(sql.includes("enforce_one_manager")&&sql.includes("memberships_one_manager"),"one-manager trigger");
+ok(sql.includes("set role = 'assistant_manager'"),"previous manager demoted to deputy");
+ok(sql.includes("manager_id = new.user_id"),"org manager pointer follows promotion");
+console.log("one-manager tests passed");
