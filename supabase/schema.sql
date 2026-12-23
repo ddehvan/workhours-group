@@ -17640,7 +17640,8 @@ l.email
 end;
 $$;
 grant execute on function
-
+public.my_all_invitees()
+to authenticated;
 commit;
 
 begin;
