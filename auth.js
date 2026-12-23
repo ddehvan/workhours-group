@@ -1708,6 +1708,27 @@
       (memberFoldOpen[id]?" open":"")+'><summary><h3>'+
       esc(title)+'</h3></summary>'+body+'</details>';
   }
+  function selectedMemberRoleHtml(o){
+    /* Davoud Dec 23: تنظیمات کاربر و نقش shows the selected
+       user's own settings/role editing, not the member list. */
+    var row=(orgMemberRows||[]).find(function(m){
+      return m.membership_id===accessPersonSel;});
+    var m=row?orgMemberAsMember(row):
+      (memberRows||[]).find(function(x){
+        return x.membership_id===accessPersonSel;});
+    var me=(WGSupa.user()||{}).id;
+    if(!m||m.user_id===me){
+      var person=(accessPeople(o)||[]).find(function(x){
+        return (x.membership_id||x.id)===accessPersonSel;})||{};
+      return '<p class="small"><bdi>'+
+        esc(person.name||person.email||"")+'</bdi>'+
+        (person.email?' · <bdi>'+esc(person.email)+'</bdi>':"")+
+        ' · '+esc(roleLabelFor(o,person.role||""))+'</p>';
+    }
+    if(memberFoldOpen.memberUserRoleFold&&
+       !(m.id in inviteeOrgRows))loadInviteeOrgs(m);
+    return memberEditFormHtml(m,true);
+  }
   function accessHtml(o){
     if(!o||!(canSeeAccessTab()||canSeeOrgMembers())) return "";
     /* Davoud Dec 23: inside تعاریف one closed collapsible
@@ -1738,9 +1759,9 @@
         (person.can_manage?saleFormHtml(o,true):"");
       financialBody=payItemsManageHtml(o);
     }
-    var roleBody=orgMembersHtml(true)+myInviteesHtml()+
-      '<h3 data-no-fold="1">'+t("accessTab")+' · '+t("accessRole")+'</h3>'+
-      accessMatrixHtml(o)+
+    var roleBody=selectedMemberRoleHtml(o);
+    var memberListBody=orgMembersHtml(true)+myInviteesHtml();
+    var roleDefaultsBody=accessMatrixHtml(o)+
       (canManageAccess()?customRolesHtml(o):"");
     return '<section class="card" id="accessSettings" data-no-fold="1">'+
       '<details class="memberOuterFold" id="orgMembersFold"'+
@@ -1757,6 +1778,10 @@
         financialBody)+
       memberNestedFold("memberUserRoleFold",t("memberUserRoleSettings"),
         roleBody)+
+      memberNestedFold("memberListFold",t("orgMembersTitle"),
+        memberListBody)+
+      (roleDefaultsBody?memberNestedFold("memberRoleDefaultsFold",
+        t("accessTab")+" · "+t("accessRole"),roleDefaultsBody):"")+
       '</details></section>';
   }
   function inviteLangOptions(){
@@ -3406,7 +3431,7 @@
     if(!isFinite(tax)||tax<0) throw new Error(ps("enterTaxRate"));
     return WGPersonalSettings.normalizePay({rate:rate,percent:percent,taxRate:tax,anchor:val(prefix+"Anchor")},lang());
   }
-  function memberEditFormHtml(m){
+  function memberEditFormHtml(m,hideCancel){
     var p=m.profiles||{};
     var branchIds=memberBranchIds(m); var nameParts=String(m.invitee_name||"").trim().split(/\s+/); var first=m.first_name||p.first_name||nameParts[0]||""; var last=m.last_name||p.last_name||nameParts.slice(1).join(" "); var showBranch=!isProgramManager()&&!!(selectedOrg()&&m.membership_org_id===selectedOrg().id&&(m.membership_id||m.pending_count||m.status==="pending"));
     /* ورژن 2.19: Davoud Dec 20 — no gender, no phone in invitee edit;
@@ -3426,7 +3451,7 @@
       (canSetLocationPolicy(m)?locationPolicyHtml(m,"memberEditLocationPolicy"):'')+
       inviteeOrgsHtml(m)+
       '<button class="bigBtn teal" type="button" data-save-member="'+esc(m.id)+'">'+t("saveMember")+'</button>'+
-      '<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button></div>';
+      (hideCancel?"":'<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button>')+'</div>';
   }
 
   /* ورژن 2.45: search/filter/count/show-more for large member and
@@ -3491,7 +3516,7 @@
         '<div class="small">'+esc(email)+(email?' · ':'')+esc(roleLabelFor(memberOrg(m),m.role))+'</div>'+
         '<div class="small">'+esc(orgs||t("inviteeNoOrg"))+'</div></div>'+
         '<span>'+(selectedOrg()&&canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+('<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> ')+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button>'+'</span></div>'+
-        (editingMemberId===m.id?memberEditFormHtml(m):'');
+        (editingMemberId===m.id&&m.membership_id!==accessPersonSel?memberEditFormHtml(m):'');
     }).join(""):'<p class="small">'+t("noMyInvitees")+'</p>';
     return '<section class="card" id="myInviteesCard"><h2>'+t("myInvitees")+'</h2><p class="small">'+t("inviteeAllNote")+' '+t("inviteesRegisteredNote")+'</p>'+(inviteeLoadFailed&&!mine.length?'<div class="msg err" role="status">'+esc(t("inviteeLoadRetry"))+'</div>'+'<button class="bigBtn light" type="button" data-retry-invitees>'+t("inviteeRetry")+'</button>':'')+(mine.length?page.controls:"")+rows+(mine.length?page.footer:"")+'</section>';
   }
@@ -3516,7 +3541,7 @@
         (inviter?'<div class="small">'+t("invitedByLabel")+': '+esc(inviter)+'</div>':'')+
         '</div>'+
         '<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span></div>'+
-        (editingMemberId===m.id?memberEditFormHtml(m):'');
+        (editingMemberId===m.id&&m.membership_id!==accessPersonSel?memberEditFormHtml(m):'');
     }).join(""):'<p class="small">'+t(visibleRows.length?"noMemberMatch":"noOrgMembers")+'</p>';
     var body=(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"");
     return inner?'<div id="orgMembersCard">'+body+'</div>':

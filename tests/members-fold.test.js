@@ -11,7 +11,12 @@ for(const dir of [root,dev]){
   ok((body.match(new RegExp(id,'g'))||[]).length===1,id+' once');
  ok(body.includes('t("accessTab")')&&body.includes('t("editFinancial")')&&body.includes('t("clockTitle")'),'access/financial-edit/clock titles');
  ok(body.includes('t("reportSalesOf")')&&body.includes('t("financialSettingsTitle")')&&body.includes('t("memberUserRoleSettings")'),'sales/financial/user-role titles');
- ok(body.includes('orgMembersHtml(true)+myInviteesHtml()'),'members+invitees inside fold');
+ ok(body.includes('var memberListBody=orgMembersHtml(true)+myInviteesHtml()'),'member list separate body');
+ ok(body.includes('memberNestedFold("memberListFold",t("orgMembersTitle")'),'member list own fold inside members');
+ ok(body.includes('var roleBody=selectedMemberRoleHtml(o)'),'user-role fold is selected user only');
+ ok(!body.includes('roleBody=orgMembersHtml'),'no member list in user-role fold');
+ ok(a.includes('function selectedMemberRoleHtml(o)')&&a.includes('memberEditFormHtml(m,true)'),'selected user role editing form');
+ ok(body.includes('memberRoleDefaultsFold'),'role defaults separate fold');
  ok(a.includes('memberUserRoleSettings:"تنظیمات کاربر و نقش"'),'FA user-role title');
  ok((a.match(/memberUserRoleSettings:/g)||[]).length===14,'user-role title 14 languages');
  const r=a.slice(a.indexOf('function reportHtml(o)'),a.indexOf('function reportHtml(o)')+600);
@@ -24,6 +29,6 @@ for(const dir of [root,dev]){
  ok(body.includes('if(editingManualClockId)memberFoldOpen.memberManualClockFold=true'),'manual fold opens when editing');
  ok(a.includes('h.closest(".memberOuterFold,.memberNestedFold")'),'no auto-fold inside member folds');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.85'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.98'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.86'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.99'),'DEV version');
 console.log('members-fold',n,'checks passed');
