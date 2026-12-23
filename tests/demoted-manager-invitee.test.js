@@ -33,7 +33,7 @@ console.log("one-manager tests passed");
 /* 4.27: confirmation before promoting over an existing manager */
 for(const src of [auth,devAuth]){
   ok(src.includes("confirmPromoteManager"),"promote confirmation text");
-  ok(src.includes('otherMgrs.length&&!confirm(t("confirmPromoteManager")'),"confirm when another manager exists");
+  ok(src.includes('otherMgrs.length&&!await askConfirm(t("confirmPromoteManager")'),"confirm when another manager exists");
   ok(src.includes('updateDescendantMember(x.membership_id,pf,"assistant_manager"'),"client demotes previous manager after confirm");
   ok(src.includes("مدیر وجود دارد"),"Persian confirmation wording");
 }
@@ -45,6 +45,13 @@ ok(depSql.includes("p_role in ('manager','assistant_manager')"),"deputy manager-
 ok(depSql.includes("caller.role = 'assistant_manager'"),"deputy financial rule");
 ok(depSql.includes("caller.role = 'accountant'"),"accountant manager financial");
 ok(depSql.includes("Deputy cannot edit manager"),"deputy cannot edit manager");
+/* membership table is public.memberships, never group_members */
+ok(depSql.includes("public.memberships"),"deputy sql uses memberships table");
+ok(!/(from|join|into|update|table)\s+(public\.)?group_members\b/i.test(
+  depSql.replace(/--[^\n]*/g,"").replace(/'\(from\|join[^']*'/g,"")),
+  "deputy sql has no group_members table reference");
+ok(!depSql.includes("'public.group_members'::regclass"),
+  "deputy sql never casts missing group_members to regclass");
 for(const src of [auth,devAuth]){
   ok(src.includes('o.myRole==="assistant_manager"&&m.role==="manager") return false'),"client deputy no manager financial");
   ok(src.includes('o.myRole==="accountant"&&m.role==="manager") return true'),"client accountant manager financial");

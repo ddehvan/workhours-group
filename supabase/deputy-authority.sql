@@ -3,6 +3,41 @@
 -- فقط حسابدار به اطلاعات مالی مدیر دسترسی دارد.
 begin;
 
+-- The membership table is public.memberships; the old prototype
+-- name public.group_members does not exist. Drop any stale trigger
+-- or function still referencing it so this file runs cleanly.
+-- (to_regclass-safe: never cast the missing name to regclass.)
+do $$
+declare r record;
+begin
+  for r in
+    select t.tgname, c.relname as tbl
+      from pg_trigger t
+      join pg_class c on c.oid = t.tgrelid
+      join pg_namespace n on n.oid = c.relnamespace
+      join pg_proc p on p.oid = t.tgfoid
+     where n.nspname = 'public' and not t.tgisinternal
+       and p.prosrc ~* '(from|join|into|update|table)[[:space:]]+(public\.)?group_members\M'
+  loop
+    execute format('drop trigger if exists %I on public.%I', r.tgname, r.tbl);
+  end loop;
+  for r in
+    select p.proname,
+           pg_get_function_identity_arguments(p.oid) as args
+      from pg_proc p
+      join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public'
+       and p.proname not in ('role_perms_org',
+                             'can_edit_financial_member',
+                             'guard_deputy_manager_edit')
+       and p.prosrc ~* '(from|join|into|update|table)[[:space:]]+(public\.)?group_members\M'
+  loop
+    execute format('drop function if exists public.%I(%s) cascade',
+                   r.proname, r.args);
+  end loop;
+end;
+$$;
+
 -- Deputy gets manager-level role permissions; accountant gets
 -- financial-settings permission (for the manager's financials).
 create or replace function public.role_perms_org(p_org uuid, p_role text)
