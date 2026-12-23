@@ -264,3 +264,46 @@ details .card{background:transparent;border:0;border-radius:0;padding:0;margin:0
 details .sectionFold,details .reportFold,details .memberNestedFold,details .memberNestedFold.boxedFold{background:transparent;border:1px solid #d8e4de;border-radius:14px;padding:12px;margin:0 0 10px;margin-inline-start:8px;box-shadow:none}
 .plainFoldTitle{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .plainFoldTitle>h2,.plainFoldTitle>h3{flex:1 1 auto;min-width:0;width:100%}
+
+/* Davoud Dec 23 ورژن 4.11: تم من کو — light, bright, cheerful mint/teal
+   theme restored stronger everywhere; dark readable text. */
+body{background:linear-gradient(160deg,#bff0d4 0%,#c9f2e4 34%,#c8ecfb 72%,#fff0bd 130%);background-attachment:fixed;color:#0d2f2a}
+header{background:linear-gradient(135deg,#7fe0b8,#63d2d8 58%,#8fd8f2);border-bottom:4px solid #0a9b78;box-shadow:0 4px 16px rgba(6,94,104,.22)}
+h1,.card h2,.hero h2{color:#064e5a}
+.sub,.small,.hint{color:#14544a}
+.card,.hero{background:linear-gradient(150deg,#ffffff,#e4fff0);border:2.5px solid #2fb98a;box-shadow:0 5px 16px rgba(6,94,104,.16)}
+details .sectionFold,details .reportFold,details .memberNestedFold,details .memberNestedFold.boxedFold,.memberNestedFold,.memberNestedFold.boxedFold{background:linear-gradient(150deg,#f2fff7,#dcfbe9);border:2px solid #54c79c;box-shadow:0 3px 10px rgba(6,94,104,.10)}
+details details .sectionFold,details details .reportFold,details .memberNestedFold .memberNestedFold{background:linear-gradient(150deg,#eefcff,#d9f4ff);border:1.5px solid #62bcd6;box-shadow:none}
+.card>.memberNestedFold{background:transparent;border:0;box-shadow:none}
+details .card{background:transparent;border:0;box-shadow:none}
+.sectionFold>summary::after,.reportFold>summary::after,.memberOuterFold>summary::after,.memberNestedFold>summary::after{color:#0a7c66}
+input,select,textarea{background:#fbfffc;border:2.5px solid #3dbb90;color:#0d2f2a}
+input:focus,select:focus,textarea:focus{outline:3px solid #63d2d8;border-color:#0a7c86}
+.comboBtn,.choiceBtn{background:linear-gradient(135deg,#ffffff,#d9ffe9);border-color:#064e5a;color:#064e5a}
+.orgPickerBtn,.hybridChoiceBtn{background:linear-gradient(135deg,#eafff2,#bdf3d2 55%,#bdeaf8);border-color:#064e5a;color:#064e5a;box-shadow:0 4px 12px rgba(6,94,104,.18)}
+.orgPickerChevron{border-color:#0a9b78;background:#ffffff;color:#064e5a}
+.smallBtn,.light,.authTabs button,.passToggle,.orgSheetClose,.orgSearchClear{background:linear-gradient(135deg,#eafff2,#c9f6dc);border-color:#0a9b78;color:#064e5a}
+.teal,.btn,.authTabs button.sel,.choiceItem.sel,.selectedChip,.clockPeriods .smallBtn.sel{background:linear-gradient(135deg,#0aa37e,#0e7c86);color:#ffffff;border-color:#0e7c86}
+.green{background:linear-gradient(135deg,#16b84f,#0a8f5f)}
+.chip{background:#d9ffe9;border-color:#0a9b78;color:#064e5a}
+.orgTabs{background:linear-gradient(180deg,#eafff2,#c9f6dc);border-top:3px solid #0a9b78;box-shadow:0 -5px 18px rgba(6,94,104,.22)}
+.orgTabs button{color:#14544a}
+.orgTabs button.on,.orgTabs button.sel{background:linear-gradient(135deg,#0aa37e,#0e7c86);color:#ffffff;box-shadow:0 3px 10px rgba(6,94,104,.28)}
+#tabs{background:#eafff2;border-top:3px solid #0a9b78}
+#tabs button{background:transparent;color:#14544a}
+#tabs button.sel{background:linear-gradient(135deg,#0aa37e,#0e7c86);color:#ffffff}
+.orgSheet{background:linear-gradient(180deg,#ffffff,#e4fff0)}
+.orgItem.isSelected,.hybridChoiceItem.sel,.hybridChoiceItem.isSelected{background:#c9f6dc;border-color:#0a9b78}
+.branchChecklist{border-color:#0a7c66;background:#fbfffc}
+.paySummary,.clockRecord,.clockPhotoPreview,.previewBox{background:linear-gradient(150deg,#f2fff7,#dcfbe9);border-color:#54c79c}
+.clockPunch{background:#ffffff;border-color:#8fd8bd}
+th{color:#064e5a}
+
+/* Davoud Dec 23 ورژن 4.11 قانون اول: تم همه کشویی‌ها و کارت‌ها یک نوع —
+   same height/background/border/radius/font everywhere (تعاریف = گزارش). */
+.card,.hero,details.sectionFold,details.reportFold,details.memberOuterFold,details.memberNestedFold,details.memberNestedFold.boxedFold,details .sectionFold,details .reportFold,details .memberNestedFold,details details .sectionFold,details details .reportFold,details .memberNestedFold .memberNestedFold{background:linear-gradient(150deg,#ffffff,#e4fff0);border:2.5px solid #2fb98a;border-radius:18px;padding:14px 16px;margin:0 0 12px;box-shadow:0 5px 16px rgba(6,94,104,.16)}
+details .sectionFold,details .reportFold,details .memberNestedFold,details details .sectionFold,details details .reportFold,details .memberNestedFold .memberNestedFold{margin-inline-start:8px}
+.card>h2,.hero>h2,.sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary,.plainFoldTitle{min-height:54px;align-items:center}
+.card h2,.card h3,.hero h2,.sectionFold>summary>h2,.sectionFold>summary>h3,.reportFold>summary>h2,.reportFold>summary>h3,.memberOuterFold>summary>h2,.memberNestedFold>summary>h3,.plainFoldTitle>h2,.plainFoldTitle>h3{font-size:20px;font-weight:800;line-height:1.35;color:#064e5a;margin:0}
+.sectionFold>summary::after,.reportFold>summary::after,.memberOuterFold>summary::after,.memberNestedFold>summary::after{font-size:20px;line-height:1.35;color:#0a7c66}
+.card>.memberNestedFold,details .card{background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
