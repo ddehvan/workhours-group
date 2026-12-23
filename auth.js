@@ -2632,7 +2632,7 @@
         '<input type="hidden" id="manualClockPerson" value="'+esc(targetId)+'">':
         '<label class="f">'+esc(t("manualClockPerson"))+'</label>'+
         hybridChoiceHtml("manualClockPerson",personOpts,
-          targetId,t("manualClockPerson")))+
+          targetId,t("manualClockPerson"),null,true))+
       '<label class="f" for="manualClockDate">'+
       esc(t("manualClockDate"))+'</label>'+
       '<input id="manualClockDate" type="date" value="'+
@@ -2784,7 +2784,7 @@
         return {value:m.membership_id,
           label:name+" · "+roleLabelFor(o,m.role),
           primary:name,meta:roleLabelFor(o,m.role)};
-      }),person.membership_id,t("reportPerson"))+'</div>';
+      }),person.membership_id,t("reportPerson"),null,true)+'</div>';
   }
   function membersReportHtml(o){
     /* Davoud Dec 23: فهرست اعضا and گزارش حقوق و فروش belong in

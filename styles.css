@@ -317,3 +317,9 @@ details .card.foldWrapCard>details.sectionFold,details .card.foldWrapCard>detail
 .card.cardWithFolds>details.sectionFold,.card.cardWithFolds>details.reportFold,.card.cardWithFolds>details.memberOuterFold,.card.cardWithFolds>details.memberNestedFold{background:transparent;border:0;border-top:1px solid #cdeadd;border-radius:0;padding:10px 0;margin:0;box-shadow:none}
 #reportPersonCard{margin:0 0 12px}
 #authCard>details.sectionFold,#authCard>details.reportFold,#authCard>details.memberOuterFold,#authCard>details.memberNestedFold{margin-inline-start:0}
+
+/* Davoud Dec 23 ورژن 4.15: selected combo item readable — light green
+   background keeps dark text everywhere, never white on light. */
+.choiceItem.sel,.choiceItem.isSelected,.hybridChoiceItem.sel,.hybridChoiceItem.isSelected,.orgItem.isSelected,.orgRow.isSelected{color:#064e5a}
+.choiceItem.sel .choiceItemText strong,.choiceItem.isSelected .choiceItemText strong,.hybridChoiceItem.sel .choiceItemText strong,.hybridChoiceItem.isSelected .choiceItemText strong,.orgItem.isSelected strong,.orgItem.isSelected .orgItemText strong{color:#064e5a}
+.choiceItem.sel .choiceItemText span,.choiceItem.isSelected .choiceItemText span,.hybridChoiceItem.sel .choiceItemText span,.hybridChoiceItem.isSelected .choiceItemText span,.orgItem.isSelected span{color:#14544a}
