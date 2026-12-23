@@ -3742,7 +3742,7 @@
     var e=editingBranch||{};
     var kindOptions=[{value:"branch",label:t("branch")},{value:"storage",label:t("storage")},{value:"custom",label:t("otherType")}];
     var kindSel=(e.kind==="branch"||e.kind==="storage")?e.kind:(e.kind?"custom":"branch");
-    var form=(canManageBranches()&&(!editingBranch||canWriteBranchRow(editingBranch)))?'<h2 data-no-fold="1" style="margin-top:16px">'+(editingBranch?t("editBranch"):t("addBranch"))+'</h2><p class="small">'+t("branchOwnerOnly")+'</p>'+
+    var formBody=(canManageBranches()&&(!editingBranch||canWriteBranchRow(editingBranch)))?'<p class="small">'+t("branchOwnerOnly")+'</p>'+
       '<label class="f">'+t("branchName")+'</label><input id="branchName" name="branch-name" autocomplete="off" value="'+esc(e.name||"")+'">'+
       '<label class="f">'+t("branchType")+'</label>'+choiceHtml("branchKind",kindOptions,kindSel,null,t("branchType"))+
       '<div id="branchCustomWrap"'+(kindSel==="custom"?'':' hidden')+'><label class="f" for="branchCustomKind">'+t("customType")+'</label><input id="branchCustomKind" name="branch-type" autocomplete="off" maxlength="60" value="'+esc(kindSel==="custom"?e.kind:"")+'"></div>'+
@@ -3753,6 +3753,8 @@
       '<label class="f">'+t("radius")+'</label><input id="branchRadius" name="radius" autocomplete="off" type="number" min="1" step="1" value="'+esc(e.radius_m||300)+'" dir="ltr">'+
       '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
+    if(editingBranch)memberFoldOpen.addBranchFold=true;
+    var form=formBody?memberNestedFold("addBranchFold",editingBranch?t("editBranch"):t("addBranch"),formBody,true):'';
     return '<section class="card" id="branchesCard"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>';
   }
   function orgPanelsHtml(){
