@@ -3614,7 +3614,22 @@
     if(!canSeeOrgMembers()) return "";
     var o=activeOrg();
     var meId=(WGSupa.user()||{}).id;
-    var visibleRows=orgMemberRows.filter(function(m0){return m0.user_id!==meId&&!m0.platform_owner;});
+    /* Davoud Dec 23: مدیر مجموعه خودش را در فهرست اعضا می‌بیند،
+       ولی فقط برای دیدن؛ ویرایش/حذف/بلاک خودش ندارد. Server
+       org_members_below returns only people below him, so his own
+       row is added here from his membership/financial row. مدیر
+       برنامه still never appears (platform_owner filtered). */
+    var visibleRows=orgMemberRows.filter(function(m0){return !m0.platform_owner;});
+    if(o&&o.myRole==="manager"&&!visibleRows.some(function(m0){return m0.user_id===meId;})){
+      var me=WGSupa.user()||{};
+      var selfFin=(financialRows||[]).find(function(m0){return m0.is_self||m0.user_id===meId;})||{};
+      visibleRows=[{membership_id:selfFin.membership_id||(o.membership&&o.membership.id)||"self",
+        membership_org_id:o.id,user_id:meId,
+        name:selfFin.name||inviterName(),email:selfFin.email||me.email||"",
+        role:o.myRole,status:"active",blocked:false,
+        branch_id:selfFin.branch_id||"",branch_ids:selfFin.branch_ids||null,
+        branch_names:selfFin.branch_names||"",is_self:true}].concat(visibleRows);
+    }
     var norm=visibleRows.map(function(m0){var mm=orgMemberAsMember(m0);
       return {src:m0,name:mm.display_name||"",email:mm.email||"",role:mm.role||"",
       branchId:mm.branch_id||"",branchIds:memberBranchIds(mm)||[],
@@ -3630,8 +3645,8 @@
         (!isProgramManager()&&m0.branch_names?' · '+esc(m0.branch_names):'')+'</div>'+
         (inviter?'<div class="small">'+t("invitedByLabel")+': '+esc(inviter)+'</div>':'')+
         '</div>'+
-        '<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span></div>'+
-        (editingMemberId===m.id&&m.membership_id!==accessPersonSel?memberEditFormHtml(m):'');
+        (m0.user_id===meId?'':'<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span>')+'</div>'+
+        (m0.user_id!==meId&&editingMemberId===m.id&&m.membership_id!==accessPersonSel?memberEditFormHtml(m):'');
     }).join(""):'<p class="small">'+t(visibleRows.length?"noMemberMatch":"noOrgMembers")+'</p>';
     var body=(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"");
     return inner?'<div id="orgMembersCard">'+body+'</div>':
