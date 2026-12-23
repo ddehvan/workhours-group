@@ -1025,7 +1025,7 @@
   /* «تعاریف» جای بخش‌ها است؛ «تعاریف کاربران» داخل تنظیمات
      است (Davoud Dec 23). */
   function canSeeDefinitionsTab(){ var o=activeOrg();
-    return !!(o&&canManageBranches()); }
+    return !!(o&&(canManageBranches()||canSeeAccessTab())); }
   function canEditOwnFinancial(){ var o=activeOrg(); return !!(o&&!spaces.owner&&(o.myRole==="manager"||hasFinancialPermission(o))); }
   function memberFinancialOverride(m){
     if(m&&typeof m.edit_financial_override==="boolean") return m.edit_financial_override;
@@ -1725,7 +1725,7 @@
         (person.can_manage?saleFormHtml(o,true):"")+
         payItemsManageHtml(o);
     return '<section class="card" id="accessSettings"><h2>'+
-      t("userDefinitionsTitle")+' · '+esc(o.name)+'</h2>'+
+      t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+
       accessPersonHtml(o,"combo")+
       accessPersonHtml(o,"access")+
       accessPersonHtml(o,"financial")+
@@ -3019,7 +3019,7 @@
        now have no week-start or report/photo-language control, so
        their Settings tab is empty and must not be shown. */
     return o.myRole==="manager"||canSelectReportPhotoLanguage()||
-      canManageOrg()||canSeeAccessTab();
+      canManageOrg();
   }
   function tabHasContent(id){
     if(id==="user") return true;
@@ -3655,7 +3655,7 @@
     if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
     if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
     if(orgTab==="definitions"&&o&&canSeeDefinitionsTab())
-      return branchesPanelHtml(o);
+      return (canManageBranches()?branchesPanelHtml(o):"")+accessHtml(o);
     if(orgTab==="definitions"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
       if(spaces&&spaces.owner) return ownerSettingsHtml();
@@ -3663,7 +3663,7 @@
         return '<section class="card" id="settingsCard"><h2>'+t("settings")+'</h2><div class="msg err" role="status">'+esc(t("noOrgsUser"))+'</div></section>';
       var personal=personalSettingsHtml();
       if(!o) return personal;
-      return personal+accessHtml(o)+
+      return personal+
         (canManageOrg()?'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>':"");
     }
     if(!o) return "";
