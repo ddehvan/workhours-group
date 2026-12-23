@@ -3383,27 +3383,33 @@
   function userPanelHtml(){
     var u=WGSupa.user()||{};
     var f=myProfileFields();
-    return '<section class="card" id="userCard"><h2>'+t("userTab")+'</h2>'+
-      '<p class="small">'+esc(u.email||"")+'</p>'+
+    /* Davoud Dec 23: no کاربر drawer (it held only the email);
+       name with email under it, then ویرایش پروفایل and تغییر رمز
+       as two uniform drawers inside this one card. */
+    var myName=inviterName();
+    return '<section class="card userAccountCard" id="userCard" data-no-fold="1">'+
+      '<div class="userIdentity"><strong>'+esc(myName)+'</strong>'+
+      '<p class="small">'+esc(u.email||"")+'</p></div>'+
       (profileMissing().length?'<div class="msg err" role="status">'+esc(t("profileIncomplete"))+'</div>':'')+
-      '<h2 style="margin-top:16px">'+t("editProfile")+'</h2>'+
+      '<details class="sectionFold userFold" data-section-fold="userCard:1:H2"'+(sectionFoldOpen["userCard:1:H2"]?" open":"")+'><summary><h2>'+t("editProfile")+'</h2></summary>'+
       /* ورژن 2.10: profile fields live in their own autocomplete=off
          form, separate from the password fields below. Sharing one
          non-form section made Android offer saved username/password
          credentials on the phone field (Davoud Dec 20 11:40). */
       '<form id="profileForm" autocomplete="off" novalidate onsubmit="return false">'+
       profileFieldsHtml("profile", f)+
-      '<button class="bigBtn teal" id="profileSave" type="button">'+t("saveProfile")+'</button></form>'+
-      '<h2 style="margin-top:16px">'+t("changePassword")+'</h2>'+
+      '<button class="bigBtn teal" id="profileSave" type="button">'+t("saveProfile")+'</button></form></details>'+
+      '<details class="sectionFold userFold" data-section-fold="userCard:2:H2"'+(sectionFoldOpen["userCard:2:H2"]?" open":"")+'><summary><h2>'+t("changePassword")+'</h2></summary>'+
       '<form id="passwordForm" autocomplete="off" novalidate onsubmit="return false">'+
       '<input type="hidden" name="username" autocomplete="username" value="'+esc(u.email||"")+'">'+
       passwordField("pwCurrent","currentPassword","current-password")+
       passwordField("pwNew","newPassword","new-password")+
       pwChecklistHtml("pwRules")+
       passwordField("pwNew2","confirmNewPassword","new-password")+pwMismatchHtml("pwMismatchMsg")+
-      '<button class="bigBtn teal" id="pwChangeBtn" type="button" disabled>'+t("changePassword")+'</button></form>'+
+      '<button class="bigBtn teal" id="pwChangeBtn" type="button" disabled>'+t("changePassword")+'</button></form></details>'+
       '</section>'+
-      '<section class="card"><button class="bigBtn light" id="supaOut" type="button">'+t("signOut")+'</button></section>';
+      /* خروج: one single box, no card around a boxed button. */
+      '<button class="card signOutBtn" id="supaOut" type="button">'+t("signOut")+'</button>';
   }
 
   /* People the program manager himself invited into this organization:
