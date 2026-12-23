@@ -237,9 +237,9 @@
      (Davoud: «مدیر بالایی امکان مشاهده هم افراد زیری به همراه اینکه
      عضو را چه کسی دعوت کرده را ببیند»). */
   var ORG_MEMBERS_STR = {
-    en:{orgMembersTitle:"Organization members",invitedByLabel:"Invited by",noOrgMembers:"No members below you yet."},
-    fa:{orgMembersTitle:"اعضای مجموعه",invitedByLabel:"دعوت‌کننده",noOrgMembers:"هنوز عضوی زیر شما نیست."},
-    tr:{orgMembersTitle:"Kuruluş üyeleri",invitedByLabel:"Davet eden",noOrgMembers:"Henüz altınızda üye yok."},
+    en:{orgMembersTitle:"Organization members",memberListTitle:"Member list",invitedByLabel:"Invited by",noOrgMembers:"No members below you yet."},
+    fa:{orgMembersTitle:"اعضای مجموعه",memberListTitle:"فهرست اعضا",invitedByLabel:"دعوت‌کننده",noOrgMembers:"هنوز عضوی زیر شما نیست."},
+    tr:{orgMembersTitle:"Kuruluş üyeleri",memberListTitle:"Üye listesi",invitedByLabel:"Davet eden",noOrgMembers:"Henüz altınızda üye yok."},
     fr:{orgMembersTitle:"Membres de l’organisation",invitedByLabel:"Invité par",noOrgMembers:"Aucun membre sous vous pour le moment."},
     az:{orgMembersTitle:"Təşkilat üzvləri",invitedByLabel:"Dəvət edən",noOrgMembers:"Hələ altınızda üzv yoxdur."},
     es:{orgMembersTitle:"Miembros de la organización",invitedByLabel:"Invitado por",noOrgMembers:"Aún no hay miembros debajo de usted."},
@@ -1639,8 +1639,7 @@
       hybridChoiceHtml("accessPersonChoice",opts,id,
         t("accessPerson"),null,true)+'</div>';
     if(part==="combo")return combo;
-    var html='<div id="accessPersonSettings"><h3>'+
-      t("accessTab")+'</h3>';
+    var html='<div id="accessPersonSettings">';
     var canSaveAccessType=false;
     if(canManageAccess()){
       var type=accessTypeOf(accessPersonTypeSel);
@@ -1684,8 +1683,7 @@
     if(part==="access")return html+'</div>';
     var fin="";
     if(canFin){
-      fin='<div id="userFinancialSettings"><h3>'+
-        t("editFinancial")+'</h3>'+
+      fin='<div id="userFinancialSettings">'+
         '<div class="memberEditForm">'+
         memberPayHtml(m,"financialEdit")+
         '<button class="bigBtn teal" type="button" '+
@@ -1761,6 +1759,8 @@
         (person.can_manage?saleFormHtml(o,true):"");
       financialBody=payItemsManageHtml(o);
     }
+    var accessBody=accessPersonHtml(o,"access");
+    var financialEditBody=accessPersonHtml(o,"financial");
     var roleBody=selectedMemberRoleHtml(o);
     var memberListBody=orgMembersHtml(true)+myInviteesHtml();
     var roleDefaultsBody=accessMatrixHtml(o)+
@@ -1770,18 +1770,22 @@
       (memberFoldOpen.orgMembersFold?" open":"")+'><summary><h2>'+
       t("orgMembersTitle")+' · '+esc(o.name)+'</h2></summary>'+
       accessPersonHtml(o,"combo")+
-      memberNestedFold("memberAccessFold",t("accessTab"),
-        accessPersonHtml(o,"access"))+
-      memberNestedFold("memberFinancialEditFold",t("editFinancial"),
-        accessPersonHtml(o,"financial"))+
-      memberNestedFold("memberClockFold",t("clockTitle"),clockBody)+
-      memberNestedFold("memberSalesFold",t("reportSalesOf"),salesBody)+
-      memberNestedFold("memberFinancialFold",t("financialSettingsTitle"),
-        financialBody)+
+      (accessBody.indexOf("accessPersonTypeChoice")>=0?
+        memberNestedFold("memberAccessFold",t("accessTab"),
+          accessBody):"")+
+      (financialEditBody?memberNestedFold(
+        "memberFinancialEditFold",t("editFinancial"),
+        financialEditBody):"")+
+      (clockBody?memberNestedFold("memberClockFold",
+        t("clockTitle"),clockBody):"")+
+      (salesBody?memberNestedFold("memberSalesFold",
+        t("reportSalesOf"),salesBody):"")+
+      (financialBody?memberNestedFold("memberFinancialFold",
+        t("financialSettingsTitle"),financialBody):"")+
       memberNestedFold("memberUserRoleFold",t("memberUserRoleSettings"),
         roleBody)+
-      memberNestedFold("memberListFold",t("orgMembersTitle"),
-        memberListBody)+
+      (memberListBody?memberNestedFold("memberListFold",
+        t("memberListTitle"),memberListBody):"")+
       (roleDefaultsBody?memberNestedFold("memberRoleDefaultsFold",
         t("accessTab")+" · "+t("accessRole"),roleDefaultsBody):"")+
       '</details></section>';
@@ -2741,8 +2745,7 @@
   function reportPersonHtml(o){
     if(!canReportOthers(o)||reportPeople.length<2)return "";
     var person=selectedReportPerson(o);
-    return '<section class="card" id="reportPersonCard" data-no-fold="1"><h2>'+
-      esc(t("reportTab"))+'</h2><label class="f">'+
+    return '<section class="card" id="reportPersonCard" data-no-fold="1"><label class="f">'+
       esc(t("reportPerson"))+'</label>'+
       hybridChoiceHtml("reportPerson",reportPeople.map(function(m){
         var name=m.name||m.email||"";
@@ -3107,8 +3110,8 @@
       orgTab=tabs.some(function(tab){return tab[0]==="definitions";})?
         "definitions":tabs[0][0];
     if(orgTab==="access")
-      orgTab=tabs.some(function(tab){return tab[0]==="settings";})?
-        "settings":tabs[0][0];
+      orgTab=tabs.some(function(tab){return tab[0]==="definitions";})?
+        "definitions":tabs[0][0];
     if(orgTab==="backup") orgTab=tabs[0][0];
     if(!tabs.some(function(tab){return tab[0]===orgTab;}))
       orgTab=tabs[0][0];
