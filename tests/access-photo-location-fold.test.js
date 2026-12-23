@@ -16,11 +16,11 @@ for(const dir of [root,dev]){
  const fin=body.indexOf('financialSettingsTitle');
  ok(fin<0||body.indexOf('accessLocationPolicyTick')<fin,'photo/location before financial heading, so fold gathering keeps them inside user permissions');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.71'),'normal version');
-ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.71'),'normal Persian version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v210'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.84'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 1.84'),'DEV app version');
-ok(fs.readFileSync(path.join(dev,'auth.js'),'utf8').includes('[DEV 1.84 ERROR]'),'DEV diagnostic version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v85'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.72'),'normal version');
+ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.72'),'normal Persian version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v211'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.85'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 1.85'),'DEV app version');
+ok(fs.readFileSync(path.join(dev,'auth.js'),'utf8').includes('[DEV 1.85 ERROR]'),'DEV diagnostic version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v86'),'DEV cache');
 console.log('access-photo-location-fold: '+n+' checks passed');

@@ -1,5 +1,5 @@
 const fs=require("fs"),assert=require("assert");
-for(const [dir,ver] of [["workhours-group","3.71"],["workhours-group-dev","1.84"]]){
+for(const [dir,ver] of [["workhours-group","3.72"],["workhours-group-dev","1.85"]]){
  const auth=fs.readFileSync(process.env.HOME+"/workspace/"+dir+"/auth.js","utf8");
  const idx=fs.readFileSync(process.env.HOME+"/workspace/"+dir+"/index.html","utf8");
  assert(idx.includes(ver),dir+" version");

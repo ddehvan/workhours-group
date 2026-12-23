@@ -32,6 +32,6 @@ ok(auth.includes('id="orgSearch"'),"organization search kept");
 ok(css.includes(".hybridChoiceBtn{min-height:58px"),"reduced closed height");
 ok(css.includes("min-height:56px"),"reduced mobile height");
 ok(!auth.includes("appLangSelect"),"app language only at top");
-ok(index.includes("Version 3.71"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v210"),"cache");
+ok(index.includes("Version 3.72"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v211"),"cache");
 console.log("hybrid-selector tests passed:",n);

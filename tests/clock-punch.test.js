@@ -8,11 +8,11 @@ const auth=read("auth.js"),client=read("supabase-client.js"),
   settings=read("personal-settings.js"),sql=read("supabase/clock-punch.sql"),
   schema=read("supabase/schema.sql"),setup=read("supabase/setup.sql");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 3.71"),"version");
+ok(read("index.html").includes("Version 3.72"),"version");
 ok(auth.includes("clockTableHtml(o)")&&auth.includes("clockWeekly")&&auth.includes("clockBiweekly")&&auth.includes("clockMonthly"),"own clock table weekly biweekly monthly");
 ok(client.includes("myClockTable: function"),"own clock table client");
 ok(auth.includes("data-clock-view")&&auth.includes("data-clock-period"),"clock table view navigation");
-ok(read("sw.js").includes("workhours-group-v210"),"cache");
+ok(read("sw.js").includes("workhours-group-v211"),"cache");
 ok(auth.includes('myPermsOf(o).view_branches||myPermsOf(o).manage_branches'),
   "branches view/access permission");
 ok(auth.includes('if(canSeeBranches()) tabs.push(["branches",t("branches")])'),
