@@ -43,7 +43,7 @@ ok(sql.includes("on conflict (user_id, org_id) do nothing"),"seed idempotent");
 const tabs=auth.slice(auth.indexOf("function bottomTabs()"),auth.indexOf("var NAV_ICONS"));
 ok(tabs.includes('var settings=["settings",t("settings")]'),"settings tab for all");
 ok(tabs.includes('tabs.push(settings,["user",t("userTab")])'),"settings every role");
-ok(auth.includes('if(!o||!canManageOrg()) return personal;'),"sales personal only");
+ok(auth.includes('return personal+accessHtml(o)+'),"user definitions in settings");
 ok(auth.includes("(manage?'<p class=\"small\">'+t(\"templateInSettings\")"),"no settings note for sales");
 ok(auth.includes('id="openTemplateSettings"'),"settings button still for manager/owner");
 
@@ -52,6 +52,6 @@ ok(auth.includes("inviteDraft={orgId:\"\",name:\"\""),"draft reset on user chang
 ok(auth.includes("backupState={dest:\"\""),"backup form reset");
 ok(auth.includes("memberFilters={invitees:"),"filters reset");
 
-ok(read("index.html").includes("Version 3.77"),"version");
-ok(read("sw.js").includes("workhours-group-v216"),"cache");
+ok(read("index.html").includes("Version 3.78"),"version");
+ok(read("sw.js").includes("workhours-group-v217"),"cache");
 console.log("per-user-settings tests passed:",n);

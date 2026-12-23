@@ -14,6 +14,6 @@ for(const dir of [root,dev]){
  assert.strictEqual((auth.match(/inviteNoticeTitle:/g)||[]).length,14,'14 languages');
  assert(css.includes('.inviteAlertCard{border:3px solid #d93636'),'red style');
 }
-assert(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.77'));
-assert(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.90'));
+assert(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.78'));
+assert(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.91'));
 console.log('invite-red-notification ok');

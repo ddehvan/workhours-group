@@ -771,7 +771,7 @@
   function spacesHtml() {
     if (!spaces) return "";
     var nav=bottomNavHtml(normalizeOrgTab());
-    /* ورژن 3.77: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
+    /* ورژن 3.78: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
     if(orgTab==="clock") return orgPanelsHtml() + myInvitesHtml() + nav;
     return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"") + nav;
   }
@@ -1022,10 +1022,10 @@
       !!myPermsOf(o).view_financial_settings; }
   function canSeeAccessTab(){
     return canViewAccess()||hasFinancialView(); }
-  /* ورژن 3.70: «تعاریف» جای بخش‌ها و دسترسی‌ها است؛ پشتیبان
-     فعلا تب ندارد (Davoud Dec 22). */
+  /* «تعاریف» جای بخش‌ها است؛ «تعاریف کاربران» داخل تنظیمات
+     است (Davoud Dec 23). */
   function canSeeDefinitionsTab(){ var o=activeOrg();
-    return !!(o&&(canManageBranches()||canSeeAccessTab())); }
+    return !!(o&&canManageBranches()); }
   function canEditOwnFinancial(){ var o=activeOrg(); return !!(o&&!spaces.owner&&(o.myRole==="manager"||hasFinancialPermission(o))); }
   function memberFinancialOverride(m){
     if(m&&typeof m.edit_financial_override==="boolean") return m.edit_financial_override;
@@ -1757,7 +1757,7 @@
       (canManageOrg()?'<button class="bigBtn light" id="inviteTemplateSave" type="button">'+t("saveTemplate")+'</button>'+
       '<button class="bigBtn light" id="inviteTemplateReset" type="button">'+t("resetTemplate")+'</button>':'');
   }
-  /* ورژن 3.77: pending invitation = red notification, never
+  /* ورژن 3.78: pending invitation = red notification, never
      collapsible. Every login/app open shows a message until it is
      accepted; closing it stands on that invitation. */
   function inviteNoticeHtml(){
@@ -3020,7 +3020,7 @@
        now have no week-start or report/photo-language control, so
        their Settings tab is empty and must not be shown. */
     return o.myRole==="manager"||canSelectReportPhotoLanguage()||
-      canManageOrg();
+      canManageOrg()||canSeeAccessTab();
   }
   function tabHasContent(id){
     if(id==="user") return true;
@@ -3050,9 +3050,12 @@
     tabs=tabs||bottomTabs();
     /* ورژن 3.70: تب‌های قبلی بخش‌ها/دسترسی‌ها به «تعاریف»
        می‌روند و پشتیبان فعلا حذف شده است؛ نه صفحه‌ی خالی. */
-    if(orgTab==="branches"||orgTab==="access")
+    if(orgTab==="branches")
       orgTab=tabs.some(function(tab){return tab[0]==="definitions";})?
         "definitions":tabs[0][0];
+    if(orgTab==="access")
+      orgTab=tabs.some(function(tab){return tab[0]==="settings";})?
+        "settings":tabs[0][0];
     if(orgTab==="backup") orgTab=tabs[0][0];
     if(!tabs.some(function(tab){return tab[0]===orgTab;}))
       orgTab=tabs[0][0];
@@ -3323,7 +3326,7 @@
   /* ورژن 2.23: the invitee's organizations, each removable on its own
      (حذف مجموعه) without deleting the whole user. Loaded when the edit
      form opens; see supabase/delete-block-user.sql. */
-  /* ورژن 3.77: organization isolation — a non-program-manager
+  /* ورژن 3.78: organization isolation — a non-program-manager
      sees only the selected organization's membership here; other
      organizations' names/roles never show and cannot be removed. */
   function visibleInviteeOrgs(m){
@@ -3653,17 +3656,16 @@
     if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
     if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
     if(orgTab==="definitions"&&o&&canSeeDefinitionsTab())
-      return (canManageBranches()?branchesPanelHtml(o):"")+
-        accessHtml(o);
+      return branchesPanelHtml(o);
     if(orgTab==="definitions"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
       if(spaces&&spaces.owner) return ownerSettingsHtml();
       if(!o&&!PERSONAL_SPACE_ENABLED)
         return '<section class="card" id="settingsCard"><h2>'+t("settings")+'</h2><div class="msg err" role="status">'+esc(t("noOrgsUser"))+'</div></section>';
       var personal=personalSettingsHtml();
-      if(!o||!canManageOrg()) return personal;
-      return personal+
-        '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>';
+      if(!o) return personal;
+      return personal+accessHtml(o)+
+        (canManageOrg()?'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>':"");
     }
     if(!o) return "";
     if(isOrgBlocked(o) && !(spaces&&spaces.owner))

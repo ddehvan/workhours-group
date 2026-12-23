@@ -16,6 +16,6 @@ for(const dir of [root,dev]){
  assert(auth.includes('data-sign-toggle="branchLat"')&&auth.includes('data-sign-toggle="branchLng"'),'+/- buttons');
  assert(auth.includes('v.charAt(0)==="-"?v.slice(1):"-"+v'),'sign toggle logic');
 }
-assert(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.77'));
-assert(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.90'));
+assert(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.78'));
+assert(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.91'));
 console.log('numeric-ltr-coords ok');

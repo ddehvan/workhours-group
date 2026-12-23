@@ -16,7 +16,9 @@ for(const dir of [root,dev]){
  ok(!auth.includes('<h3>\'+t("financialSettingsTitle")'),'no ambiguous financial settings heading');
  ok(auth.includes('id="userFinancialSettings"><h3>'),'financial edit fold');
  ok((auth.match(/accessPersonChoice/g)||[]).length>=2,'single user combo control');
+ ok(auth.includes('return personal+accessHtml(o)+'),'user definitions in settings tab');
+ ok(auth.includes('canManageOrg()||canSeeAccessTab()'),'settings visible for user definitions');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.77'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.90'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.78'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.91'),'DEV version');
 console.log('user-definitions',n,'checks passed');
