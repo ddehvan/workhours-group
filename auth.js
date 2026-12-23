@@ -1771,7 +1771,7 @@
     return '<section class="card" id="accessSettings" data-no-fold="1">'+
       '<details class="memberOuterFold" id="orgMembersFold"'+
       (memberFoldOpen.orgMembersFold?" open":"")+'><summary><h2>'+
-      t("orgMembersTitle")+' · '+esc(o.name)+'</h2></summary>'+
+      t("orgMembersTitle")+'</h2></summary>'+
       accessPersonHtml(o,"combo")+
       (accessBody.indexOf("accessPersonTypeChoice")>=0?
         memberNestedFold("memberAccessFold",t("accessTab"),
@@ -1793,7 +1793,7 @@
       (roleDefaultsBody?'<section class="card" '+
         'id="roleDefaultsSettings" data-no-fold="1">'+
         memberNestedFold("roleDefaultsFold",
-        t("accessTab")+" · "+esc(o.name),roleDefaultsBody)+
+        t("accessTab"),roleDefaultsBody)+
         '</section>':"");
   }
   function inviteLangOptions(){
@@ -2768,7 +2768,7 @@
         (clockPhotoPreview.error?'<div class="msg err" role="status">'+esc(friendly(clockPhotoPreview.error))+'</div>':'')+
         '<button class="bigBtn teal" id="clockPhotoKeepBtn" type="button">'+esc(t("clockPhotoKeep"))+'</button>'+
         '<button class="bigBtn light" id="clockPhotoRetakeBtn" type="button">'+esc(t("clockPhotoRetake"))+'</button></div>';
-    return '<section class="card" id="clockCard" data-no-fold="1"><h2>'+esc(t("clockTitle"))+' · '+esc(o.name)+'</h2>'+
+    return '<section class="card" id="clockCard" data-no-fold="1"><h2>'+esc(t("clockTitle"))+'</h2>'+
       '<p class="small">'+esc(clockTodayKey())+'</p><div class="clockStatus">'+esc(status)+'</div>'+branchHtml+
       '<button class="bigBtn '+(open?"danger":"teal")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+esc(t(open?"clockOut":"clockIn"))+'</button>'+previewHtml+'</section>'+saleFormHtml(o);
   }
@@ -3597,7 +3597,7 @@
     }).join(""):'<p class="small">'+t(visibleRows.length?"noMemberMatch":"noOrgMembers")+'</p>';
     var body=(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"");
     return inner?'<div id="orgMembersCard">'+body+'</div>':
-      '<section class="card" id="orgMembersCard"><h2>'+t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+body+'</section>';
+      '<section class="card" id="orgMembersCard"><h2>'+t("orgMembersTitle")+'</h2>'+body+'</section>';
   }
 
   /* ورژن 2.53: منوی تنظیمات برنامه قبلی عینا اینجا است — same
@@ -3755,7 +3755,7 @@
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
     if(editingBranch)memberFoldOpen.addBranchFold=true;
     var form=formBody?memberNestedFold("addBranchFold",editingBranch?t("editBranch"):t("addBranch"),formBody,true):'';
-    return '<section class="card" id="branchesCard"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>';
+    return '<section class="card" id="branchesCard"><h2>'+t("branches")+'</h2>'+list+form+'</section>';
   }
   function orgPanelsHtml(){
     normalizeOrgTab();
@@ -3797,7 +3797,7 @@
     var pending=inviteRows.filter(function(i){return i.status==="pending"&&mineInvite(i)&&(!isProgramManager()||i.role==="manager");});
     var pendingPage=listPage("pendingInvites",pending,inviteDraftNow.pendingEditId); var invList=pendingPage.rows.length?pendingPage.rows.map(function(i){var st=inviteEmailState[i.id]||{};var busy=!!st.busy;var canEmail=inviteManage;return '<div class="branchRow"><div><strong>'+esc(i.invitee_name||i.email)+'</strong><div class="small">'+esc(i.email)+' · '+esc(roleLabelFor(o,i.role))+(isProgramManager()?'':' · '+esc(branchNamesOf(memberBranchIds(i))))+'</div></div><span><button class="smallBtn" type="button" data-edit-pending="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("editPending")+'</button> '+(canEmail?'<button class="smallBtn" type="button" data-email-invite="'+esc(i.id)+'"'+(busy?' disabled aria-busy="true"':'')+'>'+t(busy?"emailSending":"emailInvite")+'</button> ':'')+'<button class="smallBtn danger" type="button" data-cancel-invite="'+esc(i.id)+'"'+(busy?' disabled':'')+'>'+t("cancelInvite")+'</button></span></div>'+(canEmail&&st.msg?'<div id="inviteEmailStatus-'+esc(i.id)+'" class="msg '+(st.err?"err":"ok")+'" role="status">'+esc(st.msg)+'</div>':"");}).join("")+pendingPage.moreHtml:'<p class="small">'+t("noPending")+'</p>';
     var d=ensureInviteDraft(o);
-    var inviteForm=inviteManage?'<section class="card" id="inviteFormSection"><h2>'+t("invites")+' · '+esc(o.name)+'</h2>'+((spaces&&spaces.owner)?'<p class="small">'+t("transferNote")+'</p>':'')+(d.draftId?'<p class="small"><strong>'+t("draftInvites")+'</strong> · '+t("draftInviteNote")+'</p>':'')+(d.pendingEditId?'<p class="small"><strong>'+t("pendingInvites")+'</strong> · '+t("pendingEditNote")+'</p>':'')+
+    var inviteForm=inviteManage?'<section class="card" id="inviteFormSection"><h2>'+t("invites")+'</h2>'+((spaces&&spaces.owner)?'<p class="small">'+t("transferNote")+'</p>':'')+(d.draftId?'<p class="small"><strong>'+t("draftInvites")+'</strong> · '+t("draftInviteNote")+'</p>':'')+(d.pendingEditId?'<p class="small"><strong>'+t("pendingInvites")+'</strong> · '+t("pendingEditNote")+'</p>':'')+
       '<label class="f" for="inviteName">'+t("inviteName")+'</label><input id="inviteName" name="invite-name" autocomplete="off" value="'+esc(d.name)+'">'+
       '<label class="f" for="inviteEmail">'+t("inviteEmail")+'</label><input id="inviteEmail" name="invite-email" type="email" inputmode="email" autocomplete="off" value="'+esc(d.email)+'">'+
       ((d.draftId||d.pendingEditId)?'<label class="f">'+t("orgName")+'</label>'+choiceHtml("inviteOrg",dedupeOrgs(spaces.orgs||[]).map(function(x){return {value:x.id,label:x.name,meta:x.currency||""};}),d.orgChoiceId||o.id,null,t("orgName")):'')+
