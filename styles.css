@@ -471,3 +471,7 @@ details[open]>summary{margin-bottom:var(--panel-gap)}
 .bigBtn{margin:var(--panel-gap) 0}
 .btn{margin-top:var(--panel-gap)}
 .userIdentity{margin:0 0 var(--panel-gap)}
+
+.clockMapLink{display:block;margin-top:8px;padding:9px;border:1.5px solid var(--accent,#0b6b78);border-radius:11px;text-align:center;text-decoration:none;font-weight:700;color:var(--accent,#0b6b78);background:#fff}
+.clockEditMaps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.clockEditMaps .clockMapLink{margin-top:0}

@@ -467,9 +467,9 @@
   /* Davoud Dec 23: مسیج‌باکس‌ها شکیل و متناظر با تم انتخابی؛
      پس‌زمینه صفحه تیره و مشکی نیست، لایه روشن هم‌رنگ تم است. */
   var MSG_BOX_STR={
-    en:{msgBoxYes:"Yes, continue",msgBoxCancel:"Cancel",geofenceOnPunch:"Clock in/out only inside the selected department area",outsideGeofence:"You are not inside the allowed area.",branchLocationRequired:"Department location is required: enter latitude, longitude and radius.",branchLocationNotDefinedEmployee:"This department location has not been defined. Please contact the organization manager to define it.",branchLocationCompleteManager:"This department location is incomplete. Please complete its latitude, longitude and allowed radius in Definitions, Departments.",geofenceLocationFailed:"Your location could not be read, so clock in/out was not recorded.",geofenceLocationPrompt:"Turn on phone location and allow location access for clock in/out. Without it, no photo is taken and clock in/out is not recorded.",geofenceLocationRetry:"Try again"},
-    fa:{msgBoxYes:"بله، ادامه بده",msgBoxCancel:"انصراف",geofenceOnPunch:"ورود و خروج فقط در محدوده بخش انتخاب‌شده",outsideGeofence:"شما در محدوده نیستید",branchLocationRequired:"لوکیشن بخش ضروری است: عرض و طول جغرافیایی و شعاع را وارد کنید.",branchLocationNotDefinedEmployee:"لوکیشن این بخش تعریف نشده است. لطفا با مدیر مجموعه تماس بگیرید تا آن را تعریف کند.",branchLocationCompleteManager:"لوکیشن این بخش کامل نیست. لطفا در تعاریف، بخش‌ها، عرض و طول جغرافیایی و شعاع مجاز را کامل کنید.",geofenceLocationFailed:"موقعیت شما خوانده نشد و ورود و خروج ثبت نشد.",geofenceLocationPrompt:"لوکیشن گوشی را روشن کنید و برای ورود و خروج اجازه موقعیت بدهید. بدون آن عکس گرفته نمی‌شود و ورود و خروج ثبت نمی‌شود.",geofenceLocationRetry:"تلاش دوباره"},
-    tr:{msgBoxYes:"Evet, devam et",msgBoxCancel:"Vazgeç",geofenceOnPunch:"Giriş/çıkış yalnızca seçili bölüm alanında",outsideGeofence:"İzin verilen alanın içinde değilsiniz.",branchLocationRequired:"Bölüm konumu zorunludur: enlem, boylam ve yarıçapı girin.",branchLocationNotDefinedEmployee:"Bu bölümün konumu tanımlanmamış. Tanımlaması için lütfen kuruluş yöneticisiyle iletişime geçin.",branchLocationCompleteManager:"Bu bölümün konumu eksik. Lütfen Tanımlar, Bölümler altında enlem, boylam ve izin verilen yarıçapı tamamlayın.",geofenceLocationFailed:"Konumunuz okunamadı, giriş/çıkış kaydedilmedi.",geofenceLocationPrompt:"Giriş/çıkış için telefon konumunu açın ve konum izni verin. Konum olmadan fotoğraf çekilmez ve giriş/çıkış kaydedilmez.",geofenceLocationRetry:"Tekrar dene"},
+    en:{msgBoxYes:"Yes, continue",msgBoxCancel:"Cancel",geofenceOnPunch:"Clock in/out only inside the selected department area",outsideGeofence:"You are not inside the allowed area.",branchLocationRequired:"Department location is required: enter latitude, longitude and radius.",branchLocationNotDefinedEmployee:"This department location has not been defined. Please contact the organization manager to define it.",branchLocationCompleteManager:"This department location is incomplete. Please complete its latitude, longitude and allowed radius in Definitions, Departments.",geofenceLocationFailed:"Your location could not be read, so clock in/out was not recorded.",geofenceLocationPrompt:"Turn on phone location and allow location access for clock in/out. Without it, no photo is taken and clock in/out is not recorded.",geofenceLocationRetry:"Try again",viewOnMap:"View on map",mapIn:"Clock-in location on map",mapOut:"Clock-out location on map"},
+    fa:{msgBoxYes:"بله، ادامه بده",msgBoxCancel:"انصراف",geofenceOnPunch:"ورود و خروج فقط در محدوده بخش انتخاب‌شده",outsideGeofence:"شما در محدوده نیستید",branchLocationRequired:"لوکیشن بخش ضروری است: عرض و طول جغرافیایی و شعاع را وارد کنید.",branchLocationNotDefinedEmployee:"لوکیشن این بخش تعریف نشده است. لطفا با مدیر مجموعه تماس بگیرید تا آن را تعریف کند.",branchLocationCompleteManager:"لوکیشن این بخش کامل نیست. لطفا در تعاریف، بخش‌ها، عرض و طول جغرافیایی و شعاع مجاز را کامل کنید.",geofenceLocationFailed:"موقعیت شما خوانده نشد و ورود و خروج ثبت نشد.",geofenceLocationPrompt:"لوکیشن گوشی را روشن کنید و برای ورود و خروج اجازه موقعیت بدهید. بدون آن عکس گرفته نمی‌شود و ورود و خروج ثبت نمی‌شود.",geofenceLocationRetry:"تلاش دوباره",viewOnMap:"مشاهده روی نقشه",mapIn:"لوکیشن ورود روی نقشه",mapOut:"لوکیشن خروج روی نقشه"},
+    tr:{msgBoxYes:"Evet, devam et",msgBoxCancel:"Vazgeç",geofenceOnPunch:"Giriş/çıkış yalnızca seçili bölüm alanında",outsideGeofence:"İzin verilen alanın içinde değilsiniz.",branchLocationRequired:"Bölüm konumu zorunludur: enlem, boylam ve yarıçapı girin.",branchLocationNotDefinedEmployee:"Bu bölümün konumu tanımlanmamış. Tanımlaması için lütfen kuruluş yöneticisiyle iletişime geçin.",branchLocationCompleteManager:"Bu bölümün konumu eksik. Lütfen Tanımlar, Bölümler altında enlem, boylam ve izin verilen yarıçapı tamamlayın.",geofenceLocationFailed:"Konumunuz okunamadı, giriş/çıkış kaydedilmedi.",geofenceLocationPrompt:"Giriş/çıkış için telefon konumunu açın ve konum izni verin. Konum olmadan fotoğraf çekilmez ve giriş/çıkış kaydedilmez.",geofenceLocationRetry:"Tekrar dene",viewOnMap:"Haritada gör",mapIn:"Giriş konumunu haritada gör",mapOut:"Çıkış konumunu haritada gör"},
     fr:{msgBoxYes:"Oui, continuer",msgBoxCancel:"Annuler"},
     az:{msgBoxYes:"Bəli, davam et",msgBoxCancel:"Ləğv et"},
     es:{msgBoxYes:"Sí, continuar",msgBoxCancel:"Cancelar"},
@@ -2240,12 +2240,18 @@
       });
     });
   }
-  function clockPunchHtml(label,time,photoLabel,path){
+  function clockMapHtml(lat,lng,label){
+    lat=Number(lat);lng=Number(lng);
+    if(!isFinite(lat)||!isFinite(lng)||lat<-90||lat>90||lng<-180||lng>180)return "";
+    var url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(lat+","+lng);
+    return '<a class="clockMapLink" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label)+'">📍 '+esc(t("viewOnMap"))+'</a>';
+  }
+  function clockPunchHtml(label,time,photoLabel,path,lat,lng,mapLabel){
     var url=path?clockPhotoUrls[path]:"";
     var photo=url?
       '<figure class="clockPunchPhoto"><img src="'+esc(url)+'" alt="'+esc(photoLabel)+'"><figcaption>'+esc(photoLabel)+'</figcaption></figure>':
       '<div class="clockPunchPhoto clockPunchPhotoEmpty" aria-label="'+esc(photoLabel)+'"><span>'+esc(photoLabel)+'</span><b>—</b></div>';
-    return '<section class="clockPunch"><div class="clockPunchHead"><span>'+esc(label)+'</span><b dir="ltr">'+esc(time)+'</b></div>'+photo+'</section>';
+    return '<section class="clockPunch"><div class="clockPunchHead"><span>'+esc(label)+'</span><b dir="ltr">'+esc(time)+'</b></div>'+photo+clockMapHtml(lat,lng,mapLabel)+'</section>';
   }
   function periodShortLabel(period,key){
     var short={en:{range:"Range",week:"Weekly",biweekly:"2 weeks",month:"Monthly"},fa:{range:"بازه",week:"هفتگی",biweekly:"دو هفته",month:"ماهانه"},tr:{range:"Aralık",week:"Haftalık",biweekly:"2 hafta",month:"Aylık"}};
@@ -2267,8 +2273,8 @@
       var photos=clockPhotoPaths(r);
       return '<article class="clockRecord"><div class="clockRecordHead"><strong dir="ltr">'+esc(r.record_date||"")+'</strong><strong dir="ltr">'+(h==null?"—":h.toFixed(2))+' '+esc(t("clockHours"))+'</strong></div>'+
         '<div class="clockRecordPunches">'+
-        clockPunchHtml(t("clockIn"),clockTime(r.clock_in),t("photoIn"),photos.inPath)+
-        clockPunchHtml(t("clockOut"),clockTime(r.clock_out),t("photoOut"),photos.outPath)+'</div>'+
+        clockPunchHtml(t("clockIn"),clockTime(r.clock_in),t("photoIn"),photos.inPath,r.clock_in_lat!=null?r.clock_in_lat:(!r.clock_out?r.lat:null),r.clock_in_lng!=null?r.clock_in_lng:(!r.clock_out?r.lng:null),t("mapIn"))+
+        clockPunchHtml(t("clockOut"),clockTime(r.clock_out),t("photoOut"),photos.outPath,r.clock_out_lat!=null?r.clock_out_lat:(r.clock_out?r.lat:null),r.clock_out_lng!=null?r.clock_out_lng:(r.clock_out?r.lng:null),t("mapOut"))+'</div>'+
         ((branchName[r.branch_id]||recorder)?'<div class="clockRecordMeta">'+(branchName[r.branch_id]?'<span>'+esc(t("branches"))+': <bdi>'+esc(branchName[r.branch_id])+'</bdi></span>':"")+
         (recorder?'<span>'+esc(t("manualRecordedBy"))+': <bdi>'+esc(recorder)+'</bdi></span>':"")+'</div>':"")+
         actions+'</article>';
@@ -2805,6 +2811,10 @@
       '<input id="manualClockOut" type="time" value="'+
       esc(editing?manualClockTime(editing.clock_out,o):"")+'">'+
       branchHtml+
+      (editing?'<div class="clockEditMaps">'+
+        clockMapHtml(editing.clock_in_lat!=null?editing.clock_in_lat:(!editing.clock_out?editing.lat:null),editing.clock_in_lng!=null?editing.clock_in_lng:(!editing.clock_out?editing.lng:null),t("mapIn"))+
+        clockMapHtml(editing.clock_out_lat!=null?editing.clock_out_lat:(editing.clock_out?editing.lat:null),editing.clock_out_lng!=null?editing.clock_out_lng:(editing.clock_out?editing.lng:null),t("mapOut"))+
+        '</div>':"")+
       '<button class="bigBtn teal" id="manualClockSaveBtn" type="button"'+
       (manualClockBusy?" disabled":"")+'>'+
       esc(t("manualClockSave"))+'</button>'+
