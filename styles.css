@@ -437,3 +437,14 @@ details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOut
 .clockPeriodNav .clockNavBtn{width:38px;height:40px}
 .clockPeriodRange{min-width:0;overflow:hidden;font-size:clamp(11.5px,3.4vw,13.5px);letter-spacing:-.4px}
 @media(max-width:420px){.clockPeriodRange{font-size:clamp(11.5px,3.4vw,13px)}}
+
+/* Davoud Dec 23: nested boxes were narrow — slim inner padding/margins
+   so content gets maximum width, no structure change. */
+main{padding-inline:10px}
+.card,.hero{padding:12px 10px}
+details .sectionFold,details .reportFold,details .memberNestedFold,details .memberNestedFold.boxedFold,details details .sectionFold,details details .reportFold,details .memberNestedFold .memberNestedFold{margin-inline-start:0;padding:12px 10px}
+.card.foldWrapCard>details.sectionFold,.card.foldWrapCard>details.reportFold,.card.foldWrapCard>details.memberOuterFold,.card.foldWrapCard>details.memberNestedFold{padding:12px 10px;margin-inline-start:0}
+details .card.foldWrapCard>details.sectionFold,details .card.foldWrapCard>details.reportFold,details .card.foldWrapCard>details.memberOuterFold,details .card.foldWrapCard>details.memberNestedFold{margin-inline-start:0}
+#userCard>details.sectionFold.userFold{margin-inline-start:0;padding:12px 10px}
+.clockRecord{padding:10px 8px}
+.clockPunch{padding:8px 6px}
