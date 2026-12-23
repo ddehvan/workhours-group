@@ -14,3 +14,13 @@ const pm=true;
 const mine=rows.filter(m=>!!m.user_id&&(!pm||m.role==="manager"||m.role==="assistant_manager"));
 ok(mine.length===2&&mine[0].user_id==="x","X معاون and Y مدیر shown, employee hidden for PM");
 console.log("demoted-manager-invitee tests passed:",n);
+/* 4.25: edit form for PM includes معاون and actual role, so
+   opening Arsham (assistant_manager) defaults to معاون and an
+   unchanged save sends assistant_manager, promoting nobody. */
+const devAuth=fs.readFileSync(path.join(root,"..","workhours-group-dev","auth.js"),"utf8");
+for(const src of [auth,devAuth]){
+  ok(src.includes('isProgramManager()?["manager","assistant_manager"]'),"PM edit options include deputy");
+  ok(src.includes('if(m.role&&rs.indexOf(m.role)<0)rs.push(m.role)'),"actual role always in edit options");
+  ok(!src.includes('isProgramManager()?["manager"]:allRolesOf'),"manager-only edit default gone");
+}
+console.log("demoted-manager edit-role tests passed");
