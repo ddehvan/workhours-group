@@ -3606,7 +3606,9 @@
     /* ورژن 2.66: registered-but-not-accepted people appear here
        as در انتظار تایید; draft/unregistered stay in draft/pending
        lists. After acceptance pending invitation disappears. */
-    var mine=memberRows.filter(isMyInviteeMember).filter(function(m){return !!m.user_id&&(!isProgramManager()||m.role==="manager");}).filter(function(m){
+    /* Davoud Dec 23: X invited as manager, then Y manager same org
+       demotes X to معاون; X stays in program manager invitees. */
+    var mine=memberRows.filter(isMyInviteeMember).filter(function(m){return !!m.user_id&&(!isProgramManager()||m.role==="manager"||m.role==="assistant_manager");}).filter(function(m){
       var waiting=m.status==="waiting_acceptance" ||
         (!m.membership_id && Number(m.pending_count||0)>0);
       return waiting || (selOrg ? m.membership_org_id===selOrg.id
