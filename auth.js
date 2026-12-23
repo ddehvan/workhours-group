@@ -467,9 +467,9 @@
   /* Davoud Dec 23: مسیج‌باکس‌ها شکیل و متناظر با تم انتخابی؛
      پس‌زمینه صفحه تیره و مشکی نیست، لایه روشن هم‌رنگ تم است. */
   var MSG_BOX_STR={
-    en:{msgBoxYes:"Yes, continue",msgBoxCancel:"Cancel",geofenceOnPunch:"Clock in/out only inside the selected department area",outsideGeofence:"You are not inside the allowed area.",branchLocationRequired:"Department location is required: enter latitude, longitude and radius.",geofenceLocationFailed:"Your location could not be read, so clock in/out was not recorded."},
-    fa:{msgBoxYes:"بله، ادامه بده",msgBoxCancel:"انصراف",geofenceOnPunch:"ورود و خروج فقط در محدوده بخش انتخاب‌شده",outsideGeofence:"شما در محدوده نیستید",branchLocationRequired:"لوکیشن بخش ضروری است: عرض و طول جغرافیایی و شعاع را وارد کنید.",geofenceLocationFailed:"موقعیت شما خوانده نشد و ورود و خروج ثبت نشد."},
-    tr:{msgBoxYes:"Evet, devam et",msgBoxCancel:"Vazgeç",geofenceOnPunch:"Giriş/çıkış yalnızca seçili bölüm alanında",outsideGeofence:"İzin verilen alanın içinde değilsiniz.",branchLocationRequired:"Bölüm konumu zorunludur: enlem, boylam ve yarıçapı girin.",geofenceLocationFailed:"Konumunuz okunamadı, giriş/çıkış kaydedilmedi."},
+    en:{msgBoxYes:"Yes, continue",msgBoxCancel:"Cancel",geofenceOnPunch:"Clock in/out only inside the selected department area",outsideGeofence:"You are not inside the allowed area.",branchLocationRequired:"Department location is required: enter latitude, longitude and radius.",geofenceLocationFailed:"Your location could not be read, so clock in/out was not recorded.",geofenceLocationPrompt:"Turn on phone location and allow location access for clock in/out. Without it, no photo is taken and clock in/out is not recorded.",geofenceLocationRetry:"Try again"},
+    fa:{msgBoxYes:"بله، ادامه بده",msgBoxCancel:"انصراف",geofenceOnPunch:"ورود و خروج فقط در محدوده بخش انتخاب‌شده",outsideGeofence:"شما در محدوده نیستید",branchLocationRequired:"لوکیشن بخش ضروری است: عرض و طول جغرافیایی و شعاع را وارد کنید.",geofenceLocationFailed:"موقعیت شما خوانده نشد و ورود و خروج ثبت نشد.",geofenceLocationPrompt:"لوکیشن گوشی را روشن کنید و برای ورود و خروج اجازه موقعیت بدهید. بدون آن عکس گرفته نمی‌شود و ورود و خروج ثبت نمی‌شود.",geofenceLocationRetry:"تلاش دوباره"},
+    tr:{msgBoxYes:"Evet, devam et",msgBoxCancel:"Vazgeç",geofenceOnPunch:"Giriş/çıkış yalnızca seçili bölüm alanında",outsideGeofence:"İzin verilen alanın içinde değilsiniz.",branchLocationRequired:"Bölüm konumu zorunludur: enlem, boylam ve yarıçapı girin.",geofenceLocationFailed:"Konumunuz okunamadı, giriş/çıkış kaydedilmedi.",geofenceLocationPrompt:"Giriş/çıkış için telefon konumunu açın ve konum izni verin. Konum olmadan fotoğraf çekilmez ve giriş/çıkış kaydedilmez.",geofenceLocationRetry:"Tekrar dene"},
     fr:{msgBoxYes:"Oui, continuer",msgBoxCancel:"Annuler"},
     az:{msgBoxYes:"Bəli, davam et",msgBoxCancel:"Ləğv et"},
     es:{msgBoxYes:"Sí, continuar",msgBoxCancel:"Cancelar"},
@@ -522,7 +522,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  function askConfirm(text){
+  function askConfirm(text,yesLabel,cancelLabel){
     return new Promise(function(resolve){
       var old=document.querySelector(".msgBoxBackdrop");
       if(old)old.remove();
@@ -535,8 +535,8 @@
         '<button type="button" class="msgBoxCancel"></button>'+
         '<button type="button" class="msgBoxYes"></button></div></div>';
       wrap.querySelector(".msgBoxText").textContent=String(text||"");
-      wrap.querySelector(".msgBoxYes").textContent=t("msgBoxYes");
-      wrap.querySelector(".msgBoxCancel").textContent=t("msgBoxCancel");
+      wrap.querySelector(".msgBoxYes").textContent=yesLabel||t("msgBoxYes");
+      wrap.querySelector(".msgBoxCancel").textContent=cancelLabel||t("msgBoxCancel");
       document.body.appendChild(wrap);
       var prev=document.activeElement;
       function done(v){
@@ -2907,6 +2907,23 @@
     });
     return clockGpsPromise;
   }
+  function requestFreshClockGps(o){
+    /* Davoud Dec 23: with geofence on, every punch attempt asks
+       the phone for location again. Never reuse a cached position:
+       location may have been turned off or permission denied since
+       the last reading. Failure resolves null and clears the cache,
+       so no photo and no punch can follow from a stale position. */
+    clockGps=null;clockGpsAt=0;clockGpsOrg=o.id;
+    if(!navigator.geolocation)return Promise.resolve(null);
+    return new Promise(function(resolve){
+      navigator.geolocation.getCurrentPosition(function(pos){
+        clockGps={lat:pos.coords.latitude,lng:pos.coords.longitude,
+          accuracy:pos.coords.accuracy};
+        clockGpsAt=Date.now();resolve(clockGps);
+      },function(){clockGps=null;clockGpsAt=0;resolve(null);},
+      {enableHighAccuracy:true,timeout:10000,maximumAge:0});
+    });
+  }
   function clockOpen(){ var open=null; clockRows.forEach(function(r){ if(r.clock_in&&!r.clock_out&&(!open||r.clock_in>open.clock_in))open=r; }); return open; }
   function clockHtml(o){
     var open=clockOpen();
@@ -3283,16 +3300,25 @@
         lastActionSection="clockCard";render();return;
       }
       clockBusy=true;render();
-      ensureClockGps(o,true).then(function(gps){
-        if(!gps){clockBusy=false;msgSeq++;
+      /* Ask again on every attempt. If location is off or denied,
+         show the enable-location prompt; retry asks the phone
+         again, cancel records nothing and takes no photo. */
+      (async function attemptGeofence(){
+        var gps=await requestFreshClockGps(o);
+        if(!gps){
+          var retry=await askConfirm(t("geofenceLocationPrompt"),
+            t("geofenceLocationRetry"),t("msgBoxCancel"));
+          if(retry){attemptGeofence();return;}
+          clockBusy=false;msgSeq++;
           msg=t("geofenceLocationFailed");msgErr=true;
-          lastActionSection="clockCard";render();return;}
+          lastActionSection="clockCard";render();return;
+        }
         if(clockDistanceM(gps,branch)>Number(branch.radius_m)){
           clockBusy=false;msgSeq++;msg=t("outsideGeofence");
           msgErr=true;lastActionSection="clockCard";render();return;
         }
         clockBusy=false;start(gps);
-      });
+      })();
       return;
     }
     pending.gpsPromise=Promise.race([ensureClockGps(o),
