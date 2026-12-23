@@ -2255,7 +2255,7 @@
     wrap.setAttribute("aria-modal","true");wrap.setAttribute("aria-label",label||t("clockPhoto"));
     wrap.innerHTML='<div class="clockPhotoViewerBar"><span></span>'+
       '<button type="button" class="clockPhotoViewerClose" aria-label="'+esc(t("closePhoto"))+'">\u00d7</button></div>'+
-      '<img alt="" draggable="false">';
+      '<img alt="">';
     wrap.querySelector(".clockPhotoViewerBar span").textContent=label||t("clockPhoto");
     var img=wrap.querySelector("img");img.src=url;img.alt=label||t("clockPhoto");
     function done(){
@@ -2264,8 +2264,12 @@
     }
     function onKey(e){if(e.key==="Escape"){e.preventDefault();done();}}
     wrap.querySelector(".clockPhotoViewerClose").onclick=done;
-    wrap.addEventListener("click",function(e){if(e.target===wrap||e.target===img)done();});
-    wrap.addEventListener("contextmenu",function(e){e.preventDefault();});
+    var longPressAt=0;
+    wrap.addEventListener("contextmenu",function(){longPressAt=Date.now();});
+    wrap.addEventListener("click",function(e){
+      if(longPressAt&&Date.now()-longPressAt<1500){longPressAt=0;return;}
+      if(e.target===wrap||e.target===img)done();
+    });
     document.addEventListener("keydown",onKey,true);
     document.body.appendChild(wrap);
     wrap.querySelector(".clockPhotoViewerClose").focus();
@@ -2273,7 +2277,7 @@
   function clockPunchHtml(label,time,photoLabel,path,lat,lng,mapLabel){
     var url=path?clockPhotoUrls[path]:"";
     var photo=url?
-      '<figure class="clockPunchPhoto"><button type="button" class="clockPunchPhotoBtn" data-clock-photo="'+esc(path)+'" data-clock-photo-label="'+esc(photoLabel)+'" aria-label="'+esc(t("viewPhoto"))+': '+esc(photoLabel)+'"><img src="'+esc(url)+'" alt="'+esc(photoLabel)+'" draggable="false"></button><figcaption>'+esc(photoLabel)+'</figcaption></figure>':
+      '<figure class="clockPunchPhoto"><button type="button" class="clockPunchPhotoBtn" data-clock-photo="'+esc(path)+'" data-clock-photo-label="'+esc(photoLabel)+'" aria-label="'+esc(t("viewPhoto"))+': '+esc(photoLabel)+'"><img src="'+esc(url)+'" alt="'+esc(photoLabel)+'"></button><figcaption>'+esc(photoLabel)+'</figcaption></figure>':
       '<div class="clockPunchPhoto clockPunchPhotoEmpty" aria-label="'+esc(photoLabel)+'"><span>'+esc(photoLabel)+'</span><b>—</b></div>';
     return '<section class="clockPunch"><div class="clockPunchHead"><span>'+esc(label)+'</span><b dir="ltr">'+esc(time)+'</b></div>'+photo+clockMapHtml(lat,lng,mapLabel)+'</section>';
   }
@@ -4468,8 +4472,11 @@
   function bind() {
     var b;
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-photo]"),function(btn){
-      btn.onclick=function(){openClockPhotoViewer(clockPhotoUrls[btn.getAttribute("data-clock-photo")],btn.getAttribute("data-clock-photo-label"));};
-      btn.oncontextmenu=function(e){e.preventDefault();return false;};
+      btn.onclick=function(){
+        if(btn._clockPhotoLongPressAt&&Date.now()-btn._clockPhotoLongPressAt<1500){btn._clockPhotoLongPressAt=0;return;}
+        openClockPhotoViewer(clockPhotoUrls[btn.getAttribute("data-clock-photo")],btn.getAttribute("data-clock-photo-label"));
+      };
+      btn.oncontextmenu=function(){btn._clockPhotoLongPressAt=Date.now();};
     });
     Array.prototype.forEach.call(document.querySelectorAll(".clockPhotoNoCallout"),function(img){
       img.oncontextmenu=function(e){e.preventDefault();return false;};

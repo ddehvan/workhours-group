@@ -476,9 +476,10 @@ details[open]>summary{margin-bottom:var(--panel-gap)}
 .clockEditMaps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .clockEditMaps .clockMapLink{margin-top:0}
 
-/* Davoud Dec 23: tap clock photo opens full in-app viewer; no long-press menu. */
-.clockPunchPhotoBtn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.clockPunchPhotoBtn img,.clockPhotoNoCallout,.clockPhotoViewer img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+/* Davoud Dec 23: tap clock photo opens full in-app viewer; long press keeps the native image menu. */
+.clockPunchPhotoBtn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.clockPunchPhotoBtn img,.clockPhotoViewer img{-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.clockPhotoNoCallout{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 .clockPunchPhotoBtn:focus-visible{outline:3px solid var(--th-head2,#0b6b78);outline-offset:2px;border-radius:11px}
 .clockPhotoViewer{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:color-mix(in srgb,var(--th-dark,#12312b) 92%,transparent);animation:msgBoxFade .18s ease-out}
 .clockPhotoViewerBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-size:18px;font-weight:800}
