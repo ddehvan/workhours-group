@@ -9,7 +9,7 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
  ok(auth.includes("p.edit_financial_settings||p.edit_records||p.manage_members"),dir+" permitted");
  ok(auth.includes("payItemsManageHtml(o)"),dir+" manage card");
  ok(!auth.includes('hybridChoiceHtml("payItemPerson"')&&auth.includes("selectedReportPerson(o).membership_id"),dir+" selected report person");
- ok(auth.includes('value:"deduction"')&&auth.includes('value:"addition"'),dir+" both types");
+ ok(auth.includes('"deduction"')&&auth.includes('"addition"')&&!auth.includes('hybridChoiceHtml("payItemType"'),dir+" separate types");
  ok(auth.includes("data-edit-pay-item")&&auth.includes("data-delete-pay-item"),dir+" edit delete");
  ok(auth.includes("payItemOccurrences"),dir+" recurring report");
  ok(client.includes("payItemTargets")&&client.includes("listPayItems"),dir+" client lists");
@@ -27,9 +27,9 @@ ok(!sql.includes("--"),"comment-free SQL");
 ok(sql.split("\n").every(x=>x.length<=38),"short SQL lines");
 for(const f of ["schema.sql","setup.sql"])
  ok(fs.readFileSync(path.join(root,"supabase",f),"utf8").includes("records_guard_pay_items"),f+" canonical");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.78"),"normal version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v217"),"normal cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 3.98"),"normal version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v237"),"normal cache");
 const dev=path.join(root,"..","workhours-group-dev");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.91"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v92"),"DEV cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 2.11"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v112"),"DEV cache");
 console.log("pay-items tests passed:",n);

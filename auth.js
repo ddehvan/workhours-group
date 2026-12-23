@@ -1847,6 +1847,7 @@
   var reportPeople=[], reportPersonId="", reportPersonOrgId="";
   var REPORT_PAGE=10, reportClockShown=REPORT_PAGE, reportSalesShown=REPORT_PAGE;
   var reportClockOpen=false, reportSalesOpen=false, reportPayItemsOpen=false, reportPayItemsShown=REPORT_PAGE;
+  var reportDeductionsOpen=false, reportAdditionsOpen=false, reportDeductionsShown=REPORT_PAGE, reportAdditionsShown=REPORT_PAGE;
   if(updateRestore){
     reportClockOpen=!!updateRestore.reportClockOpen;
     reportSalesOpen=!!updateRestore.reportSalesOpen;
@@ -1858,7 +1859,7 @@
     if(typeof updateRestore.clockOffset==="number")clockOffset=updateRestore.clockOffset;
     clockRangeFrom=updateRestore.clockRangeFrom||""; clockRangeTo=updateRestore.clockRangeTo||"";
   }
-  function resetReportShown(){reportClockShown=REPORT_PAGE;reportSalesShown=REPORT_PAGE;reportPayItemsShown=REPORT_PAGE;}
+  function resetReportShown(){reportClockShown=REPORT_PAGE;reportSalesShown=REPORT_PAGE;reportPayItemsShown=REPORT_PAGE;reportDeductionsShown=REPORT_PAGE;reportAdditionsShown=REPORT_PAGE;}
   function reportMoreHtml(kind,shown,total){
     if(total<=shown)return "";
     return '<p class="small">'+esc(t("memberCount").replace("{shown}",shown).replace("{total}",total))+'</p>'+
@@ -2404,34 +2405,34 @@
       lastActionSection="ownPayReportCard";render();});
   }
 
-  function payItemsManageHtml(o,viewOnly){
-    if(!canManagePayItems(o))return "";
-    var person=selectedReportPerson(o);
-    var target=(payItemTargets||[]).find(function(m){
-      return m.membership_id===person.membership_id;});
-    if(!target)return "";
+  /* Davoud Dec 23: کسورات و اضافات کامل از هم جدا هستند؛
+     یک کشویی کسورات و یک کشویی اضافات، هر کدام فیلدها،
+     فهرست و ذخیره خودش. فیلدها یکی نیستند: کسورات مبلغ کل
+     و قسط و تعداد ماه دارد، اضافات فقط عنوان و مبلغ و
+     تاریخ و تکرار. علت ثبت نشدن اضافات هم همین بود:
+     نوع بعد از render خوانده می‌شد و فرم به پیش‌فرض کسورات
+     برمی‌گشت، پس اضافات به اسم کسورات ذخیره می‌شد. */
+  function payItemSectionHtml(o,person,type,viewOnly){
+    var isDed=type==="deduction", p=isDed?"deduction":"addition";
     var editing=(payItemRows||[]).find(function(r){
-      return r.id===editingPayItemId&&
+      return r.id===editingPayItemId&&r.type===type&&
         r.membership_id===person.membership_id;});
-    var selectedRows=(payItemRows||[]).filter(function(r){
-      return r.membership_id===person.membership_id;});
-    var shown=Math.min(reportPayItemsShown,selectedRows.length);
+    var rowsAll=(payItemRows||[]).filter(function(r){
+      return r.type===type&&r.membership_id===person.membership_id;});
+    var shownCount=isDed?reportDeductionsShown:reportAdditionsShown;
+    var shown=Math.min(shownCount,rowsAll.length);
     var range=clockRange(o), periodTotal=0;
-    selectedRows.forEach(function(r){
-      var count=payItemOccurrences(r,range);
-      periodTotal+=(r.type==="deduction"?-1:1)*
-        payItemAmountInRange(r,range);
-    });
-    var rows=selectedRows.slice(0,shown).map(function(r){
+    rowsAll.forEach(function(r){
+      periodTotal+=(isDed?-1:1)*payItemAmountInRange(r,range);});
+    var rows=rowsAll.slice(0,shown).map(function(r){
       return '<div class="payRecordRow"><div class="payRecordHead"><span>'+
-        esc(t(r.type==="deduction"?"payDeduction":"payAddition"))+
-        ' · '+esc(r.title||"")+'</span><span dir="ltr">'+
-        (r.type==="deduction"?"-":"+")+
-        esc(payMoney(o,r.amount))+'</span></div>'+
+        esc(r.title||"")+'</span><span dir="ltr">'+
+        (isDed?"-":"+")+esc(payMoney(o,r.amount))+'</span></div>'+
         '<div class="small"><span dir="ltr">'+esc(r.record_date||"")+
         '</span> · '+esc(t(r.recurring?
           "payItemRecurring":"payItemOneTime"))+
-        (payItemScheduleText(o,r)?'<br>'+esc(payItemScheduleText(o,r)):"")+
+        (isDed&&payItemScheduleText(o,r)?
+          '<br>'+esc(payItemScheduleText(o,r)):"")+
         '</div>'+(viewOnly?"":'<div class="saleActions">'+
         '<button class="smallBtn" type="button" data-edit-pay-item="'+
         esc(r.id)+'"'+(payItemBusy?" disabled":"")+'>'+
@@ -2441,103 +2442,122 @@
         (payItemBusy?" disabled":"")+'>'+esc(t("deleteBranch"))+
         '</button></div>')+'</div>';
     }).join("");
-    if(viewOnly)return '<section class="card" id="payItemsCard">'+
-      (rows||'<p class="small">'+esc(t("payItemNone"))+'</p>')+
-      reportMoreHtml("payItems",shown,selectedRows.length)+
-      '</section>';
-    return '<section class="card" id="payItemsCard">'+
-      '<details class="reportFold" id="reportPayItemsDetails"'+
-      (reportPayItemsOpen||editing?" open":"")+'>'+
-      '<summary>'+reportHeading("h2",t("payItemsManage"),
+    var title=t(isDed?"payDeductionList":"payAdditionList");
+    var list=(rows||'<p class="small">'+esc(t("payItemNone"))+'</p>')+
+      reportMoreHtml(p+"s",shown,rowsAll.length);
+    if(viewOnly)return '<section class="card" id="'+p+'Card">'+
+      '<details class="reportFold" id="'+p+'Details"'+
+      ((isDed?reportDeductionsOpen:reportAdditionsOpen)?" open":"")+'>'+
+      '<summary>'+reportHeading("h3",title,
         person.is_self?"":reportPersonName(o))+
       '<span class="reportFoldTotal" dir="ltr">'+
-      esc(payMoney(o,periodTotal))+'</span></summary>'+
-
-      '<label class="f">'+esc(t("payItemType"))+'</label>'+
-      hybridChoiceHtml("payItemType",[
-        {value:"deduction",label:t("payDeduction")},
-        {value:"addition",label:t("payAddition")}],
-        editing?editing.type:"deduction",t("payItemType"))+
-      '<label class="f" for="payItemTitle">'+
+      esc(payMoney(o,periodTotal))+'</span></summary>'+list+
+      '</details></section>';
+    var form='<label class="f" for="'+p+'Title">'+
       esc(t("payItemTitle"))+'</label>'+
-      '<input id="payItemTitle" type="text" autocomplete="off" value="'+
+      '<input id="'+p+'Title" type="text" autocomplete="off" value="'+
       esc(editing?editing.title||"":"")+'">'+
-      '<label class="f" for="payItemAmount">'+
-      esc(t(editing&&editing.recurring?"payItemMonthlyAmount":"payItemAmount"))+'</label>'+
-      '<input id="payItemAmount" type="number" min="0.01" step="0.01" '+
-      'inputmode="decimal" value="'+esc(editing?editing.amount:"")+'" dir="ltr">'+
-      '<label class="f" for="payItemDate">'+esc(t("payItemDate"))+
-      '</label><input id="payItemDate" type="date" value="'+
+      '<label class="f" for="'+p+'Amount">'+
+      esc(t(isDed&&editing&&editing.recurring?
+        "payItemMonthlyAmount":"payItemAmount"))+'</label>'+
+      '<input id="'+p+'Amount" type="number" min="0.01" step="0.01" '+
+      'inputmode="decimal" value="'+esc(editing?editing.amount:"")+
+      '" dir="ltr">'+
+      '<label class="f" for="'+p+'Date">'+esc(t("payItemDate"))+
+      '</label><input id="'+p+'Date" type="date" value="'+
       esc(editing?editing.record_date:clockTodayKey())+'">'+
       '<label class="f">'+esc(t("payItemRepeat"))+'</label>'+
-      hybridChoiceHtml("payItemRepeat",[
+      hybridChoiceHtml(p+"Repeat",[
         {value:"once",label:t("payItemOneTime")},
         {value:"monthly",label:t("payItemRecurring")}],
         editing&&editing.recurring?"monthly":"once",
-        t("payItemRepeat"))+
-      '<label class="f" for="payItemTotalAmount">'+
+        t("payItemRepeat"));
+    if(isDed)form+=
+      '<label class="f" for="deductionTotalAmount">'+
       esc(t("payItemTotalAmount"))+'</label>'+
-      '<input id="payItemTotalAmount" type="number" min="0.01" step="0.01" '+
-      'inputmode="decimal" value="'+
-      esc(editing&&editing.total_amount!=null?editing.total_amount:"")+'" dir="ltr">'+
+      '<input id="deductionTotalAmount" type="number" min="0.01" '+
+      'step="0.01" inputmode="decimal" value="'+
+      esc(editing&&editing.total_amount!=null?editing.total_amount:"")+
+      '" dir="ltr">'+
       '<p class="small">'+esc(t("payItemTotalHelp"))+'</p>'+
       '<label class="f">'+esc(t("payItemRepeat"))+'</label>'+
-      hybridChoiceHtml("payItemScheduleMode",[
+      hybridChoiceHtml("deductionScheduleMode",[
         {value:"monthly",label:t("payItemByMonthly")},
         {value:"months",label:t("payItemByMonths")}],
         editing&&editing.installment_count?"months":"monthly",
         t("payItemRepeat"))+
-      '<label class="f" for="payItemMonths">'+
+      '<label class="f" for="deductionMonths">'+
       esc(t("payItemMonths"))+'</label>'+
-      '<input id="payItemMonths" type="number" min="1" step="1" '+
+      '<input id="deductionMonths" type="number" min="1" step="1" '+
       'inputmode="numeric" value="'+
-      esc(editing&&editing.installment_count?editing.installment_count:"")+'" dir="ltr">'+
-      '<button class="bigBtn teal" id="payItemSaveBtn" type="button"'+
-      (payItemBusy?" disabled":"")+'>'+esc(t("payItemSave"))+'</button>'+
-      (editing?'<button class="bigBtn light" id="payItemCancelBtn" '+
-        'type="button">'+esc(t("cancelEdit"))+'</button>':"")+
-      (rows||'<p class="small">'+esc(t("payItemNone"))+'</p>')+
-      reportMoreHtml("payItems",shown,selectedRows.length)+
-      '</details></section>';
+      esc(editing&&editing.installment_count?
+        editing.installment_count:"")+'" dir="ltr">';
+    form+='<button class="bigBtn teal" type="button" '+
+      'data-save-pay-item="'+type+'"'+(payItemBusy?" disabled":"")+'>'+
+      esc(t("payItemSave"))+'</button>'+
+      (editing?'<button class="bigBtn light" type="button" '+
+        'data-cancel-pay-item="1">'+esc(t("cancelEdit"))+
+        '</button>':"");
+    return '<section class="card" id="'+p+'Card">'+
+      '<details class="reportFold" id="'+p+'Details"'+
+      (((isDed?reportDeductionsOpen:reportAdditionsOpen)||editing)?
+        " open":"")+'>'+
+      '<summary>'+reportHeading("h3",title,
+        person.is_self?"":reportPersonName(o))+
+      '<span class="reportFoldTotal" dir="ltr">'+
+      esc(payMoney(o,periodTotal))+'</span></summary>'+
+      form+list+'</details></section>';
   }
-  function savePayItem(){
+  function payItemsManageHtml(o,viewOnly){
+    if(!canManagePayItems(o))return "";
+    var person=selectedReportPerson(o);
+    var target=(payItemTargets||[]).find(function(m){
+      return m.membership_id===person.membership_id;});
+    if(!target)return "";
+    return payItemSectionHtml(o,person,"deduction",viewOnly)+
+      payItemSectionHtml(o,person,"addition",viewOnly);
+  }
+  function savePayItem(type){
     var o=activeOrg();
     if(!o||!canManagePayItems(o)||payItemBusy)return;
+    var isDed=type==="deduction", p=isDed?"deduction":"addition";
     var person=selectedReportPerson(o).membership_id||"";
     var authorized=(payItemTargets||[]).some(function(m){
       return m.membership_id===person;});
-    var title=((document.getElementById("payItemTitle")||{}).value||"").trim();
-    var amount=Number((document.getElementById("payItemAmount")||{}).value);
-    var date=(document.getElementById("payItemDate")||{}).value||"";
-    var recurring=(document.getElementById("payItemRepeat")||{}).value==="monthly";
-    var totalText=((document.getElementById("payItemTotalAmount")||{}).value||"").trim();
-    var totalAmount=recurring&&totalText?Number(totalText):null;
-    var byMonths=recurring&&
-      (document.getElementById("payItemScheduleMode")||{}).value==="months";
+    /* همه فیلدها قبل از render خوانده می‌شوند. */
+    var title=((document.getElementById(p+"Title")||{}).value||"").trim();
+    var amount=Number((document.getElementById(p+"Amount")||{}).value);
+    var date=(document.getElementById(p+"Date")||{}).value||"";
+    var recurring=(document.getElementById(p+"Repeat")||{}).value==="monthly";
+    var totalText=isDed?
+      ((document.getElementById("deductionTotalAmount")||{}).value||"").trim():"";
+    var totalAmount=isDed&&recurring&&totalText?Number(totalText):null;
+    var byMonths=isDed&&recurring&&
+      (document.getElementById("deductionScheduleMode")||{}).value==="months";
     var months=byMonths?Number(
-      (document.getElementById("payItemMonths")||{}).value):null;
+      (document.getElementById("deductionMonths")||{}).value):null;
     if(!person||!authorized)return;
-    if(!title){fieldError("payItemTitle",t("payItemTitleRequired"));return;}
+    if(!title){fieldError(p+"Title",t("payItemTitleRequired"));return;}
     if(!byMonths&&(!isFinite(amount)||amount<=0)){
-      fieldError("payItemAmount",t("payItemAmountRequired"));return;}
+      fieldError(p+"Amount",t("payItemAmountRequired"));return;}
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||isNaN(clockParseKey(date))){
-      fieldError("payItemDate",t("payItemDateRequired"));return;}
-    if(recurring&&totalText&&(!isFinite(totalAmount)||totalAmount<=0)){
-      fieldError("payItemTotalAmount",t("payItemTotalRequired"));return;}
+      fieldError(p+"Date",t("payItemDateRequired"));return;}
+    if(isDed&&recurring&&totalText&&
+       (!isFinite(totalAmount)||totalAmount<=0)){
+      fieldError("deductionTotalAmount",t("payItemTotalRequired"));return;}
     if(byMonths&&(!totalAmount||!Number.isInteger(months)||months<1)){
-      fieldError("payItemMonths",t("payItemMonthsRequired"));return;}
+      fieldError("deductionMonths",t("payItemMonthsRequired"));return;}
     if(byMonths)amount=Math.floor(totalAmount/months*100)/100;
     payItemBusy=true;render();
-    WGSupa.savePayItem(editingPayItemId||null,person,
-      (document.getElementById("payItemType")||{}).value||"deduction",
+    WGSupa.savePayItem(editingPayItemId||null,person,type,
       title,amount,date,recurring,totalAmount,byMonths?months:null)
     .then(function(){
       editingPayItemId="";payItemBusy=false;msgSeq++;
-      msg=t("payItemSaved");msgErr=false;lastActionSection="payItemsCard";
+      msg=t("payItemSaved");msgErr=false;lastActionSection=p+"Card";
       return Promise.all([loadPayItems(),loadClockRows()]);
     }).then(render).catch(function(e){
       payItemBusy=false;msgSeq++;msg=friendly(e);msgErr=true;
-      lastActionSection="payItemsCard";render();});
+      lastActionSection=p+"Card";render();});
   }
   function deletePayItem(id){
     var o=activeOrg();
@@ -2547,11 +2567,11 @@
     WGSupa.deletePayItem(id).then(function(){
       if(editingPayItemId===id)editingPayItemId="";
       payItemBusy=false;msgSeq++;msg=t("payItemDeleted");msgErr=false;
-      lastActionSection="payItemsCard";
+      lastActionSection="deductionCard";
       return Promise.all([loadPayItems(),loadClockRows()]);
     }).then(render).catch(function(e){
       payItemBusy=false;msgSeq++;msg=friendly(e);msgErr=true;
-      lastActionSection="payItemsCard";render();});
+      lastActionSection="deductionCard";render();});
   }
   function manualClockTime(v,o){
     if(!v)return "";
@@ -3905,7 +3925,8 @@
     var el;
     if((el=document.getElementById("reportClockDetails")))reportClockOpen=!!el.open;
     if((el=document.getElementById("reportSalesDetails")))reportSalesOpen=!!el.open;
-    if((el=document.getElementById("reportPayItemsDetails")))reportPayItemsOpen=!!el.open;
+    if((el=document.getElementById("deductionDetails")))reportDeductionsOpen=!!el.open;
+    if((el=document.getElementById("additionDetails")))reportAdditionsOpen=!!el.open;
   }
   function foldTitle(h){
     var first=h.querySelector?h.querySelector("span"):null;
@@ -3917,7 +3938,7 @@
     if(h.closest&&h.closest("#clockPhotoPreview"))return true;
     if(id==="saleCard")return !!editingSaleId;
     if(id==="manualClockCard")return !!editingManualClockId;
-    if(id==="payItemsCard")return !!editingPayItemId;
+    if(id==="deductionCard"||id==="additionCard")return !!editingPayItemId;
     if(id==="organizationsCard"&&ordinal>0)return !!editingOrgId;
     if(id==="branchesCard"&&ordinal>0)return !!editingBranch;
     if(id==="accessSettings"&&ordinal>0)
@@ -3951,7 +3972,7 @@
       details.className="sectionFold";
       details.setAttribute("data-section-fold",item.key);
       var forced=foldDefaultOpen(item.card,item.ordinal,h)&&
-        (item.card&&["saleCard","manualClockCard","payItemsCard"].indexOf(item.card.id)>=0||
+        (item.card&&["saleCard","manualClockCard","deductionCard","additionCard"].indexOf(item.card.id)>=0||
          h.closest&&h.closest("#clockPhotoPreview")||
          item.card&&item.card.id==="organizationsCard"&&item.ordinal>0||
          item.card&&item.card.id==="branchesCard"&&item.ordinal>0);
@@ -4078,7 +4099,8 @@
     };
     Array.prototype.forEach.call(document.querySelectorAll("[data-report-more]"),function(btn){btn.onclick=function(){
       if(btn.getAttribute("data-report-more")==="clock")reportClockShown+=REPORT_PAGE;
-      else if(btn.getAttribute("data-report-more")==="payItems")reportPayItemsShown+=REPORT_PAGE;
+      else if(btn.getAttribute("data-report-more")==="deductions")reportDeductionsShown+=REPORT_PAGE;
+      else if(btn.getAttribute("data-report-more")==="additions")reportAdditionsShown+=REPORT_PAGE;
       else reportSalesShown+=REPORT_PAGE;
       render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-list-more]"),function(btn){btn.onclick=function(){
@@ -4086,9 +4108,10 @@
       listShown[key]=(listShown[key]||REPORT_PAGE)+REPORT_PAGE;render();};});
     if((b=document.getElementById("reportClockDetails")))(function(el){el.ontoggle=function(){reportClockOpen=el.open;};})(b);
     if((b=document.getElementById("reportSalesDetails")))(function(el){el.ontoggle=function(){reportSalesOpen=el.open;};})(b);
-    if((b=document.getElementById("reportPayItemsDetails")))(function(el){el.ontoggle=function(){reportPayItemsOpen=el.open;};})(b);
+    if((b=document.getElementById("deductionDetails")))(function(el){el.ontoggle=function(){reportDeductionsOpen=el.open;};})(b);
+    if((b=document.getElementById("additionDetails")))(function(el){el.ontoggle=function(){reportAdditionsOpen=el.open;};})(b);
     if ((b = document.getElementById("reportPerson"))) (function(el){el.onchange = function(){
-      reportPersonId=el.value;rememberReportPerson(activeOrg(),el.value);resetReportShown();reportClockOpen=false;reportSalesOpen=false;reportPayItemsOpen=false;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};clockPhotoBusy={};clockPhotoFailed={};render();
+      reportPersonId=el.value;rememberReportPerson(activeOrg(),el.value);resetReportShown();reportClockOpen=false;reportSalesOpen=false;reportPayItemsOpen=false;reportDeductionsOpen=false;reportAdditionsOpen=false;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};clockPhotoBusy={};clockPhotoFailed={};render();
       Promise.all([loadClockRows(),loadPayItems()]).then(render);};})(b);
     if ((b = document.getElementById("saleCommission"))) {
       var commissionInput = b;
@@ -4139,9 +4162,9 @@
     if ((b = document.getElementById("manualClockCancelBtn"))) b.onclick = function(){editingManualClockId="";render();};
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");render();var el=document.getElementById("manualClockCard");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"smooth"});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-manual-clock]"),function(btn){btn.onclick=function(){deleteManualClock(btn.getAttribute("data-delete-manual-clock"));};});
-    if ((b = document.getElementById("payItemSaveBtn"))) b.onclick = savePayItem;
-    if ((b = document.getElementById("payItemCancelBtn"))) b.onclick = function(){editingPayItemId="";render();};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-pay-item]"),function(btn){btn.onclick=function(){editingPayItemId=btn.getAttribute("data-edit-pay-item");reportPayItemsOpen=true;render();var el=document.getElementById("payItemsCard");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"smooth"});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-pay-item]"),function(btn){btn.onclick=function(){savePayItem(btn.getAttribute("data-save-pay-item"));};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-pay-item]"),function(btn){btn.onclick=function(){editingPayItemId="";render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-pay-item]"),function(btn){btn.onclick=function(){editingPayItemId=btn.getAttribute("data-edit-pay-item");var row=(payItemRows||[]).find(function(r){return r.id===editingPayItemId;});if(row&&row.type==="addition")reportAdditionsOpen=true;else reportDeductionsOpen=true;render();var el=document.getElementById(row&&row.type==="addition"?"additionCard":"deductionCard");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"smooth"});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-pay-item]"),function(btn){btn.onclick=function(){deletePayItem(btn.getAttribute("data-delete-pay-item"));};});
     Array.prototype.forEach.call(document.querySelectorAll(".passToggle"), function (btn) {
       btn.onclick = function () {
