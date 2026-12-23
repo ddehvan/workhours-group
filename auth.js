@@ -2772,17 +2772,21 @@
       '<p class="small">'+esc(clockTodayKey())+'</p><div class="clockStatus">'+esc(status)+'</div>'+branchHtml+
       '<button class="bigBtn '+(open?"danger":"teal")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+esc(t(open?"clockOut":"clockIn"))+'</button>'+previewHtml+'</section>'+saleFormHtml(o);
   }
-  function reportPersonHtml(o){
-    if(!canReportOthers(o)||reportPeople.length<2)return "";
+  function reportPersonHtml(o,innerHtml){
+    if(!canReportOthers(o)||reportPeople.length<2)return innerHtml||"";
     var person=selectedReportPerson(o);
-    return '<section class="card" id="reportPersonCard" data-no-fold="1"><label class="f">'+
+    /* Davoud Dec 23: the شخص card is renamed گزارش اعضای
+       مجموعه and گزارشات مالی sits inside it, under the
+       person combo, like the boxed folds in کاربر. */
+    return '<section class="card" id="reportPersonCard" data-no-fold="1"><h2>'+
+      esc(t("membersReportTitle"))+'</h2><label class="f">'+
       esc(t("reportPerson"))+'</label>'+
       hybridChoiceHtml("reportPerson",reportPeople.map(function(m){
         var name=m.name||m.email||"";
         return {value:m.membership_id,
           label:name+" · "+roleLabelFor(o,m.role),
           primary:name,meta:roleLabelFor(o,m.role)};
-      }),person.membership_id,t("reportPerson"))+'</section>';
+      }),person.membership_id,t("reportPerson"))+(innerHtml||"")+'</section>';
   }
   function membersReportHtml(o){
     /* Davoud Dec 23: فهرست اعضا and گزارش حقوق و فروش belong in
@@ -2801,7 +2805,7 @@
        فروش‌ها و مالی فقط برای مشاهده؛ فرم‌های ثبت
        دستی، افزودن فروش و کسورات فقط در تعاریف هستند. */
     var payItems=payItemsManageHtml(o,true);
-    return reportPersonHtml(o)+
+    return reportPersonHtml(o,
       memberNestedFold("reportFinancialReportsFold",
         t("financialReportsTitle"),
         memberNestedFold("reportClockFold",t("clockTitle"),
@@ -2813,7 +2817,7 @@
           ownPayReportHtml(o,"sales"))+
         (payItems?memberNestedFold("reportFinancialFold",
           t("financialSettingsTitle"),payItems):""))+
-      membersReportHtml(o);
+      membersReportHtml(o));
   }
 
   /* Dual-camera trial: rear is the main photo and the front selfie is
@@ -4008,12 +4012,37 @@
       };
     });
     unwrapSingleNestedFolds();
+    flattenDoubleCards();
   }
 
   /* Davoud Dec 23 general drawer rule: every drawer has the same
      style; if inside a nest there is only one other nest, that
      inner one is not a drawer/card at all, its content shows
      directly, no drawer, card or title layer. */
+  /* Davoud Dec 23: چرا کادر در کادر است — audit every card.
+     A card whose direct children are only folds (بخش‌ها,
+     اعضای مجموعه, دسترسی‌ها, تنظیمات, دعوت‌ها, کاربر...)
+     is just a wrapper: flatten it so the fold is the single
+     card. A card mixing plain content with folds keeps its
+     own card and its inner folds go flat. No box in box. */
+  function flattenDoubleCards(){
+    if(!host||!host.querySelectorAll)return;
+    Array.prototype.forEach.call(
+      host.querySelectorAll("section.card,div.card,section.hero"),
+      function(card){
+        var kids=Array.prototype.slice.call(card.childNodes)
+          .filter(function(n){return n.nodeType===1;});
+        var folds=kids.filter(function(n){
+          return n.tagName==="DETAILS"&&n.classList&&
+            (n.classList.contains("sectionFold")||
+             n.classList.contains("reportFold")||
+             n.classList.contains("memberOuterFold")||
+             n.classList.contains("memberNestedFold"));});
+        if(!folds.length)return;
+        card.classList.add(folds.length===kids.length?
+          "foldWrapCard":"cardWithFolds");
+      });
+  }
   function unwrapSingleNestedFolds(){
     if(!host||!host.querySelectorAll)return;
     var changed=true,guard=0;

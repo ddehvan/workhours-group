@@ -307,3 +307,13 @@ details .sectionFold,details .reportFold,details .memberNestedFold,details detai
 .card h2,.card h3,.hero h2,.sectionFold>summary>h2,.sectionFold>summary>h3,.reportFold>summary>h2,.reportFold>summary>h3,.memberOuterFold>summary>h2,.memberNestedFold>summary>h3,.plainFoldTitle>h2,.plainFoldTitle>h3{font-size:20px;font-weight:800;line-height:1.35;color:#064e5a;margin:0}
 .sectionFold>summary::after,.reportFold>summary::after,.memberOuterFold>summary::after,.memberNestedFold>summary::after{font-size:20px;line-height:1.35;color:#0a7c66}
 .card>.memberNestedFold,details .card{background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+
+/* Davoud Dec 23 ورژن 4.13: کادر در کادر ممنوع — wrapper card
+   around folds flattens, the fold itself is the one card;
+   mixed card keeps its card, inner folds flat. */
+.card.foldWrapCard,.hero.foldWrapCard{background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+.card.foldWrapCard>details.sectionFold,.card.foldWrapCard>details.reportFold,.card.foldWrapCard>details.memberOuterFold,.card.foldWrapCard>details.memberNestedFold{background:linear-gradient(150deg,#ffffff,#e4fff0);border:2.5px solid #2fb98a;border-radius:18px;padding:14px 16px;margin:0 0 12px;margin-inline-start:0;box-shadow:0 5px 16px rgba(6,94,104,.16)}
+details .card.foldWrapCard>details.sectionFold,details .card.foldWrapCard>details.reportFold,details .card.foldWrapCard>details.memberOuterFold,details .card.foldWrapCard>details.memberNestedFold{margin-inline-start:8px}
+.card.cardWithFolds>details.sectionFold,.card.cardWithFolds>details.reportFold,.card.cardWithFolds>details.memberOuterFold,.card.cardWithFolds>details.memberNestedFold{background:transparent;border:0;border-top:1px solid #cdeadd;border-radius:0;padding:10px 0;margin:0;box-shadow:none}
+#reportPersonCard.cardWithFolds>details.memberNestedFold{background:linear-gradient(150deg,#ffffff,#e4fff0);border:2.5px solid #2fb98a;border-radius:18px;padding:14px 16px;margin:12px 0 0;box-shadow:0 5px 16px rgba(6,94,104,.16)}
+#authCard>details.sectionFold,#authCard>details.reportFold,#authCard>details.memberOuterFold,#authCard>details.memberNestedFold{margin-inline-start:0}

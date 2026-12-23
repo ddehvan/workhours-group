@@ -17,6 +17,6 @@ for(const dir of [root,dev]){
  ok(auth.includes('orgMembersHtml(true)'),'previous members list inside definitions members title');
  ok(!auth.includes('myInviteesHtml()+orgMembersHtml()'),'members list not duplicated in invites');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.82'),'normal version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.13'),'normal version');
 ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.95'),'DEV version');
 console.log('nested-single-fold',n,'checks passed');
