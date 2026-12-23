@@ -33,7 +33,8 @@ console.log("one-manager tests passed");
 /* 4.27: confirmation before promoting over an existing manager */
 for(const src of [auth,devAuth]){
   ok(src.includes("confirmPromoteManager"),"promote confirmation text");
-  ok(src.includes('newRole==="manager"&&m.role!=="manager"'),"confirm only on promotion");
+  ok(src.includes('otherMgrs.length&&!confirm(t("confirmPromoteManager")'),"confirm when another manager exists");
+  ok(src.includes('updateDescendantMember(x.membership_id,pf,"assistant_manager"'),"client demotes previous manager after confirm");
   ok(src.includes("مدیر وجود دارد"),"Persian confirmation wording");
 }
 console.log("promote-confirmation tests passed");
