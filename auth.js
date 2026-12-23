@@ -1762,7 +1762,6 @@
     var accessBody=accessPersonHtml(o,"access");
     var financialEditBody=accessPersonHtml(o,"financial");
     var roleBody=selectedMemberRoleHtml(o);
-    var memberListBody=orgMembersHtml(true)+myInviteesHtml();
     var roleDefaultsBody=accessMatrixHtml(o)+
       (canManageAccess()?customRolesHtml(o):"");
     return '<section class="card" id="accessSettings" data-no-fold="1">'+
@@ -1784,8 +1783,6 @@
         t("financialSettingsTitle"),financialBody):"")+
       memberNestedFold("memberUserRoleFold",t("memberUserRoleSettings"),
         roleBody)+
-      (memberListBody?memberNestedFold("memberListFold",
-        t("memberListTitle"),memberListBody):"")+
       '</details></section>'+
       /* Davoud Dec 23: role defaults/custom roles are not about
          one member; own collapsible in تعاریف, outside اعضای مجموعه. */
@@ -2759,6 +2756,15 @@
           primary:name,meta:roleLabelFor(o,m.role)};
       }),person.membership_id,t("reportPerson"))+'</section>';
   }
+  function memberListReportHtml(o){
+    /* Davoud Dec 23: فهرست اعضا belongs in گزارش‌ها, not تعاریف. */
+    if(!(canSeeAccessTab()||canSeeOrgMembers()))return "";
+    var body=orgMembersHtml(true)+myInviteesHtml();
+    if(!body)return "";
+    return '<section class="card" id="memberListReport" data-no-fold="1">'+
+      memberNestedFold("memberListFold",t("memberListTitle"),body)+
+      '</section>';
+  }
   function reportHtml(o){
     /* Davoud Dec 23: همه گزارش‌ها در تب گزارش هستند (ساعت‌ها،
        گزارش حقوق و فروش یک بار، کسورات و اضافات و فرم‌ها)؛
@@ -2767,7 +2773,7 @@
     var actions=person.can_manage&&
       (!person.is_self||canReportOthers(o)||canManualClock(o))?
       saleFormHtml(o,true)+manualClockHtml(o,true):"";
-    return reportPersonHtml(o)+clockTableHtml(o)+
+    return memberListReportHtml(o)+reportPersonHtml(o)+clockTableHtml(o)+
       ownPayReportHtml(o)+payItemsManageHtml(o)+actions;
   }
 

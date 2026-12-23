@@ -11,8 +11,8 @@ for(const dir of [root,dev]){
   ok((body.match(new RegExp(id,'g'))||[]).length===1,id+' once');
  ok(body.includes('t("accessTab")')&&body.includes('t("editFinancial")')&&body.includes('t("clockTitle")'),'access/financial-edit/clock titles');
  ok(body.includes('t("reportSalesOf")')&&body.includes('t("financialSettingsTitle")')&&body.includes('t("memberUserRoleSettings")'),'sales/financial/user-role titles');
- ok(body.includes('var memberListBody=orgMembersHtml(true)+myInviteesHtml()'),'member list separate body');
- ok(body.includes('"memberListFold",')&&body.includes('t("memberListTitle")'),'member list own fold inside members, title not duplicated');
+ ok(!body.includes('memberListFold')&&!body.includes('memberListTitle'),'member list not in definitions members');
+ ok(a.includes('function memberListReportHtml(o)')&&a.includes('memberNestedFold("memberListFold",t("memberListTitle"),body)'),'member list fold in reports');
  ok(body.includes('var roleBody=selectedMemberRoleHtml(o)'),'user-role fold is selected user only');
  ok(!body.includes('roleBody=orgMembersHtml'),'no member list in user-role fold');
  ok(a.includes('function selectedMemberRoleHtml(o)')&&a.includes('memberEditFormHtml(m,true)'),'selected user role editing form');
@@ -20,8 +20,8 @@ for(const dir of [root,dev]){
  ok(!body.includes('memberRoleDefaultsFold'),'role defaults not inside members');
  ok(a.includes('memberUserRoleSettings:"تنظیمات کاربر و نقش"'),'FA user-role title');
  ok((a.match(/memberUserRoleSettings:/g)||[]).length===14,'user-role title 14 languages');
- const r=a.slice(a.indexOf('function reportHtml(o)'),a.indexOf('function reportHtml(o)')+600);
- ok(r.includes('reportPersonHtml(o)+clockTableHtml(o)')&&r.includes('ownPayReportHtml(o)+payItemsManageHtml(o)+actions'),'all reports restored in report tab');
+ const r=a.slice(a.indexOf('function reportHtml(o)'),a.indexOf('function reportHtml(o)')+700);
+ ok(r.includes('memberListReportHtml(o)+reportPersonHtml(o)+clockTableHtml(o)')&&r.includes('ownPayReportHtml(o)+payItemsManageHtml(o)+actions'),'all reports restored in report tab');
  ok((r.match(/ownPayReportHtml\(o\)/g)||[]).length===1,'pay/sales report once in report tab');
  ok(a.includes('memberFoldOpen.orgMembersFold')&&a.includes('memberFoldOpen[el.id]=!!el.open'),'members fold stays open on user change');
  ok(a.includes('orgTab==="invites"&&spaces&&spaces.owner?myInviteesHtml()'),'invitees not scattered in invites tab');
@@ -30,6 +30,6 @@ for(const dir of [root,dev]){
  ok(body.includes('if(editingManualClockId)memberFoldOpen.memberManualClockFold=true'),'manual fold opens when editing');
  ok(a.includes('h.closest(".memberOuterFold,.memberNestedFold")'),'no auto-fold inside member folds');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.89'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.02'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.90'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.03'),'DEV version');
 console.log('members-fold',n,'checks passed');
