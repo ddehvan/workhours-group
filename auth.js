@@ -771,7 +771,7 @@
   function spacesHtml() {
     if (!spaces) return "";
     var nav=bottomNavHtml(normalizeOrgTab());
-    /* ورژن 3.75: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
+    /* ورژن 3.76: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
     if(orgTab==="clock") return orgPanelsHtml() + myInvitesHtml() + nav;
     return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"") + nav;
   }
@@ -1734,7 +1734,7 @@
       (canManageOrg()?'<button class="bigBtn light" id="inviteTemplateSave" type="button">'+t("saveTemplate")+'</button>'+
       '<button class="bigBtn light" id="inviteTemplateReset" type="button">'+t("resetTemplate")+'</button>':'');
   }
-  /* ورژن 3.75: pending invitation = red notification, never
+  /* ورژن 3.76: pending invitation = red notification, never
      collapsible. Every login/app open shows a message until it is
      accepted; closing it stands on that invitation. */
   function inviteNoticeHtml(){
@@ -2364,7 +2364,7 @@
         person.is_self?"":reportPersonName(o))+
       '<span class="reportFoldTotal" dir="ltr">'+
       esc(payMoney(o,periodTotal))+'</span></summary>'+
-      '<h3>'+esc(t(editing?"payItemEdit":"payItemAdd"))+'</h3>'+
+      '<h3 data-no-fold="1">'+esc(t(editing?"payItemEdit":"payItemAdd"))+'</h3>'+
       '<label class="f">'+esc(t("payItemType"))+'</label>'+
       hybridChoiceHtml("payItemType",[
         {value:"deduction",label:t("payDeduction")},
@@ -2519,7 +2519,7 @@
         branchId,t("saleBranch")):
       '<input type="hidden" id="manualClockBranch" value="">';
     return '<section class="card" id="manualClockCard">'+
-      reportHeading("h2",t("manualClock"),reportMode&&!person.is_self?reportPersonName(o):"")+'<h3>'+
+      reportHeading("h2",t("manualClock"),reportMode&&!person.is_self?reportPersonName(o):"")+'<h3 data-no-fold="1">'+
       esc(t(editing?"manualClockEdit":"manualClock"))+'</h3>'+
       (reportMode?
         '<input type="hidden" id="manualClockPerson" value="'+esc(targetId)+'">':
@@ -3300,7 +3300,7 @@
   /* ورژن 2.23: the invitee's organizations, each removable on its own
      (حذف مجموعه) without deleting the whole user. Loaded when the edit
      form opens; see supabase/delete-block-user.sql. */
-  /* ورژن 3.75: organization isolation — a non-program-manager
+  /* ورژن 3.76: organization isolation — a non-program-manager
      sees only the selected organization's membership here; other
      organizations' names/roles never show and cannot be removed. */
   function visibleInviteeOrgs(m){
@@ -3829,6 +3829,7 @@
       return {h:h,card:card,ordinal:ordinal,key:key};
     });
     items.reverse().forEach(function(item){
+      if(item.h.getAttribute&&item.h.getAttribute("data-no-fold"))return;
       if(item.card&&item.card.getAttribute&&item.card.getAttribute("data-no-fold"))return;
       var h=item.h,parent=h.parentNode;
       if(!parent||(h.closest&&h.closest("summary")))return;

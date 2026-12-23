@@ -52,6 +52,6 @@ ok(auth.includes("inviteDraft={orgId:\"\",name:\"\""),"draft reset on user chang
 ok(auth.includes("backupState={dest:\"\""),"backup form reset");
 ok(auth.includes("memberFilters={invitees:"),"filters reset");
 
-ok(read("index.html").includes("Version 3.75"),"version");
-ok(read("sw.js").includes("workhours-group-v214"),"cache");
+ok(read("index.html").includes("Version 3.76"),"version");
+ok(read("sw.js").includes("workhours-group-v215"),"cache");
 console.log("per-user-settings tests passed:",n);
