@@ -1750,11 +1750,14 @@
     var clockBody="",salesBody="",financialBody="";
     if(canClock()&&personKnown){
       if(editingManualClockId)memberFoldOpen.memberManualClockFold=true;
-      clockBody=clockTableHtml(o)+
-        (person.can_manage?memberNestedFold("memberManualClockFold",
+      /* Davoud Dec 23: ثبت دستی inside ورود و خروج, first;
+         ساعت‌های ورود و خروج below it. */
+      clockBody=(person.can_manage?memberNestedFold(
+          "memberManualClockFold",
           t(editingManualClockId?"manualClockEdit":"manualClock")+
           (!person.is_self?" · "+reportPersonName(o):""),
-          manualClockHtml(o,true,true)):"");
+          manualClockHtml(o,true,true)):"")+
+        clockTableHtml(o);
       /* Davoud Dec 23: گزارش حقوق و فروش is a report; it lives
          in گزارش, inside گزارش اعضای مجموعه, not in تعاریف. */
       salesBody=person.can_manage?saleFormHtml(o,true):"";
