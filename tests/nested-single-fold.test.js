@@ -14,7 +14,9 @@ for(const dir of [root,dev]){
  ok(auth.includes('t("orgMembersTitle")'),'title is organization members');
  ok(auth.includes('canManageBranches()?branchesPanelHtml(o):"")+accessHtml(o)'),'members inside definitions tab');
  ok(!auth.includes('personal+accessHtml(o)'),'members not in settings');
+ ok(auth.includes('orgMembersHtml(true)'),'previous members list inside definitions members title');
+ ok(!auth.includes('myInviteesHtml()+orgMembersHtml()'),'members list not duplicated in invites');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.81'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.94'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.82'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.95'),'DEV version');
 console.log('nested-single-fold',n,'checks passed');

@@ -773,7 +773,7 @@
     var nav=bottomNavHtml(normalizeOrgTab());
     /* ورژن 3.78: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
     if(orgTab==="clock") return orgPanelsHtml() + myInvitesHtml() + nav;
-    return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"") + nav;
+    return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml():"") + nav;
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
@@ -1025,7 +1025,7 @@
   /* «تعاریف» جای بخش‌ها است؛ «تعاریف کاربران» داخل تنظیمات
      است (Davoud Dec 23). */
   function canSeeDefinitionsTab(){ var o=activeOrg();
-    return !!(o&&(canManageBranches()||canSeeAccessTab())); }
+    return !!(o&&(canManageBranches()||canSeeAccessTab()||canSeeOrgMembers())); }
   function canEditOwnFinancial(){ var o=activeOrg(); return !!(o&&!spaces.owner&&(o.myRole==="manager"||hasFinancialPermission(o))); }
   function memberFinancialOverride(m){
     if(m&&typeof m.edit_financial_override==="boolean") return m.edit_financial_override;
@@ -1726,7 +1726,7 @@
         payItemsManageHtml(o);
     return '<section class="card" id="accessSettings"><h2>'+
       t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+
-      accessPersonHtml(o,"combo")+
+      accessPersonHtml(o,"combo")+orgMembersHtml(true)+
       accessPersonHtml(o,"access")+
       accessPersonHtml(o,"financial")+
       userSections+
@@ -3468,7 +3468,7 @@
     }).join(""):'<p class="small">'+t("noMyInvitees")+'</p>';
     return '<section class="card" id="myInviteesCard"><h2>'+t("myInvitees")+'</h2><p class="small">'+t("inviteeAllNote")+' '+t("inviteesRegisteredNote")+'</p>'+(inviteeLoadFailed&&!mine.length?'<div class="msg err" role="status">'+esc(t("inviteeLoadRetry"))+'</div>'+'<button class="bigBtn light" type="button" data-retry-invitees>'+t("inviteeRetry")+'</button>':'')+(mine.length?page.controls:"")+rows+(mine.length?page.footer:"")+'</section>';
   }
-  function orgMembersHtml(){
+  function orgMembersHtml(inner){
     if(!canSeeOrgMembers()) return "";
     var o=activeOrg();
     var meId=(WGSupa.user()||{}).id;
@@ -3491,7 +3491,9 @@
         '<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span></div>'+
         (editingMemberId===m.id?memberEditFormHtml(m):'');
     }).join(""):'<p class="small">'+t(visibleRows.length?"noMemberMatch":"noOrgMembers")+'</p>';
-    return '<section class="card" id="orgMembersCard"><h2>'+t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"")+'</section>';
+    var body=(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"");
+    return inner?'<div id="orgMembersCard">'+body+'</div>':
+      '<section class="card" id="orgMembersCard"><h2>'+t("orgMembersTitle")+' · '+esc(o.name)+'</h2>'+body+'</section>';
   }
 
   /* ورژن 2.53: منوی تنظیمات برنامه قبلی عینا اینجا است — same
