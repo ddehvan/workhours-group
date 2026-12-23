@@ -3787,11 +3787,7 @@
     var sec=document.getElementById("inviteFormSection");
     var field=document.getElementById("inviteName");
     if(field)openFoldAncestors(field);
-    if(sec){
-      var summary=sec.querySelector("details.sectionFold>summary");
-      if(summary&&summary.focus)try{summary.focus({preventScroll:true});}catch(e){}
-      if(sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});
-    }
+    if(sec)scrollToEditBox(sec);
   }
   function loadDraftIntoForm(inv){
     var o=selectedOrg(); if(!o||!inv)return;
@@ -4200,6 +4196,29 @@
       node=node.parentNode;
     }
   }
+  /* Davoud Dec 23: tapping ویرایش opens the edit box AND moves
+     the page to it («باید انتقال پیدا کنه اون کادر ویرایش») —
+     every edit button, not only sale/manual/pay-item. The box is
+     focused (no keyboard pop) and scrolled below the sticky
+     header so its top is visible. */
+  function scrollToEditBox(el){
+    if(!el)return;
+    openFoldAncestors(el);
+    if(el.tagName==="DETAILS")el.open=true;
+    try{el.setAttribute("tabindex","-1");}catch(e){}
+    var go=function(){
+      var head=document.querySelector("header");
+      var off=(head?head.getBoundingClientRect().height:0)+8;
+      var y=el.getBoundingClientRect().top+(window.pageYOffset||0)-off;
+      try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"});}
+      catch(e){window.scrollTo(0,Math.max(0,y));}
+      if(el.focus)try{el.focus({preventScroll:true});}catch(e){}
+    };
+    if(window.requestAnimationFrame)requestAnimationFrame(go);else go();
+  }
+  function scrollToEditSelector(sel){
+    scrollToEditBox(document.querySelector(sel));
+  }
   function renderInPlaceMessage(){ render(); }
   /* Required-field validation: red message in place under the
      field, field marked invalid and focused. No re-render, so
@@ -4352,15 +4371,15 @@
     }
     if ((b = document.getElementById("saleSaveBtn"))) b.onclick = saveOwnSale;
     if ((b = document.getElementById("saleCancelBtn"))) b.onclick = function(){editingSaleId="";render();};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-sale]"),function(btn){btn.onclick=function(){editingSaleId=btn.getAttribute("data-edit-sale");if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_self){orgTab="clock";savePref("org-tab",orgTab);}render();var el=document.getElementById("saleCard");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"smooth"});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-sale]"),function(btn){btn.onclick=function(){editingSaleId=btn.getAttribute("data-edit-sale");if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_self){orgTab="clock";savePref("org-tab",orgTab);}render();scrollToEditSelector("#saleCard");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-sale]"),function(btn){btn.onclick=function(){deleteOwnSale(btn.getAttribute("data-delete-sale"));};});
     if ((b = document.getElementById("manualClockSaveBtn"))) b.onclick = saveManualClock;
     if ((b = document.getElementById("manualClockCancelBtn"))) b.onclick = function(){editingManualClockId="";render();};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");render();var el=document.getElementById("manualClockCard");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"smooth"});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");render();scrollToEditSelector("#manualClockCard");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-manual-clock]"),function(btn){btn.onclick=function(){deleteManualClock(btn.getAttribute("data-delete-manual-clock"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-pay-item]"),function(btn){btn.onclick=function(){savePayItem(btn.getAttribute("data-save-pay-item"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-pay-item]"),function(btn){btn.onclick=function(){editingPayItemId="";render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-pay-item]"),function(btn){btn.onclick=function(){editingPayItemId=btn.getAttribute("data-edit-pay-item");var row=(payItemRows||[]).find(function(r){return r.id===editingPayItemId;});if(row&&row.type==="addition")reportAdditionsOpen=true;else reportDeductionsOpen=true;render();var el=document.getElementById(row&&row.type==="addition"?"additionCard":"deductionCard");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"smooth"});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-pay-item]"),function(btn){btn.onclick=function(){editingPayItemId=btn.getAttribute("data-edit-pay-item");var row=(payItemRows||[]).find(function(r){return r.id===editingPayItemId;});if(row&&row.type==="addition")reportAdditionsOpen=true;else reportDeductionsOpen=true;render();scrollToEditSelector(row&&row.type==="addition"?"#additionCard":"#deductionCard");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-pay-item]"),function(btn){btn.onclick=function(){deletePayItem(btn.getAttribute("data-delete-pay-item"));};});
     Array.prototype.forEach.call(document.querySelectorAll(".passToggle"), function (btn) {
       btn.onclick = function () {
@@ -4477,7 +4496,7 @@
     };
 
     bindOrgRows(); bindOrgSearch();
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;render();if(editingBranch)scrollToEditSelector("#addBranchFold");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msgSeq++;msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!confirm(t("confirmDeleteBranch")))return;var bid=btn.getAttribute("data-delete-branch");branchRows=branchRows.filter(function(x){return x.id!==bid;});editingBranch=null;render();WGSupa.deleteBranch(bid).then(function(){msgSeq++;msg=t("branchDeleted");msgErr=false;render();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;return loadOrgData().then(render);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-cancel-invite");});if(!inv||(inv.invited_by!==(WGSupa.user()||{}).id&&String(inv.invited_by_email||"").toLowerCase()!==String((WGSupa.user()||{}).email||"").toLowerCase()))return;var iid=btn.getAttribute("data-cancel-invite");inviteRows=inviteRows.filter(function(x){return x.id!==iid;});render();WGSupa.cancelInvitation(iid).then(function(){msgSeq++;msg=t("inviteCancelled");msgErr=false;render();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;return loadOrgData().then(render);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-draft]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-edit-draft");});loadDraftIntoForm(inv);};});
@@ -4510,7 +4529,7 @@
       };
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-retry-invitees]"),function(btn){btn.onclick=function(){btn.disabled=true;loadOrgData().then(render).catch(function(){render();});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-member]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-member");var m=findMemberRow(id);if(m&&m._synthetic){ensureMemberLink(m).then(function(){editingMemberId=m.id;render();loadInviteeOrgs(m);}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});return;}editingMemberId=editingMemberId===id?null:id;render();if(editingMemberId&&m)loadInviteeOrgs(m);};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-member]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-member");var m=findMemberRow(id);if(m&&m._synthetic){ensureMemberLink(m).then(function(){editingMemberId=m.id;render();scrollToEditSelector(".memberEditForm");loadInviteeOrgs(m);}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});return;}editingMemberId=editingMemberId===id?null:id;render();if(editingMemberId){scrollToEditSelector(".memberEditForm");if(m)loadInviteeOrgs(m);}};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var photoEl=document.getElementById("memberEditPhotoPolicy");var locationEl=document.getElementById("memberEditLocationPolicy");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}var newRole=roleEl?roleEl.value:m.role;var otherMgrs=[];if(newRole==="manager"){var mgrOrgId=m.membership_org_id||(selectedOrg()&&selectedOrg().id)||"";var seenMgr={};memberRows.concat(orgMemberRows).forEach(function(x){if(x.role!=="manager"||!x.user_id||x.user_id===m.user_id)return;if(mgrOrgId&&x.membership_org_id&&x.membership_org_id!==mgrOrgId)return;if(seenMgr[x.user_id]){if(!seenMgr[x.user_id].membership_id&&x.membership_id)seenMgr[x.user_id]=x;return;}seenMgr[x.user_id]=x;});otherMgrs=Object.keys(seenMgr).map(function(k){return seenMgr[k];});if(otherMgrs.length&&!confirm(t("confirmPromoteManager").replace("{name}",memberName(otherMgrs[0])||memberEmail(otherMgrs[0]))))return;}ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,newRole,branchIds,!!branchList,undefined):WGSupa.updateMyInviteeLink(m.id,f,newRole,branchIds,!!branchList,undefined);}).then(function(){return otherMgrs.reduce(function(chain,x){return chain.then(function(){var p=x.profiles||{};var parts=String(memberName(x)||x.name||"").trim().split(/\s+/);var pf={first_name:x.first_name||p.first_name||parts[0]||"",last_name:x.last_name||p.last_name||parts.slice(1).join(" "),email:memberEmail(x)};if(x.membership_id)return WGSupa.updateDescendantMember(x.membership_id,pf,"assistant_manager",undefined,false,undefined);return ensureMemberLink(x).then(function(){return WGSupa.updateMyInviteeLink(x.id,pf,"assistant_manager",undefined,false,undefined);});});},Promise.resolve());}).then(function(){if(photoEl&&m.membership_id)return WGSupa.setMemberPhotoPolicy(m.membership_id,photoEl.checked?"required":"off");}).then(function(){if(locationEl&&m.membership_id)return WGSupa.setMemberLocationPolicy(m.membership_id,locationEl.checked?"required":"off");}).then(function(){editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-email-invite]"),function(btn){btn.onclick=function(){var o=selectedOrg();var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-email-invite");});if(!o||!inv||!canInvite()||(inviteEmailState[inv.id]&&inviteEmailState[inv.id].busy))return;inviteEmailState[inv.id]={busy:true,msg:t("emailSending"),err:false};render();scrollInviteEmailStatus(inv.id);WGSupa.inviteLinkInfo(inv.id).then(function(rw){var r2=Array.isArray(rw)?rw[0]:rw;return !!(r2&&r2.has_account);}).catch(function(){return knownExistingEmail(inv.email);}).then(function(existing){return WGSupa.sendInvitationEmail(inv.id,inviteSubject(orgById(inv.org_id)||o,inv.language),inviteTextFor(o,inv,existing));}).then(function(){inviteEmailState[inv.id]={busy:false,msg:t("emailSentTo").replace("{email}",inv.email),err:false};render();scrollInviteEmailStatus(inv.id);}).catch(function(e){inviteEmailState[inv.id]={busy:false,msg:t("emailSendFailed")+" ("+friendly(e)+")",err:true};render();scrollInviteEmailStatus(inv.id);});};});
@@ -4661,7 +4680,7 @@
     if((b=document.getElementById("inviteShare")))b.onclick=function(){shareInviteMessage();};
     if((b=document.getElementById("inviteTemplateSave")))b.onclick=function(){saveInviteTemplate(false);};
     if((b=document.getElementById("inviteTemplateReset")))b.onclick=function(){saveInviteTemplate(true);};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-org]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-org");editingOrgId=editingOrgId===id?null:id;render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-org]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-org");editingOrgId=editingOrgId===id?null:id;render();if(editingOrgId)scrollToEditSelector(".orgEditForm");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-org]"),function(btn){btn.onclick=function(){saveOrgEdit(btn.getAttribute("data-save-org"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-org]"),function(btn){btn.onclick=function(){toggleBlockOrg(btn.getAttribute("data-block-org"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-org]"),function(btn){btn.onclick=function(){deleteOrg(btn.getAttribute("data-delete-org"));};});
@@ -4748,7 +4767,7 @@
         return loadOrgData({preserveMsg:true})
           .catch(function(){}).then(render);});
     };});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-financial");editingFinancialId=editingFinancialId===id?null:id;render();};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-financial");editingFinancialId=editingFinancialId===id?null:id;render();if(editingFinancialId)scrollToEditSelector("#userFinancialSettings");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-financial]"),function(btn){btn.onclick=function(){editingFinancialId=null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay;try{pay=readMemberPay("financialEdit");}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}btn.disabled=true;WGSupa.setMemberPaySettings(id,pay).then(function(){m.pay_settings=pay;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     [["accessAccessTick","accessViewTick"],
@@ -4766,7 +4785,7 @@
     if((b=document.getElementById("customRoleCancel")))b.onclick=function(){editingCustomRoleId=null;render();};
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-custom-role]"),function(btn){
       btn.onclick=function(){var id=btn.getAttribute("data-edit-custom-role");
-        editingCustomRoleId=editingCustomRoleId===id?null:id;render();};});
+        editingCustomRoleId=editingCustomRoleId===id?null:id;render();if(editingCustomRoleId)scrollToEditSelector("#customRolesSettings");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-custom-role]"),function(btn){
       btn.onclick=function(){deleteCustomRole(btn.getAttribute("data-delete-custom-role"));};});
     /* ورژن 2.53: تنظیمات قبلی عینا، شخصی برای هر کاربر. */
