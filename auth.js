@@ -237,20 +237,20 @@
      (Davoud: «مدیر بالایی امکان مشاهده هم افراد زیری به همراه اینکه
      عضو را چه کسی دعوت کرده را ببیند»). */
   var ORG_MEMBERS_STR = {
-    en:{orgMembersTitle:"Organization members",memberListTitle:"Member list",invitedByLabel:"Invited by",noOrgMembers:"No members below you yet."},
-    fa:{orgMembersTitle:"اعضای مجموعه",memberListTitle:"فهرست اعضا",invitedByLabel:"دعوت‌کننده",noOrgMembers:"هنوز عضوی زیر شما نیست."},
-    tr:{orgMembersTitle:"Kuruluş üyeleri",memberListTitle:"Üye listesi",invitedByLabel:"Davet eden",noOrgMembers:"Henüz altınızda üye yok."},
-    fr:{orgMembersTitle:"Membres de l’organisation",invitedByLabel:"Invité par",noOrgMembers:"Aucun membre sous vous pour le moment."},
-    az:{orgMembersTitle:"Təşkilat üzvləri",invitedByLabel:"Dəvət edən",noOrgMembers:"Hələ altınızda üzv yoxdur."},
-    es:{orgMembersTitle:"Miembros de la organización",invitedByLabel:"Invitado por",noOrgMembers:"Aún no hay miembros debajo de usted."},
-    ru:{orgMembersTitle:"Участники организации",invitedByLabel:"Пригласил",noOrgMembers:"Под вами пока нет участников."},
-    ar:{orgMembersTitle:"أعضاء المنظمة",invitedByLabel:"دعاه",noOrgMembers:"لا يوجد أعضاء تحتك بعد."},
-    pa:{orgMembersTitle:"ਸੰਸਥਾ ਦੇ ਮੈਂਬਰ",invitedByLabel:"ਸੱਦਾ ਦੇਣ ਵਾਲਾ",noOrgMembers:"ਹਾਲੇ ਤੁਹਾਡੇ ਹੇਠ ਕੋਈ ਮੈਂਬਰ ਨਹੀਂ।"},
-    hi:{orgMembersTitle:"संगठन के सदस्य",invitedByLabel:"आमंत्रित करने वाला",noOrgMembers:"अभी आपके नीचे कोई सदस्य नहीं है।"},
-    zh:{orgMembersTitle:"组织成员",invitedByLabel:"邀请人",noOrgMembers:"您下面还没有成员。"},
-    it:{orgMembersTitle:"Membri dell’organizzazione",invitedByLabel:"Invitato da",noOrgMembers:"Nessun membro sotto di te per ora."},
-    tl:{orgMembersTitle:"Mga miyembro ng organisasyon",invitedByLabel:"Nag-imbita",noOrgMembers:"Wala pang miyembro sa ilalim mo."},
-    uk:{orgMembersTitle:"Учасники організації",invitedByLabel:"Запросив",noOrgMembers:"Під вами ще немає учасників."}
+    en:{orgMembersTitle:"Organization members",membersReportTitle:"Organization members report",memberListTitle:"Member list",invitedByLabel:"Invited by",noOrgMembers:"No members below you yet."},
+    fa:{orgMembersTitle:"اعضای مجموعه",membersReportTitle:"گزارش اعضای مجموعه",memberListTitle:"فهرست اعضا",invitedByLabel:"دعوت‌کننده",noOrgMembers:"هنوز عضوی زیر شما نیست."},
+    tr:{orgMembersTitle:"Kuruluş üyeleri",membersReportTitle:"Kuruluş üyeleri raporu",memberListTitle:"Üye listesi",invitedByLabel:"Davet eden",noOrgMembers:"Henüz altınızda üye yok."},
+    fr:{orgMembersTitle:"Membres de l’organisation",membersReportTitle:"Rapport des membres de l’organisation",invitedByLabel:"Invité par",noOrgMembers:"Aucun membre sous vous pour le moment."},
+    az:{orgMembersTitle:"Təşkilat üzvləri",membersReportTitle:"Təşkilat üzvləri hesabatı",invitedByLabel:"Dəvət edən",noOrgMembers:"Hələ altınızda üzv yoxdur."},
+    es:{orgMembersTitle:"Miembros de la organización",membersReportTitle:"Informe de miembros de la organización",invitedByLabel:"Invitado por",noOrgMembers:"Aún no hay miembros debajo de usted."},
+    ru:{orgMembersTitle:"Участники организации",membersReportTitle:"Отчёт по участникам организации",invitedByLabel:"Пригласил",noOrgMembers:"Под вами пока нет участников."},
+    ar:{orgMembersTitle:"أعضاء المنظمة",membersReportTitle:"تقرير أعضاء المنظمة",invitedByLabel:"دعاه",noOrgMembers:"لا يوجد أعضاء تحتك بعد."},
+    pa:{orgMembersTitle:"ਸੰਸਥਾ ਦੇ ਮੈਂਬਰ",membersReportTitle:"ਸੰਸਥਾ ਮੈਂਬਰ ਰਿਪੋਰਟ",invitedByLabel:"ਸੱਦਾ ਦੇਣ ਵਾਲਾ",noOrgMembers:"ਹਾਲੇ ਤੁਹਾਡੇ ਹੇਠ ਕੋਈ ਮੈਂਬਰ ਨਹੀਂ।"},
+    hi:{orgMembersTitle:"संगठन के सदस्य",membersReportTitle:"संगठन सदस्य रिपोर्ट",invitedByLabel:"आमंत्रित करने वाला",noOrgMembers:"अभी आपके नीचे कोई सदस्य नहीं है।"},
+    zh:{orgMembersTitle:"组织成员",membersReportTitle:"组织成员报告",invitedByLabel:"邀请人",noOrgMembers:"您下面还没有成员。"},
+    it:{orgMembersTitle:"Membri dell’organizzazione",membersReportTitle:"Rapporto membri dell’organizzazione",invitedByLabel:"Invitato da",noOrgMembers:"Nessun membro sotto di te per ora."},
+    tl:{orgMembersTitle:"Mga miyembro ng organisasyon",membersReportTitle:"Ulat ng mga miyembro ng organisasyon",invitedByLabel:"Nag-imbita",noOrgMembers:"Wala pang miyembro sa ilalim mo."},
+    uk:{orgMembersTitle:"Учасники організації",membersReportTitle:"Звіт по учасниках організації",invitedByLabel:"Запросив",noOrgMembers:"Під вами ще немає учасників."}
   };
 
   /* ورژن 2.61: دعوت مدیر هنگام ساخت مجموعه در تب دعوت‌ها دیده شود
@@ -1755,8 +1755,9 @@
           t(editingManualClockId?"manualClockEdit":"manualClock")+
           (!person.is_self?" · "+reportPersonName(o):""),
           manualClockHtml(o,true,true)):"");
-      salesBody=ownPayReportHtml(o)+
-        (person.can_manage?saleFormHtml(o,true):"");
+      /* Davoud Dec 23: گزارش حقوق و فروش is a report; it lives
+         in گزارش, inside گزارش اعضای مجموعه, not in تعاریف. */
+      salesBody=person.can_manage?saleFormHtml(o,true):"";
       financialBody=payItemsManageHtml(o);
     }
     var accessBody=accessPersonHtml(o,"access");
@@ -2756,25 +2757,31 @@
           primary:name,meta:roleLabelFor(o,m.role)};
       }),person.membership_id,t("reportPerson"))+'</section>';
   }
-  function memberListReportHtml(o){
-    /* Davoud Dec 23: فهرست اعضا belongs in گزارش‌ها, not تعاریف. */
+  function membersReportHtml(o){
+    /* Davoud Dec 23: فهرست اعضا and گزارش حقوق و فروش belong in
+       گزارش‌ها, inside گزارش اعضای مجموعه, not in تعاریف.
+       Returns "" for a user who cannot see members; their own
+       pay report then stands alone in the report tab. */
     if(!(canSeeAccessTab()||canSeeOrgMembers()))return "";
     var body=orgMembersHtml(true)+myInviteesHtml();
-    if(!body)return "";
-    return '<section class="card" id="memberListReport" data-no-fold="1">'+
-      memberNestedFold("memberListFold",t("memberListTitle"),body)+
+    return '<section class="card" id="membersReport" data-no-fold="1">'+
+      memberNestedFold("membersReportFold",t("membersReportTitle"),
+        (body?memberNestedFold("memberListFold",t("memberListTitle"),body):"")+
+        ownPayReportHtml(o))+
       '</section>';
   }
   function reportHtml(o){
-    /* Davoud Dec 23: همه گزارش‌ها در تب گزارش هستند (ساعت‌ها،
-       گزارش حقوق و فروش یک بار، کسورات و اضافات و فرم‌ها)؛
-       اعضای مجموعه در تعاریف هم سر جایش می‌ماند. */
+    /* Davoud Dec 23: همه گزارش‌ها در تب گزارش هستند؛ گزارش
+       حقوق و فروش یک بار، داخل گزارش اعضای مجموعه همراه
+       فهرست اعضا. اعضای مجموعه در تعاریف سر جایش می‌ماند. */
     var person=selectedReportPerson(o);
     var actions=person.can_manage&&
       (!person.is_self||canReportOthers(o)||canManualClock(o))?
       saleFormHtml(o,true)+manualClockHtml(o,true):"";
-    return memberListReportHtml(o)+reportPersonHtml(o)+clockTableHtml(o)+
-      ownPayReportHtml(o)+payItemsManageHtml(o)+actions;
+    var membersReport=membersReportHtml(o);
+    return reportPersonHtml(o)+clockTableHtml(o)+
+      (membersReport||ownPayReportHtml(o))+
+      payItemsManageHtml(o)+actions;
   }
 
   /* Dual-camera trial: rear is the main photo and the front selfie is
