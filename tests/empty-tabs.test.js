@@ -7,9 +7,9 @@ for(const dir of [root,dev]){
  const end=a.indexOf('var NAV_ICONS',start);
  const tabs=a.slice(start,end);
  ok(start>=0&&end>start,'empty-tab helpers');
- ok(tabs.includes('if(spaces.owner) return true;'),'program manager settings has content');
- ok(tabs.includes('return o.myRole==="manager"||canSelectReportPhotoLanguage()||'),'manager/report-permitted settings');
- ok(tabs.includes('Reset alone does not make Settings a real tab'),'ordinary reset-only settings empty');
+ ok(tabs.includes('Appearance/theme settings are for every signed-in user'),'appearance settings for every user');
+ ok(tabs.includes('return true;'),'settings has appearance content');
+ ok(!tabs.includes('Reset alone does not make Settings a real tab'),'appearance makes settings real');
  ok(tabs.includes('if(id==="clock"||id==="report") return canClock();'),'clock/report content gate');
  ok(tabs.includes('if(id==="invites") return !!(o&&(canManageOrg()||canInvite()));'),'invites content gate');
  ok(!tabs.includes('["branches"'),'no branches tab');

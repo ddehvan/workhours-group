@@ -583,6 +583,41 @@
   var pinnedOrgIds = [], recentOrgIds = [], prefsUserId = null;
   function storedIds(key){ try { var v=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(v)?v:[]; } catch(e){ return []; } }
   function prefKey(name){ var u=WGSupa.user(); return (u && u.id) ? "wg-" + name + ":" + u.id : null; }
+  /* Davoud Dec 23: تم در تنظیمات، کشوی تنظیمات ظاهری؛
+     per-user saved, light cheerful themes only. */
+  var THEMES=["mint","sky","sunny","lavender","rose"];
+  var THEME_STR={
+    en:{title:"Appearance settings",note:"Choose a theme. It is saved for your account on this device.",
+      mint:"Mint",sky:"Sky blue",sunny:"Sunny peach",lavender:"Lavender",rose:"Rose",saved:"Theme saved."},
+    fa:{title:"تنظیمات ظاهری",note:"یک تم انتخاب کنید. برای حساب شما روی همین گوشی ذخیره می‌شود.",
+      mint:"نعنایی",sky:"آبی آسمانی",sunny:"هلویی آفتابی",lavender:"یاسی",rose:"صورتی",saved:"تم ذخیره شد."},
+    tr:{title:"Görünüm ayarları",note:"Bir tema seçin. Hesabınız için bu cihazda kaydedilir.",
+      mint:"Nane",sky:"Gök mavisi",sunny:"Güneşli şeftali",lavender:"Lavanta",rose:"Gül",saved:"Tema kaydedildi."}};
+  function themeStr(k){ var d=THEME_STR[lang()]||THEME_STR.en;
+    return d[k]||THEME_STR.en[k]||k; }
+  function currentTheme(){
+    var v=""; try{ var k=prefKey("theme");
+      v=k?localStorage.getItem(k)||"":""; }catch(e){}
+    return THEMES.indexOf(v)>=0?v:"mint"; }
+  function applyTheme(){
+    try{ document.documentElement.setAttribute("data-theme",
+      currentTheme()); }catch(e){} }
+  function appearanceHtml(){
+    var cur=currentTheme();
+    var sw=THEMES.map(function(id){
+      return '<button type="button" class="themeSwatch'+
+        (id===cur?" sel":"")+'" data-theme-choice="'+id+'"'+
+        ' aria-pressed="'+(id===cur)+'">'+
+        '<span class="themeDots" data-theme-preview="'+id+'">'+
+        '<i></i><i></i><i></i></span>'+
+        '<span>'+esc(themeStr(id))+'</span>'+
+        (id===cur?'<span class="themeCheck">✓</span>':"")+
+        '</button>'; }).join("");
+    return '<section class="card" id="appearanceCard">'+
+      memberNestedFold("appearanceFold",themeStr("title"),
+        '<p class="small">'+esc(themeStr("note"))+'</p>'+
+        '<div class="themeGrid">'+sw+'</div>')+'</section>';
+  }
   function savePref(name, value){ var k=prefKey(name); if(!k) return;
     try { localStorage.setItem(k, value); } catch(e) {} }
   function removePref(name){ var k=prefKey(name); if(!k) return;
@@ -591,6 +626,7 @@
     var u=WGSupa.user(), uid=(u && u.id) || "";
     if(uid===prefsUserId) return;
     prefsUserId=uid;
+    applyTheme();
     try { ["wg-pinned-orgs","wg-recent-orgs","wg-selected-org",
       "wg-selected-space","wg-org-tab"].forEach(function(k){
         localStorage.removeItem(k); }); } catch(e) {}
@@ -1519,8 +1555,8 @@
     var reset='<section class="card" id="resetSettingsCard">'+
       '<p class="small">'+esc(ps("dangerHint"))+'</p>'+
       '<button type="button" class="bigBtn light" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
-    if(!o) return reset+dev;
-    return '<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+reset+dev;
+    if(!o) return appearanceHtml()+reset+dev;
+    return appearanceHtml()+'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+reset+dev;
   }
   function accessMatrixHtml(o){
     if(!o||!canViewAccess()) return "";
@@ -3124,14 +3160,8 @@
   }
   function settingsHasContent(){
     if(!spaces) return false;
-    if(spaces.owner) return true;
-    var o=activeOrg();
-    if(!o) return false;
-    /* Reset alone does not make Settings a real tab. Ordinary users
-       now have no week-start or report/photo-language control, so
-       their Settings tab is empty and must not be shown. */
-    return o.myRole==="manager"||canSelectReportPhotoLanguage()||
-      canManageOrg();
+    /* Appearance/theme settings are for every signed-in user. */
+    return true;
   }
   function tabHasContent(id){
     if(id==="user") return true;
@@ -3665,7 +3695,7 @@
       return {value:code,label:label,primary:label.replace(/\s*\([A-Z]{2}\)\s*$/,""),meta:code.toUpperCase()};});
     var check=function(id,key,on){
       return '<label class="checkRow"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'><span>'+esc(ps(key))+'</span></label>';};
-    return ((manager||showReportLang)?'<section class="card" id="settingsCard"><h2 id="settingsTitle">'+esc(ps("settingsTitle"))+'</h2>'+
+    return appearanceHtml()+((manager||showReportLang)?'<section class="card" id="settingsCard"><h2 id="settingsTitle">'+esc(ps("settingsTitle"))+'</h2>'+
       (manager?'<label class="f">'+esc(ps("weekStart"))+'</label>'+
       choiceHtml("weekStartSelect",[{value:"6",label:ps("saturday")},{value:"0",label:ps("sunday")},{value:"1",label:ps("monday")}],String(v.weekStart),null,ps("weekStart")):'')+
       (showReportLang?'<label class="f">'+esc(ps("photoLang"))+'</label>'+hybridChoiceHtml("photoLangSelect",langOpts,v.photoLang,ps("photoLang")):'')+
@@ -3778,7 +3808,7 @@
     if(orgTab==="settings"){
       if(spaces&&spaces.owner) return ownerSettingsHtml();
       if(!o&&!PERSONAL_SPACE_ENABLED)
-        return '<section class="card" id="settingsCard"><h2>'+t("settings")+'</h2><div class="msg err" role="status">'+esc(t("noOrgsUser"))+'</div></section>';
+        return appearanceHtml()+'<section class="card" id="settingsCard"><h2>'+t("settings")+'</h2><div class="msg err" role="status">'+esc(t("noOrgsUser"))+'</div></section>';
       var personal=personalSettingsHtml();
       if(!o) return personal;
       return personal+
@@ -4679,6 +4709,15 @@
         msgSeq++;msg=ps("settingsSaved"); msgErr=false; render();
       }).catch(function(e){ msgSeq++;msg=settingsSaveError(e); msgErr=true; render(); });
     };
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-theme-choice]"),function(btn){
+      btn.onclick=function(){
+        var id=btn.getAttribute("data-theme-choice");
+        if(THEMES.indexOf(id)<0)return;
+        savePref("theme",id); applyTheme();
+        memberFoldOpen.appearanceFold=true;
+        msgSeq++;msg=themeStr("saved");msgErr=false;render();
+      };});
     if((b=document.getElementById("resetSettingsBtn")))b.onclick=function(){
       if(!confirm(ps("confirmResetSettings"))) return;
       var resetValues=Object.assign(WGPersonalSettings.defaults("en"),WGPersonalSettings.normalizePay(personalSettings(),lang()));
