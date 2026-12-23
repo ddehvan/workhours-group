@@ -9,7 +9,9 @@ for(const dir of [root,dev]){
  ok(!auth.includes('esc(t(editing?"manualClockEdit":"manualClock"))'),'no duplicate inner manual title blocking fold');
  ok(!auth.includes('<h3>\'+esc(t(editing?"payItemEdit":"payItemAdd"))'),'no nested pay-items fold heading');
  ok(!auth.includes('reportPersonName(o):"")+\'<h3>\''),'no nested manual-clock fold heading');
+ ok(auth.includes('node.tagName==="SECTION")break'),'fold stops at next section card, sections appear once');
+ ok(!auth.includes('hasAttribute("data-save-access-card"))break'),'access save stays inside its fold');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.79'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.92'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.80'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.93'),'DEV version');
 console.log('nested-single-fold',n,'checks passed');

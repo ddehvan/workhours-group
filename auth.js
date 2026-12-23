@@ -3880,8 +3880,7 @@
         if(h.tagName==="H3"&&node.nodeType===1&&node.tagName==="DETAILS"&&node.classList&&
            (node.classList.contains("sectionFold")||
             node.classList.contains("reportFold")))break;
-        if(node.nodeType===1&&node.hasAttribute&&
-           node.hasAttribute("data-save-access-card"))break;
+        if(node.nodeType===1&&node.tagName==="SECTION")break;
         details.appendChild(node);
         node=next;
       }
