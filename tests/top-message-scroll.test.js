@@ -47,7 +47,7 @@ ok(auth.includes("var key=o.id;"), "dedupe by id only, not name");
 ok(auth.includes("var orgs=dedupeOrgs(spaces.orgs||[]);"), "list deduped");
 ok(auth.includes("mine = dedupeOrgs(mine);"), "load deduped");
 
-ok(read("index.html").includes("Version 3.76"), "version");
+ok(read("index.html").includes("Version 3.77"), "version");
 ok(read("app.js").includes('version:"ورژن 3.75"'), "FA ورژن");
-ok(read("sw.js").includes("workhours-group-v215"), "cache");
+ok(read("sw.js").includes("workhours-group-v216"), "cache");
 console.log("top-message-scroll tests passed:", n);

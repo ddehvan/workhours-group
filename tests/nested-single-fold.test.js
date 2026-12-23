@@ -9,6 +9,6 @@ for(const dir of [root,dev]){
  ok(!auth.includes('<h3>\'+esc(t(editing?"payItemEdit":"payItemAdd"))'),'no nested pay-items fold heading');
  ok(!auth.includes('reportPersonName(o):"")+\'<h3>\''),'no nested manual-clock fold heading');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.76'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.89'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.77'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.90'),'DEV version');
 console.log('nested-single-fold',n,'checks passed');

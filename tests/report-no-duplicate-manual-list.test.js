@@ -13,8 +13,8 @@ for(const dir of [root,dev]){
  ok(table.includes('data-delete-manual-clock'),'top cards keep delete');
  ok(table.includes('clockRecord'),'top clock cards kept');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.76'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v215'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.89'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v90'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.77'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v216'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.90'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v91'),'DEV cache');
 console.log('report-no-duplicate-manual-list',n,'checks passed');
