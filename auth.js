@@ -3741,6 +3741,20 @@
       savePhotoToGallery:cur.savePhotoToGallery,savePhotoInApp:true,
       appLang:lang(),photoLang:document.getElementById("photoLangSelect")?val("photoLangSelect"):cur.photoLang},lang());
   }
+  /* Davoud Dec 23: «ارسال دعوتنامه» fills ارسال دعوت, opens its
+     drawer and stands on it. Opening must happen after render,
+     because render captures the closed fold state first. */
+  function showInviteForm(){
+    orgTab="invites"; savePref("org-tab",orgTab); render();
+    var sec=document.getElementById("inviteFormSection");
+    var field=document.getElementById("inviteName");
+    if(field)openFoldAncestors(field);
+    if(sec){
+      var summary=sec.querySelector("details.sectionFold>summary");
+      if(summary&&summary.focus)try{summary.focus({preventScroll:true});}catch(e){}
+      if(sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});
+    }
+  }
   function loadDraftIntoForm(inv){
     var o=selectedOrg(); if(!o||!inv)return;
     var d=ensureInviteDraft(o);
@@ -3751,9 +3765,7 @@
     applyOrgInviteLang(d,orgById(d.orgChoiceId)||o,inv.language);
     d.emailMember=knownExistingEmail(d.email); d.emailTick=false; d.emailTickFor="";
     d.permInviteChecked=(inv.perms&&typeof inv.perms.can_invite==="boolean")?inv.perms.can_invite:null;
-    orgTab="invites"; savePref("org-tab",orgTab); render();
-    var sec=document.getElementById("inviteFormSection");
-    if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});
+    showInviteForm();
     checkInviteEmailMember();
   }
   function loadPendingIntoForm(inv){
@@ -3768,9 +3780,7 @@
     applyOrgInviteLang(d,orgById(d.orgChoiceId)||o,inv.language);
     d.emailMember=knownExistingEmail(d.email); d.emailTick=false; d.emailTickFor="";
     d.permInviteChecked=(inv.perms&&typeof inv.perms.can_invite==="boolean")?inv.perms.can_invite:null;
-    orgTab="invites"; savePref("org-tab",orgTab); render();
-    var sec=document.getElementById("inviteFormSection");
-    if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});
+    showInviteForm();
     checkInviteEmailMember();
   }
   function cancelPendingEdit(){
@@ -4438,7 +4448,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-remove-member"));if(!m||!isMyInviteeMember(m))return;var name=memberName(m)||memberEmail(m);var pending=m.status==="pending"||!m.user_id;var text=pending?t("confirmRemoveMember").replace("{name}",name).replace("{org}",m.org_names||m.last_org_name||""):t("confirmDeleteUser").replace("{name}",name);if(!pending&&m.role==="manager")text+=t("confirmRemoveManager").replace("{name}",name);if(!confirm(text))return;memberRows=memberRows.filter(function(x){return x!==m&&x.id!==m.id;});orgMemberRows=orgMemberRows.filter(function(x){return x!==m&&x.membership_id!==m.membership_id;});editingMemberId=null;render();ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.deleteDescendantUser(m.membership_id):WGSupa.deleteMyInviteeLink(m.id);}).then(function(){msgSeq++;msg=t("userDeleted").replace("{name}",name);msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=/delete_my_invitee_link|delete_descendant_user|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;return loadOrgData().then(render);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-remove-org-member]"),function(btn){btn.onclick=function(){var anchor=findMemberRow(btn.getAttribute("data-anchor-member"));if(!anchor||!isMyInviteeMember(anchor))return;if(!isProgramManager()&&btn.getAttribute("data-org-id")!==(selectedOrg()||{}).id)return;var name=btn.getAttribute("data-member-name")||"";var org=btn.getAttribute("data-org-name")||"";if(!confirm(t("confirmRemoveFromOrg").replace("{name}",name).replace("{org}",org)))return;(anchor.fromOrgMembers?WGSupa.removeDescendantOrg(anchor.membership_id,btn.getAttribute("data-remove-org-member")):WGSupa.removeInviteeLinkOrg(anchor.id,btn.getAttribute("data-remove-org-member"))).then(function(){msgSeq++;msg=t("memberRemoved").replace("{name}",name).replace("{org}",org);msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(function(){var m2=findMemberRow(anchor.id);if(m2)return loadInviteeOrgs(m2);editingMemberId=null;render();}).catch(function(e){msgSeq++;msg=/remove_invitee_link_org|remove_descendant_org|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-block-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-block-member"));if(!m||!isMyInviteeMember(m)||!m.user_id)return;var name=memberName(m)||memberEmail(m);var blocked=!memberBlocked(m);if(blocked&&!confirm(t("confirmBlockMember").replace("{name}",name)))return;m.blocked=blocked;m.status=blocked?"blocked":"active";m.active=!blocked;render();ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.setDescendantBlocked(m.membership_id,blocked):WGSupa.setInviteeLinkBlocked(m.id,blocked);}).then(function(){msgSeq++;msg=t(blocked?"memberBlockedMsg":"memberUnblockedMsg").replace("{name}",name).replace("{org}",m.org_names||"");msgErr=false;render();}).catch(function(e){msgSeq++;msg=/set_invitee_link_blocked|set_descendant_blocked|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;return loadOrgData().then(render);});};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-invite-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-invite-member"));var o=selectedOrg();if(!m||!isMyInviteeMember(m)||!o||!canInvite())return;/* ورژن 2.30: send-invitation beside invitee auto-fills form, scrolls to it, waits for ارسال; never auto-sends. */var d=ensureInviteDraft(o);d.name=memberName(m)||"";d.email=memberEmail(m)||"";d.role=m.role||"employee";d.branches=(m.membership_org_id===o.id?memberBranchIds(m):null);d.inviteId="";d.draftId="";d.pendingEditId="";d.pendingOriginalEmail="";d.pendingExpiresAt="";d.orgChoiceId=o.id;d.emailMember=knownExistingEmail(d.email);d.emailTick=false;d.emailTickFor="";d.permInviteChecked=memberPermOverride(m);orgTab="invites";savePref("org-tab",orgTab);render();var sec=document.getElementById("inviteFormSection");if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:"start",behavior:"smooth"});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-invite-member]"),function(btn){btn.onclick=function(){var m=findMemberRow(btn.getAttribute("data-invite-member"));var o=selectedOrg();if(!m||!isMyInviteeMember(m)||!o||!canInvite())return;/* ورژن 2.30: send-invitation beside invitee auto-fills form, scrolls to it, waits for ارسال; never auto-sends. */var d=ensureInviteDraft(o);d.name=memberName(m)||"";d.email=memberEmail(m)||"";d.role=m.role||"employee";d.branches=(m.membership_org_id===o.id?memberBranchIds(m):null);d.inviteId="";d.draftId="";d.pendingEditId="";d.pendingOriginalEmail="";d.pendingExpiresAt="";d.orgChoiceId=o.id;d.emailMember=knownExistingEmail(d.email);d.emailTick=false;d.emailTickFor="";d.permInviteChecked=memberPermOverride(m);showInviteForm();};});
     /* ورژن 2.45: member/invitee search+filters+show more. */
     Array.prototype.forEach.call(document.querySelectorAll("[data-member-filter]"),function(el){
       var parts=el.getAttribute("data-member-filter").split(":");
