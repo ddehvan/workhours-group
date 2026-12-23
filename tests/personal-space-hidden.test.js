@@ -13,5 +13,5 @@ has('backupState.dest=selectedOrgId||(PERSONAL_SPACE_ENABLED?"personal":"");',"n
 has('if(!backupState.dest){ backupStatus(t("noOrgsUser"),true); return; }',"backup/restore recording guarded");
 has('if(!o&&!PERSONAL_SPACE_ENABLED)','no-org settings does not open personal space');
 assert.ok(app.includes("3.14"),"version bumped");n++;
-assert.ok(sw.includes("workhours-group-v211"),"cache bumped");n++;
+assert.ok(sw.includes("workhours-group-v212"),"cache bumped");n++;
 console.log("personal-space-hidden tests passed:",n);

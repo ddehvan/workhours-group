@@ -25,6 +25,6 @@ ok(auth.includes('" · " + myRoleLabel(o)'),"current space meta separated label"
 ok(auth.includes("roleLabelFor(o,o.myRole)"),"membership/custom role label for non-owner");
 ok(auth.includes("orgMemberRows.filter(function(m0){return m0.user_id!==meId&&!m0.platform_owner;})"),"owner hidden from members list");
 ok(auth.includes('function canSeeBranches(org){ var o=org||activeOrg(); return !!(spaces&&o&&!spaces.owner'),"no بخش‌ها for program manager");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.72"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v211"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.73"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v212"),"cache");
 console.log("role-hierarchy",n,"ok");
