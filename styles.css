@@ -448,3 +448,26 @@ details .card.foldWrapCard>details.sectionFold,details .card.foldWrapCard>detail
 #userCard>details.sectionFold.userFold{margin-inline-start:0;padding:12px 10px}
 .clockRecord{padding:10px 8px}
 .clockPunch{padding:8px 6px}
+
+/* Davoud Dec 23: one spacing standard for every panel.
+   Panel gap 12, panel padding 12 top/bottom and 10 sides,
+   page side padding 10, nested panels aligned with no indent. */
+:root{--panel-gap:12px;--panel-pad-y:12px;--panel-pad-x:10px;--page-pad-x:10px}
+main{padding:var(--panel-gap) var(--page-pad-x)}
+.card,.hero,details.sectionFold,details.reportFold,details.memberOuterFold,details.memberNestedFold,details.memberNestedFold.boxedFold,details .sectionFold,details .reportFold,details .memberNestedFold,details details .sectionFold,details details .reportFold,details .memberNestedFold .memberNestedFold,.card.foldWrapCard>details.sectionFold,.card.foldWrapCard>details.reportFold,.card.foldWrapCard>details.memberOuterFold,.card.foldWrapCard>details.memberNestedFold,details .card.foldWrapCard>details.sectionFold,details .card.foldWrapCard>details.reportFold,details .card.foldWrapCard>details.memberOuterFold,details .card.foldWrapCard>details.memberNestedFold,#userCard>details.sectionFold.userFold,#roleDefaultsSettings>.memberNestedFold,#authCard>details.sectionFold,#authCard>details.reportFold,#authCard>details.memberOuterFold,#authCard>details.memberNestedFold{padding:var(--panel-pad-y) var(--panel-pad-x);margin:0 0 var(--panel-gap);margin-inline-start:0}
+.card.foldWrapCard,.hero.foldWrapCard,details .card,.card>.memberNestedFold{padding:0;margin:0}
+.card.cardWithFolds>details.sectionFold,.card.cardWithFolds>details.reportFold,.card.cardWithFolds>details.memberOuterFold,.card.cardWithFolds>details.memberNestedFold{padding:var(--panel-pad-y) 0;margin:0}
+main>.card:last-child,main>.hero:last-child,main>details:last-child,.card>details:last-child,details>details:last-child,details>.card:last-child{margin-bottom:0}
+.card>h2,.hero>h2,.card>h3,.hero>h3{margin:0 0 var(--panel-gap)}
+details[open]>summary{margin-bottom:var(--panel-gap)}
+.sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary{gap:var(--panel-gap)}
+.branchRow,.spaceRow,.payRecordRow{padding:var(--panel-pad-y) 0;gap:var(--panel-gap)}
+.clockRecords{gap:var(--panel-gap);margin-top:var(--panel-gap)}
+.clockRecord,.clockPunch,.paySummary,.previewBox,.clockPhotoPreview,.branchChecklist,.inviteAlertRow{padding:var(--panel-pad-y) var(--panel-pad-x)}
+.clockRecordPunches,.clockRecordMeta,.themeGrid{gap:var(--panel-gap);margin-top:var(--panel-gap)}
+.clockPeriodBar{margin:var(--panel-gap) 0}
+.clockPeriodNav,.clockRangeFields{margin:0 0 var(--panel-gap)}
+.msg{padding:var(--panel-pad-y) var(--panel-pad-x);margin:var(--panel-gap) 0}
+.bigBtn{margin:var(--panel-gap) 0}
+.btn{margin-top:var(--panel-gap)}
+.userIdentity{margin:0 0 var(--panel-gap)}
