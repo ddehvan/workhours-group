@@ -30,3 +30,10 @@ ok(sql.includes("enforce_one_manager")&&sql.includes("memberships_one_manager"),
 ok(sql.includes("set role = 'assistant_manager'"),"previous manager demoted to deputy");
 ok(sql.includes("manager_id = new.user_id"),"org manager pointer follows promotion");
 console.log("one-manager tests passed");
+/* 4.27: confirmation before promoting over an existing manager */
+for(const src of [auth,devAuth]){
+  ok(src.includes("confirmPromoteManager"),"promote confirmation text");
+  ok(src.includes('newRole==="manager"&&m.role!=="manager"'),"confirm only on promotion");
+  ok(src.includes("مدیر وجود دارد"),"Persian confirmation wording");
+}
+console.log("promote-confirmation tests passed");
