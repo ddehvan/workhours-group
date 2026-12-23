@@ -35,8 +35,8 @@ for(const dir of [root,dev]){
  ok(body.includes('if(editingManualClockId)memberFoldOpen.memberManualClockFold=true'),'manual fold opens when editing');
  ok(a.includes('h.closest(".memberOuterFold,.memberNestedFold")'),'no auto-fold inside member folds');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.98'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.11'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.99'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.12'),'DEV version');
 console.log('members-fold',n,'checks passed');
 
 const _a=fs.readFileSync(path.join(root,'auth.js'),'utf8');const _b=_a.slice(_a.indexOf('function accessHtml(o)'));ok(_b.indexOf('memberManualClockFold')<_b.indexOf('clockTableHtml(o);'),'manual before clock table in تعاریف ورود و خروج');
@@ -45,3 +45,5 @@ ok(_a.includes('manualClockHtml(o,true,true),true)'),'manual clock boxed fold');
 ok(fs.readFileSync(path.join(root,'styles.css'),'utf8').includes('.memberNestedFold.boxedFold'),'boxed fold card style');
 
 ok(!_a.includes('memberFinancialFold'),'no outer تنظیمات مالی fold in members');
+ok(_a.includes('<h2 data-no-fold="1" style="margin-top:16px">'),'add branch heading inside branches fold only');
+ok(fs.readFileSync(path.join(root,'styles.css'),'utf8').includes('#roleDefaultsSettings>.memberNestedFold{border-top:0'),'no stray line above role defaults');

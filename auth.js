@@ -3731,6 +3731,8 @@
     });
   }
   function branchesPanelHtml(o){
+    /* Davoud Dec 23: افزودن بخش inside بخش‌ها fold only; its
+       heading must not make a sibling fold visible while closed. */
     var branchPage=listPage("branches",branchRows,editingBranch&&editingBranch.id); var list=branchPage.rows.length?branchPage.rows.map(function(b){
       return '<div class="branchRow"><div><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small">'+esc(b.address||"")+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||300)+' m</div></div>'+
       (canWriteBranchRow(b)?'<span><button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button> <button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button></span>':'')+'</div>';
@@ -3738,7 +3740,7 @@
     var e=editingBranch||{};
     var kindOptions=[{value:"branch",label:t("branch")},{value:"storage",label:t("storage")},{value:"custom",label:t("otherType")}];
     var kindSel=(e.kind==="branch"||e.kind==="storage")?e.kind:(e.kind?"custom":"branch");
-    var form=(canManageBranches()&&(!editingBranch||canWriteBranchRow(editingBranch)))?'<h2 style="margin-top:16px">'+(editingBranch?t("editBranch"):t("addBranch"))+'</h2><p class="small">'+t("branchOwnerOnly")+'</p>'+
+    var form=(canManageBranches()&&(!editingBranch||canWriteBranchRow(editingBranch)))?'<h2 data-no-fold="1" style="margin-top:16px">'+(editingBranch?t("editBranch"):t("addBranch"))+'</h2><p class="small">'+t("branchOwnerOnly")+'</p>'+
       '<label class="f">'+t("branchName")+'</label><input id="branchName" name="branch-name" autocomplete="off" value="'+esc(e.name||"")+'">'+
       '<label class="f">'+t("branchType")+'</label>'+choiceHtml("branchKind",kindOptions,kindSel,null,t("branchType"))+
       '<div id="branchCustomWrap"'+(kindSel==="custom"?'':' hidden')+'><label class="f" for="branchCustomKind">'+t("customType")+'</label><input id="branchCustomKind" name="branch-type" autocomplete="off" maxlength="60" value="'+esc(kindSel==="custom"?e.kind:"")+'"></div>'+
