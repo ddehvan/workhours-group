@@ -1786,9 +1786,14 @@
         roleBody)+
       (memberListBody?memberNestedFold("memberListFold",
         t("memberListTitle"),memberListBody):"")+
-      (roleDefaultsBody?memberNestedFold("memberRoleDefaultsFold",
-        t("accessTab")+" · "+t("accessRole"),roleDefaultsBody):"")+
-      '</details></section>';
+      '</details></section>'+
+      /* Davoud Dec 23: role defaults/custom roles are not about
+         one member; own collapsible in تعاریف, outside اعضای مجموعه. */
+      (roleDefaultsBody?'<section class="card" '+
+        'id="roleDefaultsSettings" data-no-fold="1">'+
+        memberNestedFold("roleDefaultsFold",
+        t("accessTab")+" · "+t("accessRole"),roleDefaultsBody)+
+        '</section>':"");
   }
   function inviteLangOptions(){
     return WGInvite.LANGUAGES.map(function(code){
