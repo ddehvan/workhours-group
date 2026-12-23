@@ -1693,9 +1693,9 @@
     if(part==="financial")return fin;
     return combo+html+'</div>'+fin;
   }
-  function memberNestedFold(id,title,body){
+  function memberNestedFold(id,title,body,boxed){
     if(!body) body='<p class="small">'+t("noAccessUsers")+'</p>';
-    return '<details class="memberNestedFold" id="'+id+'"'+
+    return '<details class="memberNestedFold'+(boxed?" boxedFold":"")+'" id="'+id+'"'+
       (memberFoldOpen[id]?" open":"")+'><summary><h3>'+
       esc(title)+'</h3></summary>'+body+'</details>';
   }
@@ -1756,7 +1756,7 @@
           "memberManualClockFold",
           t(editingManualClockId?"manualClockEdit":"manualClock")+
           (!person.is_self?" · "+reportPersonName(o):""),
-          manualClockHtml(o,true,true)):"")+
+          manualClockHtml(o,true,true),true):"")+
         clockTableHtml(o);
       /* Davoud Dec 23: گزارش حقوق و فروش is a report; it lives
          in گزارش, inside گزارش اعضای مجموعه, not in تعاریف. */
