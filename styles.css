@@ -407,3 +407,19 @@ details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOut
 .msg.err{background:linear-gradient(135deg,#ffffff,#ffe9e9);border:2.5px solid #e58a8a;color:#7a1f1f}
 .orgSheetBackdrop,.choiceSheetBackdrop,.inviteNoticeBackdrop{background:color-mix(in srgb,var(--th-bg1) 62%,transparent);backdrop-filter:blur(3px) saturate(1.15);-webkit-backdrop-filter:blur(3px) saturate(1.15)}
 .inviteNoticeBox{background:linear-gradient(155deg,#ffffff,#fff1f1);border-radius:26px;box-shadow:0 18px 44px var(--th-shadow)}
+
+/* Davoud Dec 23: compact professional report period controls —
+   four periods in one segmented row, prev/range/next in one row. */
+.clockPeriodBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0 8px;padding:4px;border:2px solid var(--th-border);border-radius:15px;background:linear-gradient(135deg,var(--th-light),var(--th-soft))}
+.clockPeriodBar .smallBtn{margin:0;min-width:0;min-height:44px;padding:6px 3px;border:0;border-radius:11px;background:transparent;box-shadow:none;font-size:14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.clockPeriodBar .smallBtn.sel{background:linear-gradient(135deg,var(--th-accent),var(--th-accent2));color:#ffffff;box-shadow:0 3px 9px var(--th-shadow)}
+.clockPeriodNav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0 0 10px}
+.clockPeriodNav .clockNavBtn{margin:0;width:44px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:27px;line-height:1}
+.clockPeriodNav .clockNavBtn span{display:block;transform:translateY(-1px)}
+[dir="rtl"] .clockPeriodNav .clockNavBtn span{transform:translateY(-1px) scaleX(-1)}
+.clockPeriodRange{text-align:center;font-size:14px;font-weight:800;color:var(--th-dark);white-space:nowrap;letter-spacing:-.2px}
+.clockRangeFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 10px}
+.clockRangeFields label.f{margin:0 0 4px;font-size:13px}
+.clockRangeFields input{min-height:44px;padding:8px}
+.clockRangeFields .smallBtn{min-height:42px;margin:0;padding:8px}
+@media(max-width:420px){.clockPeriodBar .smallBtn{font-size:13px}.clockPeriodRange{font-size:13px}.clockRangeFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

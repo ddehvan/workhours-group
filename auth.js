@@ -2218,6 +2218,10 @@
       '<div class="clockPunchPhoto clockPunchPhotoEmpty" aria-label="'+esc(photoLabel)+'"><span>'+esc(photoLabel)+'</span><b>—</b></div>';
     return '<section class="clockPunch"><div class="clockPunchHead"><span>'+esc(label)+'</span><b dir="ltr">'+esc(time)+'</b></div>'+photo+'</section>';
   }
+  function periodShortLabel(period,key){
+    var short={en:{range:"Range",week:"Weekly",biweekly:"2 weeks",month:"Monthly"},fa:{range:"بازه",week:"هفتگی",biweekly:"دو هفته",month:"ماهانه"},tr:{range:"Aralık",week:"Haftalık",biweekly:"2 hafta",month:"Aylık"}};
+    return (short[lang()]&&short[lang()][period])||t(key);
+  }
   function clockTableHtml(o,viewOnly){
     var range=clockRange(o), total=0;
     var branchName={}; (branchRows||[]).forEach(function(b){branchName[b.id]=b.name;});
@@ -2246,9 +2250,9 @@
       '<div class="clockRangeFields"><div><label class="f" for="clockRangeFrom">'+esc(t("clockFrom"))+'</label><input id="clockRangeFrom" type="date" value="'+esc(range.from)+'"></div>'+
       '<div><label class="f" for="clockRangeTo">'+esc(t("clockTo"))+'</label><input id="clockRangeTo" type="date" value="'+esc(range.to)+'"></div>'+
       '<button type="button" class="smallBtn sel" id="clockRangeApply">'+esc(t("clockRangeApply"))+'</button></div>':
-      '<div class="clockPeriods"><button type="button" class="smallBtn" data-clock-nav="-1">'+esc(t("clockPrev"))+'</button><span class="small" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn" data-clock-nav="1">'+esc(t("clockNext"))+'</button></div>';
+      '<div class="clockPeriodNav"><button type="button" class="smallBtn clockNavBtn" data-clock-nav="-1" aria-label="'+esc(t("clockPrev"))+'" title="'+esc(t("clockPrev"))+'"><span aria-hidden="true">‹</span></button><span class="clockPeriodRange" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn clockNavBtn" data-clock-nav="1" aria-label="'+esc(t("clockNext"))+'" title="'+esc(t("clockNext"))+'"><span aria-hidden="true">›</span></button></div>';
     return '<section class="card" id="clockTableCard"><details class="reportFold" id="reportClockDetails"'+(reportClockOpen?" open":"")+'><summary>'+reportHeading("h2",person.is_self?t("clockTable"):t("reportClockOf"),person.is_self?"":reportPersonName(o))+'<span class="reportFoldTotal" dir="ltr">'+total.toFixed(2)+' '+esc(t("clockHours"))+'</span></summary>'+
-      '<div class="clockPeriods">'+periods.map(function(p){return '<button type="button" class="smallBtn'+(clockPeriod===p[0]?" sel":"")+'" data-clock-period="'+p[0]+'">'+esc(t(p[1]))+'</button>';}).join("")+'</div>'+periodNav+
+      '<div class="clockPeriodBar" role="group">'+periods.map(function(p){return '<button type="button" class="smallBtn'+(clockPeriod===p[0]?" sel":"")+'" data-clock-period="'+p[0]+'" aria-pressed="'+(clockPeriod===p[0])+'">'+esc(periodShortLabel(p[0],p[1]))+'</button>';}).join("")+'</div>'+periodNav+
       '<div class="clockRecords">'+body+reportMoreHtml("clock",clockShown,clockRowsAll.length)+'<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+'</span><strong dir="ltr">'+total.toFixed(2)+'</strong></div></div></details></section>';
   }
 
