@@ -388,3 +388,22 @@ details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOut
 .sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary{min-height:54px;align-items:center}
 #roleDefaultsSettings>.memberNestedFold{border-top:2.5px solid var(--th-border);padding:14px 16px;margin:0 0 12px;margin-inline-start:0;border-radius:18px}
 .card.foldWrapCard>details.sectionFold,.card.foldWrapCard>details.reportFold,.card.foldWrapCard>details.memberOuterFold,.card.foldWrapCard>details.memberNestedFold{padding:14px 16px;margin:0 0 12px;margin-inline-start:0}
+
+/* Davoud Dec 23: message boxes pretty, matching selected theme;
+   overlay is light theme-tinted, never black/dark page. */
+.msgBoxBackdrop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:color-mix(in srgb,var(--th-bg1) 62%,transparent);backdrop-filter:blur(3px) saturate(1.15);-webkit-backdrop-filter:blur(3px) saturate(1.15);animation:msgBoxFade .18s ease-out}
+@keyframes msgBoxFade{from{opacity:0}to{opacity:1}}
+@keyframes msgBoxPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.msgBox{width:100%;max-width:430px;background:linear-gradient(155deg,#ffffff,var(--th-card2) 62%,var(--th-soft));border:2.5px solid var(--th-border);border-radius:26px;padding:26px 22px 20px;text-align:center;box-shadow:0 18px 44px var(--th-shadow),0 4px 14px var(--th-shadow);color:var(--th-dark);animation:msgBoxPop .22s ease-out}
+.msgBoxIcon{width:58px;height:58px;margin:0 auto 14px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#ffffff;background:linear-gradient(135deg,var(--th-head1),var(--th-accent) 58%,var(--th-accent2));border:3px solid #ffffff;box-shadow:0 6px 16px var(--th-shadow)}
+.msgBoxText{margin:0 0 20px;font-size:18px;line-height:1.75;font-weight:700;color:var(--th-dark);white-space:pre-wrap;overflow-wrap:anywhere}
+.msgBoxBtns{display:flex;gap:10px}
+.msgBoxBtns button{flex:1;min-height:56px;border-radius:16px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;padding:10px 8px}
+.msgBoxYes{background:linear-gradient(135deg,var(--th-accent),var(--th-accent2));color:#ffffff;border:2.5px solid var(--th-accent2);box-shadow:0 6px 14px var(--th-shadow)}
+.msgBoxCancel{background:linear-gradient(135deg,#ffffff,var(--th-light2));color:var(--th-dark);border:2.5px solid var(--th-border)}
+.msgBoxBtns button:focus-visible{outline:3px solid var(--th-head2);outline-offset:2px}
+.msg{border-radius:16px;padding:12px 14px;box-shadow:0 4px 12px var(--th-shadow)}
+.msg.ok{background:linear-gradient(135deg,#ffffff,var(--th-soft));border:2.5px solid var(--th-border);color:var(--th-dark)}
+.msg.err{background:linear-gradient(135deg,#ffffff,#ffe9e9);border:2.5px solid #e58a8a;color:#7a1f1f}
+.orgSheetBackdrop,.choiceSheetBackdrop,.inviteNoticeBackdrop{background:color-mix(in srgb,var(--th-bg1) 62%,transparent);backdrop-filter:blur(3px) saturate(1.15);-webkit-backdrop-filter:blur(3px) saturate(1.15)}
+.inviteNoticeBox{background:linear-gradient(155deg,#ffffff,#fff1f1);border-radius:26px;box-shadow:0 18px 44px var(--th-shadow)}
