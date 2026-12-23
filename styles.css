@@ -381,3 +381,10 @@ th{color:var(--th-dark)}
 #userCard>details.sectionFold.userFold{background:linear-gradient(150deg,#ffffff,var(--th-card2));border:2.5px solid var(--th-border);border-radius:18px;padding:14px 16px;margin:0 0 12px;margin-inline-start:8px;box-shadow:0 5px 16px var(--th-shadow)}
 #userCard>details.sectionFold.userFold:last-child{margin-bottom:0}
 .signOutBtn{display:block;width:100%;text-align:center;font:inherit;font-size:20px;font-weight:800;color:var(--th-dark);cursor:pointer;min-height:82px}
+
+/* Davoud Dec 23 ورژن 4.21: تعاریف — every drawer the same height;
+   دسترسی‌ها top edge was clipped flat by an old border-top:0. */
+details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOuterFold:not([open]),details.memberNestedFold:not([open]){min-height:88px}
+.sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary{min-height:54px;align-items:center}
+#roleDefaultsSettings>.memberNestedFold{border-top:2.5px solid var(--th-border);padding:14px 16px;margin:0 0 12px;margin-inline-start:0;border-radius:18px}
+.card.foldWrapCard>details.sectionFold,.card.foldWrapCard>details.reportFold,.card.foldWrapCard>details.memberOuterFold,.card.foldWrapCard>details.memberNestedFold{padding:14px 16px;margin:0 0 12px;margin-inline-start:0}

@@ -15,7 +15,7 @@ for(const dir of [root,dev]){
  ok(a.indexOf('membersReportHtml(o);')>a.indexOf('memberNestedFold("reportFinancialReportsFold"'),'member list outside financial reports');
  ok(c.includes('/storage/v1/object/sign/clock-photos/')&&c.includes('expiresIn: 3600'),'signed photo url');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.20'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.32'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.21'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.33'),'DEV version');
 ok(fs.readFileSync(path.join(root,'supabase/report-photo-view.sql'),'utf8').includes('clock_photos_read'),'photo read sql');
 console.log('report-tab',n,'checks passed');
