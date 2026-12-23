@@ -3708,7 +3708,12 @@
     try{ localStorage.setItem(prefKey("personal-settings"),JSON.stringify(values)); }catch(e){}
     done(); return Promise.resolve(values);
   }
-  function personalSettingsHtml(){
+  function resetSettingsHtml(){
+    return '<section class="card" id="resetSettingsCard">'+
+      '<p class="small">'+esc(ps("dangerHint"))+'</p>'+
+      '<button type="button" class="bigBtn light" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
+  }
+  function personalSettingsHtml(withReset){
     var o=activeOrg();
     var manager=!!(o&&spaces&&!spaces.owner&&o.myRole==="manager");
     var showReportLang=canSelectReportPhotoLanguage();
@@ -3724,10 +3729,7 @@
       (showReportLang?'<label class="f">'+esc(ps("photoLang"))+'</label>'+hybridChoiceHtml("photoLangSelect",langOpts,v.photoLang,ps("photoLang")):'')+
       '<div class="unsavedWarning" id="settingsUnsaved" role="status"></div>'+
       '<button type="button" class="btn" id="saveSettingsBtn">'+esc(ps("saveSettings"))+'</button>'+
-      '</section>':'')+
-      '<section class="card" id="resetSettingsCard">'+
-      '<p class="small">'+esc(ps("dangerHint"))+'</p>'+
-      '<button type="button" class="bigBtn light" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
+      '</section>':'')+(withReset===false?'':resetSettingsHtml());
   }
   function readPersonalSettingsForm(){
     var val=function(id){ var el=document.getElementById(id); return el?el.value:""; };
@@ -3832,10 +3834,12 @@
       if(spaces&&spaces.owner) return ownerSettingsHtml();
       if(!o&&!PERSONAL_SPACE_ENABLED)
         return appearanceHtml()+'<section class="card" id="settingsCard"><h2>'+t("settings")+'</h2><div class="msg err" role="status">'+esc(t("noOrgsUser"))+'</div></section>';
-      var personal=personalSettingsHtml();
-      if(!o) return personal;
-      return personal+
-        (canManageOrg()?'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>':"");
+      /* Davoud Dec 23: برگشت به تنظیمات اولیه at the bottom,
+         below متن دعوت. */
+      if(!o) return personalSettingsHtml();
+      return personalSettingsHtml(false)+
+        (canManageOrg()?'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>':"")+
+        resetSettingsHtml();
     }
     if(!o) return "";
     if(isOrgBlocked(o) && !(spaces&&spaces.owner))
