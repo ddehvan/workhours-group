@@ -1,0 +1,26 @@
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.join(__dirname,'..'),dev=path.join(root,'..','workhours-group-dev');
+let n=0;function ok(v,m){assert.ok(v,m);n++}
+for(const dir of [root,dev]){
+ const auth=fs.readFileSync(path.join(dir,'auth.js'),'utf8');
+ const client=fs.readFileSync(path.join(dir,'supabase-client.js'),'utf8');
+ ok(auth.includes('geofencePolicyHtml(m,"memberEditGeofencePolicy")'),'member edit geofence tick');
+ ok(auth.indexOf('memberEditGeofencePolicy')>auth.indexOf('memberEditLocationPolicy'),'geofence near photo/location');
+ ok(auth.includes('return true; }\n  function geofencePolicyHtml'),'default on');
+ ok(auth.includes('شما در محدوده نیستید'),'outside message');
+ ok(auth.includes('clockDistanceM(gps,branch)>Number(branch.radius_m)'),'selected branch allowed radius');
+ const punch=auth.slice(auth.indexOf('function doClockPunch'),auth.indexOf('function settingsHasContent'));
+ ok(punch.indexOf('outsideGeofence')<punch.indexOf('clockBusy=false;start(gps)'),'outside check before photo starts');
+ ok(punch.includes('ensureClockGps(o,true)'),'fresh GPS for geofence');
+ ok(auth.includes('if(!latRaw||!lngRaw)'),'branch coordinates required');
+ ok(client.includes('member_geofence_policies')&&client.includes('set_member_geofence_policy'),'geofence RPC client');
+}
+const sql=fs.readFileSync(path.join(root,'supabase/geofence.sql'),'utf8');
+ok(sql.includes('geofence_required boolean not null')&&sql.includes('default true'),'SQL default on');
+ok(sql.includes("raise exception 'outside_geofence'"),'SQL outside block');
+ok(sql.includes('>b.radius_m'),'SQL branch radius');
+ok(sql.includes('branches_guard_location'),'SQL branch location required');
+ok(fs.readFileSync(path.join(root,'supabase/schema.sql'),'utf8').includes('member_geofence_policies'),'schema geofence');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.37'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.49'),'DEV version');
+console.log('geofence: '+n+' checks passed');

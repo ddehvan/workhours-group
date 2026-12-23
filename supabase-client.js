@@ -662,6 +662,19 @@ var WGSupa = (function () {
           p_location_policy: policy === "off" ? "off" : "required"
         });
     },
+    memberGeofencePolicies: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST",
+        "/rest/v1/rpc/member_geofence_policies",
+        { p_org: orgId });
+    },
+    setMemberGeofencePolicy: function (membershipId, required) {
+      return req("POST",
+        "/rest/v1/rpc/set_member_geofence_policy", {
+          p_membership: membershipId,
+          p_geofence_required: !!required
+        });
+    },
     setOrgWeekStart: function (orgId, weekStart) {
       return req("POST",
         "/rest/v1/rpc/set_org_week_start", {
