@@ -467,9 +467,9 @@
   /* Davoud Dec 23: مسیج‌باکس‌ها شکیل و متناظر با تم انتخابی؛
      پس‌زمینه صفحه تیره و مشکی نیست، لایه روشن هم‌رنگ تم است. */
   var MSG_BOX_STR={
-    en:{msgBoxYes:"Yes, continue",msgBoxCancel:"Cancel",geofenceOnPunch:"Clock in/out only inside the selected department area",outsideGeofence:"You are not inside the allowed area.",branchLocationRequired:"Department location is required: enter latitude, longitude and radius.",branchLocationNotDefinedEmployee:"This department location has not been defined. Please contact the organization manager to define it.",branchLocationCompleteManager:"This department location is incomplete. Please complete its latitude, longitude and allowed radius in Definitions, Departments.",geofenceLocationFailed:"Your location could not be read, so clock in/out was not recorded.",geofenceLocationPrompt:"Turn on phone location and allow location access for clock in/out. Without it, no photo is taken and clock in/out is not recorded.",geofenceLocationRetry:"Try again",viewOnMap:"View on map",mapIn:"Clock-in location on map",mapOut:"Clock-out location on map"},
-    fa:{msgBoxYes:"بله، ادامه بده",msgBoxCancel:"انصراف",geofenceOnPunch:"ورود و خروج فقط در محدوده بخش انتخاب‌شده",outsideGeofence:"شما در محدوده نیستید",branchLocationRequired:"لوکیشن بخش ضروری است: عرض و طول جغرافیایی و شعاع را وارد کنید.",branchLocationNotDefinedEmployee:"لوکیشن این بخش تعریف نشده است. لطفا با مدیر مجموعه تماس بگیرید تا آن را تعریف کند.",branchLocationCompleteManager:"لوکیشن این بخش کامل نیست. لطفا در تعاریف، بخش‌ها، عرض و طول جغرافیایی و شعاع مجاز را کامل کنید.",geofenceLocationFailed:"موقعیت شما خوانده نشد و ورود و خروج ثبت نشد.",geofenceLocationPrompt:"لوکیشن گوشی را روشن کنید و برای ورود و خروج اجازه موقعیت بدهید. بدون آن عکس گرفته نمی‌شود و ورود و خروج ثبت نمی‌شود.",geofenceLocationRetry:"تلاش دوباره",viewOnMap:"مشاهده روی نقشه",mapIn:"لوکیشن ورود روی نقشه",mapOut:"لوکیشن خروج روی نقشه"},
-    tr:{msgBoxYes:"Evet, devam et",msgBoxCancel:"Vazgeç",geofenceOnPunch:"Giriş/çıkış yalnızca seçili bölüm alanında",outsideGeofence:"İzin verilen alanın içinde değilsiniz.",branchLocationRequired:"Bölüm konumu zorunludur: enlem, boylam ve yarıçapı girin.",branchLocationNotDefinedEmployee:"Bu bölümün konumu tanımlanmamış. Tanımlaması için lütfen kuruluş yöneticisiyle iletişime geçin.",branchLocationCompleteManager:"Bu bölümün konumu eksik. Lütfen Tanımlar, Bölümler altında enlem, boylam ve izin verilen yarıçapı tamamlayın.",geofenceLocationFailed:"Konumunuz okunamadı, giriş/çıkış kaydedilmedi.",geofenceLocationPrompt:"Giriş/çıkış için telefon konumunu açın ve konum izni verin. Konum olmadan fotoğraf çekilmez ve giriş/çıkış kaydedilmez.",geofenceLocationRetry:"Tekrar dene",viewOnMap:"Haritada gör",mapIn:"Giriş konumunu haritada gör",mapOut:"Çıkış konumunu haritada gör"},
+    en:{msgBoxYes:"Yes, continue",msgBoxCancel:"Cancel",geofenceOnPunch:"Clock in/out only inside the selected department area",outsideGeofence:"You are not inside the allowed area.",branchLocationRequired:"Department location is required: enter latitude, longitude and radius.",branchLocationNotDefinedEmployee:"This department location has not been defined. Please contact the organization manager to define it.",branchLocationCompleteManager:"This department location is incomplete. Please complete its latitude, longitude and allowed radius in Definitions, Departments.",geofenceLocationFailed:"Your location could not be read, so clock in/out was not recorded.",geofenceLocationPrompt:"Turn on phone location and allow location access for clock in/out. Without it, no photo is taken and clock in/out is not recorded.",geofenceLocationRetry:"Try again",viewOnMap:"View on map",closePhoto:"Close photo",mapIn:"Clock-in location on map",mapOut:"Clock-out location on map"},
+    fa:{msgBoxYes:"بله، ادامه بده",msgBoxCancel:"انصراف",geofenceOnPunch:"ورود و خروج فقط در محدوده بخش انتخاب‌شده",outsideGeofence:"شما در محدوده نیستید",branchLocationRequired:"لوکیشن بخش ضروری است: عرض و طول جغرافیایی و شعاع را وارد کنید.",branchLocationNotDefinedEmployee:"لوکیشن این بخش تعریف نشده است. لطفا با مدیر مجموعه تماس بگیرید تا آن را تعریف کند.",branchLocationCompleteManager:"لوکیشن این بخش کامل نیست. لطفا در تعاریف، بخش‌ها، عرض و طول جغرافیایی و شعاع مجاز را کامل کنید.",geofenceLocationFailed:"موقعیت شما خوانده نشد و ورود و خروج ثبت نشد.",geofenceLocationPrompt:"لوکیشن گوشی را روشن کنید و برای ورود و خروج اجازه موقعیت بدهید. بدون آن عکس گرفته نمی‌شود و ورود و خروج ثبت نمی‌شود.",geofenceLocationRetry:"تلاش دوباره",viewOnMap:"مشاهده روی نقشه",closePhoto:"بستن عکس",mapIn:"لوکیشن ورود روی نقشه",mapOut:"لوکیشن خروج روی نقشه"},
+    tr:{msgBoxYes:"Evet, devam et",msgBoxCancel:"Vazgeç",geofenceOnPunch:"Giriş/çıkış yalnızca seçili bölüm alanında",outsideGeofence:"İzin verilen alanın içinde değilsiniz.",branchLocationRequired:"Bölüm konumu zorunludur: enlem, boylam ve yarıçapı girin.",branchLocationNotDefinedEmployee:"Bu bölümün konumu tanımlanmamış. Tanımlaması için lütfen kuruluş yöneticisiyle iletişime geçin.",branchLocationCompleteManager:"Bu bölümün konumu eksik. Lütfen Tanımlar, Bölümler altında enlem, boylam ve izin verilen yarıçapı tamamlayın.",geofenceLocationFailed:"Konumunuz okunamadı, giriş/çıkış kaydedilmedi.",geofenceLocationPrompt:"Giriş/çıkış için telefon konumunu açın ve konum izni verin. Konum olmadan fotoğraf çekilmez ve giriş/çıkış kaydedilmez.",geofenceLocationRetry:"Tekrar dene",viewOnMap:"Haritada gör",closePhoto:"Fotoğrafı kapat",mapIn:"Giriş konumunu haritada gör",mapOut:"Çıkış konumunu haritada gör"},
     fr:{msgBoxYes:"Oui, continuer",msgBoxCancel:"Annuler"},
     az:{msgBoxYes:"Bəli, davam et",msgBoxCancel:"Ləğv et"},
     es:{msgBoxYes:"Sí, continuar",msgBoxCancel:"Cancelar"},
@@ -2246,10 +2246,34 @@
     var url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(lat+","+lng);
     return '<a class="clockMapLink" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label)+'">📍 '+esc(t("viewOnMap"))+'</a>';
   }
+  function openClockPhotoViewer(url,label){
+    if(!url)return;
+    var old=document.querySelector(".clockPhotoViewer"); if(old)old.remove();
+    var prev=document.activeElement;
+    var wrap=document.createElement("div");
+    wrap.className="clockPhotoViewer";wrap.setAttribute("role","dialog");
+    wrap.setAttribute("aria-modal","true");wrap.setAttribute("aria-label",label||t("clockPhoto"));
+    wrap.innerHTML='<div class="clockPhotoViewerBar"><span></span>'+
+      '<button type="button" class="clockPhotoViewerClose" aria-label="'+esc(t("closePhoto"))+'">\u00d7</button></div>'+
+      '<img alt="" draggable="false">';
+    wrap.querySelector(".clockPhotoViewerBar span").textContent=label||t("clockPhoto");
+    var img=wrap.querySelector("img");img.src=url;img.alt=label||t("clockPhoto");
+    function done(){
+      document.removeEventListener("keydown",onKey,true);wrap.remove();
+      if(prev&&prev.focus)try{prev.focus({preventScroll:true});}catch(e){}
+    }
+    function onKey(e){if(e.key==="Escape"){e.preventDefault();done();}}
+    wrap.querySelector(".clockPhotoViewerClose").onclick=done;
+    wrap.addEventListener("click",function(e){if(e.target===wrap||e.target===img)done();});
+    wrap.addEventListener("contextmenu",function(e){e.preventDefault();});
+    document.addEventListener("keydown",onKey,true);
+    document.body.appendChild(wrap);
+    wrap.querySelector(".clockPhotoViewerClose").focus();
+  }
   function clockPunchHtml(label,time,photoLabel,path,lat,lng,mapLabel){
     var url=path?clockPhotoUrls[path]:"";
     var photo=url?
-      '<figure class="clockPunchPhoto"><img src="'+esc(url)+'" alt="'+esc(photoLabel)+'"><figcaption>'+esc(photoLabel)+'</figcaption></figure>':
+      '<figure class="clockPunchPhoto"><button type="button" class="clockPunchPhotoBtn" data-clock-photo="'+esc(path)+'" data-clock-photo-label="'+esc(photoLabel)+'" aria-label="'+esc(t("viewPhoto"))+': '+esc(photoLabel)+'"><img src="'+esc(url)+'" alt="'+esc(photoLabel)+'" draggable="false"></button><figcaption>'+esc(photoLabel)+'</figcaption></figure>':
       '<div class="clockPunchPhoto clockPunchPhotoEmpty" aria-label="'+esc(photoLabel)+'"><span>'+esc(photoLabel)+'</span><b>—</b></div>';
     return '<section class="clockPunch"><div class="clockPunchHead"><span>'+esc(label)+'</span><b dir="ltr">'+esc(time)+'</b></div>'+photo+clockMapHtml(lat,lng,mapLabel)+'</section>';
   }
@@ -2950,7 +2974,7 @@
       previewHtml='<div class="clockPhotoPreview" id="clockPhotoPreview" role="status"><p>'+esc(t("clockPhotoTaking"))+'</p></div>';
     else if(clockPhotoPreview&&clockPhotoPreview.orgId===o.id)
       previewHtml='<div class="clockPhotoPreview" id="clockPhotoPreview"><h3>'+esc(t("clockPhotoPreview"))+'</h3>'+
-        '<img src="'+esc(clockPhotoPreview.url)+'" alt="'+esc(t("clockPhotoPreview"))+'">'+
+        '<img class="clockPhotoNoCallout" src="'+esc(clockPhotoPreview.url)+'" alt="'+esc(t("clockPhotoPreview"))+'" draggable="false">'+
         (clockPhotoPreview.error?'<div class="msg err" role="status">'+esc(friendly(clockPhotoPreview.error))+'</div>':'')+
         '<button class="bigBtn teal" id="clockPhotoKeepBtn" type="button">'+esc(t("clockPhotoKeep"))+'</button>'+
         '<button class="bigBtn light" id="clockPhotoRetakeBtn" type="button">'+esc(t("clockPhotoRetake"))+'</button></div>';
@@ -4443,6 +4467,13 @@
   }
   function bind() {
     var b;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-photo]"),function(btn){
+      btn.onclick=function(){openClockPhotoViewer(clockPhotoUrls[btn.getAttribute("data-clock-photo")],btn.getAttribute("data-clock-photo-label"));};
+      btn.oncontextmenu=function(e){e.preventDefault();return false;};
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".clockPhotoNoCallout"),function(img){
+      img.oncontextmenu=function(e){e.preventDefault();return false;};
+    });
     if ((b = document.getElementById("clockPunchBtn"))) b.onclick = doClockPunch;
     if ((b = document.getElementById("clockPhotoKeepBtn"))) b.onclick = keepClockPhoto;
     if ((b = document.getElementById("clockPhotoRetakeBtn"))) b.onclick = retakeClockPhoto;
