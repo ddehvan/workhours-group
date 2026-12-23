@@ -2387,7 +2387,7 @@
         person.is_self?"":reportPersonName(o))+
       '<span class="reportFoldTotal" dir="ltr">'+
       esc(payMoney(o,periodTotal))+'</span></summary>'+
-      '<h3 data-no-fold="1">'+esc(t(editing?"payItemEdit":"payItemAdd"))+'</h3>'+
+
       '<label class="f">'+esc(t("payItemType"))+'</label>'+
       hybridChoiceHtml("payItemType",[
         {value:"deduction",label:t("payDeduction")},
@@ -2542,8 +2542,7 @@
         branchId,t("saleBranch")):
       '<input type="hidden" id="manualClockBranch" value="">';
     return '<section class="card" id="manualClockCard">'+
-      reportHeading("h2",t("manualClock"),reportMode&&!person.is_self?reportPersonName(o):"")+'<h3 data-no-fold="1">'+
-      esc(t(editing?"manualClockEdit":"manualClock"))+'</h3>'+
+      reportHeading("h2",t(editing?"manualClockEdit":"manualClock"),reportMode&&!person.is_self?reportPersonName(o):"")+
       (reportMode?
         '<input type="hidden" id="manualClockPerson" value="'+esc(targetId)+'">':
         '<label class="f">'+esc(t("manualClockPerson"))+'</label>'+
