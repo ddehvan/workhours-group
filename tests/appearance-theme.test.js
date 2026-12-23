@@ -14,7 +14,7 @@ for(const dir of [root,dev]){
  ok(a.includes('prefKey("theme")'),'per-user theme key');
  ok(a.includes('applyTheme();'),'theme applied on prefs load');
  ok(a.includes('appearanceHtml()+((manager||showReportLang)'),'appearance in personal settings');
- ok(a.includes('appearanceHtml()+reset'),'appearance in owner settings');
+ ok(a.includes('return appearanceHtml();'),'settings theme only');
  const s=a.slice(a.indexOf('function settingsHasContent()'));
  ok(s.slice(0,220).includes('return true'),'settings tab for every user');
  ok(c.includes('.themeSwatch'),'swatches styled');

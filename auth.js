@@ -1639,11 +1639,8 @@
     var dev='<section class="card" id="developerCard"><h2>Developer</h2>'+
       '<p class="small">'+(lang()==="fa"?"نسخه دولوپر جدا است و خطاها را به زبان برنامه‌نویسی نشان می‌دهد.":"Separate developer build with programming-language errors.")+'</p>'+
       '<a class="bigBtn light" href="https://ddehvan.github.io/workhours-group-dev/">'+(lang()==="fa"?"باز کردن نسخه دولوپر":"Open developer build")+'</a></section>';
-    var reset='<section class="card" id="resetSettingsCard">'+
-      '<p class="small">'+esc(ps("dangerHint"))+'</p>'+
-      '<button type="button" class="bigBtn light" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
-    if(!o) return appearanceHtml()+reset+dev;
-    return appearanceHtml()+'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+reset+dev;
+    if(!o) return appearanceHtml()+dev;
+    return appearanceHtml()+'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>'+dev;
   }
   function accessMatrixHtml(o){
     if(!o||!canViewAccess()) return "";
@@ -3803,12 +3800,7 @@
     try{ localStorage.setItem(prefKey("personal-settings"),JSON.stringify(values)); }catch(e){}
     done(); return Promise.resolve(values);
   }
-  function resetSettingsHtml(){
-    return '<section class="card" id="resetSettingsCard">'+
-      '<p class="small">'+esc(ps("dangerHint"))+'</p>'+
-      '<button type="button" class="bigBtn light" id="resetSettingsBtn">'+esc(ps("resetSettings"))+'</button></section>';
-  }
-  function personalSettingsHtml(withReset){
+  function personalSettingsHtml(){
     var o=activeOrg();
     var manager=!!(o&&spaces&&!spaces.owner&&o.myRole==="manager");
     var showReportLang=canSelectReportPhotoLanguage();
@@ -3932,15 +3924,9 @@
       return (canManageBranches()?branchesPanelHtml(o):"")+accessHtml(o);
     if(orgTab==="definitions"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
-      if(spaces&&spaces.owner) return ownerSettingsHtml();
-      if(!o&&!PERSONAL_SPACE_ENABLED)
-        return appearanceHtml()+'<section class="card" id="settingsCard"><h2>'+t("settings")+'</h2><div class="msg err" role="status">'+esc(t("noOrgsUser"))+'</div></section>';
-      /* Davoud Dec 23: برگشت به تنظیمات اولیه at the bottom,
-         below متن دعوت. */
-      if(!o) return personalSettingsHtml();
-      return personalSettingsHtml(false)+
-        (canManageOrg()?'<section class="card" id="inviteTemplateSettings">'+inviteMessageHtml(o)+'</section>':"")+
-        resetSettingsHtml();
+      /* Davoud Dec 23: تنظیمات فقط تم ظاهری است؛ برگشت به
+         تنظیمات اولیه موقتا برداشته شد، چون این موارد داده‌اند. */
+      return appearanceHtml();
     }
     if(!o) return "";
     if(isOrgBlocked(o) && !(spaces&&spaces.owner))
@@ -4048,7 +4034,7 @@
     var ids={invites:["inviteFormSection","myInviteesCard","orgMembersCard","myInvitesCard"],
       orgs:["organizationsCard"],branches:["branchesCard"],
       access:["accessSettings"],
-      settings:["settingsCard","inviteTemplateSettings","resetSettingsCard"],
+      settings:["appearanceCard"],
       backup:["backupCard"],user:["userCard"]};
     var list=(typeof orgTab!=="undefined"&&ids[orgTab])||[];
     for(var i=0;i<list.length;i++){var el=document.getElementById(list[i]);if(el)return el;}
@@ -4871,14 +4857,6 @@
         memberFoldOpen.appearanceFold=true;
         msgSeq++;msg=themeStr("saved");msgErr=false;render();
       };});
-    if((b=document.getElementById("resetSettingsBtn")))b.onclick=async function(){
-      if(!await askConfirm(ps("confirmResetSettings"))) return;
-      var resetValues=Object.assign(WGPersonalSettings.defaults("en"),WGPersonalSettings.normalizePay(personalSettings(),lang()));
-      if(!canSelectReportPhotoLanguage()) resetValues.photoLang=personalSettings().photoLang;
-      savePersonalSettings(resetValues).then(function(){
-        msgSeq++;msg=ps("resetSettingsDone"); msgErr=false; render();
-      }).catch(function(e){ msgSeq++;msg=settingsSaveError(e); msgErr=true; render(); });
-    };
 
 
   }
