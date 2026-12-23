@@ -13,9 +13,8 @@ for(const dir of [root,dev]){
  }
  assert(auth.includes('id="branchLat" name="latitude" autocomplete="off" type="text" inputmode="text" dir="ltr"'),'lat minus keyboard');
  assert(auth.includes('id="branchLng" name="longitude" autocomplete="off" type="text" inputmode="text" dir="ltr"'),'lng minus keyboard');
- assert(auth.includes('data-sign-toggle="branchLat"')&&auth.includes('data-sign-toggle="branchLng"'),'+/- buttons');
- assert(auth.includes('v.charAt(0)==="-"?v.slice(1):"-"+v'),'sign toggle logic');
+ assert(!auth.includes('data-sign-toggle')&&!auth.includes('+/-'),'no +/- buttons, keyboard has minus');
 }
-assert(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.78'));
-assert(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.91'));
+assert(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.03'));
+assert(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.16'));
 console.log('numeric-ltr-coords ok');

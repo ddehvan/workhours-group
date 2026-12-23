@@ -230,7 +230,7 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 
 /* ورژن 3.75: numeric fields always LTR, even FA/AR. */
 input[type="number"],input[inputmode="decimal"],input[inputmode="numeric"],input[inputmode="tel"],input[type="date"],input[type="time"]{direction:ltr!important;text-align:left!important;unicode-bidi:isolate}
-.coordWrap{display:flex;gap:8px;align-items:stretch}.coordWrap input{flex:1;direction:ltr;text-align:left}.coordSign{min-width:64px;font-size:18px;font-weight:800}
+.coordWrap{display:flex;gap:8px;align-items:stretch}.coordWrap input{flex:1;direction:ltr;text-align:left}
 
 .memberOuterFold>summary,.memberNestedFold>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.memberOuterFold>summary::-webkit-details-marker,.memberNestedFold>summary::-webkit-details-marker{display:none}.memberOuterFold>summary::after,.memberNestedFold>summary::after{content:"▾";font-size:1.3em;line-height:1.2;color:#33665c;flex:0 0 auto}.memberOuterFold[open]>summary::after,.memberNestedFold[open]>summary::after{content:"▴"}.memberNestedFold{border-top:1px solid #d8e4de;padding:10px 0}#roleDefaultsSettings>.memberNestedFold{border-top:0;padding-top:0}.memberNestedFold>summary>h3{margin:0;flex:1 1 auto}
 
