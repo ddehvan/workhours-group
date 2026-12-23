@@ -227,3 +227,7 @@ input.pwBad{border-color:#d93636!important;background:#ffe3e3!important}
 #reportPersonCard{padding-bottom:12px}
 
 .inviteAlertCard{border:3px solid #d93636;background:#fff1f1}.inviteAlertRow{border:2px solid #d93636;background:#ffe3e3;border-radius:14px;padding:10px}.inviteBadge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:999px;background:#d93636;color:#fff;font-weight:800;padding:0 7px}.inviteNoticeBackdrop{position:fixed;inset:0;z-index:120;background:rgba(80,10,10,.5);display:flex;align-items:center;justify-content:center;padding:18px}.inviteNoticeBox{background:#fff1f1;border:3px solid #d93636;border-radius:20px;padding:22px;max-width:440px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}.inviteRowHighlight{outline:4px solid #d93636;outline-offset:3px}
+
+/* ورژن 3.74: numeric fields always LTR, even FA/AR. */
+input[type="number"],input[inputmode="decimal"],input[inputmode="numeric"],input[inputmode="tel"],input[type="date"],input[type="time"]{direction:ltr!important;text-align:left!important;unicode-bidi:isolate}
+.coordWrap{display:flex;gap:8px;align-items:stretch}.coordWrap input{flex:1;direction:ltr;text-align:left}.coordSign{min-width:64px;font-size:18px;font-weight:800}

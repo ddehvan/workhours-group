@@ -1571,7 +1571,7 @@
       esc(editing?editing.name:"")+'">'+
       '<label class="f" for="customRoleLevel">'+t("customRoleLevel")+'</label>'+
       '<input id="customRoleLevel" name="custom-role-level" type="number" min="1" max="20" step="1" inputmode="numeric" value="'+
-      esc(editing?editing.rank_level:9)+'">'+
+      esc(editing?editing.rank_level:9)+'" dir="ltr">'+
       '<button class="bigBtn teal" id="customRoleSave" type="button">'+
       t(editing?"saveCustomRole":"addCustomRole")+'</button>'+
       (selected?'<button class="bigBtn light danger" type="button" data-delete-custom-role="'+
@@ -1732,7 +1732,7 @@
       (canManageOrg()?'<button class="bigBtn light" id="inviteTemplateSave" type="button">'+t("saveTemplate")+'</button>'+
       '<button class="bigBtn light" id="inviteTemplateReset" type="button">'+t("resetTemplate")+'</button>':'');
   }
-  /* ورژن 3.73: pending invitation = red notification, never
+  /* ورژن 3.74: pending invitation = red notification, never
      collapsible. Every login/app open shows a message until it is
      accepted; closing it stands on that invitation. */
   function inviteNoticeHtml(){
@@ -2239,12 +2239,12 @@
       '<label class="f" for="saleAmount">'+esc(t("saleAmount"))+
       '</label><input id="saleAmount" type="number" min="0.01" '+
       'step="0.01" inputmode="decimal" value="'+
-      esc(editing?editing.amount:"")+'">'+
+      esc(editing?editing.amount:"")+'" dir="ltr">'+
       '<label class="f" for="saleCommission">'+
       esc(t("saleCommission"))+'</label>'+
       '<input id="saleCommission" type="number" min="0" max="'+
       commissionCap+'" step="0.01" inputmode="decimal" value="'+
-      commissionValue+'">'+
+      commissionValue+'" dir="ltr">'+
       '<p class="small">'+esc(t("saleCommissionCap")
         .replace("{cap}",commissionCap))+'</p>'+
       '<label class="f">'+esc(t("saleKind"))+'</label>'+
@@ -2375,7 +2375,7 @@
       '<label class="f" for="payItemAmount">'+
       esc(t(editing&&editing.recurring?"payItemMonthlyAmount":"payItemAmount"))+'</label>'+
       '<input id="payItemAmount" type="number" min="0.01" step="0.01" '+
-      'inputmode="decimal" value="'+esc(editing?editing.amount:"")+'">'+
+      'inputmode="decimal" value="'+esc(editing?editing.amount:"")+'" dir="ltr">'+
       '<label class="f" for="payItemDate">'+esc(t("payItemDate"))+
       '</label><input id="payItemDate" type="date" value="'+
       esc(editing?editing.record_date:clockTodayKey())+'">'+
@@ -2389,7 +2389,7 @@
       esc(t("payItemTotalAmount"))+'</label>'+
       '<input id="payItemTotalAmount" type="number" min="0.01" step="0.01" '+
       'inputmode="decimal" value="'+
-      esc(editing&&editing.total_amount!=null?editing.total_amount:"")+'">'+
+      esc(editing&&editing.total_amount!=null?editing.total_amount:"")+'" dir="ltr">'+
       '<p class="small">'+esc(t("payItemTotalHelp"))+'</p>'+
       '<label class="f">'+esc(t("payItemRepeat"))+'</label>'+
       hybridChoiceHtml("payItemScheduleMode",[
@@ -2401,7 +2401,7 @@
       esc(t("payItemMonths"))+'</label>'+
       '<input id="payItemMonths" type="number" min="1" step="1" '+
       'inputmode="numeric" value="'+
-      esc(editing&&editing.installment_count?editing.installment_count:"")+'">'+
+      esc(editing&&editing.installment_count?editing.installment_count:"")+'" dir="ltr">'+
       '<button class="bigBtn teal" id="payItemSaveBtn" type="button"'+
       (payItemBusy?" disabled":"")+'>'+esc(t("payItemSave"))+'</button>'+
       (editing?'<button class="bigBtn light" id="payItemCancelBtn" '+
@@ -3298,7 +3298,7 @@
   /* ورژن 2.23: the invitee's organizations, each removable on its own
      (حذف مجموعه) without deleting the whole user. Loaded when the edit
      form opens; see supabase/delete-block-user.sql. */
-  /* ورژن 3.73: organization isolation — a non-program-manager
+  /* ورژن 3.74: organization isolation — a non-program-manager
      sees only the selected organization's membership here; other
      organizations' names/roles never show and cannot be removed. */
   function visibleInviteeOrgs(m){
@@ -3335,11 +3335,11 @@
     var v=memberPay(m);
     return '<label class="f">'+esc(ps("paySettings"))+'</label>'+
       '<label class="f" for="'+prefix+'Rate">'+esc(ps("hourlyRate"))+'</label>'+
-      '<input type="number" id="'+prefix+'Rate" min="0" step="0.01" inputmode="decimal" placeholder="25" value="'+esc(v.rate||"")+'">'+
+      '<input type="number" id="'+prefix+'Rate" min="0" step="0.01" inputmode="decimal" placeholder="25" value="'+esc(v.rate||"")+'" dir="ltr">'+
       '<label class="f" for="'+prefix+'Percent">'+esc(ps("commissionPercent"))+'</label>'+
-      '<input type="number" id="'+prefix+'Percent" min="0" step="0.01" inputmode="decimal" placeholder="5" value="'+esc(v.percent||"")+'">'+
+      '<input type="number" id="'+prefix+'Percent" min="0" step="0.01" inputmode="decimal" placeholder="5" value="'+esc(v.percent||"")+'" dir="ltr">'+
       '<label class="f" for="'+prefix+'TaxRate">'+esc(ps("taxRate"))+'</label>'+
-      '<input type="number" id="'+prefix+'TaxRate" min="0" step="0.01" inputmode="decimal" placeholder="13" value="'+esc(v.taxRate)+'">'+
+      '<input type="number" id="'+prefix+'TaxRate" min="0" step="0.01" inputmode="decimal" placeholder="13" value="'+esc(v.taxRate)+'" dir="ltr">'+
       '<label class="f" for="'+prefix+'Anchor">'+esc(ps("anchor"))+'</label>'+
       '<input type="text" id="'+prefix+'Anchor" inputmode="numeric" placeholder="YYYY-MM-DD" dir="ltr" autocomplete="off" value="'+esc(v.anchor)+'">';
   }
@@ -3612,10 +3612,10 @@
       '<label class="f">'+t("branchType")+'</label>'+choiceHtml("branchKind",kindOptions,kindSel,null,t("branchType"))+
       '<div id="branchCustomWrap"'+(kindSel==="custom"?'':' hidden')+'><label class="f" for="branchCustomKind">'+t("customType")+'</label><input id="branchCustomKind" name="branch-type" autocomplete="off" maxlength="60" value="'+esc(kindSel==="custom"?e.kind:"")+'"></div>'+
       '<label class="f">'+t("address")+'</label><input id="branchAddress" name="branch-address" autocomplete="off" value="'+esc(e.address||"")+'">'+
-      '<label class="f">'+t("latitude")+'</label><input id="branchLat" name="latitude" autocomplete="off" inputmode="decimal" value="'+esc(e.lat==null?"":e.lat)+'">'+
-      '<label class="f">'+t("longitude")+'</label><input id="branchLng" name="longitude" autocomplete="off" inputmode="decimal" value="'+esc(e.lng==null?"":e.lng)+'">'+
+      '<label class="f">'+t("latitude")+'</label><div class="coordWrap"><input id="branchLat" name="latitude" autocomplete="off" type="text" inputmode="text" dir="ltr" pattern="-?[0-9]*[.]?[0-9]*" value="'+esc(e.lat==null?"":e.lat)+'"><button class="smallBtn coordSign" type="button" data-sign-toggle="branchLat" aria-label="+/-" title="+/-">+/-</button></div>'+
+      '<label class="f">'+t("longitude")+'</label><div class="coordWrap"><input id="branchLng" name="longitude" autocomplete="off" type="text" inputmode="text" dir="ltr" pattern="-?[0-9]*[.]?[0-9]*" value="'+esc(e.lng==null?"":e.lng)+'"><button class="smallBtn coordSign" type="button" data-sign-toggle="branchLng" aria-label="+/-" title="+/-">+/-</button></div>'+
       '<button class="bigBtn light" id="branchLocate" type="button">'+t("useLocation")+'</button>'+
-      '<label class="f">'+t("radius")+'</label><input id="branchRadius" name="radius" autocomplete="off" type="number" min="1" step="1" value="'+esc(e.radius_m||300)+'">'+
+      '<label class="f">'+t("radius")+'</label><input id="branchRadius" name="radius" autocomplete="off" type="number" min="1" step="1" value="'+esc(e.radius_m||300)+'" dir="ltr">'+
       '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
     return '<section class="card" id="branchesCard"><h2>'+t("branches")+' · '+esc(o.name)+'</h2>'+list+form+'</section>';
@@ -4184,6 +4184,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"clock";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-sign-toggle]"),function(btn){btn.onclick=function(){var el=document.getElementById(btn.getAttribute("data-sign-toggle"));if(!el)return;var v=String(el.value||"").trim();el.value=v.charAt(0)==="-"?v.slice(1):"-"+v;el.focus();};});
     if((b=document.getElementById("branchLocate")))b.onclick=function(){if(!navigator.geolocation){msgSeq++;msg=t("locationFailed");msgErr=true;render();return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("branchLat").value=pos.coords.latitude.toFixed(6);document.getElementById("branchLng").value=pos.coords.longitude.toFixed(6);},function(){msgSeq++;msg=t("locationFailed");msgErr=true;render();});};
     function closeChoiceSheet(id){
       var list=document.querySelector('[data-choice-list="'+id+'"]');

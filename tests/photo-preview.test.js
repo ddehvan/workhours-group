@@ -4,10 +4,10 @@ const root=path.join(__dirname,".."),dev=path.join(root,"..","workhours-group-de
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const auth=read("auth.js"),styles=read("styles.css");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 3.73"),"normal version");
-ok(read("sw.js").includes("workhours-group-v212"),"normal cache");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.86"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v87"),"DEV cache");
+ok(read("index.html").includes("Version 3.74"),"normal version");
+ok(read("sw.js").includes("workhours-group-v213"),"normal cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.87"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v88"),"DEV cache");
 ok(auth.includes('clockPhotoKeep:"Use this photo"')&&auth.includes('clockPhotoRetake:"Retake"'),"English keep/retake");
 ok(auth.includes('clockPhotoKeep:"همین عکس باشد"')&&auth.includes('clockPhotoRetake:"دوباره گرفتن"'),"Persian keep/retake");
 ok(auth.includes('clockPhotoKeep:"Bu fotoğrafı kullan"')&&auth.includes('clockPhotoRetake:"Yeniden çek"'),"Turkish keep/retake");

@@ -4,10 +4,10 @@ const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const dev=path.join(__dirname,"..","..","workhours-group-dev");
 const auth=read("auth.js"),client=read("supabase-client.js"),sql=read("supabase/photo-default-fix.sql");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 3.73"),"normal version");
-ok(read("sw.js").includes("workhours-group-v212"),"normal cache");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.86"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v87"),"DEV cache");
+ok(read("index.html").includes("Version 3.74"),"normal version");
+ok(read("sw.js").includes("workhours-group-v213"),"normal cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 1.87"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v88"),"DEV cache");
 ok(auth.includes('policy!=="off"?\" checked\"'),"authorized photo tick checked by default");
 ok(auth.includes('||"required"')&&auth.includes('if(policy==="off")'),"capture default on, explicit off respected");
 ok(sql.includes("default 'required'")&&sql.includes("photo_policy='optional'"),"DB default required");

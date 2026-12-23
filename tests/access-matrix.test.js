@@ -38,6 +38,6 @@ for(const f of fs.readdirSync("supabase").filter(x=>x.endsWith(".sql"))){
 ok(auth.includes("پیش‌فرض نقش برای کاربران جدید"),"role defaults new users");
 ok(client.includes("perms: null"),"new invite inherits defaults");
 ok(auth.includes("memberPermOverride"),"explicit overrides preserved");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.73"),"version");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v212"),"cache");
+ok(fs.readFileSync("index.html","utf8").includes("Version 3.74"),"version");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v213"),"cache");
 console.log("access-matrix",n,"ok");
