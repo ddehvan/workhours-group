@@ -1776,16 +1776,15 @@
       (accessBody.indexOf("accessPersonTypeChoice")>=0?
         memberNestedFold("memberAccessFold",t("accessTab"),
           accessBody):"")+
-      (financialEditBody?memberNestedFold(
+      ((financialEditBody||financialBody)?memberNestedFold(
         "memberFinancialEditFold",t("editFinancial"),
-        financialEditBody):"")+
+        (financialEditBody?memberNestedFold(
+          "memberPaySettingsFold",ps("paySettings"),
+          financialEditBody,true):"")+financialBody):"")+
       (clockBody?memberNestedFold("memberClockFold",
         t("clockTitle"),clockBody):"")+
       (salesBody?memberNestedFold("memberSalesFold",
         t("reportSalesOf"),salesBody):"")+
-      /* Davoud Dec 23: تنظیمات مالی نیاز نیست لانه‌ای باشد؛
-         مدیریت کسورات و اضافات مستقیم کشویی خودش است. */
-      financialBody+
       memberNestedFold("memberUserRoleFold",t("memberUserRoleSettings"),
         roleBody)+
       '</details></section>'+
@@ -3443,7 +3442,7 @@
   function memberPayHtml(m,prefix){
     prefix=prefix||"memberEdit";
     var v=memberPay(m);
-    return '<label class="f">'+esc(ps("paySettings"))+'</label>'+
+    return ''+
       '<label class="f" for="'+prefix+'Rate">'+esc(ps("hourlyRate"))+'</label>'+
       '<input type="number" id="'+prefix+'Rate" min="0" step="0.01" inputmode="decimal" placeholder="25" value="'+esc(v.rate||"")+'" dir="ltr">'+
       '<label class="f" for="'+prefix+'Percent">'+esc(ps("commissionPercent"))+'</label>'+
