@@ -2215,7 +2215,7 @@
       t("payItemFinal").replace("{amount}",payMoney(o,schedule.final))+" · "+
       t("payItemEnds").replace("{date}",schedule.end);
   }
-  function ownPayReportHtml(o){
+  function ownPayReportHtml(o,part){
     var person=selectedReportPerson(o);
     var pay=person.is_self?personalSettings():
       Object.assign(WGPersonalSettings.normalize(null,lang()),
@@ -2268,7 +2268,10 @@
           '</span></div></div>';
       }).join("");
     }
-    return '<section class="card" id="ownPayReportCard">'+reportHeading("h2",person.is_self?t("payReport"):t("reportPayOf"),person.is_self?"":reportPersonName(o))+'<p class="small" dir="ltr">'+range.from+' — '+range.to+'</p>'+
+    /* Davoud Dec 23: گزارش حقوق و فروش direct under گزارشات مالی;
+       فروش‌ها holds only the sales list. */
+    if(part==="sales")return saleHtml+reportMoreHtml("sales",salesShown,sales.length);
+    return '<p class="small" dir="ltr">'+range.from+' — '+range.to+'</p>'+
       '<div class="paySummary">'+
       paySumLine(t("payTotalHours"),hours.toFixed(2))+
       paySumLine(t("payBase")+" ("+payMoney(o,pay.rate)+")",payMoney(o,base))+
@@ -2276,10 +2279,7 @@
       paySumLine(t("payCommission")+" ("+payNum(pay.percent)+"%)","+"+payMoney(o,commission))+
       paySumLine(t("payDeductions"),"-"+payMoney(o,deductions))+
       paySumLine(t("payAdditions"),"+"+payMoney(o,additions))+
-      paySumLine(t("payNet"),payMoney(o,net),"net")+'</div>'+
-      '<details class="reportFold" id="reportSalesDetails"'+(reportSalesOpen?" open":"")+'><summary>'+reportHeading("h3",person.is_self?t("paySales"):t("reportSalesOf"),person.is_self?"":reportPersonName(o))+'</summary>'+saleHtml+reportMoreHtml("sales",salesShown,sales.length)+'</details>'+
-
-      '</section>';
+      paySumLine(t("payNet"),payMoney(o,net),"net")+'</div>';
   }
 
   function reportBranchRows(o){
@@ -2806,8 +2806,11 @@
         t("financialReportsTitle"),
         memberNestedFold("reportClockFold",t("clockTitle"),
           clockTableHtml(o,true))+
+        memberNestedFold("reportPayFold",
+          t("reportPayOf")+(selectedReportPerson(o).is_self?"":" · "+reportPersonName(o)),
+          ownPayReportHtml(o,"summary"))+
         memberNestedFold("reportSalesFold",t("reportSalesOf"),
-          ownPayReportHtml(o))+
+          ownPayReportHtml(o,"sales"))+
         (payItems?memberNestedFold("reportFinancialFold",
           t("financialSettingsTitle"),payItems):""))+
       membersReportHtml(o);
