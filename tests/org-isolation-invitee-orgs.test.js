@@ -25,6 +25,6 @@ assert(sql.includes('and (public.is_owner() or m.org_id = anchor.org_id)'));
 assert.strictEqual((sql.match(/raise exception 'Not allowed'/g)||[]).length>=2,true);
 assert(sql.includes('and (public.is_owner() or org_id = l.org_id)'),'edit scoped');
 assert(sql.includes('and (public.is_owner() or m.org_id = l.org_id)\n),'),'org_names scoped');
-assert(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.74'));
-assert(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.87'));
+assert(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.75'));
+assert(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.88'));
 console.log('org-isolation-invitee-orgs ok');

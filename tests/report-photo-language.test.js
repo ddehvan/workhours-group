@@ -11,6 +11,6 @@ ok(auth.includes("var showReportLang=canSelectReportPhotoLanguage();"),"settings
 ok(auth.includes('(showReportLang?\'<label class="f">\'+esc(ps("photoLang"))'),"selector hidden for ordinary user");
 ok(auth.includes('photoLang:document.getElementById("photoLangSelect")?val("photoLangSelect"):cur.photoLang'),"hidden selector preserves language");
 ok(auth.includes("if(!canSelectReportPhotoLanguage()) resetValues.photoLang=personalSettings().photoLang;"),"ordinary reset preserves language");
-ok(read("index.html").includes("Version 3.74"),"version");
-ok(read("sw.js").includes("workhours-group-v213"),"cache");
+ok(read("index.html").includes("Version 3.75"),"version");
+ok(read("sw.js").includes("workhours-group-v214"),"cache");
 console.log("report-photo-language tests passed:",n);

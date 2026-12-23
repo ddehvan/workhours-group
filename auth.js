@@ -771,6 +771,8 @@
   function spacesHtml() {
     if (!spaces) return "";
     var nav=bottomNavHtml(normalizeOrgTab());
+    /* ورژن 3.75: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
+    if(orgTab==="clock") return orgPanelsHtml() + myInvitesHtml() + nav;
     return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?myInviteesHtml()+orgMembersHtml():"") + nav;
   }
 
@@ -1732,7 +1734,7 @@
       (canManageOrg()?'<button class="bigBtn light" id="inviteTemplateSave" type="button">'+t("saveTemplate")+'</button>'+
       '<button class="bigBtn light" id="inviteTemplateReset" type="button">'+t("resetTemplate")+'</button>':'');
   }
-  /* ورژن 3.74: pending invitation = red notification, never
+  /* ورژن 3.75: pending invitation = red notification, never
      collapsible. Every login/app open shows a message until it is
      accepted; closing it stands on that invitation. */
   function inviteNoticeHtml(){
@@ -2659,7 +2661,7 @@
         (clockPhotoPreview.error?'<div class="msg err" role="status">'+esc(friendly(clockPhotoPreview.error))+'</div>':'')+
         '<button class="bigBtn teal" id="clockPhotoKeepBtn" type="button">'+esc(t("clockPhotoKeep"))+'</button>'+
         '<button class="bigBtn light" id="clockPhotoRetakeBtn" type="button">'+esc(t("clockPhotoRetake"))+'</button></div>';
-    return '<section class="card" id="clockCard"><h2>'+esc(t("clockTitle"))+' · '+esc(o.name)+'</h2>'+
+    return '<section class="card" id="clockCard" data-no-fold="1"><h2>'+esc(t("clockTitle"))+' · '+esc(o.name)+'</h2>'+
       '<p class="small">'+esc(clockTodayKey())+'</p><div class="clockStatus">'+esc(status)+'</div>'+branchHtml+
       '<button class="bigBtn '+(open?"danger":"teal")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+esc(t(open?"clockOut":"clockIn"))+'</button>'+previewHtml+'</section>'+saleFormHtml(o);
   }
@@ -3298,7 +3300,7 @@
   /* ورژن 2.23: the invitee's organizations, each removable on its own
      (حذف مجموعه) without deleting the whole user. Loaded when the edit
      form opens; see supabase/delete-block-user.sql. */
-  /* ورژن 3.74: organization isolation — a non-program-manager
+  /* ورژن 3.75: organization isolation — a non-program-manager
      sees only the selected organization's membership here; other
      organizations' names/roles never show and cannot be removed. */
   function visibleInviteeOrgs(m){

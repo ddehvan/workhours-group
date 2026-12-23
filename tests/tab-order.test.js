@@ -14,8 +14,8 @@ for(const dir of [root,dev]){
  ok(a.includes('entryTabs.some(function(tab){return tab[0]==="clock";})?"clock":entryTabs[0][0]'),'Main selected when available');
  ok(a.includes('entryFocusPending=true')&&a.includes('entryBtn.focus({preventScroll:true})'),'Main focused on entry');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.74'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v213'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.87'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v88'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.75'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v214'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.88'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v89'),'DEV cache');
 console.log('tab-order',n,'checks passed');

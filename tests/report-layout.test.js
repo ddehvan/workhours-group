@@ -14,6 +14,6 @@ for(const dir of [root,dev]){
  ok(!auth.includes('data-clock-photo')&&!auth.includes('viewClockPhoto'),'no photo view button');
  ok(css.includes('.clockRecordPunches{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)'),'photos side by side');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.74'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.87'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.75'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 1.88'),'DEV version');
 console.log('report-layout',n,'checks passed');
