@@ -3615,7 +3615,9 @@
     var o=activeOrg();
     var meId=(WGSupa.user()||{}).id;
     /* Davoud Dec 23: مدیر مجموعه خودش را در فهرست اعضا می‌بیند،
-       ولی فقط برای دیدن؛ ویرایش/حذف/بلاک خودش ندارد. Server
+       ولی فقط برای دیدن؛ ویرایش/حذف/بلاک خودش ندارد. بقیه هم
+       ویرایش/حذف/بلاک را فقط با اجازه مدیر (دسترسی اعضا) دارند؛
+       بدون آن فقط دیدن است. Server
        org_members_below returns only people below him, so his own
        row is added here from his membership/financial row. مدیر
        برنامه still never appears (platform_owner filtered). */
@@ -3645,8 +3647,8 @@
         (!isProgramManager()&&m0.branch_names?' · '+esc(m0.branch_names):'')+'</div>'+
         (inviter?'<div class="small">'+t("invitedByLabel")+': '+esc(inviter)+'</div>':'')+
         '</div>'+
-        (m0.user_id===meId?'':'<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span>')+'</div>'+
-        (m0.user_id!==meId&&editingMemberId===m.id&&m.membership_id!==accessPersonSel?memberEditFormHtml(m):'');
+        (m0.user_id===meId||!canEditUsers()?'':'<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span>')+'</div>'+
+        (m0.user_id!==meId&&canEditUsers()&&editingMemberId===m.id&&m.membership_id!==accessPersonSel?memberEditFormHtml(m):'');
     }).join(""):'<p class="small">'+t(visibleRows.length?"noMemberMatch":"noOrgMembers")+'</p>';
     var body=(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"");
     return inner?'<div id="orgMembersCard">'+body+'</div>':

@@ -8,10 +8,11 @@ for(const dir of [root,dev]){
  ok(seg.includes('!m0.platform_owner'),'program manager still hidden');
  ok(seg.includes('o.myRole==="manager"'),'manager self row added');
  ok(seg.includes('is_self:true'),'self row marked');
- ok(seg.includes("m0.user_id===meId?'':'<span>'"),'no action buttons for self');
- ok(seg.includes('m0.user_id!==meId&&editingMemberId===m.id'),'no edit form for self');
+ ok(seg.includes("m0.user_id===meId||!canEditUsers()?'':'<span>'"),'self view only, others need manager grant');
+ ok(a.includes('o.myRole==="manager"||!!myPermsOf(o).manage_members'),'grant is manage_members access');
+ ok(seg.includes('m0.user_id!==meId&&canEditUsers()&&editingMemberId===m.id'),'no edit form for self');
  ok(a.includes('return !!(m&&m.user_id!==u.id)'),'handlers refuse self actions');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.17'),'normal version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.18'),'normal version');
 ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.30'),'DEV version');
 console.log('manager-self-member-list',n,'checks passed');
