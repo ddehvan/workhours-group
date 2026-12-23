@@ -240,6 +240,7 @@ input[type="number"],input[inputmode="decimal"],input[inputmode="numeric"],input
 /* Davoud Dec 23: nested collapsibles boxed and indented everywhere,
    so nesting is clear (گزارشات مالی ورود و خروج/فروش‌ها/مالی). */
 .memberNestedFold{background:#fff;border:2px solid #bfe6d8;border-radius:18px;padding:14px 16px;margin:0 0 12px;margin-inline-start:14px;box-shadow:0 2px 8px rgba(11,85,96,.07)}
-#roleDefaultsSettings>.memberNestedFold{margin-inline-start:0}
+/* Top-level section = single card; only truly nested folds are boxed inside. */
+.card>.memberNestedFold{background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
 details .sectionFold,details .reportFold{background:#fff;border:2px solid #bfe6d8;border-radius:18px;padding:14px 16px;margin:0 0 12px;margin-inline-start:14px;box-shadow:0 2px 8px rgba(11,85,96,.07)}
 details details .sectionFold,details details .reportFold,details .memberNestedFold .memberNestedFold{margin-inline-start:14px;background:#f7fcfa}
