@@ -423,3 +423,17 @@ details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOut
 .clockRangeFields input{min-height:44px;padding:8px}
 .clockRangeFields .smallBtn{min-height:42px;margin:0;padding:8px}
 @media(max-width:420px){.clockPeriodBar .smallBtn{font-size:13px}.clockPeriodRange{font-size:13px}.clockRangeFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* Davoud Dec 23: tidy clock-hours heading/date, no structure change —
+   title and total share one row, person name on one line below,
+   date range fits between the arrows without overlapping them. */
+#reportClockDetails>summary{gap:6px;align-items:flex-start}
+#reportClockDetails>summary>.reportHeading{flex:1 1 auto;min-width:0;width:auto}
+#reportClockDetails>summary>.reportHeading>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17.5px;line-height:1.35}
+#reportClockDetails>summary .reportHeadingName{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;line-height:1.35;margin-top:2px}
+#reportClockDetails>summary>.reportFoldTotal{flex:0 0 auto;font-size:14.5px;padding-top:3px}
+#reportClockDetails>summary::after{flex:0 0 auto}
+.clockPeriodNav{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px}
+.clockPeriodNav .clockNavBtn{width:38px;height:40px}
+.clockPeriodRange{min-width:0;overflow:hidden;font-size:clamp(11.5px,3.4vw,13.5px);letter-spacing:-.4px}
+@media(max-width:420px){.clockPeriodRange{font-size:clamp(11.5px,3.4vw,13px)}}
