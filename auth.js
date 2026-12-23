@@ -862,11 +862,11 @@
   ];
   var COMMON_ROLE_PERMS={
     manager:{can_invite:true,manage_access:true,edit_financial_settings:true,view_members:true,view_reports:true,edit_records:true,delete_records:true,manage_branches:true,export_payroll:true},
-    assistant_manager:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
+    assistant_manager:{can_invite:true,manage_access:true,edit_financial_settings:true,view_members:true,view_reports:true,edit_records:true,delete_records:true,manage_branches:true,export_payroll:true},
     sales_manager:{can_invite:true,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
     store_manager:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
     supervisor:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
-    accountant:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:true},
+    accountant:{can_invite:false,manage_access:false,edit_financial_settings:true,view_members:true,view_reports:true,edit_records:false,delete_records:false,manage_branches:false,export_payroll:true},
     hr:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:true,view_reports:true,edit_records:true,delete_records:false,manage_branches:false,export_payroll:false},
     salesperson:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
     warehouse_worker:{can_invite:false,manage_access:false,edit_financial_settings:false,view_members:false,view_reports:false,edit_records:false,delete_records:false,manage_branches:false,export_payroll:false},
@@ -919,7 +919,7 @@
       });
       if(perms[x.access])perms[x.view]=true;
     });
-    if(m&&m.role==="manager")ACCESS_TYPES.forEach(function(x){
+    if(m&&(m.role==="manager"||m.role==="assistant_manager"))ACCESS_TYPES.forEach(function(x){
       perms[x.view]=true;perms[x.access]=true;
     });
     return perms;
@@ -1006,13 +1006,13 @@
        نمی‌بیند؛ فقط مدیر مجموعه یا شخص تعیین‌شده‌ی او. */
     if(!(spaces&&o)||spaces.owner) return false;
     if(isOrgBlocked(o)) return false;
-    if(o.myRole==="manager") return true;
+    if(o.myRole==="manager"||o.myRole==="assistant_manager") return true;
     var ov=myManageAccessOverride(o);
     return !!myPermsOf(o).manage_access; }
-  function canDesignateAccess(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole==="manager"); }
+  function canDesignateAccess(){ var o=activeOrg(); return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&(o.myRole==="manager"||o.myRole==="assistant_manager")); }
   function canEditUsers(){ var o=activeOrg();
     return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&
-      (o.myRole==="manager"||!!myPermsOf(o).manage_members)); }
+      (o.myRole==="manager"||o.myRole==="assistant_manager"||!!myPermsOf(o).manage_members)); }
   function canSelectReportPhotoLanguage(){ var o=activeOrg();
     if(!(spaces&&o)||spaces.owner||isOrgBlocked(o)) return false;
     if(o.myRole==="manager") return true;
@@ -1067,7 +1067,7 @@
   function hasFinancialPermission(o){
     o=o||activeOrg();
     if(!(spaces&&o)||spaces.owner||isOrgBlocked(o)) return false;
-    if(o.myRole==="manager") return true;
+    if(o.myRole==="manager"||o.myRole==="assistant_manager"||o.myRole==="accountant") return true;
     var ov=myFinancialOverride(o);
     return !!myPermsOf(o).edit_financial_settings;
   }
@@ -1101,6 +1101,11 @@
   }
   function canEditFinancialMember(m){
     var o=activeOrg(); if(!(spaces&&o&&m)||spaces.owner||isOrgBlocked(o)) return false;
+    /* Davoud Dec 23: معاون هم‌سطح مدیر است ولی مالی مدیر را
+       نمی‌بیند؛ فقط حسابدار به مالی مدیر دسترسی دارد. */
+    if(o.myRole==="assistant_manager"&&m.role==="manager") return false;
+    if(o.myRole==="accountant"&&m.role==="manager") return true;
+    if(o.myRole==="assistant_manager") return true;
     if(typeof m.can_edit_financial==="boolean") return m.can_edit_financial;
     var me=(WGSupa.user()||{}), myRank=roleRankOf(o,o.myRole), rank=roleRankOf(o,m.role);
     if(m.user_id&&m.user_id===me.id) return canEditOwnFinancial();
@@ -1743,7 +1748,7 @@
         t("saveUserPerms")+'</button>';
     var finIds=(financialRows||[]).map(function(x){
       return x.membership_id||x.id;});
-    var canFin=finIds.indexOf(id)>=0||canEditFinancialMember(m)||
+    var canFin=(canEditFinancialMember(m)||(finIds.indexOf(id)>=0&&!(o&&o.myRole==="assistant_manager"&&m.role==="manager")))||
       (m.is_self&&canEditOwnFinancial());
     if(part==="access")return html+'</div>';
     var fin="";
@@ -1790,6 +1795,8 @@
           'data-save-photo-location="'+esc(accessPersonSel)+'">'+
           t("saveMember")+'</button>':"");
     }
+    if(o.myRole==="assistant_manager"&&m.role==="manager")
+      return '<p class="small"><bdi>'+esc(memberName(m)||memberEmail(m))+'</bdi> · '+esc(roleLabelFor(o,m.role))+'</p>';
     if(memberFoldOpen.memberUserRoleFold&&
        !(m.id in inviteeOrgRows))loadInviteeOrgs(m);
     return memberEditFormHtml(m,true);
@@ -3684,8 +3691,8 @@
         (!isProgramManager()&&m0.branch_names?' · '+esc(m0.branch_names):'')+'</div>'+
         (inviter?'<div class="small">'+t("invitedByLabel")+': '+esc(inviter)+'</div>':'')+
         '</div>'+
-        (m0.user_id===meId||!canEditUsers()?'':'<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span>')+'</div>'+
-        (m0.user_id!==meId&&canEditUsers()&&editingMemberId===m.id&&m.membership_id!==accessPersonSel?memberEditFormHtml(m):'');
+        (m0.user_id===meId||!canEditUsers()||(o.myRole==="assistant_manager"&&m.role==="manager")?'':'<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span>')+'</div>'+
+        (m0.user_id!==meId&&canEditUsers()&&!(o.myRole==="assistant_manager"&&m.role==="manager")&&editingMemberId===m.id&&m.membership_id!==accessPersonSel?memberEditFormHtml(m):'');
     }).join(""):'<p class="small">'+t(visibleRows.length?"noMemberMatch":"noOrgMembers")+'</p>';
     var body=(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"");
     return inner?'<div id="orgMembersCard">'+body+'</div>':

@@ -37,3 +37,15 @@ for(const src of [auth,devAuth]){
   ok(src.includes("مدیر وجود دارد"),"Persian confirmation wording");
 }
 console.log("promote-confirmation tests passed");
+/* 4.28: deputy = manager level, except manager info/financial;
+   only accountant accesses manager financial */
+const depSql=fs.readFileSync(path.join(root,"supabase","deputy-authority.sql"),"utf8");
+ok(depSql.includes("p_role in ('manager','assistant_manager')"),"deputy manager-level perms");
+ok(depSql.includes("caller.role = 'assistant_manager'"),"deputy financial rule");
+ok(depSql.includes("caller.role = 'accountant'"),"accountant manager financial");
+ok(depSql.includes("Deputy cannot edit manager"),"deputy cannot edit manager");
+for(const src of [auth,devAuth]){
+  ok(src.includes('o.myRole==="assistant_manager"&&m.role==="manager") return false'),"client deputy no manager financial");
+  ok(src.includes('o.myRole==="accountant"&&m.role==="manager") return true'),"client accountant manager financial");
+}
+console.log("deputy-authority tests passed");
