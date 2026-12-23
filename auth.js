@@ -467,9 +467,9 @@
   /* Davoud Dec 23: مسیج‌باکس‌ها شکیل و متناظر با تم انتخابی؛
      پس‌زمینه صفحه تیره و مشکی نیست، لایه روشن هم‌رنگ تم است. */
   var MSG_BOX_STR={
-    en:{msgBoxYes:"Yes, continue",msgBoxCancel:"Cancel",geofenceOnPunch:"Clock in/out only inside the selected department area",outsideGeofence:"You are not inside the allowed area.",branchLocationRequired:"Department location is required: enter latitude, longitude and radius.",geofenceLocationFailed:"Your location could not be read, so clock in/out was not recorded.",geofenceLocationPrompt:"Turn on phone location and allow location access for clock in/out. Without it, no photo is taken and clock in/out is not recorded.",geofenceLocationRetry:"Try again"},
-    fa:{msgBoxYes:"بله، ادامه بده",msgBoxCancel:"انصراف",geofenceOnPunch:"ورود و خروج فقط در محدوده بخش انتخاب‌شده",outsideGeofence:"شما در محدوده نیستید",branchLocationRequired:"لوکیشن بخش ضروری است: عرض و طول جغرافیایی و شعاع را وارد کنید.",geofenceLocationFailed:"موقعیت شما خوانده نشد و ورود و خروج ثبت نشد.",geofenceLocationPrompt:"لوکیشن گوشی را روشن کنید و برای ورود و خروج اجازه موقعیت بدهید. بدون آن عکس گرفته نمی‌شود و ورود و خروج ثبت نمی‌شود.",geofenceLocationRetry:"تلاش دوباره"},
-    tr:{msgBoxYes:"Evet, devam et",msgBoxCancel:"Vazgeç",geofenceOnPunch:"Giriş/çıkış yalnızca seçili bölüm alanında",outsideGeofence:"İzin verilen alanın içinde değilsiniz.",branchLocationRequired:"Bölüm konumu zorunludur: enlem, boylam ve yarıçapı girin.",geofenceLocationFailed:"Konumunuz okunamadı, giriş/çıkış kaydedilmedi.",geofenceLocationPrompt:"Giriş/çıkış için telefon konumunu açın ve konum izni verin. Konum olmadan fotoğraf çekilmez ve giriş/çıkış kaydedilmez.",geofenceLocationRetry:"Tekrar dene"},
+    en:{msgBoxYes:"Yes, continue",msgBoxCancel:"Cancel",geofenceOnPunch:"Clock in/out only inside the selected department area",outsideGeofence:"You are not inside the allowed area.",branchLocationRequired:"Department location is required: enter latitude, longitude and radius.",branchLocationNotDefinedEmployee:"This department location has not been defined. Please contact the organization manager to define it.",branchLocationCompleteManager:"This department location is incomplete. Please complete its latitude, longitude and allowed radius in Definitions, Departments.",geofenceLocationFailed:"Your location could not be read, so clock in/out was not recorded.",geofenceLocationPrompt:"Turn on phone location and allow location access for clock in/out. Without it, no photo is taken and clock in/out is not recorded.",geofenceLocationRetry:"Try again"},
+    fa:{msgBoxYes:"بله، ادامه بده",msgBoxCancel:"انصراف",geofenceOnPunch:"ورود و خروج فقط در محدوده بخش انتخاب‌شده",outsideGeofence:"شما در محدوده نیستید",branchLocationRequired:"لوکیشن بخش ضروری است: عرض و طول جغرافیایی و شعاع را وارد کنید.",branchLocationNotDefinedEmployee:"لوکیشن این بخش تعریف نشده است. لطفا با مدیر مجموعه تماس بگیرید تا آن را تعریف کند.",branchLocationCompleteManager:"لوکیشن این بخش کامل نیست. لطفا در تعاریف، بخش‌ها، عرض و طول جغرافیایی و شعاع مجاز را کامل کنید.",geofenceLocationFailed:"موقعیت شما خوانده نشد و ورود و خروج ثبت نشد.",geofenceLocationPrompt:"لوکیشن گوشی را روشن کنید و برای ورود و خروج اجازه موقعیت بدهید. بدون آن عکس گرفته نمی‌شود و ورود و خروج ثبت نمی‌شود.",geofenceLocationRetry:"تلاش دوباره"},
+    tr:{msgBoxYes:"Evet, devam et",msgBoxCancel:"Vazgeç",geofenceOnPunch:"Giriş/çıkış yalnızca seçili bölüm alanında",outsideGeofence:"İzin verilen alanın içinde değilsiniz.",branchLocationRequired:"Bölüm konumu zorunludur: enlem, boylam ve yarıçapı girin.",branchLocationNotDefinedEmployee:"Bu bölümün konumu tanımlanmamış. Tanımlaması için lütfen kuruluş yöneticisiyle iletişime geçin.",branchLocationCompleteManager:"Bu bölümün konumu eksik. Lütfen Tanımlar, Bölümler altında enlem, boylam ve izin verilen yarıçapı tamamlayın.",geofenceLocationFailed:"Konumunuz okunamadı, giriş/çıkış kaydedilmedi.",geofenceLocationPrompt:"Giriş/çıkış için telefon konumunu açın ve konum izni verin. Konum olmadan fotoğraf çekilmez ve giriş/çıkış kaydedilmez.",geofenceLocationRetry:"Tekrar dene"},
     fr:{msgBoxYes:"Oui, continuer",msgBoxCancel:"Annuler"},
     az:{msgBoxYes:"Bəli, davam et",msgBoxCancel:"Ləğv et"},
     es:{msgBoxYes:"Sí, continuar",msgBoxCancel:"Cancelar"},
@@ -3296,8 +3296,22 @@
          any photo or punch. Outside: message only, no clock/photo. */
       if(!branch||branch.lat==null||branch.lng==null||
          !(Number(branch.radius_m)>0)){
-        msgSeq++;msg=t("branchLocationRequired");msgErr=true;
-        lastActionSection="clockCard";render();return;
+        /* Davoud Dec 23: an employee cannot define the branch
+           location, so do not tell them to enter coordinates.
+           Send them to the manager; a branch manager is taken
+           straight to that branch edit form to complete it. */
+        msgSeq++;msgErr=true;
+        if(canManageBranches()){
+          editingBranch=branch||null;
+          orgTab="definitions";savePref("org-tab",orgTab);
+          msg=t("branchLocationCompleteManager");
+          lastActionSection="branchesCard";render();
+          scrollToEditSelector(branch?"#addBranchFold":"#branchesCard");
+        }else{
+          msg=t("branchLocationNotDefinedEmployee");
+          lastActionSection="clockCard";render();
+        }
+        return;
       }
       clockBusy=true;render();
       /* Ask again on every attempt. If location is off or denied,

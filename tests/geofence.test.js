@@ -19,6 +19,10 @@ for(const dir of [root,dev]){
  ok(punch.indexOf('geofenceLocationFailed')<punch.indexOf('clockBusy=false;start(gps)'),'denied location blocks photo and punch');
  ok(auth.includes('لوکیشن گوشی را روشن کنید'),'Persian enable-location prompt');
  ok(auth.includes('if(!latRaw||!lngRaw)'),'branch coordinates required');
+ ok(auth.includes('لوکیشن این بخش تعریف نشده است. لطفا با مدیر مجموعه تماس بگیرید'),'employee told to contact manager for missing branch location');
+ ok(auth.includes('branchLocationCompleteManager')&&auth.includes('editingBranch=branch||null'),'manager prompted to complete branch location');
+ ok(punch.includes('orgTab="definitions"')&&punch.includes('scrollToEditSelector(branch?"#addBranchFold":"#branchesCard")'),'manager taken to branch edit');
+ ok(!punch.includes('msg=t("branchLocationRequired")'),'punch no longer tells employee to enter coordinates');
  ok(client.includes('member_geofence_policies')&&client.includes('set_member_geofence_policy'),'geofence RPC client');
 }
 const sql=fs.readFileSync(path.join(root,'supabase/geofence.sql'),'utf8');
@@ -27,6 +31,6 @@ ok(sql.includes("raise exception 'outside_geofence'"),'SQL outside block');
 ok(sql.includes('>b.radius_m'),'SQL branch radius');
 ok(sql.includes('branches_guard_location'),'SQL branch location required');
 ok(fs.readFileSync(path.join(root,'supabase/schema.sql'),'utf8').includes('member_geofence_policies'),'schema geofence');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.38'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.50'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.39'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.51'),'DEV version');
 console.log('geofence: '+n+' checks passed');
