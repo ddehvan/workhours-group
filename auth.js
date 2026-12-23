@@ -559,6 +559,12 @@
       updateRestore = null;
   } catch (e) { updateRestore = null; }
   var updateRestoreFieldsDone = {}, updateRestoreStateDone = false, updateRestoreScrollDone = false;
+  /* Unsaved fields captured just before switching organization
+     (فضاهای من) and restored once after the new org renders, so
+     typed-but-unsaved values survive the switch everywhere.
+     Passwords/files and transient searches are never captured;
+     the per-organization invite template text is not carried. */
+  var orgSwitchFields = null;
   /* ورژن 2.68: فضای شخصی موقتا حذف شد (Davoud Dec 21: «فضای
      شخصی را موقتا حذف کن»). UI/selection/recording are hidden and
      organizations only are used; the personal data model/code stays
@@ -1318,7 +1324,14 @@
   function ensureInviteDraft(o){
     if(!o) return inviteDraft;
     if(inviteDraft.orgId!==o.id){
-      inviteDraft={orgId:o.id,name:"",email:"",role:"manager",branches:null,lang:defaultInviteLang(o),texts:{},settingsLang:defaultInviteLang(o),settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",orgChoiceId:o.id,emailMember:false,emailTick:false,emailTickFor:""};
+      /* Davoud Dec 23: فیلدها را پر کرده بودم وقتی مجموعه را از
+         بالا تغییر دادم فیلدها خالی شد. Typed-but-unsaved invite
+         name/email/role carry to the newly selected organization;
+         only organization-bound state (branch scope, draft/pending
+         identity, template language/text) resets to that org. */
+      var keepName=inviteDraft.name||"", keepEmail=inviteDraft.email||"",
+          keepRole=inviteDraft.role||"manager";
+      inviteDraft={orgId:o.id,name:keepName,email:keepEmail,role:keepRole,branches:null,lang:defaultInviteLang(o),texts:{},settingsLang:defaultInviteLang(o),settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",orgChoiceId:o.id,emailMember:false,emailTick:false,emailTickFor:""};
     }
     if(!inviteDraft.orgChoiceId) inviteDraft.orgChoiceId=o.id;
     if(!inviteDraft.lang) applyOrgInviteLang(inviteDraft,orgById(inviteDraft.orgChoiceId)||o);
@@ -4227,6 +4240,8 @@
     applyCollapsibleSections();
     bind();
     restoreUpdateState();
+    if(orgSwitchFields){ var osf=orgSwitchFields; orgSwitchFields=null;
+      applyFieldValues(osf,{}); syncInviteDraftFromDom(); }
     if(entryFocusPending){
       var entryBtn=document.querySelector('[data-org-tab="'+orgTab+'"]');
       if(entryBtn){ entryFocusPending=false;
@@ -4833,11 +4848,15 @@
     };
     Array.prototype.forEach.call(document.querySelectorAll("[data-select-personal]"),function(btn){btn.onclick=function(){
       if(!PERSONAL_SPACE_ENABLED) return;
+      syncInviteDraftFromDom(); orgSwitchFields=captureFieldValues();
       selectedSpace="personal"; orgPickerOpen=false; orgSearch="";
       savePref("selected-space","personal");
       editingBranch=null; render();
     };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-select-org]"),function(btn){btn.onclick=function(){
+      /* Capture typed-but-unsaved fields under the old org first;
+         they are restored after the new org renders (render()). */
+      syncInviteDraftFromDom(); orgSwitchFields=captureFieldValues();
       selectedOrgId=btn.getAttribute("data-select-org"); selectedSpace=selectedOrgId;
       orgPickerOpen=false; orgSearch="";
       recentOrgIds=WGOrgSearch.touchRecent(recentOrgIds,selectedOrgId,8); saveOrgPrefs();
@@ -5318,23 +5337,74 @@
         the refresh. Never refresh mid clock-photo preview or while
         a save is in flight; the next check retries. */
   var updateReloading = false;
+  function captureFieldValues() {
+    var fields = {};
+    Array.prototype.forEach.call(
+      document.querySelectorAll("input,select,textarea"),
+      function (el) {
+        var type = (el.type || "").toLowerCase();
+        if (type === "password" || type === "file") return;
+        if (el.getAttribute("data-choice-search")) return;
+        if (el.id === "orgSearch" || el.id === "inviteTemplate") return;
+        var key = el.id ? "#" + el.id
+          : el.getAttribute("data-branch-check")
+            ? "branch:" + el.getAttribute("data-branch-check") + ":" + el.value
+            : el.name ? "name:" + el.name + ":" + el.value : "";
+        if (!key) return;
+        fields[key] = (type === "checkbox" || type === "radio")
+          ? { checked: !!el.checked } : { value: el.value };
+      });
+    return fields;
+  }
+  function applyFieldValues(fields, done) {
+    var pending = false;
+    Object.keys(fields || {}).forEach(function (key) {
+      if (done[key]) return;
+      var el = null;
+      if (key.charAt(0) === "#") el = document.getElementById(key.slice(1));
+      else if (key.indexOf("branch:") === 0) {
+        var parts = key.split(":");
+        el = document.querySelector('[data-branch-check="' + parts[1] +
+          '"][value="' + parts.slice(2).join(":") + '"]');
+      } else if (key.indexOf("name:") === 0) {
+        var np = key.split(":");
+        el = document.querySelector('[name="' + np[1] + '"][value="' +
+          np.slice(2).join(":") + '"]');
+      }
+      if (!el) { pending = true; return; }
+      var f = fields[key];
+      if ("checked" in f) el.checked = !!f.checked;
+      else if (el.tagName === "SELECT" &&
+               !Array.prototype.some.call(el.options, function (o) {
+                 return o.value === f.value; })) { pending = true; return; }
+      else {
+        el.value = f.value;
+        if (el.id) {
+          var item = document.querySelector('[data-choice-id="' + el.id +
+            '"][data-choice-value="' + String(f.value).replace(/"/g, "") + '"]');
+          if (item) {
+            var label = document.querySelector('[data-choice-label="' + el.id + '"]');
+            if (label) label.textContent = item.getAttribute("data-choice-text");
+            var primary = document.querySelector('[data-choice-primary="' + el.id + '"]');
+            if (primary) primary.textContent =
+              item.getAttribute("data-choice-primary-text") ||
+              item.getAttribute("data-choice-text");
+            var meta = document.querySelector('[data-choice-meta="' + el.id + '"]');
+            if (meta) { meta.textContent = item.getAttribute("data-choice-meta-text") || "";
+              meta.hidden = !meta.textContent; }
+          }
+        }
+        if ((el.type || "").toLowerCase() !== "hidden")
+          try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+      }
+      done[key] = true;
+    });
+    return pending;
+  }
   function snapshotUpdateState() {
     try {
       captureFoldState();
-      var fields = {};
-      Array.prototype.forEach.call(
-        document.querySelectorAll("input,select,textarea"),
-        function (el) {
-          var type = (el.type || "").toLowerCase();
-          if (type === "password" || type === "file") return;
-          var key = el.id ? "#" + el.id
-            : el.getAttribute("data-branch-check")
-              ? "branch:" + el.getAttribute("data-branch-check") + ":" + el.value
-              : el.name ? "name:" + el.name + ":" + el.value : "";
-          if (!key) return;
-          fields[key] = (type === "checkbox" || type === "radio")
-            ? { checked: !!el.checked } : { value: el.value };
-        });
+      var fields = captureFieldValues();
       var ae = document.activeElement;
       var u = WGSupa.user();
       sessionStorage.setItem(updateRestoreKey, JSON.stringify({
@@ -5383,49 +5453,8 @@
       if (updateRestore.inviteDraft) inviteDraft = updateRestore.inviteDraft;
       if (updateRestore.memberFilters) memberFilters = updateRestore.memberFilters;
     }
-    var fields = updateRestore.fields || {}, pending = false;
-    Object.keys(fields).forEach(function (key) {
-      if (updateRestoreFieldsDone[key]) return;
-      var el = null;
-      if (key.charAt(0) === "#") el = document.getElementById(key.slice(1));
-      else if (key.indexOf("branch:") === 0) {
-        var parts = key.split(":");
-        el = document.querySelector('[data-branch-check="' + parts[1] +
-          '"][value="' + parts.slice(2).join(":") + '"]');
-      } else if (key.indexOf("name:") === 0) {
-        var np = key.split(":");
-        el = document.querySelector('[name="' + np[1] + '"][value="' +
-          np.slice(2).join(":") + '"]');
-      }
-      if (!el) { pending = true; return; }
-      var f = fields[key];
-      if ("checked" in f) el.checked = !!f.checked;
-      else if (el.tagName === "SELECT" &&
-               !Array.prototype.some.call(el.options, function (o) {
-                 return o.value === f.value; })) { pending = true; return; }
-      else {
-        el.value = f.value;
-        /* Hybrid combo: sync its visible label to the restored value. */
-        if (el.id) {
-          var item = document.querySelector('[data-choice-id="' + el.id +
-            '"][data-choice-value="' + String(f.value).replace(/"/g, "") + '"]');
-          if (item) {
-            var label = document.querySelector('[data-choice-label="' + el.id + '"]');
-            if (label) label.textContent = item.getAttribute("data-choice-text");
-            var primary = document.querySelector('[data-choice-primary="' + el.id + '"]');
-            if (primary) primary.textContent =
-              item.getAttribute("data-choice-primary-text") ||
-              item.getAttribute("data-choice-text");
-            var meta = document.querySelector('[data-choice-meta="' + el.id + '"]');
-            if (meta) { meta.textContent = item.getAttribute("data-choice-meta-text") || "";
-              meta.hidden = !meta.textContent; }
-          }
-        }
-        if ((el.type || "").toLowerCase() !== "hidden")
-          try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
-      }
-      updateRestoreFieldsDone[key] = true;
-    });
+    var pending = applyFieldValues(updateRestore.fields || {},
+      updateRestoreFieldsDone);
     if (!updateRestoreScrollDone && (!u || spaces)) {
       updateRestoreScrollDone = true;
       var y = updateRestore.scrollY || 0, fid = updateRestore.focusId || "";
