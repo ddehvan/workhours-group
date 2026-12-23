@@ -4004,6 +4004,56 @@
         sectionFoldOpen[item.key]=details.open;
       };
     });
+    unwrapSingleNestedFolds();
+  }
+
+  /* Davoud Dec 23 general drawer rule: every drawer has the same
+     style; if inside a nest there is only one other nest, that
+     inner one is not a drawer/card at all, its content shows
+     directly, no drawer, card or title layer. */
+  function unwrapSingleNestedFolds(){
+    if(!host||!host.querySelectorAll)return;
+    var changed=true,guard=0;
+    while(changed&&guard++<20){
+      changed=false;
+      var folds=Array.prototype.slice.call(
+        host.querySelectorAll("details")).reverse();
+      for(var i=0;i<folds.length;i++){
+        var parent=folds[i];
+        if(!parent.parentNode)continue;
+        var kids=Array.prototype.slice.call(parent.childNodes)
+          .filter(function(n){
+            return n.nodeType===1&&n.tagName!=="SUMMARY"||
+              (n.nodeType===3&&/\S/.test(n.textContent));});
+        if(kids.length!==1)continue;
+        var inner=kids[0];
+        /* sole wrapper card holding one fold counts as that fold */
+        if(inner.nodeType===1&&inner.tagName!=="DETAILS"&&
+           inner.classList&&inner.classList.contains("card")){
+          var innerKids=Array.prototype.slice.call(inner.childNodes)
+            .filter(function(n){return n.nodeType===1;});
+          if(innerKids.length===1&&innerKids[0].tagName==="DETAILS")
+            inner=innerKids[0];
+        }
+        if(!inner||inner.tagName!=="DETAILS")continue;
+        var wrap=inner.parentNode;
+        var summary=null;
+        Array.prototype.forEach.call(inner.childNodes,function(n){
+          if(n.nodeType===1&&n.tagName==="SUMMARY")summary=n;});
+        /* no title layer either: content directly. */
+        while(inner.firstChild){
+          var node=inner.firstChild;
+          if(node===summary){inner.removeChild(node);continue;}
+          wrap.insertBefore(node,inner);
+        }
+        wrap.removeChild(inner);
+        if(wrap!==parent&&wrap.parentNode&&
+           !/\S/.test(wrap.textContent||"")&&
+           !wrap.querySelector("input,select,textarea,button"))
+          wrap.parentNode.removeChild(wrap);
+        changed=true;
+      }
+    }
   }
   function openFoldAncestors(el){
     var node=el;

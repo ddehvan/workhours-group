@@ -255,3 +255,12 @@ details .card{background:transparent;border:0;border-radius:0;padding:0;margin:0
 .card>.memberNestedFold{background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
 .memberNestedFold>summary>h3,.memberOuterFold>summary>h2,.reportFold>summary>h2,.reportFold>summary>h3,.sectionFold>summary>h2,.sectionFold>summary>h3{flex:1 1 auto;min-width:0;width:100%}
 .reportHeading{width:100%}
+
+/* Davoud Dec 23: one drawer style everywhere. */
+.sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sectionFold>summary::-webkit-details-marker,.reportFold>summary::-webkit-details-marker,.memberOuterFold>summary::-webkit-details-marker,.memberNestedFold>summary::-webkit-details-marker{display:none}
+.sectionFold>summary::after,.reportFold>summary::after,.memberOuterFold>summary::after,.memberNestedFold>summary::after{content:"▾";font-size:1.3em;line-height:1.2;color:#33665c;flex:0 0 auto}
+.sectionFold[open]>summary::after,.reportFold[open]>summary::after,.memberOuterFold[open]>summary::after,.memberNestedFold[open]>summary::after{content:"▴"}
+details .sectionFold,details .reportFold,details .memberNestedFold,details .memberNestedFold.boxedFold{background:transparent;border:1px solid #d8e4de;border-radius:14px;padding:12px;margin:0 0 10px;margin-inline-start:8px;box-shadow:none}
+.plainFoldTitle{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.plainFoldTitle>h2,.plainFoldTitle>h3{flex:1 1 auto;min-width:0;width:100%}
