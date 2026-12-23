@@ -2772,25 +2772,23 @@
       '<p class="small">'+esc(clockTodayKey())+'</p><div class="clockStatus">'+esc(status)+'</div>'+branchHtml+
       '<button class="bigBtn '+(open?"danger":"teal")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+esc(t(open?"clockOut":"clockIn"))+'</button>'+previewHtml+'</section>'+saleFormHtml(o);
   }
-  function reportPersonHtml(o,innerHtml){
-    if(!canReportOthers(o)||reportPeople.length<2)return innerHtml||"";
+  function reportPersonHtml(o){
+    if(!canReportOthers(o)||reportPeople.length<2)return "";
     var person=selectedReportPerson(o);
-    /* Davoud Dec 23: the شخص card is renamed گزارش اعضای
-       مجموعه and گزارشات مالی sits inside it, under the
-       person combo, like the boxed folds in کاربر. */
-    return '<section class="card" id="reportPersonCard" data-no-fold="1"><h2>'+
-      esc(t("membersReportTitle"))+'</h2><label class="f">'+
+    /* Davoud Dec 23: شخص combo sits inside گزارشات مالی;
+       no outer گزارش اعضای مجموعه card around it. */
+    return '<div id="reportPersonCard" data-no-fold="1"><label class="f">'+
       esc(t("reportPerson"))+'</label>'+
       hybridChoiceHtml("reportPerson",reportPeople.map(function(m){
         var name=m.name||m.email||"";
         return {value:m.membership_id,
           label:name+" · "+roleLabelFor(o,m.role),
           primary:name,meta:roleLabelFor(o,m.role)};
-      }),person.membership_id,t("reportPerson"))+(innerHtml||"")+'</section>';
+      }),person.membership_id,t("reportPerson"))+'</div>';
   }
   function membersReportHtml(o){
     /* Davoud Dec 23: فهرست اعضا and گزارش حقوق و فروش belong in
-       گزارش‌ها, inside گزارش اعضای مجموعه, not in تعاریف.
+       گزارش‌ها as its own box outside گزارشات مالی, not in تعاریف.
        Returns "" for a user who cannot see members; their own
        pay report then stands alone in the report tab. */
     if(!(canSeeAccessTab()||canSeeOrgMembers()))return "";
@@ -2805,9 +2803,12 @@
        فروش‌ها و مالی فقط برای مشاهده؛ فرم‌های ثبت
        دستی، افزودن فروش و کسورات فقط در تعاریف هستند. */
     var payItems=payItemsManageHtml(o,true);
-    return reportPersonHtml(o,
-      memberNestedFold("reportFinancialReportsFold",
+    /* Davoud Dec 23: گزارشات مالی and فهرست اعضا both stand
+       outside as separate uniform boxes; شخص is inside
+       گزارشات مالی, at the top of its body. */
+    return memberNestedFold("reportFinancialReportsFold",
         t("financialReportsTitle"),
+        reportPersonHtml(o)+
         memberNestedFold("reportClockFold",t("clockTitle"),
           clockTableHtml(o,true))+
         memberNestedFold("reportPayFold",
@@ -2817,7 +2818,7 @@
           ownPayReportHtml(o,"sales"))+
         (payItems?memberNestedFold("reportFinancialFold",
           t("financialSettingsTitle"),payItems):""))+
-      membersReportHtml(o));
+      membersReportHtml(o);
   }
 
   /* Dual-camera trial: rear is the main photo and the front selfie is

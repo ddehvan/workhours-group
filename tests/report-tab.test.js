@@ -10,11 +10,12 @@ for(const dir of [root,dev]){
  ok(!a.includes('manualClockHtml(o)+clockTableHtml(o)'),'reports off main');
  ok(a.includes('orgTab==="report"&&o&&canClock()'),'report panel');
  ok(a.includes('clock_in_photo_path')&&a.includes('clock_out_photo_path')&&a.includes('preloadClockPhotos')&&!a.includes('data-clock-photo'),'photos shown directly, no button');
- ok(a.includes('t("membersReportTitle")')&&a.includes('reportPersonHtml(o,'),'members report card wraps financial reports');
- ok(a.indexOf('reportPersonHtml(o,')<a.indexOf('memberNestedFold("reportFinancialReportsFold"'),'financial reports inside members report card');
+ ok(!a.includes('t("membersReportTitle")'),'no outer members report card');
+ ok(a.indexOf('memberNestedFold("reportFinancialReportsFold"')<a.indexOf('reportPersonHtml(o)+'),'person combo inside financial reports');
+ ok(a.indexOf('membersReportHtml(o);')>a.indexOf('memberNestedFold("reportFinancialReportsFold"'),'member list outside financial reports');
  ok(c.includes('/storage/v1/object/sign/clock-photos/')&&c.includes('expiresIn: 3600'),'signed photo url');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.13'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.26'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.14'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.27'),'DEV version');
 ok(fs.readFileSync(path.join(root,'supabase/report-photo-view.sql'),'utf8').includes('clock_photos_read'),'photo read sql');
 console.log('report-tab',n,'checks passed');

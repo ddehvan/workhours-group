@@ -25,7 +25,7 @@ for(const dir of [root,dev]){
  ok(a.includes('memberUserRoleSettings:"تنظیمات کاربر و نقش"'),'FA user-role title');
  ok((a.match(/memberUserRoleSettings:/g)||[]).length===14,'user-role title 14 languages');
  const r=a.slice(a.indexOf('function reportHtml(o)'),a.indexOf('function reportHtml(o)')+1800);
- ok(r.includes('reportPersonHtml(o,')&&r.includes('clockTableHtml(o,true)')&&r.includes('ownPayReportHtml(o,"summary")')&&!r.includes('manualClockHtml')&&!r.includes('saleFormHtml'),'report mirrors definitions view-only, entry forms stay in definitions');
+ ok(r.includes('reportPersonHtml(o)+')&&r.includes('clockTableHtml(o,true)')&&r.includes('ownPayReportHtml(o,"summary")')&&!r.includes('manualClockHtml')&&!r.includes('saleFormHtml'),'report mirrors definitions view-only, entry forms stay in definitions');
  const mr=a.slice(a.indexOf('function membersReportHtml(o)'),a.indexOf('function reportHtml(o)'));
  ok(mr.includes('memberListFold')&&!mr.includes('ownPayReportHtml'),'member list in reports, pay report direct under financial reports');
  ok(a.includes('memberFoldOpen.orgMembersFold')&&a.includes('memberFoldOpen[el.id]=!!el.open'),'members fold stays open on user change');
@@ -35,8 +35,8 @@ for(const dir of [root,dev]){
  ok(body.includes('if(editingManualClockId)memberFoldOpen.memberManualClockFold=true'),'manual fold opens when editing');
  ok(a.includes('h.closest(".memberOuterFold,.memberNestedFold")'),'no auto-fold inside member folds');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.13'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.26'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.14'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.27'),'DEV version');
 console.log('members-fold',n,'checks passed');
 
 const _a=fs.readFileSync(path.join(root,'auth.js'),'utf8');const _b=_a.slice(_a.indexOf('function accessHtml(o)'));ok(_b.indexOf('memberManualClockFold')<_b.indexOf('clockTableHtml(o);'),'manual before clock table in تعاریف ورود و خروج');
