@@ -7,10 +7,10 @@ for(const dir of [root,dev]){
  const body=a.slice(start,end);
  ok(body.includes('id="orgMembersFold"')&&!body.includes('orgMembersFold" open'),'members fold closed default');
  ok(body.indexOf('accessPersonHtml(o,"combo")')<body.indexOf('memberAccessFold'),'combo at top');
- for(const id of ['memberAccessFold','memberFinancialEditFold','memberClockFold','memberSalesFold','memberFinancialFold','memberUserRoleFold'])
+ for(const id of ['memberAccessFold','memberFinancialEditFold','memberClockFold','memberSalesFold','memberUserRoleFold'])
   ok((body.match(new RegExp(id,'g'))||[]).length===1,id+' once');
  ok(body.includes('t("accessTab")')&&body.includes('t("editFinancial")')&&body.includes('t("clockTitle")'),'access/financial-edit/clock titles');
- ok(body.includes('t("reportSalesOf")')&&body.includes('t("financialSettingsTitle")')&&body.includes('t("memberUserRoleSettings")'),'sales/financial/user-role titles');
+ ok(body.includes('t("reportSalesOf")')&&!body.includes('memberFinancialFold')&&body.includes('financialBody+')&&body.includes('t("memberUserRoleSettings")'),'sales/user-role titles, pay items direct no outer financial fold');
  ok(!body.includes('memberListFold')&&!body.includes('memberListTitle'),'member list not in definitions members');
  ok(a.includes('function membersReportHtml(o)'),'members report in reports');
  ok(a.includes('"memberListFold"')&&a.includes('t("memberListTitle")'),'member list inside reports');
@@ -35,11 +35,13 @@ for(const dir of [root,dev]){
  ok(body.includes('if(editingManualClockId)memberFoldOpen.memberManualClockFold=true'),'manual fold opens when editing');
  ok(a.includes('h.closest(".memberOuterFold,.memberNestedFold")'),'no auto-fold inside member folds');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.94'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.07'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 3.95'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.08'),'DEV version');
 console.log('members-fold',n,'checks passed');
 
 const _a=fs.readFileSync(path.join(root,'auth.js'),'utf8');const _b=_a.slice(_a.indexOf('function accessHtml(o)'));ok(_b.indexOf('memberManualClockFold')<_b.indexOf('clockTableHtml(o);'),'manual before clock table in تعاریف ورود و خروج');
 
 ok(_a.includes('manualClockHtml(o,true,true),true)'),'manual clock boxed fold');
 ok(fs.readFileSync(path.join(root,'styles.css'),'utf8').includes('.memberNestedFold.boxedFold'),'boxed fold card style');
+
+ok(!_a.includes('memberFinancialFold'),'no outer تنظیمات مالی fold in members');

@@ -1783,8 +1783,9 @@
         t("clockTitle"),clockBody):"")+
       (salesBody?memberNestedFold("memberSalesFold",
         t("reportSalesOf"),salesBody):"")+
-      (financialBody?memberNestedFold("memberFinancialFold",
-        t("financialSettingsTitle"),financialBody):"")+
+      /* Davoud Dec 23: تنظیمات مالی نیاز نیست لانه‌ای باشد؛
+         مدیریت کسورات و اضافات مستقیم کشویی خودش است. */
+      financialBody+
       memberNestedFold("memberUserRoleFold",t("memberUserRoleSettings"),
         roleBody)+
       '</details></section>'+
