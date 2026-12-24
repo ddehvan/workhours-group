@@ -3054,10 +3054,9 @@
       membersReportHtml(o);
   }
 
-  /* Dual-camera trial: rear is the main photo and the front selfie is
-     small at bottom-right. Try both cameras together first; if the
-     phone/browser refuses, capture rear then front sequentially. Every
-     failure resolves to no photo, so clocking is never blocked. */
+  /* Dual-camera photo: rear is the main photo and the front selfie is
+     small at bottom-right. Capture rear first, stop it, then capture
+     front; simultaneous streams on iOS can leave only the selfie. */
   function clockPhotoTimeout(promise,ms){
     return Promise.race([promise,new Promise(function(_,reject){
       setTimeout(function(){reject(new Error("camera timeout"));},ms);})]);
@@ -3071,14 +3070,60 @@
     if(err.message.indexOf(step+":")!==0)err.message=step+": "+err.message;
     return err;
   }
-  function cameraStream(facing){
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
-      return Promise.reject(clockPhotoError("clock_photo_camera_unavailable",new Error("camera unavailable")));
+  function openCameraStream(video,facing){
     /* Permission prompt can take longer than the old 3s race; timing
        out abandoned the request and silently produced no photo. */
     return clockPhotoTimeout(navigator.mediaDevices.getUserMedia({
-      audio:false,video:{facingMode:{ideal:facing},
-        width:{ideal:960},height:{ideal:720}}}),15000)
+      audio:false,video:Object.assign({},video,
+        {width:{ideal:960},height:{ideal:720}})}),15000)
+      .then(function(stream){
+        var track=stream&&stream.getVideoTracks?stream.getVideoTracks()[0]:null;
+        var settings=track&&track.getSettings?track.getSettings():null;
+        var actual=settings&&settings.facingMode;
+        /* iOS Safari can ignore an ideal facingMode and quietly return
+           the selfie camera for the rear request. Never accept a track
+           that reports the opposite side. */
+        if(actual&&actual!==facing){
+          stopCameraStream(stream);
+          throw new Error("wrong camera facingMode "+actual+" for "+facing);
+        }
+        return stream;
+      });
+  }
+  function cameraStreamByLabel(facing){
+    if(!navigator.mediaDevices.enumerateDevices)
+      return Promise.reject(new Error("enumerateDevices unavailable"));
+    return navigator.mediaDevices.enumerateDevices().then(function(devices){
+      var rear=facing==="environment";
+      var candidates=(devices||[]).filter(function(d){
+        if(d.kind!=="videoinput"||!d.deviceId)return false;
+        var label=String(d.label||"").toLowerCase();
+        return rear?/(back|rear|environment)/.test(label):
+          /(front|user|selfie|facetime)/.test(label);
+      }).sort(function(a,b){
+        function score(d){
+          var label=String(d.label||"").toLowerCase(),s=0;
+          if(rear&&/^(back|rear) camera$/.test(label))s-=4;
+          if(!rear&&/^(front|facetime) camera$/.test(label))s-=4;
+          if(/(ultra|telephoto|wide|depth|true ?depth)/.test(label))s+=3;
+          return s;
+        }
+        return score(a)-score(b);
+      });
+      if(!candidates.length)throw new Error("no labelled "+facing+" camera");
+      return openCameraStream({deviceId:{exact:candidates[0].deviceId}},facing);
+    });
+  }
+  function cameraStream(facing){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+      return Promise.reject(clockPhotoError("clock_photo_camera_unavailable",new Error("camera unavailable")));
+    /* Exact first: on iPhone an ideal environment request may return
+       only the front camera. Label/deviceId and ideal are fallbacks for
+       browsers that reject exact, with the returned side checked. */
+    return openCameraStream({facingMode:{exact:facing}},facing)
+      .catch(function(){return cameraStreamByLabel(facing);})
+      .catch(function(){return openCameraStream({facingMode:{ideal:facing}},facing);})
+      .catch(function(){return cameraStreamByLabel(facing);})
       .catch(function(e){throw clockPhotoError("clock_photo_get_user_media_"+facing,e);});
   }
   function captureCameraCanvas(stream,mirror){
@@ -3086,13 +3131,24 @@
       var video=document.createElement("video"),done=false;
       function finish(canvas){if(done)return;done=true;stopCameraStream(stream);
         try{video.pause();video.srcObject=null;if(video.parentNode)video.parentNode.removeChild(video);}catch(e){}resolve(canvas||null);}
-      var timer=setTimeout(function(){finish(null);},5000);
-      video.muted=true;video.playsInline=true;video.setAttribute("playsinline","");
+      var timer=setTimeout(function(){finish(null);},7000);
+      video.muted=true;video.autoplay=true;video.playsInline=true;
+      video.setAttribute("playsinline","");video.setAttribute("autoplay","");
       video.style.cssText="position:fixed;right:12px;bottom:92px;width:128px;max-height:180px;object-fit:cover;border-radius:14px;z-index:9999;box-shadow:0 4px 18px rgba(0,0,0,.35);background:#000";
       try{document.body.appendChild(video);}catch(e){}
       video.onloadedmetadata=function(){
         var play=video.play();if(play&&play.catch)play.catch(function(){});
-        setTimeout(function(){
+        /* iOS may report metadata before a real rear-camera frame is
+           available. Wait for decoded frames, then give exposure a
+           moment, instead of drawing after a fixed 350ms. */
+        var waitStarted=Date.now();
+        (function waitForFrame(){
+          if(done)return;
+          if(video.readyState<2||!video.videoWidth||!video.videoHeight||
+             (video.currentTime||0)<=0){
+            if(Date.now()-waitStarted<4500){setTimeout(waitForFrame,100);return;}
+          }
+          setTimeout(function(){
           try{
             var vw=video.videoWidth||960,vh=video.videoHeight||720;
             var scale=Math.min(1,960/Math.max(vw,vh));
@@ -3104,7 +3160,8 @@
             ctx.drawImage(video,0,0,canvas.width,canvas.height);
             clearTimeout(timer);finish(canvas);
           }catch(e){clearTimeout(timer);finish(null);}
-        },350);
+          },450);
+        })();
       };
       video.onerror=function(){clearTimeout(timer);finish(null);};
       try{video.srcObject=stream;}catch(e){clearTimeout(timer);finish(null);}
@@ -3121,22 +3178,16 @@
     function one(facing,mirror){
       return captureOneCamera(facing,mirror).catch(function(e){note(e);return null;});
     }
-    return Promise.allSettled([cameraStream("environment"),cameraStream("user")])
-    .then(function(results){
-      var rearStream=results[0].status==="fulfilled"?results[0].value:null;
-      var frontStream=results[1].status==="fulfilled"?results[1].value:null;
-      if(results[0].status==="rejected")note(results[0].reason);
-      if(results[1].status==="rejected")note(results[1].reason);
-      if(rearStream&&frontStream){
-        return Promise.all([captureCameraCanvas(rearStream,false),
-          captureCameraCanvas(frontStream,true)]);
-      }
-      if(rearStream)return captureCameraCanvas(rearStream,false).then(function(rear){
-        return one("user",true).then(function(front){return [rear,front];});});
-      if(frontStream)return captureCameraCanvas(frontStream,true).then(function(front){
-        return one("environment",false).then(function(rear){return [rear,front];});});
-      return one("environment",false).then(function(rear){
-        return one("user",true).then(function(front){return [rear,front];});});
+    /* Sequential, rear first. Opening both streams together on iOS
+       Safari leaves only the selfie camera; stopping the rear stream
+       before opening the front camera gives both frames reliably. */
+    return one("environment",false).then(function(rear){
+      var rearReady=rear?Promise.resolve(rear):one("environment",false);
+      return rearReady.then(function(rearAgain){
+        return one("user",true).then(function(front){
+          return [rearAgain,front];
+        });
+      });
     }).then(function(pair){
       if(!pair[0]&&!pair[1])
         throw clockPhotoError("clock_photo_capture",firstError||new Error("no camera frame"));
