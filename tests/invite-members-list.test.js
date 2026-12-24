@@ -36,15 +36,15 @@ const handler = auth.slice(auth.indexOf("[data-invite-member]"),
                            auth.indexOf("[data-member-filter]"));
 ok(handler.includes("var roles=inviteTargetRoles(o)"),
    "role clamped to roles this inviter may invite");
-ok(handler.includes("d.emailMember=true;d.emailTick=true"),
-   "existing member invitation email ticked for resend");
+ok(handler.includes("d.emailMember=true;d.emailTick=false"),
+   "existing member invitation email unticked by default");
 ok(handler.includes('d.emailTickFor=String(d.email||"").trim().toLowerCase()'),
    "email tick bound to member email");
 ok(handler.includes("showInviteForm()"), "opens invitation form");
 ok(!handler.includes("sendInvite()") && !handler.includes("sendInvitationEmail"),
    "waits for manager to press send");
-ok(read("index.html").includes(dev ? "DEV 2.64" : "Version 4.52"),
+ok(read("index.html").includes(dev ? "DEV 2.65" : "Version 4.53"),
    "version bumped");
-ok(read("sw.js").includes(dev ? "workhours-group-dev-v158" : "workhours-group-v286"),
+ok(read("sw.js").includes(dev ? "workhours-group-dev-v159" : "workhours-group-v287"),
    "cache bumped");
 console.log("invite-members-list tests passed:", n);
