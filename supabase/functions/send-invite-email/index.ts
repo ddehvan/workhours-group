@@ -12,7 +12,7 @@
 // a send; assistant_manager/deputy and employees cannot.
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
-const FUNCTION_VERSION = "2026-12-24-platform-manager-invite";
+const FUNCTION_VERSION = "2026-12-24-invite-id-payload";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -252,9 +252,9 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
     return json({ ok: true, to: email, app_link_only: true, function_version: FUNCTION_VERSION });
   }
 
-  const invitationId = String(body.invitation_id || body.invitationId || "");
-  if (!/^[0-9a-f-]{36}$/i.test(invitationId)) {
-    return fail("request_body", "MISSING_INVITATION", "Missing invitation", 400);
+  const invitationId = String(body.invite_id || body.invitation_id || body.invitationId || "");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(invitationId)) {
+    return fail("request_body", "INVALID_INVITE_ID", "A valid invite_id is required", 400);
   }
   const subject = String(body.subject || "Payroll invitation")
     .replace(/[\r\n]+/g, " ")

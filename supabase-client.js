@@ -500,8 +500,16 @@ var WGSupa = (function () {
        organization manager, from the dedicated Payroll Gmail. The
        Edge Function enforces owner-or-manager server-side. */
     sendInvitationEmail: function (invitationId, subject, text) {
+      /* 4.70: deployed send-invite-email requires the exact
+         invite_id field; keep the older aliases for compatibility. */
+      if (!isUuid(invitationId)) {
+        var err = new Error("INVALID_INVITE_ID");
+        err.code = "INVALID_INVITE_ID"; err.status = 400;
+        return Promise.reject(err);
+      }
       return req("POST", "/functions/v1/send-invite-email",
-        { invitation_id: invitationId, invitationId: invitationId, subject: subject, text: text });
+        { invite_id: invitationId, invitation_id: invitationId,
+          invitationId: invitationId, subject: subject, text: text });
     },
     /* Duplicate invite (same person/role/org): the Edge Function
        verifies membership server-side and emails ONLY the app link;

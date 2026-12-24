@@ -52,14 +52,18 @@ console.log("invite-email tests passed:", n);
 // while client sent invitation_id, so auto-send failed with
 // "invitationId required". Client now sends both names and the
 // function accepts both; resend uses the same sendInvitationEmail.
-has("{ invitation_id: invitationId, invitationId: invitationId,",
-  "client sends both invitation id field names (2.21)", client);
-has("body.invitation_id || body.invitationId",
-  "function accepts both invitation id field names (2.21)");
+has("{ invite_id: invitationId, invitation_id: invitationId,",
+  "client sends exact invite_id plus aliases (4.70)", client);
+has("body.invite_id || body.invitation_id || body.invitationId",
+  "function accepts exact invite_id plus aliases (4.70)");
 has("WGSupa.sendInvitationEmail(inv.id",
   "resend passes pending invitation id (2.21)", auth);
 console.log("invite-email 2.21 regression ok");
-has('FUNCTION_VERSION = "2026-12-24-platform-manager-invite"', "deployed function marker");
+has('FUNCTION_VERSION = "2026-12-24-invite-id-payload"', "deployed function marker");
 has("profiles?.[0]?.platform_owner === true", "platform manager explicitly allowed");
 assert.ok(!fn.includes("Only admins can send invites"), "stale admin-only error absent"); n++;
 console.log("platform-manager invite regression ok:", n);
+
+has("INVALID_INVITE_ID", "valid invite_id required", client);
+has("A valid invite_id is required", "function rejects invalid invite_id");
+console.log("invite-id payload regression ok:", n);
