@@ -9,11 +9,20 @@ for(const [dir,isDev] of [[root,false],[dev,true]]){
  ok(!/isProgramManager\(\)|spaces\.owner|canClock\(\)|myRole/.test(seg),dir+' developer card is not role-gated (program manager and ordinary users see it)');
  ok(a.includes('function developerCardHtml()'),dir+' developer card function');
  ok(a.includes('id="developerCard"'),dir+' developer card id');
- ok(a.includes('t("developerTitle")')&&a.includes('t("developerNote")'),dir+' developer title and note');
+ ok(a.includes('t("developerNote")'),dir+' developer note');
+ ok((a.match(/"exitDeveloperTitle":/g)||[]).length===14&&(a.match(/"returnMainApp":/g)||[]).length===14,dir+' exit-programmer title/return button in all 14 languages');
+ ok(a.includes('"exitDeveloperTitle":"خروج از حالت برنامه‌نویس","returnMainApp":"بازگشت به برنامه اصلی"'),dir+' Persian exit-programmer title/return button');
+ ok((a.match(/"developerTitle":/g)||[]).length===14&&(a.match(/"openDeveloper":/g)||[]).length===14,dir+' programmer-mode title/button in all 14 languages');
+ ok(a.includes('"developerTitle":"حالت برنامه‌نویس"')&&a.includes('"openDeveloper":"باز کردن حالت برنامه‌نویس"'),dir+' Persian programmer-mode title/button');
+ ok(!/"developer(?:Title|Note)":"[^"]*دولوپر/.test(a)&&!/"openDeveloper":"[^"]*دولوپر/.test(a),dir+' Persian card does not say developer');
  if(isDev){
   ok(a.includes('href="https://ddehvan.github.io/workhours-group/"'),dir+' DEV card returns to normal Payroll');
+  ok(a.includes('t("exitDeveloperTitle")'),dir+' DEV exit-programmer title');
+  ok(a.includes('t("returnMainApp")'),dir+' DEV return-to-main-app button');
+  ok(!a.includes('>Payroll</a>'),dir+' DEV return label is not bare Payroll');
  }else{
   ok(a.includes('href="https://ddehvan.github.io/workhours-group-dev/"'),dir+' normal card opens developer build');
+  ok(a.includes('t("developerTitle")'),dir+' normal developer title');
   ok(a.includes('t("openDeveloper")'),dir+' open developer label');
  }
  const ai=a.indexOf('function appearanceHtml()');
@@ -22,8 +31,8 @@ for(const [dir,isDev] of [[root,false],[dev,true]]){
  const tabs=a.slice(a.indexOf('function bottomTabs()'),a.indexOf('function bottomTabs()')+700);
  ok(tabs.includes('tabs.push(settings,["user",t("userTab")])'),dir+' settings tab pushed for all users');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('4.45'),'normal version 4.45');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v279'),'normal cache v279');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.57'),'DEV version 2.57');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v151'),'DEV cache v151');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('4.48'),'normal version 4.48');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v282'),'normal cache v282');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.60'),'DEV version 2.60');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v154'),'DEV cache v154');
 console.log('developer-button-all-users',n,'checks passed');
