@@ -1166,10 +1166,6 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/delete_manual_clock",
         { p_id: id });
     },
-    deleteClockPunch: function (id, side) {
-      return req("POST", "/rest/v1/rpc/delete_clock_punch",
-        { p_id: id, p_side: side });
-    },
     deletePayItem: function (id) {
       return req("POST", "/rest/v1/rpc/delete_pay_item",
         { p_id: id });

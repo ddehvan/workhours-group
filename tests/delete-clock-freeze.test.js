@@ -13,8 +13,8 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
  ok(auth.includes("manualClockBusy=false;msgSeq++;msg=friendly(e)"),dir+" busy reset on error");
 }
 const sql=fs.readFileSync(path.join(root,"..","workhours-group","supabase/delete-clock-punch.sql"),"utf8");
-ok(sql.includes("'lock_timeout','5s'"),"sql lock timeout");
-ok(sql.includes("'statement_timeout','10s'"),"sql statement timeout");
+ok(sql.includes("drop function if exists"),"sql drops separate delete");
+ok(!sql.includes("create function"),"sql does not recreate separate delete");
 ok(!sql.includes("--"),"comment-free SQL");
 ok(sql.split("\n").every(x=>x.length<=38),"short SQL lines");
 console.log("delete-clock-freeze tests passed:",n);

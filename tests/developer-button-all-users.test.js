@@ -31,8 +31,8 @@ for(const [dir,isDev] of [[root,false],[dev,true]]){
  const tabs=a.slice(a.indexOf('function bottomTabs()'),a.indexOf('function bottomTabs()')+700);
  ok(tabs.includes('tabs.push(settings,["user",t("userTab")])'),dir+' settings tab pushed for all users');
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('4.50'),'normal version 4.50');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v284'),'normal cache v284');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.62'),'DEV version 2.60');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v156'),'DEV cache v156');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('4.51'),'normal version 4.51');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v285'),'normal cache v285');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 2.63'),'DEV version 2.63');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v157'),'DEV cache v157');
 console.log('developer-button-all-users',n,'checks passed');
