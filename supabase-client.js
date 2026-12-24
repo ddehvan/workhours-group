@@ -503,6 +503,14 @@ var WGSupa = (function () {
       return req("POST", "/functions/v1/send-invite-email",
         { invitation_id: invitationId, invitationId: invitationId, subject: subject, text: text });
     },
+    /* Duplicate invite (same person/role/org): the Edge Function
+       verifies membership server-side and emails ONLY the app link;
+       no invitation row is created and nothing needs accepting. */
+    sendAppLinkEmail: function (orgId, email, role, branchIds) {
+      return req("POST", "/functions/v1/send-invite-email",
+        { mode: "app_link_only", org_id: orgId, email: email,
+          role: role, branch_ids: branchIds || null });
+    },
     transferManager: function (orgId, userId) { return req("POST", "/rest/v1/rpc/transfer_manager", { p_org: orgId, p_new_manager: userId }); },
     /* Members of one organization with profile name/email. The app shows
        the program manager only rows whose invited_by is himself. */

@@ -70,6 +70,92 @@ function esc(s: string): string {
   );
 }
 
+const APP_LINK = "https://ddehvan.github.io/workhours-group/";
+
+async function sendMail(
+  gmailUser: string, gmailPass: string, fromName: string,
+  to: string, subject: string, text: string,
+): Promise<void> {
+  const client = new SMTPClient({
+    connection: {
+      hostname: "smtp.gmail.com",
+      port: 465,
+      tls: true,
+      auth: { username: gmailUser, password: gmailPass },
+    },
+  });
+  try {
+    await client.send({
+      from: `${fromName} <${gmailUser}>`,
+      to,
+      replyTo: gmailUser,
+      subject,
+      content: text,
+      html:
+        `<div dir="auto" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#12312b">` +
+        text.split(/\n{2,}/).map((para) =>
+          `<p>${esc(para).replace(/\n/g, "<br>")}</p>`
+        ).join("") +
+        `</div>`,
+    });
+  } finally {
+    // denomailer close() returns undefined, not a promise. Never call
+    // .catch on it: that throws here and masks the send result as a 500.
+    try { await client.close(); } catch { /* already closed */ }
+  }
+}
+
+// Who may send invitation email in an organization: the platform
+// owner, or an active member whose role may invite there (defined
+// by the organization manager; per-person exception beats default).
+async function invitePermission(
+  orgId: string, meId: string,
+): Promise<{ isOwner: boolean; isManager: boolean }> {
+  const profiles = await rest(
+    `/profiles?id=eq.${meId}&select=platform_owner,display_name`,
+  );
+  const isOwner = !!(profiles?.[0]?.platform_owner);
+  if (isOwner) return { isOwner, isManager: false };
+  const memberships = await rest(
+    `/memberships?org_id=eq.${orgId}&user_id=eq.${meId}` +
+      `&select=role,status,active,perms`,
+  );
+  const m = Array.isArray(memberships) ? memberships[0] : null;
+  let roleMayInvite = !!m && m.role === "manager";
+  if (m && !roleMayInvite &&
+      typeof m.perms?.can_invite === "boolean") {
+    roleMayInvite = m.perms.can_invite;
+  } else if (m && !roleMayInvite) {
+    const managers = await rest(
+      `/memberships?org_id=eq.${orgId}&role=eq.manager` +
+        `&active=eq.true&select=user_id`,
+    );
+    let saved: Record<string, unknown> = {};
+    const managerId = managers?.[0]?.user_id;
+    if (managerId) {
+      const rows = await rest(
+        `/user_settings?org_id=eq.${orgId}` +
+          `&user_id=eq.${managerId}&select=settings`,
+      ).catch(() => null);
+      saved = rows?.[0]?.settings?.inviteRoles || {};
+    }
+    if (!Object.keys(saved).length) {
+      const orgs = await rest(
+        `/organizations?id=eq.${orgId}&select=payroll_rules`,
+      );
+      saved = orgs?.[0]?.payroll_rules?.inviteRoles || {};
+    }
+    roleMayInvite = (m.role in saved)
+      ? !!saved[m.role]
+      : m.role === "sales_manager";
+  }
+  return {
+    isOwner,
+    isManager: !!m && roleMayInvite &&
+      m.status !== "blocked" && m.active !== false,
+  };
+}
+
 Deno.serve(async (req: Request) => {
   let step = "start";
   try { return await handle(req, (v: string) => { step = v; }); }
@@ -99,6 +185,68 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
   if (!meRes.ok || !me?.id) return fail("auth_user", "AUTH_USER_FAILED", "Sign in first", 401, { status: meRes.status, body: me });
 
   const body = await req.json().catch(() => ({}));
+
+  // Duplicate invite (Davoud Dec 23): same person, same role, same
+  // organization. No invitation row, no acceptance message - the
+  // member only receives the app link. Membership is verified here
+  // server-side; subject and body are fixed, never client-supplied.
+  if (body.mode === "app_link_only") {
+    const orgId = String(body.org_id || "");
+    const email = String(body.email || "").trim().toLowerCase();
+    const role = String(body.role || "");
+    if (!/^[0-9a-f-]{36}$/i.test(orgId) ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !role) {
+      return fail("request_body", "MISSING_APP_LINK_FIELDS",
+        "Missing organization, email or role", 400);
+    }
+    setStep("permission");
+    const perm = await invitePermission(orgId, me.id);
+    if (!perm.isOwner && !perm.isManager) {
+      return fail("permission", "NOT_ALLOWED",
+        "Not allowed to email this member", 403, perm);
+    }
+    setStep("verify_member");
+    const emails = await rest(
+      `/user_emails?email=eq.${encodeURIComponent(email)}&select=user_id`,
+    );
+    const userId = Array.isArray(emails) ? emails[0]?.user_id : null;
+    const rows = userId
+      ? await rest(
+          `/memberships?org_id=eq.${orgId}&user_id=eq.${userId}` +
+            `&role=eq.${encodeURIComponent(role)}` +
+            `&select=id,status,active,branch_id`,
+        )
+      : null;
+    const member = Array.isArray(rows) ? rows[0] : null;
+    if (!member || member.active === false ||
+        member.status === "blocked") {
+      return fail("verify_member", "NOT_SAME_ROLE_MEMBER",
+        "Not an active member with this role", 404);
+    }
+    const wanted = Array.isArray(body.branch_ids) && body.branch_ids.length
+      ? body.branch_ids.map(String).sort().join(",") : "";
+    const branchRows = await rest(
+      `/membership_branches?membership_id=eq.${member.id}` +
+        `&select=branch_id`,
+    ).catch(() => []);
+    let have = (Array.isArray(branchRows) ? branchRows : [])
+      .map((r: any) => String(r.branch_id)).sort().join(",");
+    if (!have && member.branch_id) have = String(member.branch_id);
+    if (have !== wanted) {
+      return fail("verify_member", "BRANCH_SCOPE_DIFFERS",
+        "Branch scope differs; a real invitation is needed", 409);
+    }
+    setStep("smtp_send");
+    try {
+      await sendMail(gmailUser, gmailPass, fromName, email,
+        "Payroll", APP_LINK);
+    } catch (e) {
+      return fail("smtp_send", "GMAIL_REJECTED",
+        `Gmail did not accept the email: ${String((e as Error)?.message || e)}`, 502);
+    }
+    return json({ ok: true, to: email, app_link_only: true });
+  }
+
   const invitationId = String(body.invitation_id || body.invitationId || "");
   if (!/^[0-9a-f-]{36}$/i.test(invitationId)) {
     return fail("request_body", "MISSING_INVITATION", "Missing invitation", 400);
@@ -122,54 +270,9 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
   }
 
   setStep("permission");
-  const profiles = await rest(
-    `/profiles?id=eq.${me.id}&select=platform_owner,display_name`,
-  );
-  const isOwner = !!(profiles?.[0]?.platform_owner);
-  let isManager = false;
-  if (!isOwner) {
-    const memberships = await rest(
-      `/memberships?org_id=eq.${invite.org_id}&user_id=eq.${me.id}` +
-        `&select=role,status,active,perms`,
-    );
-    const m = Array.isArray(memberships) ? memberships[0] : null;
-    // ورژن 2.40: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند
-    // (per-user settings; default مدیر فروش on).
-    let roleMayInvite = !!m && m.role === "manager";
-    // ورژن 2.43: per-person exception beats the role default.
-    if (m && !roleMayInvite &&
-        typeof m.perms?.can_invite === "boolean") {
-      roleMayInvite = m.perms.can_invite;
-    } else if (m && !roleMayInvite) {
-      // ورژن 2.51: settings are per user. The مدیر مجموعه's own
-      // user_settings copy is the policy for his members; legacy
-      // organizations.payroll_rules is only the pre-SQL fallback.
-      const managers = await rest(
-        `/memberships?org_id=eq.${invite.org_id}&role=eq.manager` +
-          `&active=eq.true&select=user_id`,
-      );
-      let saved: Record<string, unknown> = {};
-      const managerId = managers?.[0]?.user_id;
-      if (managerId) {
-        const rows = await rest(
-          `/user_settings?org_id=eq.${invite.org_id}` +
-            `&user_id=eq.${managerId}&select=settings`,
-        ).catch(() => null);
-        saved = rows?.[0]?.settings?.inviteRoles || {};
-      }
-      if (!Object.keys(saved).length) {
-        const orgs = await rest(
-          `/organizations?id=eq.${invite.org_id}&select=payroll_rules`,
-        );
-        saved = orgs?.[0]?.payroll_rules?.inviteRoles || {};
-      }
-      roleMayInvite = (m.role in saved)
-        ? !!saved[m.role]
-        : m.role === "sales_manager";
-    }
-    isManager = !!m && roleMayInvite &&
-      m.status !== "blocked" && m.active !== false;
-  }
+  const perm = await invitePermission(invite.org_id, me.id);
+  const isOwner = perm.isOwner;
+  const isManager = perm.isManager;
   const isInviter = invite.invited_by === me.id ||
     String(invite.invited_by_email || "").toLowerCase() ===
       String(me.email || "").toLowerCase();
@@ -179,35 +282,12 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
   }
 
   setStep("smtp_send");
-  const client = new SMTPClient({
-    connection: {
-      hostname: "smtp.gmail.com",
-      port: 465,
-      tls: true,
-      auth: { username: gmailUser, password: gmailPass },
-    },
-  });
   try {
-    await client.send({
-      from: `${fromName} <${gmailUser}>`,
-      to: String(invite.email),
-      replyTo: gmailUser,
-      subject,
-      content: text,
-      html:
-        `<div dir="auto" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#12312b">` +
-        text.split(/\n{2,}/).map((p) =>
-          `<p>${esc(p).replace(/\n/g, "<br>")}</p>`
-        ).join("") +
-        `</div>`,
-    });
+    await sendMail(gmailUser, gmailPass, fromName,
+      String(invite.email), subject, text);
   } catch (e) {
     return fail("smtp_send", "GMAIL_REJECTED",
       `Gmail did not accept the email: ${String((e as Error)?.message || e)}`, 502);
-  } finally {
-    // denomailer close() returns undefined, not a promise. Never call
-    // .catch on it: that throws here and masks the send result as a 500.
-    try { await client.close(); } catch { /* already closed */ }
   }
   return json({ ok: true, to: String(invite.email) });
 }
