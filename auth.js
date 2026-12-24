@@ -2278,7 +2278,7 @@
     lat=Number(lat);lng=Number(lng);
     if(!isFinite(lat)||!isFinite(lng)||lat<-90||lat>90||lng<-180||lng>180)return "";
     var url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(lat+","+lng);
-    return '<a class="clockMapLink" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label)+'">📍 '+esc(t("viewOnMap"))+'</a>';
+    return '<a class="clockMapLink" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label)+'"><span>📍 '+esc(t("viewOnMap"))+'</span></a>';
   }
   function openClockPhotoViewer(url,label){
     if(!url)return;
