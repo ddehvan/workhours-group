@@ -534,7 +534,7 @@
     if (/email_address_invalid|invalid email|unable to validate email|invalid format/.test(hay)) return t("errInvalidEmail");
     if (/rate_limit|too many requests|over_email_send_rate_limit|over_request_rate_limit/.test(hay) || (e && e.status === 429)) return t("errRateLimit");
     if (/signup_disabled|signups not allowed|signup.*disabled/.test(hay)) return t("errSignupsDisabled");
-    if (/failed to fetch|networkerror|load failed|network request failed/.test(hay)) return t("errNetwork");
+    if (/failed to fetch|networkerror|load failed|network request failed|request_timeout|aborterror|55p03|lock timeout|statement timeout|canceling statement/.test(hay)) return t("errNetwork");
     if (/^clock_photo/.test(String(e&&e.step||""))) return t("clockPhotoFailed");
     return t("errAuthGeneric");
   }

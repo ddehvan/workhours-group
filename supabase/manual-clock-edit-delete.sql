@@ -298,6 +298,10 @@ old_member uuid;
 org_row public.organizations;
 tz text;
 begin
+perform set_config(
+'lock_timeout','5s',true);
+perform set_config(
+'statement_timeout','10s',true);
 if p_side not in ('in','out')
 then raise exception
 'bad_clock_action';

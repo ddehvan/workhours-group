@@ -33,14 +33,30 @@ var WGSupa = (function () {
     return err;
   }
   function rawReq(method, path, body, auth, extraHeaders) {
+    /* 4.50: a stalled request used to leave delete buttons disabled
+       forever (manualClockBusy never reset). Abort after 15s so the
+       promise always settles and the UI can show an error. */
+    var ctrl = typeof AbortController !== "undefined" ?
+      new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
     return fetch(cfg.url + path, { method: method, headers: headers(auth !== false, extraHeaders),
-      body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+      body: body ? JSON.stringify(body) : undefined,
+      signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
       return r.text().then(function (txt) {
+        clearTimer();
         var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
         if (!r.ok) { var err = new Error(errorText(data, r.status));
           err.status = r.status; err.data = data; throw err; }
         return data;
-      });
+      }, function (e) { clearTimer(); throw e; });
+    }, function (e) {
+      clearTimer();
+      if (e && (e.name === "AbortError" || e.code === 20)) {
+        var err = new Error("REQUEST_TIMEOUT");
+        err.code = "REQUEST_TIMEOUT"; err.timeout = true; throw err;
+      }
+      throw e;
     });
   }
   function storeAuth(data) {
@@ -1149,6 +1165,10 @@ var WGSupa = (function () {
     deleteManualClock: function (id) {
       return req("POST", "/rest/v1/rpc/delete_manual_clock",
         { p_id: id });
+    },
+    deleteClockPunch: function (id, side) {
+      return req("POST", "/rest/v1/rpc/delete_clock_punch",
+        { p_id: id, p_side: side });
     },
     deletePayItem: function (id) {
       return req("POST", "/rest/v1/rpc/delete_pay_item",

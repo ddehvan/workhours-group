@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),dev=path.join(root,'..','workhours-group-dev');
 let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
-for(const [dir,ver,cache] of [[root,'4.49','workhours-group-v283'],[dev,'DEV 2.61','workhours-group-dev-v155']]){
+for(const [dir,ver,cache] of [[root,'4.50','workhours-group-v284'],[dev,'DEV 2.62','workhours-group-dev-v156']]){
  const css=fs.readFileSync(path.join(dir,'styles.css'),'utf8');
  const auth=fs.readFileSync(path.join(dir,'auth.js'),'utf8');
  for(const x of ['clock-card buttons stay tidy','grid-template-columns:repeat(2,minmax(0,1fr))',
