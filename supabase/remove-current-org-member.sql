@@ -1,10 +1,35 @@
--- Version 4.57: deleting a member removes only that person's
+-- Version 4.60: deleting a member removes only that person's
 -- membership in the current organization. Their account, records,
 -- and memberships in other organizations stay. Whole-account
 -- member deletion is removed everywhere. Run once in Supabase
 -- SQL Editor; idempotent.
+-- Live schema only: public.memberships(id uuid, org_id uuid,
+-- user_id uuid). Do not create parallel organization_memberships
+-- or organization_invites tables, and do not use bigint org ids.
 
 begin;
+
+do $$
+begin
+  if exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'memberships'
+      and column_name in ('id', 'org_id', 'user_id')
+      and data_type <> 'uuid'
+  ) or (
+    select count(*)
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'memberships'
+      and column_name in ('id', 'org_id', 'user_id')
+      and data_type = 'uuid'
+  ) <> 3 then
+    raise exception 'Live memberships uuid schema not found';
+  end if;
+end;
+$$;
 
 create or replace function public.cleanup_removed_org_member(
   p_org uuid, p_user uuid, p_email text)

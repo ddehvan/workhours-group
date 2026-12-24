@@ -5,7 +5,7 @@ var WG_LANG_ORDER = ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it"
 var WG_HEADER = {
   "en": {
     "title": "Work Hours Group",
-    "version": "Version 4.59",
+    "version": "Version 4.60",
     "search": "Search",
     "close": "Close",
     "clear": "Clear",
@@ -13,7 +13,7 @@ var WG_HEADER = {
   },
   "fr": {
     "title": "Heures de travail de groupe",
-    "version": "Version 4.59",
+    "version": "Version 4.60",
     "search": "Rechercher",
     "close": "Fermer",
     "clear": "Effacer",
@@ -29,7 +29,7 @@ var WG_HEADER = {
   },
   "fa": {
     "title": "ساعت کاری گروهی",
-    "version": "ورژن 4.59",
+    "version": "ورژن 4.60",
     "search": "جستجو",
     "close": "بستن",
     "clear": "پاک کردن",
