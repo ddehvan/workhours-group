@@ -9,6 +9,50 @@
 
 begin;
 
+-- Live-schema guard (4.62): work against the real tables
+-- public.memberships / public.records / public.profiles
+-- (display_name). Optional columns are added only if missing;
+-- no parallel organization_memberships/organization_invites
+-- tables and no bigint organization ids are ever created.
+do $$
+declare r record;
+begin
+  for r in select * from (values
+    ('profiles','display_name','text not null default '''''),
+    ('profiles','first_name','text not null default '''''),
+    ('profiles','last_name','text not null default '''''),
+    ('profiles','platform_owner','boolean not null default false'),
+    ('memberships','role','text not null default ''employee'''),
+    ('memberships','scope','text not null default ''self'''),
+    ('memberships','active','boolean not null default true'),
+    ('memberships','invited_by','uuid'),
+    ('organizations','manager_id','uuid'),
+    ('organizations','blocked','boolean not null default false'),
+    ('records','org_id','uuid'),
+    ('rates','org_id','uuid'),
+    ('closed_months','org_id','uuid'),
+    ('pay_items','org_id','uuid'),
+    ('organization_roles','org_id','uuid'),
+    ('user_settings','org_id','uuid'),
+    ('audit_log','org_id','uuid'),
+    ('transfers','dest_org_id','uuid'),
+    ('invitations','status','text not null default ''pending'''),
+    ('invitee_links','org_id','uuid'),
+    ('invitee_links','invitee_id','uuid'),
+    ('invitee_links','inviter_id','uuid'),
+    ('invitee_links','email','text'),
+    ('invitee_links','invitee_name','text'),
+    ('invitee_links','role','text'),
+    ('invitee_links','updated_at','timestamptz not null default now()')
+  ) as v(tbl,col,defn) loop
+    if to_regclass('public.'||r.tbl) is not null then
+      execute format('alter table public.%I add column if not exists %I %s',
+                     r.tbl, r.col, r.defn);
+    end if;
+  end loop;
+end;
+$$;
+
 do $$
 begin
   if exists (

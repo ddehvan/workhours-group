@@ -19069,3 +19069,800 @@ public.delete_organization(uuid)
 to authenticated;
 notify pgrst, 'reload schema';
 commit;
+
+-- Version 4.62 live-schema fixes appended: memberships/records/profiles(display_name).
+-- Version 4.60: deleting a member removes only that person's
+-- membership in the current organization. Their account, records,
+-- and memberships in other organizations stay. Whole-account
+-- member deletion is removed everywhere. Run once in Supabase
+-- SQL Editor; idempotent.
+-- Live schema only: public.memberships(id uuid, org_id uuid,
+-- user_id uuid). Do not create parallel organization_memberships
+-- or organization_invites tables, and do not use bigint org ids.
+
+begin;
+
+-- Live-schema guard (4.62): work against the real tables
+-- public.memberships / public.records / public.profiles
+-- (display_name). Optional columns are added only if missing;
+-- no parallel organization_memberships/organization_invites
+-- tables and no bigint organization ids are ever created.
+do $$
+declare r record;
+begin
+  for r in select * from (values
+    ('profiles','display_name','text not null default '''''),
+    ('profiles','first_name','text not null default '''''),
+    ('profiles','last_name','text not null default '''''),
+    ('profiles','platform_owner','boolean not null default false'),
+    ('memberships','role','text not null default ''employee'''),
+    ('memberships','scope','text not null default ''self'''),
+    ('memberships','active','boolean not null default true'),
+    ('memberships','invited_by','uuid'),
+    ('organizations','manager_id','uuid'),
+    ('organizations','blocked','boolean not null default false'),
+    ('records','org_id','uuid'),
+    ('rates','org_id','uuid'),
+    ('closed_months','org_id','uuid'),
+    ('pay_items','org_id','uuid'),
+    ('organization_roles','org_id','uuid'),
+    ('user_settings','org_id','uuid'),
+    ('audit_log','org_id','uuid'),
+    ('transfers','dest_org_id','uuid'),
+    ('invitations','status','text not null default ''pending'''),
+    ('invitee_links','org_id','uuid'),
+    ('invitee_links','invitee_id','uuid'),
+    ('invitee_links','inviter_id','uuid'),
+    ('invitee_links','email','text'),
+    ('invitee_links','invitee_name','text'),
+    ('invitee_links','role','text'),
+    ('invitee_links','updated_at','timestamptz not null default now()')
+  ) as v(tbl,col,defn) loop
+    if to_regclass('public.'||r.tbl) is not null then
+      execute format('alter table public.%I add column if not exists %I %s',
+                     r.tbl, r.col, r.defn);
+    end if;
+  end loop;
+end;
+$$;
+
+do $$
+begin
+  if exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'memberships'
+      and column_name in ('id', 'org_id', 'user_id')
+      and data_type <> 'uuid'
+  ) or (
+    select count(*)
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'memberships'
+      and column_name in ('id', 'org_id', 'user_id')
+      and data_type = 'uuid'
+  ) <> 3 then
+    raise exception 'Live memberships uuid schema not found';
+  end if;
+end;
+$$;
+
+create or replace function public.cleanup_removed_org_member(
+  p_org uuid, p_user uuid, p_email text)
+returns void
+language plpgsql security definer set search_path = public
+as $$
+begin
+  delete from public.invitations
+  where org_id = p_org
+    and status = 'pending'
+    and p_email is not null and p_email <> ''
+    and lower(email::text) = lower(p_email);
+
+  delete from public.invitee_links
+  where org_id = p_org
+    and ((p_user is not null and invitee_id = p_user)
+      or (p_email is not null and p_email <> ''
+          and lower(email) = lower(p_email)));
+end;
+$$;
+revoke all on function
+  public.cleanup_removed_org_member(uuid, uuid, text) from public;
+
+create or replace function public.remove_descendant_org(
+  p_membership uuid, p_target_membership uuid)
+returns void
+language plpgsql security definer set search_path = public
+as $$
+declare anchor public.memberships%rowtype;
+        t public.memberships%rowtype;
+        v_email text;
+begin
+  if not public.can_manage_descendant(p_membership) then
+    raise exception 'Not allowed';
+  end if;
+  select * into anchor from public.memberships where id = p_membership;
+  select * into t from public.memberships
+  where id = p_target_membership;
+  if not found or t.user_id <> anchor.user_id then
+    raise exception 'Not found';
+  end if;
+  if not public.is_owner() and t.org_id <> anchor.org_id then
+    raise exception 'Not allowed';
+  end if;
+  select lower(email) into v_email from auth.users where id = t.user_id;
+  if t.role = 'manager' then
+    update public.organizations set manager_id = null
+    where id = t.org_id and manager_id = t.user_id;
+  end if;
+  delete from public.memberships where id = t.id;
+  perform public.cleanup_removed_org_member(t.org_id, t.user_id, v_email);
+end;
+$$;
+revoke all on function public.remove_descendant_org(uuid, uuid)
+  from public;
+grant execute on function public.remove_descendant_org(uuid, uuid)
+  to authenticated;
+
+create or replace function public.remove_invitee_link_org(
+  p_link uuid, p_target_membership uuid)
+returns void
+language plpgsql security definer set search_path = public
+as $$
+declare l public.invitee_links%rowtype;
+        t public.memberships%rowtype;
+        v_email text;
+begin
+  l := public.my_invitee_link(p_link);
+  select * into t from public.memberships
+  where id = p_target_membership;
+  if not found or t.user_id <> l.invitee_id then
+    raise exception 'Not found';
+  end if;
+  if not public.is_owner() and t.org_id <> l.org_id then
+    raise exception 'Not allowed';
+  end if;
+  select lower(email) into v_email from auth.users where id = t.user_id;
+  if t.role = 'manager' then
+    update public.organizations set manager_id = null
+    where id = t.org_id and manager_id = l.invitee_id;
+  end if;
+  delete from public.memberships where id = t.id;
+  perform public.cleanup_removed_org_member(
+    t.org_id, t.user_id, coalesce(v_email, l.email));
+end;
+$$;
+revoke all on function public.remove_invitee_link_org(uuid, uuid)
+  from public;
+grant execute on function public.remove_invitee_link_org(uuid, uuid)
+  to authenticated;
+
+create or replace function public.remove_invitee_link_current_org(
+  p_link uuid, p_org uuid)
+returns void
+language plpgsql security definer set search_path = public
+as $$
+declare l public.invitee_links%rowtype;
+        t public.memberships%rowtype;
+        v_email text;
+begin
+  select * into l from public.invitee_links
+  where id = p_link and inviter_id = auth.uid();
+  if not found or l.org_id is distinct from p_org then
+    raise exception 'Not found';
+  end if;
+  if l.invitee_id = auth.uid() then
+    raise exception 'Not allowed';
+  end if;
+  if exists (select 1 from public.profiles p
+             where p.id = l.invitee_id and p.platform_owner) then
+    raise exception 'Not allowed';
+  end if;
+
+  select * into t from public.memberships
+  where org_id = p_org and user_id = l.invitee_id;
+
+  if found then
+    if t.role = 'manager' and not public.is_owner() then
+      raise exception 'Not allowed';
+    end if;
+    if not public.is_owner()
+       and coalesce(public.my_role(p_org), '') not in
+           ('manager', 'assistant_manager')
+       and not public.is_ancestor_of(p_org, l.invitee_id) then
+      raise exception 'Not allowed';
+    end if;
+    select lower(email) into v_email
+    from auth.users where id = t.user_id;
+    if t.role = 'manager' then
+      update public.organizations set manager_id = null
+      where id = p_org and manager_id = t.user_id;
+    end if;
+    delete from public.memberships where id = t.id;
+  end if;
+
+  perform public.cleanup_removed_org_member(
+    p_org, l.invitee_id, coalesce(v_email, l.email));
+end;
+$$;
+revoke all on function
+  public.remove_invitee_link_current_org(uuid, uuid) from public;
+grant execute on function
+  public.remove_invitee_link_current_org(uuid, uuid) to authenticated;
+
+drop function if exists public.delete_descendant_user(uuid);
+drop function if exists public.delete_my_invitee_link(uuid);
+
+notify pgrst, 'reload schema';
+commit;
+
+-- Version 4.58: an organization manager cannot edit a registered
+-- member's name or email. Role and branch remain editable; the
+-- program manager's existing edit path is unchanged. Pending
+-- unregistered invitees can still be corrected before acceptance.
+-- Run once in Supabase SQL Editor; idempotent.
+
+begin;
+
+-- Live-schema guard (4.62): work against the real tables
+-- public.memberships / public.records / public.profiles
+-- (display_name). Optional columns are added only if missing;
+-- no parallel organization_memberships/organization_invites
+-- tables and no bigint organization ids are ever created.
+do $$
+declare r record;
+begin
+  for r in select * from (values
+    ('profiles','display_name','text not null default '''''),
+    ('profiles','first_name','text not null default '''''),
+    ('profiles','last_name','text not null default '''''),
+    ('profiles','platform_owner','boolean not null default false'),
+    ('memberships','role','text not null default ''employee'''),
+    ('memberships','scope','text not null default ''self'''),
+    ('memberships','active','boolean not null default true'),
+    ('memberships','invited_by','uuid'),
+    ('organizations','manager_id','uuid'),
+    ('organizations','blocked','boolean not null default false'),
+    ('records','org_id','uuid'),
+    ('rates','org_id','uuid'),
+    ('closed_months','org_id','uuid'),
+    ('pay_items','org_id','uuid'),
+    ('organization_roles','org_id','uuid'),
+    ('user_settings','org_id','uuid'),
+    ('audit_log','org_id','uuid'),
+    ('transfers','dest_org_id','uuid'),
+    ('invitations','status','text not null default ''pending'''),
+    ('invitee_links','org_id','uuid'),
+    ('invitee_links','invitee_id','uuid'),
+    ('invitee_links','inviter_id','uuid'),
+    ('invitee_links','email','text'),
+    ('invitee_links','invitee_name','text'),
+    ('invitee_links','role','text'),
+    ('invitee_links','updated_at','timestamptz not null default now()')
+  ) as v(tbl,col,defn) loop
+    if to_regclass('public.'||r.tbl) is not null then
+      execute format('alter table public.%I add column if not exists %I %s',
+                     r.tbl, r.col, r.defn);
+    end if;
+  end loop;
+end;
+$$;
+
+create or replace function
+public.update_descendant_member(
+p_membership uuid,
+p_first_name text,
+p_last_name text,
+p_email text,
+p_role text,
+p_branch uuid,
+p_branch_set boolean
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+m public.memberships%rowtype;
+v_role text;
+v_perms jsonb;
+begin
+if not public.can_manage_descendant(
+p_membership
+) then
+raise exception 'Not allowed';
+end if;
+select * into m
+from public.memberships
+where id = p_membership;
+v_role := coalesce(p_role, m.role);
+if not public.valid_org_role(
+m.org_id,
+v_role
+) then
+raise exception 'Bad role';
+end if;
+if v_role = 'manager'
+and not public.is_owner() then
+raise exception 'Not allowed';
+end if;
+v_perms := public.role_perms_org(
+m.org_id,
+v_role
+);
+if public.is_owner() then
+insert into public.profiles (
+id,
+first_name,
+last_name,
+display_name
+)
+values (
+m.user_id,
+coalesce(p_first_name, ''),
+coalesce(p_last_name, ''),
+trim(
+coalesce(p_first_name, '')
+|| ' '
+|| coalesce(p_last_name, '')
+)
+)
+on conflict (id) do update
+set first_name = excluded.first_name,
+last_name = excluded.last_name,
+display_name = excluded.display_name;
+if coalesce(btrim(p_email), '') <> '' then
+update public.user_emails
+set is_primary = false
+where user_id = m.user_id
+and email <>
+lower(btrim(p_email))::citext;
+insert into public.user_emails (
+user_id,
+email,
+is_primary
+)
+values (
+m.user_id,
+lower(btrim(p_email))::citext,
+true
+)
+on conflict (email) do update
+set is_primary = true;
+end if;
+end if;
+update public.memberships
+set role = v_role,
+scope = case
+when v_role in (
+'manager',
+'sales_manager',
+'accountant'
+)
+or coalesce(
+(v_perms ->> 'view_members')::boolean,
+false
+)
+or coalesce(
+(v_perms ->> 'view_reports')::boolean,
+false
+)
+or coalesce(
+(v_perms ->> 'export_payroll')::boolean,
+false
+)
+then 'all'
+when p_branch is not null then 'branch'
+else scope
+end
+where id = p_membership;
+if p_branch_set then
+delete from public.membership_branches
+where membership_id = p_membership;
+if p_branch is not null then
+insert into
+public.membership_branches (
+membership_id,
+branch_id
+)
+values (
+p_membership,
+p_branch
+)
+on conflict do nothing;
+end if;
+end if;
+end;
+$$;
+revoke all on function
+public.update_descendant_member(
+uuid, text, text, text,
+text, uuid, boolean
+)
+from public;
+grant execute on function
+public.update_descendant_member(
+uuid, text, text, text,
+text, uuid, boolean
+)
+to authenticated;
+
+create or replace function
+public.update_my_invitee_link(
+p_link uuid,
+p_first_name text,
+p_last_name text,
+p_email text,
+p_role text,
+p_branch uuid,
+p_branch_set boolean)
+returns void
+as $$
+declare
+l public.invitee_links%rowtype;
+v_email text :=
+lower(btrim(coalesce(
+p_email, '')));
+m public.memberships%rowtype;
+begin
+l := public.my_invitee_link(
+p_link);
+if l.org_id is not null
+and not public.valid_org_role(
+l.org_id,
+p_role
+) then
+raise exception 'Bad role';
+end if;
+if l.org_id is null
+and p_role like 'custom:%' then
+raise exception 'Bad role';
+end if;
+if p_role = 'manager'
+and not public.is_owner()
+then
+raise exception 'Not allowed';
+end if;
+if v_email !~
+'^[^@\s]+@[^@\s]+\.[^@\s]+$'
+then
+raise exception 'Bad email';
+end if;
+if (public.is_owner() or l.invitee_id is null) and exists (
+select 1
+from public.invitee_links x
+where x.inviter_id =
+auth.uid()
+and x.id <> l.id
+and lower(x.email) =
+v_email) then
+raise exception 'Duplicate';
+end if;
+update public.invitee_links
+set email = case when public.is_owner() or l.invitee_id is null then v_email else email end,
+invitee_name = case when public.is_owner() or l.invitee_id is null then btrim(
+coalesce(p_first_name, '')
+|| ' ' ||
+coalesce(p_last_name, '')) else invitee_name end,
+role = p_role,
+updated_at = now()
+where id = l.id;
+update public.invitations
+set email = case when public.is_owner() or l.invitee_id is null then v_email::citext else email end,
+role = p_role
+where invited_by = auth.uid()
+and (l.org_id is null or org_id = l.org_id)
+and lower(email::text) =
+lower(l.email)
+and status = 'pending';
+if l.invitee_id is null then
+return;
+end if;
+if public.is_owner() and exists (
+select 1
+from public.user_emails e
+where e.email =
+v_email::citext
+and e.user_id <>
+l.invitee_id) then
+raise exception 'Duplicate';
+end if;
+if public.is_owner() then
+insert into public.profiles (
+id, first_name,
+last_name, display_name)
+values (
+l.invitee_id,
+coalesce(p_first_name, ''),
+coalesce(p_last_name, ''),
+btrim(coalesce(
+p_first_name, '')
+|| ' ' || coalesce(
+p_last_name, '')))
+on conflict (id) do update
+set first_name =
+excluded.first_name,
+last_name =
+excluded.last_name,
+display_name =
+excluded.display_name;
+update public.user_emails
+set is_primary = false
+where user_id =
+l.invitee_id
+and email <>
+v_email::citext;
+insert into
+public.user_emails (
+user_id, email,
+is_primary)
+values (
+l.invitee_id,
+v_email::citext, true)
+on conflict (email)
+do update set
+is_primary = true;
+end if;
+select * into m
+from public.memberships
+where user_id =
+l.invitee_id
+and (public.is_owner() or org_id = l.org_id)
+order by case
+when invited_by =
+auth.uid() then 0
+else 1 end, role
+limit 1;
+if found then
+if p_branch is not null
+and not exists (
+select 1
+from public.branches b
+where b.id = p_branch
+and b.org_id = m.org_id)
+then
+raise exception 'Bad branch';
+end if;
+update public.memberships
+set role = p_role,
+scope = case
+when p_role in (
+'manager',
+'sales_manager',
+'accountant')
+or coalesce(
+(
+public.role_perms_org(
+m.org_id,
+p_role
+) ->> 'view_members'
+)::boolean,
+false
+)
+or coalesce(
+(
+public.role_perms_org(
+m.org_id,
+p_role
+) ->> 'view_reports'
+)::boolean,
+false
+)
+or coalesce(
+(
+public.role_perms_org(
+m.org_id,
+p_role
+) ->> 'export_payroll'
+)::boolean,
+false
+)
+then 'all'
+when p_branch_set
+and p_branch is not null
+then 'branch'
+when p_branch_set
+then 'self'
+else scope end
+where id = m.id;
+if p_branch_set then
+delete from
+public.membership_branches
+where membership_id = m.id;
+end if;
+if p_branch_set
+and p_branch is not null then
+insert into
+public.membership_branches
+(membership_id, branch_id)
+values (m.id, p_branch)
+on conflict do nothing;
+end if;
+if p_role = 'manager' then
+update
+public.organizations
+set manager_id =
+l.invitee_id
+where id = m.org_id;
+elsif m.role = 'manager'
+then
+update
+public.organizations
+set manager_id = null
+where id = m.org_id
+and manager_id =
+l.invitee_id;
+end if;
+end if;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.update_my_invitee_link(
+uuid, text, text,
+text, text, uuid,
+boolean)
+to authenticated;
+
+notify pgrst, 'reload schema';
+commit;
+
+begin;
+
+-- Live-schema guard (4.62): work against the real tables
+-- public.memberships / public.records / public.profiles
+-- (display_name). Optional columns are added only if missing;
+-- no parallel organization_memberships/organization_invites
+-- tables and no bigint organization ids are ever created.
+do $$
+declare r record;
+begin
+  for r in select * from (values
+    ('profiles','display_name','text not null default '''''),
+    ('profiles','first_name','text not null default '''''),
+    ('profiles','last_name','text not null default '''''),
+    ('profiles','platform_owner','boolean not null default false'),
+    ('memberships','role','text not null default ''employee'''),
+    ('memberships','scope','text not null default ''self'''),
+    ('memberships','active','boolean not null default true'),
+    ('memberships','invited_by','uuid'),
+    ('organizations','manager_id','uuid'),
+    ('organizations','blocked','boolean not null default false'),
+    ('records','org_id','uuid'),
+    ('rates','org_id','uuid'),
+    ('closed_months','org_id','uuid'),
+    ('pay_items','org_id','uuid'),
+    ('organization_roles','org_id','uuid'),
+    ('user_settings','org_id','uuid'),
+    ('audit_log','org_id','uuid'),
+    ('transfers','dest_org_id','uuid'),
+    ('invitations','status','text not null default ''pending'''),
+    ('invitee_links','org_id','uuid'),
+    ('invitee_links','invitee_id','uuid'),
+    ('invitee_links','inviter_id','uuid'),
+    ('invitee_links','email','text'),
+    ('invitee_links','invitee_name','text'),
+    ('invitee_links','role','text'),
+    ('invitee_links','updated_at','timestamptz not null default now()')
+  ) as v(tbl,col,defn) loop
+    if to_regclass('public.'||r.tbl) is not null then
+      execute format('alter table public.%I add column if not exists %I %s',
+                     r.tbl, r.col, r.defn);
+    end if;
+  end loop;
+end;
+$$;
+alter table public.organizations
+add column if not exists
+blocked boolean not null
+default false;
+create or replace function
+public.delete_organization(p_org uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+if not (
+public.is_owner()
+or exists (
+select 1
+from public.memberships m
+join public.organizations o
+on o.id = m.org_id
+where m.org_id = p_org
+and m.user_id = auth.uid()
+and m.role = 'manager'
+and m.active
+and not coalesce(o.blocked, false)
+)
+) then
+raise exception 'Not allowed';
+end if;
+if not exists (
+select 1
+from public.organizations
+where id = p_org
+) then
+raise exception 'Organization not found';
+end if;
+if to_regclass(
+'public.membership_branches'
+) is not null then
+delete from public.membership_branches mb
+using public.memberships m
+where mb.membership_id = m.id
+and m.org_id = p_org;
+delete from public.membership_branches mb
+using public.branches b
+where mb.branch_id = b.id
+and b.org_id = p_org;
+end if;
+if to_regclass(
+'public.pay_items'
+) is not null then
+execute
+'delete from public.pay_items where org_id = $1'
+using p_org;
+end if;
+if to_regclass(
+'public.organization_roles'
+) is not null then
+execute
+'delete from public.organization_roles where org_id = $1'
+using p_org;
+end if;
+delete from public.records
+where org_id = p_org;
+delete from public.rates
+where org_id = p_org;
+delete from public.invitations
+where org_id = p_org;
+delete from public.memberships
+where org_id = p_org;
+delete from public.branches
+where org_id = p_org;
+delete from public.closed_months
+where org_id = p_org;
+if to_regclass(
+'public.user_settings'
+) is not null then
+delete from public.user_settings
+where org_id = p_org;
+end if;
+if to_regclass(
+'public.invitee_links'
+) is not null then
+delete from public.invitee_links
+where org_id = p_org;
+end if;
+if to_regclass(
+'public.audit_log'
+) is not null then
+delete from public.audit_log
+where org_id = p_org;
+end if;
+if to_regclass(
+'public.transfers'
+) is not null then
+delete from public.transfers
+where dest_org_id = p_org;
+end if;
+delete from public.organizations
+where id = p_org;
+end;
+$$;
+revoke all on function
+public.delete_organization(uuid)
+from public;
+grant execute on function
+public.delete_organization(uuid)
+to authenticated;
+notify pgrst, 'reload schema';
+commit;
+
