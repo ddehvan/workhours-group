@@ -1911,6 +1911,17 @@
        !(m.id in inviteeOrgRows))loadInviteeOrgs(m);
     return memberEditFormHtml(m,true);
   }
+  function removeSelectedMemberHtml(o){
+    /* Davoud Dec 23: «حذف از مجموعه» inside تعاریف > اعضای مجموعه
+       drawer, for the selected member only. */
+    if(!o||!spaces||spaces.owner||!canEditUsers()) return "";
+    var row=(orgMemberRows||[]).find(function(m){return m.membership_id===accessPersonSel;});
+    var m=row?orgMemberAsMember(row):(memberRows||[]).find(function(x){return x.membership_id===accessPersonSel;});
+    var me=(WGSupa.user()||{}).id;
+    if(!m||m.user_id===me) return "";
+    if(o.myRole==="assistant_manager"&&m.role==="manager") return "";
+    return '<button class="bigBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeFromOrg")+'</button>';
+  }
   function accessHtml(o){
     if(!o||!(canSeeAccessTab()||canSeeOrgMembers())) return "";
     /* Davoud Dec 23: inside تعاریف one closed collapsible
@@ -1954,7 +1965,7 @@
       '<details class="memberOuterFold" id="orgMembersFold"'+
       (memberFoldOpen.orgMembersFold?" open":"")+'><summary><h2>'+
       t("orgMembersTitle")+'</h2></summary>'+
-      accessPersonHtml(o,"combo")+
+      accessPersonHtml(o,"combo")+removeSelectedMemberHtml(o)+
       (accessBody.indexOf("accessPersonTypeChoice")>=0?
         memberNestedFold("memberAccessFold",t("accessTab"),
           accessBody):"")+
