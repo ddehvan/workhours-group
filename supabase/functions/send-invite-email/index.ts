@@ -12,11 +12,13 @@
 // a send; assistant_manager/deputy and employees cannot.
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
+const FUNCTION_VERSION = "2026-12-24-platform-manager-invite";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "X-Payroll-Function-Version": FUNCTION_VERSION,
 };
 
 function fail(step: string, code: string, message: string, status: number, details?: unknown): Response {
@@ -114,8 +116,8 @@ async function invitePermission(
   const profiles = await rest(
     `/profiles?id=eq.${meId}&select=platform_owner,display_name`,
   );
-  const isOwner = !!(profiles?.[0]?.platform_owner);
-  if (isOwner) return { isOwner, isManager: false };
+  const isPlatformManager = profiles?.[0]?.platform_owner === true;
+  if (isPlatformManager) return { isOwner: true, isManager: false };
   const memberships = await rest(
     `/memberships?org_id=eq.${orgId}&user_id=eq.${meId}` +
       `&select=role,status,active,perms`,
@@ -150,7 +152,7 @@ async function invitePermission(
       : m.role === "sales_manager";
   }
   return {
-    isOwner,
+    isOwner: isPlatformManager,
     isManager: !!m && roleMayInvite &&
       m.status !== "blocked" && m.active !== false,
   };
@@ -247,7 +249,7 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
       return fail("smtp_send", "GMAIL_REJECTED",
         `Gmail did not accept the email: ${String((e as Error)?.message || e)}`, 502);
     }
-    return json({ ok: true, to: email, app_link_only: true });
+    return json({ ok: true, to: email, app_link_only: true, function_version: FUNCTION_VERSION });
   }
 
   const invitationId = String(body.invitation_id || body.invitationId || "");
@@ -292,5 +294,5 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
     return fail("smtp_send", "GMAIL_REJECTED",
       `Gmail did not accept the email: ${String((e as Error)?.message || e)}`, 502);
   }
-  return json({ ok: true, to: String(invite.email) });
+  return json({ ok: true, to: String(invite.email), function_version: FUNCTION_VERSION });
 }

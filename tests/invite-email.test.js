@@ -59,3 +59,7 @@ has("body.invitation_id || body.invitationId",
 has("WGSupa.sendInvitationEmail(inv.id",
   "resend passes pending invitation id (2.21)", auth);
 console.log("invite-email 2.21 regression ok");
+has('FUNCTION_VERSION = "2026-12-24-platform-manager-invite"', "deployed function marker");
+has("profiles?.[0]?.platform_owner === true", "platform manager explicitly allowed");
+assert.ok(!fn.includes("Only admins can send invites"), "stale admin-only error absent"); n++;
+console.log("platform-manager invite regression ok:", n);

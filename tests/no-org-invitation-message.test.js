@@ -15,8 +15,8 @@ for(const dir of [root,dev]){
  ok(!auth.includes("منتظر دعوتی بمانید که به این ایمیل فرستاده می‌شود"),dir+" old FA email-only wording removed");
  ok(!auth.includes("wait for an invitation sent to this email"),dir+" old EN email-only wording removed");
 }
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 4.68"),"normal version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v302"),"normal cache");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 2.80"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v174"),"DEV cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 4.69"),"normal version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v303"),"normal cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 2.81"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v175"),"DEV cache");
 console.log("no-org-invitation-message",n,"ok");
