@@ -1189,18 +1189,9 @@
      است (Davoud Dec 23). */
   function canSeeDefinitionsTab(){ var o=activeOrg();
     return !!(o&&(canManageBranches()||canSeeAccessTab()||canSeeOrgMembers())); }
-  /* Davoud Dec 23: «دکمه حذف مجموعه برای همان مجموعه» — only
-     that organization's own manager sees it, for that org only,
-     and only in Definitions (تعاریف), never in Invitations
-     (Davoud Dec 23: «از توی دعوت ها هم حذف کن»). The member
-     delete button in Invitations is labelled حذف عضو. */
-  function canDeleteCurrentOrg(o){
-    return !!(o&&spaces&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole==="manager"); }
-  function deleteCurrentOrgHtml(o){
-    if(!canDeleteCurrentOrg(o)) return "";
-    return '<section class="card" id="deleteCurrentOrgCard"><h2>'+t("orgDelete")+' · '+esc(o.name)+'</h2>'+
-      '<button class="bigBtn danger" type="button" data-delete-org="'+esc(o.id)+'">'+t("orgDelete")+'</button></section>';
-  }
+  /* Davoud Dec 23: «حذف مجموعه باید فقط دست مدیر برنامه باشد» —
+     no organization-manager delete card in Definitions; the
+     platform manager deletes from the Organizations list. */
   function canEditOwnFinancial(){ var o=activeOrg(); return !!(o&&!spaces.owner&&(o.myRole==="manager"||hasFinancialPermission(o))); }
   function memberFinancialOverride(m){
     if(m&&typeof m.edit_financial_override==="boolean") return m.edit_financial_override;
@@ -4119,7 +4110,7 @@
     if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
     if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
     if(orgTab==="definitions"&&o&&canSeeDefinitionsTab())
-      return (canManageBranches()?branchesPanelHtml(o):"")+accessHtml(o)+deleteCurrentOrgHtml(o);
+      return (canManageBranches()?branchesPanelHtml(o):"")+accessHtml(o);
     if(orgTab==="definitions"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
       /* Davoud Dec 23: تنظیمات تم ظاهری و دکمه دولوپر است؛
@@ -5594,7 +5585,7 @@
     });
   }
   async function deleteOrg(id){
-    var o=orgById(id); if(!o||!(spaces&&(spaces.owner||canDeleteCurrentOrg(o))))return;
+    var o=orgById(id); if(!o||!(spaces&&spaces.owner))return;
     /* ورژن 2.58: typing the name kept failing («حذف نمیشود»,
        name mismatch); a clear confirmation showing the name. */
     if(!await askConfirm(t("confirmDeleteOrg").replace("{name}",o.name)))return;
