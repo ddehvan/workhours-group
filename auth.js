@@ -3062,16 +3062,6 @@
           primary:name,meta:roleLabelFor(o,m.role)};
       }),person.membership_id,t("reportPerson"),null,true)+'</div>';
   }
-  function membersReportHtml(o){
-    /* Davoud Dec 23: فهرست اعضا and گزارش حقوق و فروش belong in
-       گزارش‌ها as its own box outside گزارشات مالی, not in تعاریف.
-       Returns "" for a user who cannot see members; their own
-       pay report then stands alone in the report tab. */
-    if(!(canSeeAccessTab()||canSeeOrgMembers()))return "";
-    var body=orgMembersHtml(true);
-    return body?memberNestedFold("memberListFold",
-      t("memberListTitle"),body):"";
-  }
   function reportHtml(o){
     /* Davoud Dec 23: گزارش‌ها همان ساختار تعاریف را دارند،
        ولی اینجا گزارش و مشاهده است و آنجا ورود اطلاعات و
@@ -3093,8 +3083,7 @@
         memberNestedFold("reportSalesFold",t("reportSalesOf"),
           ownPayReportHtml(o,"sales"))+
         (payItems?memberNestedFold("reportFinancialFold",
-          t("financialSettingsTitle"),payItems):""))+
-      membersReportHtml(o);
+          t("financialSettingsTitle"),payItems):""));
   }
 
   /* Dual-camera photo: rear is the main photo and the front selfie is
@@ -3933,9 +3922,16 @@
     var mine=memberRows.filter(isMyInviteeMember).filter(function(m){return !!m.user_id&&(!isProgramManager()||m.role==="manager"||m.role==="assistant_manager");}).filter(function(m){
       var waiting=m.status==="waiting_acceptance" ||
         (!m.membership_id && Number(m.pending_count||0)>0);
+      /* Davoud Dec 23: members list only in invitations; active
+         members are in inviteMembersCard, so do not repeat them
+         in my invitees. Waiting/non-members stay here. */
+      if(!isProgramManager()&&canSeeOrgMembers()&&selOrg&&
+         m.membership_id&&m.membership_org_id===selOrg.id&&!waiting)
+        return false;
       return waiting || (selOrg ? m.membership_org_id===selOrg.id
                     : !m.membership_org_id);
     });
+    if(!mine.length&&!inviteeLoadFailed&&!isProgramManager()&&canSeeOrgMembers())return "";
     var norm=mine.map(function(m){return {src:m,name:memberName(m),email:memberEmail(m),
       role:m.role||"",branchId:m.branch_id||((m.membership_branches||[])[0]||{}).branch_id||"",
       branchIds:memberBranchIds(m)||[],
@@ -3990,8 +3986,8 @@
         (!isProgramManager()&&m0.branch_names?' · '+esc(m0.branch_names):'')+'</div>'+
         (inviter?'<div class="small">'+t("invitedByLabel")+': '+esc(inviter)+'</div>':'')+
         '</div>'+
-        (inviteOnly?(canInvite()&&m.email?'<span><button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button></span>':''):(m0.user_id===meId||!canEditUsers()||(o.myRole==="assistant_manager"&&m.role==="manager")?'':'<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span>'))+'</div>'+
-        (!inviteOnly&&m0.user_id!==meId&&canEditUsers()&&!(o.myRole==="assistant_manager"&&m.role==="manager")&&editingMemberId===m.id&&m.membership_id!==accessPersonSel?memberEditFormHtml(m):'');
+        ((m0.user_id===meId||!canEditUsers()||(o.myRole==="assistant_manager"&&m.role==="manager"))?(inviteOnly&&canInvite()&&m.email?'<span><button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button></span>':''):'<span>'+(canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+'<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> '+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button></span>')+'</div>'+
+        (m0.user_id!==meId&&canEditUsers()&&!(o.myRole==="assistant_manager"&&m.role==="manager")&&editingMemberId===m.id&&m.membership_id!==accessPersonSel?memberEditFormHtml(m):'');
     }).join(""):'<p class="small">'+t(visibleRows.length?"noMemberMatch":"noOrgMembers")+'</p>';
     var body=(visibleRows.length?page.controls:"")+rows+(visibleRows.length?page.footer:"");
     if(inviteOnly)

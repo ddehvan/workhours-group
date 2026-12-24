@@ -25,13 +25,12 @@ ok(auth.includes("inviteMembers:{q:\"\",role:\"\",branch:\"\",inviter:\"\",shown
    "invite members filter state");
 const orgFn = auth.slice(auth.indexOf("function orgMembersHtml"),
                          auth.indexOf("function inviteMembersHtml"));
-ok(orgFn.includes('inviteOnly?(canInvite()&&m.email?'),
+ok(orgFn.includes("inviteOnly&&canInvite()&&m.email"),
    "each listed member gets send-invitation when email exists");
 ok(orgFn.includes('data-invite-member="'), "send invitation button");
 ok(orgFn.includes('t("sendInvitationBtn")'), "send invitation label");
-ok(!orgFn.slice(orgFn.indexOf("inviteOnly?("),
-                 orgFn.indexOf(":(m0.user_id===meId")).includes("data-remove-member"),
-   "invite list has no delete button");
+ok(orgFn.includes("data-remove-member")&&orgFn.includes("data-edit-member")&&orgFn.includes("data-block-member"),
+   "invite list carries edit/block/delete (only members list)");
 const handler = auth.slice(auth.indexOf("[data-invite-member]"),
                            auth.indexOf("[data-member-filter]"));
 ok(handler.includes("var roles=inviteTargetRoles(o)"),
@@ -43,8 +42,8 @@ ok(handler.includes('d.emailTickFor=String(d.email||"").trim().toLowerCase()'),
 ok(handler.includes("showInviteForm()"), "opens invitation form");
 ok(!handler.includes("sendInvite()") && !handler.includes("sendInvitationEmail"),
    "waits for manager to press send");
-ok(read("index.html").includes(dev ? "DEV 2.72" : "Version 4.60"),
+ok(read("index.html").includes(dev ? "DEV 2.73" : "Version 4.61"),
    "version bumped");
-ok(read("sw.js").includes(dev ? "workhours-group-dev-v166" : "workhours-group-v294"),
+ok(read("sw.js").includes(dev ? "workhours-group-dev-v167" : "workhours-group-v295"),
    "cache bumped");
 console.log("invite-members-list tests passed:", n);

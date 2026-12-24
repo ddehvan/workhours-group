@@ -1,0 +1,10 @@
+const fs=require("fs"),path=require("path");const root=path.join(__dirname,"..");const a=fs.readFileSync(path.join(root,"auth.js"),"utf8");let n=0;const ok=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}n++};
+ok(!a.includes("membersReportHtml"),"no members list in report");
+ok(!a.includes("memberListFold"),"no report member fold");
+ok(a.includes('orgTab==="invites"&&canInvite()?inviteMembersHtml()+myInviteesHtml()'),"members in invitations");
+ok(a.includes("members list only in invitations"),"dedupe note");
+ok(a.includes("m.membership_id&&m.membership_org_id===selOrg.id&&!waiting"),"active members not repeated in my invitees");
+const dev=root.endsWith("-dev");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 2.73":"Version 4.61"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v167":"workhours-group-v295"),"cache");
+console.log("members-only-invitations",n,"passed");
