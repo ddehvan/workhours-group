@@ -40,4 +40,7 @@ begin
   perform public.delete_user_account(m.user_id);
 end $$;
 grant execute on function public.delete_descendant_user(uuid) to authenticated;
+-- Version 4.57: whole-account member deletion is removed everywhere.
+drop function if exists public.delete_descendant_user(uuid);
+drop function if exists public.delete_my_invitee_link(uuid);
 commit;

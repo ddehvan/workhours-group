@@ -6144,4 +6144,7 @@ for each row
 execute function
 public.guard_user_pay_settings();
 notify pgrst, 'reload schema';
+-- Version 4.57: whole-account member deletion is removed everywhere.
+drop function if exists public.delete_descendant_user(uuid);
+drop function if exists public.delete_my_invitee_link(uuid);
 commit;

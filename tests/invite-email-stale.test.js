@@ -12,5 +12,5 @@ assert(sql.includes("set status = 'draft'")&&sql.includes('app.delete_to_draft')
 assert(!sql.includes("status = 'cancelled'"),'unaccepted invitation not cancelled on user delete');
 for(const f of fs.readdirSync(__dirname+'/../supabase').filter(x=>x.endsWith('.sql'))){
  const x=fs.readFileSync(__dirname+'/../supabase/'+f,'utf8');
- if(/guard_pending_invitation|delete_my_invitee_link|delete_descendant_user/.test(x)) assert(x.includes('app.delete_to_draft'),f+' canonical draft-on-delete');
+ if(/guard_pending_invitation|create or replace function\s+public\.(delete_my_invitee_link|delete_descendant_user)/.test(x)) assert(x.includes('app.delete_to_draft'),f+' canonical draft-on-delete');
 }

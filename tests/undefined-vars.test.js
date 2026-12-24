@@ -13,10 +13,10 @@ for(const dir of [root,path.join(root,"..","workhours-group-dev")]){
   ok(!auth.includes('t(mine.length?"noMemberMatch":"noMyInvitees")'),
      dir+" no undefined mine in inviteeOrgsHtml");
   ok(auth.includes('t("inviteeNoOrg")'),dir+" empty org list message");
-  const descEnd=[client.indexOf("memberAccessPerms:"),client.indexOf("deleteDescendantUser:")].filter(x=>x>client.indexOf("updateDescendantMember:")).sort((a,b)=>a-b)[0];
+  const descEnd=[client.indexOf("memberAccessPerms:"),client.indexOf("setDescendantBlocked:")].filter(x=>x>client.indexOf("updateDescendantMember:")).sort((a,b)=>a-b)[0];
   const desc=client.slice(client.indexOf("updateDescendantMember:"),descEnd);
   const link=client.slice(client.indexOf("updateMyInviteeLink:"),
-    client.indexOf("deleteMyInviteeLink:"));
+    client.indexOf("removeInviteeLinkCurrentOrg:"));
   ok(!desc.includes("linkId"),dir+" descendant path has no linkId");
   ok(!desc.includes("set_member_pay_settings"),
      dir+" member edit does not save financial settings");

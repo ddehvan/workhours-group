@@ -716,10 +716,6 @@ var WGSupa = (function () {
         p_membership: membershipId, p_link: null, p_pay: pay
       });
     },
-    deleteDescendantUser: function (membershipId) {
-      return req("POST", "/rest/v1/rpc/delete_descendant_user",
-        { p_membership: membershipId });
-    },
     setDescendantBlocked: function (membershipId, blocked) {
       return req("POST", "/rest/v1/rpc/set_descendant_blocked",
         { p_membership: membershipId, p_blocked: !!blocked });
@@ -773,9 +769,10 @@ var WGSupa = (function () {
         }).then(function () { return r; });
       });
     },
-    deleteMyInviteeLink: function (linkId) {
-      return req("POST", "/rest/v1/rpc/delete_my_invitee_link",
-        { p_link: linkId });
+    removeInviteeLinkCurrentOrg: function (linkId, orgId) {
+      return req("POST",
+        "/rest/v1/rpc/remove_invitee_link_current_org",
+        { p_link: linkId, p_org: orgId });
     },
     setInviteeLinkBlocked: function (linkId, blocked) {
       return req("POST", "/rest/v1/rpc/set_invitee_link_blocked",

@@ -26,14 +26,14 @@ ok(orgHtml.includes('t("removeMember")'), "delete label");
 ok(orgHtml.includes("memberEditFormHtml(m)"), "edit form on descendant");
 ok(orgHtml.includes('t("invitedByLabel")'), "inviter still shown");
 /* Handlers route descendants to descendant RPCs */
-ok(auth.includes("WGSupa.deleteDescendantUser(m.membership_id)"), "delete rpc");
+ok(auth.includes("WGSupa.removeDescendantOrg(m.membership_id,m.membership_id)"), "delete only membership rpc");
 ok(auth.includes("WGSupa.setDescendantBlocked(m.membership_id,blocked)"), "block rpc");
 ok(auth.includes("WGSupa.updateDescendantMember(m.membership_id,f"), "edit rpc");
 ok(auth.includes("WGSupa.descendantMemberOrgs(m.membership_id)"), "orgs rpc");
 ok(auth.includes("WGSupa.removeDescendantOrg(anchor.membership_id"), "remove org rpc");
 ok(auth.includes('findMemberRow(btn.getAttribute("data-invite-member"))'),
   "send-invite autofill works for descendant");
-for (const rpc of ["update_descendant_member", "delete_descendant_user",
+for (const rpc of ["update_descendant_member",
                    "set_descendant_blocked", "descendant_member_orgs",
                    "remove_descendant_org"])
   ok(client.includes('"/rest/v1/rpc/' + rpc + '"'), "client " + rpc);
@@ -49,12 +49,12 @@ ok(sql.includes("public.is_ancestor_of(m.org_id, m.user_id)"), "ancestor");
 ok(sql.includes("m.user_id <> auth.uid()"), "never self");
 ok(sql.includes("p.platform_owner"), "never platform owner");
 ok(sql.includes("m.role <> 'manager'"), "manager target owner only");
-for (const fn of ["update_descendant_member", "delete_descendant_user",
+for (const fn of ["update_descendant_member",
                   "set_descendant_blocked", "descendant_member_orgs",
                   "remove_descendant_org", "org_members_below"])
   ok(sql.includes("function public." + fn), "sql " + fn);
-ok(sql.includes("delete from auth.users where id = m.user_id"),
-  "delete removes whole user");
+ok(sql.includes("drop function if exists public.delete_descendant_user(uuid)"),
+  "whole-account delete removed");
 ok(sql.includes("update public.profiles set blocked = p_blocked"),
   "account-level block");
 ok(sql.includes("first_name text"), "members rpc returns name parts");

@@ -43,8 +43,8 @@ ok(handler.includes('d.emailTickFor=String(d.email||"").trim().toLowerCase()'),
 ok(handler.includes("showInviteForm()"), "opens invitation form");
 ok(!handler.includes("sendInvite()") && !handler.includes("sendInvitationEmail"),
    "waits for manager to press send");
-ok(read("index.html").includes(dev ? "DEV 2.67" : "Version 4.56"),
+ok(read("index.html").includes(dev ? "DEV 2.69" : "Version 4.57"),
    "version bumped");
-ok(read("sw.js").includes(dev ? "workhours-group-dev-v161" : "workhours-group-v290"),
+ok(read("sw.js").includes(dev ? "workhours-group-dev-v163" : "workhours-group-v291"),
    "cache bumped");
 console.log("invite-members-list tests passed:", n);

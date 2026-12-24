@@ -128,7 +128,7 @@ console.log("members tests passed:", n);
 has('data-edit-member', "edit button on invitee row");
 has('editMember:"ویرایش"', "FA edit label");
 has('function memberEditFormHtml(m)', "edit form");
-ok(!auth.includes('profileFieldsHtml("memberEdit"'), "no phone/gender in invitee edit (2.19)");
+ok(!auth.includes('profileFieldsHtml("memberEdit"'), "no phone/gender in invitee edit (2.21)");
 has('id="memberEditEmail"', "edit email field");
 has('memberEmail:"ایمیل"', "FA email label");
 ok((auth.match(/memberEmail:"/g)||[]).length===14, "memberEmail in 14 languages");
@@ -149,14 +149,14 @@ ok(editSql.includes("update_my_invitee") && editSql.includes("is_owner()") &&
 });
 ok(editSql.includes("p_email") && editSql.includes("public.user_emails") && !editSql.includes("p_phone") && !editSql.includes("p_gender"), "edit SQL email, no phone/gender");
 ok(client.includes("p_email:"), "client sends p_email");
-console.log("members 2.19 tests passed:", n);
+console.log("members 2.21 tests passed:", n);
 
 /* ورژن 3.14: Davoud Dec 20 — delete removes the WHOLE user, block stops
    sign-in with a message, organizations removable separately. */
 const delSql = fs.readFileSync(path.join(root, "supabase/delete-block-user.sql"), "utf8");
-has('WGSupa.deleteMyInviteeLink(m.id)', "delete button deletes whole user");
-has('t("confirmDeleteUser")', "confirm says whole account deleted");
-has('confirmDeleteUser:"{name} به‌طور کامل حذف شود؟ کل حسابش', "FA whole-account confirm");
+has('WGSupa.removeInviteeLinkCurrentOrg(m.id,o.id)', "delete button removes current org only");
+has('t("confirmRemoveMember")', "confirm says current org only");
+has('confirmRemoveMember:"{name} از {org} حذف شود؟ فقط عضویتش در همین مجموعه', "FA current-org confirm");
 has('WGSupa.setInviteeLinkBlocked(m.id,blocked)', "block is account-level RPC");
 has("WGSupa.checkAccount()", "blocked/deleted checked on session load");
 has('"blockedLoginMsg"', "blocked message shown");
@@ -165,7 +165,7 @@ has('data-remove-org-member', "per-organization remove button");
 has('removeFromOrg:"حذف مجموعه"', "FA remove organization label");
 has('WGSupa.removeInviteeLinkOrg(anchor.id', "per-org removal RPC");
 has('inviteeOrgsHtml(m)', "invitee organizations listed in edit form");
-ok(client.includes('"/rest/v1/rpc/delete_my_invitee_link"'), "delete RPC client");
+ok(client.includes('"/rest/v1/rpc/remove_invitee_link_current_org"'), "current-org delete RPC client");
 ok(client.includes('"/rest/v1/rpc/my_blocked"'), "my_blocked client");
 const delNorm = delSql.replace(/\s+/g, " ");
 ok(delNorm.includes("delete from auth.users where id = v_user"), "auth user deleted");
@@ -174,7 +174,7 @@ ok(delNorm.includes("create or replace function public.my_blocked()"), "my_block
 ok(delNorm.includes("create or replace function public.remove_my_invitee_org"), "per-org remove RPC");
 ok(delNorm.includes("m.invited_by = auth.uid()"), "inviter-only guard");
 ok(delNorm.includes("m.user_id = auth.uid()"), "never self guard");
-["confirmDeleteUser","userDeleted","blockedLoginMsg","inviteeOrgs","removeFromOrg",
+["confirmRemoveMember","memberRemoved","blockedLoginMsg","inviteeOrgs","removeFromOrg",
  "confirmRemoveFromOrg","memberAccountSetup"]
  .forEach(function (k) {
    const count = (auth.match(new RegExp("(^|[,{ ])" + k + ":", "g")) || []).length;
@@ -253,7 +253,7 @@ has('orgs||t("inviteeNoOrg")', "organizations or no-organization shown");
 has('inviteePending:"در انتظار"', "pending chip FA");
 ok(!auth.includes('claimInviteeBtn'), "claim section removed");
 ok(!auth.includes("myInviteesHtml(o)"), "title not selected organization");
-console.log("members 2.28 tests passed:", n);
+console.log("members 2.29 tests passed:", n);
 
 /* ورژن 3.14 regression: edit form value quote + remove-org button.
    Screenshot Dec 20 17:51 showed value «=David><label class» (missing
@@ -265,4 +265,4 @@ ok(!auth.includes(`esc(last)+'>'`), "no unquoted last value");
 has(`data-remove-org-member="'+esc(r.membership_id)+'"`, "remove-org button carries membership id");
 has(`>'+t("removeFromOrg")+'</button>`, "remove-org button label rendered");
 ok(!/inviteeOrgsHtml[\s\S]{0,900}querySelectorAll/.test(auth), "no handler code inside inviteeOrgsHtml");
-console.log("members 2.28 regression tests passed:", n);
+console.log("members 2.29 regression tests passed:", n);
