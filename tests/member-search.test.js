@@ -19,10 +19,10 @@ ok(M.page(rows,1000).hasMore===false,"no more at end");
 ok(M.inviters(rows).join(",")==="Davoud,Elina","inviter options");
 const auth=fs.readFileSync("auth.js","utf8");
 ok(auth.includes("memberFilterControls")&&auth.includes("data-member-more"),"controls wired");
-ok(auth.includes('memberListPage("invitees"')&&auth.includes('memberListPage("orgMembers"'),"both lists");
+ok(auth.includes('memberListPage("invitees"')&&auth.includes('inviteOnly?"inviteMembers":"orgMembers"'),"both lists");
 for(const k of ["memberSearch","filterRole","filterBranch","filterInviter","showMore","memberCount","noMemberMatch"])
   ok((auth.match(new RegExp(k+":","g"))||[]).length>=14,k+" 14 languages");
-ok(fs.readFileSync("index.html","utf8").includes("Version 3.78"),"version");
+ok(fs.readFileSync("index.html","utf8").includes("Version 4.52"),"version");
 ok(fs.readFileSync("index.html","utf8").includes("member-search.js"),"script loaded");
-ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v217"),"cache");
+ok(fs.readFileSync("sw.js","utf8").includes("workhours-group-v286"),"cache");
 console.log("member-search: "+n+" ok");

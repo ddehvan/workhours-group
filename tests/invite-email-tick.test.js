@@ -27,8 +27,8 @@ has("grant execute on function public.email_has_account(text) to authenticated;"
 has("var wantEmail=wasDraft||emailChanged||(!wasPending&&(!tickEl||tickEl.checked));", "send respects tick; draft always emails; pending edit emails only if email changed");
 has('if(!wantEmail){msgSeq++;msg=t(wasPending?"inviteEdited":"inviteSaved");msgErr=false;return null;}',
   "unchecked member: invitation created without email");
-has("d.emailMember=knownExistingEmail(d.email);d.emailTick=false;",
-  "invitee-button fill resets tick to member default");
+has("d.emailMember=true;d.emailTick=true;",
+  "member resend button ticks email for existing member");
 // all 14 languages carry the tick strings
 ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"]
   .forEach(function (code) {
