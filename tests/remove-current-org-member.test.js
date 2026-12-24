@@ -49,11 +49,11 @@ for (const name of ["schema.sql", "setup.sql"]) {
   ok(body.trimEnd().endsWith("commit;"), name + " ends complete");
 }
 ok(fs.readFileSync(path.join(root, "index.html"), "utf8")
-     .includes("Version 4.57"), "normal version");
+     .includes("Version 4.59"), "normal version");
 ok(fs.readFileSync(path.join(root, "sw.js"), "utf8")
-     .includes("workhours-group-v291"), "normal cache");
+     .includes("workhours-group-v293"), "normal cache");
 ok(fs.readFileSync(path.join(dev, "index.html"), "utf8")
-     .includes("DEV 2.69"), "DEV version");
+     .includes("DEV 2.71"), "DEV version");
 ok(fs.readFileSync(path.join(dev, "sw.js"), "utf8")
-     .includes("workhours-group-dev-v163"), "DEV cache");
+     .includes("workhours-group-dev-v165"), "DEV cache");
 console.log("remove-current-org-member", n, "ok");

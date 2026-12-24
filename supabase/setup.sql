@@ -18561,3 +18561,486 @@ drop function if exists public.delete_my_invitee_link(uuid);
 
 notify pgrst, 'reload schema';
 commit;
+
+-- Version 4.58: an organization manager cannot edit a registered
+-- member's name or email. Role and branch remain editable; the
+-- program manager's existing edit path is unchanged. Pending
+-- unregistered invitees can still be corrected before acceptance.
+-- Run once in Supabase SQL Editor; idempotent.
+
+begin;
+
+create or replace function
+public.update_descendant_member(
+p_membership uuid,
+p_first_name text,
+p_last_name text,
+p_email text,
+p_role text,
+p_branch uuid,
+p_branch_set boolean
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+m public.memberships%rowtype;
+v_role text;
+v_perms jsonb;
+begin
+if not public.can_manage_descendant(
+p_membership
+) then
+raise exception 'Not allowed';
+end if;
+select * into m
+from public.memberships
+where id = p_membership;
+v_role := coalesce(p_role, m.role);
+if not public.valid_org_role(
+m.org_id,
+v_role
+) then
+raise exception 'Bad role';
+end if;
+if v_role = 'manager'
+and not public.is_owner() then
+raise exception 'Not allowed';
+end if;
+v_perms := public.role_perms_org(
+m.org_id,
+v_role
+);
+if public.is_owner() then
+insert into public.profiles (
+id,
+first_name,
+last_name,
+display_name
+)
+values (
+m.user_id,
+coalesce(p_first_name, ''),
+coalesce(p_last_name, ''),
+trim(
+coalesce(p_first_name, '')
+|| ' '
+|| coalesce(p_last_name, '')
+)
+)
+on conflict (id) do update
+set first_name = excluded.first_name,
+last_name = excluded.last_name,
+display_name = excluded.display_name;
+if coalesce(btrim(p_email), '') <> '' then
+update public.user_emails
+set is_primary = false
+where user_id = m.user_id
+and email <>
+lower(btrim(p_email))::citext;
+insert into public.user_emails (
+user_id,
+email,
+is_primary
+)
+values (
+m.user_id,
+lower(btrim(p_email))::citext,
+true
+)
+on conflict (email) do update
+set is_primary = true;
+end if;
+end if;
+update public.memberships
+set role = v_role,
+scope = case
+when v_role in (
+'manager',
+'sales_manager',
+'accountant'
+)
+or coalesce(
+(v_perms ->> 'view_members')::boolean,
+false
+)
+or coalesce(
+(v_perms ->> 'view_reports')::boolean,
+false
+)
+or coalesce(
+(v_perms ->> 'export_payroll')::boolean,
+false
+)
+then 'all'
+when p_branch is not null then 'branch'
+else scope
+end
+where id = p_membership;
+if p_branch_set then
+delete from public.membership_branches
+where membership_id = p_membership;
+if p_branch is not null then
+insert into
+public.membership_branches (
+membership_id,
+branch_id
+)
+values (
+p_membership,
+p_branch
+)
+on conflict do nothing;
+end if;
+end if;
+end;
+$$;
+revoke all on function
+public.update_descendant_member(
+uuid, text, text, text,
+text, uuid, boolean
+)
+from public;
+grant execute on function
+public.update_descendant_member(
+uuid, text, text, text,
+text, uuid, boolean
+)
+to authenticated;
+
+create or replace function
+public.update_my_invitee_link(
+p_link uuid,
+p_first_name text,
+p_last_name text,
+p_email text,
+p_role text,
+p_branch uuid,
+p_branch_set boolean)
+returns void
+as $$
+declare
+l public.invitee_links%rowtype;
+v_email text :=
+lower(btrim(coalesce(
+p_email, '')));
+m public.memberships%rowtype;
+begin
+l := public.my_invitee_link(
+p_link);
+if l.org_id is not null
+and not public.valid_org_role(
+l.org_id,
+p_role
+) then
+raise exception 'Bad role';
+end if;
+if l.org_id is null
+and p_role like 'custom:%' then
+raise exception 'Bad role';
+end if;
+if p_role = 'manager'
+and not public.is_owner()
+then
+raise exception 'Not allowed';
+end if;
+if v_email !~
+'^[^@\s]+@[^@\s]+\.[^@\s]+$'
+then
+raise exception 'Bad email';
+end if;
+if (public.is_owner() or l.invitee_id is null) and exists (
+select 1
+from public.invitee_links x
+where x.inviter_id =
+auth.uid()
+and x.id <> l.id
+and lower(x.email) =
+v_email) then
+raise exception 'Duplicate';
+end if;
+update public.invitee_links
+set email = case when public.is_owner() or l.invitee_id is null then v_email else email end,
+invitee_name = case when public.is_owner() or l.invitee_id is null then btrim(
+coalesce(p_first_name, '')
+|| ' ' ||
+coalesce(p_last_name, '')) else invitee_name end,
+role = p_role,
+updated_at = now()
+where id = l.id;
+update public.invitations
+set email = case when public.is_owner() or l.invitee_id is null then v_email::citext else email end,
+role = p_role
+where invited_by = auth.uid()
+and (l.org_id is null or org_id = l.org_id)
+and lower(email::text) =
+lower(l.email)
+and status = 'pending';
+if l.invitee_id is null then
+return;
+end if;
+if public.is_owner() and exists (
+select 1
+from public.user_emails e
+where e.email =
+v_email::citext
+and e.user_id <>
+l.invitee_id) then
+raise exception 'Duplicate';
+end if;
+if public.is_owner() then
+insert into public.profiles (
+id, first_name,
+last_name, display_name)
+values (
+l.invitee_id,
+coalesce(p_first_name, ''),
+coalesce(p_last_name, ''),
+btrim(coalesce(
+p_first_name, '')
+|| ' ' || coalesce(
+p_last_name, '')))
+on conflict (id) do update
+set first_name =
+excluded.first_name,
+last_name =
+excluded.last_name,
+display_name =
+excluded.display_name;
+update public.user_emails
+set is_primary = false
+where user_id =
+l.invitee_id
+and email <>
+v_email::citext;
+insert into
+public.user_emails (
+user_id, email,
+is_primary)
+values (
+l.invitee_id,
+v_email::citext, true)
+on conflict (email)
+do update set
+is_primary = true;
+end if;
+select * into m
+from public.memberships
+where user_id =
+l.invitee_id
+and (public.is_owner() or org_id = l.org_id)
+order by case
+when invited_by =
+auth.uid() then 0
+else 1 end, role
+limit 1;
+if found then
+if p_branch is not null
+and not exists (
+select 1
+from public.branches b
+where b.id = p_branch
+and b.org_id = m.org_id)
+then
+raise exception 'Bad branch';
+end if;
+update public.memberships
+set role = p_role,
+scope = case
+when p_role in (
+'manager',
+'sales_manager',
+'accountant')
+or coalesce(
+(
+public.role_perms_org(
+m.org_id,
+p_role
+) ->> 'view_members'
+)::boolean,
+false
+)
+or coalesce(
+(
+public.role_perms_org(
+m.org_id,
+p_role
+) ->> 'view_reports'
+)::boolean,
+false
+)
+or coalesce(
+(
+public.role_perms_org(
+m.org_id,
+p_role
+) ->> 'export_payroll'
+)::boolean,
+false
+)
+then 'all'
+when p_branch_set
+and p_branch is not null
+then 'branch'
+when p_branch_set
+then 'self'
+else scope end
+where id = m.id;
+if p_branch_set then
+delete from
+public.membership_branches
+where membership_id = m.id;
+end if;
+if p_branch_set
+and p_branch is not null then
+insert into
+public.membership_branches
+(membership_id, branch_id)
+values (m.id, p_branch)
+on conflict do nothing;
+end if;
+if p_role = 'manager' then
+update
+public.organizations
+set manager_id =
+l.invitee_id
+where id = m.org_id;
+elsif m.role = 'manager'
+then
+update
+public.organizations
+set manager_id = null
+where id = m.org_id
+and manager_id =
+l.invitee_id;
+end if;
+end if;
+end;
+$$
+language plpgsql
+security definer
+set search_path = public;
+grant execute on function
+public.update_my_invitee_link(
+uuid, text, text,
+text, text, uuid,
+boolean)
+to authenticated;
+
+notify pgrst, 'reload schema';
+commit;
+
+-- Version 4.59: manager deletes own organization.
+-- Same as manager-delete-organization.sql.
+begin;
+alter table public.organizations
+add column if not exists
+blocked boolean not null
+default false;
+create or replace function
+public.delete_organization(p_org uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+if not (
+public.is_owner()
+or exists (
+select 1
+from public.memberships m
+join public.organizations o
+on o.id = m.org_id
+where m.org_id = p_org
+and m.user_id = auth.uid()
+and m.role = 'manager'
+and m.active
+and not coalesce(o.blocked, false)
+)
+) then
+raise exception 'Not allowed';
+end if;
+if not exists (
+select 1
+from public.organizations
+where id = p_org
+) then
+raise exception 'Organization not found';
+end if;
+if to_regclass(
+'public.membership_branches'
+) is not null then
+delete from public.membership_branches mb
+using public.memberships m
+where mb.membership_id = m.id
+and m.org_id = p_org;
+delete from public.membership_branches mb
+using public.branches b
+where mb.branch_id = b.id
+and b.org_id = p_org;
+end if;
+if to_regclass(
+'public.pay_items'
+) is not null then
+execute
+'delete from public.pay_items where org_id = $1'
+using p_org;
+end if;
+if to_regclass(
+'public.organization_roles'
+) is not null then
+execute
+'delete from public.organization_roles where org_id = $1'
+using p_org;
+end if;
+delete from public.records
+where org_id = p_org;
+delete from public.rates
+where org_id = p_org;
+delete from public.invitations
+where org_id = p_org;
+delete from public.memberships
+where org_id = p_org;
+delete from public.branches
+where org_id = p_org;
+delete from public.closed_months
+where org_id = p_org;
+if to_regclass(
+'public.user_settings'
+) is not null then
+delete from public.user_settings
+where org_id = p_org;
+end if;
+if to_regclass(
+'public.invitee_links'
+) is not null then
+delete from public.invitee_links
+where org_id = p_org;
+end if;
+if to_regclass(
+'public.audit_log'
+) is not null then
+delete from public.audit_log
+where org_id = p_org;
+end if;
+if to_regclass(
+'public.transfers'
+) is not null then
+delete from public.transfers
+where dest_org_id = p_org;
+end if;
+delete from public.organizations
+where id = p_org;
+end;
+$$;
+revoke all on function
+public.delete_organization(uuid)
+from public;
+grant execute on function
+public.delete_organization(uuid)
+to authenticated;
+notify pgrst, 'reload schema';
+commit;

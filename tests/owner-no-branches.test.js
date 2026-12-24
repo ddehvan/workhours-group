@@ -36,7 +36,7 @@ const sql = read("supabase/org-delete-cascade.sql");
  "branches","closed_months","user_settings","invitee_links","audit_log",
  "transfers","organizations"].forEach(function(tbl){
   ok(sql.includes("delete from public."+tbl), "cascade deletes "+tbl); });
-ok(sql.includes("Only platform owner can delete organizations"), "owner only");
+ok(sql.includes("m.role='manager'"), "manager same org");
 ok(read("supabase/setup.sql").includes("org-delete-cascade") ||
    read("supabase/setup.sql").includes("delete from public.invitee_links where org_id = p_org"),
    "setup.sql carries cascade");

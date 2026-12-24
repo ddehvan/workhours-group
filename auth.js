@@ -65,11 +65,11 @@
   };
   /* Password strings, all 14 app languages. */
   var MEMBER_EMAIL_STR = {
-    en:{memberEmail:"Email"}, fa:{memberEmail:"ایمیل"}, tr:{memberEmail:"E-posta"},
-    fr:{memberEmail:"E-mail"}, az:{memberEmail:"E-poçt"}, es:{memberEmail:"Correo electrónico"},
-    ru:{memberEmail:"Почта"}, ar:{memberEmail:"البريد الإلكتروني"}, pa:{memberEmail:"ਈਮੇਲ"},
-    hi:{memberEmail:"ईमेल"}, zh:{memberEmail:"邮箱"}, it:{memberEmail:"E-mail"},
-    tl:{memberEmail:"Email"}, uk:{memberEmail:"Пошта"}
+    en:{memberEmail:"Email",memberNameEmailReadonly:"Name and email cannot be changed here."}, fa:{memberEmail:"ایمیل",memberNameEmailReadonly:"نام و ایمیل در اینجا قابل تغییر نیست."}, tr:{memberEmail:"E-posta",memberNameEmailReadonly:"Ad ve e-posta burada değiştirilemez."},
+    fr:{memberEmail:"E-mail",memberNameEmailReadonly:"Le nom et l’e-mail ne peuvent pas être modifiés ici."}, az:{memberEmail:"E-poçt",memberNameEmailReadonly:"Ad və e-poçt burada dəyişdirilə bilməz."}, es:{memberEmail:"Correo electrónico",memberNameEmailReadonly:"El nombre y el correo electrónico no se pueden cambiar aquí."},
+    ru:{memberEmail:"Почта",memberNameEmailReadonly:"Имя и почту здесь изменить нельзя."}, ar:{memberEmail:"البريد الإلكتروني",memberNameEmailReadonly:"لا يمكن تغيير الاسم والبريد الإلكتروني هنا."}, pa:{memberEmail:"ਈਮੇਲ",memberNameEmailReadonly:"ਨਾਮ ਅਤੇ ਈਮੇਲ ਇੱਥੇ ਨਹੀਂ ਬਦਲੇ ਜਾ ਸਕਦੇ।"},
+    hi:{memberEmail:"ईमेल",memberNameEmailReadonly:"नाम और ईमेल यहाँ नहीं बदले जा सकते।"}, zh:{memberEmail:"邮箱",memberNameEmailReadonly:"姓名和邮箱不能在此修改。"}, it:{memberEmail:"E-mail",memberNameEmailReadonly:"Nome ed e-mail non possono essere modificati qui."},
+    tl:{memberEmail:"Email",memberNameEmailReadonly:"Hindi maaaring baguhin dito ang pangalan at email."}, uk:{memberEmail:"Пошта",memberNameEmailReadonly:"Ім’я та пошту тут змінити не можна."}
   };
   var SEND_INVITATION_STR = {
     en:{sendInvitationBtn:"Send invitation"},
@@ -1189,6 +1189,15 @@
      است (Davoud Dec 23). */
   function canSeeDefinitionsTab(){ var o=activeOrg();
     return !!(o&&(canManageBranches()||canSeeAccessTab()||canSeeOrgMembers())); }
+  /* Davoud Dec 23: «دکمه حذف مجموعه برای همان مجموعه» — only
+     that organization's own manager sees it, for that org only. */
+  function canDeleteCurrentOrg(o){
+    return !!(o&&spaces&&!spaces.owner&&!isOrgBlocked(o)&&o.myRole==="manager"); }
+  function deleteCurrentOrgHtml(o){
+    if(!canDeleteCurrentOrg(o)) return "";
+    return '<section class="card" id="deleteCurrentOrgCard"><h2>'+t("orgDelete")+' · '+esc(o.name)+'</h2>'+
+      '<button class="bigBtn danger" type="button" data-delete-org="'+esc(o.id)+'">'+t("orgDelete")+'</button></section>';
+  }
   function canEditOwnFinancial(){ var o=activeOrg(); return !!(o&&!spaces.owner&&(o.myRole==="manager"||hasFinancialPermission(o))); }
   function memberFinancialOverride(m){
     if(m&&typeof m.edit_financial_override==="boolean") return m.edit_financial_override;
@@ -3852,16 +3861,17 @@
   }
   function memberEditFormHtml(m,hideCancel){
     var p=m.profiles||{};
-    var branchIds=memberBranchIds(m); var nameParts=String(m.invitee_name||"").trim().split(/\s+/); var first=m.first_name||p.first_name||nameParts[0]||""; var last=m.last_name||p.last_name||nameParts.slice(1).join(" "); var showBranch=!isProgramManager()&&!!(selectedOrg()&&m.membership_org_id===selectedOrg().id&&(m.membership_id||m.pending_count||m.status==="pending"));
+    var branchIds=memberBranchIds(m); var nameParts=String(m.invitee_name||"").trim().split(/\s+/); var first=m.first_name||p.first_name||nameParts[0]||""; var last=m.last_name||p.last_name||nameParts.slice(1).join(" "); var identityReadonly=!isProgramManager()&&!!m.user_id; var showBranch=!isProgramManager()&&!!(selectedOrg()&&m.membership_org_id===selectedOrg().id&&(m.membership_id||m.pending_count||m.status==="pending"));
     /* ورژن 2.19: Davoud Dec 20 — no gender, no phone in invitee edit;
        email instead (prefilled, required). Name/role/بخش stay. */
     return '<div class="memberEditForm">'+
       '<label class="f" for="memberEditFirst">'+t("firstName")+'</label>'+
-      '<input id="memberEditFirst" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" value="'+esc(first)+'">'+
+      '<input id="memberEditFirst" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" value="'+esc(first)+'"'+(identityReadonly?' readonly disabled':'')+'>'+
       '<label class="f" for="memberEditLast">'+t("lastName")+'</label>'+
-      '<input id="memberEditLast" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" value="'+esc(last)+'">'+
+      '<input id="memberEditLast" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" value="'+esc(last)+'"'+(identityReadonly?' readonly disabled':'')+'>'+
       '<label class="f" for="memberEditEmail">'+t("memberEmail")+'</label>'+
-      '<input id="memberEditEmail" name="member-email" type="email" inputmode="email" autocomplete="off" dir="ltr" required value="'+esc(memberEmail(m))+'">'+
+      '<input id="memberEditEmail" name="member-email" type="email" inputmode="email" autocomplete="off" dir="ltr" required value="'+esc(memberEmail(m))+'"'+(identityReadonly?' readonly disabled':'')+'>'+
+      (identityReadonly?'<p class="small">'+t("memberNameEmailReadonly")+'</p>':'')+
       '<label class="f">'+t("inviteRole")+'</label>'+
       choiceHtml("memberEditRole",(function(){var mo=memberOrg(m);var rs=isProgramManager()?["manager","assistant_manager"]:allRolesOf(mo);if(m.role&&rs.indexOf(m.role)<0)rs.push(m.role);return rs.map(function(r){return {value:r,label:roleLabelFor(mo,r)};});})(),m.role,null,t("inviteRole"))+
       (showBranch?'<label class="f">'+t("inviteBranch")+'</label>'+
@@ -3869,7 +3879,7 @@
       (canSetPhotoPolicy(m)?photoPolicyHtml(m,"memberEditPhotoPolicy"):'')+
       (canSetLocationPolicy(m)?locationPolicyHtml(m,"memberEditLocationPolicy"):'')+
       (canSetGeofencePolicy(m)?geofencePolicyHtml(m,"memberEditGeofencePolicy"):'')+
-      inviteeOrgsHtml(m)+
+      (isProgramManager()?inviteeOrgsHtml(m):"")+
       '<button class="bigBtn teal" type="button" data-save-member="'+esc(m.id)+'">'+t("saveMember")+'</button>'+
       (hideCancel?"":'<button class="bigBtn light" type="button" data-cancel-member-edit="1">'+t("cancelEdit")+'</button>')+'</div>';
   }
@@ -4166,7 +4176,7 @@
     if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
     if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
     if(orgTab==="definitions"&&o&&canSeeDefinitionsTab())
-      return (canManageBranches()?branchesPanelHtml(o):"")+accessHtml(o);
+      return (canManageBranches()?branchesPanelHtml(o):"")+accessHtml(o)+deleteCurrentOrgHtml(o);
     if(orgTab==="definitions"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
       /* Davoud Dec 23: تنظیمات تم ظاهری و دکمه دولوپر است؛
@@ -5641,7 +5651,7 @@
     });
   }
   async function deleteOrg(id){
-    var o=orgById(id); if(!o||!(spaces&&spaces.owner))return;
+    var o=orgById(id); if(!o||!(spaces&&(spaces.owner||canDeleteCurrentOrg(o))))return;
     /* ورژن 2.58: typing the name kept failing («حذف نمیشود»,
        name mismatch); a clear confirmation showing the name. */
     if(!await askConfirm(t("confirmDeleteOrg").replace("{name}",o.name)))return;

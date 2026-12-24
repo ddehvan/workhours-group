@@ -14,8 +14,8 @@ create or replace function public.delete_organization(p_org uuid)
 returns void
 as $$
 begin
-  if not public.is_owner() then
-    raise exception 'Only platform owner can delete organizations';
+  if not (public.is_owner() or exists (select 1 from public.memberships m join public.organizations o on o.id=m.org_id where m.org_id=p_org and m.user_id=auth.uid() and m.role='manager' and m.active and not coalesce(o.blocked,false))) then
+    raise exception 'Not allowed';
   end if;
   if not exists (select 1 from public.organizations where id = p_org) then
     raise exception 'Organization not found';

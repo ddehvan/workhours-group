@@ -30,7 +30,7 @@ has('workhours-group-v153',"cache bump");
 has('platformManager:"مدیر برنامه"',"FA platform manager label");
 has('manager:"مدیر مجموعه"',"FA organization manager label");
 has('delete_organization',"delete org RPC");
-has("raise exception 'Only platform owner can delete organizations'","delete owner only SQL");
+has("m.role='manager'","delete manager same org SQL");
 has('confirmDeleteOrg:"مجموعه‌ی {name} برای همیشه حذف شود؟',"strong delete confirmation");
 has('var inviteForm=inviteManage?',"manager invite own employees UI");
 has("role <> 'manager'","manager cannot invite manager RLS");
