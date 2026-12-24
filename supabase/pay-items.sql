@@ -373,7 +373,9 @@ row_user uuid;
 row_date date;
 old_date date;
 begin
-if auth.uid() is null then
+if auth.uid() is null
+or coalesce(current_setting(
+'app.delete_user',true),'') = '1' then
 return coalesce(new, old);
 end if;
 if tg_op = 'DELETE' then

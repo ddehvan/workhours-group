@@ -11639,8 +11639,7 @@ as $$
 declare
 target_id uuid;
 begin
-if auth.uid() is null then
-return coalesce(new,old);
+if auth.uid() is null or coalesce(current_setting('app.delete_user',true),'')='1' then return coalesce(new,old);
 end if;
 if tg_op = 'DELETE' then
 if old.type = 'shift'
@@ -12791,8 +12790,7 @@ row_org uuid;
 row_user uuid;
 row_type text;
 begin
-if auth.uid() is null then
-return coalesce(new,old);
+if auth.uid() is null or coalesce(current_setting('app.delete_user',true),'')='1' then return coalesce(new,old);
 end if;
 if tg_op='DELETE' then
 row_org:=old.org_id;
@@ -13384,6 +13382,8 @@ v_closed boolean;
 begin
 v_row := coalesce(new, old);
 if auth.uid() is null
+or coalesce(current_setting(
+'app.delete_user',true),'') = '1'
 or v_row.type <> 'sale'
 or v_row.org_id is null
 or v_row.user_id
@@ -13875,7 +13875,9 @@ row_user uuid;
 row_date date;
 old_date date;
 begin
-if auth.uid() is null then
+if auth.uid() is null
+or coalesce(current_setting(
+'app.delete_user',true),'') = '1' then
 return coalesce(new, old);
 end if;
 if tg_op = 'DELETE' then
@@ -14453,8 +14455,7 @@ as $$
 declare
 target_id uuid;
 begin
-if auth.uid() is null then
-return coalesce(new,old);
+if auth.uid() is null or coalesce(current_setting('app.delete_user',true),'')='1' then return coalesce(new,old);
 end if;
 if tg_op = 'DELETE' then
 if old.type = 'shift'
@@ -16007,6 +16008,8 @@ v_closed boolean;
 begin
 v_row := coalesce(new, old);
 if auth.uid() is null
+or coalesce(current_setting(
+'app.delete_user',true),'') = '1'
 or v_row.type <> 'sale'
 or v_row.org_id is null
 or v_row.user_id

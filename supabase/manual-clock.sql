@@ -508,8 +508,7 @@ as $$
 declare
 target_id uuid;
 begin
-if auth.uid() is null then
-return coalesce(new,old);
+if auth.uid() is null or coalesce(current_setting('app.delete_user',true),'')='1' then return coalesce(new,old);
 end if;
 if tg_op = 'DELETE' then
 if old.type = 'shift'

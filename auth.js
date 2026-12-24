@@ -559,7 +559,7 @@
       wrap.querySelector(".msgBoxCancel").focus();
     });
   }
-  var status = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {first:"",last:"",phone:"",gender:"",email:""};
+  var status = "", statusKey = "", msg = "", msgErr = false, spaces = null, mode = "in", keep = {first:"",last:"",phone:"",gender:"",email:""};
   /* ورژن 2.82: Davoud liked the email-sent message under its
      invitation and said every message should be like that, not in a
      top banner. Remember the clicked action and its section; after
@@ -5828,7 +5828,7 @@
         if (e && e.accountBlocked) return;
         if (e && e.sessionExpired) {
           spaces = null; branchRows = []; inviteRows = []; myInviteRows = []; financialRows = []; inviteNoticeOpen=false; inviteNoticeShownFor=""; inviteNoticeId="";
-              status = t("connected"); msgSeq++;msg = t("sessionExpired"); msgErr = true; render(); return;
+              statusKey="connected"; status = t(statusKey); msgSeq++;msg = t("sessionExpired"); msgErr = true; render(); return;
         }
         spaces = { owner: false, orgs: [] }; msgSeq++;msg = friendly(e); msgErr = true; render();
       });
@@ -5904,8 +5904,8 @@
         render();
       });
   }
-  document.addEventListener("wg-lang-change", render);
-  status = t("checking"); render();
+  document.addEventListener("wg-lang-change", function(){ if(statusKey)status=t(statusKey); else if(status)status=""; msg=""; msgErr=false; inviteEmailState={}; if(typeof backupState!=="undefined")backupState.status=""; render(); });
+  statusKey="checking"; status = t(statusKey); render();
   if (inviteLink && WGSupa.user()) clearInviteParam();
   else if (!inviteLink && !WGSupa.user()) {
     WGSupa.appNeedsBootstrap().then(function (needed) {
@@ -5935,14 +5935,14 @@
   }).catch(function () {});
   WGSupa.health().then(function () { return WGSupa.tablesReady(); })
     .then(function (ready) {
-      status = ready ? t("connected") : t("tablesMissing"); render();
+      statusKey=ready?"connected":"tablesMissing"; status = t(statusKey); render();
       if (ready) return loadSpaces();
     })
     .catch(function (e) {
       if (e && e.sessionExpired) {
-        spaces = null; status = t("connected");
+        spaces = null; statusKey="connected"; status = t(statusKey);
         msgSeq++;msg = t("sessionExpired"); msgErr = true; render(); return;
       }
-      status = friendly(e); render();
+      statusKey=""; status = friendly(e); render();
     });
 })();

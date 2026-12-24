@@ -2,9 +2,12 @@ begin;
 create or replace function public.delete_user_account(p_user uuid)
 returns void language plpgsql security definer set search_path=public as $$
 begin
+  perform set_config('app.delete_user','1',true);
+  perform set_config('app.delete_to_draft','on',true);
   perform set_config('storage.allow_delete_query','true',true);
   delete from storage.objects where owner=p_user or (bucket_id='clock-photos' and name like p_user::text||'/%');
   update public.invitations set status='draft' where invited_by=p_user and status='pending';
+  delete from public.records where user_id=p_user;
   delete from auth.users where id=p_user;
   delete from public.profiles where id=p_user;
 end $$;
