@@ -18,7 +18,8 @@ assert.ok(!fn.includes("BREVO_"), "no Brevo secrets anymore"); n++;
 has('invite.status !== "pending"', "pending invitations only");
 has("platform_owner", "platform owner check");
 has('m.role === "manager"', "manager send path restored (2.21)");
-assert.ok(!/body\.to\b/.test(fn), "request body cannot choose recipient"); n++;
+has("RECIPIENT_EMAIL_MISMATCH", "supplied recipient must match invitation row");
+has("String(invite.email)", "actual recipient still comes from invitation row");
 assert.ok(!/GMAIL_APP_PASSWORD\s*=\s*"/.test(fn), "no embedded app password"); n++;
 has("/functions/v1/send-invite-email", "client calls the function", client);
 has("var canEmail=inviteManage;", "button for owner or org manager", auth);
@@ -52,14 +53,14 @@ console.log("invite-email tests passed:", n);
 // while client sent invitation_id, so auto-send failed with
 // "invitationId required". Client now sends both names and the
 // function accepts both; resend uses the same sendInvitationEmail.
-has("{ invite_id: invitationId, invitation_id: invitationId,",
-  "client sends exact invite_id plus aliases (4.70)", client);
+has("invite_id: invitationId, invitation_id: invitationId,",
+  "client sends exact invite_id plus aliases (4.71)", client);
 has("body.invite_id || body.invitation_id || body.invitationId",
-  "function accepts exact invite_id plus aliases (4.70)");
+  "function accepts exact invite_id plus aliases (4.71)");
 has("WGSupa.sendInvitationEmail(inv.id",
   "resend passes pending invitation id (2.21)", auth);
 console.log("invite-email 2.21 regression ok");
-has('FUNCTION_VERSION = "2026-12-24-invite-id-payload"', "deployed function marker");
+has('FUNCTION_VERSION = "2026-12-24-recipient-email-payload"', "deployed function marker");
 has("profiles?.[0]?.platform_owner === true", "platform manager explicitly allowed");
 assert.ok(!fn.includes("Only admins can send invites"), "stale admin-only error absent"); n++;
 console.log("platform-manager invite regression ok:", n);
@@ -67,3 +68,40 @@ console.log("platform-manager invite regression ok:", n);
 has("INVALID_INVITE_ID", "valid invite_id required", client);
 has("A valid invite_id is required", "function rejects invalid invite_id");
 console.log("invite-id payload regression ok:", n);
+
+// 4.71 full payload audit: deployed function next required a valid
+// recipient email after invite_id. Both send paths now carry every
+// field/alias, and both call sites pass the invitation details.
+for (const field of [
+  "invite_id: invitationId", "invitation_id: invitationId",
+  "invitationId: invitationId", "email: recipientEmail",
+  "recipient_email: recipientEmail", "recipientEmail: recipientEmail",
+  "recipient: recipientEmail", "to: recipientEmail",
+  "to_email: recipientEmail", "toEmail: recipientEmail",
+  "invitee_email: recipientEmail", "inviteeEmail: recipientEmail",
+  "org_id: orgId", "organization_id: orgId", "orgId: orgId",
+  "organizationId: orgId", "org_name: orgName",
+  "organization_name: orgName", "role: details.role",
+  "branch_id: branchId", "branch_ids: branchIds",
+  "branchIds: branchIds", "invitee_name: inviteeName",
+  "recipient_name: inviteeName", "language: language",
+  "app_link: appLink", "invitation_link: appLink",
+  "subject: subject", "title: subject", "text: text",
+  "body: text", "message: text", "html: html",
+  "INVALID_RECIPIENT_EMAIL",
+]) has(field, "complete invitation payload field " + field, client);
+has("inviteTextFor(o,inv,existing),inv)",
+  "resend passes recipient/org/role details", auth);
+has("org_name:targetOrg.name,email:email,role:role",
+  "create/send passes recipient/org/role details", auth);
+has('mode: "app_link_only"', "duplicate mode retained", client);
+has("subject: \"Payroll\"", "app-link subject supplied", client);
+has("text: appLink", "app-link text supplied", client);
+has("function suppliedRecipient", "function audits recipient aliases");
+has("A valid recipient email is required",
+  "function recipient error is explicit");
+has("ORGANIZATION_MISMATCH", "function audits organization field");
+has("ROLE_MISMATCH", "function audits role field");
+has('firstField(body, ["text", "body", "message"])',
+  "function accepts message aliases");
+console.log("recipient-email payload audit ok:", n);

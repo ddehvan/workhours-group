@@ -8,6 +8,6 @@ ok(!a.includes("deleteCurrentOrgHtml"),"no manager delete organization in defini
 ok(a.includes('orgDelete:"حذف مجموعه"'),"delete organization label");
 ok(a.includes('removeMember:"حذف از مجموعه"'),"remove member label");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 2.82":"Version 4.70"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v176":"workhours-group-v304"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 2.83":"Version 4.71"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v177":"workhours-group-v305"),"cache");
 console.log("members-not-in-invitations",n,"passed");

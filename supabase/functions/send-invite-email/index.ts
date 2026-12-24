@@ -12,7 +12,7 @@
 // a send; assistant_manager/deputy and employees cannot.
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
-const FUNCTION_VERSION = "2026-12-24-invite-id-payload";
+const FUNCTION_VERSION = "2026-12-24-recipient-email-payload";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -73,6 +73,41 @@ function esc(s: string): string {
 }
 
 const APP_LINK = "https://ddehvan.github.io/workhours-group/";
+
+// 4.71 payload audit. The client sends compatibility aliases for
+// every field. Aliases, when present, must agree with each other;
+// for a normal invitation they must also match the database row.
+// The actual recipient is never chosen from the request body.
+function firstField(body: any, names: string[]): string {
+  for (const name of names) {
+    const value = String(body?.[name] || "").trim();
+    if (value) return value;
+  }
+  return "";
+}
+function suppliedRecipient(body: any): { email: string; valid: boolean } {
+  const values = [
+    body?.email, body?.recipient_email, body?.recipientEmail,
+    body?.recipient, body?.to, body?.to_email, body?.toEmail,
+    body?.invitee_email, body?.inviteeEmail,
+  ].map((v) => String(v || "").trim().toLowerCase()).filter(Boolean);
+  const unique = [...new Set(values)];
+  return {
+    email: unique[0] || "",
+    valid: unique.length <= 1 &&
+      (!unique[0] || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(unique[0])),
+  };
+}
+function suppliedOrgId(body: any): string {
+  return firstField(body, [
+    "org_id", "organization_id", "orgId", "organizationId",
+  ]);
+}
+function suppliedBranchIds(body: any): string[] {
+  const raw = Array.isArray(body?.branch_ids) ? body.branch_ids
+    : Array.isArray(body?.branchIds) ? body.branchIds : [];
+  return raw.map(String).filter(Boolean);
+}
 
 async function sendMail(
   gmailUser: string, gmailPass: string, fromName: string,
@@ -196,10 +231,11 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
   // member only receives the app link. Membership is verified here
   // server-side; subject and body are fixed, never client-supplied.
   if (body.mode === "app_link_only") {
-    const orgId = String(body.org_id || "");
-    const email = String(body.email || "").trim().toLowerCase();
-    const role = String(body.role || "");
-    if (!/^[0-9a-f-]{36}$/i.test(orgId) ||
+    const orgId = suppliedOrgId(body);
+    const recipient = suppliedRecipient(body);
+    const email = recipient.email;
+    const role = firstField(body, ["role", "role_name"]);
+    if (!/^[0-9a-f-]{36}$/i.test(orgId) || !recipient.valid ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !role) {
       return fail("request_body", "MISSING_APP_LINK_FIELDS",
         "Missing organization, email or role", 400);
@@ -228,8 +264,8 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
       return fail("verify_member", "NOT_SAME_ROLE_MEMBER",
         "Not an active member with this role", 404);
     }
-    const wanted = Array.isArray(body.branch_ids) && body.branch_ids.length
-      ? body.branch_ids.map(String).sort().join(",") : "";
+    const wantedIds = suppliedBranchIds(body);
+    const wanted = wantedIds.length ? wantedIds.sort().join(",") : "";
     const branchRows = await rest(
       `/membership_branches?membership_id=eq.${member.id}` +
         `&select=branch_id`,
@@ -256,10 +292,15 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(invitationId)) {
     return fail("request_body", "INVALID_INVITE_ID", "A valid invite_id is required", 400);
   }
-  const subject = String(body.subject || "Payroll invitation")
-    .replace(/[\r\n]+/g, " ")
-    .slice(0, 160);
-  const text = String(body.text || "").slice(0, 8000);
+  const recipient = suppliedRecipient(body);
+  if (!recipient.valid) {
+    return fail("request_body", "INVALID_RECIPIENT_EMAIL",
+      "A valid recipient email is required", 400);
+  }
+  const subject = String(firstField(body, ["subject", "title"]) ||
+    "Payroll invitation").replace(/[\r\n]+/g, " ").slice(0, 160);
+  const text = String(firstField(body, ["text", "body", "message"]))
+    .slice(0, 8000);
   if (!text.trim()) return fail("request_body", "MISSING_TEXT", "Missing message text", 400);
 
   setStep("load_invitation");
@@ -272,6 +313,22 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
     (invite.expires_at && new Date(invite.expires_at).getTime() <= Date.now())
   ) {
     return fail("load_invitation", "INVITATION_NOT_PENDING", "Invitation is not pending", 404, invite ? { status: invite.status, expires_at: invite.expires_at } : null);
+  }
+
+  if (recipient.email &&
+      recipient.email !== String(invite.email || "").trim().toLowerCase()) {
+    return fail("request_body", "RECIPIENT_EMAIL_MISMATCH",
+      "Recipient email does not match the invitation", 400);
+  }
+  const suppliedOrg = suppliedOrgId(body);
+  if (suppliedOrg && suppliedOrg !== String(invite.org_id || "")) {
+    return fail("request_body", "ORGANIZATION_MISMATCH",
+      "Organization does not match the invitation", 400);
+  }
+  const suppliedRole = firstField(body, ["role", "role_name"]);
+  if (suppliedRole && suppliedRole !== String(invite.role || "")) {
+    return fail("request_body", "ROLE_MISMATCH",
+      "Role does not match the invitation", 400);
   }
 
   setStep("permission");

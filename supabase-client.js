@@ -499,25 +499,97 @@ var WGSupa = (function () {
     /* ورژن 2.17: invitation email for the platform owner and the
        organization manager, from the dedicated Payroll Gmail. The
        Edge Function enforces owner-or-manager server-side. */
-    sendInvitationEmail: function (invitationId, subject, text) {
-      /* 4.70: deployed send-invite-email requires the exact
-         invite_id field; keep the older aliases for compatibility. */
+    sendInvitationEmail: function (invitationId, subject, text, details) {
+      /* 4.71 payload audit: the deployed function has required, in
+         sequence, invite_id and then a recipient email. Send one
+         complete, explicit contract (with compatibility aliases) so
+         no later field can be missing. The canonical function still
+         sends only to the pending invitation row's email and rejects
+         a supplied recipient that does not match that row. */
+      details = details || {};
+      var recipientEmail = String(details.email || details.recipient_email ||
+        details.recipientEmail || details.recipient || details.to || "")
+        .trim().toLowerCase();
       if (!isUuid(invitationId)) {
         var err = new Error("INVALID_INVITE_ID");
         err.code = "INVALID_INVITE_ID"; err.status = 400;
         return Promise.reject(err);
       }
-      return req("POST", "/functions/v1/send-invite-email",
-        { invite_id: invitationId, invitation_id: invitationId,
-          invitationId: invitationId, subject: subject, text: text });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) {
+        var emailErr = new Error("INVALID_RECIPIENT_EMAIL");
+        emailErr.code = "INVALID_RECIPIENT_EMAIL"; emailErr.status = 400;
+        return Promise.reject(emailErr);
+      }
+      var orgId = details.org_id || details.organization_id ||
+        details.orgId || details.organizationId || null;
+      var orgName = details.org_name || details.organization_name ||
+        details.organizationName || null;
+      var branchIds = details.branch_ids || details.branchIds || null;
+      var branchId = details.branch_id || details.branchId ||
+        (Array.isArray(branchIds) && branchIds.length ? branchIds[0] : null);
+      var inviteeName = details.invitee_name || details.inviteeName ||
+        details.recipient_name || details.recipientName || details.name || null;
+      var language = details.language || details.lang || details.locale || null;
+      var appLink = "https://ddehvan.github.io/workhours-group/";
+      var html = "<p>" + String(text || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/\n/g, "<br>") + "</p>";
+      return req("POST", "/functions/v1/send-invite-email", {
+        mode: "invitation",
+        invite_id: invitationId, invitation_id: invitationId,
+        invitationId: invitationId,
+        email: recipientEmail, recipient_email: recipientEmail,
+        recipientEmail: recipientEmail, recipient: recipientEmail,
+        to: recipientEmail, to_email: recipientEmail,
+        toEmail: recipientEmail, invitee_email: recipientEmail,
+        inviteeEmail: recipientEmail,
+        org_id: orgId, organization_id: orgId, orgId: orgId,
+        organizationId: orgId, org_name: orgName,
+        organization_name: orgName, organizationName: orgName,
+        role: details.role || null, role_name: details.role || null,
+        branch_id: branchId, branchId: branchId,
+        branch_ids: branchIds, branchIds: branchIds,
+        invitee_name: inviteeName, inviteeName: inviteeName,
+        recipient_name: inviteeName, recipientName: inviteeName,
+        name: inviteeName, language: language, lang: language,
+        locale: language, app_link: appLink, appLink: appLink,
+        link: appLink, url: appLink, invitation_link: appLink,
+        invitationLink: appLink, subject: subject, title: subject,
+        text: text, body: text, message: text, html: html
+      });
     },
     /* Duplicate invite (same person/role/org): the Edge Function
        verifies membership server-side and emails ONLY the app link;
-       no invitation row is created and nothing needs accepting. */
+       no invitation row is created and nothing needs accepting.
+       4.71: same complete recipient/org/branch/message contract. */
     sendAppLinkEmail: function (orgId, email, role, branchIds) {
-      return req("POST", "/functions/v1/send-invite-email",
-        { mode: "app_link_only", org_id: orgId, email: email,
-          role: role, branch_ids: branchIds || null });
+      var recipientEmail = String(email || "").trim().toLowerCase();
+      if (!isUuid(orgId) ||
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail) || !role) {
+        var err = new Error("INVALID_APP_LINK_FIELDS");
+        err.code = "INVALID_APP_LINK_FIELDS"; err.status = 400;
+        return Promise.reject(err);
+      }
+      var appLink = "https://ddehvan.github.io/workhours-group/";
+      var branchId = Array.isArray(branchIds) && branchIds.length
+        ? branchIds[0] : null;
+      return req("POST", "/functions/v1/send-invite-email", {
+        mode: "app_link_only",
+        org_id: orgId, organization_id: orgId, orgId: orgId,
+        organizationId: orgId,
+        email: recipientEmail, recipient_email: recipientEmail,
+        recipientEmail: recipientEmail, recipient: recipientEmail,
+        to: recipientEmail, to_email: recipientEmail,
+        toEmail: recipientEmail, invitee_email: recipientEmail,
+        inviteeEmail: recipientEmail,
+        role: role, role_name: role,
+        branch_id: branchId, branchId: branchId,
+        branch_ids: branchIds || null, branchIds: branchIds || null,
+        app_link: appLink, appLink: appLink, link: appLink, url: appLink,
+        subject: "Payroll", title: "Payroll",
+        text: appLink, body: appLink, message: appLink,
+        html: "<p>" + appLink + "</p>"
+      });
     },
     transferManager: function (orgId, userId) { return req("POST", "/rest/v1/rpc/transfer_manager", { p_org: orgId, p_new_manager: userId }); },
     /* Members of one organization with profile name/email. The app shows

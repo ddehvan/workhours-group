@@ -2,8 +2,8 @@
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js");let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 4.70"),"version");
-ok(read("sw.js").includes("workhours-group-v304"),"cache");
+ok(read("index.html").includes("Version 4.71"),"version");
+ok(read("sw.js").includes("workhours-group-v305"),"cache");
 ok(auth.includes("function existingMemberSameRole"),"existing member check");
 ok(auth.includes("m.membership_org_id===org.id&&m.role===role"),"same org and role");
 ok(auth.includes("sameBranchScope(memberBranchIds(m),branches||null)"),"same branch scope");
