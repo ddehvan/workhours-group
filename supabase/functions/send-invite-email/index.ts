@@ -165,12 +165,15 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
 
-  const gmailUser = (Deno.env.get("GMAIL_USER") || "").trim();
-  const gmailPass = (Deno.env.get("GMAIL_APP_PASSWORD") || "").replace(
-    /\s+/g,
-    "",
-  );
-  const fromName = Deno.env.get("MAIL_FROM_NAME") || "Payroll";
+  // Use the existing Supabase secret names exactly. Values are
+  // normalized only for surrounding whitespace/quotes; the app
+  // password may be pasted with Google's display spaces.
+  const secret = (name: string) =>
+    (Deno.env.get(name) || "").trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+  const gmailUser = secret("GMAIL_USER").toLowerCase();
+  const gmailPass = secret("GMAIL_APP_PASSWORD").replace(/\s+/g, "");
+  const fromName = secret("MAIL_FROM_NAME")
+    .replace(/[\r\n<>]/g, " ").trim() || "Payroll";
   if (!SUPABASE_URL || !SECRET_KEY || !gmailUser || !gmailPass) {
     return fail("config", "EMAIL_NOT_CONFIGURED", "Email sender is not set up yet", 503, { supabase_url: !!SUPABASE_URL, secret_key: !!SECRET_KEY, gmail_user: !!gmailUser, gmail_password: !!gmailPass });
   }

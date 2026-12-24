@@ -8,15 +8,16 @@ const client = fs.readFileSync(path.join(root, "supabase-client.js"), "utf8");
 let n = 0;
 function has(s, m, src) { assert.ok((src || fn).includes(s), m); n++; }
 has('hostname: "smtp.gmail.com"', "sends from Gmail itself (Dec 20 decision)");
-has('Deno.env.get("GMAIL_USER")', "gmail user only from secrets");
-has('Deno.env.get("GMAIL_APP_PASSWORD")', "app password only from secrets");
+has('secret("GMAIL_USER")', "existing GMAIL_USER secret name");
+has('secret("GMAIL_APP_PASSWORD")', "existing GMAIL_APP_PASSWORD secret name");
+has('secret("MAIL_FROM_NAME")', "existing MAIL_FROM_NAME secret name");
 has("payroll.elda.register@gmail.com", "dedicated Payroll gmail is the sender");
 has("to: String(invite.email)", "recipient comes from invitation row");
 assert.ok(!fn.includes("api.brevo.com"), "no Brevo anymore"); n++;
 assert.ok(!fn.includes("BREVO_"), "no Brevo secrets anymore"); n++;
 has('invite.status !== "pending"', "pending invitations only");
 has("platform_owner", "platform owner check");
-has('m.role === "manager"', "manager send path restored (2.19)");
+has('m.role === "manager"', "manager send path restored (2.21)");
 assert.ok(!/body\.to\b/.test(fn), "request body cannot choose recipient"); n++;
 assert.ok(!/GMAIL_APP_PASSWORD\s*=\s*"/.test(fn), "no embedded app password"); n++;
 has("/functions/v1/send-invite-email", "client calls the function", client);
@@ -32,18 +33,18 @@ has("emailSending", "busy label exists", auth);
 has('disabled aria-busy="true"', "send button disables while sending", auth);
 has("inviteEmailStatus-", "result beside pending invitation", auth);
 has("scrollInviteEmailStatus", "result scrolled into view", auth);
-has('(Deno.env.get("GMAIL_USER") || "").trim()', "gmail user trimmed");
+has("(Deno.env.get(name) || \"\").trim()", "secret values trimmed");
 has('|| "Payroll"', "sender name defaults to Payroll");
 // ورژن 3.14: Davoud reverted the 2.16 owner-only restriction once
 // the dedicated Payroll Gmail was set up. Platform owner OR active
 // manager of the invitation's organization may send (pre-2.16
 // behavior); assistant_manager/deputy cannot, matching canManageOrg.
 has("if (!isOwner && !isManager && !isInviter) {",
-  "platform owner or org manager (2.19)");
+  "platform owner or org manager (2.21)");
 has("m.status !== \"blocked\" && m.active !== false",
   "blocked/inactive manager cannot send");
 assert.ok(!fn.includes("invite.invited_by !== me.id"),
-  "creator restriction reverted (2.19)"); n++;
+  "creator restriction reverted (2.21)"); n++;
 has('o.myRole==="manager"', "UI gates invitations to owner/manager", auth);
 console.log("invite-email tests passed:", n);
 
@@ -52,9 +53,9 @@ console.log("invite-email tests passed:", n);
 // "invitationId required". Client now sends both names and the
 // function accepts both; resend uses the same sendInvitationEmail.
 has("{ invitation_id: invitationId, invitationId: invitationId,",
-  "client sends both invitation id field names (2.20)", client);
+  "client sends both invitation id field names (2.21)", client);
 has("body.invitation_id || body.invitationId",
-  "function accepts both invitation id field names (2.20)");
+  "function accepts both invitation id field names (2.21)");
 has("WGSupa.sendInvitationEmail(inv.id",
-  "resend passes pending invitation id (2.20)", auth);
-console.log("invite-email 2.20 regression ok");
+  "resend passes pending invitation id (2.21)", auth);
+console.log("invite-email 2.21 regression ok");

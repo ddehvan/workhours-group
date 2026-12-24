@@ -5,7 +5,7 @@ var WG_LANG_ORDER = ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it"
 var WG_HEADER = {
   "en": {
     "title": "Work Hours Group",
-    "version": "Version 4.67",
+    "version": "Version 4.68",
     "search": "Search",
     "close": "Close",
     "clear": "Clear",
@@ -13,7 +13,7 @@ var WG_HEADER = {
   },
   "fr": {
     "title": "Heures de travail de groupe",
-    "version": "Version 4.67",
+    "version": "Version 4.68",
     "search": "Rechercher",
     "close": "Fermer",
     "clear": "Effacer",
@@ -21,7 +21,7 @@ var WG_HEADER = {
   },
   "tr": {
     "title": "Grup Çalışma Saatleri",
-    "version": "Versiyon 4.67",
+    "version": "Versiyon 4.68",
     "search": "Ara",
     "close": "Kapat",
     "clear": "Temizle",
@@ -29,7 +29,7 @@ var WG_HEADER = {
   },
   "fa": {
     "title": "ساعت کاری گروهی",
-    "version": "ورژن 4.67",
+    "version": "ورژن 4.68",
     "search": "جستجو",
     "close": "بستن",
     "clear": "پاک کردن",
@@ -37,7 +37,7 @@ var WG_HEADER = {
   },
   "az": {
     "title": "Qrup iş saatları",
-    "version": "Versiya 4.67",
+    "version": "Versiya 4.68",
     "search": "Axtar",
     "close": "Bağla",
     "clear": "Təmizlə",
@@ -45,7 +45,7 @@ var WG_HEADER = {
   },
   "es": {
     "title": "Horas de trabajo en grupo",
-    "version": "Versión 4.67",
+    "version": "Versión 4.68",
     "search": "Buscar",
     "close": "Cerrar",
     "clear": "Borrar",
@@ -53,7 +53,7 @@ var WG_HEADER = {
   },
   "ru": {
     "title": "Групповые рабочие часы",
-    "version": "Версия 4.67",
+    "version": "Версия 4.68",
     "search": "Поиск",
     "close": "Закрыть",
     "clear": "Очистить",
@@ -61,7 +61,7 @@ var WG_HEADER = {
   },
   "ar": {
     "title": "ساعات العمل الجماعية",
-    "version": "الإصدار 4.67",
+    "version": "الإصدار 4.68",
     "search": "بحث",
     "close": "إغلاق",
     "clear": "مسح",
@@ -69,7 +69,7 @@ var WG_HEADER = {
   },
   "pa": {
     "title": "ਸਮੂਹ ਕੰਮ ਦੇ ਘੰਟੇ",
-    "version": "ਸੰਸਕਰਣ 4.67",
+    "version": "ਸੰਸਕਰਣ 4.68",
     "search": "ਖੋਜੋ",
     "close": "ਬੰਦ ਕਰੋ",
     "clear": "ਸਾਫ਼ ਕਰੋ",
@@ -77,7 +77,7 @@ var WG_HEADER = {
   },
   "hi": {
     "title": "समूह कार्य घंटे",
-    "version": "संस्करण 4.67",
+    "version": "संस्करण 4.68",
     "search": "खोजें",
     "close": "बंद करें",
     "clear": "साफ़ करें",
@@ -85,7 +85,7 @@ var WG_HEADER = {
   },
   "zh": {
     "title": "团队工作时间",
-    "version": "版本 4.67",
+    "version": "版本 4.68",
     "search": "搜索",
     "close": "关闭",
     "clear": "清除",
@@ -93,7 +93,7 @@ var WG_HEADER = {
   },
   "it": {
     "title": "Ore di lavoro di gruppo",
-    "version": "Versione 4.67",
+    "version": "Versione 4.68",
     "search": "Cerca",
     "close": "Chiudi",
     "clear": "Cancella",
@@ -101,7 +101,7 @@ var WG_HEADER = {
   },
   "tl": {
     "title": "Oras ng trabaho ng grupo",
-    "version": "Bersyon 4.67",
+    "version": "Bersyon 4.68",
     "search": "Maghanap",
     "close": "Isara",
     "clear": "I-clear",
@@ -109,7 +109,7 @@ var WG_HEADER = {
   },
   "uk": {
     "title": "Групові робочі години",
-    "version": "Версія 4.67",
+    "version": "Версія 4.68",
     "search": "Пошук",
     "close": "Закрити",
     "clear": "Очистити",
