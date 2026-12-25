@@ -693,7 +693,9 @@
     return THEMES.indexOf(v)>=0?v:"mint"; }
   function applyTheme(){
     try{ document.documentElement.setAttribute("data-theme",
-      currentTheme()); }catch(e){} }
+      currentTheme()); }catch(e){}
+    if(typeof loadWalletLoadingAssets==="function")
+      loadWalletLoadingAssets(currentTheme()); }
   function appearanceHtml(){
     var cur=currentTheme();
     var sw=THEMES.map(function(id){
@@ -890,37 +892,38 @@
   }
   /* ورژن 3.66: فضاهای من روی هدر است و تاشو نیست؛ انتخاب
      شخص در گزارش هم همیشه دیده می‌شود و تاشو نیست. */
+  /* Exact approved GIF artwork, split into rear wallet / coins /
+     front wallet so every coin is the same 38x38 dollar coin,
+     falls in from above the frame at one constant speed with no
+     standing pause, and disappears only after it has fully
+     entered behind the wallet front. Stage is the GIF panel
+     cropped to 240 wide and extended upward: 240x420. */
+  var WALLET_COIN_SRC="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAmCAYAAACoPemuAAAKj0lEQVR42pWYW2xcV7nHf2vtNXtvj2PHdiZO4kubOHFqTypyo0RNQHUCQrwUVWrhAQQIhEBFQqIPRYiLeOEIRBG8IHQ4N8RN4py0UtWKB6hamZa0CuA0aZNJiF0njWNn6kzixI7nsi9rnYe19/aMLwKWtB9mz17r+6/v8v8uolw1rLfiOKYtHxOGDu+88APuvfMrJicuE4UeKtfA9QVdPZ7p7HTYmm/de7MKi4sxd243RFA32Z7ePp/+D36bHY9+ic3uZoK6shuEXCNfrAZmjP3t+SHzp89y7U+fyQDlOwLu25k3A/11encourvAcdc52Gh0DLdvQa3mcPGC4NrVqgjq9uwU4MjjTxM0XIwxCCE2BpZ+4HoBl557hgsvfIegbnB9weFi3gwWIwrbEhCRhhj0+gpHCBAOkDzBYszUlOH1UzoDePCT32PHo18iL3owsWi5YAbMGIN0NHGuxvkfHmZy4nJ6OzN2wlDYAUSgA7tRKkCtgNTJgZJV76Om710LcPxPHlOXlgXA8OG97HrsJFv2jlCrOjiOswIs1ZT27mWgUi3t/1CEdEA3msBoqNzUzN+IaCz4LCzUW7TV3e3jdVtzF7YkewKN1itnlM4GmfZ6+3wOPHmazl370LFECIEoVzUYg3AM535SzEAdPSZN8ZDC1BLVAkFozVGeXguiea0GO3zIo38gzi4IIPNQuQHPPxtk4E588zJRV58FV16Ocf2IS889w5v/9+0WULoKMvHJIDrADXMwE7ZDvAlmArfdWTeq4oZm4Q7M34iyi7zvmKKwTWIaGmNAelCZXwE3fHgv+58qYbRE3I4bzJ8+y8s/PgLA2IedVlCbupiVT9G/b3iN8HdffYn7cr/Y0PlRgJQE90KmpgylizmKoyHF/QoTYMHlYWba4Q+/r4mgbjj4ye8x8vjTyLvBXd7+3SMA7BlpN8X9irgGUtpompVP0T/0fqhFa577H3qCa+HnEdgIFGLlATAhmIbG9R2K+xVHHpaULuYonYsQrv1OV2FwKOboMWkALrzwHW5dvoS88eJ/MD9Xx/UFY480ILaRpTUEjQOJpm6tzwnc4v6HjsOmLtBpSK6iDAEmtr41uNMwdsKsAWdqMPKgorfPp7rkcuX5TyAnn/83AI4ek8btdNARCE8yW3ZafGrD1aYI7uwkCGLCxsacJiXouqawTWbgKvMg3MSkDoydMCbfETA5cRl5L6jR2+fzwKiNQKkgXNZMnmnwT62aJapf/TLmP/+9gdZW22Yd4m0GVxwNeetURFi1MnUDCtsk9+3ME4UeMgo9dm93jONJe5iSTE5GK5H3T2jM7bpKmhNl3jq0cBJwZh1wkeaBUZsnJyejFUI2mtF9xqhcA5nvCBgsRqA1Ulptladh+xC4+bPMXpiENrUuoDQyS3+tEIUe5SXDmy8rSmciKreaUtIqcCIGx5NsH4LytJUpFRBC346Y3j4f1dXj0bPFQGhTRnnOASKGhxWE0O/+hNkLTXRRi6BN8e6rL3HyR//L7XCZpSVFR4eV/t/PBXRutmiG+kIee8KlsMUGQBqtQth0NTysKE9HlG86DN4foyNw8tDZ6SA7Ox0jlcySceWKoLvbJ5dPbnrvDv1L3yV47YdWe4mWfv79/+F2uAyQgQLYO2DNsrQkOHtRUas5VmtrGBhyeZs5KleaKgstGeivGzXQXwdcpIA4gIWFOtuHAOFi0NktXXWWrbcmoO7w0i8DIAfAQE/Ao4/nefG5KlHo8anPQ62mqFwRTJSq2XerlwGEkHjddcrTEAcKR1g/6+jyUB1dntWzA3E9thXFDkVWLqTLAddxiANIy5alJcGeo+0MDkXZZ4UtgIwZHIL9H3KJGzE0mbFlaSurPB0RhzGO70AM2woBqq0tzpxzcdn6V2d7vBZY8ls0maWjw3Dp7YiB/qj1W2VLJBmDzLH2rOxMbWUlsgt+6oMOkn9haQ3ShT0j7SzetbcpLxl+c9Lh+m2X8pLhv34e8McXFTPXEt+Sa6PyHy1jYtS/skEIWygeH4u4djXi3N/dFscHmJ7Lce7vEeOvbxyV/1iOg6zVHFtsaTK1vldx140kIax5ch584csuT34h4tCDku0drRJTsGcvKsZfEetHZeK371VcYEU2wN17IJfuNEBY1ndy9oT03frXsbcnguIhxROfNjz5VRudAGNHcxnQzs2CM+e1zYnOOmlKSCsLK9vEFmyt5iCvz/rC2tV2PN3dPo0FH4zewP5WiMwDgS1bcp79b3uH4KOPRnzkY63BsCGXGU1jwae728dJknkCVsjFxZi4obNKtbDLsLBQJ1iO172lBp49KXjzZUVQj7MmY3Vp3ZK92ixlrL5csByzsFCnsMuAWbHQ9VkfNT9XZ+GOR2ErmMDmqklgaspQPCAhXqu5uXcN46cC9p52yHcEdPV4XL/tAoZnfys5cz60FHDXcGA0otDrYoJVzq8kU1NWs307LD2llc3iokFFocdMSYnCcW2M0Tj+SnIdHtbWTKuw5TsChHSZnAOjFRDTudlKHT8VI6S9/YFRG5XN2kq5sLlYcDyJrmukL5k8H4j5uRilcg0mSgEPfsDF8Wwp/MCoZePzf1EcPK4xjZXU5Djw2c85TE1FXJ/101EA03O5BExEV49HcTRk5EHXEmUTVRgDQknOvyaBiAdGFTrSmc+VLuaIQoXa5LZxr17j/F+UOPjhyOiqDYL3HVOMvxJTuCoZHLJOLqXVnus7FA9B8VDq5C4/e6ZBFHp88SsuOMbSfz0BIpoIOg8z04J3yjFjJxROznKj9CUzV4WYn6uiciCHH/sWABOlKpUbltl1AIVeOPKw5PQbmplpx0ZhcmMTW6DpQ9Kdl5cMutH0PuG+NIDSjuj0G5ojD0sKvUlnr2y7d/oNq7nhw3uRuz/+DYYP7yWoG8ZfEUJrMMIGwuBOk4ErnYkgByLXWscn7oTrCwZ6AkzTe2MSjeVskVE6E2WgBncaTDpucOGt15WYn6uzyW1j12MnV/rK0z8d415Q4+FD7aQmFcI2JjNXRdYDpE0rxg5VSOr7KLGqUonpkvYPIam8p3nrVJR15YM7zUrTm4fSmUiMvxxng5aRx59GzC5FtOXjrBNPml6Kh5RJzSE9yzkX/uqxsFCnu9unsMuwrRDg5pOUJiTIBKyBoBrzXsWlckVke/Y91MBtd1rGBDPTjvjD72uknfj7v/42QV2tzC6axwTN4AhAR8kwRELlJsyUVMtsonl+sXpu0d3tM1iMKGy12tVRYn5/Lajhr/2ZvOhJZhdVY80iBEJq3nnhBxm4PSPtHB+LTK5jxZmla/NlWIXyTYelO401TO911+no8ti+Nc5K9Gx85YGO4dxrSkyUqhmo3V99lU2q0DztMU1DO9aA6+3zrbPeHxtgZeYgk6pZyLV5NX0XWopIAeFA5QZi/BXB/Fw9i8AUVBTSOh9rnSiC64VZQNxZ1qhcgz0j7YzuM/QPxEaqJuffYKqYmt6Gp6YyjzjzN8W1q1WaJ4q7P/4Ny3GJpjacwaa3d/2IW5cvceX5T7QMhXv7fHZvd1LnN07OwfESx09YXscQ1WMWlx2RjqGmb2iqSy4q12D48F7ue+TX9B45QKOeS+intab7fw4jgBs5U4wBAAAAAElFTkSuQmCC";
+  var walletLoadingAssets={}, walletLoadingPromises={};
+  function loadWalletLoadingAssets(theme){
+    if(walletLoadingAssets[theme]) return Promise.resolve(walletLoadingAssets[theme]);
+    if(walletLoadingPromises[theme]) return walletLoadingPromises[theme];
+    walletLoadingPromises[theme]=fetch("wallet-loading-"+theme+".json")
+      .then(function(r){ if(!r.ok) throw new Error("wallet loading asset"); return r.json(); })
+      .then(function(data){ walletLoadingAssets[theme]=data;
+        var el=document.getElementById("globalWalletLoading");
+        if(el&&el.dataset.theme===theme) el.innerHTML=walletLoadingHtml();
+        return data; })
+      .catch(function(){ delete walletLoadingPromises[theme]; return null; });
+    return walletLoadingPromises[theme];
+  }
   function walletLoadingHtml(){
-    return '<span class="walletLoading" aria-hidden="true">' +
-      '<svg class="walletLoadingSvg" viewBox="0 0 490 360" focusable="false">' +
-      '<defs>' +
-      '<linearGradient id="walletFrontGrad" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="var(--th-accent)"/><stop offset=".55" stop-color="var(--th-accent2)"/><stop offset="1" stop-color="var(--th-dark)"/></linearGradient>' +
-      '<linearGradient id="walletRearGrad" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="var(--th-accent2)"/><stop offset="1" stop-color="var(--th-dark)"/></linearGradient>' +
-      '<radialGradient id="walletCoinGrad" cx=".35" cy=".3" r=".85">' +
-      '<stop offset="0" stop-color="#fff0a6"/><stop offset=".45" stop-color="#ffc61a"/><stop offset="1" stop-color="#dd8a00"/></radialGradient>' +
-      '</defs>' +
-      '<g class="walletNarrow" transform="translate(49 0) scale(.8 1)">' +
-      '<ellipse class="walletShadow" cx="246" cy="343" rx="205" ry="13"/>' +
-      '<rect class="walletRear" x="62" y="85" width="368" height="125" rx="30"/>' +
-      '<path class="walletOpening" d="M82 194q6-87 52-89h238q42 2 44 89z"/>' +
-      '<path class="walletBill" d="M108 194l96-52 8 52z"/><path class="walletBillLine" d="M126 188l72-36"/></g>' +
-      '<g transform="translate(140 58)"><g class="walletCoinSvg coin1"><circle r="32"/><circle class="walletCoinRing" r="24"/><text y="12">$</text></g></g>' +
-      '<g transform="translate(248 58)"><g class="walletCoinSvg coin2"><circle r="44"/><circle class="walletCoinRing" r="34"/><text y="16">$</text></g></g>' +
-      '<g transform="translate(348 58)"><g class="walletCoinSvg coin3"><circle r="34"/><circle class="walletCoinRing" r="25"/><text y="13">$</text></g></g>' +
-      '<g class="walletNarrow" transform="translate(49 0) scale(.8 1)">' +
-      '<rect class="walletFront" x="24" y="176" width="438" height="164" rx="34"/>' +
-      '<path class="walletFold" d="M58 176h36v164H58q-34 0-34-34v-96q0-34 34-34z"/>' +
-      '<path class="walletStitch walletStitchTop" d="M100 198h326"/><path class="walletHighlight" d="M104 188h310"/>' +
-      '<path class="walletStitch walletStitchLeft" d="M48 214v104M74 214v104"/>' +
-      '<path class="walletCardLine" d="M122 252h188M122 292h188"/>' +
-      '<path class="walletCardLight" d="M122 258h188M122 298h188"/>' +
-      '<path class="walletStitch walletStitchBottom" d="M100 322h326"/>' +
-      '<rect class="walletStrap" x="322" y="238" width="150" height="64" rx="32"/>' +
-      '<path class="walletStitch walletStrapStitch" d="M350 252h82M350 288h82"/>' +
-      '<circle class="walletButton" cx="392" cy="270" r="20"/><circle class="walletButtonInner" cx="392" cy="270" r="8"/></g>' +
-      '</svg></span>';
+    var theme=currentTheme(), assets=walletLoadingAssets[theme]||{};
+    if(!assets.rear) loadWalletLoadingAssets(theme);
+    var coins=[["coinLane1","coinPhase1"],["coinLane2","coinPhase2"],
+      ["coinLane3","coinPhase3"],["coinLane1","coinPhase4"],
+      ["coinLane2","coinPhase5"],["coinLane3","coinPhase6"]].map(function(c){
+        return '<img class="walletCoinGif '+c[0]+' '+c[1]+'" src="'+WALLET_COIN_SRC+'" alt="" draggable="false">';
+      }).join("");
+    return '<span class="walletLoading" aria-hidden="true">'+
+      '<img class="walletRearGif" src="'+(assets.rear||"")+'" alt="" draggable="false">'+
+      coins+
+      '<img class="walletFrontGif" src="'+(assets.front||"")+'" alt="" draggable="false"></span>';
   }
   function serverLoadingHtml(){ return walletLoadingHtml(); }
   /* Davoud Dec 25: the approved coins-into-wallet animation is the
@@ -962,8 +965,11 @@
       el.className = "globalWalletLoading";
       el.setAttribute("role", "status");
       el.setAttribute("aria-busy", "true");
-      el.innerHTML = walletLoadingHtml();
       document.body.appendChild(el);
+    }
+    if (el.dataset.theme !== currentTheme()) {
+      el.dataset.theme = currentTheme();
+      el.innerHTML = walletLoadingHtml();
     }
     el.setAttribute("aria-label", t("checking"));
     var initialServerCheck = !spaces && !serverCheckFailed;
