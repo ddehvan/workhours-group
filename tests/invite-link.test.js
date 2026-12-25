@@ -20,7 +20,7 @@ ok(auth.includes('function canRegister(){ return inviteCanRegister() || bootstra
 ok(!auth.includes('id="tabUp"') && !auth.includes('id="tabIn"'),
    "no sign-in/create tabs at all (ورژن 3.14)");
 ok(auth.includes("var signupForm = canRegister() && !inviteLogin;"),
-   "valid invite link = create-account form first, login on request (2.28)");
+   "valid invite link = create-account form first, login on request (2.29)");
 ok(!auth.includes(': \'<div class="authTabs">'), "no unconditional auth tabs");
 ok(auth.includes('if (signup && !canRegister())'), "signup blocked without valid link");
 ok(auth.includes('var email = signup && inviteCanRegister() ? inviteLink.email'), "invite signup email locked to invited email");
@@ -34,7 +34,7 @@ ok(auth.includes('r.status === "pending" && r.email'), "only pending invitation 
 // personal link in invitation text / {link} variable
 ok(auth.includes('base+"?invite="+encodeURIComponent(id)'), "personal link built with invitation id");
 ok(auth.includes("id?personalInviteLink(id)"), "{link} variable is the personal link");
-ok(auth.includes("return WGSupa.sendInvitationEmail(row.id"), "auto email owner or manager (2.19)");
+ok(auth.includes("return WGSupa.sendInvitationEmail(row.id"), "auto email owner or manager (2.21)");
 ok(auth.includes('d.inviteId=inv.id||""'), "resend email carries invitation id");
 ok(!auth.includes('link:WGSupa.redirectTo()||location.href'), "bare app link no longer used for {link}");
 
@@ -111,3 +111,5 @@ for (const key of ["goToLogin:", "backToRegister:"]) {
   ok(count === 14, key + " in 14 languages (got " + count + ")");
 }
 ok(auth.includes('goToLogin:"حساب دارید؟ وارد شوید"'), "FA go-to-login exact");
+
+ok(auth.includes('var base="https://ddehvan.github.io/workhours-group/"'), "personal invite link always main app");

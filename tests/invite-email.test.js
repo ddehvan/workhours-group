@@ -60,7 +60,7 @@ has("body.invite_id || body.invitation_id || body.invitationId",
 has("WGSupa.sendInvitationEmail(inv.id",
   "resend passes pending invitation id (2.21)", auth);
 console.log("invite-email 2.21 regression ok");
-has('FUNCTION_VERSION = "2026-12-25-invitations-table-fix"', "deployed function marker");
+has('FUNCTION_VERSION = "2026-12-25-main-app-invite-link"', "deployed function marker");
 has("profiles?.[0]?.platform_owner === true", "platform manager explicitly allowed");
 assert.ok(!fn.includes("Only admins can send invites"), "stale admin-only error absent"); n++;
 console.log("platform-manager invite regression ok:", n);
@@ -156,3 +156,7 @@ has("/invitations?id=eq.${invitationId}&select=*",
   }
 }
 console.log("invitations live-table regression ok:", n);
+
+has("function mainAppLinks", "invite email links normalized to main app");
+has("workhours-group-dev/", "DEV invite links rewritten before email");
+has("mainAppLinks(String(firstField", "supplied invite text normalized server-side");

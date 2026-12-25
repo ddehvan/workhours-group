@@ -787,7 +787,7 @@
     }catch(e){}
   }
   function personalInviteLink(id){
-    var base=WGSupa.redirectTo()||location.href.split("?")[0];
+    var base="https://ddehvan.github.io/workhours-group/";
     return id ? base+"?invite="+encodeURIComponent(id) : base;
   }
 

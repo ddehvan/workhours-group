@@ -14,7 +14,7 @@
 // a send; assistant_manager/deputy and employees cannot.
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
-const FUNCTION_VERSION = "2026-12-25-invitations-table-fix";
+const FUNCTION_VERSION = "2026-12-25-main-app-invite-link";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -92,6 +92,11 @@ function esc(s: string): string {
 }
 
 const APP_LINK = "https://ddehvan.github.io/workhours-group/";
+function mainAppLinks(value: string): string {
+  return value
+    .replaceAll("https://ddehvan.github.io/workhours-group-dev/", APP_LINK)
+    .replaceAll("https://ddehvan.github.io/workhours-group/dev/", APP_LINK);
+}
 
 // 4.72 payload audit. The client sends compatibility aliases for
 // every field. Aliases, when present, must agree with each other;
@@ -305,7 +310,7 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
   }
   const subject = String(firstField(body, ["subject", "title"]) ||
     "Payroll invitation").replace(/[\r\n]+/g, " ").slice(0, 160);
-  const text = String(firstField(body, ["text", "body", "message"]))
+  const text = mainAppLinks(String(firstField(body, ["text", "body", "message"])))
     .slice(0, 8000);
   if (!text.trim()) return fail("request_body", "MISSING_TEXT", "Missing message text", 400);
 
