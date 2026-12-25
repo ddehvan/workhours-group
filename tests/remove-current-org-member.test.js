@@ -49,13 +49,13 @@ for (const name of ["schema.sql", "setup.sql"]) {
   ok(body.trimEnd().endsWith("commit;"), name + " ends complete");
 }
 ok(fs.readFileSync(path.join(root, "index.html"), "utf8")
-     .includes("Version 4.92"), "normal version");
+     .includes("Version 4.94"), "normal version");
 ok(fs.readFileSync(path.join(root, "sw.js"), "utf8")
-     .includes("workhours-group-v326"), "normal cache");
+     .includes("workhours-group-v328"), "normal cache");
 ok(fs.readFileSync(path.join(dev, "index.html"), "utf8")
-     .includes("DEV 3.03"), "DEV version");
+     .includes("DEV 3.05"), "DEV version");
 ok(fs.readFileSync(path.join(dev, "sw.js"), "utf8")
-     .includes("workhours-group-dev-v197"), "DEV cache");
+     .includes("workhours-group-dev-v199"), "DEV cache");
 
 // Live-schema guard: uuid memberships only, no parallel tables.
 ok(sql.includes("public.memberships(id uuid, org_id uuid"),"live memberships uuid documented");
@@ -63,3 +63,6 @@ ok(sql.includes("Live memberships uuid schema not found"),"live memberships uuid
 ok(!/create table[^;]*(organization_memberships|organization_invites)/i.test(sql),"no parallel membership tables");
 ok(!/\bbigint\b/i.test(sql.replace(/--[^\n]*/g,"")),"no bigint org ids");
 console.log("remove-current-org-member", n, "ok");
+
+for (const dir of [root, dev]) { const auth = fs.readFileSync(path.join(dir, "auth.js"), "utf8"); ok(auth.includes("if(!m||!m.membership_id||m.user_id===me)"), dir + " selected remove hidden without membership"); ok(auth.includes("(m.membership_id?"), dir + " invitee remove hidden without membership"); }
+console.log("remove hidden without membership ok");
