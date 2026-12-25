@@ -615,9 +615,9 @@ body.branchMapOpen{overflow:hidden}
 .branchMapCanvas .maplibregl-marker{display:none!important}
 .branchMapRadiusCircle{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);border:3px solid var(--th-accent2);border-radius:50%;background:color-mix(in srgb,var(--th-accent) 18%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);pointer-events:none}
 .branchMapRadiusCircle[hidden]{display:none}
-.branchMapPin{position:absolute;left:50%;top:50%;z-index:4;width:42px;height:42px;margin:-42px 0 0 -21px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.branchMapPin{position:absolute;left:50%;top:50%;z-index:4;width:42px;height:42px;margin:-20px 0 0 -21px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
 .branchMapPin span{display:block;width:34px;height:34px;margin:0 auto;background:var(--th-accent);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
-.branchMapPin span::after{content:"";display:block;width:12px;height:12px;margin:8px auto;background:#fff;border-radius:50%}
+.branchMapPin span::after{content:"";display:block;width:12px;height:12px;margin:11px auto;background:#fff;border-radius:50%}
 .branchMapExactPoint{position:absolute;left:50%;top:50%;z-index:6;width:16px;height:16px;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:#d90000;box-shadow:0 0 0 2px rgba(0,0,0,.75),0 2px 7px rgba(0,0,0,.45);pointer-events:none}
 .branchMapExactPoint::before,.branchMapExactPoint::after{content:"";position:absolute;left:50%;top:50%;z-index:-1;background:rgba(217,0,0,.9);box-shadow:0 0 0 1px rgba(255,255,255,.9);transform:translate(-50%,-50%)}
 .branchMapExactPoint::before{width:38px;height:2px}
