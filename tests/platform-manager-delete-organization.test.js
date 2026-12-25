@@ -12,7 +12,8 @@ for(const dir of [root,dev]){
  ok(!auth.includes("deleteCurrentOrgCard"),dir+" no definitions delete card");
  ok(auth.includes("if(!o||!(spaces&&spaces.owner))return;"),dir+" platform manager only action");
  ok(auth.includes('data-delete-org="\'+esc(o.id)'),dir+" platform org list button");
- ok(auth.includes("removeSelectedMemberHtml(o)"),dir+" remove from org in definitions members drawer");
+ ok(auth.includes("roleBody+removeSelectedMemberHtml(o)"),dir+" remove from org at bottom of member settings");
+ ok(!auth.includes('accessPersonHtml(o,"combo")+removeSelectedMemberHtml(o)'),dir+" remove button not under person selector");
  ok(auth.includes('t("removeFromOrg")'),dir+" remove from org label");
 }
 const sql=fs.readFileSync(path.join(root,"supabase/platform-manager-delete-organization.sql"),"utf8");
@@ -23,8 +24,8 @@ for(const f of ["schema.sql","setup.sql","block-organization.sql","org-delete-ca
  const s=fs.readFileSync(path.join(root,"supabase",f),"utf8");
  ok(!/(^|[^\-])manager-delete-organization\.sql/.test(s),f+" no manager SQL reference");
 }
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 4.73"),"normal version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v307"),"normal cache");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 2.85"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v179"),"DEV cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 4.74"),"normal version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v308"),"normal cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 2.86"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v180"),"DEV cache");
 console.log("platform-manager-delete-organization",n,"ok");

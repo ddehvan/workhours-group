@@ -1912,8 +1912,8 @@
     return memberEditFormHtml(m,true);
   }
   function removeSelectedMemberHtml(o){
-    /* Davoud Dec 23: «حذف از مجموعه» inside تعاریف > اعضای مجموعه
-       drawer, for the selected member only. */
+    /* Davoud Dec 24: «حذف از مجموعه» at the bottom of
+       تنظیمات کاربر و نقش, for the selected member only. */
     if(!o||!spaces||spaces.owner||!canEditUsers()) return "";
     var row=(orgMemberRows||[]).find(function(m){return m.membership_id===accessPersonSel;});
     var m=row?orgMemberAsMember(row):(memberRows||[]).find(function(x){return x.membership_id===accessPersonSel;});
@@ -1965,7 +1965,7 @@
       '<details class="memberOuterFold" id="orgMembersFold"'+
       (memberFoldOpen.orgMembersFold?" open":"")+'><summary><h2>'+
       t("orgMembersTitle")+'</h2></summary>'+
-      accessPersonHtml(o,"combo")+removeSelectedMemberHtml(o)+
+      accessPersonHtml(o,"combo")+
       (accessBody.indexOf("accessPersonTypeChoice")>=0?
         memberNestedFold("memberAccessFold",t("accessTab"),
           accessBody):"")+
@@ -1979,7 +1979,7 @@
       (salesBody?memberNestedFold("memberSalesFold",
         t("reportSalesOf"),salesBody):"")+
       memberNestedFold("memberUserRoleFold",t("memberUserRoleSettings"),
-        roleBody)+
+        roleBody+removeSelectedMemberHtml(o))+
       '</details></section>'+
       /* Davoud Dec 23: role defaults/custom roles are not about
          one member; own collapsible in تعاریف, outside اعضای مجموعه. */
