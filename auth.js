@@ -5276,7 +5276,7 @@
       selected:restoredPoint||(hasOld?{lat:oldLat,lng:oldLng}:fallback),
       zoom:restoredPoint?Math.max(3,Math.min(19,Number(restoreDraft.zoom)||16)):(hasOld?16:12),
       touched:!!restoredPoint,closed:false,map:null,nativeMap:null,busy:0,locating:false,locateSeq:0,
-      importSeq:0,importedAddress:"",radiusM:radiusM,googleWeb:null
+      importSeq:0,activeImportSeq:0,importedAddress:"",radiusM:radiusM,googleWeb:null
     };
     var wrap=document.createElement("div");
     wrap.className="branchMapBackdrop";
@@ -5715,6 +5715,7 @@
       var valid=mapValidPoint(point&&point.lat,point&&point.lng);
       if(!valid){showMsg(t("mapPasteInvalid"));return false;}
       searchSeq++;state.importSeq++;
+      pasteBtn.disabled=false;pasteBtn.setAttribute("aria-busy","false");
       if(searchTimer)clearTimeout(searchTimer);
       if(searchController)searchController.abort();
       closeSuggestions();showMsg("");
@@ -5729,15 +5730,18 @@
     }
     function runImportedAddressSearch(rawText){
       var plan=mapImportedSearchPlan(rawText);
-      var seq=++state.importSeq;
+      var seq=++state.importSeq;state.activeImportSeq=seq;
       pasteBtn.disabled=true;pasteBtn.setAttribute("aria-busy","true");
       showMsg("");busy(1);showSearchNote(t("mapSearching"));
       var index=0;
       function finish(found){
         busy(-1);
-        if(seq===state.importSeq&&!state.closed){
-          pasteBtn.disabled=false;
-          pasteBtn.setAttribute("aria-busy","false");
+        if(seq===state.activeImportSeq){
+          state.activeImportSeq=0;
+          if(!state.closed){
+            pasteBtn.disabled=false;
+            pasteBtn.setAttribute("aria-busy","false");
+          }
         }
         return found;
       }
@@ -5792,7 +5796,7 @@
       }
       if(parsed.type==="short"){
         var tryResolver=function(){
-          var seq=++state.importSeq;
+          var seq=++state.importSeq;state.activeImportSeq=seq;
           pasteBtn.disabled=true;pasteBtn.setAttribute("aria-busy","true");
           showMsg("");closeSuggestions();busy(1);
           return mapResolveGoogleShortLink(parsed.url).then(function(result){
@@ -5811,9 +5815,12 @@
             return false;
           }).then(function(done){
             busy(-1);
-            if(seq===state.importSeq&&!state.closed){
-              pasteBtn.disabled=false;
-              pasteBtn.setAttribute("aria-busy","false");
+            if(seq===state.activeImportSeq){
+              state.activeImportSeq=0;
+              if(!state.closed){
+                pasteBtn.disabled=false;
+                pasteBtn.setAttribute("aria-busy","false");
+              }
             }
             return done;
           });

@@ -199,8 +199,8 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.36':'Version 5.26'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v230':'workhours-group-v360'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.37':'Version 5.27'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v231':'workhours-group-v361'),'cache bumped');
 
 // Google Maps copy/paste trial: branch picker only.
 ok(str.fa.mapPasteGoogle==='چسباندن آدرس یا لینک نقشه','Persian paste button exact');
@@ -214,6 +214,10 @@ ok(css.includes('.branchMapGoogleBtn{position:absolute;z-index:8;right:14px;bott
 ok(!sharedView.includes('branchMapGoogleBtn')&&!sharedView.includes('branchMapPasteBtn'),'no Google/paste buttons on branch show or clock maps');
 ok(picker.includes('class="branchMapPasteBtn"')&&picker.includes('t("mapPasteGoogle")'),'paste button in picker');
 ok(picker.includes('navigator.clipboard.readText()')&&picker.includes('mapPasteClipboardDenied'),'clipboard denial focuses manual paste path');
+ok(picker.includes('state.activeImportSeq=seq')&&picker.includes('seq===state.activeImportSeq'),'paste busy state tracked separately from import invalidation');
+ok(picker.includes('pasteBtn.disabled=false;pasteBtn.setAttribute("aria-busy","false");\n      if(searchTimer)'),'successful paste re-enables paste button for next tap');
+ok((picker.match(/state\.activeImportSeq=0/g)||[]).length>=2,'address and short-link paste reset busy state in finish paths');
+ok(picker.includes('pasteBtn.onclick=function()')&&!picker.includes('pasteBtn.onclick=null'),'paste handler remains reusable after success failure or denial');
 ok(picker.includes('e.clipboardData.getData("text")')&&picker.includes('importGooglePaste(text)'),'paste event auto-imports');
 ok(!picker.includes('saveBranchMapGoogleDraft(state,searchInput.value)'),'embedded Google opening needs no draft navigation');
 ok(picker.includes('state.googleWeb=overlay')&&picker.includes('wrap.appendChild(overlay)'),'Google web modal opens inside picker');
