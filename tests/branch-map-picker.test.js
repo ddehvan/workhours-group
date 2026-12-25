@@ -8,7 +8,7 @@ let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
 function extractObj(name){let i=a.indexOf('var '+name+'=');if(i<0)i=a.indexOf('var '+name+' =');ok(i>=0,name);i=a.indexOf('{',i);let d=0,q=null,e=false;for(let j=i;j<a.length;j++){const c=a[j];if(q){if(e)e=false;else if(c==='\\')e=true;else if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`'){q=c;continue}if(c==='{')d++;if(c==='}'&&--d===0)return eval('('+a.slice(i,j+1)+')')}throw new Error('extract '+name)}
 const langs=['en','fr','tr','fa','az','es','ru','ar','pa','hi','zh','it','tl','uk'];
 const str=extractObj('MAP_PICKER_STR');
-const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid'];
+const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching'];
 for(const l of langs){ok(str[l],'language '+l);for(const k of keys)ok(typeof str[l][k]==='string'&&str[l][k].length>1,l+' '+k)}
 ok(str.fa.chooseOnMap==='انتخاب از روی نقشه','Persian button exact');
 ok(str.fa.mapRadius==='شعاع محدوده: {radius} متر','Persian radius label exact');
@@ -86,7 +86,50 @@ ok(mapRadiusDiameterPx(100,43.6532,15)<mapRadiusDiameterPx(100,43.6532,16)*0.51,
 for(const bad of ['',0,-1,NaN,'abc',null])ok(mapRadiusDiameterPx(bad,43.6532,16)===0,'invalid radius no diameter '+bad);
 const px=mapPixelFromPoint(center,moved,16,390,420);
 ok(Math.abs(px.x-295)<0.01&&Math.abs(px.y-210)<0.01,'marker pixel round-trip');
+
+// Smart Google-like autocomplete + always-English address direction.
+ok(a.includes('branchMapSearchWrap')&&css.includes('.branchMapResults{position:absolute;top:calc(100% + 6px)'),'suggestions directly below search box');
+ok(a.includes('searchInput.addEventListener("input"')&&a.includes('},350);'),'live suggestions debounced while typing');
+ok(a.includes('q.length<3'),'minimum query length');
+ok(a.includes('seq!==searchSeq')&&a.includes('searchController.abort()'),'stale responses ignored and cancelled');
+ok(a.includes('searchCache[cacheKey]'),'suggestion cache dedupe');
+ok(a.includes('mapSearching')&&a.includes('showSearchNote(t("mapSearching"))'),'in-picker loading note');
+ok(a.includes('role="combobox"')&&a.includes('role="listbox"')&&a.includes('role="option"'),'combobox semantics');
+ok(a.includes('ArrowDown')&&a.includes('ArrowUp')&&a.includes('searchActive'),'keyboard navigation');
+ok(a.includes('if(!results.hidden){closeSuggestions();searchInput.focus();}'),'escape closes suggestions before picker');
+ok(a.includes('!searchWrap.contains(e.target)'),'outside tap closes suggestions');
+ok(a.includes('chooseSuggestion(0)'),'enter/search chooses first result');
+ok(a.includes('searchInput.value=suggestionLabel(r)'),'selecting fills search field');
+ok(a.includes('branchMapResultPrimary')&&a.includes('branchMapResultSecondary'),'primary and secondary suggestion context');
+ok(css.includes('.branchMapResults button[dir="ltr"]{direction:ltr;text-align:left}'),'English suggestions LTR left');
+ok(a.includes('mapTextDirection("",lang())'),'empty search follows app language');
+ok(a.includes('var dir=mapTextDirection(searchInput.value,lang())')&&a.includes('searchInput.style.textAlign=dir==="rtl"?"right":"left"'),'search direction auto-detects typed text');
+ok(a.includes('var dir=mapTextDirection(parts.primary+" "+parts.secondary,lang());'),'suggestion row direction follows displayed text');
+ok(a.includes('mapSearchUrl(q,state.center,"en")'),'geocoder English results');
+ok(a.includes('reverse?format=jsonv2&addressdetails=1&accept-language=en'),'reverse address English');
+ok(a.includes('id="branchAddress"')&&a.includes('dir="ltr" style="text-align:left"'),'branch address field LTR left');
+ok(a.includes('<span dir="ltr" style="text-align:left">\'+esc(b.address'),'branch address display LTR left');
+const hs=a.indexOf('function mapTextDirection'),he=a.indexOf('function openBranchMapPicker');
+ok(hs>=0&&he>hs,'search helpers');
+eval(a.slice(hs,he));
+ok(mapTextDirection('Toronto','en')==='ltr','English app LTR');
+ok(mapTextDirection('','en')==='ltr'&&mapTextDirection('','fa')==='rtl'&&mapTextDirection('','ar')==='rtl','empty follows app language');
+ok(mapTextDirection('تهران','fa')==='rtl'&&mapTextDirection('تهران','en')==='rtl','Persian typing RTL right');
+ok(mapTextDirection('الرياض','ar')==='rtl'&&mapTextDirection('الرياض','en')==='rtl','Arabic typing RTL right');
+ok(mapTextDirection('90210','fa')==='ltr','ZIP in Persian app LTR');
+ok(mapTextDirection('تهران','fa')==='rtl','Persian text direction helper');
+ok(mapTextDirection('L4C 3P5','fa')==='ltr','postal in Persian app LTR');
+ok(normalizeMapSearchQuery('l4c3p5')==='L4C 3P5','Canadian postal no space normalized');
+ok(normalizeMapSearchQuery('l4c 3p5')==='L4C 3P5','Canadian postal spaced normalized');
+ok(normalizeMapSearchQuery('l4c3')==='L4C 3','partial Canadian postal normalized');
+ok(normalizeMapSearchQuery('90210')==='90210','ZIP kept');
+ok(mapSearchUrl('l4c3p5',center,'en').includes('countrycodes=ca'),'Canadian postal biased to Canada');
+ok(mapSearchUrl('90210',center,'en').includes('countrycodes=us'),'ZIP biased to US');
+ok(mapSearchUrl('Yonge St',center,'en').includes('viewbox=')&&mapSearchUrl('Yonge St',center,'en').includes('bounded=0'),'partial address biased to map without excluding');
+ok(mapSearchUrl('Yonge',center,'en').includes('accept-language=en'),'search URL English');
+const parts=mapSuggestionParts({name:'Berre Furniture',display_name:'Berre Furniture, Richmond Hill, Ontario, L4C 3P5, Canada',address:{city:'Richmond Hill',state:'Ontario',postcode:'L4C 3P5',country:'Canada'}});
+ok(parts.primary==='Berre Furniture'&&parts.secondary.includes('L4C 3P5'),'suggestion primary secondary parts');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.23':'Version 5.13'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v217':'workhours-group-v347'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.24':'Version 5.14'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v218':'workhours-group-v348'),'cache bumped');
 console.log('branch-map-picker',n,'checks passed');
