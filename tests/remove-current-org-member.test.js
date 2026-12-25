@@ -17,7 +17,7 @@ for (const dir of [root, dev]) {
      dir + " invitee removes only current org");
   ok(auth.includes('t("memberRemoved")'), dir + " removed message");
   for (const gone of ["confirmDeleteUser", "userDeleted",
-                      "deleteDescendantUser", "deleteMyInviteeLink"])
+                      "deleteDescendantUser", "deleteMyInviteeLink", "deleteMyInvitee"])
     ok(!auth.includes(gone), dir + " no whole-account " + gone);
   ok(client.includes('"/rest/v1/rpc/remove_invitee_link_current_org"'),
      dir + " current-org RPC client");
@@ -49,13 +49,13 @@ for (const name of ["schema.sql", "setup.sql"]) {
   ok(body.trimEnd().endsWith("commit;"), name + " ends complete");
 }
 ok(fs.readFileSync(path.join(root, "index.html"), "utf8")
-     .includes("Version 4.62"), "normal version");
+     .includes("Version 4.92"), "normal version");
 ok(fs.readFileSync(path.join(root, "sw.js"), "utf8")
-     .includes("workhours-group-v296"), "normal cache");
+     .includes("workhours-group-v326"), "normal cache");
 ok(fs.readFileSync(path.join(dev, "index.html"), "utf8")
-     .includes("DEV 2.74"), "DEV version");
+     .includes("DEV 3.03"), "DEV version");
 ok(fs.readFileSync(path.join(dev, "sw.js"), "utf8")
-     .includes("workhours-group-dev-v168"), "DEV cache");
+     .includes("workhours-group-dev-v197"), "DEV cache");
 
 // Live-schema guard: uuid memberships only, no parallel tables.
 ok(sql.includes("public.memberships(id uuid, org_id uuid"),"live memberships uuid documented");

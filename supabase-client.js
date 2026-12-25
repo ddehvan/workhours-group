@@ -254,8 +254,8 @@ var WGSupa = (function () {
     var useAuth = auth !== false;
     /* ورژن 2.45: before any server write, re-check the account so a
        user blocked/deleted while signed in cannot keep acting until
-       logout. Blocked/deleted: notify the portal (wg-account-*) to
-       force sign-out, and refuse the write. */
+       logout. Blocked/deleted: notify the portal (wg-account-*),
+       hide organizations for blocked, sign out deleted, refuse write. */
     if (method !== "GET" && useAuth && session() && retried !== "account-checked" &&
         path.indexOf("/auth/") !== 0 && path.indexOf("my_blocked") === -1) {
       return api.checkAccount().then(function (r) {
@@ -343,12 +343,12 @@ var WGSupa = (function () {
       if (typeof history !== "undefined" && history.replaceState)
         history.replaceState(null, "", location.pathname + location.search);
       if (!p.access_token)
-        return Promise.resolve({ error: p.error_description || p.error || "Confirmation link failed" });
+        return Promise.resolve({ error: p.error_description || p.error || "Confirmation link failed", type: p.type || "" });
       saveSession({ access_token: p.access_token, refresh_token: p.refresh_token || null,
         expires_at: Date.now() + (parseInt(p.expires_in, 10) || 3600) * 1000, user: null });
       return api.me().then(function (u) {
         var s = session(); if (s) { s.user = u; saveSession(s); }
-        return { signedIn: true, user: u };
+        return { signedIn: true, user: u, type: p.type || "", recovery: p.type === "recovery" };
       }).catch(function (e) { saveSession(null); return { error: e.message }; });
     },
     /* Anon-safe check of a personal invitation link (invite_link_info RPC):
@@ -372,6 +372,21 @@ var WGSupa = (function () {
     signIn: function (email, password) {
       return req("POST", "/auth/v1/token?grant_type=password",
         { email: email, password: password }, false).then(storeAuth);
+    },
+    /* Forgot password: Supabase Auth emails a recovery link. The
+       response is intentionally generic, so the UI never reveals
+       whether an account exists or is blocked. */
+    requestPasswordReset: function (email) {
+      var to = api.redirectTo();
+      return req("POST", "/auth/v1/recover" +
+        (to ? "?redirect_to=" + encodeURIComponent(to) : ""),
+        { email: email }, false);
+    },
+    /* The recovery link signs the user in with type=recovery; this
+       updates the password on that authenticated recovery session. */
+    resetPassword: function (newPassword) {
+      if (!api.user()) return Promise.reject(new Error("not signed in"));
+      return req("PUT", "/auth/v1/user", { password: newPassword });
     },
     /* Change password: re-authenticate with the current password first,
        then update it on the server. Wrong current password is flagged. */
@@ -755,14 +770,7 @@ var WGSupa = (function () {
     removeMember: function (id) {
       return req("DELETE", "/rest/v1/memberships?id=eq." + id, null, true,
         { "Prefer": "return=representation" }); },
-    /* ورژن 2.23 (Davoud Dec 20): حذف in «کسانی که من دعوت کرده‌ام»
-       deletes the WHOLE user account, block stops sign-in, and each
-       organization membership can be removed separately. Server-side
-       RPCs in supabase/delete-block-user.sql enforce inviter-only. */
-    deleteMyInvitee: function (membershipId) {
-      return req("POST", "/rest/v1/rpc/delete_my_invitee",
-        { p_membership: membershipId });
-    },
+    /* No whole-user deletion: only remove from an organization. */
     setMyInviteeBlocked: function (membershipId, blocked) {
       return req("POST", "/rest/v1/rpc/set_my_invitee_blocked",
         { p_membership: membershipId, p_blocked: !!blocked });
@@ -774,8 +782,8 @@ var WGSupa = (function () {
         .then(function (r) { return r === true; })
         .catch(function () { return false; });
     },
-    /* ورژن 2.45 (Davoud: «اگر کاربری بلاک یا حذف شود باید از پرتال
-       خارج شود»): while signed in, the portal re-checks the account.
+    /* While signed in, the portal re-checks the account. Blocked
+       stays signed in with organizations hidden; deleted signs out.
        Deleted user: /auth/v1/user fails (refresh cannot revive a
        deleted account) -> {deleted:true} and the session is cleared.
        Blocked user: my_blocked RPC -> {blocked:true}. Network errors
@@ -797,13 +805,17 @@ var WGSupa = (function () {
           return { signedIn: true, blocked: !!blocked };
         });
       }).catch(function (e) {
-        var text = String((e && (e.message || (e.data && (e.data.code || e.data.message)))) || "");
+        var text = String((e && (e.message || (e.data && (e.data.code || e.data.error_code || e.data.message || e.data.msg || e.data.error_description)))) || "") + " " + String((e && e.data && (e.data.error_code || e.data.code)) || "");
         /* Only an explicit user_not_found proves deletion. A 401 after
            iOS sleep, a deferred refresh, 403/404, or a network failure
            must not sign a healthy user out; caller retries next poll. */
-        if (/user_not_found|user not found/i.test(text)) {
+        if (/user_not_found|user not found|user from sub claim in jwt does not exist/i.test(text)) {
           saveSession(null);
           return { deleted: true };
+        }
+        if (/session_not_found|session from session_id claim in jwt does not exist|bad_jwt/i.test(text)) {
+          saveSession(null);
+          return { sessionInvalid: true };
         }
         throw e;
       }).then(function (r) {
