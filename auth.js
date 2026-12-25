@@ -993,13 +993,23 @@
       (statusKey === "checking" || !!WGSupa.user());
     var loadingActive = !!(initialServerCheck || networkLoading ||
       localLoadingBusy());
-    el.hidden = !loadingActive;
     el.setAttribute("aria-busy", loadingActive ? "true" : "false");
-    if (document.body) {
-      document.body.classList.toggle("walletLoadingExclusive",
-        loadingActive);
-      Array.prototype.forEach.call(document.body.children,
-        function (child) { if (child !== el) child.inert = loadingActive; });
+    /* Order matters: elements leave before the animation appears,
+       and the animation leaves before the elements appear. */
+    if (loadingActive) {
+      if (document.body) {
+        document.body.classList.add("walletLoadingExclusive");
+        Array.prototype.forEach.call(document.body.children,
+          function (child) { if (child !== el) child.inert = true; });
+      }
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+      if (document.body) {
+        document.body.classList.remove("walletLoadingExclusive");
+        Array.prototype.forEach.call(document.body.children,
+          function (child) { if (child !== el) child.inert = false; });
+      }
     }
   }
   window.addEventListener("wg-loading", function (event) {

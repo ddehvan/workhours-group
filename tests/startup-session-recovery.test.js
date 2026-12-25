@@ -10,7 +10,7 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const dev = client.includes("wg-dev-supa-session");
 const KEY = dev ? "wg-dev-supa-session" : "wg-supa-session";
-const expected = dev ? "3.17" : "5.07";
+const expected = dev ? "3.18" : "5.08";
 
 const canonical = (app.match(/WG_APP_VERSION = "([0-9.]+)"/) || [])[1];
 t("canonical version", canonical === expected);
@@ -18,7 +18,7 @@ const labels = [...app.matchAll(/"version": "[^"]*?([0-9]+\.[0-9]+)"/g)].map(m =
 t("all 14 localized labels match canonical",
   labels.length === 14 && labels.every(v => v === expected));
 t("index version matches", index.includes(expected));
-t("cache bumped", sw.includes(dev ? "workhours-group-dev-v211" : "workhours-group-v341"));
+t("cache bumped", sw.includes(dev ? "workhours-group-dev-v212" : "workhours-group-v342"));
 t("version check uses canonical and newer-only",
   auth.includes("WG_APP_VERSION") && auth.includes("versionIsNewer(m[1], currentAppVersion())"));
 t("signed-in loading is coins into wallet, retry only on failure",

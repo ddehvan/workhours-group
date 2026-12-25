@@ -55,9 +55,9 @@ ok(css.includes("overflow:hidden"),"coins enter from top edge of frame");
 ok(a.includes("initialServerCheck"),"first check uses the one global wallet");
 ok(!a.includes("inlineServerCheck"),"no inline server-check wallet");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.17":"Version 5.07"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v211":"workhours-group-v341"),"cache");
-// Regression 5.07: wallet state exists before first loadUserPrefs(),
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.18":"Version 5.08"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v212":"workhours-group-v342"),"cache");
+// Regression 5.08: wallet state exists before first loadUserPrefs(),
 // whose applyTheme() starts the wallet asset load. In 5.01 the
 // state was initialised hundreds of lines later, so startup threw
 // before render() and the page stayed blank with no wallet.
@@ -75,13 +75,16 @@ ok(renderStart>=0&&a.indexOf("syncGlobalLoading();",renderStart)<a.indexOf("host
    "wallet shown before page rebuild");
 // Davoud Dec 25: loading is exclusive — either the animation or
 // the elements, never the animation over the elements (login form).
-ok(a.includes('document.body.classList.toggle("walletLoadingExclusive"'),"exclusive loading class toggled");
-ok(a.includes("child.inert = loadingActive"),"page elements inert while loading");
+ok(a.includes('document.body.classList.add("walletLoadingExclusive")')&&a.includes('document.body.classList.remove("walletLoadingExclusive")'),"exclusive loading class toggled");
+ok(a.includes("child.inert = true")&&a.includes("child.inert = false"),"page elements inert while loading");
 ok(css.includes("body.walletLoadingExclusive>*:not(#globalWalletLoading){visibility:hidden!important}"),"page elements hidden while loading");
 ok(css.includes("pointer-events:auto;background:linear-gradient(160deg,var(--th-bg1)"),"loading screen opaque and blocks input");
 ok(!css.includes(".globalWalletLoading{position:fixed;inset:0;height:100dvh;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:none;background:transparent}"),"no transparent overlay over elements");
-ok(a.includes('el.hidden = !loadingActive'),"animation or elements, one at a time");
+ok(a.includes("el.hidden = false")&&a.includes("el.hidden = true"),"animation or elements, one at a time");
 ok(a.includes('statusKey === "checking" || !!WGSupa.user()'),"no lingering wallet after login elements appear");
 ok(!a.includes('var initialServerCheck = !spaces && !serverCheckFailed;'),"signed-out null spaces does not keep wallet forever");
 ok(css.includes("body.walletLoadingExclusive>*:not(#globalWalletLoading)"),"all app loading exclusive incl invitations");
+const loadSync=a.slice(a.indexOf("var loadingActive"),a.indexOf('window.addEventListener("wg-loading"'));
+ok(loadSync.indexOf('classList.add("walletLoadingExclusive")')<loadSync.indexOf("el.hidden = false"),"elements leave before animation appears");
+ok(loadSync.indexOf("el.hidden = true")<loadSync.indexOf('classList.remove("walletLoadingExclusive")'),"animation leaves before elements appear");
 console.log("coin-wallet-loading",n,"passed");
