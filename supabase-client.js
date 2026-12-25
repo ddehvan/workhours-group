@@ -71,7 +71,7 @@ var WGSupa = (function () {
      coins dropping into the wallet. The 30-second account guard and
      silent session refresh are background work and stay invisible;
      the operation that follows them is tracked normally. */
-  var loadingCount = 0, loadingTimer = null, loadingVisible = false;
+  var loadingCount = 0, loadingTimer = null, loadingSettleTimer = null, loadingVisible = false;
   function emitLoading() {
     try {
       window.dispatchEvent(new CustomEvent("wg-loading",
@@ -85,6 +85,7 @@ var WGSupa = (function () {
         p.indexOf("/rest/v1/rpc/my_blocked") === 0)
       return function () {};
     loadingCount++;
+    if (loadingSettleTimer) { clearTimeout(loadingSettleTimer); loadingSettleTimer = null; }
     if (!loadingVisible && !loadingTimer) {
       loadingTimer = setTimeout(function () {
         loadingTimer = null;
@@ -99,7 +100,12 @@ var WGSupa = (function () {
       loadingCount = Math.max(0, loadingCount - 1);
       if (!loadingCount) {
         if (loadingTimer) { clearTimeout(loadingTimer); loadingTimer = null; }
-        if (loadingVisible) { loadingVisible = false; emitLoading(); }
+        if (loadingVisible && !loadingSettleTimer) {
+          loadingSettleTimer = setTimeout(function () {
+            loadingSettleTimer = null;
+            if (!loadingCount && loadingVisible) { loadingVisible = false; emitLoading(); }
+          }, 160);
+        }
       }
     };
   }

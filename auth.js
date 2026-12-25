@@ -918,7 +918,7 @@
       .then(function(r){ if(!r.ok) throw new Error("wallet loading asset"); return r.json(); })
       .then(function(data){ walletLoadingAssets[theme]=data;
         var el=document.getElementById("globalWalletLoading");
-        if(el&&el.dataset.theme===theme) el.innerHTML=walletLoadingHtml();
+        if(el&&currentTheme()===theme){ el.dataset.theme=theme; el.innerHTML=walletLoadingHtml(); }
         return data; })
       .catch(function(){ delete walletLoadingPromises[theme]; return null; });
     return walletLoadingPromises[theme];
@@ -944,9 +944,17 @@
      backup, saves) are read from the busy flags on every render.
      Only one wallet is shown, centred and half the former
      size; there are no inline copies in header, card or photo.
-     Davoud Dec 25: loading is exclusive — either the animation
-     or the page elements, never the animation over the elements. */
-  var networkLoading = false;
+     Davoud Dec 25: full load is wallet only on an empty screen
+     until loading is complete; small load keeps the elements
+     visible under a small wallet overlay. */
+  var networkLoading = false, fullLoadingCount = 0;
+  function beginFullLoading(){
+    fullLoadingCount++;
+    var done=false;
+    return function(){ if(done)return; done=true;
+      fullLoadingCount=Math.max(0,fullLoadingCount-1);
+      syncGlobalLoading(); };
+  }
   function localLoadingBusy(){
     if (typeof clockPhotoCapturing !== "undefined" && clockPhotoCapturing)
       return true;
@@ -980,31 +988,49 @@
       el.setAttribute("aria-busy", "true");
       document.body.appendChild(el);
     }
-    if (el.dataset.theme !== currentTheme()) {
-      el.dataset.theme = currentTheme();
-      el.innerHTML = walletLoadingHtml();
+    var theme = currentTheme();
+    if (el.dataset.theme !== theme) {
+      if (walletLoadingAssets[theme]) {
+        el.dataset.theme = theme;
+        el.innerHTML = walletLoadingHtml();
+      } else {
+        /* Keep the complete boot wallet; never replace it with
+           coins alone while the theme wallet is still loading. */
+        loadWalletLoadingAssets(theme);
+      }
     }
+    if (!el.innerHTML) el.innerHTML = walletLoadingHtml();
     el.setAttribute("aria-label", t("checking"));
-    /* Signed-out spaces stays null after the check, so key the
-       first-load wallet to the check itself (or a signed-in user
-       whose spaces have not loaded yet); otherwise it lingers
-       over the login/invitation elements after they appear. */
+    /* Full load: startup/server check and a signed-in user whose
+       spaces/org data have not fully loaded yet. Password recovery
+       is a form, not a full load, once its link check is done. */
     var initialServerCheck = !spaces && !serverCheckFailed &&
+      !passwordRecovery &&
       (statusKey === "checking" || !!WGSupa.user());
-    var loadingActive = !!(initialServerCheck || networkLoading ||
-      localLoadingBusy());
+    var fullLoading = !!(fullLoadingCount > 0 || initialServerCheck);
+    var smallLoading = !!(networkLoading || localLoadingBusy());
+    var loadingActive = fullLoading || smallLoading;
     el.setAttribute("aria-busy", loadingActive ? "true" : "false");
-    /* Order matters: elements leave before the animation appears,
-       and the animation leaves before the elements appear. */
+    el.classList.toggle("walletOverlay", !fullLoading && smallLoading);
     if (loadingActive) {
       if (document.body) {
-        document.body.classList.add("walletLoadingExclusive");
-        Array.prototype.forEach.call(document.body.children,
-          function (child) { if (child !== el) child.inert = true; });
+        if (fullLoading) {
+          /* Elements leave before the wallet appears. */
+          document.body.classList.add("walletLoadingExclusive");
+          Array.prototype.forEach.call(document.body.children,
+            function (child) { if (child !== el) child.inert = true; });
+        } else {
+          /* Small load: elements stay visible and usable. */
+          document.body.classList.remove("walletLoadingExclusive");
+          Array.prototype.forEach.call(document.body.children,
+            function (child) { if (child !== el) child.inert = false; });
+        }
       }
       el.hidden = false;
     } else {
+      /* Wallet leaves before the elements appear. */
       el.hidden = true;
+      el.classList.remove("walletOverlay");
       if (document.body) {
         document.body.classList.remove("walletLoadingExclusive");
         Array.prototype.forEach.call(document.body.children,
@@ -6322,6 +6348,7 @@
   window.addEventListener("wg-account-blocked", function () { passwordRecovery = false; forgotPassword = false; resetBusy = false; enterBlockedAccount(); });
   window.addEventListener("wg-account-deleted", function () { forceSignOut("deleted"); });
   function checkServerAndLoad() {
+    var doneFullLoading = beginFullLoading();
     serverCheckFailed = false;
     statusKey = "checking"; status = t(statusKey); render();
     return WGSupa.health().then(function () { return WGSupa.tablesReady(); })
@@ -6346,10 +6373,12 @@
         statusKey = ""; status = friendly(e); render();
         if (WGSupa.user()) checkAccountGuard();
         return null;
-      });
+      }).then(function (v) { doneFullLoading(); return v; },
+        function (e) { doneFullLoading(); throw e; });
   }
   function loadSpaces() {
     var hadSpaces = !!spaces;
+    var doneFullLoading = (!hadSpaces && WGSupa.user() && !passwordRecovery) ? beginFullLoading() : null;
     if (!hadSpaces) serverCheckFailed = false;
     loadUserPrefs();
     var u = WGSupa.user(); if (!u) { spaces = null; render(); return Promise.resolve(); }
@@ -6436,7 +6465,8 @@
           statusKey = ""; status = friendly(e); render(); return;
         }
         msgSeq++;msg = friendly(e); msgErr = true; render();
-      });
+      }).then(function (v) { if (doneFullLoading) doneFullLoading(); return v; },
+        function (e) { if (doneFullLoading) doneFullLoading(); throw e; });
   }
   function createOrg() {
     if(!(spaces&&spaces.owner)){ msgSeq++;msg=t("ownerOnlyOrg"); msgErr=true; render(); return; }
@@ -6513,13 +6543,16 @@
   serverCheckFailed=false; statusKey="checking"; status = t(statusKey); render();
   if (inviteLink && WGSupa.user()) clearInviteParam();
   else if (!inviteLink && !WGSupa.user()) {
+    var doneBootstrapLoading = beginFullLoading();
     WGSupa.appNeedsBootstrap().then(function (needed) {
       bootstrapNeeded = needed === true;
       if (bootstrapNeeded) { mode = "up"; inviteLogin = false; }
       render();
-    }).catch(function () { bootstrapNeeded = false; render(); });
+    }).catch(function () { bootstrapNeeded = false; render(); })
+      .then(doneBootstrapLoading, doneBootstrapLoading);
   }
   else if (inviteLink) {
+    var doneInviteLoading = beginFullLoading();
     WGSupa.inviteLinkInfo(inviteLinkId).then(function (rows) {
       var r = Array.isArray(rows) ? rows[0] : rows;
       if (r && r.status === "pending" && r.email) {
@@ -6531,9 +6564,10 @@
       var st = (e && (e.status===404 || /function|404|PGRST/i.test(e.message||""))) ? "setup" : "invalid";
       clearInviteParam(); inviteLink = {state:st, email:"", org:""};
       render();
-    });
+    }).then(doneInviteLoading, doneInviteLoading);
   }
   /* Returning from a confirmation-email link signs the user in directly. */
+  var doneRedirectLoading = beginFullLoading();
   WGSupa.captureRedirect().then(function (r) {
     if (r && r.error) { msgSeq++;msg = friendly({message:r.error}); msgErr = true; render(); }
     else if (r && r.signedIn && r.recovery) {
@@ -6545,6 +6579,6 @@
       checkAccountGuard();
     }
     else if (r && r.signedIn) { clearInviteParam(); render(); loadSpaces(); }
-  }).catch(function () {});
+  }).catch(function () {}).then(doneRedirectLoading, doneRedirectLoading);
   checkServerAndLoad();
 })();
