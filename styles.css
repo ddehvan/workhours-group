@@ -535,3 +535,9 @@ details>summary>.reportFoldTotal{transform:translateY(-3px)}
 details>summary::after{transform:translateY(-1px)}
 .plainFoldTitle{align-items:center}
 details>summary>h2,details>summary>h3,details>summary>.reportHeading,.plainFoldTitle>h2,.plainFoldTitle>h3{justify-content:flex-start;text-align:start}
+
+/* Davoud Dec 24: iOS Safari gives native date/time controls an intrinsic
+   width that can overflow their card in RTL. Keep every date/time field
+   inside its container, including the sale date. */
+input[type="date"],input[type="time"]{display:block;width:100%;max-width:100%;min-width:0;min-height:52px;box-sizing:border-box;margin-inline:0;-webkit-appearance:none;appearance:none}
+input[type="date"]::-webkit-date-and-time-value{text-align:left}
