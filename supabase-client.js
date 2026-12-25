@@ -7,8 +7,43 @@
 var WGSupa = (function () {
   var cfg = (typeof WGSupabaseConfig !== "undefined") ? WGSupabaseConfig : {};
   var KEY = "wg-supa-session";
-  function session() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
-  function saveSession(s) { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); }
+  /* iOS session persistence: Safari/PWA storage can be unavailable or
+     full (the iPhone in Dec 2026 also reported no camera storage).
+     Keep the live session in memory if localStorage rejects the write;
+     a failed write must never look like a logout. Also ask iOS for
+     persistent storage so the refresh token is not evicted casually. */
+  var memorySession = null, persistRequested = false;
+  function requestPersistentStorage() {
+    if (persistRequested) return;
+    persistRequested = true;
+    try {
+      if (typeof navigator !== "undefined" && navigator.storage &&
+          navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    } catch (e) {}
+  }
+  function storedSession() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "null"); }
+    catch (e) { return null; }
+  }
+  function session() {
+    var s = storedSession();
+    if (s && s.access_token) {
+      /* A newer in-memory session wins when iOS storage was too full
+         to persist its rotated refresh token. */
+      if (memorySession && (memorySession.expires_at || 0) > (s.expires_at || 0))
+        return memorySession;
+      memorySession = s;
+      return memorySession;
+    }
+    return memorySession;
+  }
+  function saveSession(s) {
+    memorySession = s || null;
+    try {
+      if (s) { localStorage.setItem(KEY, JSON.stringify(s)); requestPersistentStorage(); }
+      else localStorage.removeItem(KEY);
+    } catch (e) { /* memorySession above keeps this app session alive */ }
+  }
   function headers(auth, extra) {
     var h = { "apikey": cfg.publishableKey, "Content-Type": "application/json" };
     var s = session();
@@ -64,7 +99,8 @@ var WGSupa = (function () {
       var old = session();
       saveSession({ access_token: data.access_token,
         refresh_token: data.refresh_token || (old && old.refresh_token) || null,
-        expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+        expires_at: data.expires_at ? data.expires_at * 1000 :
+          Date.now() + (data.expires_in || 3600) * 1000,
         user: data.user || (old && old.user) || null });
     }
     return data;
@@ -74,15 +110,65 @@ var WGSupa = (function () {
   /* 2.98: pay_settings SELECT is revoked; never select=* on these tables. */
   var MEMBERSHIP_COLS = "id,org_id,user_id,role,employee_code,scope,supervisor_id,perms,payroll_rules,photo_policy,location_policy,remote_punch,edit_unlocked,delete_unlocked,active,status,invited_by,invited_by_email";
   var INVITATION_COLS = "id,org_id,email,role,branch_id,branch_ids,status,expires_at,invited_by,invited_by_email,invitee_name,language,perms";
-  function refreshSession() {
-    if (refreshPromise) return refreshPromise;
+  function isDefinitiveRefreshFailure(e) {
+    if (!e || e.timeout || !e.status || e.status >= 500 || e.status === 429)
+      return false;
+    var text = String((e.data && (e.data.code || e.data.error_code ||
+      e.data.error || e.data.msg || e.data.message ||
+      e.data.error_description)) || e.message || "");
+    return /invalid_grant|invalid refresh token|refresh token.*(invalid|not found|already used|revoked)|token.*revoked/i.test(text);
+  }
+  function refreshOnce(attempt) {
     var s = session();
-    if (!s || !s.refresh_token) { saveSession(null); return Promise.reject(sessionExpiredError()); }
-    refreshPromise = rawReq("POST", "/auth/v1/token?grant_type=refresh_token",
-      { refresh_token: s.refresh_token }, false).then(storeAuth)
-      .catch(function () { saveSession(null); throw sessionExpiredError(); })
-      .then(function (data) { refreshPromise = null; return data; },
-            function (e) { refreshPromise = null; throw e; });
+    if (!s || !s.refresh_token) return Promise.reject(sessionExpiredError());
+    var usedToken = s.refresh_token;
+    return rawReq("POST", "/auth/v1/token?grant_type=refresh_token",
+      { refresh_token: usedToken }, false).then(storeAuth)
+      .catch(function (e) {
+        /* Another tab/window may have rotated the refresh token first.
+           If storage now holds a different session, use/retry that one
+           instead of clearing a healthy login. */
+        var current = storedSession();
+        if (!attempt && current && current.refresh_token &&
+            current.refresh_token !== usedToken) {
+          memorySession = current;
+          if (current.access_token && current.expires_at > Date.now() + 60000)
+            return current;
+          return refreshOnce(1);
+        }
+        /* iOS wake-up/network timeouts and Supabase 5xx are transient.
+           Preserve the refresh token; the 30s/focus check will retry.
+           Only a definitive invalid/revoked refresh token signs out. */
+        if (isDefinitiveRefreshFailure(e)) {
+          saveSession(null);
+          throw sessionExpiredError();
+        }
+        var err = new Error("SESSION_REFRESH_DEFERRED");
+        err.code = "SESSION_REFRESH_DEFERRED";
+        err.sessionRefreshDeferred = true;
+        err.cause = e;
+        throw err;
+      });
+  }
+  function refreshSession(force) {
+    if (refreshPromise) return refreshPromise;
+    var run = function () {
+      var s = session();
+      if (!force && s && s.access_token && s.expires_at > Date.now() + 60000)
+        return Promise.resolve(s);
+      return refreshOnce(0);
+    };
+    /* Serialize refresh-token rotation across tabs/windows where Web
+       Locks exist (modern Safari included); harmless fallback elsewhere. */
+    try {
+      refreshPromise = (typeof navigator !== "undefined" && navigator.locks &&
+        navigator.locks.request)
+        ? navigator.locks.request(KEY + "-refresh", run)
+        : run();
+    } catch (e) { refreshPromise = run(); }
+    refreshPromise = refreshPromise.then(function (data) {
+      refreshPromise = null; return data;
+    }, function (e) { refreshPromise = null; throw e; });
     return refreshPromise;
   }
   function ensureFreshSession(force) {
@@ -90,7 +176,7 @@ var WGSupa = (function () {
     if (!s || !s.access_token) return Promise.resolve(null);
     var expiring = !s.expires_at || s.expires_at <= Date.now() + 60000;
     if (!force && !expiring) return Promise.resolve(s);
-    return refreshSession();
+    return refreshSession(force);
   }
   /* 2.91/DEV 1.7: never send an empty/invalid UUID to PostgREST.
      Logs showed repeated GET branches?org_id=eq. (22P02), including
@@ -669,8 +755,10 @@ var WGSupa = (function () {
         });
       }).catch(function (e) {
         var text = String((e && (e.message || (e.data && (e.data.code || e.data.message)))) || "");
-        if ((e && (e.sessionExpired || e.status === 401 || e.status === 403 || e.status === 404)) ||
-            /user_not_found|user not found|invalid jwt|jwt expired/i.test(text)) {
+        /* Only an explicit user_not_found proves deletion. A 401 after
+           iOS sleep, a deferred refresh, 403/404, or a network failure
+           must not sign a healthy user out; caller retries next poll. */
+        if (/user_not_found|user not found/i.test(text)) {
           saveSession(null);
           return { deleted: true };
         }

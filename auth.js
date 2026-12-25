@@ -519,7 +519,7 @@
     if (/email_address_invalid|invalid email|unable to validate email|invalid format/.test(hay)) return t("errInvalidEmail");
     if (/rate_limit|too many requests|over_email_send_rate_limit|over_request_rate_limit/.test(hay) || (e && e.status === 429)) return t("errRateLimit");
     if (/signup_disabled|signups not allowed|signup.*disabled/.test(hay)) return t("errSignupsDisabled");
-    if (/failed to fetch|networkerror|load failed|network request failed|request_timeout|aborterror|55p03|lock timeout|statement timeout|canceling statement/.test(hay)) return t("errNetwork");
+    if ((e && e.sessionRefreshDeferred) || /session_refresh_deferred|failed to fetch|networkerror|load failed|network request failed|request_timeout|aborterror|55p03|lock timeout|statement timeout|canceling statement/.test(hay)) return t("errNetwork");
     if (/^clock_photo/.test(String(e&&e.step||""))) return t("clockPhotoFailed");
     return t("errAuthGeneric");
   }
@@ -5682,7 +5682,13 @@
     accountGuardBusy = true;
     return WGSupa.checkAccount().then(function (r) {
       accountGuardBusy = false;
-      if (r && r.signedIn && !r.blocked) accountGuardDone = false;
+      if (r && r.signedIn && !r.blocked) {
+        accountGuardDone = false;
+        /* iOS wake-up: if the first load hit a deferred token refresh,
+           reload once the account check succeeds instead of leaving a
+           signed-in user on an empty/login-looking screen. */
+        if (!spaces) loadSpaces();
+      }
       if (r && r.deleted) return forceSignOut("deleted");
       if (r && r.blocked) return forceSignOut("blocked");
     }).catch(function () { accountGuardBusy = false; /* network: retry next poll */ });
