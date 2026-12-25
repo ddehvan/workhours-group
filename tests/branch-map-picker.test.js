@@ -8,16 +8,17 @@ let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
 function extractObj(name){let i=a.indexOf('var '+name+'=');if(i<0)i=a.indexOf('var '+name+' =');ok(i>=0,name);i=a.indexOf('{',i);let d=0,q=null,e=false;for(let j=i;j<a.length;j++){const c=a[j];if(q){if(e)e=false;else if(c==='\\')e=true;else if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`'){q=c;continue}if(c==='{')d++;if(c==='}'&&--d===0)return eval('('+a.slice(i,j+1)+')')}throw new Error('extract '+name)}
 const langs=['en','fr','tr','fa','az','es','ru','ar','pa','hi','zh','it','tl','uk'];
 const str=extractObj('MAP_PICKER_STR');
-const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint'];
+const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapCurrentLocation','mapLocating','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint'];
 for(const l of langs){ok(str[l],'language '+l);for(const k of keys)ok(typeof str[l][k]==='string'&&str[l][k].length>1,l+' '+k)}
 ok(str.fa.chooseOnMap==='انتخاب از روی نقشه','Persian button exact');
+ok(str.fa.mapCurrentLocation==='مکان فعلی','Persian current-location button exact');
 ok(str.fa.mapRadius==='شعاع محدوده: {radius} متر','Persian radius label exact');
 for(const l of langs)ok(str[l].mapRadius.includes('{radius}'),l+' radius placeholder');
 ok(a.includes('id="branchMapPick"')&&a.includes('t("chooseOnMap")'),'map button in branch form');
 ok(!a.includes('id="branchLocate"')&&!a.includes('t("useLocation")'),'old current-location button replaced');
 ok(a.includes('b.onclick=openBranchMapPicker'),'button opens picker');
 ok(a.includes('navigator.geolocation.getCurrentPosition'),'initial current location requested');
-ok(a.includes('setPoint(point,16,true)'),'current location moves under fixed center marker');
+ok(a.includes('setPoint(point,mapCurrentLocationZoom(state.radiusM,point.lat),true)'),'current location moves under fixed center marker');
 ok(a.includes('mapCurrentFailed'),'denied/unavailable location message');
 ok(a.includes('fallback={lat:43.6532,lng:-79.3832}'),'sensible fallback');
 ok(a.includes('hasOld?{lat:oldLat,lng:oldLng}:fallback'),'existing coordinates fallback');
@@ -170,7 +171,32 @@ ok(mapSearchUrl('Yonge St',center,'en').includes('viewbox=')&&mapSearchUrl('Yong
 ok(mapSearchUrl('Yonge',center,'en').includes('accept-language=en'),'search URL English');
 const parts=mapSuggestionParts({name:'Berre Furniture',display_name:'Berre Furniture, Richmond Hill, Ontario, L4C 3P5, Canada',address:{city:'Richmond Hill',state:'Ontario',postcode:'L4C 3P5',country:'Canada'}});
 ok(parts.primary==='Berre Furniture'&&parts.secondary.includes('L4C 3P5'),'suggestion primary secondary parts');
+
+// Current-location button: branch picker only, fresh request, loading state.
+ok(picker.includes('class="branchMapCurrentBtn"')&&picker.includes('t("mapCurrentLocation")'),'current-location button on branch picker map');
+ok(css.includes('.branchMapCurrentBtn{position:absolute;z-index:7;bottom:14px;inset-inline-end:14px'),'current-location button clearly overlaid on map');
+ok(css.includes('min-height:54px')&&css.includes('.branchMapCurrentBtn.locating svg'),'large current-location button with locating animation');
+const sharedView=a.slice(a.indexOf('function openSharedMapView'),a.indexOf('function branchesPanelHtml'));
+ok(!sharedView.includes('branchMapCurrentBtn')&&!sharedView.includes('mapCurrentLocation'),'no current-location button on branch show or clock maps');
+ok(picker.includes('currentBtn.onclick=function(){requestCurrentLocation(true);}'),'button requests current location');
+ok(picker.includes('if(fromButton&&state.locating)return;'),'duplicate locating taps prevented');
+ok(picker.includes('currentBtn.disabled=!!on')&&picker.includes('currentBtn.setAttribute("aria-busy"'),'locating button disabled and aria-busy');
+ok(picker.includes('t("mapLocating")'),'locating label shown while waiting');
+ok(picker.includes('maximumAge:fromButton?0:60000'),'button always requests fresh coordinates');
+ok(picker.includes('enableHighAccuracy:true,timeout:10000'),'fresh location has timeout');
+ok(picker.includes('setPoint(point,mapCurrentLocationZoom(state.radiusM,point.lat),true)'),'success recentres fixed marker red point and radius on current location');
+ok(picker.includes('if(!fromButton&&state.touched)return;'),'initial location does not override a point already chosen');
+const errorBranch=picker.slice(picker.indexOf('},function(){',picker.indexOf('navigator.geolocation.getCurrentPosition')));
+ok(errorBranch.includes('showMsg(t("mapCurrentFailed"))')&&!errorBranch.slice(0,260).includes('setPoint('),'denied unavailable or timeout keeps point and shows in-window message');
+ok(picker.includes('state.locateSeq++'),'closing picker invalidates pending location callback');
+const zoomStart=a.indexOf('function mapCurrentLocationZoom'),zoomEnd=a.indexOf('function openBranchMapPicker');
+ok(zoomStart>=0&&zoomEnd>zoomStart,'current-location zoom helper');
+eval(a.slice(zoomStart,zoomEnd));
+ok(mapCurrentLocationZoom(50,43.79225)===17,'50m radius stays visible at zoom 17');
+ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 17');
+ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
+ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.31':'Version 5.21'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v225':'workhours-group-v355'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.32':'Version 5.22'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v226':'workhours-group-v356'),'cache bumped');
 console.log('branch-map-picker',n,'checks passed');
