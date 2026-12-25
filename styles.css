@@ -541,3 +541,9 @@ details>summary>h2,details>summary>h3,details>summary>.reportHeading,.plainFoldT
    inside its container, including the sale date. */
 input[type="date"],input[type="time"]{display:block;width:100%;max-width:100%;min-width:0;min-height:52px;box-sizing:border-box;margin-inline:0;-webkit-appearance:none;appearance:none}
 input[type="date"]::-webkit-date-and-time-value{text-align:left}
+
+/* Davoud Dec 24: reportHeading is a column (title, then person name), so
+   align-items:center centred the sale title horizontally. The one heading
+   standard is side-aligned and vertically centred for every drawer. */
+details>summary>.reportHeading,.plainFoldTitle>.reportHeading{align-items:flex-start;justify-content:center;text-align:start}
+details>summary>h2:not(.reportHeading),details>summary>h3:not(.reportHeading),.plainFoldTitle>h2:not(.reportHeading),.plainFoldTitle>h3:not(.reportHeading){flex-direction:row;align-items:center;justify-content:flex-start;text-align:start}
