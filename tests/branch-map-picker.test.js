@@ -8,7 +8,7 @@ let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
 function extractObj(name){let i=a.indexOf('var '+name+'=');if(i<0)i=a.indexOf('var '+name+' =');ok(i>=0,name);i=a.indexOf('{',i);let d=0,q=null,e=false;for(let j=i;j<a.length;j++){const c=a[j];if(q){if(e)e=false;else if(c==='\\')e=true;else if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`'){q=c;continue}if(c==='{')d++;if(c==='}'&&--d===0)return eval('('+a.slice(i,j+1)+')')}throw new Error('extract '+name)}
 const langs=['en','fr','tr','fa','az','es','ru','ar','pa','hi','zh','it','tl','uk'];
 const str=extractObj('MAP_PICKER_STR');
-const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapCurrentLocation','mapLocating','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint','mapPasteGoogle','mapPasteInvalid','mapPasteShortFailed','mapPasteHint','mapPastePostalApprox','mapPasteClipboardDenied'];
+const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapCurrentLocation','mapLocating','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint','mapPasteGoogle','mapPasteInvalid','mapPasteShortFailed','mapPasteHint','mapPastePostalApprox','mapPasteClipboardDenied','mapGoogleWebHint'];
 for(const l of langs){ok(str[l],'language '+l);for(const k of keys)ok(typeof str[l][k]==='string'&&str[l][k].length>1,l+' '+k)}
 ok(str.fa.chooseOnMap==='انتخاب از روی نقشه','Persian button exact');
 ok(str.fa.mapCurrentLocation==='مکان فعلی','Persian current-location button exact');
@@ -174,8 +174,10 @@ ok(parts.primary==='Berre Furniture'&&parts.secondary.includes('L4C 3P5'),'sugge
 
 // Current-location button: branch picker only, fresh request, loading state.
 ok(picker.includes('class="branchMapCurrentBtn"')&&picker.includes('t("mapCurrentLocation")'),'current-location button on branch picker map');
-ok(css.includes('.branchMapCurrentBtn{position:absolute;z-index:7;bottom:14px;inset-inline-end:14px'),'current-location button clearly overlaid on map');
-ok(css.includes('min-height:54px')&&css.includes('.branchMapCurrentBtn.locating svg'),'large current-location button with locating animation');
+ok(css.includes('.branchMapCurrentBtn{position:absolute;z-index:7;right:78px;bottom:14px'),'current-location icon in bottom-right corner row');
+ok(css.includes('width:54px;height:54px;min-height:54px')&&css.includes('.branchMapCurrentBtn.locating svg'),'compact current-location icon with locating animation');
+ok(picker.includes('esc(t("mapCurrentLocation"))')&&picker.includes('currentBtn.setAttribute("aria-label"'),'current-location icon accessible label and title');
+ok(!picker.includes("'<span>'+esc(t(\"mapCurrentLocation\"))+'</span>'"),'current-location has no visible text label');
 const sharedView=a.slice(a.indexOf('function openSharedMapView'),a.indexOf('function branchesPanelHtml'));
 ok(!sharedView.includes('branchMapCurrentBtn')&&!sharedView.includes('mapCurrentLocation'),'no current-location button on branch show or clock maps');
 ok(picker.includes('currentBtn.onclick=function(){requestCurrentLocation(true);}'),'button requests current location');
@@ -197,21 +199,26 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.34':'Version 5.24'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v228':'workhours-group-v358'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.35':'Version 5.25'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v229':'workhours-group-v359'),'cache bumped');
 
 // Google Maps copy/paste trial: branch picker only.
 ok(str.fa.mapPasteGoogle==='چسباندن آدرس یا لینک نقشه','Persian paste button exact');
 ok(str.fa.mapPasteHint.includes('نیازی به کپی مختصات نیست'),'Persian guidance says no coordinate copying');
 ok(!Object.values(str).some(x=>/copy the coordinates|مختصات را.*کپی/i.test(x.mapPasteInvalid+x.mapPasteShortFailed)),'failure guidance does not ask coordinate copying');
-ok(picker.includes('class="branchMapGoogleBtn"')&&picker.includes('>Google Maps</button>'),'Google Maps button on branch picker');
+ok(picker.includes('class="branchMapGoogleBtn"')&&picker.includes('aria-label="Google Maps"')&&picker.includes('title="Google Maps"'),'Google Maps icon button on branch picker');
+ok(picker.includes('branchMapGooglePinClip')&&picker.includes('#ea4335')&&picker.includes('#fbbc04')&&picker.includes('#34a853')&&picker.includes('#4285f4'),'local multicolour Google Maps pin icon');
+ok(!picker.includes('>Google Maps</button>'),'Google Maps control has no visible text label');
 ok(css.includes('.branchMapGoogleBtn{position:absolute;z-index:8;right:14px;bottom:14px'),'Google button bottom-right physical');
-ok(css.includes('.branchMapWrap .branchMapCurrentBtn{bottom:78px}'),'current-location stacked above Google button');
+ok(css.includes('.branchMapGoogleBtn{position:absolute;z-index:8;right:14px;bottom:14px')&&css.includes('width:54px;height:54px'),'Google and current-location icons form neat bottom-right row');
 ok(!sharedView.includes('branchMapGoogleBtn')&&!sharedView.includes('branchMapPasteBtn'),'no Google/paste buttons on branch show or clock maps');
 ok(picker.includes('class="branchMapPasteBtn"')&&picker.includes('t("mapPasteGoogle")'),'paste button in picker');
 ok(picker.includes('navigator.clipboard.readText()')&&picker.includes('mapPasteClipboardDenied'),'clipboard denial focuses manual paste path');
 ok(picker.includes('e.clipboardData.getData("text")')&&picker.includes('importGooglePaste(text)'),'paste event auto-imports');
-ok(picker.includes('saveBranchMapGoogleDraft(state,searchInput.value)'),'Google opening preserves draft');
+ok(!picker.includes('saveBranchMapGoogleDraft(state,searchInput.value)'),'embedded Google opening needs no draft navigation');
+ok(picker.includes('state.googleWeb=overlay')&&picker.includes('wrap.appendChild(overlay)'),'Google web modal opens inside picker');
+ok(picker.includes('closeGoogleWeb(true)')&&picker.includes('googleBtn.focus()'),'closing Google web returns focus to picker');
+ok(picker.includes('if(state.googleWeb)closeGoogleWeb(true)'),'escape closes Google web before picker');
 ok(a.includes('maybeRestoreBranchMapGoogleDraft()')&&a.includes('openBranchMapPicker({restoreDraft:draft})'),'return restores form and picker');
 ok(a.includes('/functions/v1/resolve-google-map-link'),'short-link resolver endpoint wired');
 const resolver=fs.readFileSync(path.join(root,'supabase/functions/resolve-google-map-link/index.ts'),'utf8');
@@ -240,8 +247,8 @@ ok(parsed.type==='point'&&Math.abs(parsed.point.lat-37.4215625)<0.001,'short Plu
 ok(mapParseGooglePaste('999, 999',ref).type==='invalid','invalid coordinates rejected');
 ok(mapParseGooglePaste('https://example.com/maps/@43,-79',ref).type==='invalid','non-Google URL rejected');
 ok(mapParseGooglePaste('Berre Furniture Woodbridge',ref).type==='search','name/address falls back to search');
-const gurl=mapGoogleMapsUrl(ref,16.6);
-ok(gurl.startsWith('https://www.google.com/maps/@?api=1&map_action=map&center=43.792250%2C-79.549280&zoom=17'),'Google universal URL centre and zoom');
+const gurl=mapGoogleMapsEmbedUrl(ref,16.6);
+ok(gurl==='https://maps.google.com/maps?q=43.792250%2C-79.549280&z=17&output=embed','Google embed URL centre and zoom');
 
 // Real Davoud case: address/name/share text without copying coordinates.
 let plan=mapImportedSearchPlan('22 Richmond St Unit 204, Richmond Hill, ON L4C 3Y1');
@@ -264,8 +271,11 @@ ok(mapBestImportedResult([wrongRow],plan.parts,false)===null,'wrong city/postal 
 ok(mapBestImportedResult([{lat:'43.876',lon:'-79.44',address:{postcode:'L4C 3Y1'}}],plan.parts,true),'postal-only fallback requires exact postal');
 ok(picker.includes('mapPastePostalApprox'),'postal precision message shown');
 ok(picker.includes('mapLooksLikeImportedAddress(text)'),'single-line address paste auto-imports');
-ok(picker.includes('window.open(url,"_blank","noopener")'),'Google Maps web opens on all phones');
-ok(picker.includes('>Google Maps</button>'),'Google Maps web button label');
+ok(!picker.includes('window.open(')&&!picker.includes('location.href=url'),'Google button has no external navigation');
+ok(picker.includes('sandbox="allow-scripts allow-same-origin allow-forms"')&&!picker.includes('allow-top-navigation')&&!picker.includes('allow-popups'),'Google iframe cannot navigate top page or open app popups');
+ok(picker.includes('class="branchMapGoogleFrame"')&&picker.includes('mapGoogleMapsEmbedUrl(state.selected,state.zoom)'),'embedded Google web centred on picker point');
+ok(str.fa.mapGoogleWebHint.includes('نقطه انتخاب‌شده خودکار برنمی‌گردد'),'Persian embedded guidance says point does not auto-return');
+ok(picker.includes('aria-label="Google Maps"'),'Google Maps icon accessible label');
 ok(!a.includes('comgooglemaps://')&&!a.includes('maps.apple.com')&&!a.includes('com.google.android.apps.maps'),'no native Google or Apple Maps direction');
 
 console.log('branch-map-picker',n,'checks passed');
