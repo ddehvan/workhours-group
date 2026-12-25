@@ -594,3 +594,36 @@ body.walletLoadingExclusive>*:not(#globalWalletLoading){visibility:hidden!import
    red, fixed across every theme. */
 #clockPunchBtn.clockInBtn{background:linear-gradient(135deg,#16a34a,#15803d);border:2.5px solid #166534;color:#ffffff;box-shadow:0 6px 16px rgba(22,101,52,.28)}
 #clockPunchBtn.clockOutBtn{background:linear-gradient(135deg,#dc2626,#b91c1c);border:2.5px solid #991b1b;color:#ffffff;box-shadow:0 6px 16px rgba(153,27,27,.28)}
+
+/* Davoud Dec 25: branch location is selected on an in-app map.
+   The modal follows the active light theme; the small wallet
+   loading overlay remains above it during search/save waits. */
+body.branchMapOpen{overflow:hidden}
+.branchMapBackdrop{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:12px;background:color-mix(in srgb,var(--th-bg1) 62%,transparent);backdrop-filter:blur(3px) saturate(1.15);-webkit-backdrop-filter:blur(3px) saturate(1.15)}
+.branchMapBox{width:min(720px,100%);max-height:94dvh;overflow:auto;background:linear-gradient(155deg,#ffffff,var(--th-card2) 62%,var(--th-soft));border:2.5px solid var(--th-border);border-radius:24px;padding:16px;box-shadow:0 18px 44px var(--th-shadow);color:var(--th-dark)}
+.branchMapHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.branchMapHead h2{margin:0;font-size:24px;color:var(--th-dark)}
+.branchMapClose{flex:0 0 52px;width:52px;height:52px;border:2px solid var(--th-border);border-radius:16px;background:linear-gradient(135deg,var(--th-light),var(--th-light2));color:var(--th-dark);font-size:32px;line-height:1;cursor:pointer}
+.branchMapSearch{display:flex;gap:10px;margin-bottom:10px}
+.branchMapSearch input{flex:1;min-width:0;min-height:56px;font-size:18px;padding:12px 14px;border:2px solid var(--th-border);border-radius:14px;background:#fff;color:#12312b}
+.branchMapSearchBtn{flex:0 0 auto;min-height:56px;padding:12px 20px;border:2px solid var(--th-accent2);border-radius:14px;background:linear-gradient(135deg,var(--th-accent),var(--th-accent2));color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.branchMapResults{display:grid;gap:8px;max-height:180px;overflow:auto;margin-bottom:10px}
+.branchMapResults[hidden]{display:none}
+.branchMapResults button{min-height:52px;padding:12px 14px;border:2px solid var(--th-border);border-radius:14px;background:#fff;color:var(--th-dark);font:inherit;font-size:16px;text-align:start;cursor:pointer}
+.branchMapWrap{position:relative;height:min(52dvh,460px);min-height:320px;overflow:hidden;border:2.5px solid var(--th-border);border-radius:18px;background:var(--th-soft)}
+.branchMapCanvas{position:absolute;inset:0}
+.branchMapCanvas .maplibregl-marker{display:none!important}
+.branchMapTap{position:absolute;left:0;right:0;top:0;bottom:34px;z-index:3;cursor:pointer;touch-action:none}
+.branchMapPin{position:absolute;z-index:4;width:42px;height:42px;margin:-42px 0 0 -21px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.branchMapPin span{display:block;width:34px;height:34px;margin:0 auto;background:var(--th-accent);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.branchMapPin span::after{content:"";display:block;width:12px;height:12px;margin:8px auto;background:#fff;border-radius:50%}
+.branchMapZoom{position:absolute;z-index:5;top:12px;inset-inline-end:12px;display:grid;gap:8px}
+.branchMapZoom button{width:52px;height:52px;border:2px solid var(--th-border);border-radius:14px;background:rgba(255,255,255,.95);color:var(--th-dark);font-size:30px;font-weight:800;cursor:pointer}
+.branchMapHint{margin:10px 2px 4px;color:var(--th-mid);font-size:16px}
+.branchMapCoords{margin:2px;color:var(--th-dark);font-weight:800;text-align:start}
+.branchMapMsg{margin:10px 0;padding:12px 14px;border:2px solid #d93636;border-radius:14px;background:#ffe3e3;color:#8b1a1a;font-weight:700}
+.branchMapCredit{margin:6px 2px 0;color:var(--th-mid);font-size:12px}
+.branchMapActions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.branchMapActions .bigBtn{margin:0;min-height:60px}
+.branchMapReverseMsg{margin:10px 0}
+@media(max-width:560px){.branchMapBackdrop{padding:0;align-items:stretch}.branchMapBox{max-height:100dvh;border:0;border-radius:0;padding:14px}.branchMapWrap{height:48dvh;min-height:300px}.branchMapSearchBtn{padding-inline:14px}.branchMapActions{grid-template-columns:1fr 1fr}}

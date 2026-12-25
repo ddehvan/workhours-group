@@ -1,0 +1,58 @@
+const fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..');
+const a=fs.readFileSync(path.join(root,'auth.js'),'utf8');
+const css=fs.readFileSync(path.join(root,'styles.css'),'utf8');
+const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
+function extractObj(name){let i=a.indexOf('var '+name+'=');if(i<0)i=a.indexOf('var '+name+' =');ok(i>=0,name);i=a.indexOf('{',i);let d=0,q=null,e=false;for(let j=i;j<a.length;j++){const c=a[j];if(q){if(e)e=false;else if(c==='\\')e=true;else if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`'){q=c;continue}if(c==='{')d++;if(c==='}'&&--d===0)return eval('('+a.slice(i,j+1)+')')}throw new Error('extract '+name)}
+const langs=['en','fr','tr','fa','az','es','ru','ar','pa','hi','zh','it','tl','uk'];
+const str=extractObj('MAP_PICKER_STR');
+const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed'];
+for(const l of langs){ok(str[l],'language '+l);for(const k of keys)ok(typeof str[l][k]==='string'&&str[l][k].length>1,l+' '+k)}
+ok(str.fa.chooseOnMap==='انتخاب از روی نقشه','Persian button exact');
+ok(a.includes('id="branchMapPick"')&&a.includes('t("chooseOnMap")'),'map button in branch form');
+ok(!a.includes('id="branchLocate"')&&!a.includes('t("useLocation")'),'old current-location button replaced');
+ok(a.includes('b.onclick=openBranchMapPicker'),'button opens picker');
+ok(a.includes('navigator.geolocation.getCurrentPosition'),'initial current location requested');
+ok(a.includes('setPoint(point,point,16)'),'current location centers and marks map');
+ok(a.includes('mapCurrentFailed'),'denied/unavailable location message');
+ok(a.includes('fallback={lat:43.6532,lng:-79.3832}'),'sensible fallback');
+ok(a.includes('hasOld?{lat:oldLat,lng:oldLng}:fallback'),'existing coordinates fallback');
+ok(a.includes('nominatim.openstreetmap.org/search'),'address search endpoint');
+ok(a.includes('data-map-result'),'search results selectable');
+ok(a.includes('setPoint(point,point,Math.max(16,state.zoom))'),'search result centers marker');
+ok(a.includes('mapSearchFailed')&&a.includes('mapNoResults'),'search failure messages');
+ok(a.includes('pointerdown')&&a.includes('pointermove')&&a.includes('setPointerCapture'),'tap and drag marker');
+ok(a.includes('data-map-zoom'),'zoom controls');
+ok(a.includes('branchMapClose')&&a.includes('branchMapCancel')&&a.includes('e.key==="Escape"'),'close cancel escape');
+ok(a.includes('wrap.querySelector(".branchMapCancel").onclick=cleanup'),'cancel changes nothing');
+ok(a.includes('latEl.value=point.lat.toFixed(6)')&&a.includes('lngEl.value=point.lng.toFixed(6)'),'save fills lat lng');
+ok(a.includes('if(addressEl.value.trim()){cleanup();return;}'),'non-empty address not overwritten or reverse-geocoded');
+ok(a.includes('nominatim.openstreetmap.org/reverse'),'reverse geocode on save');
+ok(a.includes('if(!addressEl.value.trim()&&r&&r.display_name)'),'address filled only if empty');
+ok(a.includes('branchMapReverseMsg'),'reverse failure in-page message');
+ok(!a.slice(a.indexOf('function openBranchMapPicker'),a.indexOf('function branchesPanelHtml')).includes('saveBranch('),'picker save does not save branch');
+ok(a.includes('loadMapRuntime')&&a.includes('hatch-maps.js')&&a.includes('map_helpers.js')&&a.includes('MapHelpers.mountMap'),'Meta map runtime lazy loaded');
+ok(fs.existsSync(path.join(root,'hatch-maps.js'))&&fs.existsSync(path.join(root,'hatch-maps.css'))&&fs.existsSync(path.join(root,'map_helpers.js')),'map runtime files present');
+ok(!a.includes('tile.openstreetmap.org')&&!a.includes('leaflet'),'no OSM tiles or Leaflet CDN');
+ok(a.includes('© OpenStreetMap contributors'),'geocoding attribution');
+ok(css.includes('.branchMapBackdrop')&&css.includes('z-index:250'),'modal styling');
+ok(css.includes('@media(max-width:560px)')&&css.includes('.branchMapWrap{height:48dvh'),'mobile layout');
+ok(css.includes('bottom:34px'),'tap layer leaves map attribution visible');
+ok(a.includes('mapPickerBusy')&&a.includes('setMapPickerBusy(state.busy>0'),'small wallet loading during picker waits');
+// Coordinate conversion round-trip from the shipped functions.
+const start=a.indexOf('function mapWorldPoint'),end=a.indexOf('function mapFetchJson');
+ok(start>=0&&end>start,'conversion functions');
+eval(a.slice(start,end));
+const center={lat:43.6532,lng:-79.3832};
+const centerPoint=mapPointFromPixel(center,16,390,420,195,210);
+ok(Math.abs(centerPoint.lat-center.lat)<1e-9&&Math.abs(centerPoint.lng-center.lng)<1e-9,'center pixel is center point');
+const moved=mapPointFromPixel(center,16,390,420,295,210);
+ok(moved.lng>center.lng&&Math.abs(moved.lat-center.lat)<1e-6,'tap right moves longitude east');
+const px=mapPixelFromPoint(center,moved,16,390,420);
+ok(Math.abs(px.x-295)<0.01&&Math.abs(px.y-210)<0.01,'marker pixel round-trip');
+const dev=root.endsWith('-dev');
+ok(idx.includes(dev?'DEV 3.22':'Version 5.12'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v216':'workhours-group-v346'),'cache bumped');
+console.log('branch-map-picker',n,'checks passed');
