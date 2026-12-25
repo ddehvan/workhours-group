@@ -4546,6 +4546,7 @@
     var direction=initialDirection==="rtl"?"rtl":"ltr";
     function apply(){
       input.dir=direction;
+      input.dataset.keyboardDirection=direction;
       input.style.textAlign=direction==="rtl"?"right":"left";
       if(onChange)onChange(direction);
       return direction;
@@ -4567,6 +4568,8 @@
         }).catch(function(){});
       }catch(e){}
     }
+    input._setKeyboardDirection=function(next){
+      direction=next==="rtl"?"rtl":"ltr";return apply();};
     apply();probe();
     input.addEventListener("beforeinput",function(e){
       note(e.data,e.inputType);});
@@ -4579,6 +4582,70 @@
       note(e.data,e.inputType);});
     input.addEventListener("paste",function(){apply();});
     input.addEventListener("focus",probe);
+  }
+
+  var keyboardDirectionByField={};
+  function keyboardDirectionFieldKey(input){
+    if(!input)return "";
+    return input.id||input.getAttribute("data-choice-search")||
+      input.getAttribute("data-member-filter")||input.name||
+      input.getAttribute("aria-label")||input.className||"";
+  }
+  function isFixedKeyboardDirectionField(input){
+    if(!input)return true;
+    var tag=String(input.tagName||"").toLowerCase();
+    var type=String(input.type||"").toLowerCase();
+    if(tag!=="input"&&tag!=="textarea")return true;
+    if(tag==="input"&&["email","password","tel","number","date","time",
+      "datetime-local","month","week","file","checkbox","radio","hidden",
+      "color","range"].indexOf(type)>=0)return true;
+    var hay=[input.id,input.name,input.autocomplete,
+      input.getAttribute&&input.getAttribute("inputmode"),
+      input.className].join(" ").toLowerCase();
+    return /(email|password|passwd|phone|tel|postal|zip|latitude|longitude|branchlat|branchlng|radius|amount|percent|rate|taxrate|anchor|invoice|username)/.test(hay);
+  }
+  function isKeyboardDirectionField(input){
+    if(!input||input.id==="branchName")return false;
+    if(input.closest&&input.closest(".branchMapPicker"))return false;
+    var tag=String(input.tagName||"").toLowerCase();
+    var type=String(input.type||"").toLowerCase();
+    if(tag==="textarea")return !isFixedKeyboardDirectionField(input);
+    return tag==="input"&&(!type||type==="text"||type==="search")&&
+      !isFixedKeyboardDirectionField(input);
+  }
+  function bindAllKeyboardDirectionFields(root){
+    var scope=root&&root.querySelectorAll?root:document;
+    Array.prototype.forEach.call(
+      scope.querySelectorAll("input,textarea"),function(input){
+        if(isFixedKeyboardDirectionField(input)){
+          if(String(input.tagName||"").toLowerCase()==="input"){
+            input.dir="ltr";input.style.textAlign="left";
+          }
+          return;
+        }
+        if(!isKeyboardDirectionField(input)||
+          input.dataset.keyboardDirectionBound)return;
+        var key=keyboardDirectionFieldKey(input);
+        var saved=key?keyboardDirectionByField[key]:null;
+        var initial=saved&&(!input.value||saved.value===input.value)?
+          saved.direction:mapTextDirection(input.value,lang());
+        bindKeyboardDirectionInput(input,initial,function(dir){
+          if(key)keyboardDirectionByField[key]={
+            direction:dir,value:input.value};
+        });
+        input.addEventListener("input",function(){
+          if(key)keyboardDirectionByField[key]={
+            direction:input.dataset.keyboardDirection||initial,
+            value:input.value};
+        });
+      });
+    if(!bindAllKeyboardDirectionFields._observer&&
+      typeof MutationObserver!=="undefined"&&document.body){
+      bindAllKeyboardDirectionFields._observer=new MutationObserver(
+        function(){bindAllKeyboardDirectionFields(document);});
+      bindAllKeyboardDirectionFields._observer.observe(document.body,
+        {childList:true,subtree:true});
+    }
   }
   function mapPlaceLabelKey(place){
     return String(place&&place.name||"").trim().toLowerCase()+"|"+
@@ -5233,8 +5300,12 @@
       var url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=en"+"&lat="+encodeURIComponent(point.lat)+
         "&lon="+encodeURIComponent(point.lng);
       mapFetchJson(url).then(function(r){
-        if(!addressEl.value.trim()&&r&&r.display_name)
+        if(!addressEl.value.trim()&&r&&r.display_name){
           addressEl.value=r.display_name;
+          if(addressEl._setKeyboardDirection)
+            addressEl._setKeyboardDirection("ltr");
+          else{addressEl.dir="ltr";addressEl.style.textAlign="left";}
+        }
         cleanup();
       }).catch(function(){
         cleanup();
@@ -5442,7 +5513,7 @@
       '<label class="f">'+t("branchName")+'</label><input id="branchName" name="branch-name" autocomplete="off" dir="'+branchNameKeyboardDirection+'" style="text-align:'+(branchNameKeyboardDirection==="rtl"?"right":"left")+'" value="'+esc(e.name||"")+'">'+
       '<label class="f">'+t("branchType")+'</label>'+choiceHtml("branchKind",kindOptions,kindSel,null,t("branchType"))+
       '<div id="branchCustomWrap"'+(kindSel==="custom"?'':' hidden')+'><label class="f" for="branchCustomKind">'+t("customType")+'</label><input id="branchCustomKind" name="branch-type" autocomplete="off" maxlength="60" value="'+esc(kindSel==="custom"?e.kind:"")+'"></div>'+
-      '<label class="f">'+t("address")+'</label><input id="branchAddress" name="branch-address" autocomplete="off" dir="ltr" style="text-align:left" value="'+esc(e.address||"")+'">'+
+      '<label class="f">'+t("address")+'</label><input id="branchAddress" name="branch-address" autocomplete="off" value="'+esc(e.address||"")+'">'+
       '<label class="f">'+t("latitude")+'</label><div class="coordWrap"><input id="branchLat" name="latitude" autocomplete="off" type="text" inputmode="text" dir="ltr" pattern="-?[0-9]*[.]?[0-9]*" value="'+esc(e.lat==null?"":e.lat)+'"></div>'+
       '<label class="f">'+t("longitude")+'</label><div class="coordWrap"><input id="branchLng" name="longitude" autocomplete="off" type="text" inputmode="text" dir="ltr" pattern="-?[0-9]*[.]?[0-9]*" value="'+esc(e.lng==null?"":e.lng)+'"></div>'+
       '<button class="bigBtn light" id="branchMapPick" type="button">'+t("chooseOnMap")+'</button>'+
@@ -5914,6 +5985,7 @@
     placeMessage(freshMsg);
   }
   function bind() {
+    bindAllKeyboardDirectionFields(document);
     var b;
     if ((b = document.getElementById("retryLoadBtn"))) b.onclick = function () {
       serverCheckFailed = false; statusKey = "checking"; status = t(statusKey); render(); checkServerAndLoad();

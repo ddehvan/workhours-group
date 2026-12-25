@@ -49,13 +49,13 @@ for (const name of ["schema.sql", "setup.sql"]) {
   ok(body.trimEnd().endsWith("commit;"), name + " ends complete");
 }
 ok(fs.readFileSync(path.join(root, "index.html"), "utf8")
-     .includes("Version 5.19"), "normal version");
+     .includes("Version 5.20"), "normal version");
 ok(fs.readFileSync(path.join(root, "sw.js"), "utf8")
-     .includes("workhours-group-v353"), "normal cache");
+     .includes("workhours-group-v354"), "normal cache");
 ok(fs.readFileSync(path.join(dev, "index.html"), "utf8")
-     .includes("DEV 3.29"), "DEV version");
+     .includes("DEV 3.30"), "DEV version");
 ok(fs.readFileSync(path.join(dev, "sw.js"), "utf8")
-     .includes("workhours-group-dev-v223"), "DEV cache");
+     .includes("workhours-group-dev-v224"), "DEV cache");
 
 // Live-schema guard: uuid memberships only, no parallel tables.
 ok(sql.includes("public.memberships(id uuid, org_id uuid"),"live memberships uuid documented");
