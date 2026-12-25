@@ -26,5 +26,5 @@ ok(a.includes('MutationObserver'),'dynamic fields scanned');
 ok(a.includes('keyboardDirectionByField'),'state retained across rerender/clear');
 ok(a.includes('addressEl._setKeyboardDirection("ltr")'),'map-saved English address LTR');
 const dev=root.endsWith('-dev');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes(dev?'DEV 3.30':'Version 5.20'),'version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes(dev?'DEV 3.31':'Version 5.21'),'version');
 console.log('keyboard-direction-fields',n,'checks passed');

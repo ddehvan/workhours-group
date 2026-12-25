@@ -68,6 +68,8 @@ ok(css.includes('@media(max-width:560px)')&&css.includes('.branchMapWrap{height:
 ok(css.includes('.branchMapRadiusCircle{position:absolute;left:50%;top:50%'),'circle fixed at map center');
 ok(a.includes('mapPickerBusy')&&a.includes('setMapPickerBusy(state.busy>0'),'small wallet loading during picker waits');
 ok(a.includes('document.getElementById("branchRadius")'),'radius read from branch form');
+ok(a.includes('esc(e.radius_m||50)')&&!a.includes('esc(e.radius_m||300)'),'new branch radius defaults to 50 and saved radius is retained');
+ok(a.includes('esc(b.radius_m||50)')&&!a.includes('esc(b.radius_m||300)'),'branch radius display fallback is 50');
 ok(a.includes('var radiusValue=radiusRaw?Number(radiusRaw):NaN'),'written radius parsed strictly');
 ok(a.includes('isFinite(radiusValue)&&radiusValue>0?radiusValue:0'),'empty zero negative invalid radius rejected');
 ok(a.includes('branchMapRadiusCircle')&&a.includes('state.radiusM>0?\'\':\' hidden\''),'invalid radius draws no circle');
@@ -169,6 +171,6 @@ ok(mapSearchUrl('Yonge',center,'en').includes('accept-language=en'),'search URL 
 const parts=mapSuggestionParts({name:'Berre Furniture',display_name:'Berre Furniture, Richmond Hill, Ontario, L4C 3P5, Canada',address:{city:'Richmond Hill',state:'Ontario',postcode:'L4C 3P5',country:'Canada'}});
 ok(parts.primary==='Berre Furniture'&&parts.secondary.includes('L4C 3P5'),'suggestion primary secondary parts');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.30':'Version 5.20'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v224':'workhours-group-v354'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.31':'Version 5.21'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v225':'workhours-group-v355'),'cache bumped');
 console.log('branch-map-picker',n,'checks passed');

@@ -42,7 +42,7 @@ create table if not exists public.branches (
   kind text not null check (char_length(btrim(kind)) between 1 and 60), -- 'branch' (store), 'storage' (warehouse), or a manager-defined custom type name
   address text,
   lat double precision, lng double precision,
-  radius_m int not null default 300
+  radius_m int not null default 50
 );
 create table if not exists public.memberships (
   id uuid primary key default gen_random_uuid(),
@@ -12283,7 +12283,7 @@ d:=6371000*acos(least(1,greatest(-1,
 sin(radians(b.lat))*sin(radians(p_lat))+
 cos(radians(b.lat))*cos(radians(p_lat))*
 cos(radians(p_lng-b.lng)))));
-if d>coalesce(b.radius_m,300) then
+if d>coalesce(b.radius_m,50) then
 raise exception 'outside_branch_radius';
 end if;
 end if;

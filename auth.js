@@ -5496,7 +5496,7 @@
     /* Davoud Dec 23: افزودن بخش inside بخش‌ها fold only; its
        heading must not make a sibling fold visible while closed. */
     var branchPage=listPage("branches",branchRows,editingBranch&&editingBranch.id); var list=branchPage.rows.length?branchPage.rows.map(function(b){
-      return '<div class="branchRow" data-branch-row="'+esc(b.id)+'"><div class="branchInfo"><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small"><span dir="ltr" style="text-align:left">'+esc(b.address||"")+'</span>'+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||300)+' m</div></div>'+
+      return '<div class="branchRow" data-branch-row="'+esc(b.id)+'"><div class="branchInfo"><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small"><span dir="ltr" style="text-align:left">'+esc(b.address||"")+'</span>'+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||50)+' m</div></div>'+
       '<span class="branchActions"><button class="smallBtn branchShowMap" type="button" data-show-branch-map="'+esc(b.id)+'">'+t("showOnMap")+'</button>'+
       (canWriteBranchRow(b)?'<button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button><button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button>':'')+
       '</span><p class="msg err branchMapNoCoords" data-branch-map-msg="'+esc(b.id)+'" role="status" hidden></p></div>';
@@ -5517,7 +5517,7 @@
       '<label class="f">'+t("latitude")+'</label><div class="coordWrap"><input id="branchLat" name="latitude" autocomplete="off" type="text" inputmode="text" dir="ltr" pattern="-?[0-9]*[.]?[0-9]*" value="'+esc(e.lat==null?"":e.lat)+'"></div>'+
       '<label class="f">'+t("longitude")+'</label><div class="coordWrap"><input id="branchLng" name="longitude" autocomplete="off" type="text" inputmode="text" dir="ltr" pattern="-?[0-9]*[.]?[0-9]*" value="'+esc(e.lng==null?"":e.lng)+'"></div>'+
       '<button class="bigBtn light" id="branchMapPick" type="button">'+t("chooseOnMap")+'</button>'+
-      '<label class="f">'+t("radius")+'</label><input id="branchRadius" name="radius" autocomplete="off" type="number" min="1" step="1" value="'+esc(e.radius_m||300)+'" dir="ltr">'+
+      '<label class="f">'+t("radius")+'</label><input id="branchRadius" name="radius" autocomplete="off" type="number" min="1" step="1" value="'+esc(e.radius_m||50)+'" dir="ltr">'+
       '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
     if(editingBranch)memberFoldOpen.addBranchFold=true;
