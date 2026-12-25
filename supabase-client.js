@@ -421,6 +421,19 @@ var WGSupa = (function () {
       return req("POST", "/auth/v1/token?grant_type=password",
         { email: email, password: password }, false).then(storeAuth);
     },
+    /* Verify the current password without replacing the recovery
+       session. Used when a previous password no longer passes the
+       current strength checklist but must remain reusable. */
+    verifyPassword: function (email, password) {
+      return req("POST", "/auth/v1/token?grant_type=password",
+        { email: email, password: password }, false).then(function (data) {
+          if (!data || !data.access_token) {
+            var err = new Error("invalid_credentials");
+            err.code = "invalid_credentials"; throw err;
+          }
+          return true;
+        });
+    },
     /* Forgot password: Supabase Auth emails a recovery link. The
        response is intentionally generic, so the UI never reveals
        whether an account exists or is blocked. */

@@ -10,13 +10,13 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const dev = client.includes("wg-dev-supa-session");
 const KEY = dev ? "wg-dev-supa-session" : "wg-supa-session";
-const expected = dev ? "3.20" : "5.10";
+const expected = dev ? "3.21" : "5.11";
 
 t("canonical version", (app.match(/WG_APP_VERSION = "([0-9.]+)"/) || [])[1] === expected);
 const labels = [...app.matchAll(/"version": "[^"]*?([0-9]+\.[0-9]+)"/g)].map(m => m[1]);
 t("all 14 localized labels match", labels.length === 14 && labels.every(v => v === expected));
 t("index version matches", index.includes(expected));
-t("cache bumped", sw.includes(dev ? "workhours-group-dev-v214" : "workhours-group-v344"));
+t("cache bumped", sw.includes(dev ? "workhours-group-dev-v215" : "workhours-group-v345"));
 t("forgot button on sign-in", auth.includes('id="supaForgot"') && auth.includes('t("forgotPassword")'));
 t("forgot email form", auth.includes('id="supaResetSend"') && auth.includes('t("resetPasswordNote")'));
 t("recovery new-password form", auth.includes('passwordField("resetPass"') &&
@@ -25,6 +25,21 @@ t("reset strings 14 languages",
   (auth.match(/"forgotPassword":/g) || []).length >= 14 &&
   (auth.match(/"resetLinkSent":/g) || []).length >= 14);
 t("generic sent message", auth.includes('t("resetLinkSent").replace("{email}", email)'));
+t("previous password kept message 14 languages",
+  (auth.match(/"passwordKeptDone":/g) || []).length === 14 &&
+  auth.includes("این همان رمز قبلی است و همچنان معتبر است"));
+t("same password is not misread as weak",
+  auth.indexOf('same_password|new password should be different') >= 0 &&
+  auth.indexOf('same_password|new password should be different') <
+    auth.indexOf('weak_password|password.*(weak'));
+t("recovery keeps current password as success",
+  auth.includes('if (isSamePasswordError(e)) return true;') &&
+  auth.includes('keptPrevious ? "passwordKeptDone" : "passwordResetDone"'));
+t("weak previous password verified with server",
+  auth.includes('WGSupa.verifyPassword(email, nw)') &&
+  client.includes('verifyPassword: function'));
+t("different weak password still rejected",
+  auth.includes('var weak = new Error("weak_password")'));
 t("client recover endpoint", client.includes('"/auth/v1/recover"'));
 t("client reset update endpoint", client.includes("resetPassword: function") &&
   client.includes('req("PUT", "/auth/v1/user", { password: newPassword })'));
@@ -108,6 +123,23 @@ const sess = () => JSON.stringify({
       seen.opts.method === "PUT" &&
       JSON.parse(seen.opts.body).password === "NewPass1!");
     global.location.hash = "";
+    const beforeVerify = store[KEY];
+    global.fetch = (url, opts) => {
+      seen = { url, opts };
+      return resp(true, 200, { access_token: "verify-token", user: { id: "u1" } });
+    };
+    t("verify previous password succeeds",
+      await api.verifyPassword("a@example.com", "oldpass") === true &&
+      seen.url.includes("/auth/v1/token?grant_type=password") &&
+      JSON.parse(seen.opts.body).password === "oldpass");
+    t("verify does not replace recovery session", store[KEY] === beforeVerify);
+    global.fetch = () => resp(false, 400, {
+      error_code: "invalid_credentials", message: "Invalid login credentials"
+    });
+    let verifyRejected = false;
+    try { await api.verifyPassword("a@example.com", "wrong"); }
+    catch (e) { verifyRejected = e.data && e.data.error_code === "invalid_credentials"; }
+    t("verify rejects a different password", verifyRejected);
   }
   {
     const store = { [KEY]: sess() };
