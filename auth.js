@@ -563,6 +563,13 @@
     });
   }
   var status = "", statusKey = "", serverCheckFailed = false, msg = "", msgErr = false, spaces = null, accountBlocked = false, mode = "in", keep = {first:"",last:"",phone:"",gender:"",email:""};
+  /* Wallet asset state must exist before the first loadUserPrefs()
+     call below: loadUserPrefs -> applyTheme starts loading the
+     theme wallet immediately. Initialising these only beside the
+     wallet renderer (much later in the file) made that first call
+     throw on undefined state and stopped auth.js before render(),
+     leaving a blank page with no wallet (5.01 / DEV 3.11). */
+  var walletLoadingAssets = {}, walletLoadingPromises = {};
   /* ورژن 2.82: Davoud liked the email-sent message under its
      invitation and said every message should be like that, not in a
      top banner. Remember the clicked action and its section; after
@@ -899,8 +906,12 @@
      entered behind the wallet front. Stage is the GIF panel
      cropped to 240 wide and extended upward: 240x420. */
   var WALLET_COIN_SRC="data:image/png;base64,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";
-  var walletLoadingAssets={}, walletLoadingPromises={};
+  /* walletLoadingAssets/Promises are initialised near the top,
+     before loadUserPrefs() first runs; do not reset them here or
+     an in-flight theme-asset load would be forgotten. */
   function loadWalletLoadingAssets(theme){
+    if(!walletLoadingAssets) walletLoadingAssets={};
+    if(!walletLoadingPromises) walletLoadingPromises={};
     if(walletLoadingAssets[theme]) return Promise.resolve(walletLoadingAssets[theme]);
     if(walletLoadingPromises[theme]) return walletLoadingPromises[theme];
     walletLoadingPromises[theme]=fetch("wallet-loading-"+theme+".json")
@@ -921,9 +932,9 @@
         return '<img class="walletCoinGif '+c[0]+' '+c[1]+'" src="'+WALLET_COIN_SRC+'" alt="" draggable="false">';
       }).join("");
     return '<span class="walletLoading" aria-hidden="true">'+
-      '<img class="walletRearGif" src="'+(assets.rear||"")+'" alt="" draggable="false">'+
+      (assets.rear?'<img class="walletRearGif" src="'+assets.rear+'" alt="" draggable="false">':"")+
       coins+
-      '<img class="walletFrontGif" src="'+(assets.front||"")+'" alt="" draggable="false"></span>';
+      (assets.front?'<img class="walletFrontGif" src="'+assets.front+'" alt="" draggable="false">':"")+'</span>';
   }
   function serverLoadingHtml(){ return walletLoadingHtml(); }
   /* Davoud Dec 25: the approved coins-into-wallet animation is the
@@ -4723,6 +4734,9 @@
       document.getElementById("headerUserEmail").textContent=u.email||""; }
   }
   function render() {
+    /* Show the one wallet before rebuilding the page, so a slow
+       first load is never a blank body with no loading sign. */
+    syncGlobalLoading();
     captureFoldState();
     loadUserPrefs();
     saveKeep();

@@ -31,6 +31,6 @@ ok(a.includes("walletLoading")&&a.includes("walletCoinGif"),"coins into wallet l
 ok(a.includes("if (!spaces) return serverCheckFailed ?"),"retry only in failure branch");
 ok(fs.readFileSync(path.join(root,"styles.css"),"utf8").includes("@keyframes walletCoinDrop"),"coin drop animation");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.11":"Version 5.01"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v205":"workhours-group-v335"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.12":"Version 5.02"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v206":"workhours-group-v336"),"cache");
 console.log("invite-members-authorized",n,"passed");

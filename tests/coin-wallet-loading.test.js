@@ -54,6 +54,22 @@ ok(css.includes("overflow:hidden"),"coins enter from top edge of frame");
 ok(a.includes("initialServerCheck"),"first check uses the one global wallet");
 ok(!a.includes("inlineServerCheck"),"no inline server-check wallet");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.11":"Version 5.01"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v205":"workhours-group-v335"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.12":"Version 5.02"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v206":"workhours-group-v336"),"cache");
+// Regression 5.02: wallet state exists before first loadUserPrefs(),
+// whose applyTheme() starts the wallet asset load. In 5.01 the
+// state was initialised hundreds of lines later, so startup threw
+// before render() and the page stayed blank with no wallet.
+ok(a.indexOf("var walletLoadingAssets = {}, walletLoadingPromises = {};")>=0&&
+   a.indexOf("var walletLoadingAssets = {}, walletLoadingPromises = {};")<a.indexOf("loadUserPrefs();"),
+   "wallet state initialised before first loadUserPrefs");
+ok(!a.includes("var walletLoadingAssets={}, walletLoadingPromises={};"),
+   "wallet state not reset beside renderer");
+ok(a.includes("if(!walletLoadingAssets) walletLoadingAssets={};"),
+   "wallet asset loader guards state");
+ok(!a.includes('src="'+'"+(assets.rear||"")')&&!a.includes('src="'+'"+(assets.front||"")'),
+   "no empty wallet image src while assets load");
+const renderStart=a.indexOf("function render() {");
+ok(renderStart>=0&&a.indexOf("syncGlobalLoading();",renderStart)<a.indexOf("host.innerHTML",renderStart),
+   "wallet shown before page rebuild");
 console.log("coin-wallet-loading",n,"passed");
