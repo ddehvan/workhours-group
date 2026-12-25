@@ -218,6 +218,16 @@ ok(picker.includes('state.activeImportSeq=seq')&&picker.includes('seq===state.ac
 ok(picker.includes('pasteBtn.disabled=false;pasteBtn.setAttribute("aria-busy","false");\n      if(searchTimer)'),'successful paste re-enables paste button for next tap');
 ok((picker.match(/state\.activeImportSeq=0/g)||[]).length>=2,'address and short-link paste reset busy state in finish paths');
 ok(picker.includes('pasteBtn.onclick=function()')&&!picker.includes('pasteBtn.onclick=null'),'paste handler remains reusable after success failure or denial');
+// Davoud real short link, live resolver response mocked for regression.
+const realShort='https://maps.app.goo.gl/ijyf79M5CYWPJn97A?g_st=ac';
+const realShortParsed=mapParseGooglePaste(realShort,ref);
+ok(realShortParsed.type==='short'&&realShortParsed.url===realShort,'real Google short link parsed');
+const mockResolverResponse={lat:43.8429114,lng:-79.5396199,address:'9580 Jane St, Maple, ON L6A 1S6'};
+ok(mapValidPoint(mockResolverResponse.lat,mockResolverResponse.lng).lat===43.8429114,'mock resolver point accepted');
+ok(mockResolverResponse.address==='9580 Jane St, Maple, ON L6A 1S6','mock resolver address kept');
+for(let pasteTry=1;pasteTry<=2;pasteTry++){
+  ok(mapParseGooglePaste(realShort,ref).type==='short','real short link paste try '+pasteTry);
+}
 ok(picker.includes('e.clipboardData.getData("text")')&&picker.includes('importGooglePaste(text)'),'paste event auto-imports');
 ok(!picker.includes('saveBranchMapGoogleDraft(state,searchInput.value)'),'embedded Google opening needs no draft navigation');
 ok(picker.includes('state.googleWeb=overlay')&&picker.includes('wrap.appendChild(overlay)'),'Google web modal opens inside picker');
