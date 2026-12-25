@@ -12,7 +12,7 @@
 // a send; assistant_manager/deputy and employees cannot.
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
-const FUNCTION_VERSION = "2026-12-24-duplicate-no-save";
+const FUNCTION_VERSION = "2026-12-25-invite-not-found-fix";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -23,7 +23,7 @@ const cors = {
 
 function fail(step: string, code: string, message: string, status: number, details?: unknown): Response {
   console.error(JSON.stringify({ step, code, message, status, details: details ?? null }));
-  return json({ error: message, code, step, details: details ?? null }, status);
+  return json({ error: message, code, step, details: details ?? null, version: FUNCTION_VERSION }, status);
 }
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -61,6 +61,23 @@ async function rest(path: string): Promise<any> {
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const e = new Error(`Database read failed (${res.status}): ${JSON.stringify(data)}`) as Error & { status?: number; data?: unknown };
+    e.status = res.status; e.data = data; throw e;
+  }
+  return data;
+}
+
+async function restWrite(path: string, method: string, body: unknown): Promise<any> {
+  const headers: Record<string, string> = {
+    apikey: SECRET_KEY, "Content-Type": "application/json",
+    Prefer: "return=representation",
+  };
+  if (SECRET_KEY.startsWith("eyJ")) headers.Authorization = `Bearer ${SECRET_KEY}`;
+  const res = await fetch(`${SUPABASE_URL}/rest/v1${path}`, {
+    method, headers, body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    const e = new Error(`Database write failed (${res.status}): ${JSON.stringify(data)}`) as Error & { status?: number; data?: unknown };
     e.status = res.status; e.data = data; throw e;
   }
   return data;
@@ -294,7 +311,60 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
   const invites = await rest(
     `/invitations?id=eq.${invitationId}&select=*`,
   );
-  const invite = Array.isArray(invites) ? invites[0] : null;
+  let invite = Array.isArray(invites) ? invites[0] : null;
+  const suppliedOrgEarly = suppliedOrgId(body);
+  const suppliedRoleEarly = firstField(body, ["role", "role_name"]);
+  // 2026-12-25 Invite-not-found fix: the saved row can be a draft,
+  // can have been replaced by a newer pending row for the same
+  // organization/email/role, or can be absent after the client save
+  // raced a cleanup trigger. Recover the real pending invitation
+  // instead of failing the email. Permission is checked below
+  // before anything is sent; a created row is only for a caller
+  // already allowed to invite in that organization.
+  if (!invite && suppliedOrgEarly && recipient.email) {
+    const matches = await rest(
+      `/invitations?org_id=eq.${suppliedOrgEarly}` +
+        `&email=ilike.${encodeURIComponent(recipient.email)}` +
+        (suppliedRoleEarly ? `&role=eq.${encodeURIComponent(suppliedRoleEarly)}` : "") +
+        `&status=in.(pending,draft)&select=*&order=expires_at.desc&limit=1`,
+    ).catch(() => null);
+    invite = Array.isArray(matches) ? matches[0] : null;
+  }
+  if (!invite && suppliedOrgEarly && recipient.email && suppliedRoleEarly) {
+    setStep("permission");
+    const earlyPerm = await invitePermission(suppliedOrgEarly, me.id);
+    if (!earlyPerm.isOwner && !earlyPerm.isManager) {
+      return fail("permission", "NOT_ALLOWED",
+        "Not allowed for this invitation", 403, earlyPerm);
+    }
+    const branchIds = suppliedBranchIds(body);
+    const created = await restWrite("/invitations?select=*", "POST", {
+      org_id: suppliedOrgEarly,
+      email: recipient.email,
+      role: suppliedRoleEarly,
+      branch_id: branchIds[0] || null,
+      branch_ids: branchIds.length ? branchIds : null,
+      status: "pending",
+      invited_by: me.id,
+      invited_by_email: String(me.email || "").toLowerCase(),
+      invitee_name: firstField(body, ["invitee_name", "inviteeName", "name"]),
+      language: firstField(body, ["language", "lang", "locale"]),
+      expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+    });
+    invite = Array.isArray(created) ? created[0] : created;
+  }
+  if (invite && invite.status === "draft") {
+    const updated = await restWrite(
+      `/invitations?id=eq.${invite.id}&select=*`, "PATCH",
+      { status: "pending",
+        expires_at: invite.expires_at &&
+          new Date(invite.expires_at).getTime() > Date.now()
+          ? invite.expires_at
+          : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString() },
+    ).catch(() => null);
+    const row = Array.isArray(updated) ? updated[0] : updated;
+    if (row) invite = row; else invite.status = "pending";
+  }
   if (
     !invite || invite.status !== "pending" ||
     (invite.expires_at && new Date(invite.expires_at).getTime() <= Date.now())

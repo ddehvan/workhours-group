@@ -60,7 +60,7 @@ has("body.invite_id || body.invitation_id || body.invitationId",
 has("WGSupa.sendInvitationEmail(inv.id",
   "resend passes pending invitation id (2.21)", auth);
 console.log("invite-email 2.21 regression ok");
-has('FUNCTION_VERSION = "2026-12-24-duplicate-no-save"', "deployed function marker");
+has('FUNCTION_VERSION = "2026-12-25-invite-not-found-fix"', "deployed function marker");
 has("profiles?.[0]?.platform_owner === true", "platform manager explicitly allowed");
 assert.ok(!fn.includes("Only admins can send invites"), "stale admin-only error absent"); n++;
 console.log("platform-manager invite regression ok:", n);
@@ -128,3 +128,8 @@ assert.ok(auth.indexOf('if(dupTick&&!dupTick.checked)') <
   auth.indexOf('WGSupa.sendAppLinkEmail(targetOrg.id,email,role,branches)'),
   "tick-off return happens before app-link email invoke"); n++;
 console.log("email tick-off no-invoke audit ok:", n);
+
+has("status=in.(pending,draft)", "invite-not-found recovery finds pending/draft row");
+has("restWrite(\"/invitations?select=*\", \"POST\"", "missing invitation recreated for allowed inviter");
+has('invite.status === "draft"', "draft invitation activated before email");
+console.log("invite-not-found recovery ok:", n);
