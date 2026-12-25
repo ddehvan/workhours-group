@@ -523,3 +523,7 @@ details.sectionFold:not([open])>summary,details.reportFold:not([open])>summary,d
 .sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary{align-items:center}
 .sectionFold>summary>h2,.sectionFold>summary>h3,.reportFold>summary>h2,.reportFold>summary>h3,.memberOuterFold>summary>h2,.memberNestedFold>summary>h3{display:flex;align-items:center;min-height:54px;margin:0}
 .sectionFold>summary::after,.reportFold>summary::after,.memberOuterFold>summary::after,.memberNestedFold>summary::after{align-self:center;line-height:1}
+
+/* Davoud approved proof Dec 24: optical centering for Persian glyphs. */
+.sectionFold>summary>h2,.sectionFold>summary>h3,.reportFold>summary>h2,.reportFold>summary>h3,.memberOuterFold>summary>h2,.memberNestedFold>summary>h3{transform:translateY(-3px)}
+.sectionFold>summary::after,.reportFold>summary::after,.memberOuterFold>summary::after,.memberNestedFold>summary::after{transform:translateY(-1px)}
