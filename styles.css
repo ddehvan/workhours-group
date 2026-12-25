@@ -613,14 +613,17 @@ body.branchMapOpen{overflow:hidden}
 .branchMapWrap{position:relative;height:min(52dvh,460px);min-height:320px;overflow:hidden;border:2.5px solid var(--th-border);border-radius:18px;background:var(--th-soft)}
 .branchMapCanvas{position:absolute;inset:0}
 .branchMapCanvas .maplibregl-marker{display:none!important}
-.branchMapTap{position:absolute;left:0;right:0;top:0;bottom:34px;z-index:3;cursor:pointer;touch-action:none}
-.branchMapPin{position:absolute;z-index:4;width:42px;height:42px;margin:-42px 0 0 -21px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.branchMapRadiusCircle{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);border:3px solid var(--th-accent2);border-radius:50%;background:color-mix(in srgb,var(--th-accent) 18%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);pointer-events:none}
+.branchMapRadiusCircle[hidden]{display:none}
+.branchMapPin{position:absolute;left:50%;top:50%;z-index:4;width:42px;height:42px;margin:-42px 0 0 -21px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
 .branchMapPin span{display:block;width:34px;height:34px;margin:0 auto;background:var(--th-accent);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
 .branchMapPin span::after{content:"";display:block;width:12px;height:12px;margin:8px auto;background:#fff;border-radius:50%}
 .branchMapZoom{position:absolute;z-index:5;top:12px;inset-inline-end:12px;display:grid;gap:8px}
 .branchMapZoom button{width:52px;height:52px;border:2px solid var(--th-border);border-radius:14px;background:rgba(255,255,255,.95);color:var(--th-dark);font-size:30px;font-weight:800;cursor:pointer}
 .branchMapHint{margin:10px 2px 4px;color:var(--th-mid);font-size:16px}
 .branchMapCoords{margin:2px;color:var(--th-dark);font-weight:800;text-align:start}
+.branchMapRadius{display:inline-block;margin:8px 2px 2px;padding:8px 12px;border:2px solid var(--th-border);border-radius:999px;background:var(--th-soft);color:var(--th-dark);font-size:17px;font-weight:900}
+.branchMapRadius.invalid{border-color:#d93636;background:#ffe3e3;color:#8b1a1a}
 .branchMapMsg{margin:10px 0;padding:12px 14px;border:2px solid #d93636;border-radius:14px;background:#ffe3e3;color:#8b1a1a;font-weight:700}
 .branchMapCredit{margin:6px 2px 0;color:var(--th-mid);font-size:12px}
 .branchMapActions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
