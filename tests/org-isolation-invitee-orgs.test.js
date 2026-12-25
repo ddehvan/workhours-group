@@ -15,7 +15,7 @@ assert.strictEqual(visible(rows,'wooddale',true).length,2,'program manager uncha
 // Client: list subtitle + edit rows + remove guard scoped to selected org.
 for(const s of [auth,devAuth]){
   assert(s.includes('rows.filter(function(r){return r.org_id===o.id;})'));
-  assert(s.includes('var orgs=isProgramManager()?(m.org_names||""):(selOrg?selOrg.name:"");'));
+  assert(s.includes('var orgs=noMembership?"":isProgramManager()?(m.org_names||""):(selOrg?selOrg.name:"");'));
   assert(s.includes('btn.getAttribute("data-org-id")!==(selectedOrg()||{}).id'));
   assert(s.includes('data-org-id='));
 }

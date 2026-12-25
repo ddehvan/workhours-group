@@ -2,10 +2,12 @@
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js");let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 4.72"),"version");
-ok(read("sw.js").includes("workhours-group-v306"),"cache");
+ok(read("index.html").includes("Version 4.73"),"version");
+ok(read("sw.js").includes("workhours-group-v307"),"cache");
 ok(auth.includes("function existingMemberSameRole"),"existing member check");
-ok(auth.includes("m.membership_org_id===org.id&&m.role===role"),"same org and role");
+ok(auth.includes("m.membership_id&&m.membership_org_id===org.id&&m.role===role"),"duplicate requires actual membership");
+ok(auth.includes('noMembership?"inviteeNoOrg"'),"no membership is not active");
+ok(auth.includes("pending=!m.membership_id"),"pending invite visible without membership");
 ok(!auth.includes("sameBranchScope(memberBranchIds(m),branches||null)"),"duplicate ignores branch scope");
 ok(auth.includes('t("appLinkOnlySent")'),"clear message");
 ok(auth.includes("WGSupa.cancelInvitation(d.draftId||d.pendingEditId)"),"duplicate draft/pending removed");

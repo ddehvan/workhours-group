@@ -2032,7 +2032,7 @@
     var wanted=String(email||"").trim().toLowerCase();
     var rows=(orgMemberRows||[]).map(orgMemberAsMember).concat(memberRows||[]);
     return rows.find(function(m){
-      return m&&m.user_id&&m.membership_org_id===org.id&&m.role===role&&
+      return m&&m.user_id&&m.membership_id&&m.membership_org_id===org.id&&m.role===role&&
         String(memberEmail(m)||"").trim().toLowerCase()===wanted&&
         !memberBlocked(m)&&m.status!=="pending";
     })||null;
@@ -3937,10 +3937,10 @@
       branchNames:m.branch_names||"",inviter:[m.inviter_name,m.inviter_email].filter(Boolean).join(" · ")};});
     var page=memberListPage("invitees",norm);
     var rows=page.rows.length?page.rows.map(function(x){var m=x.src;
-      var name=memberName(m), email=memberEmail(m), blocked=memberBlocked(m), pending=m.status==="waiting_acceptance"||(!m.membership_id&&Number(m.pending_count||0)>0);
+      var name=memberName(m), email=memberEmail(m), blocked=memberBlocked(m), pending=!m.membership_id&&(m.status==="waiting_acceptance"||Number(m.pending_count||0)>0), noMembership=!m.membership_id&&!pending;
       var shown=name||email;
-      var orgs=isProgramManager()?(m.org_names||""):(selOrg?selOrg.name:"");
-      return '<div class="branchRow"><div><strong>'+esc(shown)+'</strong> <span class="chip">'+t(pending?"waitingAcceptance":blocked?"memberBlocked":"memberActive")+'</span>'+
+      var orgs=noMembership?"":isProgramManager()?(m.org_names||""):(selOrg?selOrg.name:"");
+      return '<div class="branchRow"><div><strong>'+esc(shown)+'</strong> <span class="chip">'+t(pending?"waitingAcceptance":noMembership?"inviteeNoOrg":blocked?"memberBlocked":"memberActive")+'</span>'+
         '<div class="small">'+esc(email)+(email?' · ':'')+esc(roleLabelFor(memberOrg(m),m.role))+'</div>'+
         '<div class="small">'+esc(orgs||t("inviteeNoOrg"))+'</div></div>'+
         '<span>'+(selectedOrg()&&canInvite()?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':'')+'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+('<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button> ')+'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button>'+'</span></div>'+
