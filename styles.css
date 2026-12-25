@@ -527,3 +527,11 @@ details.sectionFold:not([open])>summary,details.reportFold:not([open])>summary,d
 /* Davoud approved proof Dec 24: optical centering for Persian glyphs. */
 .sectionFold>summary>h2,.sectionFold>summary>h3,.reportFold>summary>h2,.reportFold>summary>h3,.memberOuterFold>summary>h2,.memberNestedFold>summary>h3{transform:translateY(-3px)}
 .sectionFold>summary::after,.reportFold>summary::after,.memberOuterFold>summary::after,.memberNestedFold>summary::after{transform:translateY(-1px)}
+
+/* Davoud Dec 24: one alignment standard for every collapsible heading. */
+details>summary{align-items:center}
+details>summary>h2,details>summary>h3,details>summary>.reportHeading,.plainFoldTitle>h2,.plainFoldTitle>h3{transform:translateY(-3px)}
+details>summary>.reportFoldTotal{transform:translateY(-3px)}
+details>summary::after{transform:translateY(-1px)}
+.plainFoldTitle{align-items:center}
+details>summary>h2,details>summary>h3,details>summary>.reportHeading,.plainFoldTitle>h2,.plainFoldTitle>h3{justify-content:flex-start;text-align:start}

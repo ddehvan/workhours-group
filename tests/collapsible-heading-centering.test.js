@@ -4,9 +4,14 @@ ok(css.includes("details.sectionFold:not([open]),details.reportFold:not([open]),
 ok(css.includes(".sectionFold>summary>h2,.sectionFold>summary>h3"),"heading selector");
 ok(css.includes("display:flex;align-items:center;min-height:54px;margin:0"),"heading vertically centred");
 ok(css.includes("align-self:center;line-height:1"),"arrow vertically centred");
-ok(read("index.html").includes("Version 4.77"),"version");
-ok(read("sw.js").includes("workhours-group-v311"),"cache");
+ok(read("index.html").includes("Version 4.78"),"version");
+ok(read("sw.js").includes("workhours-group-v312"),"cache");
 console.log("collapsible-heading-centering",n,"checks passed");
 
 ok(css.includes('transform:translateY(-3px)'));
 ok(css.includes('transform:translateY(-1px)'));
+
+ok(css.includes('details>summary{align-items:center}'),'universal summary alignment');
+ok(css.includes('details>summary>.reportHeading'),'report heading alignment');
+ok(css.includes('.plainFoldTitle>h2'),'plain fold alignment');
+ok(css.includes('justify-content:flex-start;text-align:start'),'heading stays at side');
