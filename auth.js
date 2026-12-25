@@ -5191,6 +5191,55 @@
     });
     return parts.join(", ");
   }
+  function mapSuggestionMatchesQuery(row,query){
+    var q=mapImportedNormalize(normalizeMapSearchQuery(query));
+    if(!q)return false;
+    var address=(row&&row.address)||{};
+    var hay=mapImportedNormalize([row&&row.name,row&&row.display_name,
+      address.house_number,address.road,address.city,address.town,
+      address.village,address.state,address.postcode,address.country]
+      .filter(Boolean).join(" "));
+    var hayTokens=hay.split(" ").filter(Boolean);
+    var generic={furniture:1,store:1,shop:1,canada:1,ontario:1,on:1,
+      the:1,and:1,inc:1,ltd:1};
+    return q.split(" ").filter(function(token){
+      return token.length>=2&&!generic[token];
+    }).every(function(token){
+      return hayTokens.some(function(hayToken){
+        return hayToken===token||hayToken.indexOf(token)===0||
+          (hayToken.length>=5&&token.indexOf(hayToken)===0);
+      });
+    });
+  }
+  function mapSavedBranchSuggestions(org,rows,query){
+    if(!org)return [];
+    var qTokens=mapImportedNormalize(query).split(" ").filter(function(x){
+      return x.length>=2;
+    });
+    if(!qTokens.length)return [];
+    return (rows||[]).filter(function(b){
+      if(!b||(b.org_id&&b.org_id!==org.id))return false;
+      var point=mapValidPoint(b.lat,b.lng);
+      if(!point)return false;
+      var candidate=mapImportedNormalize(
+        [org.name,b.name,b.address].filter(Boolean).join(" "));
+      var cTokens=candidate.split(" ");
+      return qTokens.every(function(q){
+        return cTokens.some(function(c){
+          return c===q||c.indexOf(q)===0||
+            (c.length>=5&&q.indexOf(c)===0);
+        });
+      });
+    }).map(function(b){
+      var branchLabel=String(b.name||"").trim();
+      if(!/[A-Za-z\u00c0-\uffff]/.test(branchLabel))branchLabel="";
+      var label=[org.name,branchLabel].filter(Boolean).join(" · ");
+      return {point:mapValidPoint(b.lat,b.lng),
+        address:mapStreetAddressOnly(b.address||""),label:label,
+        primary:label,secondary:mapStreetAddressOnly(b.address||""),
+        source:"saved"};
+    });
+  }
   function mapImportedResultScore(row,parts,postalOnly){
     var address=(row&&row.address)||{};
     var display=mapImportedNormalize((row&&row.display_name)||"");
@@ -5969,12 +6018,14 @@
         '<div class="branchMapGoogleHead"><h2 dir="ltr">Google Maps</h2>'+
         '<button type="button" class="branchMapGoogleClose" aria-label="'+
         esc(t("mapClose"))+'" title="'+esc(t("mapClose"))+'">×</button></div>'+
-        '<form class="branchMapGoogleSearch">'+
-        '<input type="search" autocomplete="off" value="'+esc(initialValue)+
+        '<div class="branchMapGoogleSearchWrap"><form class="branchMapGoogleSearch">'+
+        '<input type="search" autocomplete="off" role="combobox" aria-expanded="false" '+
+        'aria-controls="branchMapGoogleResults" aria-autocomplete="list" value="'+esc(initialValue)+
         '" placeholder="'+esc(t("mapGoogleSearchPlaceholder"))+
         '" aria-label="'+esc(t("mapGoogleSearchPlaceholder"))+'">'+
         '<button type="submit" class="branchMapGoogleSearchBtn">'+
         esc(t("mapSearch"))+'</button></form>'+
+        '<div class="branchMapResults branchMapGoogleResults" id="branchMapGoogleResults" role="listbox" hidden></div></div>'+
         '<div class="branchMapGoogleActions">'+
         '<button type="button" class="bigBtn teal branchMapGoogleUse" aria-busy="false">'+
         esc(t("mapUseAddress"))+'</button>'+
@@ -5993,6 +6044,11 @@
       var googleMsg=overlay.querySelector(".branchMapGoogleMsg");
       var modalDirection=searchDirection;
       var usingAddress=false;
+      var googleResults=overlay.querySelector(".branchMapGoogleResults");
+      var googleSearchWrap=overlay.querySelector(".branchMapGoogleSearchWrap");
+      var googleRows=[],googleActive=-1,googleSeq=0,googleTimer=null;
+      var googleController=null,googleCache={},googleLastQuery="";
+      var selectedGoogleSuggestion=null;
       function applyModalDirection(){
         googleInput.dir=modalDirection;
         googleInput.style.textAlign=modalDirection==="rtl"?"right":"left";
@@ -6006,6 +6062,125 @@
         googleMsg.textContent=text||"";
         googleMsg.hidden=!text;
       }
+      function closeGoogleSuggestions(){
+        googleRows=[];googleActive=-1;
+        googleResults.hidden=true;googleResults.innerHTML="";
+        googleInput.setAttribute("aria-expanded","false");
+        googleInput.removeAttribute("aria-activedescendant");
+      }
+      function showGoogleSearchNote(text){
+        googleRows=[];googleActive=-1;
+        googleResults.innerHTML='<div class="branchMapSearchNote" role="status" dir="'+
+          mapTextDirection("",lang())+'">'+esc(text)+'</div>';
+        googleResults.hidden=false;
+        googleInput.setAttribute("aria-expanded","true");
+      }
+      function renderGoogleSuggestions(){
+        if(!googleRows.length){closeGoogleSuggestions();return;}
+        googleResults.innerHTML=googleRows.map(function(r,i){
+          var dir=mapTextDirection(r.primary+" "+r.secondary,lang());
+          return '<button type="button" role="option" id="branchMapGoogleResult'+i+
+            '" aria-selected="'+(i===googleActive)+'" data-google-result="'+i+
+            '" dir="'+dir+'" class="'+(i===googleActive?"active":"")+'">'+
+            '<span class="branchMapResultPrimary">'+esc(r.primary)+'</span>'+
+            (r.secondary?'<span class="branchMapResultSecondary">'+
+              esc(r.secondary)+'</span>':'')+'</button>';
+        }).join("");
+        googleResults.hidden=false;
+        googleInput.setAttribute("aria-expanded","true");
+        if(googleActive>=0)
+          googleInput.setAttribute("aria-activedescendant",
+            "branchMapGoogleResult"+googleActive);
+        else googleInput.removeAttribute("aria-activedescendant");
+        Array.prototype.forEach.call(
+          googleResults.querySelectorAll("[data-google-result]"),
+          function(btn){
+            btn.onclick=function(){
+              chooseGoogleSuggestion(parseInt(
+                btn.getAttribute("data-google-result"),10));
+            };
+          });
+      }
+      function chooseGoogleSuggestion(index){
+        var r=googleRows[index];if(!r)return false;
+        googleSeq++;
+        if(googleTimer)clearTimeout(googleTimer);
+        if(googleController)googleController.abort();
+        selectedGoogleSuggestion=r;
+        googleInput.value=r.label;
+        if(mapTextDirection(r.label,lang())==="ltr"){
+          modalDirection="ltr";applyModalDirection();
+        }
+        closeGoogleSuggestions();showGoogleMsg("");
+        frame.src=mapGoogleMapsEmbedUrl(r.point,googleZoom);
+        return true;
+      }
+      function runGoogleSuggestions(rawQuery){
+        var q=normalizeMapSearchQuery(rawQuery);
+        if(q.length<3){closeGoogleSuggestions();return Promise.resolve(false);}
+        var parsed=mapParseGooglePaste(rawQuery,state.selected);
+        if(parsed.type==="point"||parsed.type==="short"||
+          /https?:\/\//i.test(rawQuery)){
+          closeGoogleSuggestions();return Promise.resolve(false);
+        }
+        var cacheKey=q.toLowerCase()+"|"+
+          state.selected.lat.toFixed(1)+","+state.selected.lng.toFixed(1);
+        if(googleCache[cacheKey]){
+          googleRows=googleCache[cacheKey];googleActive=-1;
+          googleLastQuery=q;
+          if(googleRows.length)renderGoogleSuggestions();
+          else showGoogleSearchNote(t("mapNoResults"));
+          return Promise.resolve(!!googleRows.length);
+        }
+        var seq=++googleSeq;
+        if(googleController)googleController.abort();
+        googleController=window.AbortController?new AbortController():null;
+        googleLastQuery=q;
+        googleResults.setAttribute("aria-busy","true");
+        showGoogleSearchNote(t("mapSearching"));
+        return mapFetchJson(mapSearchUrl(q,state.selected,"en"),
+          googleController?googleController.signal:null).then(function(rows){
+            if(state.closed||state.googleWeb!==overlay||seq!==googleSeq)
+              return false;
+            var seen={},out=mapSavedBranchSuggestions(
+              activeOrg(),branchRows,q);
+            out.forEach(function(r){
+              seen[r.label+"|"+r.point.lat+","+r.point.lng]=1;
+            });
+            (rows||[]).forEach(function(row){
+              var point=mapValidPoint(row&&row.lat,row&&row.lon);
+              if(!point||!mapSuggestionMatchesQuery(row,q))return;
+              var parts=mapSuggestionParts(row);
+              var label=parts.primary+
+                (parts.secondary?", "+parts.secondary:"");
+              var key=label+"|"+point.lat+","+point.lng;
+              if(seen[key])return;seen[key]=1;
+              out.push({point:point,
+                address:mapStreetAddressOnly(label),label:label,
+                primary:parts.primary,secondary:parts.secondary,
+                source:"search"});
+            });
+            googleRows=out.slice(0,6);googleActive=-1;
+            googleCache[cacheKey]=googleRows;
+            if(googleRows.length)renderGoogleSuggestions();
+            else showGoogleSearchNote(t("mapNoResults"));
+            return !!googleRows.length;
+          }).catch(function(e){
+            if(state.closed||state.googleWeb!==overlay||seq!==googleSeq||
+              (e&&e.name==="AbortError"))return false;
+            var savedOnly=mapSavedBranchSuggestions(
+              activeOrg(),branchRows,q);
+            if(savedOnly.length){
+              googleRows=savedOnly.slice(0,6);googleActive=-1;
+              renderGoogleSuggestions();return true;
+            }
+            showGoogleSearchNote(t("mapSearchFailed"));
+            return false;
+          }).then(function(done){
+            if(seq===googleSeq)googleResults.removeAttribute("aria-busy");
+            return done;
+          });
+      }
       function reloadGoogle(){
         var text=googleInput.value.trim();
         if(!text){showGoogleMsg(t("mapPasteInvalid"));googleInput.focus();return false;}
@@ -6016,13 +6191,24 @@
       }
       applyModalDirection();
       overlay.addEventListener("click",function(e){
+        if(!googleResults.hidden&&googleSearchWrap&&
+          !googleSearchWrap.contains(e.target))
+          closeGoogleSuggestions();
         if(e.target===overlay&&!usingAddress)closeGoogleWeb(true);
       });
       var closeBtn=overlay.querySelector(".branchMapGoogleClose");
       closeBtn.onclick=function(){if(!usingAddress)closeGoogleWeb(true);};
       overlay.querySelector(".branchMapGoogleSearch")
         .addEventListener("submit",function(e){
-          e.preventDefault();applyModalDirection();reloadGoogle();
+          e.preventDefault();applyModalDirection();
+          if(googleActive>=0){chooseGoogleSuggestion(googleActive);return;}
+          var q=normalizeMapSearchQuery(googleInput.value);
+          if(googleRows.length&&googleLastQuery===q){
+            chooseGoogleSuggestion(0);return;
+          }
+          selectedGoogleSuggestion=null;
+          closeGoogleSuggestions();
+          reloadGoogle();
         });
       googleInput.addEventListener("beforeinput",function(e){
         noteModalKeyboard(e.data,e.inputType);
@@ -6035,9 +6221,50 @@
         });
       googleInput.addEventListener("keydown",function(e){
         if(e.key&&e.key.length===1)noteModalKeyboard(e.key,"insertText");
+        if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+          if(googleResults.hidden||!googleRows.length)return;
+          e.preventDefault();
+          googleActive=e.key==="ArrowDown"?
+            Math.min(googleRows.length-1,googleActive+1):
+            Math.max(0,googleActive-1);
+          renderGoogleSuggestions();
+        }else if(e.key==="Enter"&&googleActive>=0){
+          e.preventDefault();chooseGoogleSuggestion(googleActive);
+        }else if(e.key==="Escape"&&!googleResults.hidden){
+          e.preventDefault();e.stopPropagation();
+          closeGoogleSuggestions();
+        }
+      });
+      googleInput.addEventListener("input",function(e){
+        noteModalKeyboard(e.data,e.inputType);
+        selectedGoogleSuggestion=null;showGoogleMsg("");
+        if(googleTimer)clearTimeout(googleTimer);
+        if(e.inputType==="insertFromPaste"){
+          googleSeq++;closeGoogleSuggestions();return;
+        }
+        var parsedInput=mapParseGooglePaste(googleInput.value,state.selected);
+        if(parsedInput.type==="point"||parsedInput.type==="short"||
+          /https?:\/\//i.test(googleInput.value)){
+          googleSeq++;closeGoogleSuggestions();return;
+        }
+        if(normalizeMapSearchQuery(googleInput.value).length<3){
+          googleSeq++;closeGoogleSuggestions();return;
+        }
+        googleTimer=setTimeout(function(){
+          if(state.googleWeb===overlay&&!state.closed)
+            runGoogleSuggestions(googleInput.value);
+        },350);
+      });
+      googleInput.addEventListener("focus",function(){
+        if(googleRows.length&&
+          normalizeMapSearchQuery(googleInput.value).length>=3)
+          renderGoogleSuggestions();
       });
       googleInput.addEventListener("paste",function(){
-        /* Paste is not keyboard-language evidence. */
+        /* Paste is not keyboard-language evidence and must not
+           trigger suggestions for a link or coordinates. */
+        selectedGoogleSuggestion=null;
+        googleSeq++;closeGoogleSuggestions();
         applyModalDirection();
         setTimeout(function(){
           if(state.googleWeb===overlay&&googleInput.value.trim())
@@ -6060,6 +6287,22 @@
         usingAddress=true;
         useBtn.disabled=true;useBtn.setAttribute("aria-busy","true");
         showGoogleMsg(t("mapSearching"));
+        if(selectedGoogleSuggestion&&
+          googleInput.value.trim()===selectedGoogleSuggestion.label){
+          var chosen=selectedGoogleSuggestion;
+          Promise.resolve(acceptImportedPoint(
+            chosen.point,chosen.address,chosen.label)).then(function(found){
+              if(state.closed)return;
+              if(found){
+                setPoint(state.selected,Math.max(17,state.zoom),true);
+                closeGoogleWeb(true);return;
+              }
+              usingAddress=false;
+              useBtn.disabled=false;useBtn.setAttribute("aria-busy","false");
+              showGoogleMsg(t("mapGoogleUseNotFound"));
+            });
+          return;
+        }
         var saved=mapSavedBranchMatch(activeOrg(),branchRows,text);
         var usePromise=saved?Promise.resolve(
           acceptImportedPoint(saved.point,saved.address,saved.label)):

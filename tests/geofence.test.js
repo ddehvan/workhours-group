@@ -34,6 +34,6 @@ ok(fs.readFileSync(path.join(root,'supabase/schema.sql'),'utf8').includes('membe
 ok(fs.readFileSync(path.join(root,'supabase/schema.sql'),'utf8').includes('radius_m int not null default 50'),'schema radius default 50');
 ok(fs.readFileSync(path.join(root,'supabase/setup.sql'),'utf8').includes('radius_m int not null default 50'),'setup radius default 50');
 ok(fs.readFileSync(path.join(root,'supabase/branch-radius-default-50.sql'),'utf8').includes('alter column radius_m set default 50'),'radius default migration');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 5.29'),'normal version');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 3.39'),'DEV version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 5.30'),'normal version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 3.40'),'DEV version');
 console.log('geofence: '+n+' checks passed');

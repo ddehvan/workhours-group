@@ -199,8 +199,8 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.39':'Version 5.29'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v233':'workhours-group-v363'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.40':'Version 5.30'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v234':'workhours-group-v364'),'cache bumped');
 
 // Google Maps copy/paste trial: branch picker only.
 ok(str.fa.mapPasteGoogle==='چسباندن آدرس یا لینک نقشه','Persian paste button exact');
@@ -332,5 +332,28 @@ ok(savedWrongPoi.label==='Berre Furniture · Newmarket','saved result label read
 ok(picker.includes('state.importedAddress=mapStreetAddressOnly(address||"")'),'imported address sanitized before branch fill');
 ok(!picker.includes('addressEl.value=r.display_name'),'reverse POI display name never fills branch address');
 ok(picker.includes('if(mapTextDirection(searchInput.value,lang())==="ltr")'),'English imported result forced readable LTR');
+
+
+// Google modal automatic suggestions, same smart standard as picker.
+ok(picker.includes('branchMapGoogleSearchWrap')&&picker.includes('branchMapGoogleResults'),'Google modal suggestions below search field');
+ok(css.includes('.branchMapGoogleSearchWrap{position:relative;z-index:9}'),'Google suggestions overlay below field');
+ok(picker.includes('googleInput.addEventListener("input"')&&picker.includes('runGoogleSuggestions(googleInput.value)'),'Google modal live suggestions while typing');
+ok(picker.includes('},350);')&&picker.includes('seq!==googleSeq')&&picker.includes('googleController.abort()'),'Google suggestions debounced stale cancelled');
+ok(picker.includes('mapSearchUrl(q,state.selected,"en")'),'Google suggestions use smart address place postal search');
+ok(picker.includes('mapSavedBranchSuggestions('),'saved branch business suggestions in Google modal');
+ok(picker.includes('chooseGoogleSuggestion(googleActive)')&&picker.includes('chooseGoogleSuggestion(0)'),'Google Enter arrows best suggestion');
+ok(picker.includes('e.key==="Escape"&&!googleResults.hidden'),'Google Escape closes suggestions first');
+ok(picker.includes('!googleSearchWrap.contains(e.target)'),'Google outside tap closes suggestions');
+ok(picker.includes('selectedGoogleSuggestion=r')&&picker.includes('frame.src=mapGoogleMapsEmbedUrl(r.point,googleZoom)'),'selecting suggestion searches embedded Google at exact point');
+ok(picker.includes('googleInput.value.trim()===selectedGoogleSuggestion.label'),'use-address uses stored matched suggestion');
+ok(picker.includes('showGoogleSearchNote(t("mapNoResults"))')&&picker.includes('showGoogleSearchNote(t("mapSearchFailed"))'),'Google no-result network notes in modal all languages');
+ok(picker.includes('insertFromPaste')&&picker.includes('must not'),'paste link does not trigger Google suggestions');
+const berreNewSaved=mapSavedBranchSuggestions(savedOrg,[{org_id:'berre',name:'Newmarket',address:'Canada Computers, 18170 Yonge St, Newmarket, ON',lat:44.072153,lng:-79.485712}],'berre new');
+ok(berreNewSaved.length===1&&berreNewSaved[0].label==='Berre Furniture · Newmarket'&&!berreNewSaved[0].address.includes('Canada Computers'),'typing berre new suggests saved Berre Newmarket without wrong POI');
+const berreWoodSaved=mapSavedBranchSuggestions(savedOrg,savedRows,'berre wood');
+ok(berreWoodSaved.length===1&&berreWoodSaved[0].label==='Berre Furniture · Woodbridge','typing berre wood suggests saved Berre Woodbridge');
+ok(mapSuggestionMatchesQuery(canadaComputersRow,'berre new')===false,'Canada Computers filtered from berre new suggestions');
+ok(mapSuggestionMatchesQuery({name:'Richmond Hill',display_name:'Richmond Hill, Ontario L4C 3P5, Canada',address:{city:'Richmond Hill',postcode:'L4C 3P5'}},'l4c3')===true,'partial postal without space matches suggestion');
+ok(normalizeMapSearchQuery('l4c3')==='L4C 3'&&mapSearchUrl('l4c3',center,'en').includes('countrycodes=ca'),'partial postal Google suggestion search normalized Canada');
 
 console.log('branch-map-picker',n,'checks passed');
