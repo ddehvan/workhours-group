@@ -5,7 +5,7 @@ var WG_LANG_ORDER = ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it"
 var WG_HEADER = {
   "en": {
     "title": "Work Hours Group",
-    "version": "Version 4.87",
+    "version": "Version 4.89",
     "search": "Search",
     "close": "Close",
     "clear": "Clear",
@@ -13,7 +13,7 @@ var WG_HEADER = {
   },
   "fr": {
     "title": "Heures de travail de groupe",
-    "version": "Version 4.87",
+    "version": "Version 4.89",
     "search": "Rechercher",
     "close": "Fermer",
     "clear": "Effacer",

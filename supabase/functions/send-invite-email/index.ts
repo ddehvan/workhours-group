@@ -5,6 +5,8 @@
 //   GMAIL_APP_PASSWORD  the 16-character Google App Password (no spaces)
 //   MAIL_FROM_NAME      Payroll   (optional)
 //
+// Live schema: invitations are public.invitations; never query
+// an invented parallel invitation table.
 // The recipient always comes from the pending invitation row in the
 // database, never from the request body. The platform owner (Davoud)
 // or an active member whose role may invite in the invitation's organization
@@ -12,7 +14,7 @@
 // a send; assistant_manager/deputy and employees cannot.
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
-const FUNCTION_VERSION = "2026-12-25-invite-not-found-fix";
+const FUNCTION_VERSION = "2026-12-25-invitations-table-fix";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":

@@ -60,7 +60,7 @@ has("body.invite_id || body.invitation_id || body.invitationId",
 has("WGSupa.sendInvitationEmail(inv.id",
   "resend passes pending invitation id (2.21)", auth);
 console.log("invite-email 2.21 regression ok");
-has('FUNCTION_VERSION = "2026-12-25-invite-not-found-fix"', "deployed function marker");
+has('FUNCTION_VERSION = "2026-12-25-invitations-table-fix"', "deployed function marker");
 has("profiles?.[0]?.platform_owner === true", "platform manager explicitly allowed");
 assert.ok(!fn.includes("Only admins can send invites"), "stale admin-only error absent"); n++;
 console.log("platform-manager invite regression ok:", n);
@@ -133,3 +133,26 @@ has("status=in.(pending,draft)", "invite-not-found recovery finds pending/draft 
 has("restWrite(\"/invitations?select=*\", \"POST\"", "missing invitation recreated for allowed inviter");
 has('invite.status === "draft"', "draft invitation activated before email");
 console.log("invite-not-found recovery ok:", n);
+
+// 2026-12-25 deployed-function regression: Supabase answered from a
+// wrong-table build ("public.employee_invites" does not exist) even
+// though it carried the previous marker. The live table is
+// public.invitations; every REST table in this function must be one
+// of the verified live-schema tables.
+assert.ok(!fn.includes("employee_invites"),
+  "invented employee_invites table absent"); n++;
+assert.ok(!fn.includes("organization_invites"),
+  "invented organization_invites table absent"); n++;
+has("/invitations?id=eq.${invitationId}&select=*",
+  "invite loads from live public.invitations");
+{
+  const tables = [...fn.matchAll(/rest(?:Write)?\(\s*[`"]\/([a-z_]+)/g)]
+    .map((m) => m[1]);
+  const allowed = new Set(["profiles", "memberships", "user_settings",
+    "organizations", "user_emails", "invitations"]);
+  assert.ok(tables.length > 0, "REST tables found"); n++;
+  for (const t of new Set(tables)) {
+    assert.ok(allowed.has(t), "live-schema table only: " + t); n++;
+  }
+}
+console.log("invitations live-table regression ok:", n);
