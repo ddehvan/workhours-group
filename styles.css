@@ -547,3 +547,11 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left}
    standard is side-aligned and vertically centred for every drawer. */
 details>summary>.reportHeading,.plainFoldTitle>.reportHeading{align-items:flex-start;justify-content:center;text-align:start}
 details>summary>h2:not(.reportHeading),details>summary>h3:not(.reportHeading),.plainFoldTitle>h2:not(.reportHeading),.plainFoldTitle>h3:not(.reportHeading){flex-direction:row;align-items:center;justify-content:flex-start;text-align:start}
+
+/* Davoud Dec 24: headings sit at the reading side — right in FA/AR,
+   left in EN and other LTR languages — and 1px lower than the previous
+   optical raise. */
+[dir="rtl"] details>summary>h2,[dir="rtl"] details>summary>h3,[dir="rtl"] details>summary>.reportHeading,[dir="rtl"] .plainFoldTitle>h2,[dir="rtl"] .plainFoldTitle>h3{text-align:right}
+[dir="ltr"] details>summary>h2,[dir="ltr"] details>summary>h3,[dir="ltr"] details>summary>.reportHeading,[dir="ltr"] .plainFoldTitle>h2,[dir="ltr"] .plainFoldTitle>h3{text-align:left}
+details>summary>h2,details>summary>h3,details>summary>.reportHeading,.plainFoldTitle>h2,.plainFoldTitle>h3{transform:translateY(-2px)}
+details>summary>.reportFoldTotal{transform:translateY(-2px)}

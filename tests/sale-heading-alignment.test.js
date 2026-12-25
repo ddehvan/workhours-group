@@ -4,6 +4,6 @@ ok(css.includes("details>summary>.reportHeading,.plainFoldTitle>.reportHeading{a
 ok(css.includes("details>summary>h2:not(.reportHeading)"),"plain headings use same standard");
 ok(css.includes("flex-direction:row;align-items:center;justify-content:flex-start;text-align:start"),"plain heading side and vertical centre");
 ok(read("auth.js").includes('reportHeading("h2",t(editing?"saleEdit":"saleAdd")'),"sale heading markup");
-ok(read("index.html").includes("Version 4.80"),"version");
-ok(read("sw.js").includes("workhours-group-v314"),"cache");
+ok(read("index.html").includes("Version 4.81"),"version");
+ok(read("sw.js").includes("workhours-group-v315"),"cache");
 console.log("sale-heading-alignment",n,"checks passed");
