@@ -583,3 +583,8 @@ details>summary>h2,details>summary>h3,.plainFoldTitle>h2,.plainFoldTitle>h3{marg
 .globalWalletLoading[hidden]{display:none}
 @keyframes walletCoinDrop{0%{transform:translateY(-3px) scale(.82);opacity:0}18%{opacity:1}62%{transform:translateY(17px) scale(1);opacity:1}78%,100%{transform:translateY(22px) scale(.72);opacity:0}}
 @media (prefers-reduced-motion:reduce){.walletCoin{animation-duration:2.7s}}
+
+/* Davoud Dec 25: clock-in is always green and clock-out always
+   red, fixed across every theme. */
+#clockPunchBtn.clockInBtn{background:linear-gradient(135deg,#16a34a,#15803d);border:2.5px solid #166534;color:#ffffff;box-shadow:0 6px 16px rgba(22,101,52,.28)}
+#clockPunchBtn.clockOutBtn{background:linear-gradient(135deg,#dc2626,#b91c1c);border:2.5px solid #991b1b;color:#ffffff;box-shadow:0 6px 16px rgba(153,27,27,.28)}
