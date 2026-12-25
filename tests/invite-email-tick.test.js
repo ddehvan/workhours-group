@@ -24,11 +24,11 @@ has("public.email_has_account(p_email text)", "SQL function", sql);
 has("m.role = 'manager'", "manager/owner only on server", sql);
 has("grant execute on function public.email_has_account(text) to authenticated;",
   "authenticated only", sql);
-has("var wantEmail=emailChanged||(!wasPending&&(!tickEl||tickEl.checked));", "send respects tick for normal and draft invites; pending edit emails only if email changed");
+has("var wantEmail=tickEl?tickEl.checked:emailChanged;", "send respects tick; pending edit without tick emails only if email changed");
 has('if(!wantEmail){msgSeq++;msg=t(wasPending?"inviteEdited":"inviteSaved");msgErr=false;return null;}',
   "unchecked member: invitation created without email");
-has("d.emailMember=true;d.emailTick=false;",
-  "member resend button leaves email unticked for existing member");
+has("d.emailTick=false; d.emailTickFor=\"\";",
+  "pending send fills form and leaves existing-account email unticked by default");
 has('(st.checked?" checked":"")+(st.disabled?" disabled":"")',
   "draft for existing account is not forced checked or disabled");
 // all 14 languages carry the tick strings

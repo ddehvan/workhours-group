@@ -22,18 +22,16 @@ has("RECIPIENT_EMAIL_MISMATCH", "supplied recipient must match invitation row");
 has("String(invite.email)", "actual recipient still comes from invitation row");
 assert.ok(!/GMAIL_APP_PASSWORD\s*=\s*"/.test(fn), "no embedded app password"); n++;
 has("/functions/v1/send-invite-email", "client calls the function", client);
-has("var canEmail=inviteManage;", "button for owner or org manager", auth);
-has("!canInvite()||(inviteEmailState", "handler guards owner-or-manager", auth);
+has("var canSend=inviteManage;", "button for owner or org manager", auth);
+has("if(!inv||!canInvite())return;loadPendingIntoForm(inv,true)", "pending send fills form and guards permission", auth);
 has("return WGSupa.sendInvitationEmail(row.id", "auto email on creation for owner/manager", auth);
 has("Copy or share", "others copy/share", auth);
-has("data-email-invite", "owner/manager can resend email", auth);
+has("data-send-pending", "pending send button fills invitation form", auth);
+assert.ok(!auth.includes("data-email-invite"), "pending row does not email directly"); n++;
 has("inviteCopy", "copy message remains", auth);
 has("inviteShare", "share message remains", auth);
 has("data.error", "server JSON error text is surfaced", client);
-has("emailSending", "busy label exists", auth);
-has('disabled aria-busy="true"', "send button disables while sending", auth);
-has("inviteEmailStatus-", "result beside pending invitation", auth);
-has("scrollInviteEmailStatus", "result scrolled into view", auth);
+has("sendInvitationBtn", "pending send label exists in all languages", auth);
 has("(Deno.env.get(name) || \"\").trim()", "secret values trimmed");
 has('|| "Payroll"', "sender name defaults to Payroll");
 // ورژن 3.14: Davoud reverted the 2.16 owner-only restriction once
@@ -57,8 +55,8 @@ has("invite_id: invitationId, invitation_id: invitationId,",
   "client sends exact invite_id plus aliases (4.72)", client);
 has("body.invite_id || body.invitation_id || body.invitationId",
   "function accepts exact invite_id plus aliases (4.72)");
-has("WGSupa.sendInvitationEmail(inv.id",
-  "resend passes pending invitation id (2.21)", auth);
+assert.ok(!auth.includes("WGSupa.sendInvitationEmail(inv.id"),
+  "pending send waits for form submit"); n++;
 console.log("invite-email 2.21 regression ok");
 has('FUNCTION_VERSION = "2026-12-25-main-app-invite-link"', "deployed function marker");
 has("profiles?.[0]?.platform_owner === true", "platform manager explicitly allowed");
@@ -90,8 +88,8 @@ for (const field of [
   "body: text", "message: text", "html: html",
   "INVALID_RECIPIENT_EMAIL",
 ]) has(field, "complete invitation payload field " + field, client);
-has("inviteTextFor(o,inv,existing),inv)",
-  "resend passes recipient/org/role details", auth);
+has("loadPendingIntoForm(inv,true)",
+  "pending send fills form before any email", auth);
 has("org_name:targetOrg.name,email:email,role:role",
   "create/send passes recipient/org/role details", auth);
 has('mode: "app_link_only"', "duplicate mode retained", client);
