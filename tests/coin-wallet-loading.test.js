@@ -56,8 +56,8 @@ ok(css.includes("overflow:hidden"),"coins enter from top edge of frame");
 ok(a.includes("initialServerCheck"),"first check uses the one global wallet");
 ok(!a.includes("inlineServerCheck"),"no inline server-check wallet");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.35":"Version 5.25"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v229":"workhours-group-v359"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.36":"Version 5.26"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v230":"workhours-group-v360"),"cache");
 // Regression 5.09: wallet state exists before first loadUserPrefs(),
 // whose applyTheme() starts the wallet asset load. In 5.01 the
 // state was initialised hundreds of lines later, so startup threw

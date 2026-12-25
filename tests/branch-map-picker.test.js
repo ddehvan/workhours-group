@@ -8,7 +8,7 @@ let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
 function extractObj(name){let i=a.indexOf('var '+name+'=');if(i<0)i=a.indexOf('var '+name+' =');ok(i>=0,name);i=a.indexOf('{',i);let d=0,q=null,e=false;for(let j=i;j<a.length;j++){const c=a[j];if(q){if(e)e=false;else if(c==='\\')e=true;else if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`'){q=c;continue}if(c==='{')d++;if(c==='}'&&--d===0)return eval('('+a.slice(i,j+1)+')')}throw new Error('extract '+name)}
 const langs=['en','fr','tr','fa','az','es','ru','ar','pa','hi','zh','it','tl','uk'];
 const str=extractObj('MAP_PICKER_STR');
-const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapCurrentLocation','mapLocating','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint','mapPasteGoogle','mapPasteInvalid','mapPasteShortFailed','mapPasteHint','mapPastePostalApprox','mapPasteClipboardDenied','mapGoogleWebHint'];
+const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapCurrentLocation','mapLocating','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint','mapPasteGoogle','mapPasteInvalid','mapPasteShortFailed','mapPasteHint','mapPastePostalApprox','mapPasteClipboardDenied','mapGoogleWebHint','mapUseAddress','mapGoogleSearchPlaceholder'];
 for(const l of langs){ok(str[l],'language '+l);for(const k of keys)ok(typeof str[l][k]==='string'&&str[l][k].length>1,l+' '+k)}
 ok(str.fa.chooseOnMap==='انتخاب از روی نقشه','Persian button exact');
 ok(str.fa.mapCurrentLocation==='مکان فعلی','Persian current-location button exact');
@@ -199,8 +199,8 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.35':'Version 5.25'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v229':'workhours-group-v359'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.36':'Version 5.26'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v230':'workhours-group-v360'),'cache bumped');
 
 // Google Maps copy/paste trial: branch picker only.
 ok(str.fa.mapPasteGoogle==='چسباندن آدرس یا لینک نقشه','Persian paste button exact');
@@ -249,6 +249,9 @@ ok(mapParseGooglePaste('https://example.com/maps/@43,-79',ref).type==='invalid',
 ok(mapParseGooglePaste('Berre Furniture Woodbridge',ref).type==='search','name/address falls back to search');
 const gurl=mapGoogleMapsEmbedUrl(ref,16.6);
 ok(gurl==='https://maps.google.com/maps?q=43.792250%2C-79.549280&z=17&output=embed','Google embed URL centre and zoom');
+ok(mapGoogleMapsSearchEmbedUrl('22 Richmond St',12)==='https://maps.google.com/maps?q=22%20Richmond%20St&z=17&output=embed','Google search embed minimum zoom 17');
+ok(mapGoogleEmbedQuery('metanoia-clinic\n22 Richmond St\nhttps://maps.app.goo.gl/abc123',ref).includes('22 Richmond St'),'share text embed query uses address not short link');
+ok(mapGoogleEmbedQuery('https://www.google.com/maps/place/Berre+Furniture/@43.79225,-79.54928,17z',ref)==='43.792250,-79.549280','full link embed query uses exact point');
 
 // Real Davoud case: address/name/share text without copying coordinates.
 let plan=mapImportedSearchPlan('22 Richmond St Unit 204, Richmond Hill, ON L4C 3Y1');
@@ -272,9 +275,23 @@ ok(mapBestImportedResult([{lat:'43.876',lon:'-79.44',address:{postcode:'L4C 3Y1'
 ok(picker.includes('mapPastePostalApprox'),'postal precision message shown');
 ok(picker.includes('mapLooksLikeImportedAddress(text)'),'single-line address paste auto-imports');
 ok(!picker.includes('window.open(')&&!picker.includes('location.href=url'),'Google button has no external navigation');
-ok(picker.includes('sandbox="allow-scripts allow-same-origin allow-forms"')&&!picker.includes('allow-top-navigation')&&!picker.includes('allow-popups'),'Google iframe cannot navigate top page or open app popups');
-ok(picker.includes('class="branchMapGoogleFrame"')&&picker.includes('mapGoogleMapsEmbedUrl(state.selected,state.zoom)'),'embedded Google web centred on picker point');
-ok(str.fa.mapGoogleWebHint.includes('نقطه انتخاب‌شده خودکار برنمی‌گردد'),'Persian embedded guidance says point does not auto-return');
+ok(picker.includes('sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"'),'Google Open in Maps enabled by user activation');
+ok(picker.includes('class="branchMapGoogleFrame"')&&picker.includes('mapGoogleMapsEmbedUrl(state.selected,googleZoom)'),'embedded Google web centred on picker point');
+ok(!picker.includes('branchMapGoogleHint')&&!picker.includes('t("mapGoogleWebHint")'),'long embedded guidance removed');
+ok(str.fa.mapUseAddress==='استفاده از این آدرس','Persian use-address button exact');
+ok(picker.includes('class="branchMapGoogleSearch"')&&picker.includes('mapGoogleSearchPlaceholder'),'Google modal has own address search field');
+ok(picker.includes('frame.src=mapGoogleMapsSearchEmbedUrl(')&&picker.includes('mapGoogleEmbedQuery(text,state.selected)'),'modal search reloads embedded Google web');
+ok(picker.includes('var googleZoom=Math.max(17,state.zoom)'),'Google modal initial zoom at least 17');
+ok(picker.includes('googleInput.addEventListener("paste"')&&picker.includes('reloadGoogle();'),'paste into modal search reloads Google web');
+ok(picker.includes('noteModalKeyboard')&&picker.includes('mapSearchDirectionAfterEvent('),'modal search keyboard-language direction');
+ok(picker.includes('class="bigBtn teal branchMapGoogleUse"')&&picker.includes('t("mapUseAddress")'),'use-address button in Google modal');
+ok(picker.includes('importGooglePaste(text)')&&picker.includes('closeGoogleWeb(true)'),'use address imports then closes modal');
+ok(picker.includes('runMapSearch(parsed.query,true)'),'plain place fallback uses existing picker search');
+ok(picker.includes('setPoint(state.selected,googleZoom,true)'),'empty use keeps current picker point');
+ok(picker.includes('showGoogleMsg(message.textContent||t("mapNoResults"))'),'use failure stays as small in-modal message');
+ok(css.includes('.branchMapGoogleSearch{')&&css.includes('.branchMapGoogleUse{'),'compact Google modal search and use layout');
+ok(!picker.includes('branchMapGoogleOpenCover')&&!css.includes('branchMapGoogleOpenCover'),'Open in Maps is not covered');
+ok(picker.includes('allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'),'Open in Maps can open by user tap');
 ok(picker.includes('aria-label="Google Maps"'),'Google Maps icon accessible label');
 ok(!a.includes('comgooglemaps://')&&!a.includes('maps.apple.com')&&!a.includes('com.google.android.apps.maps'),'no native Google or Apple Maps direction');
 
