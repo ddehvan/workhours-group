@@ -559,3 +559,27 @@ details>summary>.reportFoldTotal{transform:translateY(-2px)}
    into their drawer summary and sat lower than send/members. One
    standard: drawer headings never carry their own margin. */
 details>summary>h2,details>summary>h3,.plainFoldTitle>h2,.plainFoldTitle>h3{margin:0}
+
+
+/* Davoud Dec 25: loading is coins dropping into a clear wallet,
+   like the approved sample and the Payroll icon; wallet colour
+   follows the selected theme, no checking text, and retry
+   appears only after a failure. */
+.serverChecking,.headerSpacesChecking{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px}
+.walletLoadingLine{display:flex;align-items:center;justify-content:center;gap:10px}
+.walletLoading{position:relative;flex:0 0 auto;width:56px;height:46px;display:inline-block}
+.walletCoin{position:absolute;top:0;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a6 0 22%,#ffd54d 24% 62%,#e6a817 100%);border:1.5px solid #c88700;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 1px 2px rgba(120,72,0,.25);opacity:0;animation:walletCoinDrop 1.35s ease-in infinite;z-index:2}
+.walletCoin.coin1{left:8px;animation-delay:0s}
+.walletCoin.coin2{left:21px;animation-delay:.38s}
+.walletCoin.coin3{left:34px;animation-delay:.76s}
+.walletBody{position:absolute;left:3px;right:3px;bottom:2px;height:27px;border-radius:6px 9px 9px 6px;background:linear-gradient(145deg,var(--th-accent),var(--th-accent2));border:2.5px solid var(--th-dark);box-shadow:0 3px 7px var(--th-shadow);overflow:hidden}
+.walletBody:before{content:"";position:absolute;left:5px;right:5px;top:2px;height:7px;border-radius:50%;background:var(--th-dark);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.walletBody:after{content:"";position:absolute;inset:5px 4px 4px;border:1.5px dashed rgba(255,255,255,.8);border-radius:6px;pointer-events:none}
+.walletPocket{position:absolute;right:7px;top:13px;width:17px;height:10px;border-radius:5px;background:var(--th-light);border:1.5px solid var(--th-dark);z-index:1}
+.walletPocket:after{content:"";position:absolute;left:3px;top:3px;width:4px;height:4px;border-radius:50%;background:var(--th-accent2)}
+.walletStrap{position:absolute;right:0;top:9px;width:9px;height:13px;border-radius:5px 0 0 5px;background:var(--th-head2);border:1.5px solid var(--th-dark);border-right:0;z-index:1}
+.walletStrap:after{content:"";position:absolute;right:2px;top:4px;width:5px;height:5px;border-radius:50%;background:#ffd54d;border:1px solid #c88700}
+.globalWalletLoading{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;align-items:center;justify-content:center;padding:8px 16px;border-radius:999px;background:linear-gradient(150deg,#ffffff,var(--th-card2));border:1.5px solid var(--th-border);box-shadow:0 8px 24px var(--th-shadow);pointer-events:none}
+.globalWalletLoading[hidden]{display:none}
+@keyframes walletCoinDrop{0%{transform:translateY(-3px) scale(.82);opacity:0}18%{opacity:1}62%{transform:translateY(17px) scale(1);opacity:1}78%,100%{transform:translateY(22px) scale(.72);opacity:0}}
+@media (prefers-reduced-motion:reduce){.walletCoin{animation-duration:2.7s}}

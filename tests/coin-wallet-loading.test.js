@@ -1,0 +1,44 @@
+const fs=require("fs"),path=require("path");const root=path.join(__dirname,"..");
+const a=fs.readFileSync(path.join(root,"auth.js"),"utf8");
+const c=fs.readFileSync(path.join(root,"supabase-client.js"),"utf8");
+const css=fs.readFileSync(path.join(root,"styles.css"),"utf8");
+let n=0;const ok=(x,m)=>{if(!x){console.error("FAIL",m);process.exit(1)}n++};
+// Approved animation: coins into a clear wallet.
+ok(a.includes("function walletLoadingHtml()"),"wallet loading html");
+ok(a.includes("walletCoin coin1")&&a.includes("walletCoin coin2")&&a.includes("walletCoin coin3"),"three coins");
+ok(a.includes("walletBody")&&a.includes("walletPocket")&&a.includes("walletStrap"),"clear wallet body pocket strap");
+ok(css.includes("@keyframes walletCoinDrop"),"coin drop animation");
+ok(css.includes(".walletBody:after")&&css.includes("dashed"),"wallet stitching");
+ok(css.includes(".globalWalletLoading"),"global loading badge");
+ok(css.includes("background:linear-gradient(145deg,var(--th-accent),var(--th-accent2))"),"wallet colour follows theme accent");
+ok(css.includes("border:2.5px solid var(--th-dark)"),"wallet border follows theme");
+ok(css.includes("background:var(--th-head2)"),"wallet strap follows theme");
+ok(!css.includes("#1db3a8")&&!css.includes("#0b6f78"),"no fixed teal wallet colour");
+// No visible checking-server text while loading; aria-label only.
+ok(!a.includes('serverLoadingHtml() + \'\' + t("checking")'),"no checking text in header loading");
+ok(!a.includes('esc(t("checking")) + "</p>"'),"no checking text in card loading");
+ok(a.includes('aria-label="\' + esc(t("checking"))'),"checking only as aria label");
+ok(a.includes('statusKey === "checking" ? ""'),"signed-out checking status hidden");
+ok(!a.includes('status || t("checking")'),"failure fallback is not checking text");
+// Every time-consuming foreground operation is tracked centrally.
+ok(c.includes("function trackLoading(promise, path)"),"central loading tracker");
+ok(c.includes('trackLoading(fetch(cfg.url + path'),"all server requests tracked");
+ok(c.includes('"/storage/v1/object/clock-photos"'),"photo upload tracked");
+ok(c.includes('"/storage/v1/object/sign/clock-photos"'),"photo loading tracked");
+ok(c.includes('new CustomEvent("wg-loading"'),"loading event emitted");
+ok(c.includes("grant_type=refresh_token")&&c.includes("/rest/v1/rpc/my_blocked"),"background guard stays invisible");
+ok(a.includes('window.addEventListener("wg-loading"'),"app listens for loading");
+ok(a.includes("function localLoadingBusy()"),"local waits tracked");
+for(const flag of ["clockPhotoCapturing","clockBusy","saleBusy","payItemBusy","manualClockBusy","specialCommissionBusy","resetBusy","backupState.busy","inviteEmailState","clockPhotoBusy"])
+  ok(a.includes(flag),"local busy flag "+flag);
+ok(a.includes("syncGlobalLoading();"),"badge synced on render");
+ok(a.includes("path&&clockPhotoBusy[path]?walletLoadingHtml()"),"photo placeholder animation");
+ok(a.includes('walletLoadingLine'),"camera wait animation");
+// Retry only after failure.
+ok(a.includes("serverCheckFailed"),"failure state");
+const card=a.slice(a.indexOf("function spacesHtml()"),a.indexOf("function selectedOrg()"));
+ok(card.indexOf("retryLoadBtn")<card.indexOf("serverChecking"),"retry only in failure branch");
+const dev=root.endsWith("-dev");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.06":"Version 4.96"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v200":"workhours-group-v330"),"cache");
+console.log("coin-wallet-loading",n,"passed");

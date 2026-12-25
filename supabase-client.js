@@ -67,6 +67,48 @@ var WGSupa = (function () {
     err.code = "SESSION_EXPIRED"; err.sessionExpired = true; err.status = 401;
     return err;
   }
+  /* Davoud Dec 25: every time-consuming foreground operation shows
+     coins dropping into the wallet. The 30-second account guard and
+     silent session refresh are background work and stay invisible;
+     the operation that follows them is tracked normally. */
+  var loadingCount = 0, loadingTimer = null, loadingVisible = false;
+  function emitLoading() {
+    try {
+      window.dispatchEvent(new CustomEvent("wg-loading",
+        { detail: { active: loadingVisible } }));
+    } catch (e) {}
+  }
+  function loadingStart(path) {
+    var p = String(path || "");
+    if (p.indexOf("grant_type=refresh_token") >= 0 ||
+        p === "/auth/v1/user" ||
+        p.indexOf("/rest/v1/rpc/my_blocked") === 0)
+      return function () {};
+    loadingCount++;
+    if (!loadingVisible && !loadingTimer) {
+      loadingTimer = setTimeout(function () {
+        loadingTimer = null;
+        if (loadingCount > 0 && !loadingVisible) {
+          loadingVisible = true; emitLoading();
+        }
+      }, 250);
+    }
+    var done = false;
+    return function () {
+      if (done) return; done = true;
+      loadingCount = Math.max(0, loadingCount - 1);
+      if (!loadingCount) {
+        if (loadingTimer) { clearTimeout(loadingTimer); loadingTimer = null; }
+        if (loadingVisible) { loadingVisible = false; emitLoading(); }
+      }
+    };
+  }
+  function trackLoading(promise, path) {
+    var done = loadingStart(path);
+    return Promise.resolve(promise).then(function (value) {
+      done(); return value;
+    }, function (error) { done(); throw error; });
+  }
   function rawReq(method, path, body, auth, extraHeaders) {
     /* 4.50: a stalled request used to leave delete buttons disabled
        forever (manualClockBusy never reset). Abort after 15s so the
@@ -75,7 +117,7 @@ var WGSupa = (function () {
       new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
-    return fetch(cfg.url + path, { method: method, headers: headers(auth !== false, extraHeaders),
+    return trackLoading(fetch(cfg.url + path, { method: method, headers: headers(auth !== false, extraHeaders),
       body: body ? JSON.stringify(body) : undefined,
       signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
       return r.text().then(function (txt) {
@@ -92,7 +134,7 @@ var WGSupa = (function () {
         err.code = "REQUEST_TIMEOUT"; err.timeout = true; throw err;
       }
       throw e;
-    });
+    }), path);
   }
   function storeAuth(data) {
     if (data && data.access_token) {
@@ -837,6 +879,12 @@ var WGSupa = (function () {
       if (!isUuid(orgId)) return Promise.resolve([]);
       return req("POST", "/rest/v1/rpc/org_members_below", { p_org: orgId });
     },
+    /* Davoud Dec 25: members in Invitations only for a user with
+       member-management access; server enforces the same rule. */
+    inviteOrgMembers: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/invite_org_members", { p_org: orgId });
+    },
     /* ورژن 2.41: ancestor/org-manager/program-manager actions on
        descendants (Maryam invited by Elina). Server RPCs in
        supabase/descendant-actions.sql enforce permission. */
@@ -1227,7 +1275,7 @@ var WGSupa = (function () {
       var u = api.user(); if (!u || !blob || !path)
         return Promise.reject(new Error("photo upload unavailable"));
       return ensureFreshSession(false).then(function () {
-        return fetch(cfg.url + "/storage/v1/object/clock-photos/" +
+        return trackLoading(fetch(cfg.url + "/storage/v1/object/clock-photos/" +
           path.split("/").map(encodeURIComponent).join("/"), {
           method: "POST",
           /* Unique timestamp path: no x-upsert. Upsert also needs
@@ -1235,7 +1283,7 @@ var WGSupa = (function () {
              and the old caller silently swallowed that error. */
           headers: headers(true, { "Content-Type": "image/jpeg" }),
           body: blob
-        });
+        }), "/storage/v1/object/clock-photos");
       }).then(function (r) {
         return r.text().then(function (txt) {
           if (!r.ok) {
@@ -1251,12 +1299,12 @@ var WGSupa = (function () {
     clockPhotoUrl: function (path) {
       if (!path) return Promise.reject(new Error("photo unavailable"));
       return ensureFreshSession(false).then(function () {
-        return fetch(cfg.url + "/storage/v1/object/sign/clock-photos/" +
+        return trackLoading(fetch(cfg.url + "/storage/v1/object/sign/clock-photos/" +
           path.split("/").map(encodeURIComponent).join("/"), {
           method: "POST",
           headers: headers(true, { "Content-Type": "application/json" }),
           body: JSON.stringify({ expiresIn: 3600 })
-        });
+        }), "/storage/v1/object/sign/clock-photos");
       }).then(function (r) {
         return r.text().then(function (txt) {
           var data = null; try { data = txt ? JSON.parse(txt) : null; }
