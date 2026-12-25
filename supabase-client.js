@@ -879,6 +879,23 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/financial_members",
         { p_org: orgId });
     },
+    specialCommissions: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/list_special_commissions",
+        { p_org: orgId });
+    },
+    saveSpecialCommission: function (id, orgId, branchId,
+                                     startsOn, endsOn, percent) {
+      return req("POST", "/rest/v1/rpc/save_special_commission", {
+        p_id: id || null, p_org: orgId, p_branch: branchId || null,
+        p_starts_on: startsOn, p_ends_on: endsOn,
+        p_percent: Number(percent)
+      });
+    },
+    deleteSpecialCommission: function (id) {
+      return req("POST", "/rest/v1/rpc/delete_special_commission",
+        { p_id: id });
+    },
     setMemberPaySettings: function (membershipId, pay) {
       return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
         p_membership: membershipId, p_link: null, p_pay: pay
