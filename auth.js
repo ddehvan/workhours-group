@@ -943,7 +943,9 @@
      supabase-client (wg-loading); local waits (camera/GPS, email,
      backup, saves) are read from the busy flags on every render.
      Only one wallet is shown, centred and half the former
-     size; there are no inline copies in header, card or photo. */
+     size; there are no inline copies in header, card or photo.
+     Davoud Dec 25: loading is exclusive — either the animation
+     or the page elements, never the animation over the elements. */
   var networkLoading = false;
   function localLoadingBusy(){
     if (typeof clockPhotoCapturing !== "undefined" && clockPhotoCapturing)
@@ -983,9 +985,22 @@
       el.innerHTML = walletLoadingHtml();
     }
     el.setAttribute("aria-label", t("checking"));
-    var initialServerCheck = !spaces && !serverCheckFailed;
-    el.hidden = !(initialServerCheck || networkLoading ||
+    /* Signed-out spaces stays null after the check, so key the
+       first-load wallet to the check itself (or a signed-in user
+       whose spaces have not loaded yet); otherwise it lingers
+       over the login/invitation elements after they appear. */
+    var initialServerCheck = !spaces && !serverCheckFailed &&
+      (statusKey === "checking" || !!WGSupa.user());
+    var loadingActive = !!(initialServerCheck || networkLoading ||
       localLoadingBusy());
+    el.hidden = !loadingActive;
+    el.setAttribute("aria-busy", loadingActive ? "true" : "false");
+    if (document.body) {
+      document.body.classList.toggle("walletLoadingExclusive",
+        loadingActive);
+      Array.prototype.forEach.call(document.body.children,
+        function (child) { if (child !== el) child.inert = loadingActive; });
+    }
   }
   window.addEventListener("wg-loading", function (event) {
     networkLoading = !!(event && event.detail && event.detail.active);

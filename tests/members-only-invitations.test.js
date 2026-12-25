@@ -40,6 +40,6 @@ ok(a.includes('["manager","assistant_manager","sales_manager"].indexOf(o.myRole)
 ok(sql.includes("me.role in ('accountant', 'sales_manager')"),"server returns all members to accountant and sales manager");
 ok(sql.includes("can_act_on_org_member")&&sql.includes("me.role in ('manager', 'assistant_manager',"),"server strict action hierarchy");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.16":"Version 5.06"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v210":"workhours-group-v340"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.17":"Version 5.07"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v211":"workhours-group-v341"),"cache");
 console.log("invite-members-authorized",n,"passed");
