@@ -1,13 +1,152 @@
 -- Special commission cap for a date range, one branch or whole org.
 -- The special percent is the default and maximum for matching sales;
 -- the seller may enter less, never more. Branch rule wins over org rule.
+-- The percent chosen at sale entry is stored on the sale row itself
+-- (records.commission_pct): it is a static snapshot. Editing or
+-- deleting a special rule later never rewrites existing sales; only
+-- a new sale, or an edit that moves a sale to another date/branch,
+-- is checked against the rule in force for that date/branch.
+-- Live-schema guard: real tables are public.organizations,
+-- public.branches, public.memberships (org_id/user_id/role/active/
+-- pay_settings), public.records (org_id/user_id/branch_id/type/
+-- record_date/commission_pct) and public.profiles (platform_owner).
+-- Optional columns are added only if missing, helper functions are
+-- created only if missing, and no parallel/invented tables or
+-- bigint ids are ever created. Safe to run more than once.
 begin;
+
+do $$
+declare r record;
+begin
+  for r in select * from (values
+    ('profiles','platform_owner','boolean not null default false'),
+    ('memberships','active','boolean not null default true'),
+    ('memberships','scope','text not null default ''self'''),
+    ('memberships','pay_settings','jsonb'),
+    ('records','commission_pct','numeric')
+  ) as v(tbl,col,defn) loop
+    if to_regclass('public.'||r.tbl) is not null then
+      execute format('alter table public.%I add column if not exists %I %s',
+                     r.tbl, r.col, r.defn);
+    end if;
+  end loop;
+end;
+$$;
+
+-- Helpers the functions below reference. Each is created only when
+-- the live database does not already have it, so the real deployed
+-- versions are never replaced by these fallbacks.
+do $$
+begin
+  if to_regprocedure('public.is_owner()') is null then
+    execute 'create function public.is_owner() returns boolean '
+      || 'language sql stable security definer set search_path = public '
+      || 'as $body$ select coalesce((select platform_owner '
+      || 'from public.profiles where id = auth.uid()), false) $body$';
+  end if;
+  if to_regprocedure('public.my_role(uuid)') is null then
+    execute 'create function public.my_role(p_org uuid) returns text '
+      || 'language sql stable security definer set search_path = public '
+      || 'as $body$ select role from public.memberships '
+      || 'where org_id = p_org and user_id = auth.uid() and active $body$';
+  end if;
+  if to_regprocedure('public.is_member(uuid)') is null then
+    execute 'create function public.is_member(p_org uuid) returns boolean '
+      || 'language sql stable security definer set search_path = public '
+      || 'as $body$ select public.is_owner() or exists (select 1 '
+      || 'from public.memberships where org_id = p_org '
+      || 'and user_id = auth.uid() and active) $body$';
+  end if;
+  if to_regprocedure('public.sale_commission_cap(uuid,uuid)') is null then
+    execute 'create function public.sale_commission_cap('
+      || 'p_org uuid, p_user uuid) returns numeric '
+      || 'language sql stable security definer set search_path = public '
+      || 'as $body$ select greatest(0, coalesce((select '
+      || '(m.pay_settings ->> ''percent'')::numeric '
+      || 'from public.memberships m where m.org_id = p_org '
+      || 'and m.user_id = p_user and m.active limit 1), 0)) $body$';
+    execute 'revoke all on function '
+      || 'public.sale_commission_cap(uuid,uuid) from public';
+    execute 'grant execute on function '
+      || 'public.sale_commission_cap(uuid,uuid) to authenticated';
+  end if;
+  if to_regprocedure('public.has_financial_permission(uuid,uuid)')
+       is null then
+    execute 'create function public.has_financial_permission('
+      || 'p_org uuid, p_user uuid) returns boolean '
+      || 'language sql stable security definer set search_path = public '
+      || 'as $body$ select coalesce((select m.role = ''manager'' or '
+      || 'case when jsonb_typeof(m.perms -> ''edit_financial_settings'') '
+      || '= ''boolean'' then '
+      || '(m.perms ->> ''edit_financial_settings'')::boolean '
+      || 'else false end from public.memberships m '
+      || 'where m.org_id = p_org and m.user_id = p_user and m.active '
+      || 'limit 1), false) $body$';
+    execute 'revoke all on function '
+      || 'public.has_financial_permission(uuid,uuid) from public';
+    execute 'grant execute on function '
+      || 'public.has_financial_permission(uuid,uuid) to authenticated';
+  end if;
+  if to_regprocedure('public.can_report_manage_member(uuid)') is null then
+    execute 'create function public.can_report_manage_member('
+      || 'p_membership uuid) returns boolean '
+      || 'language plpgsql stable security definer '
+      || 'set search_path = public as $body$ '
+      || 'declare target public.memberships; caller public.memberships; '
+      || 'begin '
+      || 'select * into target from public.memberships '
+      || 'where id = p_membership; '
+      || 'if target.id is null then return false; end if; '
+      || 'select * into caller from public.memberships '
+      || 'where org_id = target.org_id and user_id = auth.uid() '
+      || 'and active; '
+      || 'if caller.id is null then return false; end if; '
+      || 'return caller.id = target.id or caller.role in '
+      || '(''manager'',''assistant_manager'',''accountant'','
+      || '''sales_manager''); '
+      || 'end; $body$';
+    execute 'revoke all on function '
+      || 'public.can_report_manage_member(uuid) from public';
+    execute 'grant execute on function '
+      || 'public.can_report_manage_member(uuid) to authenticated';
+  end if;
+  if to_regprocedure('public.report_sale_branch_ok(uuid,uuid)')
+       is null then
+    execute 'create function public.report_sale_branch_ok('
+      || 'p_membership uuid, p_branch uuid) returns boolean '
+      || 'language plpgsql stable security definer '
+      || 'set search_path = public as $body$ '
+      || 'declare target public.memberships; '
+      || 'begin '
+      || 'select * into target from public.memberships '
+      || 'where id = p_membership; '
+      || 'if target.id is null then return false; end if; '
+      || 'if p_branch is null then return not exists (select 1 '
+      || 'from public.branches b where b.org_id = target.org_id); '
+      || 'end if; '
+      || 'return exists (select 1 from public.branches b '
+      || 'where b.id = p_branch and b.org_id = target.org_id) '
+      || 'and (coalesce(target.scope, ''all'') <> ''branch'' or exists '
+      || '(select 1 from public.membership_branches mb '
+      || 'where mb.membership_id = target.id '
+      || 'and mb.branch_id = p_branch)); '
+      || 'end; $body$';
+    execute 'revoke all on function '
+      || 'public.report_sale_branch_ok(uuid,uuid) from public';
+    execute 'grant execute on function '
+      || 'public.report_sale_branch_ok(uuid,uuid) to authenticated';
+  end if;
+end;
+$$;
 
 create table if not exists public.special_commissions (
   id uuid primary key default gen_random_uuid(),
   org_id uuid not null references public.organizations(id)
     on delete cascade,
   branch_id uuid references public.branches(id) on delete cascade,
+  branch_key uuid generated always as (
+    coalesce(branch_id,
+      '00000000-0000-0000-0000-000000000000'::uuid)) stored,
   starts_on date not null,
   ends_on date not null,
   percent numeric not null check (percent >= 0 and percent <= 100),
@@ -16,14 +155,16 @@ create table if not exists public.special_commissions (
   updated_at timestamptz not null default now(),
   check (ends_on >= starts_on)
 );
+alter table public.special_commissions
+  add column if not exists branch_key uuid generated always as (
+    coalesce(branch_id,
+      '00000000-0000-0000-0000-000000000000'::uuid)) stored;
 create index if not exists special_commissions_org_date_idx
   on public.special_commissions(org_id, starts_on, ends_on);
-create unique index if not exists special_commissions_scope_date_uidx
+drop index if exists public.special_commissions_scope_date_uidx;
+create unique index special_commissions_scope_date_uidx
   on public.special_commissions(
-    org_id,
-    coalesce(branch_id,
-      '00000000-0000-0000-0000-000000000000'::uuid),
-    starts_on, ends_on);
+    org_id, branch_key, starts_on, ends_on);
 alter table public.special_commissions enable row level security;
 revoke all on public.special_commissions from public, anon, authenticated;
 
@@ -126,11 +267,7 @@ begin
   insert into public.special_commissions(
     org_id, branch_id, starts_on, ends_on, percent, created_by)
   values (p_org, p_branch, p_starts_on, p_ends_on, p_percent, auth.uid())
-  on conflict (
-    org_id,
-    coalesce(branch_id,
-      '00000000-0000-0000-0000-000000000000'::uuid),
-    starts_on, ends_on)
+  on conflict (org_id, branch_key, starts_on, ends_on)
   do update set percent = excluded.percent, updated_at = now()
   returning * into row_out;
   return row_out;
@@ -162,6 +299,9 @@ grant execute on function public.delete_special_commission(uuid)
   to authenticated;
 
 -- Server cap: matching special percent replaces the person's base cap.
+-- An update that keeps the same percent, date, branch, org and user
+-- keeps the stored percent even if the rule changed since the sale
+-- was entered (static snapshot, never rewritten by a rule change).
 create or replace function public.guard_sale_commission_cap()
 returns trigger
 language plpgsql security definer set search_path = public
@@ -259,7 +399,7 @@ begin
   end if;
   update public.records
      set branch_id = p_branch, record_date = p_date,
-         invoice = nullif(trim(coalesce(p_invoice,'')),'' ),
+         invoice = nullif(trim(coalesce(p_invoice,'')),''),
          amount = p_amount, cash = p_cash,
          commission_pct = p_commission_pct
    where id = p_id and type = 'sale'

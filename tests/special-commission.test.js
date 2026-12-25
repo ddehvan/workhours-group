@@ -31,4 +31,10 @@ for(const f of ['schema.sql','setup.sql']){
  ok(s.includes('public.special_commissions'),f+' canonical');
  ok(s.includes('guard_sale_commission_cap'),f+' guard');
 }
+ok(sql.includes('branch_key uuid generated always'),'plain branch_key unique scope');
+ok(sql.includes('on conflict (org_id, branch_key, starts_on, ends_on)'),'plain on conflict target');
+ok(!sql.includes('org_id,\n    coalesce(branch_id'),'no expression unique index');
+ok(sql.includes("('records','commission_pct','numeric')"),'live records.commission_pct ensured');
+ok(sql.includes("to_regprocedure('public.sale_commission_cap(uuid,uuid)')"),'helper created only if missing');
+ok(sql.includes('static snapshot'),'sale percent is static snapshot');
 console.log('special-commission',n,'checks passed');
