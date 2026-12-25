@@ -199,8 +199,8 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.40':'Version 5.30'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v234':'workhours-group-v364'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.41':'Version 5.31'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v235':'workhours-group-v365'),'cache bumped');
 
 // Google Maps copy/paste trial: branch picker only.
 ok(str.fa.mapPasteGoogle==='چسباندن آدرس یا لینک نقشه','Persian paste button exact');
@@ -262,7 +262,7 @@ ok(mapParseGooglePaste('999, 999',ref).type==='invalid','invalid coordinates rej
 ok(mapParseGooglePaste('https://example.com/maps/@43,-79',ref).type==='invalid','non-Google URL rejected');
 ok(mapParseGooglePaste('Berre Furniture Woodbridge',ref).type==='search','name/address falls back to search');
 const gurl=mapGoogleMapsEmbedUrl(ref,16.6);
-ok(gurl==='https://maps.google.com/maps?q=43.792250%2C-79.549280&z=17&output=embed','Google embed URL centre and zoom');
+ok(gurl==='https://maps.google.com/maps?q=43.792250%2C-79.549280&ll=43.792250%2C-79.549280&z=17&output=embed','Google embed URL centre and zoom');
 ok(mapGoogleMapsSearchEmbedUrl('22 Richmond St',12)==='https://maps.google.com/maps?q=22%20Richmond%20St&z=17&output=embed','Google search embed minimum zoom 17');
 ok(mapGoogleEmbedQuery('metanoia-clinic\n22 Richmond St\nhttps://maps.app.goo.gl/abc123',ref).includes('22 Richmond St'),'share text embed query uses address not short link');
 ok(mapGoogleEmbedQuery('https://www.google.com/maps/place/Berre+Furniture/@43.79225,-79.54928,17z',ref)==='43.792250,-79.549280','full link embed query uses exact point');
@@ -327,8 +327,9 @@ ok(mapBestImportedResult([canadaComputersRow,berreNewmarketRow],berreNewmarketPl
 ok(mapStreetAddressOnly('Canada Computers, 18170 Yonge St, Newmarket, ON')==='18170 Yonge St, Newmarket, ON','different POI name stripped from branch address');
 ok(mapReverseStreetAddress(canadaComputersRow)==='18170 Yonge Street, Newmarket, Ontario, Canada','reverse geocode returns street address without nearest POI name');
 const savedWrongPoi=mapSavedBranchMatch(savedOrg,[{org_id:'berre',name:'Newmarket',address:'Canada Computers, 18170 Yonge St, Newmarket, ON',lat:44.072153,lng:-79.485712}],'berre newmarket');
-ok(savedWrongPoi&&savedWrongPoi.address==='18170 Yonge St, Newmarket, ON'&&!savedWrongPoi.address.includes('Canada Computers'),'saved Berre Newmarket never fills Canada Computers address');
-ok(savedWrongPoi.label==='Berre Furniture · Newmarket','saved result label readable without coordinate fragment');
+ok(savedWrongPoi===null,'saved Berre Newmarket with Canada Computers address rejected, coordinates not reused');
+const savedTrustedPoi=mapSavedBranchMatch(savedOrg,[{org_id:'berre',name:'Newmarket',address:'Berre Furniture, 18170 Yonge St, Newmarket, ON',lat:44.071,lng:-79.487}],'berre newmarket');
+ok(savedTrustedPoi&&savedTrustedPoi.point.lat===44.071&&savedTrustedPoi.label==='Berre Furniture · Newmarket','trusted saved Berre point and label retained');
 ok(picker.includes('state.importedAddress=mapStreetAddressOnly(address||"")'),'imported address sanitized before branch fill');
 ok(!picker.includes('addressEl.value=r.display_name'),'reverse POI display name never fills branch address');
 ok(picker.includes('if(mapTextDirection(searchInput.value,lang())==="ltr")'),'English imported result forced readable LTR');
@@ -345,11 +346,16 @@ ok(picker.includes('chooseGoogleSuggestion(googleActive)')&&picker.includes('cho
 ok(picker.includes('e.key==="Escape"&&!googleResults.hidden'),'Google Escape closes suggestions first');
 ok(picker.includes('!googleSearchWrap.contains(e.target)'),'Google outside tap closes suggestions');
 ok(picker.includes('selectedGoogleSuggestion=r')&&picker.includes('frame.src=mapGoogleMapsEmbedUrl(r.point,googleZoom)'),'selecting suggestion searches embedded Google at exact point');
+const berreEmbed=mapGoogleMapsEmbedUrl({lat:44.071,lng:-79.487},16);
+ok(berreEmbed.includes('q=44.071000%2C-79.487000')&&berreEmbed.includes('ll=44.071000%2C-79.487000')&&berreEmbed.includes('z=17'),'Google embed pin and centre use same Berre coordinates at zoom 17');
+ok(picker.includes('text===selectedGoogleSuggestion.label')&&picker.includes('selectedGoogleSuggestion.point,googleZoom'),'search after selecting suggestion keeps exact coordinates, not ambiguous name');
 ok(picker.includes('googleInput.value.trim()===selectedGoogleSuggestion.label'),'use-address uses stored matched suggestion');
 ok(picker.includes('showGoogleSearchNote(t("mapNoResults"))')&&picker.includes('showGoogleSearchNote(t("mapSearchFailed"))'),'Google no-result network notes in modal all languages');
 ok(picker.includes('insertFromPaste')&&picker.includes('must not'),'paste link does not trigger Google suggestions');
 const berreNewSaved=mapSavedBranchSuggestions(savedOrg,[{org_id:'berre',name:'Newmarket',address:'Canada Computers, 18170 Yonge St, Newmarket, ON',lat:44.072153,lng:-79.485712}],'berre new');
-ok(berreNewSaved.length===1&&berreNewSaved[0].label==='Berre Furniture · Newmarket'&&!berreNewSaved[0].address.includes('Canada Computers'),'typing berre new suggests saved Berre Newmarket without wrong POI');
+ok(berreNewSaved.length===0,'typing berre new never suggests Canada Computers coordinates as Berre');
+const berreNewTrusted=mapSavedBranchSuggestions(savedOrg,[{org_id:'berre',name:'Newmarket',address:'18170 Yonge St, Newmarket, ON',lat:44.071,lng:-79.487}],'berre new');
+ok(berreNewTrusted.length===1&&berreNewTrusted[0].point.lat===44.071,'street-address saved Berre Newmarket suggestion retained');
 const berreWoodSaved=mapSavedBranchSuggestions(savedOrg,savedRows,'berre wood');
 ok(berreWoodSaved.length===1&&berreWoodSaved[0].label==='Berre Furniture · Woodbridge','typing berre wood suggests saved Berre Woodbridge');
 ok(mapSuggestionMatchesQuery(canadaComputersRow,'berre new')===false,'Canada Computers filtered from berre new suggestions');

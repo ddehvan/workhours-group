@@ -16,5 +16,5 @@ ok(shared.includes('labels.scheduleFetch()'),'shared clock/branch map fetches OS
 ok(shared.includes('mapOwnBranchLabels(activeOrg(),branchRows)'),'shared clock/branch map own-org labels');
 ok(auth.includes('placeLabels.scheduleFetch()'),'branch picker same place-label source');
 const dev=root.endsWith('-dev');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes(dev?'DEV 3.40':'Version 5.30'),'version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes(dev?'DEV 3.41':'Version 5.31'),'version');
 console.log('clock-map',n,'ok');

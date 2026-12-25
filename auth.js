@@ -4709,7 +4709,7 @@
     (rows||[]).forEach(function(b){
       if(!b||(b.org_id&&b.org_id!==org.id))return;
       var point=mapValidPoint(b.lat,b.lng);
-      if(!point)return;
+      if(!point||!mapSavedBranchPointTrusted(org,b))return;
       var candidate=[org.name,b.name,b.address].filter(Boolean).join(" ");
       var cTokens=tokens(candidate);
       var matched=0;
@@ -4934,9 +4934,10 @@
       lng>=-180&&lng<=180?{lat:lat,lng:lng}:null;
   }
   function mapGoogleMapsEmbedUrl(point,zoom){
-    var z=Math.max(3,Math.min(21,Math.round(Number(zoom)||16)));
+    var z=Math.max(17,Math.min(21,Math.round(Number(zoom)||17)));
+    var coords=point.lat.toFixed(6)+","+point.lng.toFixed(6);
     return "https://maps.google.com/maps?q="+
-      encodeURIComponent(point.lat.toFixed(6)+","+point.lng.toFixed(6))+
+      encodeURIComponent(coords)+"&ll="+encodeURIComponent(coords)+
       "&z="+z+"&output=embed";
   }
 
@@ -5211,6 +5212,24 @@
       });
     });
   }
+  function mapSavedBranchPointTrusted(org,b){
+    var address=String((b&&b.address)||"").trim();
+    if(!address)return true;
+    var first=address.split(",")[0].trim();
+    if(/^\d/.test(first)||/^unit\b/i.test(first))return true;
+    var generic={furniture:1,store:1,shop:1,canada:1,ontario:1,on:1,
+      the:1,and:1,inc:1,ltd:1,unit:1};
+    var own={};
+    mapImportedNormalize([org&&org.name,b&&b.name].filter(Boolean).join(" "))
+      .split(" ").forEach(function(token){if(token)own[token]=1;});
+    var foreign=mapImportedNormalize(first).split(" ").filter(function(token){
+      return token.length>=3&&!generic[token]&&!own[token];
+    });
+    /* A saved address naming another business (Canada Computers) means
+       its coordinates were captured from that nearby POI. Never present
+       that point as this branch; fall back to share-link guidance. */
+    return !foreign.length;
+  }
   function mapSavedBranchSuggestions(org,rows,query){
     if(!org)return [];
     var qTokens=mapImportedNormalize(query).split(" ").filter(function(x){
@@ -5220,7 +5239,7 @@
     return (rows||[]).filter(function(b){
       if(!b||(b.org_id&&b.org_id!==org.id))return false;
       var point=mapValidPoint(b.lat,b.lng);
-      if(!point)return false;
+      if(!point||!mapSavedBranchPointTrusted(org,b))return false;
       var candidate=mapImportedNormalize(
         [org.name,b.name,b.address].filter(Boolean).join(" "));
       var cTokens=candidate.split(" ");
@@ -6185,8 +6204,12 @@
         var text=googleInput.value.trim();
         if(!text){showGoogleMsg(t("mapPasteInvalid"));googleInput.focus();return false;}
         showGoogleMsg("");
-        frame.src=mapGoogleMapsSearchEmbedUrl(
-          mapGoogleEmbedQuery(text,state.selected),googleZoom);
+        if(selectedGoogleSuggestion&&text===selectedGoogleSuggestion.label)
+          frame.src=mapGoogleMapsEmbedUrl(
+            selectedGoogleSuggestion.point,googleZoom);
+        else
+          frame.src=mapGoogleMapsSearchEmbedUrl(
+            mapGoogleEmbedQuery(text,state.selected),googleZoom);
         return true;
       }
       applyModalDirection();
@@ -6206,7 +6229,9 @@
           if(googleRows.length&&googleLastQuery===q){
             chooseGoogleSuggestion(0);return;
           }
-          selectedGoogleSuggestion=null;
+          if(!(selectedGoogleSuggestion&&
+            googleInput.value.trim()===selectedGoogleSuggestion.label))
+            selectedGoogleSuggestion=null;
           closeGoogleSuggestions();
           reloadGoogle();
         });
