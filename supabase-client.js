@@ -125,23 +125,39 @@ var WGSupa = (function () {
     return rawReq("POST", "/auth/v1/token?grant_type=refresh_token",
       { refresh_token: usedToken }, false).then(storeAuth)
       .catch(function (e) {
-        /* Another tab/window may have rotated the refresh token first.
-           If storage now holds a different session, use/retry that one
-           instead of clearing a healthy login. */
-        var current = storedSession();
-        if (!attempt && current && current.refresh_token &&
-            current.refresh_token !== usedToken) {
-          memorySession = current;
-          if (current.access_token && current.expires_at > Date.now() + 60000)
-            return current;
-          return refreshOnce(1);
+        /* Another tab/window/app container may have rotated the
+           refresh token first. Adopt its stored session instead of
+           clearing a healthy login. The other context may save a
+           moment after our request fails, so re-check briefly before
+           treating an already-used token as a real sign-out. */
+        function adopted() {
+          var current = storedSession();
+          if (!attempt && current && current.refresh_token &&
+              current.refresh_token !== usedToken) {
+            memorySession = current;
+            if (current.access_token && current.expires_at > Date.now() + 60000)
+              return current;
+            return refreshOnce(1);
+          }
+          return null;
         }
+        var adoptedNow = adopted();
+        if (adoptedNow) return adoptedNow;
         /* iOS wake-up/network timeouts and Supabase 5xx are transient.
            Preserve the refresh token; the 30s/focus check will retry.
            Only a definitive invalid/revoked refresh token signs out. */
         if (isDefinitiveRefreshFailure(e)) {
-          saveSession(null);
-          throw sessionExpiredError();
+          return new Promise(function (resolve) {
+            setTimeout(resolve, 1200);
+          }).then(function () {
+            var adoptedLater = adopted();
+            if (adoptedLater) return adoptedLater;
+            /* Do not erase a newer session saved during the wait. */
+            var current = storedSession();
+            if (!current || current.refresh_token === usedToken)
+              saveSession(null);
+            throw sessionExpiredError();
+          });
         }
         var err = new Error("SESSION_REFRESH_DEFERRED");
         err.code = "SESSION_REFRESH_DEFERRED";
@@ -161,10 +177,34 @@ var WGSupa = (function () {
     /* Serialize refresh-token rotation across tabs/windows where Web
        Locks exist (modern Safari included); harmless fallback elsewhere. */
     try {
-      refreshPromise = (typeof navigator !== "undefined" && navigator.locks &&
-        navigator.locks.request)
-        ? navigator.locks.request(KEY + "-refresh", run)
-        : run();
+      if (typeof navigator !== "undefined" && navigator.locks &&
+          navigator.locks.request) {
+        /* A frozen other context must not leave startup on the
+           server-check screen forever while queued for the refresh
+           lock. Abort only the wait; preserve the session and let
+           the periodic/focus check retry. */
+        var lockCtrl = typeof AbortController !== "undefined" ?
+          new AbortController() : null;
+        var lockTimer = lockCtrl ? setTimeout(function () {
+          lockCtrl.abort();
+        }, 20000) : null;
+        refreshPromise = navigator.locks.request(KEY + "-refresh",
+          lockCtrl ? { signal: lockCtrl.signal } : {}, run)
+          .then(function (data) {
+            if (lockTimer) clearTimeout(lockTimer);
+            return data;
+          }, function (e) {
+            if (lockTimer) clearTimeout(lockTimer);
+            if (e && (e.name === "AbortError" || e.code === 20)) {
+              var err = new Error("SESSION_REFRESH_DEFERRED");
+              err.code = "SESSION_REFRESH_DEFERRED";
+              err.sessionRefreshDeferred = true;
+              err.cause = e;
+              throw err;
+            }
+            throw e;
+          });
+      } else refreshPromise = run();
     } catch (e) { refreshPromise = run(); }
     refreshPromise = refreshPromise.then(function (data) {
       refreshPromise = null; return data;
@@ -344,7 +384,10 @@ var WGSupa = (function () {
       });
     },
     signOut: function () {
-      return rawReq("POST", "/auth/v1/logout", {}).catch(function () {})
+      /* Local scope only: normal Payroll and Payroll DEV are separate
+         sessions for the same person; signing out of one must not
+         revoke the other. */
+      return rawReq("POST", "/auth/v1/logout?scope=local", {}).catch(function () {})
         .then(function () { saveSession(null); });
     },
     refresh: function () { return refreshSession(); },

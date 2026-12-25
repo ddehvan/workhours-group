@@ -1,0 +1,80 @@
+"use strict";
+const fs = require("fs"), path = require("path");
+let pass = 0, fail = 0;
+const t = (n, c) => { c ? pass++ : fail++; console.log((c ? "PASS " : "FAIL ") + n); };
+const root = path.join(__dirname, "..");
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const auth = fs.readFileSync(path.join(root, "auth.js"), "utf8");
+const client = fs.readFileSync(path.join(root, "supabase-client.js"), "utf8");
+const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const dev = client.includes("wg-dev-supa-session");
+const KEY = dev ? "wg-dev-supa-session" : "wg-supa-session";
+const expected = dev ? "3.01" : "4.90";
+
+const canonical = (app.match(/WG_APP_VERSION = "([0-9.]+)"/) || [])[1];
+t("canonical version", canonical === expected);
+const labels = [...app.matchAll(/"version": "[^"]*?([0-9]+\.[0-9]+)"/g)].map(m => m[1]);
+t("all 14 localized labels match canonical",
+  labels.length === 14 && labels.every(v => v === expected));
+t("index version matches", index.includes(expected));
+t("cache bumped", sw.includes(dev ? "workhours-group-dev-v195" : "workhours-group-v324"));
+t("version check uses canonical and newer-only",
+  auth.includes("WG_APP_VERSION") && auth.includes("versionIsNewer(m[1], currentAppVersion())"));
+t("signed-in loading is not blank",
+  auth.includes('id="serverCheckCard"') && auth.includes('id="retryLoadBtn"'));
+t("logout is local scope only", client.includes("/auth/v1/logout?scope=local"));
+t("refresh lock wait is bounded", client.includes("lockCtrl.abort()") && client.includes("20000"));
+
+function loadClient(store, fetchImpl) {
+  global.WGSupabaseConfig = { url: "https://example.supabase.co", publishableKey: "pub" };
+  global.localStorage = {
+    getItem: k => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+    removeItem: k => { delete store[k]; }
+  };
+  Object.defineProperty(global, "navigator", { value: {}, configurable: true });
+  global.fetch = fetchImpl;
+  delete require.cache[require.resolve("../supabase-client.js")];
+  return require("../supabase-client.js");
+}
+const resp = (ok, status, data) => Promise.resolve({
+  ok, status, text: () => Promise.resolve(JSON.stringify(data))
+});
+const oldSession = () => JSON.stringify({
+  access_token: "old", refresh_token: "old-refresh",
+  expires_at: Date.now() - 1000, user: { id: "u1", email: "a@example.com" }
+});
+
+(async () => {
+  // Another context saves its rotated session shortly after our
+  // already-used-token failure: adopt it instead of logging out.
+  {
+    const store = { [KEY]: oldSession() };
+    const api = loadClient(store, () => {
+      setTimeout(() => {
+        store[KEY] = JSON.stringify({
+          access_token: "rotated", refresh_token: "rotated-refresh",
+          expires_at: Date.now() + 3600000,
+          user: { id: "u1", email: "a@example.com" }
+        });
+      }, 100);
+      return resp(false, 400, { code: "invalid_grant",
+        message: "Invalid Refresh Token: Already Used" });
+    });
+    const s = await api.refresh();
+    t("delayed cross-context rotation adopted",
+      s.access_token === "rotated" && api.user().id === "u1");
+  }
+  // Sign-out asks Supabase for local scope, preserving the other app.
+  {
+    const store = { [KEY]: oldSession() };
+    let seen = "";
+    const api = loadClient(store, url => { seen = url; return resp(true, 204, null); });
+    await api.signOut();
+    t("sign-out request is local", seen.includes("/auth/v1/logout?scope=local"));
+    t("local session cleared", !store[KEY] && !api.user());
+  }
+  console.log(`\n${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

@@ -903,7 +903,10 @@
     el.innerHTML=u?headerSpacesHtml():"";
   }
   function spacesHtml() {
-    if (!spaces) return "";
+    if (!spaces) return '<section class="card" id="serverCheckCard" data-no-fold="1">' +
+      '<p class="small" role="status">' + esc(status || t("checking")) + "</p>" +
+      '<button class="bigBtn" id="retryLoadBtn" type="button">' +
+      esc(t("geofenceLocationRetry")) + "</button></section>";
     var nav=bottomNavHtml(normalizeOrgTab());
     /* ورژن 3.78: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
     if(orgTab==="clock") return orgPanelsHtml() + myInvitesHtml() + nav;
@@ -4701,6 +4704,9 @@
   }
   function bind() {
     var b;
+    if ((b = document.getElementById("retryLoadBtn"))) b.onclick = function () {
+      statusKey = "checking"; status = t(statusKey); render(); loadSpaces();
+    };
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-photo]"),function(btn){
       btn.onclick=function(){
         if(btn._clockPhotoLongPressAt&&Date.now()-btn._clockPhotoLongPressAt<1500){btn._clockPhotoLongPressAt=0;return;}
@@ -6020,9 +6026,20 @@
     }
   }
   function currentAppVersion() {
+    if (typeof WG_APP_VERSION !== "undefined" && WG_APP_VERSION)
+      return String(WG_APP_VERSION);
     var el = document.getElementById("versionLabel");
     var m = el && String(el.textContent || "").match(/([0-9]+\.[0-9]+)/);
     return m ? m[1] : "";
+  }
+  function versionIsNewer(next, current) {
+    var a = String(next || "").split(".").map(Number);
+    var b = String(current || "").split(".").map(Number);
+    if (!a.length || !b.length || a.some(isNaN) || b.some(isNaN)) return false;
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0);
+    }
+    return false;
   }
   function checkAppVersion() {
     if (updateReloading || document.hidden) return Promise.resolve();
@@ -6032,8 +6049,13 @@
       .then(function (r) { return r && r.ok ? r.text() : ""; })
       .then(function (text) {
         var m = String(text || "").match(
-          /version:"(?:Version|DEV|ورژن|Versiyon) ([0-9]+\.[0-9]+)"/);
-        if (!m || !currentAppVersion() || m[1] === currentAppVersion()) return;
+            /WG_APP_VERSION\s*=\s*"([0-9]+\.[0-9]+)"/) ||
+          String(text || "").match(
+            /version:"(?:Version|DEV|ورژن|Versiyon) ([0-9]+\.[0-9]+)"/);
+        /* Canonical version only, and only reload for a newer build.
+           A stale localized label must never cause a reload loop that
+           leaves a signed-in user on the blank server-check screen. */
+        if (!m || !versionIsNewer(m[1], currentAppVersion())) return;
         updateReloading = true;
         snapshotUpdateState();
         if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
@@ -6131,7 +6153,9 @@
         if (e && e.accountBlocked) return;
         if (e && e.sessionExpired) {
           spaces = null; branchRows = []; inviteRows = []; myInviteRows = []; financialRows = []; inviteNoticeOpen=false; inviteNoticeShownFor=""; inviteNoticeId="";
-              statusKey="connected"; status = t(statusKey); msgSeq++;msg = t("sessionExpired"); msgErr = true; render(); return;
+          statusKey="connected"; status = t(statusKey); msgSeq++;msg = t("sessionExpired"); msgErr = true;
+          if (WGSupa.user()) return WGSupa.signOut().catch(function(){}).then(render);
+          render(); return;
         }
         spaces = { owner: false, orgs: [] }; msgSeq++;msg = friendly(e); msgErr = true; render();
       });
@@ -6244,8 +6268,11 @@
     .catch(function (e) {
       if (e && e.sessionExpired) {
         spaces = null; statusKey="connected"; status = t(statusKey);
-        msgSeq++;msg = t("sessionExpired"); msgErr = true; render(); return;
+        msgSeq++;msg = t("sessionExpired"); msgErr = true;
+        if (WGSupa.user()) return WGSupa.signOut().catch(function(){}).then(render);
+        render(); return;
       }
       statusKey=""; status = friendly(e); render();
+      if (WGSupa.user() && !spaces) checkAccountGuard();
     });
 })();
