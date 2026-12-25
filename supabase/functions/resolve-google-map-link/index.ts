@@ -111,6 +111,8 @@ Deno.serve(async (req: Request) => {
           address: addressFromUrl(res.url || current.toString()),
         });
       }
+      const address = addressFromUrl(res.url || current.toString());
+      if (address) return json({ address });
       return json({ error: "no coordinates in short link" }, 422);
     }
     let next: URL;
@@ -125,5 +127,7 @@ Deno.serve(async (req: Request) => {
   }
   const point = pointFromUrl(current.toString());
   if (point) return json({ ...point, address: addressFromUrl(current.toString()) });
+  const address = addressFromUrl(current.toString());
+  if (address) return json({ address });
   return json({ error: "too many redirects" }, 422);
 });

@@ -26,7 +26,7 @@ ok(places.length===2,'Overpass places normalized and deduped');
 const q=mapOverpassPlacesQuery({south:43.79,west:-79.56,north:43.80,east:-79.54});
 ok(q.includes('nwr[name]["shop"]')&&q.includes('nwr[name]["amenity"]')&&q.includes('out center 90'),'Overpass named business query');
 ok(a.includes('https://overpass-api.de/api/interpreter'),'open OSM places source');
-ok(!a.includes('maps.googleapis.com')&&!a.includes('google.com/maps/vt')&&!a.includes('google.com/maps/search'),'no unofficial Google tiles or old clock map');
+ok(!a.includes('maps.googleapis.com')&&!a.includes('google.com/maps/vt')&&!a.includes('https://www.google.com/maps/search'),'no unofficial Google tiles or old clock map');
 const own=mapOwnBranchLabels({id:'wood',name:'Wood Dale Furniture'},[
  {id:'1',org_id:'wood',name:'Woodbridge',lat:43.792267,lng:-79.54911},
  {id:'2',org_id:'berre',name:'Woodbridge',lat:43.790776,lng:-79.549017},
@@ -77,6 +77,6 @@ ok(view.includes('branchMapCancel')&&view.includes('cleanup'),'view close');
 ok(!view.includes('saveBranch(')&&!view.includes('WGSupa.')&&!view.includes('branchSave'),'view cannot edit or save branch');
 ok(view.includes('mapOwnBranchLabels(activeOrg(),branchRows)'),'view own-org labels only');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.33':'Version 5.23'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v227':'workhours-group-v357'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.34':'Version 5.24'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v228':'workhours-group-v358'),'cache bumped');
 console.log('branch-map-labels-view',n,'checks passed');

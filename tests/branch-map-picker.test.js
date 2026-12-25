@@ -8,7 +8,7 @@ let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
 function extractObj(name){let i=a.indexOf('var '+name+'=');if(i<0)i=a.indexOf('var '+name+' =');ok(i>=0,name);i=a.indexOf('{',i);let d=0,q=null,e=false;for(let j=i;j<a.length;j++){const c=a[j];if(q){if(e)e=false;else if(c==='\\')e=true;else if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`'){q=c;continue}if(c==='{')d++;if(c==='}'&&--d===0)return eval('('+a.slice(i,j+1)+')')}throw new Error('extract '+name)}
 const langs=['en','fr','tr','fa','az','es','ru','ar','pa','hi','zh','it','tl','uk'];
 const str=extractObj('MAP_PICKER_STR');
-const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapCurrentLocation','mapLocating','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint','mapPasteGoogle','mapPasteInvalid','mapPasteShortFailed','mapPasteClipboardDenied'];
+const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapCurrentLocation','mapLocating','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint','mapPasteGoogle','mapPasteInvalid','mapPasteShortFailed','mapPasteHint','mapPastePostalApprox','mapPasteClipboardDenied'];
 for(const l of langs){ok(str[l],'language '+l);for(const k of keys)ok(typeof str[l][k]==='string'&&str[l][k].length>1,l+' '+k)}
 ok(str.fa.chooseOnMap==='انتخاب از روی نقشه','Persian button exact');
 ok(str.fa.mapCurrentLocation==='مکان فعلی','Persian current-location button exact');
@@ -197,11 +197,13 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.33':'Version 5.23'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v227':'workhours-group-v357'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.34':'Version 5.24'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v228':'workhours-group-v358'),'cache bumped');
 
 // Google Maps copy/paste trial: branch picker only.
-ok(str.fa.mapPasteGoogle==='چسباندن مختصات یا لینک گوگل','Persian paste button exact');
+ok(str.fa.mapPasteGoogle==='چسباندن آدرس یا لینک نقشه','Persian paste button exact');
+ok(str.fa.mapPasteHint.includes('نیازی به کپی مختصات نیست'),'Persian guidance says no coordinate copying');
+ok(!Object.values(str).some(x=>/copy the coordinates|مختصات را.*کپی/i.test(x.mapPasteInvalid+x.mapPasteShortFailed)),'failure guidance does not ask coordinate copying');
 ok(picker.includes('class="branchMapGoogleBtn"')&&picker.includes('>Google Maps</button>'),'Google Maps button on branch picker');
 ok(css.includes('.branchMapGoogleBtn{position:absolute;z-index:8;right:14px;bottom:14px'),'Google button bottom-right physical');
 ok(css.includes('.branchMapWrap .branchMapCurrentBtn{bottom:78px}'),'current-location stacked above Google button');
@@ -240,5 +242,30 @@ ok(mapParseGooglePaste('https://example.com/maps/@43,-79',ref).type==='invalid',
 ok(mapParseGooglePaste('Berre Furniture Woodbridge',ref).type==='search','name/address falls back to search');
 const gurl=mapGoogleMapsUrl(ref,16.6);
 ok(gurl.startsWith('https://www.google.com/maps/@?api=1&map_action=map&center=43.792250%2C-79.549280&zoom=17'),'Google universal URL centre and zoom');
+
+// Real Davoud case: address/name/share text without copying coordinates.
+let plan=mapImportedSearchPlan('22 Richmond St Unit 204, Richmond Hill, ON L4C 3Y1');
+ok(plan.parts.house==='22'&&plan.parts.road==='Richmond St'&&plan.parts.city==='Richmond Hill'&&plan.parts.postal==='L4C 3Y1','exact address parts parsed');
+ok(plan.queries.some(q=>q==='22 Richmond St, Richmond Hill, ON, L4C 3Y1'),'unit stripped street city province postal fallback');
+ok(plan.queries[plan.queries.length-1]==='L4C 3Y1','postal centroid only last fallback');
+plan=mapImportedSearchPlan('metanoia-clinic, 22 Richmond St Unit 204, Richmond Hill, ON L4C 3Y1');
+ok(plan.parts.name==='metanoia-clinic'&&plan.parts.street==='22 Richmond St','place name separated from address');
+ok(plan.queries.some(q=>q.includes('metanoia-clinic')&&q.includes('22 Richmond St, Richmond Hill')),'name plus stripped address query');
+parsed=mapParseGooglePaste('metanoia-clinic\n22 Richmond St Unit 204, Richmond Hill, ON L4C 3Y1\nhttps://maps.app.goo.gl/abc123',ref);
+ok(parsed.type==='short'&&mapLooksLikeImportedAddress(parsed.query),'share text address preferred before short-link resolver');
+ok(picker.includes('runImportedAddressSearch(parsed.query).then')&&picker.includes('return tryResolver()'),'short link does not block share address');
+const exactRow={lat:'43.876302',lon:'-79.4397524',class:'building',display_name:'22 Richmond Street, Richmond Hill, Ontario, L4C 3Y1, Canada',address:{house_number:'22',road:'Richmond Street',city:'Richmond Hill',state:'Ontario',postcode:'L4C 3Y1',country:'Canada'}};
+const wrongRow={lat:'43.65',lon:'-79.38',class:'building',display_name:'22 Richmond Street, Toronto, Ontario, Canada',address:{house_number:'22',road:'Richmond Street',city:'Toronto',state:'Ontario',postcode:'M5H 2C9',country:'Canada'}};
+let best=mapBestImportedResult([wrongRow,exactRow],plan.parts,false);
+ok(best&&best.point.lat===43.876302&&best.score>=100,'exact Richmond Hill building beats wrong city');
+const distM=Math.hypot((best.point.lat-43.876333)*111320,(best.point.lng+79.439708)*111320*Math.cos(43.876333*Math.PI/180));
+ok(distM<10,'exact address point within 10m of Google point: '+distM.toFixed(1));
+ok(mapBestImportedResult([wrongRow],plan.parts,false)===null,'wrong city/postal result rejected');
+ok(mapBestImportedResult([{lat:'43.876',lon:'-79.44',address:{postcode:'L4C 3Y1'}}],plan.parts,true),'postal-only fallback requires exact postal');
+ok(picker.includes('mapPastePostalApprox'),'postal precision message shown');
+ok(picker.includes('mapLooksLikeImportedAddress(text)'),'single-line address paste auto-imports');
+ok(picker.includes('window.open(url,"_blank","noopener")'),'Google Maps web opens on all phones');
+ok(picker.includes('>Google Maps</button>'),'Google Maps web button label');
+ok(!a.includes('comgooglemaps://')&&!a.includes('maps.apple.com')&&!a.includes('com.google.android.apps.maps'),'no native Google or Apple Maps direction');
 
 console.log('branch-map-picker',n,'checks passed');

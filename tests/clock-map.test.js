@@ -2,7 +2,7 @@ const fs=require('fs'),path=require('path');const root=path.join(__dirname,'..')
 const auth=fs.readFileSync(path.join(root,'auth.js'),'utf8');
 let n=0;function ok(c,m){n++;if(!c)throw new Error(m)}
 ok(auth.includes('function clockMapHtml'),'map helper');
-ok(!auth.includes('google.com/maps/search'),'no old external Google clock map');
+const clockSection=auth.slice(auth.indexOf('function openSharedMapView'),auth.indexOf('function branchesPanelHtml'));ok(!clockSection.includes('google.com/maps')&&!clockSection.includes('comgooglemaps'),'no old external Google clock map');
 ok(auth.includes('data-clock-map'),'clock map button');
 ok(auth.includes('openSharedMapView({'),'clock maps use shared in-app map');
 ok(auth.includes('r.clock_in_lat')&&auth.includes('r.clock_out_lat'),'report in/out coords');
@@ -16,5 +16,5 @@ ok(shared.includes('labels.scheduleFetch()'),'shared clock/branch map fetches OS
 ok(shared.includes('mapOwnBranchLabels(activeOrg(),branchRows)'),'shared clock/branch map own-org labels');
 ok(auth.includes('placeLabels.scheduleFetch()'),'branch picker same place-label source');
 const dev=root.endsWith('-dev');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes(dev?'DEV 3.33':'Version 5.23'),'version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes(dev?'DEV 3.34':'Version 5.24'),'version');
 console.log('clock-map',n,'ok');
