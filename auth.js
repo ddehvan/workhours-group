@@ -1588,6 +1588,14 @@
       }).catch(function(){/* SQL not run yet: local detection only */});
     },400);
   }
+  function pendingInviteFor(org,email,role){
+    email=String(email||"").trim().toLowerCase();
+    return (inviteRows||[]).find(function(x){return x&&x.org_id===(org&&org.id)&&x.status==="pending"&&String(x.email||"").toLowerCase()===email&&x.role===role;})||null;
+  }
+  function inviteStateFor(org,email,role,branches){
+    if(existingMemberSameRole(org,email,role,branches||null)) return "accepted";
+    return pendingInviteFor(org,email,role) ? "pending" : "new";
+  }
   function invitePreviewText(o, existing, langOverride, textOverride){
     var d=ensureInviteDraft(o);
     var useLang=langOverride||d.lang;
@@ -1595,7 +1603,9 @@
     /* ورژن 2.31: existing account -> sign in and accept, no re-register.
        Only the untouched default swaps; a custom saved template stays. */
     if(existing==null) existing=knownExistingEmail(d.email)||!!d.emailMember;
-    if(existing && text===WGInvite.defaultTemplate(useLang)) text=WGInvite.defaultTemplate(useLang,true);
+    var inviteState=inviteStateFor(orgById(d.orgChoiceId)||o,d.email,d.role,d.branches||null);
+    if(text===WGInvite.defaultTemplate(useLang)||text===WGInvite.defaultTemplate(useLang,true))
+      text=WGInvite.defaultTemplate(useLang,existing,inviteState);
     /* Davoud Dec 23: duplicate (same person, same role, same org)
        gets ONLY the app link - no invitation, no acceptance. The
        in-app preview shows exactly that link, nothing else. */
@@ -5746,15 +5756,16 @@
       return;
     }
     var emailChanged=wasPending&&email.trim().toLowerCase()!==String(d.pendingOriginalEmail||"").trim().toLowerCase();
+    var existingPending=(!wasDraft&&!wasPending)?pendingInviteFor(targetOrg,email,role):null;
     var save;
-    if(wasDraft||wasPending){
+    if(wasDraft||wasPending||existingPending){
       var row={org_id:targetOrg.id,email:email,role:role,status:"pending",
         invited_by:(WGSupa.user()||{}).id||null,
         invited_by_email:String((WGSupa.user()||{}).email||"").toLowerCase(),
         invitee_name:String(d.name||"").trim(),language:d.lang,
         branch_id:branches?branches[0]:null,branch_ids:branches,
         expires_at:(wasPending&&!emailChanged&&d.pendingExpiresAt)?d.pendingExpiresAt:new Date(Date.now()+7*24*60*60*1000).toISOString()};
-      save=WGSupa.updateInvitation(d.draftId||d.pendingEditId,row);
+      save=WGSupa.updateInvitation(d.draftId||d.pendingEditId||existingPending.id,row);
     } else {
       save=WGSupa.invite(o.id,email,role,branches,"",
         {status:"pending",name:d.name,language:d.lang});
@@ -5764,7 +5775,7 @@
         var row=Array.isArray(rows)?rows[0]:rows;
         if(!row||!row.id)throw new Error(t("inviteSaved"));
         var tickEl=document.getElementById("inviteEmailTick");
-        var wantEmail=emailChanged||(!wasPending&&(!tickEl||tickEl.checked));
+        var wantEmail=emailChanged||!tickEl||tickEl.checked;
         if(!wantEmail){msgSeq++;msg=t(wasPending?"inviteEdited":"inviteSaved");msgErr=false;return null;}
         return WGSupa.inviteLinkInfo(row.id).then(function(rows2){
             var r2=Array.isArray(rows2)?rows2[0]:rows2;

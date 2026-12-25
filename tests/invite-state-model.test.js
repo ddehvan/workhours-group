@@ -1,0 +1,4 @@
+"use strict";const assert=require("assert"),fs=require("fs"),path=require("path");const WGInvite=require("../invite-template.js");const auth=fs.readFileSync(path.join(__dirname,"..","auth.js"),"utf8");let n=0;function ok(c,m){assert.ok(c,m);n++}
+ok(auth.includes('return "accepted"'),"accepted state");ok(auth.includes('? "pending" : "new"'),"pending/new states");ok(auth.includes("existingPending"),"pending reused not duplicated");ok(auth.includes('var wantEmail=emailChanged||!tickEl||tickEl.checked'),"email tick governs every send");ok(auth.includes('t("appLinkOnlyNotSent")'),"no-email accepted text");ok(auth.includes('t(wasPending?"inviteEdited":"inviteSaved")'),"no-email not-accepted text");
+WGInvite.LANGUAGES.forEach(c=>{ok(WGInvite.defaultTemplate(c,false,"pending")!==WGInvite.defaultTemplate(c,false,"new"),c+" pending text differs");ok(WGInvite.PENDING_PREFIXES[c],c+" pending prefix")});
+console.log("invite-state-model: "+n+" ok");

@@ -35,6 +35,15 @@ var WGInvite = (function () {
     tl: "Kumusta {{name}},\n\nInaanyayahan kitang sumali sa {{organization}} sa Payroll app bilang {{role}} ({{branch}}). May account ka na; pakibuksan ang link na ito, mag-sign in gamit ang parehong email address ({{email}}), at tanggapin ang imbitasyon. Hindi na kailangang magrehistro ulit:\n{{link}}\n\nSalamat,\n{{inviter}}",
     uk: "Вітаю, {{name}}!\n\nЗапрошую вас приєднатися до {{organization}} у застосунку Payroll у ролі {{role}} ({{branch}}). У вас уже є обліковий запис: відкрийте це посилання, увійдіть із цією самою адресою електронної пошти ({{email}}) та прийміть запрошення. Реєструватися знову не потрібно:\n{{link}}\n\nДякую,\n{{inviter}}"
   };
+  var PENDING_PREFIXES = {
+    en:"You were invited before and have not accepted yet.\n\n", fr:"Vous avez déjà été invité et vous n’avez pas encore accepté.\n\n",
+    tr:"Daha önce davet edildiniz ve henüz kabul etmediniz.\n\n", fa:"قبلاً دعوت شده‌اید و هنوز دعوت را قبول نکرده‌اید.\n\n",
+    az:"Əvvəllər dəvət olunmusunuz və hələ qəbul etməmisiniz.\n\n", es:"Ya fue invitado antes y aún no ha aceptado.\n\n",
+    ru:"Вас уже приглашали, но вы ещё не приняли приглашение.\n\n", ar:"لقد تمت دعوتك من قبل ولم تقبل الدعوة بعد.\n\n",
+    pa:"ਤੁਹਾਨੂੰ ਪਹਿਲਾਂ ਸੱਦਾ ਦਿੱਤਾ ਗਿਆ ਸੀ ਅਤੇ ਤੁਸੀਂ ਅਜੇ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤਾ।\n\n", hi:"आपको पहले आमंत्रित किया गया था और आपने अभी तक स्वीकार नहीं किया है।\n\n",
+    zh:"您之前已收到邀请，但尚未接受。\n\n", it:"Sei già stato invitato e non hai ancora accettato.\n\n",
+    tl:"Naanyayahan ka na dati at hindi mo pa tinatanggap.\n\n", uk:"Вас уже запрошували, але ви ще не прийняли запрошення.\n\n"
+  };
   var ROLE_LABELS = {
     en: {manager:"Manager",sales_manager:"Sales manager",accountant:"Accountant",store_manager:"Store manager",supervisor:"Supervisor",assistant_manager:"Assistant manager",employee:"Employee",salesperson:"Salesperson",warehouse_worker:"Warehouse worker",driver:"Driver",installer:"Installer"},
     fr: {manager:"Directeur",sales_manager:"Directeur des ventes",accountant:"Comptable",store_manager:"Directeur de magasin",supervisor:"Superviseur",assistant_manager:"Directeur adjoint",employee:"Employé",salesperson:"Vendeur",warehouse_worker:"Magasinier",driver:"Chauffeur",installer:"Installateur"},
@@ -57,7 +66,7 @@ var WGInvite = (function () {
     pa:"ਸਾਰੇ ਵਿਭਾਗ", hi:"सभी विभाग", zh:"所有部门", it:"Tutti i reparti",
     tl:"Lahat ng departamento", uk:"Усі відділи"
   };
-  function defaultTemplate(lang, existing) { var d=existing?EXISTING_DEFAULTS:DEFAULTS; return d[lang] || d.en; }
+  function defaultTemplate(lang, existing, state) { var d=existing?EXISTING_DEFAULTS:DEFAULTS; var text=d[lang] || d.en; return state==="pending" ? (PENDING_PREFIXES[lang]||PENDING_PREFIXES.en)+text : text; }
   function roleLabel(lang, role) {
     return (ROLE_LABELS[lang] && ROLE_LABELS[lang][role]) || ROLE_LABELS.en[role] || role;
   }
@@ -73,7 +82,7 @@ var WGInvite = (function () {
       return Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key] == null ? "" : vars[key]) : m;
     });
   }
-  return { LANGUAGES: LANGUAGES, VARIABLES: VARIABLES, DEFAULTS: DEFAULTS, EXISTING_DEFAULTS: EXISTING_DEFAULTS,
+  return { LANGUAGES: LANGUAGES, VARIABLES: VARIABLES, DEFAULTS: DEFAULTS, EXISTING_DEFAULTS: EXISTING_DEFAULTS, PENDING_PREFIXES: PENDING_PREFIXES,
     ROLE_LABELS: ROLE_LABELS, ALL_BRANCHES: ALL_BRANCHES,
     defaultTemplate: defaultTemplate, renderTemplate: renderTemplate,
     languageLabel: languageLabel, roleLabel: roleLabel, allBranchesLabel: allBranchesLabel };
