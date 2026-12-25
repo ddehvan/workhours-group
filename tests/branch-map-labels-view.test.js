@@ -77,6 +77,6 @@ ok(view.includes('branchMapCancel')&&view.includes('cleanup'),'view close');
 ok(!view.includes('saveBranch(')&&!view.includes('WGSupa.')&&!view.includes('branchSave'),'view cannot edit or save branch');
 ok(view.includes('mapOwnBranchLabels(activeOrg(),branchRows)'),'view own-org labels only');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.32':'Version 5.22'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v226':'workhours-group-v356'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.33':'Version 5.23'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v227':'workhours-group-v357'),'cache bumped');
 console.log('branch-map-labels-view',n,'checks passed');

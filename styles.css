@@ -655,3 +655,10 @@ body.branchMapOpen{overflow:hidden}
 @media(max-width:560px){.branchActions{flex-basis:100%;justify-content:stretch}.branchActions .smallBtn{flex:1 1 42%}.branchActions .branchShowMap{flex-basis:100%}}
 
 .clockMapLink{font:inherit;cursor:pointer}
+
+/* Google Maps copy/paste trial: branch picker only. */
+.branchMapPasteBtn{display:block;width:100%;min-height:54px;margin:0 0 10px;padding:10px 16px;border:2.5px solid var(--th-accent2);border-radius:14px;background:rgba(255,255,255,.97);color:var(--th-dark);font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.branchMapPasteBtn:disabled{cursor:wait;opacity:.75}
+.branchMapGoogleBtn{position:absolute;z-index:8;right:14px;bottom:14px;min-height:54px;padding:10px 18px;border:2.5px solid #1a73e8;border-radius:999px;background:rgba(255,255,255,.98);color:#174ea6;font:inherit;font-size:17px;font-weight:900;line-height:1.2;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.branchMapWrap .branchMapCurrentBtn{bottom:78px}
+@media(max-width:560px){.branchMapGoogleBtn{right:10px;bottom:10px;min-height:50px;padding:9px 14px;font-size:16px}.branchMapWrap .branchMapCurrentBtn{bottom:70px}.branchMapPasteBtn{min-height:52px;font-size:16px}}

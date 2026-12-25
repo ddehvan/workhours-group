@@ -8,7 +8,7 @@ let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
 function extractObj(name){let i=a.indexOf('var '+name+'=');if(i<0)i=a.indexOf('var '+name+' =');ok(i>=0,name);i=a.indexOf('{',i);let d=0,q=null,e=false;for(let j=i;j<a.length;j++){const c=a[j];if(q){if(e)e=false;else if(c==='\\')e=true;else if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`'){q=c;continue}if(c==='{')d++;if(c==='}'&&--d===0)return eval('('+a.slice(i,j+1)+')')}throw new Error('extract '+name)}
 const langs=['en','fr','tr','fa','az','es','ru','ar','pa','hi','zh','it','tl','uk'];
 const str=extractObj('MAP_PICKER_STR');
-const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapCurrentLocation','mapLocating','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint'];
+const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapCurrentLocation','mapLocating','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint','mapPasteGoogle','mapPasteInvalid','mapPasteShortFailed','mapPasteClipboardDenied'];
 for(const l of langs){ok(str[l],'language '+l);for(const k of keys)ok(typeof str[l][k]==='string'&&str[l][k].length>1,l+' '+k)}
 ok(str.fa.chooseOnMap==='انتخاب از روی نقشه','Persian button exact');
 ok(str.fa.mapCurrentLocation==='مکان فعلی','Persian current-location button exact');
@@ -16,7 +16,7 @@ ok(str.fa.mapRadius==='شعاع محدوده: {radius} متر','Persian radius l
 for(const l of langs)ok(str[l].mapRadius.includes('{radius}'),l+' radius placeholder');
 ok(a.includes('id="branchMapPick"')&&a.includes('t("chooseOnMap")'),'map button in branch form');
 ok(!a.includes('id="branchLocate"')&&!a.includes('t("useLocation")'),'old current-location button replaced');
-ok(a.includes('b.onclick=openBranchMapPicker'),'button opens picker');
+ok(a.includes('b.onclick=function(){openBranchMapPicker();}'),'button opens picker');
 ok(a.includes('navigator.geolocation.getCurrentPosition'),'initial current location requested');
 ok(a.includes('setPoint(point,mapCurrentLocationZoom(state.radiusM,point.lat),true)'),'current location moves under fixed center marker');
 ok(a.includes('mapCurrentFailed'),'denied/unavailable location message');
@@ -197,6 +197,48 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.32':'Version 5.22'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v226':'workhours-group-v356'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.33':'Version 5.23'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v227':'workhours-group-v357'),'cache bumped');
+
+// Google Maps copy/paste trial: branch picker only.
+ok(str.fa.mapPasteGoogle==='چسباندن مختصات یا لینک گوگل','Persian paste button exact');
+ok(picker.includes('class="branchMapGoogleBtn"')&&picker.includes('>Google Maps</button>'),'Google Maps button on branch picker');
+ok(css.includes('.branchMapGoogleBtn{position:absolute;z-index:8;right:14px;bottom:14px'),'Google button bottom-right physical');
+ok(css.includes('.branchMapWrap .branchMapCurrentBtn{bottom:78px}'),'current-location stacked above Google button');
+ok(!sharedView.includes('branchMapGoogleBtn')&&!sharedView.includes('branchMapPasteBtn'),'no Google/paste buttons on branch show or clock maps');
+ok(picker.includes('class="branchMapPasteBtn"')&&picker.includes('t("mapPasteGoogle")'),'paste button in picker');
+ok(picker.includes('navigator.clipboard.readText()')&&picker.includes('mapPasteClipboardDenied'),'clipboard denial focuses manual paste path');
+ok(picker.includes('e.clipboardData.getData("text")')&&picker.includes('importGooglePaste(text)'),'paste event auto-imports');
+ok(picker.includes('saveBranchMapGoogleDraft(state,searchInput.value)'),'Google opening preserves draft');
+ok(a.includes('maybeRestoreBranchMapGoogleDraft()')&&a.includes('openBranchMapPicker({restoreDraft:draft})'),'return restores form and picker');
+ok(a.includes('/functions/v1/resolve-google-map-link'),'short-link resolver endpoint wired');
+const resolver=fs.readFileSync(path.join(root,'supabase/functions/resolve-google-map-link/index.ts'),'utf8');
+ok(resolver.includes('maps.app.goo.gl')&&resolver.includes('redirect left Google Maps'),'resolver host and redirect guards');
+ok(resolver.includes('redirect: "manual"')&&resolver.includes('res.body?.cancel()'),'resolver follows redirects without scraping page');
+const gs=a.indexOf('function mapValidPoint'),ge=a.indexOf('function openBranchMapPicker');
+ok(gs>=0&&ge>gs,'Google paste helpers');
+eval(a.slice(gs,ge));
+const ref={lat:43.79225,lng:-79.54928};
+let parsed=mapParseGooglePaste('43.792250, -79.549280',ref);
+ok(parsed.type==='point'&&Math.abs(parsed.point.lat-43.79225)<1e-9&&Math.abs(parsed.point.lng+79.54928)<1e-9,'raw coordinates parsed');
+parsed=mapParseGooglePaste('43.792250 -79.549280',ref);
+ok(parsed.type==='point','space coordinates parsed');
+parsed=mapParseGooglePaste('https://www.google.com/maps/place/Berre+Furniture/@43.79225,-79.54928,17z/data=!3d43.7923!4d-79.5493',ref);
+ok(parsed.type==='point'&&Math.abs(parsed.point.lat-43.7923)<1e-9&&parsed.address==='Berre Furniture','full Google URL exact !3d!4d preferred');
+parsed=mapParseGooglePaste('https://www.google.com/maps/search/?api=1&query=43.79225,-79.54928',ref);
+ok(parsed.type==='point','query coordinates parsed');
+parsed=mapParseGooglePaste('Berre Furniture\n7850 Weston Rd\nhttps://maps.app.goo.gl/abc123',ref);
+ok(parsed.type==='short'&&parsed.query.includes('Berre Furniture'),'share text short link plus query');
+parsed=mapParseGooglePaste('https://maps.app.goo.gl/abc123',ref);
+ok(parsed.type==='short','short link detected');
+parsed=mapParseGooglePaste('849VCWC8+R9',ref);
+ok(parsed.type==='point'&&Math.abs(parsed.point.lat-37.4215625)<0.001&&Math.abs(parsed.point.lng+122.0840625)<0.001,'full Plus Code decoded');
+parsed=mapParseGooglePaste('CWC8+R9',{lat:37.42,lng:-122.08});
+ok(parsed.type==='point'&&Math.abs(parsed.point.lat-37.4215625)<0.001,'short Plus Code recovered near reference');
+ok(mapParseGooglePaste('999, 999',ref).type==='invalid','invalid coordinates rejected');
+ok(mapParseGooglePaste('https://example.com/maps/@43,-79',ref).type==='invalid','non-Google URL rejected');
+ok(mapParseGooglePaste('Berre Furniture Woodbridge',ref).type==='search','name/address falls back to search');
+const gurl=mapGoogleMapsUrl(ref,16.6);
+ok(gurl.startsWith('https://www.google.com/maps/@?api=1&map_action=map&center=43.792250%2C-79.549280&zoom=17'),'Google universal URL centre and zoom');
+
 console.log('branch-map-picker',n,'checks passed');

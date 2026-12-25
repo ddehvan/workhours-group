@@ -504,7 +504,7 @@
   var DUPLICATE_INVITE_STR={"en":{"alreadyMemberSameRole":"This person is already a member of this organization with the same role, so no new acceptance is needed.","appLinkOnlySent":"This person is already a member of this organization with the same role, so only the app link was emailed to {email}; no invitation or acceptance was sent."},"fr":{"alreadyMemberSameRole":"Cette personne est déjà membre de cette organisation avec le même rôle; aucune nouvelle acceptation n’est nécessaire.","appLinkOnlySent":"Cette personne est déjà membre de cette organisation avec le même rôle; seul le lien de l’application a été envoyé à {email}, sans invitation ni acceptation."},"tr":{"alreadyMemberSameRole":"Bu kişi aynı rolle zaten bu kuruluşun üyesi; yeniden kabul etmesi gerekmiyor.","appLinkOnlySent":"Bu kişi aynı rolle zaten bu kuruluşun üyesi; {email} adresine yalnızca uygulama bağlantısı gönderildi, davet veya kabul gönderilmedi."},"fa":{"alreadyMemberSameRole":"این شخص با همین نقش عضو این مجموعه است و نیازی به پذیرش دوباره ندارد.","appLinkOnlySent":"این شخص با همین نقش عضو این مجموعه است؛ فقط لینک برنامه برای {email} ایمیل شد و دعوتنامه یا پذیرشی فرستاده نشد."},"az":{"alreadyMemberSameRole":"Bu şəxs eyni rolla artıq bu təşkilatın üzvüdür; yenidən qəbul etməsinə ehtiyac yoxdur.","appLinkOnlySent":"Bu şəxs eyni rolla artıq bu təşkilatın üzvüdür; {email} ünvanına yalnız tətbiq keçidi göndərildi, dəvət və ya qəbul göndərilmədi."},"es":{"alreadyMemberSameRole":"Esta persona ya es miembro de esta organización con el mismo rol; no necesita aceptar de nuevo.","appLinkOnlySent":"Esta persona ya es miembro de esta organización con el mismo rol; solo se envió el enlace de la aplicación a {email}, sin invitación ni aceptación."},"ru":{"alreadyMemberSameRole":"Этот человек уже состоит в этой организации в той же роли; повторное принятие не требуется.","appLinkOnlySent":"Этот человек уже состоит в этой организации в той же роли; на {email} отправлена только ссылка на приложение, без приглашения и принятия."},"ar":{"alreadyMemberSameRole":"هذا الشخص عضو بالفعل في هذه المؤسسة بالدور نفسه، ولا يحتاج إلى القبول مرة أخرى.","appLinkOnlySent":"هذا الشخص عضو بالفعل في هذه المؤسسة بالدور نفسه؛ أرسل رابط التطبيق فقط إلى {email}، دون دعوة أو قبول."},"pa":{"alreadyMemberSameRole":"ਇਹ ਵਿਅਕਤੀ ਉਸੇ ਭੂਮਿਕਾ ਨਾਲ ਪਹਿਲਾਂ ਹੀ ਇਸ ਸੰਸਥਾ ਦਾ ਮੈਂਬਰ ਹੈ; ਦੁਬਾਰਾ ਸਵੀਕਾਰ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।","appLinkOnlySent":"ਇਹ ਵਿਅਕਤੀ ਉਸੇ ਭੂਮਿਕਾ ਨਾਲ ਪਹਿਲਾਂ ਹੀ ਇਸ ਸੰਸਥਾ ਦਾ ਮੈਂਬਰ ਹੈ; {email} ਨੂੰ ਸਿਰਫ਼ ਐਪ ਲਿੰਕ ਭੇਜਿਆ ਗਿਆ, ਕੋਈ ਸੱਦਾ ਜਾਂ ਸਵੀਕਾਰ ਨਹੀਂ।"},"hi":{"alreadyMemberSameRole":"यह व्यक्ति उसी भूमिका के साथ पहले से इस संगठन का सदस्य है; फिर से स्वीकार करने की आवश्यकता नहीं है।","appLinkOnlySent":"यह व्यक्ति उसी भूमिका के साथ पहले से इस संगठन का सदस्य है; {email} को केवल ऐप लिंक भेजा गया, कोई निमंत्रण या स्वीकृति नहीं।"},"zh":{"alreadyMemberSameRole":"此人已经以相同角色加入该组织，无需再次接受。","appLinkOnlySent":"此人已经以相同角色加入该组织；仅将应用链接发送到 {email}，没有发送邀请或接受请求。"},"it":{"alreadyMemberSameRole":"Questa persona è già membro di questa organizzazione con lo stesso ruolo; non deve accettare di nuovo.","appLinkOnlySent":"Questa persona è già membro di questa organizzazione con lo stesso ruolo; a {email} è stato inviato solo il link dell’app, senza invito né accettazione."},"tl":{"alreadyMemberSameRole":"Miyembro na ng organisasyong ito ang taong ito sa parehong tungkulin; hindi na kailangang tanggapin muli.","appLinkOnlySent":"Miyembro na ng organisasyong ito ang taong ito sa parehong tungkulin; link lang ng app ang ipinadala sa {email}, walang imbitasyon o pagtanggap."},"uk":{"alreadyMemberSameRole":"Ця людина вже є членом цієї організації з тією самою роллю; повторне прийняття не потрібне.","appLinkOnlySent":"Ця людина вже є членом цієї організації з тією самою роллю; на {email} надіслано лише посилання на застосунок, без запрошення і прийняття."}};
   var SPECIAL_COMMISSION_STR={"en":{"specialCommission":"Special commission","specialCommissionNote":"For a date or date range, in one branch or the whole organization. This percent is the default and maximum; the seller can enter less, never more. A branch rule wins over a whole-organization rule.","specialCommissionScope":"Scope","specialCommissionScopeRequired":"Choose a scope.","specialCommissionFrom":"From date","specialCommissionTo":"To date","specialCommissionPercent":"Special percent (maximum)","specialCommissionSave":"Save special commission","specialCommissionSaved":"Special commission saved.","specialCommissionDeleted":"Special commission deleted.","specialCommissionNone":"No special commission yet.","specialCommissionDateRequired":"Enter a valid date range.","specialCommissionPercentRequired":"Enter a percent between 0 and 100.","specialCommissionDeleteConfirm":"Delete this special commission?","specialCommissionCap":"Special commission for this date: default and maximum {cap}%. You can only decrease it.","specialCommissionSetup":"Special commission is not set up on the server yet."},"fr":{"specialCommission":"Commission spéciale","specialCommissionNote":"Pour une date ou une période, dans une succursale ou toute l’organisation. Ce pourcentage est la valeur par défaut et le maximum; le vendeur peut entrer moins, jamais plus. Une règle de succursale l’emporte sur celle de l’organisation.","specialCommissionScope":"Portée","specialCommissionScopeRequired":"Choisissez une portée.","specialCommissionFrom":"Date de début","specialCommissionTo":"Date de fin","specialCommissionPercent":"Pourcentage spécial (maximum)","specialCommissionSave":"Enregistrer la commission spéciale","specialCommissionSaved":"Commission spéciale enregistrée.","specialCommissionDeleted":"Commission spéciale supprimée.","specialCommissionNone":"Aucune commission spéciale.","specialCommissionDateRequired":"Entrez une période valide.","specialCommissionPercentRequired":"Entrez un pourcentage entre 0 et 100.","specialCommissionDeleteConfirm":"Supprimer cette commission spéciale?","specialCommissionCap":"Commission spéciale pour cette date : par défaut et maximum {cap} %. Vous pouvez seulement la réduire.","specialCommissionSetup":"La commission spéciale n’est pas encore configurée sur le serveur."},"tr":{"specialCommission":"Özel komisyon","specialCommissionNote":"Bir tarih veya tarih aralığı için, bir şubede ya da tüm kuruluşta. Bu yüzde varsayılan ve üst sınırdır; satıcı daha az girebilir, daha fazla giremez. Şube kuralı kuruluş kuralından önce gelir.","specialCommissionScope":"Kapsam","specialCommissionScopeRequired":"Bir kapsam seçin.","specialCommissionFrom":"Başlangıç tarihi","specialCommissionTo":"Bitiş tarihi","specialCommissionPercent":"Özel yüzde (üst sınır)","specialCommissionSave":"Özel komisyonu kaydet","specialCommissionSaved":"Özel komisyon kaydedildi.","specialCommissionDeleted":"Özel komisyon silindi.","specialCommissionNone":"Henüz özel komisyon yok.","specialCommissionDateRequired":"Geçerli bir tarih aralığı girin.","specialCommissionPercentRequired":"0 ile 100 arasında bir yüzde girin.","specialCommissionDeleteConfirm":"Bu özel komisyon silinsin mi?","specialCommissionCap":"Bu tarih için özel komisyon: varsayılan ve üst sınır %{cap}. Yalnızca azaltabilirsiniz.","specialCommissionSetup":"Özel komisyon sunucuda henüz kurulmadı."},"fa":{"specialCommission":"پورسانت ویژه","specialCommissionNote":"برای یک تاریخ یا بازه تاریخ، در یک بخش یا کل مجموعه. این درصد پیش‌فرض و سقف است؛ فروشنده می‌تواند کمتر وارد کند، بیشتر نمی‌تواند. قانون بخش بر قانون کل مجموعه مقدم است.","specialCommissionScope":"محدوده","specialCommissionScopeRequired":"محدوده را انتخاب کنید.","specialCommissionFrom":"از تاریخ","specialCommissionTo":"تا تاریخ","specialCommissionPercent":"درصد ویژه (سقف)","specialCommissionSave":"ذخیره پورسانت ویژه","specialCommissionSaved":"پورسانت ویژه ذخیره شد.","specialCommissionDeleted":"پورسانت ویژه حذف شد.","specialCommissionNone":"هنوز پورسانت ویژه‌ای نیست.","specialCommissionDateRequired":"بازه تاریخ درست وارد کنید.","specialCommissionPercentRequired":"درصدی بین ۰ و ۱۰۰ وارد کنید.","specialCommissionDeleteConfirm":"این پورسانت ویژه حذف شود؟","specialCommissionCap":"پورسانت ویژه این تاریخ: پیش‌فرض و سقف {cap}٪ است. فقط می‌توانید کمترش کنید.","specialCommissionSetup":"پورسانت ویژه هنوز روی سرور تنظیم نشده است."},"az":{"specialCommission":"Xüsusi komissiya","specialCommissionNote":"Bir tarix və ya tarix aralığı üçün, bir şöbədə və ya bütün təşkilatda. Bu faiz standart və maksimumdur; satıcı daha az daxil edə bilər, daha çox yox. Şöbə qaydası təşkilat qaydasından üstündür.","specialCommissionScope":"Əhatə","specialCommissionScopeRequired":"Əhatə dairəsini seçin.","specialCommissionFrom":"Başlanğıc tarixi","specialCommissionTo":"Bitmə tarixi","specialCommissionPercent":"Xüsusi faiz (maksimum)","specialCommissionSave":"Xüsusi komissiyanı yadda saxla","specialCommissionSaved":"Xüsusi komissiya yadda saxlanıldı.","specialCommissionDeleted":"Xüsusi komissiya silindi.","specialCommissionNone":"Hələ xüsusi komissiya yoxdur.","specialCommissionDateRequired":"Düzgün tarix aralığı daxil edin.","specialCommissionPercentRequired":"0 ilə 100 arasında faiz daxil edin.","specialCommissionDeleteConfirm":"Bu xüsusi komissiya silinsin?","specialCommissionCap":"Bu tarix üçün xüsusi komissiya: standart və maksimum {cap}%. Yalnız azalda bilərsiniz.","specialCommissionSetup":"Xüsusi komissiya serverdə hələ qurulmayıb."},"es":{"specialCommission":"Comisión especial","specialCommissionNote":"Para una fecha o período, en una sucursal o en toda la organización. Este porcentaje es el predeterminado y máximo; el vendedor puede ingresar menos, nunca más. La regla de la sucursal prevalece sobre la de la organización.","specialCommissionScope":"Alcance","specialCommissionScopeRequired":"Elige un alcance.","specialCommissionFrom":"Fecha desde","specialCommissionTo":"Fecha hasta","specialCommissionPercent":"Porcentaje especial (máximo)","specialCommissionSave":"Guardar comisión especial","specialCommissionSaved":"Comisión especial guardada.","specialCommissionDeleted":"Comisión especial eliminada.","specialCommissionNone":"Aún no hay comisión especial.","specialCommissionDateRequired":"Ingrese un período válido.","specialCommissionPercentRequired":"Ingrese un porcentaje entre 0 y 100.","specialCommissionDeleteConfirm":"¿Eliminar esta comisión especial?","specialCommissionCap":"Comisión especial para esta fecha: predeterminado y máximo {cap}%. Solo puede reducirlo.","specialCommissionSetup":"La comisión especial aún no está configurada en el servidor."},"ru":{"specialCommission":"Специальная комиссия","specialCommissionNote":"На дату или период, в одном филиале или всей организации. Этот процент — значение по умолчанию и максимум; продавец может ввести меньше, но не больше. Правило филиала важнее правила организации.","specialCommissionScope":"Область","specialCommissionScopeRequired":"Выберите область.","specialCommissionFrom":"Дата начала","specialCommissionTo":"Дата окончания","specialCommissionPercent":"Специальный процент (максимум)","specialCommissionSave":"Сохранить специальную комиссию","specialCommissionSaved":"Специальная комиссия сохранена.","specialCommissionDeleted":"Специальная комиссия удалена.","specialCommissionNone":"Специальной комиссии пока нет.","specialCommissionDateRequired":"Введите правильный период.","specialCommissionPercentRequired":"Введите процент от 0 до 100.","specialCommissionDeleteConfirm":"Удалить эту специальную комиссию?","specialCommissionCap":"Специальная комиссия на эту дату: по умолчанию и максимум {cap}%. Можно только уменьшить.","specialCommissionSetup":"Специальная комиссия ещё не настроена на сервере."},"ar":{"specialCommission":"عمولة خاصة","specialCommissionNote":"لتاريخ أو فترة، في فرع واحد أو المنظمة كلها. هذه النسبة هي الافتراضية والحد الأقصى؛ يمكن للبائع إدخال أقل، ولا يمكنه إدخال أكثر. قاعدة الفرع تتقدم على قاعدة المنظمة.","specialCommissionScope":"النطاق","specialCommissionScopeRequired":"اختر النطاق.","specialCommissionFrom":"من تاريخ","specialCommissionTo":"إلى تاريخ","specialCommissionPercent":"النسبة الخاصة (الحد الأقصى)","specialCommissionSave":"حفظ العمولة الخاصة","specialCommissionSaved":"تم حفظ العمولة الخاصة.","specialCommissionDeleted":"تم حذف العمولة الخاصة.","specialCommissionNone":"لا توجد عمولة خاصة بعد.","specialCommissionDateRequired":"أدخل فترة صحيحة.","specialCommissionPercentRequired":"أدخل نسبة بين 0 و100.","specialCommissionDeleteConfirm":"حذف هذه العمولة الخاصة؟","specialCommissionCap":"العمولة الخاصة لهذا التاريخ: الافتراضي والحد الأقصى {cap}٪. يمكنك تقليلها فقط.","specialCommissionSetup":"العمولة الخاصة غير مهيأة على الخادم بعد."},"pa":{"specialCommission":"ਖ਼ਾਸ ਕਮਿਸ਼ਨ","specialCommissionNote":"ਇੱਕ ਤਾਰੀਖ਼ ਜਾਂ ਸਮੇਂ ਲਈ, ਇੱਕ ਸ਼ਾਖਾ ਜਾਂ ਪੂਰੀ ਸੰਸਥਾ ਵਿੱਚ। ਇਹ ਫ਼ੀਸਦ ਮੂਲ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਹੈ; ਵਿਕਰੇਤਾ ਘੱਟ ਦਰਜ ਕਰ ਸਕਦਾ ਹੈ, ਵੱਧ ਨਹੀਂ। ਸ਼ਾਖਾ ਦਾ ਨਿਯਮ ਸੰਸਥਾ ਦੇ ਨਿਯਮ ਤੋਂ ਉੱਪਰ ਹੈ।","specialCommissionScope":"ਦਾਇਰਾ","specialCommissionScopeRequired":"ਸਕੋਪ ਚੁਣੋ।","specialCommissionFrom":"ਸ਼ੁਰੂ ਤਾਰੀਖ਼","specialCommissionTo":"ਅੰਤ ਤਾਰੀਖ਼","specialCommissionPercent":"ਖ਼ਾਸ ਫ਼ੀਸਦ (ਵੱਧ ਤੋਂ ਵੱਧ)","specialCommissionSave":"ਖ਼ਾਸ ਕਮਿਸ਼ਨ ਸੰਭਾਲੋ","specialCommissionSaved":"ਖ਼ਾਸ ਕਮਿਸ਼ਨ ਸੰਭਾਲਿਆ ਗਿਆ।","specialCommissionDeleted":"ਖ਼ਾਸ ਕਮਿਸ਼ਨ ਮਿਟਾਇਆ ਗਿਆ।","specialCommissionNone":"ਅਜੇ ਕੋਈ ਖ਼ਾਸ ਕਮਿਸ਼ਨ ਨਹੀਂ।","specialCommissionDateRequired":"ਸਹੀ ਤਾਰੀਖ਼ ਦਾਇਰਾ ਦਰਜ ਕਰੋ।","specialCommissionPercentRequired":"0 ਅਤੇ 100 ਵਿਚਕਾਰ ਫ਼ੀਸਦ ਦਰਜ ਕਰੋ।","specialCommissionDeleteConfirm":"ਇਹ ਖ਼ਾਸ ਕਮਿਸ਼ਨ ਮਿਟਾਇਆ ਜਾਵੇ?","specialCommissionCap":"ਇਸ ਤਾਰੀਖ਼ ਲਈ ਖ਼ਾਸ ਕਮਿਸ਼ਨ: ਮੂਲ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ {cap}%। ਤੁਸੀਂ ਸਿਰਫ਼ ਘਟਾ ਸਕਦੇ ਹੋ।","specialCommissionSetup":"ਖ਼ਾਸ ਕਮਿਸ਼ਨ ਅਜੇ ਸਰਵਰ ਉੱਤੇ ਸੈੱਟ ਨਹੀਂ ਹੈ।"},"hi":{"specialCommission":"विशेष कमीशन","specialCommissionNote":"एक तारीख या अवधि के लिए, एक शाखा या पूरे संगठन में। यह प्रतिशत डिफ़ॉल्ट और अधिकतम है; विक्रेता कम दर्ज कर सकता है, अधिक नहीं। शाखा का नियम संगठन के नियम से ऊपर है।","specialCommissionScope":"दायरा","specialCommissionScopeRequired":"दायरा चुनें।","specialCommissionFrom":"शुरू तारीख","specialCommissionTo":"अंत तारीख","specialCommissionPercent":"विशेष प्रतिशत (अधिकतम)","specialCommissionSave":"विशेष कमीशन सहेजें","specialCommissionSaved":"विशेष कमीशन सहेजा गया।","specialCommissionDeleted":"विशेष कमीशन हटाया गया।","specialCommissionNone":"अभी कोई विशेष कमीशन नहीं है।","specialCommissionDateRequired":"सही तारीख अवधि दर्ज करें।","specialCommissionPercentRequired":"0 और 100 के बीच प्रतिशत दर्ज करें।","specialCommissionDeleteConfirm":"यह विशेष कमीशन हटाया जाए?","specialCommissionCap":"इस तारीख के लिए विशेष कमीशन: डिफ़ॉल्ट और अधिकतम {cap}%। आप केवल कम कर सकते हैं।","specialCommissionSetup":"विशेष कमीशन अभी सर्वर पर सेट नहीं है।"},"zh":{"specialCommission":"特殊佣金","specialCommissionNote":"适用于某个日期或日期范围，可用于一个分支或整个组织。此百分比是默认值和最大值；销售人员只能输入更低，不能更高。分支规则优先于组织规则。","specialCommissionScope":"范围","specialCommissionScopeRequired":"请选择范围。","specialCommissionFrom":"开始日期","specialCommissionTo":"结束日期","specialCommissionPercent":"特殊百分比（最大值）","specialCommissionSave":"保存特殊佣金","specialCommissionSaved":"特殊佣金已保存。","specialCommissionDeleted":"特殊佣金已删除。","specialCommissionNone":"尚无特殊佣金。","specialCommissionDateRequired":"请输入有效的日期范围。","specialCommissionPercentRequired":"请输入 0 到 100 之间的百分比。","specialCommissionDeleteConfirm":"删除此特殊佣金？","specialCommissionCap":"此日期的特殊佣金：默认值和最大值 {cap}%。只能降低。","specialCommissionSetup":"服务器尚未设置特殊佣金。"},"it":{"specialCommission":"Commissione speciale","specialCommissionNote":"Per una data o un periodo, in una filiale o in tutta l’organizzazione. Questa percentuale è predefinita e massima; il venditore può inserire meno, mai di più. La regola della filiale prevale su quella dell’organizzazione.","specialCommissionScope":"Ambito","specialCommissionScopeRequired":"Scegli un ambito.","specialCommissionFrom":"Data iniziale","specialCommissionTo":"Data finale","specialCommissionPercent":"Percentuale speciale (massimo)","specialCommissionSave":"Salva commissione speciale","specialCommissionSaved":"Commissione speciale salvata.","specialCommissionDeleted":"Commissione speciale eliminata.","specialCommissionNone":"Nessuna commissione speciale.","specialCommissionDateRequired":"Inserisci un periodo valido.","specialCommissionPercentRequired":"Inserisci una percentuale tra 0 e 100.","specialCommissionDeleteConfirm":"Eliminare questa commissione speciale?","specialCommissionCap":"Commissione speciale per questa data: predefinita e massima {cap}%. Puoi solo ridurla.","specialCommissionSetup":"La commissione speciale non è ancora configurata sul server."},"tl":{"specialCommission":"Espesyal na komisyon","specialCommissionNote":"Para sa isang petsa o panahon, sa isang sangay o buong organisasyon. Ang porsyentong ito ang default at maximum; maaaring mas mababa ang ilagay ng nagbebenta, hindi mas mataas. Nauuna ang patakaran ng sangay kaysa organisasyon.","specialCommissionScope":"Saklaw","specialCommissionScopeRequired":"Pumili ng saklaw.","specialCommissionFrom":"Petsa mula","specialCommissionTo":"Petsa hanggang","specialCommissionPercent":"Espesyal na porsyento (maximum)","specialCommissionSave":"I-save ang espesyal na komisyon","specialCommissionSaved":"Na-save ang espesyal na komisyon.","specialCommissionDeleted":"Natanggal ang espesyal na komisyon.","specialCommissionNone":"Wala pang espesyal na komisyon.","specialCommissionDateRequired":"Maglagay ng wastong panahon.","specialCommissionPercentRequired":"Maglagay ng porsyento mula 0 hanggang 100.","specialCommissionDeleteConfirm":"Tanggalin ang espesyal na komisyong ito?","specialCommissionCap":"Espesyal na komisyon sa petsang ito: default at maximum {cap}%. Maaari mo lamang itong bawasan.","specialCommissionSetup":"Hindi pa naka-set up sa server ang espesyal na komisyon."},"uk":{"specialCommission":"Спеціальна комісія","specialCommissionNote":"На дату або період, в одній філії чи всій організації. Цей відсоток є значенням за замовчуванням і максимумом; продавець може ввести менше, але не більше. Правило філії важливіше за правило організації.","specialCommissionScope":"Область","specialCommissionScopeRequired":"Виберіть область.","specialCommissionFrom":"Дата початку","specialCommissionTo":"Дата закінчення","specialCommissionPercent":"Спеціальний відсоток (максимум)","specialCommissionSave":"Зберегти спеціальну комісію","specialCommissionSaved":"Спеціальну комісію збережено.","specialCommissionDeleted":"Спеціальну комісію видалено.","specialCommissionNone":"Спеціальної комісії ще немає.","specialCommissionDateRequired":"Введіть правильний період.","specialCommissionPercentRequired":"Введіть відсоток від 0 до 100.","specialCommissionDeleteConfirm":"Видалити цю спеціальну комісію?","specialCommissionCap":"Спеціальна комісія на цю дату: за замовчуванням і максимум {cap}%. Можна лише зменшити.","specialCommissionSetup":"Спеціальну комісію ще не налаштовано на сервері."}};
   var PASSWORD_RESET_STR={"en":{"forgotPassword":"Forgot password?","resetPasswordTitle":"Reset password","resetPasswordNote":"Enter your account email. If an account exists, we will email you a password reset link. Check Spam too.","sendResetLink":"Send reset link","resetLinkSent":"If an account exists for {email}, a password reset link has been sent. Check Spam too.","backToSignIn":"Back to sign in","saveNewPassword":"Save new password","passwordResetDone":"Your password has been changed. Sign in with the new password.","passwordKeptDone":"This is your previous password and it is still valid. Sign in with the same password.","recoveryNote":"Choose a new password for your account."},"fr":{"forgotPassword":"Mot de passe oublié ?","resetPasswordTitle":"Réinitialiser le mot de passe","resetPasswordNote":"Entrez le courriel de votre compte. Si un compte existe, nous vous enverrons un lien de réinitialisation. Vérifiez aussi les indésirables.","sendResetLink":"Envoyer le lien","resetLinkSent":"Si un compte existe pour {email}, un lien de réinitialisation a été envoyé. Vérifiez aussi les indésirables.","backToSignIn":"Retour à la connexion","saveNewPassword":"Enregistrer le nouveau mot de passe","passwordResetDone":"Votre mot de passe a été changé. Connectez-vous avec le nouveau mot de passe.","passwordKeptDone":"C’est votre mot de passe précédent et il est toujours valide. Connectez-vous avec le même mot de passe.","recoveryNote":"Choisissez un nouveau mot de passe pour votre compte."},"tr":{"forgotPassword":"Şifremi unuttum?","resetPasswordTitle":"Şifreyi sıfırla","resetPasswordNote":"Hesap e-postanızı girin. Hesap varsa şifre sıfırlama bağlantısını e-postayla göndereceğiz. Spam klasörünü de kontrol edin.","sendResetLink":"Sıfırlama bağlantısı gönder","resetLinkSent":"{email} için bir hesap varsa şifre sıfırlama bağlantısı gönderildi. Spam klasörünü de kontrol edin.","backToSignIn":"Girişe dön","saveNewPassword":"Yeni şifreyi kaydet","passwordResetDone":"Şifreniz değiştirildi. Yeni şifreyle giriş yapın.","passwordKeptDone":"Bu önceki şifrenizdir ve hâlâ geçerlidir. Aynı şifreyle giriş yapın.","recoveryNote":"Hesabınız için yeni bir şifre seçin."},"fa":{"forgotPassword":"رمز را فراموش کرده‌ام؟","resetPasswordTitle":"بازیابی رمز","resetPasswordNote":"ایمیل حسابتان را وارد کنید. اگر حساب وجود داشته باشد، لینک بازیابی رمز ایمیل می‌شود. اسپم را هم چک کنید.","sendResetLink":"ارسال لینک بازیابی","resetLinkSent":"اگر برای {email} حسابی وجود داشته باشد، لینک بازیابی رمز فرستاده شد. اسپم را هم چک کنید.","backToSignIn":"برگشت به ورود","saveNewPassword":"ذخیره رمز تازه","passwordResetDone":"رمز شما عوض شد. با رمز تازه وارد شوید.","passwordKeptDone":"این همان رمز قبلی است و همچنان معتبر است. با همان رمز وارد شوید.","recoveryNote":"برای حسابتان یک رمز تازه انتخاب کنید."},"az":{"forgotPassword":"Şifrəni unutmuşam?","resetPasswordTitle":"Şifrəni bərpa et","resetPasswordNote":"Hesab e-poçtunuzu daxil edin. Hesab varsa, şifrə bərpa keçidini e-poçtla göndərəcəyik. Spamı da yoxlayın.","sendResetLink":"Bərpa keçidi göndər","resetLinkSent":"{email} üçün hesab varsa, şifrə bərpa keçidi göndərildi. Spamı da yoxlayın.","backToSignIn":"Girişə qayıt","saveNewPassword":"Yeni şifrəni saxla","passwordResetDone":"Şifrəniz dəyişdirildi. Yeni şifrə ilə daxil olun.","passwordKeptDone":"Bu əvvəlki şifrənizdir və hələ də keçərlidir. Eyni şifrə ilə daxil olun.","recoveryNote":"Hesabınız üçün yeni şifrə seçin."},"es":{"forgotPassword":"¿Olvidaste tu contraseña?","resetPasswordTitle":"Restablecer contraseña","resetPasswordNote":"Introduce el correo de tu cuenta. Si existe una cuenta, te enviaremos un enlace para restablecer la contraseña. Revisa también Spam.","sendResetLink":"Enviar enlace","resetLinkSent":"Si existe una cuenta para {email}, se envió un enlace para restablecer la contraseña. Revisa también Spam.","backToSignIn":"Volver a iniciar sesión","saveNewPassword":"Guardar nueva contraseña","passwordResetDone":"Tu contraseña se cambió. Inicia sesión con la nueva contraseña.","passwordKeptDone":"Esta es tu contraseña anterior y sigue siendo válida. Inicia sesión con la misma contraseña.","recoveryNote":"Elige una nueva contraseña para tu cuenta."},"ru":{"forgotPassword":"Забыли пароль?","resetPasswordTitle":"Сброс пароля","resetPasswordNote":"Введите адрес электронной почты аккаунта. Если аккаунт существует, мы отправим ссылку для сброса пароля. Проверьте также папку «Спам».","sendResetLink":"Отправить ссылку","resetLinkSent":"Если аккаунт для {email} существует, ссылка для сброса пароля отправлена. Проверьте также папку «Спам».","backToSignIn":"Вернуться ко входу","saveNewPassword":"Сохранить новый пароль","passwordResetDone":"Ваш пароль изменён. Войдите с новым паролем.","passwordKeptDone":"Это ваш прежний пароль, и он по-прежнему действует. Войдите с тем же паролем.","recoveryNote":"Выберите новый пароль для аккаунта."},"ar":{"forgotPassword":"نسيت كلمة المرور؟","resetPasswordTitle":"استعادة كلمة المرور","resetPasswordNote":"أدخل بريد حسابك الإلكتروني. إذا كان الحساب موجودًا، سنرسل إليك رابط استعادة كلمة المرور. تحقق من البريد غير المرغوب فيه أيضًا.","sendResetLink":"إرسال رابط الاستعادة","resetLinkSent":"إذا كان هناك حساب لـ {email}، فقد أُرسل رابط استعادة كلمة المرور. تحقق من البريد غير المرغوب فيه أيضًا.","backToSignIn":"العودة إلى تسجيل الدخول","saveNewPassword":"حفظ كلمة المرور الجديدة","passwordResetDone":"تم تغيير كلمة المرور. سجل الدخول بكلمة المرور الجديدة.","passwordKeptDone":"هذه كلمة مرورك السابقة وما زالت صالحة. سجل الدخول بكلمة المرور نفسها.","recoveryNote":"اختر كلمة مرور جديدة لحسابك."},"pa":{"forgotPassword":"ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?","resetPasswordTitle":"ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਕਰੋ","resetPasswordNote":"ਆਪਣੇ ਖਾਤੇ ਦੀ ਈਮੇਲ ਦਰਜ ਕਰੋ। ਜੇ ਖਾਤਾ ਮੌਜੂਦ ਹੈ, ਤਾਂ ਅਸੀਂ ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਲਿੰਕ ਈਮੇਲ ਕਰਾਂਗੇ। ਸਪੈਮ ਵੀ ਜਾਂਚੋ।","sendResetLink":"ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜੋ","resetLinkSent":"ਜੇ {email} ਲਈ ਖਾਤਾ ਮੌਜੂਦ ਹੈ, ਤਾਂ ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜਿਆ ਗਿਆ ਹੈ। ਸਪੈਮ ਵੀ ਜਾਂਚੋ।","backToSignIn":"ਸਾਈਨ ਇਨ ਵੱਲ ਵਾਪਸ","saveNewPassword":"ਨਵਾਂ ਪਾਸਵਰਡ ਸੰਭਾਲੋ","passwordResetDone":"ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਬਦਲ ਗਿਆ ਹੈ। ਨਵੇਂ ਪਾਸਵਰਡ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।","passwordKeptDone":"ਇਹ ਤੁਹਾਡਾ ਪੁਰਾਣਾ ਪਾਸਵਰਡ ਹੈ ਅਤੇ ਅਜੇ ਵੀ ਵੈਧ ਹੈ। ਉਸੇ ਪਾਸਵਰਡ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।","recoveryNote":"ਆਪਣੇ ਖਾਤੇ ਲਈ ਨਵਾਂ ਪਾਸਵਰਡ ਚੁਣੋ।"},"hi":{"forgotPassword":"पासवर्ड भूल गए?","resetPasswordTitle":"पासवर्ड रीसेट करें","resetPasswordNote":"अपने खाते का ईमेल डालें। यदि खाता मौजूद है, तो हम पासवर्ड रीसेट लिंक ईमेल करेंगे। स्पैम भी जांचें।","sendResetLink":"रीसेट लिंक भेजें","resetLinkSent":"यदि {email} के लिए खाता मौजूद है, तो पासवर्ड रीसेट लिंक भेज दिया गया है। स्पैम भी जांचें।","backToSignIn":"साइन इन पर वापस जाएं","saveNewPassword":"नया पासवर्ड सहेजें","passwordResetDone":"आपका पासवर्ड बदल दिया गया है। नए पासवर्ड से साइन इन करें।","passwordKeptDone":"यह आपका पिछला पासवर्ड है और अभी भी मान्य है। उसी पासवर्ड से साइन इन करें।","recoveryNote":"अपने खाते के लिए नया पासवर्ड चुनें।"},"zh":{"forgotPassword":"忘记密码？","resetPasswordTitle":"重置密码","resetPasswordNote":"请输入账户邮箱。如果账户存在，我们会通过电子邮件发送密码重置链接。也请检查垃圾邮件。","sendResetLink":"发送重置链接","resetLinkSent":"如果 {email} 存在账户，密码重置链接已发送。也请检查垃圾邮件。","backToSignIn":"返回登录","saveNewPassword":"保存新密码","passwordResetDone":"密码已更改。请使用新密码登录。","passwordKeptDone":"这是您之前的密码，仍然有效。请使用同一密码登录。","recoveryNote":"为您的账户选择一个新密码。"},"it":{"forgotPassword":"Password dimenticata?","resetPasswordTitle":"Reimposta password","resetPasswordNote":"Inserisci l’email del tuo account. Se esiste un account, ti invieremo un link per reimpostare la password. Controlla anche lo Spam.","sendResetLink":"Invia link di reimpostazione","resetLinkSent":"Se esiste un account per {email}, è stato inviato un link per reimpostare la password. Controlla anche lo Spam.","backToSignIn":"Torna all’accesso","saveNewPassword":"Salva nuova password","passwordResetDone":"La password è stata cambiata. Accedi con la nuova password.","passwordKeptDone":"Questa è la tua password precedente ed è ancora valida. Accedi con la stessa password.","recoveryNote":"Scegli una nuova password per il tuo account."},"tl":{"forgotPassword":"Nakalimutan ang password?","resetPasswordTitle":"I-reset ang password","resetPasswordNote":"Ilagay ang email ng iyong account. Kung may account, magpapadala kami ng password reset link sa email. Tingnan din ang Spam.","sendResetLink":"Ipadala ang reset link","resetLinkSent":"Kung may account para sa {email}, naipadala ang password reset link. Tingnan din ang Spam.","backToSignIn":"Bumalik sa sign in","saveNewPassword":"I-save ang bagong password","passwordResetDone":"Napalitan na ang iyong password. Mag-sign in gamit ang bagong password.","passwordKeptDone":"Ito ang dati mong password at balido pa rin ito. Mag-sign in gamit ang parehong password.","recoveryNote":"Pumili ng bagong password para sa iyong account."},"uk":{"forgotPassword":"Забули пароль?","resetPasswordTitle":"Скидання пароля","resetPasswordNote":"Введіть електронну пошту облікового запису. Якщо обліковий запис існує, ми надішлемо посилання для скидання пароля. Перевірте також папку «Спам».","sendResetLink":"Надіслати посилання","resetLinkSent":"Якщо обліковий запис для {email} існує, посилання для скидання пароля надіслано. Перевірте також папку «Спам».","backToSignIn":"Повернутися до входу","saveNewPassword":"Зберегти новий пароль","passwordResetDone":"Ваш пароль змінено. Увійдіть із новим паролем.","passwordKeptDone":"Це ваш попередній пароль, і він досі дійсний. Увійдіть із тим самим паролем.","recoveryNote":"Виберіть новий пароль для облікового запису."}};
-  var MAP_PICKER_STR={"en":{"chooseOnMap":"Select on map","mapTitle":"Select location on map","mapSearchPlaceholder":"Search address or place","mapSearch":"Search","mapClose":"Close","mapCancel":"Cancel","mapSave":"Save location","mapHint":"Drag the map so the fixed marker is on the point you want.","mapCurrentFailed":"Your current location could not be read. Search or tap the map instead.","mapCurrentLocation":"Current location","mapLocating":"Locating…","mapSearchFailed":"Search failed. You can still tap the map.","mapNoResults":"No place was found. You can still tap the map.","mapReverseFailed":"Coordinates were filled, but the address could not be found.","mapFailed":"The map could not load. Search still works, and you can save the shown point.","mapRadius":"Allowed radius: {radius} m","mapRadiusInvalid":"The allowed radius is not set or is invalid, so no circle is shown.","mapSearching":"Searching…","showOnMap":"Show on map","branchMapNoCoords":"This department has no saved map location yet.","branchMapViewHint":"Drag or zoom the map to look around. This view does not change the department."},"fa":{"chooseOnMap":"انتخاب از روی نقشه","mapTitle":"انتخاب موقعیت از روی نقشه","mapSearchPlaceholder":"جست‌وجوی آدرس یا مکان","mapSearch":"جست‌وجو","mapClose":"بستن","mapCancel":"لغو","mapSave":"ذخیره موقعیت","mapHint":"نقشه را بکشید تا نشانگر ثابت روی نقطه موردنظر قرار بگیرد.","mapCurrentFailed":"موقعیت فعلی شما خوانده نشد. جست‌وجو کنید یا روی نقشه بزنید.","mapCurrentLocation":"مکان فعلی","mapLocating":"در حال پیدا کردن مکان…","mapSearchFailed":"جست‌وجو انجام نشد. هنوز می‌توانید روی نقشه بزنید.","mapNoResults":"مکانی پیدا نشد. هنوز می‌توانید روی نقشه بزنید.","mapReverseFailed":"طول و عرض جغرافیایی پر شد، ولی آدرس پیدا نشد.","mapFailed":"نقشه بارگذاری نشد. جست‌وجو کار می‌کند و می‌توانید نقطه نشان‌داده‌شده را ذخیره کنید.","mapRadius":"شعاع محدوده: {radius} متر","mapRadiusInvalid":"شعاع محدوده تنظیم نشده یا معتبر نیست؛ دایره نشان داده نمی‌شود.","mapSearching":"در حال جستجو…","showOnMap":"نمایش روی نقشه","branchMapNoCoords":"برای این بخش هنوز موقعیت روی نقشه ذخیره نشده است.","branchMapViewHint":"نقشه را بکشید یا بزرگ کنید. این نمایش بخش را تغییر نمی‌دهد."},"tr":{"chooseOnMap":"Haritadan seç","mapTitle":"Haritada konum seç","mapSearchPlaceholder":"Adres veya yer ara","mapSearch":"Ara","mapClose":"Kapat","mapCancel":"İptal","mapSave":"Konumu kaydet","mapHint":"Sabit işaret istediğiniz noktaya gelene kadar haritayı sürükleyin.","mapCurrentFailed":"Mevcut konumunuz okunamadı. Arama yapın veya haritaya dokunun.","mapCurrentLocation":"Mevcut konum","mapLocating":"Konum bulunuyor…","mapSearchFailed":"Arama başarısız oldu. Yine de haritaya dokunabilirsiniz.","mapNoResults":"Yer bulunamadı. Yine de haritaya dokunabilirsiniz.","mapReverseFailed":"Koordinatlar dolduruldu, ancak adres bulunamadı.","mapFailed":"Harita yüklenemedi. Arama çalışır ve gösterilen noktayı kaydedebilirsiniz.","mapRadius":"İzin verilen yarıçap: {radius} m","mapRadiusInvalid":"İzin verilen yarıçap ayarlı değil veya geçersiz; bu yüzden daire gösterilmiyor.","mapSearching":"Aranıyor…","showOnMap":"Haritada göster","branchMapNoCoords":"Bu bölüm için henüz harita konumu kaydedilmedi.","branchMapViewHint":"Etrafı görmek için haritayı sürükleyin veya yakınlaştırın. Bu görünüm bölümü değiştirmez."},"fr":{"chooseOnMap":"Choisir sur la carte","mapTitle":"Choisir le lieu sur la carte","mapSearchPlaceholder":"Rechercher une adresse ou un lieu","mapSearch":"Rechercher","mapClose":"Fermer","mapCancel":"Annuler","mapSave":"Enregistrer le lieu","mapHint":"Faites glisser la carte pour placer le repère fixe sur le point voulu.","mapCurrentFailed":"Votre position actuelle est introuvable. Recherchez ou touchez la carte.","mapCurrentLocation":"Position actuelle","mapLocating":"Localisation…","mapSearchFailed":"La recherche a échoué. Vous pouvez toujours toucher la carte.","mapNoResults":"Aucun lieu trouvé. Vous pouvez toujours toucher la carte.","mapReverseFailed":"Les coordonnées sont remplies, mais l’adresse est introuvable.","mapFailed":"La carte n’a pas pu se charger. La recherche fonctionne et vous pouvez enregistrer le point affiché.","mapRadius":"Rayon autorisé : {radius} m","mapRadiusInvalid":"Le rayon autorisé n’est pas défini ou est invalide ; aucun cercle n’est affiché.","mapSearching":"Recherche…","showOnMap":"Afficher sur la carte","branchMapNoCoords":"Aucun emplacement cartographique n’est encore enregistré pour ce département.","branchMapViewHint":"Faites glisser ou zoomez la carte pour regarder autour. Cette vue ne modifie pas le département."},"az":{"chooseOnMap":"Xəritədən seç","mapTitle":"Xəritədə yer seç","mapSearchPlaceholder":"Ünvan və ya yer axtar","mapSearch":"Axtar","mapClose":"Bağla","mapCancel":"Ləğv et","mapSave":"Yeri saxla","mapHint":"Sabit işarə istədiyiniz nöqtəyə gələnə qədər xəritəni sürükləyin.","mapCurrentFailed":"Cari yeriniz oxuna bilmədi. Axtarın və ya xəritəyə toxunun.","mapCurrentLocation":"Cari yer","mapLocating":"Yer tapılır…","mapSearchFailed":"Axtarış alınmadı. Yenə xəritəyə toxuna bilərsiniz.","mapNoResults":"Yer tapılmadı. Yenə xəritəyə toxuna bilərsiniz.","mapReverseFailed":"Koordinatlar dolduruldu, amma ünvan tapılmadı.","mapFailed":"Xəritə yüklənmədi. Axtarış işləyir və göstərilən nöqtəni saxlaya bilərsiniz.","mapRadius":"İcazə verilən radius: {radius} m","mapRadiusInvalid":"İcazə verilən radius təyin edilməyib və ya etibarsızdır; dairə göstərilmir.","mapSearching":"Axtarılır…","showOnMap":"Xəritədə göstər","branchMapNoCoords":"Bu şöbə üçün hələ xəritə yeri saxlanmayıb.","branchMapViewHint":"Ətrafa baxmaq üçün xəritəni sürükləyin və ya böyüdün. Bu görünüş şöbəni dəyişmir."},"es":{"chooseOnMap":"Elegir en el mapa","mapTitle":"Elegir la ubicación en el mapa","mapSearchPlaceholder":"Buscar dirección o lugar","mapSearch":"Buscar","mapClose":"Cerrar","mapCancel":"Cancelar","mapSave":"Guardar ubicación","mapHint":"Arrastra el mapa hasta que el marcador fijo quede en el punto que quieres.","mapCurrentFailed":"No se pudo leer tu ubicación actual. Busca o toca el mapa.","mapCurrentLocation":"Ubicación actual","mapLocating":"Buscando ubicación…","mapSearchFailed":"La búsqueda falló. Aun así puedes tocar el mapa.","mapNoResults":"No se encontró ningún lugar. Aun así puedes tocar el mapa.","mapReverseFailed":"Se completaron las coordenadas, pero no se encontró la dirección.","mapFailed":"El mapa no pudo cargarse. La búsqueda funciona y puedes guardar el punto mostrado.","mapRadius":"Radio permitido: {radius} m","mapRadiusInvalid":"El radio permitido no está definido o no es válido; no se muestra ningún círculo.","mapSearching":"Buscando…","showOnMap":"Mostrar en el mapa","branchMapNoCoords":"Aún no se ha guardado una ubicación en el mapa para este departamento.","branchMapViewHint":"Arrastra o amplía el mapa para mirar alrededor. Esta vista no cambia el departamento."},"ru":{"chooseOnMap":"Выбрать на карте","mapTitle":"Выбрать место на карте","mapSearchPlaceholder":"Найти адрес или место","mapSearch":"Найти","mapClose":"Закрыть","mapCancel":"Отмена","mapSave":"Сохранить место","mapHint":"Перетаскивайте карту, пока неподвижная метка не окажется в нужной точке.","mapCurrentFailed":"Не удалось определить ваше текущее место. Найдите адрес или коснитесь карты.","mapCurrentLocation":"Текущее место","mapLocating":"Определение места…","mapSearchFailed":"Поиск не удался. Вы всё равно можете коснуться карты.","mapNoResults":"Место не найдено. Вы всё равно можете коснуться карты.","mapReverseFailed":"Координаты заполнены, но адрес не найден.","mapFailed":"Карта не загрузилась. Поиск работает, и показанную точку можно сохранить.","mapRadius":"Допустимый радиус: {radius} м","mapRadiusInvalid":"Допустимый радиус не задан или неверен, поэтому круг не показан.","mapSearching":"Поиск…","showOnMap":"Показать на карте","branchMapNoCoords":"Для этого отдела ещё не сохранено место на карте.","branchMapViewHint":"Перетаскивайте или масштабируйте карту. Этот просмотр не изменяет отдел."},"ar":{"chooseOnMap":"الاختيار من الخريطة","mapTitle":"اختيار الموقع من الخريطة","mapSearchPlaceholder":"البحث عن عنوان أو مكان","mapSearch":"بحث","mapClose":"إغلاق","mapCancel":"إلغاء","mapSave":"حفظ الموقع","mapHint":"اسحب الخريطة حتى تصبح العلامة الثابتة على النقطة المطلوبة.","mapCurrentFailed":"تعذّرت قراءة موقعك الحالي. ابحث أو اضغط على الخريطة.","mapCurrentLocation":"الموقع الحالي","mapLocating":"جارٍ تحديد الموقع…","mapSearchFailed":"فشل البحث. ما زال بإمكانك الضغط على الخريطة.","mapNoResults":"لم يتم العثور على مكان. ما زال بإمكانك الضغط على الخريطة.","mapReverseFailed":"تم ملء الإحداثيات، لكن لم يتم العثور على العنوان.","mapFailed":"تعذّر تحميل الخريطة. البحث يعمل ويمكنك حفظ النقطة المعروضة.","mapRadius":"نصف قطر النطاق المسموح: {radius} م","mapRadiusInvalid":"نصف قطر النطاق المسموح غير مضبوط أو غير صالح؛ لا تظهر دائرة.","mapSearching":"جارٍ البحث…","showOnMap":"العرض على الخريطة","branchMapNoCoords":"لم يتم حفظ موقع على الخريطة لهذا القسم بعد.","branchMapViewHint":"اسحب الخريطة أو كبّرها للنظر حولك. هذا العرض لا يغيّر القسم."},"pa":{"chooseOnMap":"ਨਕਸ਼ੇ ਤੋਂ ਚੁਣੋ","mapTitle":"ਨਕਸ਼ੇ ਉੱਤੇ ਥਾਂ ਚੁਣੋ","mapSearchPlaceholder":"ਪਤਾ ਜਾਂ ਥਾਂ ਲੱਭੋ","mapSearch":"ਲੱਭੋ","mapClose":"ਬੰਦ ਕਰੋ","mapCancel":"ਰੱਦ ਕਰੋ","mapSave":"ਥਾਂ ਸੰਭਾਲੋ","mapHint":"ਨਕਸ਼ਾ ਖਿੱਚੋ ਜਦੋਂ ਤੱਕ ਸਥਿਰ ਨਿਸ਼ਾਨ ਲੋੜੀਂਦੇ ਬਿੰਦੂ ਉੱਤੇ ਨਾ ਆ ਜਾਵੇ।","mapCurrentFailed":"ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਥਾਂ ਨਹੀਂ ਪੜ੍ਹੀ ਗਈ। ਲੱਭੋ ਜਾਂ ਨਕਸ਼ੇ ਨੂੰ ਛੂਹੋ।","mapCurrentLocation":"ਮੌਜੂਦਾ ਥਾਂ","mapLocating":"ਥਾਂ ਲੱਭੀ ਜਾ ਰਹੀ ਹੈ…","mapSearchFailed":"ਖੋਜ ਅਸਫਲ ਰਹੀ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਨਕਸ਼ੇ ਨੂੰ ਛੂਹ ਸਕਦੇ ਹੋ।","mapNoResults":"ਕੋਈ ਥਾਂ ਨਹੀਂ ਮਿਲੀ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਨਕਸ਼ੇ ਨੂੰ ਛੂਹ ਸਕਦੇ ਹੋ।","mapReverseFailed":"ਕੋਆਰਡੀਨੇਟ ਭਰ ਗਏ, ਪਰ ਪਤਾ ਨਹੀਂ ਮਿਲਿਆ।","mapFailed":"ਨਕਸ਼ਾ ਲੋਡ ਨਹੀਂ ਹੋਇਆ। ਖੋਜ ਕੰਮ ਕਰਦੀ ਹੈ ਅਤੇ ਦਿਖਾਇਆ ਬਿੰਦੂ ਸੰਭਾਲਿਆ ਜਾ ਸਕਦਾ ਹੈ।","mapRadius":"ਮਨਜ਼ੂਰ ਘੇਰਾ: {radius} ਮੀਟਰ","mapRadiusInvalid":"ਮਨਜ਼ੂਰ ਘੇਰਾ ਤੈਅ ਨਹੀਂ ਹੈ ਜਾਂ ਸਹੀ ਨਹੀਂ ਹੈ; ਕੋਈ ਘੇਰਾ ਨਹੀਂ ਦਿਖਾਇਆ ਗਿਆ।","mapSearching":"ਖੋਜਿਆ ਜਾ ਰਿਹਾ ਹੈ…","showOnMap":"ਨਕਸ਼ੇ ਉੱਤੇ ਦਿਖਾਓ","branchMapNoCoords":"ਇਸ ਵਿਭਾਗ ਲਈ ਅਜੇ ਨਕਸ਼ੇ ਦੀ ਥਾਂ ਸੰਭਾਲੀ ਨਹੀਂ ਗਈ।","branchMapViewHint":"ਆਲੇ-ਦੁਆਲੇ ਵੇਖਣ ਲਈ ਨਕਸ਼ਾ ਖਿੱਚੋ ਜਾਂ ਵੱਡਾ ਕਰੋ। ਇਹ ਦ੍ਰਿਸ਼ ਵਿਭਾਗ ਨੂੰ ਨਹੀਂ ਬਦਲਦਾ।"},"hi":{"chooseOnMap":"मानचित्र से चुनें","mapTitle":"मानचित्र पर स्थान चुनें","mapSearchPlaceholder":"पता या स्थान खोजें","mapSearch":"खोजें","mapClose":"बंद करें","mapCancel":"रद्द करें","mapSave":"स्थान सहेजें","mapHint":"मानचित्र खींचें जब तक स्थिर निशान चाहे गए बिंदु पर न आ जाए।","mapCurrentFailed":"आपका वर्तमान स्थान नहीं पढ़ा जा सका। खोजें या मानचित्र छुएँ।","mapCurrentLocation":"वर्तमान स्थान","mapLocating":"स्थान खोजा जा रहा है…","mapSearchFailed":"खोज विफल रही। आप फिर भी मानचित्र छू सकते हैं।","mapNoResults":"कोई स्थान नहीं मिला। आप फिर भी मानचित्र छू सकते हैं।","mapReverseFailed":"निर्देशांक भर गए, लेकिन पता नहीं मिला।","mapFailed":"मानचित्र लोड नहीं हुआ। खोज काम करती है और दिखाया बिंदु सहेजा जा सकता है।","mapRadius":"अनुमत त्रिज्या: {radius} मीटर","mapRadiusInvalid":"अनुमत त्रिज्या तय नहीं है या मान्य नहीं है; कोई वृत्त नहीं दिखाया गया है।","mapSearching":"खोजा जा रहा है…","showOnMap":"मानचित्र पर दिखाएँ","branchMapNoCoords":"इस विभाग के लिए अभी मानचित्र स्थान सहेजा नहीं गया है।","branchMapViewHint":"आसपास देखने के लिए मानचित्र खींचें या बड़ा करें। यह दृश्य विभाग को नहीं बदलता।"},"zh":{"chooseOnMap":"在地图上选择","mapTitle":"在地图上选择位置","mapSearchPlaceholder":"搜索地址或地点","mapSearch":"搜索","mapClose":"关闭","mapCancel":"取消","mapSave":"保存位置","mapHint":"拖动地图，使固定标记位于您想要的位置。","mapCurrentFailed":"无法读取您的当前位置。请搜索或点按地图。","mapCurrentLocation":"当前位置","mapLocating":"正在定位…","mapSearchFailed":"搜索失败。您仍可点按地图。","mapNoResults":"未找到地点。您仍可点按地图。","mapReverseFailed":"坐标已填入，但未找到地址。","mapFailed":"地图无法加载。搜索仍可使用，您可以保存显示的位置。","mapRadius":"允许半径：{radius} 米","mapRadiusInvalid":"允许半径未设置或无效，因此不显示圆圈。","mapSearching":"正在搜索…","showOnMap":"在地图上显示","branchMapNoCoords":"此部门尚未保存地图位置。","branchMapViewHint":"拖动或缩放地图查看周围。此视图不会更改部门。"},"it":{"chooseOnMap":"Scegli sulla mappa","mapTitle":"Scegli la posizione sulla mappa","mapSearchPlaceholder":"Cerca indirizzo o luogo","mapSearch":"Cerca","mapClose":"Chiudi","mapCancel":"Annulla","mapSave":"Salva posizione","mapHint":"Trascina la mappa finché il segnaposto fisso non è sul punto desiderato.","mapCurrentFailed":"La posizione attuale non è stata letta. Cerca o tocca la mappa.","mapCurrentLocation":"Posizione attuale","mapLocating":"Ricerca della posizione…","mapSearchFailed":"Ricerca non riuscita. Puoi comunque toccare la mappa.","mapNoResults":"Nessun luogo trovato. Puoi comunque toccare la mappa.","mapReverseFailed":"Le coordinate sono state inserite, ma l’indirizzo non è stato trovato.","mapFailed":"La mappa non si è caricata. La ricerca funziona e puoi salvare il punto mostrato.","mapRadius":"Raggio consentito: {radius} m","mapRadiusInvalid":"Il raggio consentito non è impostato o non è valido; non viene mostrato alcun cerchio.","mapSearching":"Ricerca…","showOnMap":"Mostra sulla mappa","branchMapNoCoords":"Per questo reparto non è ancora stata salvata una posizione sulla mappa.","branchMapViewHint":"Trascina o ingrandisci la mappa per guardarti intorno. Questa vista non modifica il reparto."},"tl":{"chooseOnMap":"Pumili sa mapa","mapTitle":"Pumili ng lokasyon sa mapa","mapSearchPlaceholder":"Maghanap ng address o lugar","mapSearch":"Hanapin","mapClose":"Isara","mapCancel":"Kanselahin","mapSave":"I-save ang lokasyon","mapHint":"I-drag ang mapa hanggang ang nakapirming pin ay nasa gustong punto.","mapCurrentFailed":"Hindi nabasa ang kasalukuyang lokasyon mo. Maghanap o i-tap ang mapa.","mapCurrentLocation":"Kasalukuyang lokasyon","mapLocating":"Hinahanap ang lokasyon…","mapSearchFailed":"Nabigo ang paghahanap. Maaari mo pa ring i-tap ang mapa.","mapNoResults":"Walang lugar na nahanap. Maaari mo pa ring i-tap ang mapa.","mapReverseFailed":"Napunan ang coordinates, pero hindi nahanap ang address.","mapFailed":"Hindi na-load ang mapa. Gumagana ang paghahanap at maaari mong i-save ang ipinapakitang punto.","mapRadius":"Pinapayagang radius: {radius} m","mapRadiusInvalid":"Hindi nakatakda o hindi wasto ang pinapayagang radius; walang bilog na ipinapakita.","mapSearching":"Naghahanap…","showOnMap":"Ipakita sa mapa","branchMapNoCoords":"Wala pang naka-save na lokasyon sa mapa para sa departamentong ito.","branchMapViewHint":"I-drag o i-zoom ang mapa para tumingin sa paligid. Hindi binabago ng view na ito ang departamento."},"uk":{"chooseOnMap":"Вибрати на карті","mapTitle":"Вибрати місце на карті","mapSearchPlaceholder":"Знайти адресу або місце","mapSearch":"Знайти","mapClose":"Закрити","mapCancel":"Скасувати","mapSave":"Зберегти місце","mapHint":"Перетягуйте карту, доки нерухома позначка не опиниться в потрібній точці.","mapCurrentFailed":"Не вдалося визначити ваше поточне місце. Знайдіть адресу або торкніться карти.","mapCurrentLocation":"Поточне місце","mapLocating":"Визначення місця…","mapSearchFailed":"Пошук не вдався. Ви все одно можете торкнутися карти.","mapNoResults":"Місце не знайдено. Ви все одно можете торкнутися карти.","mapReverseFailed":"Координати заповнено, але адресу не знайдено.","mapFailed":"Карта не завантажилася. Пошук працює, і показану точку можна зберегти.","mapRadius":"Дозволений радіус: {radius} м","mapRadiusInvalid":"Дозволений радіус не задано або він недійсний, тому коло не показано.","mapSearching":"Пошук…","showOnMap":"Показати на карті","branchMapNoCoords":"Для цього відділу ще не збережено місце на карті.","branchMapViewHint":"Перетягуйте або масштабуйте карту. Цей перегляд не змінює відділ."}};
+  var MAP_PICKER_STR={"en":{"chooseOnMap":"Select on map","mapTitle":"Select location on map","mapSearchPlaceholder":"Search address or place","mapSearch":"Search","mapClose":"Close","mapCancel":"Cancel","mapSave":"Save location","mapHint":"Drag the map so the fixed marker is on the point you want.","mapCurrentFailed":"Your current location could not be read. Search or tap the map instead.","mapCurrentLocation":"Current location","mapLocating":"Locating…","mapSearchFailed":"Search failed. You can still tap the map.","mapNoResults":"No place was found. You can still tap the map.","mapReverseFailed":"Coordinates were filled, but the address could not be found.","mapFailed":"The map could not load. Search still works, and you can save the shown point.","mapRadius":"Allowed radius: {radius} m","mapRadiusInvalid":"The allowed radius is not set or is invalid, so no circle is shown.","mapSearching":"Searching…","showOnMap":"Show on map","branchMapNoCoords":"This department has no saved map location yet.","branchMapViewHint":"Drag or zoom the map to look around. This view does not change the department.","mapPasteGoogle":"Paste coordinates or Google link","mapPasteInvalid":"Those coordinates or that Google link could not be read. Copy the coordinates from Google Maps and paste them here.","mapPasteShortFailed":"That short Google link could not be opened here. In Google Maps, copy the coordinates and paste them here.","mapPasteClipboardDenied":"Clipboard access was not allowed. Tap the search box and paste manually."},"fa":{"chooseOnMap":"انتخاب از روی نقشه","mapTitle":"انتخاب موقعیت از روی نقشه","mapSearchPlaceholder":"جست‌وجوی آدرس یا مکان","mapSearch":"جست‌وجو","mapClose":"بستن","mapCancel":"لغو","mapSave":"ذخیره موقعیت","mapHint":"نقشه را بکشید تا نشانگر ثابت روی نقطه موردنظر قرار بگیرد.","mapCurrentFailed":"موقعیت فعلی شما خوانده نشد. جست‌وجو کنید یا روی نقشه بزنید.","mapCurrentLocation":"مکان فعلی","mapLocating":"در حال پیدا کردن مکان…","mapSearchFailed":"جست‌وجو انجام نشد. هنوز می‌توانید روی نقشه بزنید.","mapNoResults":"مکانی پیدا نشد. هنوز می‌توانید روی نقشه بزنید.","mapReverseFailed":"طول و عرض جغرافیایی پر شد، ولی آدرس پیدا نشد.","mapFailed":"نقشه بارگذاری نشد. جست‌وجو کار می‌کند و می‌توانید نقطه نشان‌داده‌شده را ذخیره کنید.","mapRadius":"شعاع محدوده: {radius} متر","mapRadiusInvalid":"شعاع محدوده تنظیم نشده یا معتبر نیست؛ دایره نشان داده نمی‌شود.","mapSearching":"در حال جستجو…","showOnMap":"نمایش روی نقشه","branchMapNoCoords":"برای این بخش هنوز موقعیت روی نقشه ذخیره نشده است.","branchMapViewHint":"نقشه را بکشید یا بزرگ کنید. این نمایش بخش را تغییر نمی‌دهد.","mapPasteGoogle":"چسباندن مختصات یا لینک گوگل","mapPasteInvalid":"این مختصات یا لینک گوگل خوانده نشد. مختصات را از گوگل‌مپ کپی کنید و اینجا بچسبانید.","mapPasteShortFailed":"این لینک کوتاه گوگل اینجا باز نشد. در گوگل‌مپ مختصات را کپی کنید و اینجا بچسبانید.","mapPasteClipboardDenied":"دسترسی به حافظه موقت داده نشد. روی کادر جستجو بزنید و دستی بچسبانید."},"tr":{"chooseOnMap":"Haritadan seç","mapTitle":"Haritada konum seç","mapSearchPlaceholder":"Adres veya yer ara","mapSearch":"Ara","mapClose":"Kapat","mapCancel":"İptal","mapSave":"Konumu kaydet","mapHint":"Sabit işaret istediğiniz noktaya gelene kadar haritayı sürükleyin.","mapCurrentFailed":"Mevcut konumunuz okunamadı. Arama yapın veya haritaya dokunun.","mapCurrentLocation":"Mevcut konum","mapLocating":"Konum bulunuyor…","mapSearchFailed":"Arama başarısız oldu. Yine de haritaya dokunabilirsiniz.","mapNoResults":"Yer bulunamadı. Yine de haritaya dokunabilirsiniz.","mapReverseFailed":"Koordinatlar dolduruldu, ancak adres bulunamadı.","mapFailed":"Harita yüklenemedi. Arama çalışır ve gösterilen noktayı kaydedebilirsiniz.","mapRadius":"İzin verilen yarıçap: {radius} m","mapRadiusInvalid":"İzin verilen yarıçap ayarlı değil veya geçersiz; bu yüzden daire gösterilmiyor.","mapSearching":"Aranıyor…","showOnMap":"Haritada göster","branchMapNoCoords":"Bu bölüm için henüz harita konumu kaydedilmedi.","branchMapViewHint":"Etrafı görmek için haritayı sürükleyin veya yakınlaştırın. Bu görünüm bölümü değiştirmez.","mapPasteGoogle":"Koordinat veya Google bağlantısını yapıştır","mapPasteInvalid":"Bu koordinatlar veya Google bağlantısı okunamadı. Koordinatları Google Haritalar’dan kopyalayıp buraya yapıştırın.","mapPasteShortFailed":"Bu kısa Google bağlantısı burada açılamadı. Google Haritalar’da koordinatları kopyalayıp buraya yapıştırın.","mapPasteClipboardDenied":"Pano erişimine izin verilmedi. Arama kutusuna dokunun ve elle yapıştırın."},"fr":{"chooseOnMap":"Choisir sur la carte","mapTitle":"Choisir le lieu sur la carte","mapSearchPlaceholder":"Rechercher une adresse ou un lieu","mapSearch":"Rechercher","mapClose":"Fermer","mapCancel":"Annuler","mapSave":"Enregistrer le lieu","mapHint":"Faites glisser la carte pour placer le repère fixe sur le point voulu.","mapCurrentFailed":"Votre position actuelle est introuvable. Recherchez ou touchez la carte.","mapCurrentLocation":"Position actuelle","mapLocating":"Localisation…","mapSearchFailed":"La recherche a échoué. Vous pouvez toujours toucher la carte.","mapNoResults":"Aucun lieu trouvé. Vous pouvez toujours toucher la carte.","mapReverseFailed":"Les coordonnées sont remplies, mais l’adresse est introuvable.","mapFailed":"La carte n’a pas pu se charger. La recherche fonctionne et vous pouvez enregistrer le point affiché.","mapRadius":"Rayon autorisé : {radius} m","mapRadiusInvalid":"Le rayon autorisé n’est pas défini ou est invalide ; aucun cercle n’est affiché.","mapSearching":"Recherche…","showOnMap":"Afficher sur la carte","branchMapNoCoords":"Aucun emplacement cartographique n’est encore enregistré pour ce département.","branchMapViewHint":"Faites glisser ou zoomez la carte pour regarder autour. Cette vue ne modifie pas le département.","mapPasteGoogle":"Coller les coordonnées ou le lien Google","mapPasteInvalid":"Ces coordonnées ou ce lien Google n’ont pas pu être lus. Copiez les coordonnées dans Google Maps et collez-les ici.","mapPasteShortFailed":"Ce lien Google court n’a pas pu être ouvert ici. Dans Google Maps, copiez les coordonnées et collez-les ici.","mapPasteClipboardDenied":"L’accès au presse-papiers n’a pas été autorisé. Touchez le champ de recherche et collez manuellement."},"az":{"chooseOnMap":"Xəritədən seç","mapTitle":"Xəritədə yer seç","mapSearchPlaceholder":"Ünvan və ya yer axtar","mapSearch":"Axtar","mapClose":"Bağla","mapCancel":"Ləğv et","mapSave":"Yeri saxla","mapHint":"Sabit işarə istədiyiniz nöqtəyə gələnə qədər xəritəni sürükləyin.","mapCurrentFailed":"Cari yeriniz oxuna bilmədi. Axtarın və ya xəritəyə toxunun.","mapCurrentLocation":"Cari yer","mapLocating":"Yer tapılır…","mapSearchFailed":"Axtarış alınmadı. Yenə xəritəyə toxuna bilərsiniz.","mapNoResults":"Yer tapılmadı. Yenə xəritəyə toxuna bilərsiniz.","mapReverseFailed":"Koordinatlar dolduruldu, amma ünvan tapılmadı.","mapFailed":"Xəritə yüklənmədi. Axtarış işləyir və göstərilən nöqtəni saxlaya bilərsiniz.","mapRadius":"İcazə verilən radius: {radius} m","mapRadiusInvalid":"İcazə verilən radius təyin edilməyib və ya etibarsızdır; dairə göstərilmir.","mapSearching":"Axtarılır…","showOnMap":"Xəritədə göstər","branchMapNoCoords":"Bu şöbə üçün hələ xəritə yeri saxlanmayıb.","branchMapViewHint":"Ətrafa baxmaq üçün xəritəni sürükləyin və ya böyüdün. Bu görünüş şöbəni dəyişmir.","mapPasteGoogle":"Koordinatları və ya Google keçidini yapışdır","mapPasteInvalid":"Bu koordinatlar və ya Google keçidi oxuna bilmədi. Koordinatları Google Xəritələrdən köçürüb bura yapışdırın.","mapPasteShortFailed":"Bu qısa Google keçidi burada açıla bilmədi. Google Xəritələrdə koordinatları köçürüb bura yapışdırın.","mapPasteClipboardDenied":"Mübadilə buferinə girişə icazə verilmədi. Axtarış qutusuna toxunun və əl ilə yapışdırın."},"es":{"chooseOnMap":"Elegir en el mapa","mapTitle":"Elegir la ubicación en el mapa","mapSearchPlaceholder":"Buscar dirección o lugar","mapSearch":"Buscar","mapClose":"Cerrar","mapCancel":"Cancelar","mapSave":"Guardar ubicación","mapHint":"Arrastra el mapa hasta que el marcador fijo quede en el punto que quieres.","mapCurrentFailed":"No se pudo leer tu ubicación actual. Busca o toca el mapa.","mapCurrentLocation":"Ubicación actual","mapLocating":"Buscando ubicación…","mapSearchFailed":"La búsqueda falló. Aun así puedes tocar el mapa.","mapNoResults":"No se encontró ningún lugar. Aun así puedes tocar el mapa.","mapReverseFailed":"Se completaron las coordenadas, pero no se encontró la dirección.","mapFailed":"El mapa no pudo cargarse. La búsqueda funciona y puedes guardar el punto mostrado.","mapRadius":"Radio permitido: {radius} m","mapRadiusInvalid":"El radio permitido no está definido o no es válido; no se muestra ningún círculo.","mapSearching":"Buscando…","showOnMap":"Mostrar en el mapa","branchMapNoCoords":"Aún no se ha guardado una ubicación en el mapa para este departamento.","branchMapViewHint":"Arrastra o amplía el mapa para mirar alrededor. Esta vista no cambia el departamento.","mapPasteGoogle":"Pegar coordenadas o enlace de Google","mapPasteInvalid":"No se pudieron leer esas coordenadas o ese enlace de Google. Copia las coordenadas de Google Maps y pégalas aquí.","mapPasteShortFailed":"Ese enlace corto de Google no se pudo abrir aquí. En Google Maps, copia las coordenadas y pégalas aquí.","mapPasteClipboardDenied":"No se permitió el acceso al portapapeles. Toca el cuadro de búsqueda y pega manualmente."},"ru":{"chooseOnMap":"Выбрать на карте","mapTitle":"Выбрать место на карте","mapSearchPlaceholder":"Найти адрес или место","mapSearch":"Найти","mapClose":"Закрыть","mapCancel":"Отмена","mapSave":"Сохранить место","mapHint":"Перетаскивайте карту, пока неподвижная метка не окажется в нужной точке.","mapCurrentFailed":"Не удалось определить ваше текущее место. Найдите адрес или коснитесь карты.","mapCurrentLocation":"Текущее место","mapLocating":"Определение места…","mapSearchFailed":"Поиск не удался. Вы всё равно можете коснуться карты.","mapNoResults":"Место не найдено. Вы всё равно можете коснуться карты.","mapReverseFailed":"Координаты заполнены, но адрес не найден.","mapFailed":"Карта не загрузилась. Поиск работает, и показанную точку можно сохранить.","mapRadius":"Допустимый радиус: {radius} м","mapRadiusInvalid":"Допустимый радиус не задан или неверен, поэтому круг не показан.","mapSearching":"Поиск…","showOnMap":"Показать на карте","branchMapNoCoords":"Для этого отдела ещё не сохранено место на карте.","branchMapViewHint":"Перетаскивайте или масштабируйте карту. Этот просмотр не изменяет отдел.","mapPasteGoogle":"Вставить координаты или ссылку Google","mapPasteInvalid":"Эти координаты или ссылка Google не прочитались. Скопируйте координаты в Google Картах и вставьте сюда.","mapPasteShortFailed":"Эту короткую ссылку Google не удалось открыть здесь. В Google Картах скопируйте координаты и вставьте сюда.","mapPasteClipboardDenied":"Доступ к буферу обмена не разрешён. Коснитесь поля поиска и вставьте вручную."},"ar":{"chooseOnMap":"الاختيار من الخريطة","mapTitle":"اختيار الموقع من الخريطة","mapSearchPlaceholder":"البحث عن عنوان أو مكان","mapSearch":"بحث","mapClose":"إغلاق","mapCancel":"إلغاء","mapSave":"حفظ الموقع","mapHint":"اسحب الخريطة حتى تصبح العلامة الثابتة على النقطة المطلوبة.","mapCurrentFailed":"تعذّرت قراءة موقعك الحالي. ابحث أو اضغط على الخريطة.","mapCurrentLocation":"الموقع الحالي","mapLocating":"جارٍ تحديد الموقع…","mapSearchFailed":"فشل البحث. ما زال بإمكانك الضغط على الخريطة.","mapNoResults":"لم يتم العثور على مكان. ما زال بإمكانك الضغط على الخريطة.","mapReverseFailed":"تم ملء الإحداثيات، لكن لم يتم العثور على العنوان.","mapFailed":"تعذّر تحميل الخريطة. البحث يعمل ويمكنك حفظ النقطة المعروضة.","mapRadius":"نصف قطر النطاق المسموح: {radius} م","mapRadiusInvalid":"نصف قطر النطاق المسموح غير مضبوط أو غير صالح؛ لا تظهر دائرة.","mapSearching":"جارٍ البحث…","showOnMap":"العرض على الخريطة","branchMapNoCoords":"لم يتم حفظ موقع على الخريطة لهذا القسم بعد.","branchMapViewHint":"اسحب الخريطة أو كبّرها للنظر حولك. هذا العرض لا يغيّر القسم.","mapPasteGoogle":"لصق الإحداثيات أو رابط Google","mapPasteInvalid":"تعذّرت قراءة هذه الإحداثيات أو رابط Google. انسخ الإحداثيات من خرائط Google والصقها هنا.","mapPasteShortFailed":"تعذّر فتح رابط Google القصير هنا. في خرائط Google انسخ الإحداثيات والصقها هنا.","mapPasteClipboardDenied":"لم يُسمح بالوصول إلى الحافظة. اضغط على مربع البحث والصق يدويًا."},"pa":{"chooseOnMap":"ਨਕਸ਼ੇ ਤੋਂ ਚੁਣੋ","mapTitle":"ਨਕਸ਼ੇ ਉੱਤੇ ਥਾਂ ਚੁਣੋ","mapSearchPlaceholder":"ਪਤਾ ਜਾਂ ਥਾਂ ਲੱਭੋ","mapSearch":"ਲੱਭੋ","mapClose":"ਬੰਦ ਕਰੋ","mapCancel":"ਰੱਦ ਕਰੋ","mapSave":"ਥਾਂ ਸੰਭਾਲੋ","mapHint":"ਨਕਸ਼ਾ ਖਿੱਚੋ ਜਦੋਂ ਤੱਕ ਸਥਿਰ ਨਿਸ਼ਾਨ ਲੋੜੀਂਦੇ ਬਿੰਦੂ ਉੱਤੇ ਨਾ ਆ ਜਾਵੇ।","mapCurrentFailed":"ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਥਾਂ ਨਹੀਂ ਪੜ੍ਹੀ ਗਈ। ਲੱਭੋ ਜਾਂ ਨਕਸ਼ੇ ਨੂੰ ਛੂਹੋ।","mapCurrentLocation":"ਮੌਜੂਦਾ ਥਾਂ","mapLocating":"ਥਾਂ ਲੱਭੀ ਜਾ ਰਹੀ ਹੈ…","mapSearchFailed":"ਖੋਜ ਅਸਫਲ ਰਹੀ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਨਕਸ਼ੇ ਨੂੰ ਛੂਹ ਸਕਦੇ ਹੋ।","mapNoResults":"ਕੋਈ ਥਾਂ ਨਹੀਂ ਮਿਲੀ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਨਕਸ਼ੇ ਨੂੰ ਛੂਹ ਸਕਦੇ ਹੋ।","mapReverseFailed":"ਕੋਆਰਡੀਨੇਟ ਭਰ ਗਏ, ਪਰ ਪਤਾ ਨਹੀਂ ਮਿਲਿਆ।","mapFailed":"ਨਕਸ਼ਾ ਲੋਡ ਨਹੀਂ ਹੋਇਆ। ਖੋਜ ਕੰਮ ਕਰਦੀ ਹੈ ਅਤੇ ਦਿਖਾਇਆ ਬਿੰਦੂ ਸੰਭਾਲਿਆ ਜਾ ਸਕਦਾ ਹੈ।","mapRadius":"ਮਨਜ਼ੂਰ ਘੇਰਾ: {radius} ਮੀਟਰ","mapRadiusInvalid":"ਮਨਜ਼ੂਰ ਘੇਰਾ ਤੈਅ ਨਹੀਂ ਹੈ ਜਾਂ ਸਹੀ ਨਹੀਂ ਹੈ; ਕੋਈ ਘੇਰਾ ਨਹੀਂ ਦਿਖਾਇਆ ਗਿਆ।","mapSearching":"ਖੋਜਿਆ ਜਾ ਰਿਹਾ ਹੈ…","showOnMap":"ਨਕਸ਼ੇ ਉੱਤੇ ਦਿਖਾਓ","branchMapNoCoords":"ਇਸ ਵਿਭਾਗ ਲਈ ਅਜੇ ਨਕਸ਼ੇ ਦੀ ਥਾਂ ਸੰਭਾਲੀ ਨਹੀਂ ਗਈ।","branchMapViewHint":"ਆਲੇ-ਦੁਆਲੇ ਵੇਖਣ ਲਈ ਨਕਸ਼ਾ ਖਿੱਚੋ ਜਾਂ ਵੱਡਾ ਕਰੋ। ਇਹ ਦ੍ਰਿਸ਼ ਵਿਭਾਗ ਨੂੰ ਨਹੀਂ ਬਦਲਦਾ।","mapPasteGoogle":"ਕੋਆਰਡੀਨੇਟ ਜਾਂ Google ਲਿੰਕ ਪੇਸਟ ਕਰੋ","mapPasteInvalid":"ਇਹ ਕੋਆਰਡੀਨੇਟ ਜਾਂ Google ਲਿੰਕ ਨਹੀਂ ਪੜ੍ਹਿਆ ਗਿਆ। Google Maps ਤੋਂ ਕੋਆਰਡੀਨੇਟ ਕਾਪੀ ਕਰਕੇ ਇੱਥੇ ਪੇਸਟ ਕਰੋ।","mapPasteShortFailed":"ਇਹ ਛੋਟਾ Google ਲਿੰਕ ਇੱਥੇ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ। Google Maps ਵਿੱਚ ਕੋਆਰਡੀਨੇਟ ਕਾਪੀ ਕਰਕੇ ਇੱਥੇ ਪੇਸਟ ਕਰੋ।","mapPasteClipboardDenied":"ਕਲਿੱਪਬੋਰਡ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲੀ। ਖੋਜ ਬਾਕਸ ਨੂੰ ਛੂਹੋ ਅਤੇ ਹੱਥੀਂ ਪੇਸਟ ਕਰੋ।"},"hi":{"chooseOnMap":"मानचित्र से चुनें","mapTitle":"मानचित्र पर स्थान चुनें","mapSearchPlaceholder":"पता या स्थान खोजें","mapSearch":"खोजें","mapClose":"बंद करें","mapCancel":"रद्द करें","mapSave":"स्थान सहेजें","mapHint":"मानचित्र खींचें जब तक स्थिर निशान चाहे गए बिंदु पर न आ जाए।","mapCurrentFailed":"आपका वर्तमान स्थान नहीं पढ़ा जा सका। खोजें या मानचित्र छुएँ।","mapCurrentLocation":"वर्तमान स्थान","mapLocating":"स्थान खोजा जा रहा है…","mapSearchFailed":"खोज विफल रही। आप फिर भी मानचित्र छू सकते हैं।","mapNoResults":"कोई स्थान नहीं मिला। आप फिर भी मानचित्र छू सकते हैं।","mapReverseFailed":"निर्देशांक भर गए, लेकिन पता नहीं मिला।","mapFailed":"मानचित्र लोड नहीं हुआ। खोज काम करती है और दिखाया बिंदु सहेजा जा सकता है।","mapRadius":"अनुमत त्रिज्या: {radius} मीटर","mapRadiusInvalid":"अनुमत त्रिज्या तय नहीं है या मान्य नहीं है; कोई वृत्त नहीं दिखाया गया है।","mapSearching":"खोजा जा रहा है…","showOnMap":"मानचित्र पर दिखाएँ","branchMapNoCoords":"इस विभाग के लिए अभी मानचित्र स्थान सहेजा नहीं गया है।","branchMapViewHint":"आसपास देखने के लिए मानचित्र खींचें या बड़ा करें। यह दृश्य विभाग को नहीं बदलता।","mapPasteGoogle":"निर्देशांक या Google लिंक चिपकाएँ","mapPasteInvalid":"ये निर्देशांक या Google लिंक पढ़ा नहीं जा सका। Google Maps से निर्देशांक कॉपी करके यहाँ चिपकाएँ।","mapPasteShortFailed":"यह छोटा Google लिंक यहाँ नहीं खुला। Google Maps में निर्देशांक कॉपी करके यहाँ चिपकाएँ।","mapPasteClipboardDenied":"क्लिपबोर्ड की अनुमति नहीं मिली। खोज बॉक्स छुएँ और स्वयं चिपकाएँ।"},"zh":{"chooseOnMap":"在地图上选择","mapTitle":"在地图上选择位置","mapSearchPlaceholder":"搜索地址或地点","mapSearch":"搜索","mapClose":"关闭","mapCancel":"取消","mapSave":"保存位置","mapHint":"拖动地图，使固定标记位于您想要的位置。","mapCurrentFailed":"无法读取您的当前位置。请搜索或点按地图。","mapCurrentLocation":"当前位置","mapLocating":"正在定位…","mapSearchFailed":"搜索失败。您仍可点按地图。","mapNoResults":"未找到地点。您仍可点按地图。","mapReverseFailed":"坐标已填入，但未找到地址。","mapFailed":"地图无法加载。搜索仍可使用，您可以保存显示的位置。","mapRadius":"允许半径：{radius} 米","mapRadiusInvalid":"允许半径未设置或无效，因此不显示圆圈。","mapSearching":"正在搜索…","showOnMap":"在地图上显示","branchMapNoCoords":"此部门尚未保存地图位置。","branchMapViewHint":"拖动或缩放地图查看周围。此视图不会更改部门。","mapPasteGoogle":"粘贴坐标或 Google 链接","mapPasteInvalid":"无法读取这些坐标或 Google 链接。请从 Google 地图复制坐标并粘贴到这里。","mapPasteShortFailed":"无法在这里打开这个 Google 短链接。请在 Google 地图中复制坐标并粘贴到这里。","mapPasteClipboardDenied":"未允许访问剪贴板。请点按搜索框并手动粘贴。"},"it":{"chooseOnMap":"Scegli sulla mappa","mapTitle":"Scegli la posizione sulla mappa","mapSearchPlaceholder":"Cerca indirizzo o luogo","mapSearch":"Cerca","mapClose":"Chiudi","mapCancel":"Annulla","mapSave":"Salva posizione","mapHint":"Trascina la mappa finché il segnaposto fisso non è sul punto desiderato.","mapCurrentFailed":"La posizione attuale non è stata letta. Cerca o tocca la mappa.","mapCurrentLocation":"Posizione attuale","mapLocating":"Ricerca della posizione…","mapSearchFailed":"Ricerca non riuscita. Puoi comunque toccare la mappa.","mapNoResults":"Nessun luogo trovato. Puoi comunque toccare la mappa.","mapReverseFailed":"Le coordinate sono state inserite, ma l’indirizzo non è stato trovato.","mapFailed":"La mappa non si è caricata. La ricerca funziona e puoi salvare il punto mostrato.","mapRadius":"Raggio consentito: {radius} m","mapRadiusInvalid":"Il raggio consentito non è impostato o non è valido; non viene mostrato alcun cerchio.","mapSearching":"Ricerca…","showOnMap":"Mostra sulla mappa","branchMapNoCoords":"Per questo reparto non è ancora stata salvata una posizione sulla mappa.","branchMapViewHint":"Trascina o ingrandisci la mappa per guardarti intorno. Questa vista non modifica il reparto.","mapPasteGoogle":"Incolla coordinate o link Google","mapPasteInvalid":"Queste coordinate o questo link Google non sono stati letti. Copia le coordinate da Google Maps e incollale qui.","mapPasteShortFailed":"Questo link breve Google non si è aperto qui. In Google Maps copia le coordinate e incollale qui.","mapPasteClipboardDenied":"Accesso agli appunti non consentito. Tocca la casella di ricerca e incolla manualmente."},"tl":{"chooseOnMap":"Pumili sa mapa","mapTitle":"Pumili ng lokasyon sa mapa","mapSearchPlaceholder":"Maghanap ng address o lugar","mapSearch":"Hanapin","mapClose":"Isara","mapCancel":"Kanselahin","mapSave":"I-save ang lokasyon","mapHint":"I-drag ang mapa hanggang ang nakapirming pin ay nasa gustong punto.","mapCurrentFailed":"Hindi nabasa ang kasalukuyang lokasyon mo. Maghanap o i-tap ang mapa.","mapCurrentLocation":"Kasalukuyang lokasyon","mapLocating":"Hinahanap ang lokasyon…","mapSearchFailed":"Nabigo ang paghahanap. Maaari mo pa ring i-tap ang mapa.","mapNoResults":"Walang lugar na nahanap. Maaari mo pa ring i-tap ang mapa.","mapReverseFailed":"Napunan ang coordinates, pero hindi nahanap ang address.","mapFailed":"Hindi na-load ang mapa. Gumagana ang paghahanap at maaari mong i-save ang ipinapakitang punto.","mapRadius":"Pinapayagang radius: {radius} m","mapRadiusInvalid":"Hindi nakatakda o hindi wasto ang pinapayagang radius; walang bilog na ipinapakita.","mapSearching":"Naghahanap…","showOnMap":"Ipakita sa mapa","branchMapNoCoords":"Wala pang naka-save na lokasyon sa mapa para sa departamentong ito.","branchMapViewHint":"I-drag o i-zoom ang mapa para tumingin sa paligid. Hindi binabago ng view na ito ang departamento.","mapPasteGoogle":"I-paste ang coordinates o Google link","mapPasteInvalid":"Hindi nabasa ang coordinates o Google link na iyon. Kopyahin ang coordinates mula sa Google Maps at i-paste dito.","mapPasteShortFailed":"Hindi nabuksan dito ang maikling Google link na iyon. Sa Google Maps, kopyahin ang coordinates at i-paste dito.","mapPasteClipboardDenied":"Hindi pinayagan ang clipboard. I-tap ang search box at manu-manong i-paste."},"uk":{"chooseOnMap":"Вибрати на карті","mapTitle":"Вибрати місце на карті","mapSearchPlaceholder":"Знайти адресу або місце","mapSearch":"Знайти","mapClose":"Закрити","mapCancel":"Скасувати","mapSave":"Зберегти місце","mapHint":"Перетягуйте карту, доки нерухома позначка не опиниться в потрібній точці.","mapCurrentFailed":"Не вдалося визначити ваше поточне місце. Знайдіть адресу або торкніться карти.","mapCurrentLocation":"Поточне місце","mapLocating":"Визначення місця…","mapSearchFailed":"Пошук не вдався. Ви все одно можете торкнутися карти.","mapNoResults":"Місце не знайдено. Ви все одно можете торкнутися карти.","mapReverseFailed":"Координати заповнено, але адресу не знайдено.","mapFailed":"Карта не завантажилася. Пошук працює, і показану точку можна зберегти.","mapRadius":"Дозволений радіус: {radius} м","mapRadiusInvalid":"Дозволений радіус не задано або він недійсний, тому коло не показано.","mapSearching":"Пошук…","showOnMap":"Показати на карті","branchMapNoCoords":"Для цього відділу ще не збережено місце на карті.","branchMapViewHint":"Перетягуйте або масштабуйте карту. Цей перегляд не змінює відділ.","mapPasteGoogle":"Вставити координати або посилання Google","mapPasteInvalid":"Ці координати або посилання Google не прочиталися. Скопіюйте координати в Google Картах і вставте сюди.","mapPasteShortFailed":"Це коротке посилання Google не відкрилося тут. У Google Картах скопіюйте координати й вставте сюди.","mapPasteClipboardDenied":"Доступ до буфера обміну не дозволено. Торкніться поля пошуку й вставте вручну."}};
   function t(k) { return (MAP_PICKER_STR[lang()] && MAP_PICKER_STR[lang()][k]) || (PASSWORD_RESET_STR[lang()] && PASSWORD_RESET_STR[lang()][k]) || (SPECIAL_COMMISSION_STR[lang()] && SPECIAL_COMMISSION_STR[lang()][k]) || (DUPLICATE_INVITE_STR[lang()] && DUPLICATE_INVITE_STR[lang()][k]) || (UI14B_STR[lang()] && UI14B_STR[lang()][k]) || (UI14_STR[lang()] && UI14_STR[lang()][k]) || (MSG_BOX_STR[lang()] && MSG_BOX_STR[lang()][k]) || (PROMOTE_MANAGER_STR[lang()] && PROMOTE_MANAGER_STR[lang()][k]) || (INVITE_NOTICE_STR[lang()] && INVITE_NOTICE_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || MAP_PICKER_STR.en[k] || MSG_BOX_STR.en[k] || PROMOTE_MANAGER_STR.en[k] || INVITE_NOTICE_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || DUPLICATE_INVITE_STR.en[k] || PASSWORD_RESET_STR.en[k] || k; }
   function isSamePasswordError(e) {
     var raw = String((e && e.message) || e || "");
@@ -4891,7 +4891,218 @@
     }
     return 14;
   }
-  function openBranchMapPicker(){
+
+  function mapValidPoint(lat,lng){
+    lat=Number(lat);lng=Number(lng);
+    return isFinite(lat)&&isFinite(lng)&&lat>=-90&&lat<=90&&
+      lng>=-180&&lng<=180?{lat:lat,lng:lng}:null;
+  }
+  function mapGoogleMapsUrl(point,zoom){
+    var z=Math.max(3,Math.min(21,Math.round(Number(zoom)||16)));
+    return "https://www.google.com/maps/@?api=1&map_action=map&center="+
+      encodeURIComponent(point.lat.toFixed(6)+","+point.lng.toFixed(6))+
+      "&zoom="+z;
+  }
+  function mapDecodePlusCode(code,reference){
+    var alphabet="23456789CFGHJMPQRVWX";
+    var value=String(code||"").trim().toUpperCase().replace(/\s+/g,"");
+    var plus=value.indexOf("+");
+    if(plus<0)return null;
+    var shortPrefix=0;
+    if(plus<8){
+      if(!reference)return null;
+      shortPrefix=8-plus;
+      var refLat=Math.min(90,Math.max(-90,reference.lat))+90;
+      var refLng=((reference.lng+180)%360+360)%360;
+      var pairRes=[20,1,0.05,0.0025,0.000125];
+      var resolution=pairRes[shortPrefix/2-1];
+      if(!resolution)return null;
+      var prefix="";
+      var latRem=refLat,lngRem=refLng;
+      for(var i=0;i<shortPrefix/2;i++){
+        var latDigit=Math.floor(latRem/pairRes[i]);
+        var lngDigit=Math.floor(lngRem/pairRes[i]);
+        prefix+=alphabet[latDigit]+alphabet[lngDigit];
+        latRem-=latDigit*pairRes[i];lngRem-=lngDigit*pairRes[i];
+      }
+      value=prefix+value;
+      plus=value.indexOf("+");
+    }
+    var clean=value.replace("+","").replace(/0+$/,"");
+    if(clean.length<2||clean.length>15)return null;
+    for(var c=0;c<clean.length;c++)
+      if(alphabet.indexOf(clean[c])<0)return null;
+    var pairResolutions=[20,1,0.05,0.0025,0.000125];
+    var lat=-90,lng=-180,latRes=0,lngRes=0;
+    var pairLength=Math.min(clean.length,10);
+    for(var p=0;p<pairLength;p+=2){
+      var res=pairResolutions[p/2];
+      lat+=alphabet.indexOf(clean[p])*res;
+      if(p+1<clean.length)lng+=alphabet.indexOf(clean[p+1])*res;
+      latRes=res;lngRes=res;
+    }
+    if(clean.length>10){
+      var rows=5,cols=4;
+      latRes=pairResolutions[4]/rows;
+      lngRes=pairResolutions[4]/cols;
+      for(var g=10;g<clean.length;g++){
+        var digit=alphabet.indexOf(clean[g]);
+        lat+=Math.floor(digit/cols)*latRes;
+        lng+=(digit%cols)*lngRes;
+        if(g+1<clean.length){latRes/=rows;lngRes/=cols;}
+      }
+    }
+    var point=mapValidPoint(lat+latRes/2,lng+lngRes/2);
+    if(point&&shortPrefix&&reference){
+      var res2=pairResolutions[shortPrefix/2-1];
+      if(point.lat-reference.lat>res2/2)point.lat-=res2;
+      else if(reference.lat-point.lat>res2/2)point.lat+=res2;
+      if(point.lng-reference.lng>res2/2)point.lng-=res2;
+      else if(reference.lng-point.lng>res2/2)point.lng+=res2;
+      point=mapValidPoint(point.lat,point.lng);
+    }
+    return point;
+  }
+  function mapParseCoordinatePair(text){
+    var m=String(text||"").trim().match(
+      /^(-?\d{1,2}(?:\.\d+)?)\s*(?:,|;|\s)\s*(-?\d{1,3}(?:\.\d+)?)$/);
+    return m?mapValidPoint(m[1],m[2]):null;
+  }
+  function mapPointFromGoogleUrl(rawUrl){
+    var url=String(rawUrl||"").trim();
+    var decoded=url;
+    try{decoded=decodeURIComponent(url);}catch(e){}
+    var m=decoded.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/i);
+    if(m)return mapValidPoint(m[1],m[2]);
+    m=decoded.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,|\/|$)/);
+    if(m)return mapValidPoint(m[1],m[2]);
+    try{
+      var parsed=new URL(url);
+      var names=["q","query","ll","center","destination","daddr"];
+      for(var i=0;i<names.length;i++){
+        var point=mapParseCoordinatePair(parsed.searchParams.get(names[i])||"");
+        if(point)return point;
+      }
+      var place=parsed.pathname.match(/\/maps\/place\/([^/]+)/);
+      if(place){
+        var placeText=decodeURIComponent(place[1]).replace(/\+/g," ");
+        point=mapParseCoordinatePair(placeText);
+        if(point)return point;
+      }
+    }catch(e){}
+    m=decoded.match(/[?&](?:q|query|ll|center|destination|daddr)=(-?\d+(?:\.\d+)?)(?:,|%2C|\s)(-?\d+(?:\.\d+)?)/i);
+    return m?mapValidPoint(m[1],m[2]):null;
+  }
+  function mapGooglePlaceText(rawUrl){
+    try{
+      var parsed=new URL(rawUrl);
+      var place=parsed.pathname.match(/\/maps\/place\/([^/]+)/);
+      if(place)return decodeURIComponent(place[1]).replace(/\+/g," ").trim();
+      return String(parsed.searchParams.get("q")||
+        parsed.searchParams.get("query")||"").trim();
+    }catch(e){return "";}
+  }
+  function mapParseGooglePaste(text,reference){
+    var raw=String(text||"").trim();
+    if(!raw)return {type:"invalid"};
+    var point=mapParseCoordinatePair(raw);
+    if(point)return {type:"point",point:point,source:"coordinates"};
+    var urls=raw.match(/https?:\/\/[^\s<>"']+/gi)||[];
+    for(var i=0;i<urls.length;i++){
+      var url=urls[i].replace(/[),.;]+$/,"");
+      var host="";
+      try{host=new URL(url).hostname.toLowerCase();}catch(e){}
+      if(host==="maps.app.goo.gl"||host==="goo.gl"||
+        host==="maps.google.com"&&/\/maps\/.*[?&]cid=/.test(url)){
+        var shareText=raw.replace(url,"").replace(/\s+/g," ").trim();
+        return {type:"short",url:url,query:shareText};
+      }
+      if(/(^|\.)google\.[a-z.]+$/.test(host)||host==="maps.google.com"){
+        point=mapPointFromGoogleUrl(url);
+        if(point)return {type:"point",point:point,source:"google-url",
+          address:mapGooglePlaceText(url)};
+        var placeText=mapGooglePlaceText(url);
+        if(placeText&&!mapParseCoordinatePair(placeText))
+          return {type:"search",query:placeText};
+        return {type:"invalid"};
+      }
+    }
+    if(urls.length)return {type:"invalid"};
+    var plus=raw.match(/\b[23456789CFGHJMPQRVWX]{2,8}\+[23456789CFGHJMPQRVWX]{2,7}\b/i);
+    if(plus){
+      point=mapDecodePlusCode(plus[0],reference);
+      if(point)return {type:"point",point:point,source:"plus-code"};
+      return {type:"invalid"};
+    }
+    if(/^-?[\d\s,.;+-]+$/.test(raw))return {type:"invalid"};
+    return {type:"search",query:raw.replace(/\s+/g," ")};
+  }
+  function mapResolveGoogleShortLink(url){
+    if(typeof WGSupa==="undefined"||!WGSupa.request)
+      return Promise.reject(new Error("resolver unavailable"));
+    var timeout=new Promise(function(resolve,reject){
+      setTimeout(function(){reject(new Error("resolver timeout"));},9000);
+    });
+    return Promise.race([
+      WGSupa.request("POST","/functions/v1/resolve-google-map-link",{url:url}),
+      timeout
+    ]).then(function(data){
+      var point=data&&mapValidPoint(data.lat,data.lng);
+      if(!point)throw new Error("resolver returned no point");
+      return {point:point,address:String(data.address||"")};
+    });
+  }
+  function branchMapGoogleDraftKey(){
+    return "wg-branch-map-google-draft:"+
+      String(location.pathname||"").replace(/\/+$/,"");
+  }
+  function saveBranchMapGoogleDraft(state,searchValue){
+    try{
+      var org=activeOrg(),user=WGSupa.user()||{};
+      var fields={};
+      ["branchName","branchKind","branchCustomKind","branchAddress",
+        "branchLat","branchLng","branchRadius"].forEach(function(id){
+          var el=document.getElementById(id);
+          fields[id]=el?el.value:"";
+        });
+      sessionStorage.setItem(branchMapGoogleDraftKey(),JSON.stringify({
+        at:Date.now(),uid:user.id||"",orgId:org?org.id:"",
+        editingBranchId:editingBranch?editingBranch.id:"",
+        fields:fields,center:state.selected,zoom:state.zoom,
+        search:String(searchValue||"")
+      }));
+    }catch(e){}
+  }
+  function maybeRestoreBranchMapGoogleDraft(){
+    if(branchMapPicker)return;
+    var draft=null;
+    try{
+      draft=JSON.parse(sessionStorage.getItem(
+        branchMapGoogleDraftKey())||"null");
+    }catch(e){}
+    if(!draft||Date.now()-Number(draft.at||0)>30*60*1000)return;
+    var org=activeOrg(),user=WGSupa.user()||{};
+    if(!org||draft.orgId!==org.id||draft.uid!==(user.id||""))return;
+    if(draft.editingBranchId&&
+      (!editingBranch||editingBranch.id!==draft.editingBranchId)){
+      var row=branchRows.find(function(x){
+        return x.id===draft.editingBranchId;});
+      if(!row)return;
+      editingBranch=row;memberFoldOpen.addBranchFold=true;render();return;
+    }
+    if(!document.getElementById("branchMapPick"))return;
+    try{sessionStorage.removeItem(branchMapGoogleDraftKey());}catch(e){}
+    Object.keys(draft.fields||{}).forEach(function(id){
+      var el=document.getElementById(id);
+      if(el)el.value=draft.fields[id];
+    });
+    var kind=document.getElementById("branchKind");
+    var customWrap=document.getElementById("branchCustomWrap");
+    if(customWrap)customWrap.hidden=!kind||kind.value!=="custom";
+    memberFoldOpen.addBranchFold=true;
+    openBranchMapPicker({restoreDraft:draft});
+  }
+  function openBranchMapPicker(options){
     if(branchMapPicker) return;
     var addressEl=document.getElementById("branchAddress");
     var latEl=document.getElementById("branchLat");
@@ -4906,11 +5117,15 @@
     var radiusValue=radiusRaw?Number(radiusRaw):NaN;
     var radiusM=isFinite(radiusValue)&&radiusValue>0?radiusValue:0;
     var fallback={lat:43.6532,lng:-79.3832};
+    var restoreDraft=options&&options.restoreDraft;
+    var restoredPoint=restoreDraft&&restoreDraft.center?
+      mapValidPoint(restoreDraft.center.lat,restoreDraft.center.lng):null;
     var state={
-      center:hasOld?{lat:oldLat,lng:oldLng}:fallback,
-      selected:hasOld?{lat:oldLat,lng:oldLng}:fallback,
-      zoom:hasOld?16:12,touched:false,closed:false,map:null,nativeMap:null,busy:0,locating:false,locateSeq:0,
-      radiusM:radiusM
+      center:restoredPoint||(hasOld?{lat:oldLat,lng:oldLng}:fallback),
+      selected:restoredPoint||(hasOld?{lat:oldLat,lng:oldLng}:fallback),
+      zoom:restoredPoint?Math.max(3,Math.min(19,Number(restoreDraft.zoom)||16)):(hasOld?16:12),
+      touched:!!restoredPoint,closed:false,map:null,nativeMap:null,busy:0,locating:false,locateSeq:0,
+      importSeq:0,importedAddress:"",radiusM:radiusM
     };
     var wrap=document.createElement("div");
     wrap.className="branchMapBackdrop";
@@ -4925,6 +5140,7 @@
       esc(t("mapSearchPlaceholder"))+'">'+
       '<button type="submit" class="branchMapSearchBtn">'+esc(t("mapSearch"))+'</button></form>'+
       '<div class="branchMapResults" id="branchMapResults" role="listbox" hidden></div></div>'+
+      '<button type="button" class="branchMapPasteBtn">'+esc(t("mapPasteGoogle"))+'</button>'+
       '<div class="branchMapWrap"><div class="branchMapCanvas"></div>'+
       '<div class="branchMapRadiusCircle" aria-hidden="true"'+
       (state.radiusM>0?'':' hidden')+'></div>'+
@@ -4937,7 +5153,8 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"></circle>'+
       '<circle cx="12" cy="12" r="1.8" class="branchMapCurrentDot"></circle>'+
       '<path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>'+
-      '<span>'+esc(t("mapCurrentLocation"))+'</span></button></div>'+
+      '<span>'+esc(t("mapCurrentLocation"))+'</span></button>'+
+      '<button type="button" class="branchMapGoogleBtn" dir="ltr">Google Maps</button></div>'+
       '<p class="branchMapHint">'+esc(t("mapHint"))+'</p>'+
       '<p class="branchMapCoords" dir="ltr"></p>'+
       '<p class="branchMapRadius" role="status"></p>'+
@@ -4967,6 +5184,8 @@
     var saveBtn=wrap.querySelector(".branchMapSave");
     var currentBtn=wrap.querySelector(".branchMapCurrentBtn");
     var currentBtnLabel=currentBtn.querySelector("span");
+    var googleBtn=wrap.querySelector(".branchMapGoogleBtn");
+    var pasteBtn=wrap.querySelector(".branchMapPasteBtn");
     function busy(delta){
       state.busy=Math.max(0,state.busy+delta);
       setMapPickerBusy(state.busy>0&&!state.closed);
@@ -5031,6 +5250,10 @@
               var center=map.getCenter();
               state.center={lat:center.lat,lng:center.lng};
               state.selected={lat:center.lat,lng:center.lng};
+              if(state.importedPoint&&
+                (Math.abs(center.lat-state.importedPoint.lat)>0.000001||
+                 Math.abs(center.lng-state.importedPoint.lng)>0.000001))
+                state.importedAddress="";
               state.zoom=map.getZoom();
               positionPin();
             }
@@ -5068,7 +5291,7 @@
     }
     function cleanup(){
       if(state.closed)return;
-      state.closed=true; searchSeq++; state.locateSeq++; state.locating=false; placeLabels.destroy();
+      state.closed=true; searchSeq++; state.locateSeq++; state.importSeq++; state.locating=false; placeLabels.destroy();
       if(searchTimer)clearTimeout(searchTimer);
       if(searchController)searchController.abort();
       if(state.map&&state.map.destroy)state.map.destroy();
@@ -5250,6 +5473,8 @@
           return done;
         });
     }
+    if(restoreDraft&&restoreDraft.search)
+      searchInput.value=restoreDraft.search;
     applySearchDirection(); probeKeyboardLayout();
     searchInput.addEventListener("beforeinput",function(e){
       noteKeyboardInput(e.data,e.inputType);
@@ -5260,13 +5485,27 @@
           noteKeyboardInput(e.data,"insertCompositionText");
         });
       });
-    searchInput.addEventListener("paste",function(){
+    searchInput.addEventListener("paste",function(e){
       /* Paste/autofill is not keyboard-language evidence. */
       applySearchDirection();
+      var text=e.clipboardData&&e.clipboardData.getData?
+        e.clipboardData.getData("text"):"";
+      if(!text)return;
+      var parsed=mapParseGooglePaste(text,state.selected);
+      if(parsed.type==="point"||parsed.type==="short"||
+        (parsed.type==="search"&&text.indexOf("\n")>=0)){
+        e.preventDefault();
+        searchInput.value=text;applySearchDirection();
+        importGooglePaste(text);
+      }
     });
     searchInput.addEventListener("input",function(e){
       noteKeyboardInput(e.data,e.inputType); showMsg("");
       if(searchTimer)clearTimeout(searchTimer);
+      var parsedInput=mapParseGooglePaste(searchInput.value,state.selected);
+      if(parsedInput.type==="point"||parsedInput.type==="short"){
+        searchSeq++;closeSuggestions();return;
+      }
       var q=normalizeMapSearchQuery(searchInput.value);
       if(q.length<3){searchSeq++;closeSuggestions();return;}
       searchTimer=setTimeout(function(){
@@ -5298,18 +5537,121 @@
         var q=normalizeMapSearchQuery(searchInput.value);
         if(!q){searchInput.focus();return;}
         if(searchTimer)clearTimeout(searchTimer);
+        var parsedSubmit=mapParseGooglePaste(searchInput.value,state.selected);
+        if(parsedSubmit.type==="point"||parsedSubmit.type==="short"||
+          parsedSubmit.type==="invalid"&&/https?:|^-?[\d\s,.;+-]+$/.test(searchInput.value.trim())){
+          importGooglePaste(searchInput.value);return;
+        }
         if(searchActive>=0){chooseSuggestion(searchActive);return;}
         if(searchRows.length&&lastSearchQuery===q){
           chooseSuggestion(0);return;
         }
         runMapSearch(q,true);
       });
+
+    function acceptImportedPoint(point,address,label){
+      if(state.closed)return false;
+      var valid=mapValidPoint(point&&point.lat,point&&point.lng);
+      if(!valid){showMsg(t("mapPasteInvalid"));return false;}
+      searchSeq++;state.importSeq++;
+      if(searchTimer)clearTimeout(searchTimer);
+      if(searchController)searchController.abort();
+      closeSuggestions();showMsg("");
+      state.touched=true;
+      state.importedPoint={lat:valid.lat,lng:valid.lng};
+      state.importedAddress=String(address||"").trim();
+      searchInput.value=label||valid.lat.toFixed(6)+", "+valid.lng.toFixed(6);
+      applySearchDirection();
+      setPoint(valid,Math.max(16,state.zoom),true);
+      placeLabels.scheduleFetch();
+      return true;
+    }
+    function importGooglePaste(rawText){
+      if(state.closed)return Promise.resolve(false);
+      var parsed=mapParseGooglePaste(rawText,state.selected);
+      if(parsed.type==="point"){
+        return Promise.resolve(acceptImportedPoint(
+          parsed.point,parsed.address,
+          parsed.address||parsed.point.lat.toFixed(6)+", "+
+            parsed.point.lng.toFixed(6)));
+      }
+      if(parsed.type==="short"){
+        var seq=++state.importSeq;
+        pasteBtn.disabled=true;pasteBtn.setAttribute("aria-busy","true");
+        showMsg("");closeSuggestions();busy(1);
+        return mapResolveGoogleShortLink(parsed.url).then(function(result){
+          if(state.closed||seq!==state.importSeq)return false;
+          return acceptImportedPoint(result.point,
+            result.address||parsed.query,
+            result.address||parsed.query||result.point.lat.toFixed(6)+
+              ", "+result.point.lng.toFixed(6));
+        }).catch(function(){
+          if(state.closed||seq!==state.importSeq)return false;
+          if(parsed.query){
+            searchInput.value=parsed.query;applySearchDirection();
+            return runMapSearch(parsed.query,true).then(function(found){
+              if(!found&&!state.closed&&seq===state.importSeq)
+                showMsg(t("mapPasteShortFailed"));
+              return found;
+            });
+          }
+          showMsg(t("mapPasteShortFailed"));
+          return false;
+        }).then(function(done){
+          busy(-1);
+          if(seq===state.importSeq&&!state.closed){
+            pasteBtn.disabled=false;
+            pasteBtn.setAttribute("aria-busy","false");
+          }
+          return done;
+        });
+      }
+      if(parsed.type==="search"&&parsed.query){
+        searchInput.value=parsed.query;applySearchDirection();
+        return runMapSearch(parsed.query,true);
+      }
+      showMsg(t("mapPasteInvalid"));
+      return Promise.resolve(false);
+    }
+    pasteBtn.onclick=function(){
+      if(state.closed)return;
+      showMsg("");
+      if(!navigator.clipboard||!navigator.clipboard.readText){
+        searchInput.focus();showMsg(t("mapPasteClipboardDenied"));return;
+      }
+      navigator.clipboard.readText().then(function(text){
+        if(state.closed)return;
+        if(!String(text||"").trim()){
+          searchInput.focus();showMsg(t("mapPasteClipboardDenied"));return;
+        }
+        searchInput.value=text;applySearchDirection();
+        importGooglePaste(text);
+      }).catch(function(){
+        if(state.closed)return;
+        searchInput.focus();showMsg(t("mapPasteClipboardDenied"));
+      });
+    };
+    googleBtn.onclick=function(){
+      if(state.closed)return;
+      saveBranchMapGoogleDraft(state,searchInput.value);
+      var url=mapGoogleMapsUrl(state.selected,state.zoom);
+      var opened=null;
+      try{opened=window.open(url,"_blank","noopener");}catch(e){}
+      if(!opened)location.href=url;
+    };
     saveBtn.onclick=function(){
       if(state.closed)return;
       var point={lat:state.selected.lat,lng:state.selected.lng};
       latEl.value=point.lat.toFixed(6);
       lngEl.value=point.lng.toFixed(6);
       if(addressEl.value.trim()){cleanup();return;}
+      if(state.importedAddress){
+        addressEl.value=state.importedAddress;
+        if(addressEl._setKeyboardDirection)
+          addressEl._setKeyboardDirection("ltr");
+        else{addressEl.dir="ltr";addressEl.style.textAlign="left";}
+        cleanup();return;
+      }
       saveBtn.disabled=true; busy(1);
       var url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=en"+"&lat="+encodeURIComponent(point.lat)+
         "&lon="+encodeURIComponent(point.lng);
@@ -5378,7 +5720,7 @@
     currentBtn.onclick=function(){requestCurrentLocation(true);};
     mount();
     wrap.querySelector("h2").focus();
-    requestCurrentLocation(false);
+    if(!restoredPoint)requestCurrentLocation(false);
   }
 
   function openSharedMapView(options,openBtn){
@@ -6423,7 +6765,10 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"clock";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;render();};
-    if((b=document.getElementById("branchMapPick")))b.onclick=openBranchMapPicker;
+    if((b=document.getElementById("branchMapPick"))){
+      b.onclick=function(){openBranchMapPicker();};
+      maybeRestoreBranchMapGoogleDraft();
+    }
     Array.prototype.forEach.call(document.querySelectorAll("[data-show-branch-map]"),function(btn){btn.onclick=function(){
       var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-show-branch-map");});
       var lat=row?Number(row.lat):NaN,lng=row?Number(row.lng):NaN;
