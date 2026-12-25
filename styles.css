@@ -618,6 +618,10 @@ body.branchMapOpen{overflow:hidden}
 .branchMapPin{position:absolute;left:50%;top:50%;z-index:4;width:42px;height:42px;margin:-42px 0 0 -21px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
 .branchMapPin span{display:block;width:34px;height:34px;margin:0 auto;background:var(--th-accent);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
 .branchMapPin span::after{content:"";display:block;width:12px;height:12px;margin:8px auto;background:#fff;border-radius:50%}
+.branchMapExactPoint{position:absolute;left:50%;top:50%;z-index:6;width:16px;height:16px;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:#d90000;box-shadow:0 0 0 2px rgba(0,0,0,.75),0 2px 7px rgba(0,0,0,.45);pointer-events:none}
+.branchMapExactPoint::before,.branchMapExactPoint::after{content:"";position:absolute;left:50%;top:50%;z-index:-1;background:rgba(217,0,0,.9);box-shadow:0 0 0 1px rgba(255,255,255,.9);transform:translate(-50%,-50%)}
+.branchMapExactPoint::before{width:38px;height:2px}
+.branchMapExactPoint::after{width:2px;height:38px}
 .branchMapZoom{position:absolute;z-index:5;top:12px;inset-inline-end:12px;display:grid;gap:8px}
 .branchMapZoom button{width:52px;height:52px;border:2px solid var(--th-border);border-radius:14px;background:rgba(255,255,255,.95);color:var(--th-dark);font-size:30px;font-weight:800;cursor:pointer}
 .branchMapHint{margin:10px 2px 4px;color:var(--th-mid);font-size:16px}

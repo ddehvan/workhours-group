@@ -32,6 +32,9 @@ ok(a.includes('map.on("click"')&&a.includes('map.easeTo({center:[e.lngLat.lng,e.
 ok(a.includes('state.selected={lat:center.lat,lng:center.lng}'),'selected coordinates are map center');
 ok(a.includes('pin.style.left="50%"')&&a.includes('pin.style.top="50%"'),'marker fixed at picker center');
 ok(css.includes('.branchMapPin{position:absolute;left:50%;top:50%'),'fixed center marker styling');
+ok(a.includes('branchMapExactPoint')&&a.includes('exactPoint.style.left="50%"')&&a.includes('exactPoint.style.top="50%"'),'exact point fixed at selected map centre');
+ok(css.includes('.branchMapExactPoint{position:absolute;left:50%;top:50%;z-index:6')&&css.includes('transform:translate(-50%,-50%)')&&css.includes('background:#d90000'),'exact centre dot contrasting and centred');
+ok(css.includes('.branchMapExactPoint::before')&&css.includes('.branchMapExactPoint::after'),'exact centre crosshair');
 ok(str.fa.mapHint.includes('نشانگر ثابت'),'Persian fixed-marker hint');
 ok(a.includes('map.dragRotate.disable()'),'map rotation disabled while panning');
 const bundle=fs.readFileSync(path.join(root,'hatch-maps.js'),'utf8');
@@ -156,6 +159,6 @@ ok(mapSearchUrl('Yonge',center,'en').includes('accept-language=en'),'search URL 
 const parts=mapSuggestionParts({name:'Berre Furniture',display_name:'Berre Furniture, Richmond Hill, Ontario, L4C 3P5, Canada',address:{city:'Richmond Hill',state:'Ontario',postcode:'L4C 3P5',country:'Canada'}});
 ok(parts.primary==='Berre Furniture'&&parts.secondary.includes('L4C 3P5'),'suggestion primary secondary parts');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.25':'Version 5.15'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v219':'workhours-group-v349'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.26':'Version 5.16'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v220':'workhours-group-v350'),'cache bumped');
 console.log('branch-map-picker',n,'checks passed');
