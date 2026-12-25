@@ -4723,8 +4723,11 @@
       var score=qTokens.length?matched/qTokens.length:0;
       if(matched>=2&&score>=0.66&&score>bestScore){
         bestScore=score;
-        best={point:point,address:String(b.address||"").trim(),
-          label:[org.name,b.name].filter(Boolean).join(" · ")};
+        var branchLabel=String(b.name||"").trim();
+        if(!/[A-Za-z\u00c0-\uffff]/.test(branchLabel))branchLabel="";
+        best={point:point,
+          address:mapStreetAddressOnly(b.address||""),
+          label:[org.name,branchLabel].filter(Boolean).join(" · ")};
       }
     });
     return best;
@@ -5170,6 +5173,24 @@
       .replace(/\bdrive\b/g,"dr").replace(/\bcourt\b/g,"crt")
       .replace(/\bplace\b/g,"pl").replace(/[^a-z0-9]+/g," ").trim();
   }
+  function mapStreetAddressOnly(text){
+    var raw=mapImportedClean(text).replace(/\n/g,", ");
+    var m=raw.match(/(?:^|,)\s*(\d{1,6}[A-Za-z]?\s+[^,]+(?:,.*)?)$/);
+    return (m?m[1]:raw).replace(/\s+/g," ").trim();
+  }
+  function mapReverseStreetAddress(row){
+    var address=(row&&row.address)||{};
+    var street=[address.house_number,address.road].filter(Boolean).join(" ");
+    var locality=[address.city||address.town||address.village||
+      address.municipality||address.county,address.state,
+      address.postcode,address.country].filter(Boolean);
+    var seen={},parts=[];
+    [street].concat(locality).forEach(function(part){
+      part=String(part||"").trim();
+      if(part&&!seen[part]){seen[part]=1;parts.push(part);}
+    });
+    return parts.join(", ");
+  }
   function mapImportedResultScore(row,parts,postalOnly){
     var address=(row&&row.address)||{};
     var display=mapImportedNormalize((row&&row.display_name)||"");
@@ -5197,12 +5218,32 @@
     var name=mapImportedNormalize(parts.name);
     if(name.length>=3&&(rowName.indexOf(name)>=0||
       display.indexOf(name)>=0))score+=15;
+    var generic={furniture:1,store:1,shop:1,canada:1,ontario:1,on:1,
+      the:1,and:1,inc:1,ltd:1};
+    if(parts.city)generic[mapImportedNormalize(parts.city)]=1;
+    [rowCity,address.state,address.country].forEach(function(locality){
+      mapImportedNormalize(locality||"").split(" ").forEach(function(token){
+        if(token)generic[token]=1;
+      });
+    });
+    var nameTokens=name.split(" ").filter(function(token){
+      return token.length>=3&&!generic[token];
+    });
+    var rowTokens=(rowName+" "+display).split(" ");
+    var distinctiveMatch=nameTokens.some(function(token){
+      return rowTokens.some(function(rowToken){
+        return rowToken===token||
+          (token.length>=5&&rowToken.indexOf(token)===0)||
+          (rowToken.length>=5&&token.indexOf(rowToken)===0);
+      });
+    });
+    if(distinctiveMatch)score+=30;
     if(row&&(row.class==="building"||row.class==="amenity"||
       row.class==="shop"||row.class==="office"))score+=5;
     var localityOk=(!parts.city||cityMatch)&&(!postal||postalMatch);
     var exactAddress=parts.house&&score>=85&&localityOk;
     var streetAddress=parts.house&&score>=70&&localityOk;
-    var namedPlace=!parts.house&&name&&score>=35;
+    var namedPlace=!parts.house&&name&&distinctiveMatch&&score>=35;
     return exactAddress||streetAddress||namedPlace?score:-1;
   }
   function mapBestImportedResult(rows,parts,postalOnly){
@@ -5617,7 +5658,10 @@
       if(searchController)searchController.abort();
       searchInput.value=suggestionLabel(r);
       lastSearchQuery=normalizeMapSearchQuery(searchInput.value);
-      applySearchDirection(); closeSuggestions(); showMsg("");
+      if(mapTextDirection(searchInput.value,lang())==="ltr")
+        setSearchDirection("ltr");
+      else applySearchDirection();
+      closeSuggestions(); showMsg("");
       state.touched=true;
       setPoint(point,Math.max(16,state.zoom),true);
       return true;
@@ -5754,9 +5798,12 @@
       closeSuggestions();showMsg("");
       state.touched=true;
       state.importedPoint={lat:valid.lat,lng:valid.lng};
-      state.importedAddress=String(address||"").trim();
-      searchInput.value=label||valid.lat.toFixed(6)+", "+valid.lng.toFixed(6);
-      applySearchDirection();
+      state.importedAddress=mapStreetAddressOnly(address||"");
+      searchInput.value=label||state.importedAddress||
+        valid.lat.toFixed(6)+", "+valid.lng.toFixed(6);
+      if(mapTextDirection(searchInput.value,lang())==="ltr")
+        setSearchDirection("ltr");
+      else applySearchDirection();
       setPoint(valid,Math.max(16,state.zoom),true);
       placeLabels.scheduleFetch();
       return true;
@@ -6071,8 +6118,9 @@
       var url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=en"+"&lat="+encodeURIComponent(point.lat)+
         "&lon="+encodeURIComponent(point.lng);
       mapFetchJson(url).then(function(r){
-        if(!addressEl.value.trim()&&r&&r.display_name){
-          addressEl.value=r.display_name;
+        var reverseAddress=mapReverseStreetAddress(r);
+        if(!addressEl.value.trim()&&reverseAddress){
+          addressEl.value=reverseAddress;
           if(addressEl._setKeyboardDirection)
             addressEl._setKeyboardDirection("ltr");
           else{addressEl.dir="ltr";addressEl.style.textAlign="left";}

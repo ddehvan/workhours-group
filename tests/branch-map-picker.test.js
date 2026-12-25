@@ -57,7 +57,7 @@ ok(a.includes('wrap.querySelector(".branchMapCancel").onclick=cleanup'),'cancel 
 ok(a.includes('latEl.value=point.lat.toFixed(6)')&&a.includes('lngEl.value=point.lng.toFixed(6)'),'save fills lat lng');
 ok(a.includes('if(addressEl.value.trim()){cleanup();return;}'),'non-empty address not overwritten or reverse-geocoded');
 ok(a.includes('nominatim.openstreetmap.org/reverse'),'reverse geocode on save');
-ok(a.includes('if(!addressEl.value.trim()&&r&&r.display_name)'),'address filled only if empty');
+ok(a.includes('if(!addressEl.value.trim()&&reverseAddress)'),'address filled only if empty');
 ok(a.includes('branchMapReverseMsg'),'reverse failure in-page message');
 ok(!a.slice(a.indexOf('function openBranchMapPicker'),a.indexOf('function branchesPanelHtml')).includes('saveBranch('),'picker save does not save branch');
 ok(a.includes('loadMapRuntime')&&a.includes('hatch-maps.js')&&a.includes('map_helpers.js')&&a.includes('MapHelpers.mountMap'),'Meta map runtime lazy loaded');
@@ -119,7 +119,7 @@ ok(a.includes('searchInput.value=suggestionLabel(r)'),'selecting fills search fi
 ok(a.includes('branchMapResultPrimary')&&a.includes('branchMapResultSecondary'),'primary and secondary suggestion context');
 ok(css.includes('.branchMapResults button[dir="ltr"]{direction:ltr;text-align:left}'),'English suggestions LTR left');
 ok(a.includes('mapTextDirection("",lang())'),'empty search follows app language');
-ok(!picker.includes('mapTextDirection(searchInput.value'),'search direction is not recalculated from remaining text');
+ok(picker.includes('mapTextDirection(searchInput.value,lang())==="ltr"'),'programmatic English result direction readable LTR');
 ok(a.includes('var searchDirection=mapTextDirection("",lang())'),'initial search direction follows app language');
 ok(a.includes('searchInput.dir=searchDirection')&&a.includes('searchInput.style.textAlign=searchDirection==="rtl"?"right":"left"'),'search direction state applied to field');
 ok(a.includes('searchInput.addEventListener("beforeinput"')&&a.includes('noteKeyboardInput(e.data,e.inputType)'),'beforeinput keyboard evidence');
@@ -127,7 +127,7 @@ ok(a.includes('"compositionstart","compositionupdate","compositionend"'),'compos
 ok(a.includes('if(e.key&&e.key.length===1)noteKeyboardInput(e.key,"insertText")'),'keydown keyboard evidence');
 ok(a.includes('searchInput.addEventListener("paste"')&&a.includes('Paste/autofill is not keyboard-language evidence'),'paste preserves keyboard direction');
 ok(a.includes('navigator.keyboard.getLayoutMap')&&a.includes('layoutchange'),'Keyboard API layout used when browser exposes it');
-ok(a.includes('searchInput.value=suggestionLabel(r)')&&picker.includes('applySearchDirection(); closeSuggestions()'),'suggestion selection preserves keyboard direction state');
+ok(a.includes('searchInput.value=suggestionLabel(r)')&&picker.includes('setSearchDirection("ltr")'),'English suggestion result readable LTR');
 ok(a.includes('var dir=mapTextDirection(parts.primary+" "+parts.secondary,lang());'),'suggestion row direction follows displayed text');
 ok(a.includes('mapSearchUrl(q,state.center,"en")'),'geocoder English results');
 ok(a.includes('reverse?format=jsonv2&addressdetails=1&accept-language=en'),'reverse address English');
@@ -199,8 +199,8 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.38':'Version 5.28'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v232':'workhours-group-v362'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.39':'Version 5.29'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v233':'workhours-group-v363'),'cache bumped');
 
 // Google Maps copy/paste trial: branch picker only.
 ok(str.fa.mapPasteGoogle==='چسباندن آدرس یا لینک نقشه','Persian paste button exact');
@@ -316,5 +316,21 @@ ok(!picker.includes('branchMapGoogleOpenCover')&&!css.includes('branchMapGoogleO
 ok(picker.includes('allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'),'Open in Maps can open by user tap');
 ok(picker.includes('aria-label="Google Maps"'),'Google Maps icon accessible label');
 ok(!a.includes('comgooglemaps://')&&!a.includes('maps.apple.com')&&!a.includes('com.google.android.apps.maps'),'no native Google or Apple Maps direction');
+
+
+// Davoud regression: berre newmarket must never return Canada Computers.
+const canadaComputersRow={lat:'44.072153',lon:'-79.485712',class:'shop',name:'Canada Computers',display_name:'Canada Computers, 18170 Yonge Street, Newmarket, Ontario, Canada',address:{house_number:'18170',road:'Yonge Street',city:'Newmarket',state:'Ontario',country:'Canada'}};
+const berreNewmarketPlan=mapImportedSearchPlan('berre newmarket');
+ok(mapBestImportedResult([canadaComputersRow],berreNewmarketPlan.parts,false)===null,'berre newmarket rejects Canada Computers 18170 Yonge');
+const berreNewmarketRow={lat:'44.072153',lon:'-79.485712',class:'shop',name:'Berre Furniture Newmarket',display_name:'Berre Furniture Newmarket, Newmarket, Ontario, Canada',address:{city:'Newmarket',state:'Ontario',country:'Canada'}};
+ok(mapBestImportedResult([canadaComputersRow,berreNewmarketRow],berreNewmarketPlan.parts,false).row.name==='Berre Furniture Newmarket','distinctive Berre token beats nearby Canada Computers');
+ok(mapStreetAddressOnly('Canada Computers, 18170 Yonge St, Newmarket, ON')==='18170 Yonge St, Newmarket, ON','different POI name stripped from branch address');
+ok(mapReverseStreetAddress(canadaComputersRow)==='18170 Yonge Street, Newmarket, Ontario, Canada','reverse geocode returns street address without nearest POI name');
+const savedWrongPoi=mapSavedBranchMatch(savedOrg,[{org_id:'berre',name:'Newmarket',address:'Canada Computers, 18170 Yonge St, Newmarket, ON',lat:44.072153,lng:-79.485712}],'berre newmarket');
+ok(savedWrongPoi&&savedWrongPoi.address==='18170 Yonge St, Newmarket, ON'&&!savedWrongPoi.address.includes('Canada Computers'),'saved Berre Newmarket never fills Canada Computers address');
+ok(savedWrongPoi.label==='Berre Furniture · Newmarket','saved result label readable without coordinate fragment');
+ok(picker.includes('state.importedAddress=mapStreetAddressOnly(address||"")'),'imported address sanitized before branch fill');
+ok(!picker.includes('addressEl.value=r.display_name'),'reverse POI display name never fills branch address');
+ok(picker.includes('if(mapTextDirection(searchInput.value,lang())==="ltr")'),'English imported result forced readable LTR');
 
 console.log('branch-map-picker',n,'checks passed');
