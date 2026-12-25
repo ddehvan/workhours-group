@@ -34,8 +34,9 @@ has('(st.checked?" checked":"")+(st.disabled?" disabled":"")',
 // all 14 languages carry the tick strings
 ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"]
   .forEach(function (code) {
-    const re = new RegExp("\\b" + code + ":{inviteEmailTick:");
+    const re = new RegExp("\\b" + code + ":{appLinkOnlyNotSent:");
     assert.ok(re.test(auth), code + " tick strings"); n++;
   });
 has("ارسال ایمیل", "Persian tick label");
+has("if(dupTick&&!dupTick.checked)", "duplicate tick off does not invoke email");
 console.log("invite-email-tick tests passed:", n);

@@ -12,7 +12,7 @@
 // a send; assistant_manager/deputy and employees cannot.
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
-const FUNCTION_VERSION = "2026-12-24-recipient-email-payload";
+const FUNCTION_VERSION = "2026-12-24-duplicate-no-save";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -74,7 +74,7 @@ function esc(s: string): string {
 
 const APP_LINK = "https://ddehvan.github.io/workhours-group/";
 
-// 4.71 payload audit. The client sends compatibility aliases for
+// 4.72 payload audit. The client sends compatibility aliases for
 // every field. Aliases, when present, must agree with each other;
 // for a normal invitation they must also match the database row.
 // The actual recipient is never chosen from the request body.
@@ -255,7 +255,7 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
       ? await rest(
           `/memberships?org_id=eq.${orgId}&user_id=eq.${userId}` +
             `&role=eq.${encodeURIComponent(role)}` +
-            `&select=id,status,active,branch_id`,
+            `&select=id,status,active,scope`,
         )
       : null;
     const member = Array.isArray(rows) ? rows[0] : null;
@@ -263,19 +263,6 @@ async function handle(req: Request, setStep: (v: string) => void): Promise<Respo
         member.status === "blocked") {
       return fail("verify_member", "NOT_SAME_ROLE_MEMBER",
         "Not an active member with this role", 404);
-    }
-    const wantedIds = suppliedBranchIds(body);
-    const wanted = wantedIds.length ? wantedIds.sort().join(",") : "";
-    const branchRows = await rest(
-      `/membership_branches?membership_id=eq.${member.id}` +
-        `&select=branch_id`,
-    ).catch(() => []);
-    let have = (Array.isArray(branchRows) ? branchRows : [])
-      .map((r: any) => String(r.branch_id)).sort().join(",");
-    if (!have && member.branch_id) have = String(member.branch_id);
-    if (have !== wanted) {
-      return fail("verify_member", "BRANCH_SCOPE_DIFFERS",
-        "Branch scope differs; a real invitation is needed", 409);
     }
     setStep("smtp_send");
     try {

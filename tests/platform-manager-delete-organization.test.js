@@ -23,8 +23,8 @@ for(const f of ["schema.sql","setup.sql","block-organization.sql","org-delete-ca
  const s=fs.readFileSync(path.join(root,"supabase",f),"utf8");
  ok(!/(^|[^\-])manager-delete-organization\.sql/.test(s),f+" no manager SQL reference");
 }
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 4.71"),"normal version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v305"),"normal cache");
-ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 2.83"),"DEV version");
-ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v177"),"DEV cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 4.72"),"normal version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v306"),"normal cache");
+ok(fs.readFileSync(path.join(dev,"index.html"),"utf8").includes("DEV 2.84"),"DEV version");
+ok(fs.readFileSync(path.join(dev,"sw.js"),"utf8").includes("workhours-group-dev-v178"),"DEV cache");
 console.log("platform-manager-delete-organization",n,"ok");

@@ -500,7 +500,7 @@ var WGSupa = (function () {
        organization manager, from the dedicated Payroll Gmail. The
        Edge Function enforces owner-or-manager server-side. */
     sendInvitationEmail: function (invitationId, subject, text, details) {
-      /* 4.71 payload audit: the deployed function has required, in
+      /* 4.72 payload audit: the deployed function has required, in
          sequence, invite_id and then a recipient email. Send one
          complete, explicit contract (with compatibility aliases) so
          no later field can be missing. The canonical function still
@@ -561,7 +561,7 @@ var WGSupa = (function () {
     /* Duplicate invite (same person/role/org): the Edge Function
        verifies membership server-side and emails ONLY the app link;
        no invitation row is created and nothing needs accepting.
-       4.71: same complete recipient/org/branch/message contract. */
+       4.72: same complete recipient/org/branch/message contract. */
     sendAppLinkEmail: function (orgId, email, role, branchIds) {
       var recipientEmail = String(email || "").trim().toLowerCase();
       if (!isUuid(orgId) ||

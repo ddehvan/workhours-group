@@ -181,20 +181,20 @@
      member email -> tick enabled, unchecked by default; new email ->
      tick checked and disabled, the email is always sent. */
   var EMAIL_TICK_STR = {
-    en:{inviteEmailTick:"Send email",inviteEmailTickMember:"This email already has an account. Tick to email the invitation too.",inviteEmailTickNew:"New email: the invitation email is always sent."},
-    fa:{inviteEmailTick:"ارسال ایمیل",inviteEmailTickMember:"این ایمیل از قبل حساب دارد. اگر می‌خواهید دعوتنامه ایمیل هم شود، تیک بزنید.",inviteEmailTickNew:"ایمیل جدید است؛ دعوتنامه حتما ایمیل می‌شود."},
-    tr:{inviteEmailTick:"E-posta gönder",inviteEmailTickMember:"Bu e-postanın zaten hesabı var. Davetin e-postayla da gitmesi için işaretleyin.",inviteEmailTickNew:"Yeni e-posta: davet e-postası her zaman gönderilir."},
-    fr:{inviteEmailTick:"Envoyer un e-mail",inviteEmailTickMember:"Cet e-mail a déjà un compte. Cochez pour envoyer aussi l’invitation par e-mail.",inviteEmailTickNew:"Nouvel e-mail : l’invitation est toujours envoyée par e-mail."},
-    az:{inviteEmailTick:"E-poçt göndər",inviteEmailTickMember:"Bu e-poçtun artıq hesabı var. Dəvətin e-poçtla da getməsi üçün işarələyin.",inviteEmailTickNew:"Yeni e-poçt: dəvət e-poçtu həmişə göndərilir."},
-    es:{inviteEmailTick:"Enviar correo",inviteEmailTickMember:"Este correo ya tiene una cuenta. Marque para enviar también la invitación por correo.",inviteEmailTickNew:"Correo nuevo: la invitación siempre se envía por correo."},
-    ru:{inviteEmailTick:"Отправить письмо",inviteEmailTickMember:"У этой почты уже есть аккаунт. Отметьте, чтобы приглашение пришло и по почте.",inviteEmailTickNew:"Новая почта: письмо с приглашением отправляется всегда."},
-    ar:{inviteEmailTick:"إرسال بريد",inviteEmailTickMember:"هذا البريد لديه حساب بالفعل. ضع علامة لإرسال الدعوة بالبريد أيضا.",inviteEmailTickNew:"بريد جديد: رسالة الدعوة ترسل دائما."},
-    pa:{inviteEmailTick:"ਈਮੇਲ ਭੇਜੋ",inviteEmailTickMember:"ਇਸ ਈਮੇਲ ਦਾ ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ। ਸੱਦਾ ਈਮੇਲ ਨਾਲ ਵੀ ਭੇਜਣ ਲਈ ਨਿਸ਼ਾਨ ਲਗਾਓ।",inviteEmailTickNew:"ਨਵੀਂ ਈਮੇਲ: ਸੱਦੇ ਦੀ ਈਮੇਲ ਹਮੇਸ਼ਾ ਭੇਜੀ ਜਾਂਦੀ ਹੈ।"},
-    hi:{inviteEmailTick:"ईमेल भेजें",inviteEmailTickMember:"इस ईमेल का पहले से खाता है। निमंत्रण ईमेल से भी भेजने के लिए टिक करें।",inviteEmailTickNew:"नया ईमेल: निमंत्रण ईमेल हमेशा भेजा जाता है।"},
-    zh:{inviteEmailTick:"发送邮件",inviteEmailTickMember:"此邮箱已有账户。勾选后邀请也会通过邮件发送。",inviteEmailTickNew:"新邮箱：邀请邮件一定会发送。"},
-    it:{inviteEmailTick:"Invia e-mail",inviteEmailTickMember:"Questa e-mail ha già un account. Seleziona per inviare l’invito anche via e-mail.",inviteEmailTickNew:"Nuova e-mail: l’invito viene sempre inviato via e-mail."},
-    tl:{inviteEmailTick:"Magpadala ng email",inviteEmailTickMember:"May account na ang email na ito. Lagyan ng tsek para ma-email din ang imbitasyon.",inviteEmailTickNew:"Bagong email: laging ipinapadala ang email ng imbitasyon."},
-    uk:{inviteEmailTick:"Надіслати лист",inviteEmailTickMember:"Ця пошта вже має обліковий запис. Позначте, щоб запрошення надійшло і поштою.",inviteEmailTickNew:"Нова пошта: лист із запрошенням надсилається завжди."}
+    en:{appLinkOnlyNotSent:"This person is already a member of this organization with the same role. Email is off, so no email was sent.",inviteEmailTick:"Send email",inviteEmailTickMember:"This email already has an account. Tick to email the invitation too.",inviteEmailTickNew:"New email: the invitation email is always sent."},
+    fa:{appLinkOnlyNotSent:"این شخص با همین نقش عضو این مجموعه است. تیک ایمیل خاموش است، پس ایمیلی فرستاده نشد.",inviteEmailTick:"ارسال ایمیل",inviteEmailTickMember:"این ایمیل از قبل حساب دارد. اگر می‌خواهید دعوتنامه ایمیل هم شود، تیک بزنید.",inviteEmailTickNew:"ایمیل جدید است؛ دعوتنامه حتما ایمیل می‌شود."},
+    tr:{appLinkOnlyNotSent:"Bu kişi aynı rolle zaten bu kuruluşun üyesi. E-posta kapalı olduğu için e-posta gönderilmedi.",inviteEmailTick:"E-posta gönder",inviteEmailTickMember:"Bu e-postanın zaten hesabı var. Davetin e-postayla da gitmesi için işaretleyin.",inviteEmailTickNew:"Yeni e-posta: davet e-postası her zaman gönderilir."},
+    fr:{appLinkOnlyNotSent:"Cette personne est déjà membre de cette organisation avec le même rôle. Le courriel est désactivé, donc aucun courriel n’a été envoyé.",inviteEmailTick:"Envoyer un e-mail",inviteEmailTickMember:"Cet e-mail a déjà un compte. Cochez pour envoyer aussi l’invitation par e-mail.",inviteEmailTickNew:"Nouvel e-mail : l’invitation est toujours envoyée par e-mail."},
+    az:{appLinkOnlyNotSent:"Bu şəxs eyni rolla artıq bu təşkilatın üzvüdür. E-poçt bağlı olduğu üçün e-poçt göndərilmədi.",inviteEmailTick:"E-poçt göndər",inviteEmailTickMember:"Bu e-poçtun artıq hesabı var. Dəvətin e-poçtla da getməsi üçün işarələyin.",inviteEmailTickNew:"Yeni e-poçt: dəvət e-poçtu həmişə göndərilir."},
+    es:{appLinkOnlyNotSent:"Esta persona ya es miembro de esta organización con el mismo rol. El correo está desactivado, así que no se envió ningún correo.",inviteEmailTick:"Enviar correo",inviteEmailTickMember:"Este correo ya tiene una cuenta. Marque para enviar también la invitación por correo.",inviteEmailTickNew:"Correo nuevo: la invitación siempre se envía por correo."},
+    ru:{appLinkOnlyNotSent:"Этот человек уже состоит в этой организации в той же роли. Почта отключена, поэтому письмо не отправлено.",inviteEmailTick:"Отправить письмо",inviteEmailTickMember:"У этой почты уже есть аккаунт. Отметьте, чтобы приглашение пришло и по почте.",inviteEmailTickNew:"Новая почта: письмо с приглашением отправляется всегда."},
+    ar:{appLinkOnlyNotSent:"هذا الشخص عضو بالفعل في هذه المؤسسة بالدور نفسه. البريد متوقف، لذلك لم يرسل أي بريد.",inviteEmailTick:"إرسال بريد",inviteEmailTickMember:"هذا البريد لديه حساب بالفعل. ضع علامة لإرسال الدعوة بالبريد أيضا.",inviteEmailTickNew:"بريد جديد: رسالة الدعوة ترسل دائما."},
+    pa:{appLinkOnlyNotSent:"ਇਹ ਵਿਅਕਤੀ ਉਸੇ ਭੂਮਿਕਾ ਨਾਲ ਪਹਿਲਾਂ ਹੀ ਇਸ ਸੰਸਥਾ ਦਾ ਮੈਂਬਰ ਹੈ। ਈਮੇਲ ਬੰਦ ਹੈ, ਇਸ ਲਈ ਕੋਈ ਈਮੇਲ ਨਹੀਂ ਭੇਜੀ ਗਈ।",inviteEmailTick:"ਈਮੇਲ ਭੇਜੋ",inviteEmailTickMember:"ਇਸ ਈਮੇਲ ਦਾ ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ। ਸੱਦਾ ਈਮੇਲ ਨਾਲ ਵੀ ਭੇਜਣ ਲਈ ਨਿਸ਼ਾਨ ਲਗਾਓ।",inviteEmailTickNew:"ਨਵੀਂ ਈਮੇਲ: ਸੱਦੇ ਦੀ ਈਮੇਲ ਹਮੇਸ਼ਾ ਭੇਜੀ ਜਾਂਦੀ ਹੈ।"},
+    hi:{appLinkOnlyNotSent:"यह व्यक्ति उसी भूमिका के साथ पहले से इस संगठन का सदस्य है। ईमेल बंद है, इसलिए कोई ईमेल नहीं भेजा गया।",inviteEmailTick:"ईमेल भेजें",inviteEmailTickMember:"इस ईमेल का पहले से खाता है। निमंत्रण ईमेल से भी भेजने के लिए टिक करें।",inviteEmailTickNew:"नया ईमेल: निमंत्रण ईमेल हमेशा भेजा जाता है।"},
+    zh:{appLinkOnlyNotSent:"此人已以相同角色加入此组织。邮件已关闭，因此未发送邮件。",inviteEmailTick:"发送邮件",inviteEmailTickMember:"此邮箱已有账户。勾选后邀请也会通过邮件发送。",inviteEmailTickNew:"新邮箱：邀请邮件一定会发送。"},
+    it:{appLinkOnlyNotSent:"Questa persona è già membro di questa organizzazione con lo stesso ruolo. L’e-mail è disattivata, quindi non è stata inviata alcuna e-mail.",inviteEmailTick:"Invia e-mail",inviteEmailTickMember:"Questa e-mail ha già un account. Seleziona per inviare l’invito anche via e-mail.",inviteEmailTickNew:"Nuova e-mail: l’invito viene sempre inviato via e-mail."},
+    tl:{appLinkOnlyNotSent:"Miyembro na ang taong ito ng organisasyong ito na may parehong tungkulin. Naka-off ang email, kaya walang email na ipinadala.",inviteEmailTick:"Magpadala ng email",inviteEmailTickMember:"May account na ang email na ito. Lagyan ng tsek para ma-email din ang imbitasyon.",inviteEmailTickNew:"Bagong email: laging ipinapadala ang email ng imbitasyon."},
+    uk:{appLinkOnlyNotSent:"Ця людина вже є членом цієї організації з тією самою роллю. Пошту вимкнено, тому лист не надіслано.",inviteEmailTick:"Надіслати лист",inviteEmailTickMember:"Ця пошта вже має обліковий запис. Позначте, щоб запрошення надійшло і поштою.",inviteEmailTickNew:"Нова пошта: лист із запрошенням надсилається завжди."}
   };
   /* ورژن 2.41: مدیر مجموعه تعریف می‌کند چه نقش‌هایی امکان دعوت دارند
      (Davoud Dec 20: «چه کسی تعریف میکند که چه کسانی امکان دعوت دارند؟»
@@ -2022,8 +2022,7 @@
   function duplicateInviteForMe(inv){
     var o=inv&&orgById(inv.org_id);
     return !!(o&&o.membership&&o.membership.active!==false&&
-      o.membership.status!=="blocked"&&o.myRole===inv.role&&
-      sameBranchScope(o.membership.branch_ids||null,inv.branch_ids||null));
+      o.membership.status!=="blocked"&&o.myRole===inv.role);
   }
   function visibleMyInviteRows(){
     return (myInviteRows||[]).filter(function(inv){return !duplicateInviteForMe(inv);});
@@ -2035,8 +2034,7 @@
     return rows.find(function(m){
       return m&&m.user_id&&m.membership_org_id===org.id&&m.role===role&&
         String(memberEmail(m)||"").trim().toLowerCase()===wanted&&
-        !memberBlocked(m)&&m.status!=="pending"&&
-        sameBranchScope(memberBranchIds(m),branches||null);
+        !memberBlocked(m)&&m.status!=="pending";
     })||null;
   }
   function inviteNoticeHtml(){
@@ -5527,6 +5525,16 @@
       var cancelDup=(wasDraft||wasPending)
         ?WGSupa.cancelInvitation(d.draftId||d.pendingEditId).catch(function(){})
         :Promise.resolve();
+      var dupTick=document.getElementById("inviteEmailTick");
+      if(dupTick&&!dupTick.checked){
+        cancelDup.then(function(){
+          d.draftId=""; d.pendingEditId=""; d.pendingOriginalEmail="";
+          d.pendingExpiresAt=""; d.inviteId="";
+          msgSeq++;msg=t("appLinkOnlyNotSent");msgErr=false;
+          return loadOrgData({preserveMsg:true}).catch(function(){}).then(render);
+        });
+        return;
+      }
       cancelDup.then(function(){
         return WGSupa.sendAppLinkEmail(targetOrg.id,email,role,branches);
       }).then(function(){finishDuplicate(true);},

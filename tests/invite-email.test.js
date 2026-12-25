@@ -54,13 +54,13 @@ console.log("invite-email tests passed:", n);
 // "invitationId required". Client now sends both names and the
 // function accepts both; resend uses the same sendInvitationEmail.
 has("invite_id: invitationId, invitation_id: invitationId,",
-  "client sends exact invite_id plus aliases (4.71)", client);
+  "client sends exact invite_id plus aliases (4.72)", client);
 has("body.invite_id || body.invitation_id || body.invitationId",
-  "function accepts exact invite_id plus aliases (4.71)");
+  "function accepts exact invite_id plus aliases (4.72)");
 has("WGSupa.sendInvitationEmail(inv.id",
   "resend passes pending invitation id (2.21)", auth);
 console.log("invite-email 2.21 regression ok");
-has('FUNCTION_VERSION = "2026-12-24-recipient-email-payload"', "deployed function marker");
+has('FUNCTION_VERSION = "2026-12-24-duplicate-no-save"', "deployed function marker");
 has("profiles?.[0]?.platform_owner === true", "platform manager explicitly allowed");
 assert.ok(!fn.includes("Only admins can send invites"), "stale admin-only error absent"); n++;
 console.log("platform-manager invite regression ok:", n);
@@ -69,7 +69,7 @@ has("INVALID_INVITE_ID", "valid invite_id required", client);
 has("A valid invite_id is required", "function rejects invalid invite_id");
 console.log("invite-id payload regression ok:", n);
 
-// 4.71 full payload audit: deployed function next required a valid
+// 4.72 full payload audit: deployed function next required a valid
 // recipient email after invite_id. Both send paths now carry every
 // field/alias, and both call sites pass the invitation details.
 for (const field of [
@@ -105,3 +105,26 @@ has("ROLE_MISMATCH", "function audits role field");
 has('firstField(body, ["text", "body", "message"])',
   "function accepts message aliases");
 console.log("recipient-email payload audit ok:", n);
+
+// Live schema audit: memberships has no branch_id. Branch scope is
+// membership_branches.branch_id; invitations.branch_id is separate.
+has("&select=id,status,active,scope", "membership query uses live columns");
+assert.ok(!fn.includes("BRANCH_SCOPE_DIFFERS"),
+  "duplicate ignores branch scope"); n++;
+assert.ok(!fn.includes("active,branch_id"),
+  "memberships.branch_id must not be selected"); n++;
+assert.ok(!fn.includes("member.branch_id"),
+  "memberships.branch_id must not be read"); n++;
+console.log("membership branch live-schema audit ok:", n);
+
+// Email tick off: duplicate app-link path must not invoke email.
+has('var dupTick=document.getElementById("inviteEmailTick")',
+  "duplicate path reads email tick", auth);
+has('if(dupTick&&!dupTick.checked)',
+  "duplicate path stops when email tick is off", auth);
+has('msg=t("appLinkOnlyNotSent")',
+  "duplicate tick-off message shown", auth);
+assert.ok(auth.indexOf('if(dupTick&&!dupTick.checked)') <
+  auth.indexOf('WGSupa.sendAppLinkEmail(targetOrg.id,email,role,branches)'),
+  "tick-off return happens before app-link email invoke"); n++;
+console.log("email tick-off no-invoke audit ok:", n);
