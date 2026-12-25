@@ -555,3 +555,7 @@ details>summary>h2:not(.reportHeading),details>summary>h3:not(.reportHeading),.p
 [dir="ltr"] details>summary>h2,[dir="ltr"] details>summary>h3,[dir="ltr"] details>summary>.reportHeading,[dir="ltr"] .plainFoldTitle>h2,[dir="ltr"] .plainFoldTitle>h3{text-align:left}
 details>summary>h2,details>summary>h3,details>summary>.reportHeading,.plainFoldTitle>h2,.plainFoldTitle>h3{transform:translateY(-2px)}
 details>summary>.reportFoldTotal{transform:translateY(-2px)}
+/* Davoud Dec 24: draft/pending headings carried an inline top margin
+   into their drawer summary and sat lower than send/members. One
+   standard: drawer headings never carry their own margin. */
+details>summary>h2,details>summary>h3,.plainFoldTitle>h2,.plainFoldTitle>h3{margin:0}

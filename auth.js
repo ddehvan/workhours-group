@@ -4198,8 +4198,8 @@
       (d.draftId?'<button class="bigBtn light" id="inviteDraftCancel" type="button">'+t("cancelDraft")+'</button>':'')+(d.pendingEditId?'<button class="bigBtn light" id="invitePendingEditCancel" type="button">'+t("cancelEdit")+'</button>':'')+
       (manage?'<p class="small">'+t("templateInSettings")+'</p>'+
       '<button class="bigBtn light" id="openTemplateSettings" type="button">'+t("editTemplateSettings")+'</button>':'')+
-      '<h2 style="margin-top:16px">'+t("draftInvites")+'</h2><p class="small">'+t("draftInviteNote")+'</p>'+draftList+
-      '<h2 style="margin-top:16px">'+t("pendingInvites")+'</h2><p class="small">'+t("pendingSentNote")+'</p>'+invList+'</section>':'';
+      '<h2>'+t("draftInvites")+'</h2><p class="small">'+t("draftInviteNote")+'</p>'+draftList+
+      '<h2>'+t("pendingInvites")+'</h2><p class="small">'+t("pendingSentNote")+'</p>'+invList+'</section>':'';
     return inviteManage?inviteForm:"";
   }
   var EYE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
