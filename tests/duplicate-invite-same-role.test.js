@@ -2,8 +2,8 @@
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js");let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(read("index.html").includes("Version 4.74"),"version");
-ok(read("sw.js").includes("workhours-group-v308"),"cache");
+ok(read("index.html").includes("Version 4.75"),"version");
+ok(read("sw.js").includes("workhours-group-v309"),"cache");
 ok(auth.includes("function existingMemberSameRole"),"existing member check");
 ok(auth.includes("m.membership_id&&m.membership_org_id===org.id&&m.role===role"),"duplicate requires actual membership");
 ok(auth.includes('noMembership?"inviteeNoOrg"'),"no membership is not active");

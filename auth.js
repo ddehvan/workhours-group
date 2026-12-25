@@ -906,7 +906,7 @@
     var nav=bottomNavHtml(normalizeOrgTab());
     /* ورژن 3.78: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
     if(orgTab==="clock") return orgPanelsHtml() + myInvitesHtml() + nav;
-    return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"&&canInvite()?myInviteesHtml():"") + nav;
+    return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"&&canInvite()?myInviteesHtml()+inviteMembersHtml():"") + nav;
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
@@ -3927,8 +3927,10 @@
         (!m.membership_id && Number(m.pending_count||0)>0);
       /* Davoud Dec 23: no members list in Invitations; active
          invitees stay in دعوت‌شده‌های من here. */
-      return waiting || (selOrg ? m.membership_org_id===selOrg.id
-                    : !m.membership_org_id);
+      var inMembersSection=!!m.membership_id&&!isProgramManager()&&
+        (orgMemberRows||[]).some(function(x){return x.membership_id===m.membership_id;});
+      return !inMembersSection&&(waiting || (selOrg ? m.membership_org_id===selOrg.id
+                    : !m.membership_org_id));
     });
     if(!mine.length&&!inviteeLoadFailed&&!isProgramManager()&&canSeeOrgMembers())return "";
     var norm=mine.map(function(m){return {src:m,name:memberName(m),email:memberEmail(m),
@@ -3948,8 +3950,43 @@
     }).join(""):'<p class="small">'+t("noMyInvitees")+'</p>';
     return '<section class="card" id="myInviteesCard"><h2>'+t("myInvitees")+'</h2><p class="small">'+t("inviteeAllNote")+' '+t("inviteesRegisteredNote")+'</p>'+(inviteeLoadFailed&&!mine.length?'<div class="msg err" role="status">'+esc(t("inviteeLoadRetry"))+'</div>'+'<button class="bigBtn light" type="button" data-retry-invitees>'+t("inviteeRetry")+'</button>':'')+(mine.length?page.controls:"")+rows+(mine.length?page.footer:"")+'</section>';
   }
-  /* Davoud Dec 23: فهرست اعضا در دعوت‌ها نیست؛ اعضای مجموعه
-     در تعاریف است و دعوت‌شده‌های من در دعوت‌ها می‌ماند. */
+
+  /* Davoud Dec 24: «یک اعضای مجموعه هم در دعوت ها قرار بده
+     فقط قسمت مربوط به مجموعه و عضویت و ویرایش و حذف و دعوت
+     آنجا باشد». Membership only here: organization, role,
+     branch scope, inviter, invite/edit/remove. Access,
+     financial, clock and sales stay in تعاریف. Program manager
+     does not see organization members. */
+  function inviteMembersHtml(){
+    var o=activeOrg();
+    if(!o||isProgramManager()||!canSeeOrgMembers()) return "";
+    var rows=(orgMemberRows||[]).map(orgMemberAsMember).filter(function(m){
+      return !!m.membership_id&&m.membership_org_id===o.id&&isMyInviteeMember(m);
+    });
+    var norm=rows.map(function(m){return {src:m,name:memberName(m),email:memberEmail(m),
+      role:m.role||"",branchId:m.branch_id||((m.membership_branches||[])[0]||{}).branch_id||"",
+      branchIds:memberBranchIds(m)||[],
+      branchNames:branchNamesOf(memberBranchIds(m)),
+      inviter:[m.inviter_name,m.inviter_email].filter(Boolean).join(" · ")};});
+    var page=memberListPage("inviteMembers",norm);
+    var canEdit=canEditUsers();
+    var list=page.rows.length?page.rows.map(function(x){var m=x.src;
+      var name=memberName(m),email=memberEmail(m),blocked=memberBlocked(m);
+      var protectedManager=o.myRole==="assistant_manager"&&m.role==="manager";
+      var branches=branchNamesOf(memberBranchIds(m))||t("allBranches");
+      return '<div class="branchRow"><div><strong>'+esc(name||email)+'</strong> <span class="chip">'+t(blocked?"memberBlocked":"memberActive")+'</span>'+
+        '<div class="small">'+esc(email)+(email?' · ':'')+esc(roleLabelFor(o,m.role))+'</div>'+
+        '<div class="small">'+esc(o.name)+' · '+esc(branches)+
+        (x.inviter?' · '+esc(t("invitedByLabel"))+': '+esc(x.inviter):"")+'</div></div>'+
+        '<span>'+(canInvite()&&!protectedManager?'<button class="smallBtn" type="button" data-invite-member="'+esc(m.id)+'">'+t("sendInvitationBtn")+'</button> ':"")+
+        (canEdit&&!protectedManager?'<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editMember")+'</button> '+
+        '<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button>':"")+
+        '</span></div>'+
+        (editingMemberId===m.id?memberEditFormHtml(m):"");
+    }).join(""):'<p class="small">'+t("noOrgMembers")+'</p>';
+    return '<section class="card" id="inviteMembersCard"><h2>'+t("orgMembersTitle")+'</h2>'+
+      (rows.length?page.controls:"")+list+(rows.length?page.footer:"")+'</section>';
+  }
 
   /* ورژن 2.53: منوی تنظیمات برنامه قبلی عینا اینجا است — same
      fields/order/texts as workhours-mobile, for all users,
@@ -4230,7 +4267,7 @@
     return v;
   }
   function msgFallbackSection(){
-    var ids={invites:["inviteFormSection","myInviteesCard","myInvitesCard"],
+    var ids={invites:["inviteFormSection","inviteMembersCard","myInviteesCard","myInvitesCard"],
       orgs:["organizationsCard"],branches:["branchesCard"],
       access:["accessSettings"],
       settings:["appearanceCard"],
