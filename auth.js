@@ -901,15 +901,15 @@
       '<radialGradient id="walletCoinGrad" cx=".35" cy=".3" r=".85">' +
       '<stop offset="0" stop-color="#fff0a6"/><stop offset=".45" stop-color="#ffc61a"/><stop offset="1" stop-color="#dd8a00"/></radialGradient>' +
       '</defs>' +
+      '<g class="walletNarrow" transform="translate(49 0) scale(.8 1)">' +
       '<ellipse class="walletShadow" cx="246" cy="343" rx="205" ry="13"/>' +
-      '<rect class="walletRear" x="62" y="130" width="368" height="80" rx="30"/>' +
-      '<path class="walletOpening" d="M82 194q6-42 52-44h238q42 2 44 44z"/>' +
-      '<path class="walletBill" d="M108 194l96-34 8 34z"/><path class="walletBillLine" d="M126 188l72-24"/>' +
-      '<g transform="translate(145 58)"><g class="walletCoinSvg coin1"><circle r="34"/><circle class="walletCoinRing" r="25"/><text y="13">$</text></g></g>' +
-      '<g transform="translate(292 58)"><g class="walletCoinSvg coin2"><circle r="34"/><circle class="walletCoinRing" r="25"/><text y="13">$</text></g></g>' +
-      '<g transform="translate(392 96)"><g class="walletCoinSvg coin3"><circle r="30"/><circle class="walletCoinRing" r="22"/><text y="12">$</text></g></g>' +
-      '<path class="walletSpark spark1" d="M342 154l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>' +
-      '<path class="walletSpark spark2" d="M372 176l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>' +
+      '<rect class="walletRear" x="62" y="85" width="368" height="125" rx="30"/>' +
+      '<path class="walletOpening" d="M82 194q6-87 52-89h238q42 2 44 89z"/>' +
+      '<path class="walletBill" d="M108 194l96-52 8 52z"/><path class="walletBillLine" d="M126 188l72-36"/></g>' +
+      '<g transform="translate(140 58)"><g class="walletCoinSvg coin1"><circle r="32"/><circle class="walletCoinRing" r="24"/><text y="12">$</text></g></g>' +
+      '<g transform="translate(248 58)"><g class="walletCoinSvg coin2"><circle r="44"/><circle class="walletCoinRing" r="34"/><text y="16">$</text></g></g>' +
+      '<g transform="translate(348 58)"><g class="walletCoinSvg coin3"><circle r="34"/><circle class="walletCoinRing" r="25"/><text y="13">$</text></g></g>' +
+      '<g class="walletNarrow" transform="translate(49 0) scale(.8 1)">' +
       '<rect class="walletFront" x="24" y="176" width="438" height="164" rx="34"/>' +
       '<path class="walletFold" d="M58 176h36v164H58q-34 0-34-34v-96q0-34 34-34z"/>' +
       '<path class="walletStitch walletStitchTop" d="M100 198h326"/><path class="walletHighlight" d="M104 188h310"/>' +
@@ -919,7 +919,7 @@
       '<path class="walletStitch walletStitchBottom" d="M100 322h326"/>' +
       '<rect class="walletStrap" x="322" y="238" width="150" height="64" rx="32"/>' +
       '<path class="walletStitch walletStrapStitch" d="M350 252h82M350 288h82"/>' +
-      '<circle class="walletButton" cx="392" cy="270" r="20"/><circle class="walletButtonInner" cx="392" cy="270" r="8"/>' +
+      '<circle class="walletButton" cx="392" cy="270" r="20"/><circle class="walletButtonInner" cx="392" cy="270" r="8"/></g>' +
       '</svg></span>';
   }
   function serverLoadingHtml(){ return walletLoadingHtml(); }
