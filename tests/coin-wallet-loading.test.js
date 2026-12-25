@@ -17,7 +17,7 @@ ok(!css.includes("#1db3a8")&&!css.includes("#0b6f78"),"no fixed teal wallet colo
 // No visible checking-server text while loading; aria-label only.
 ok(!a.includes('serverLoadingHtml() + \'\' + t("checking")'),"no checking text in header loading");
 ok(!a.includes('esc(t("checking")) + "</p>"'),"no checking text in card loading");
-ok(a.includes('aria-label="\' + esc(t("checking"))'),"checking only as aria label");
+ok(a.includes('el.setAttribute("aria-label", t("checking"))'),"checking only as aria label");
 ok(a.includes('statusKey === "checking" ? ""'),"signed-out checking status hidden");
 ok(!a.includes('status || t("checking")'),"failure fallback is not checking text");
 // Every time-consuming foreground operation is tracked centrally.
@@ -32,16 +32,21 @@ ok(a.includes("function localLoadingBusy()"),"local waits tracked");
 for(const flag of ["clockPhotoCapturing","clockBusy","saleBusy","payItemBusy","manualClockBusy","specialCommissionBusy","resetBusy","backupState.busy","inviteEmailState","clockPhotoBusy"])
   ok(a.includes(flag),"local busy flag "+flag);
 ok(a.includes("syncGlobalLoading();"),"badge synced on render");
-ok(a.includes("path&&clockPhotoBusy[path]?walletLoadingHtml()"),"photo placeholder animation");
-ok(a.includes('walletLoadingLine'),"camera wait animation");
+ok(!a.includes("path&&clockPhotoBusy[path]?walletLoadingHtml()"),"no inline photo wallet");
+ok(!a.includes("walletLoadingLine"),"no inline camera wallet");
 // Retry only after failure.
 ok(a.includes("serverCheckFailed"),"failure state");
 const card=a.slice(a.indexOf("function spacesHtml()"),a.indexOf("function selectedOrg()"));
-ok(card.indexOf("retryLoadBtn")<card.indexOf("serverChecking"),"retry only in failure branch");
+ok(card.includes("serverCheckFailed")&&card.includes("retryLoadBtn")&&!card.includes("serverChecking"),"retry only in failure branch");
 ok(a.includes('open?"clockOutBtn":"clockInBtn"'),"clock in/out fixed classes");
 ok(css.includes("#clockPunchBtn.clockInBtn")&&css.includes("#16a34a"),"clock-in fixed green");
 ok(css.includes("#clockPunchBtn.clockOutBtn")&&css.includes("#dc2626"),"clock-out fixed red");
+ok(css.includes(".globalWalletLoading{position:fixed;inset:0"),"one wallet centred on screen");
+ok(css.includes("width:168px;height:138px"),"wallet three times base size");
+ok(css.includes("walletCoinDropBig"),"big coin drop");
+ok(a.includes("initialServerCheck"),"first check uses the one global wallet");
+ok(!a.includes("inlineServerCheck"),"no inline server-check wallet");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.07":"Version 4.97"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v201":"workhours-group-v331"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.08":"Version 4.98"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v202":"workhours-group-v332"),"cache");
 console.log("coin-wallet-loading",n,"passed");

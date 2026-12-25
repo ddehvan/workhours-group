@@ -579,9 +579,23 @@ details>summary>h2,details>summary>h3,.plainFoldTitle>h2,.plainFoldTitle>h3{marg
 .walletPocket:after{content:"";position:absolute;left:3px;top:3px;width:4px;height:4px;border-radius:50%;background:var(--th-accent2)}
 .walletStrap{position:absolute;right:0;top:9px;width:9px;height:13px;border-radius:5px 0 0 5px;background:var(--th-head2);border:1.5px solid var(--th-dark);border-right:0;z-index:1}
 .walletStrap:after{content:"";position:absolute;right:2px;top:4px;width:5px;height:5px;border-radius:50%;background:#ffd54d;border:1px solid #c88700}
-.globalWalletLoading{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;align-items:center;justify-content:center;padding:8px 16px;border-radius:999px;background:linear-gradient(150deg,#ffffff,var(--th-card2));border:1.5px solid var(--th-border);box-shadow:0 8px 24px var(--th-shadow);pointer-events:none}
+.globalWalletLoading{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.globalWalletLoading .walletLoading{width:168px;height:138px;border-radius:36px;background:linear-gradient(150deg,#ffffff,var(--th-card2));border:2px solid var(--th-border);box-shadow:0 14px 36px var(--th-shadow)}
+.globalWalletLoading .walletCoin{width:45px;height:45px;border-width:3px}
+.globalWalletLoading .walletCoin.coin1{left:24px}
+.globalWalletLoading .walletCoin.coin2{left:63px}
+.globalWalletLoading .walletCoin.coin3{left:102px}
+.globalWalletLoading .walletBody{left:9px;right:9px;bottom:6px;height:81px;border-width:6px;border-radius:18px 27px 27px 18px}
+.globalWalletLoading .walletBody:before{left:15px;right:15px;top:6px;height:21px}
+.globalWalletLoading .walletBody:after{inset:15px 12px 12px;border-width:3px;border-radius:18px}
+.globalWalletLoading .walletPocket{right:21px;top:39px;width:51px;height:30px;border-width:3px;border-radius:15px}
+.globalWalletLoading .walletPocket:after{left:9px;top:9px;width:12px;height:12px}
+.globalWalletLoading .walletStrap{top:27px;width:27px;height:39px;border-width:3px;border-radius:15px 0 0 15px}
+.globalWalletLoading .walletStrap:after{right:6px;top:12px;width:15px;height:15px;border-width:2px}
 .globalWalletLoading[hidden]{display:none}
 @keyframes walletCoinDrop{0%{transform:translateY(-3px) scale(.82);opacity:0}18%{opacity:1}62%{transform:translateY(17px) scale(1);opacity:1}78%,100%{transform:translateY(22px) scale(.72);opacity:0}}
+.globalWalletLoading .walletCoin{animation-name:walletCoinDropBig}
+@keyframes walletCoinDropBig{0%{transform:translateY(-9px) scale(.82);opacity:0}18%{opacity:1}62%{transform:translateY(51px) scale(1);opacity:1}78%,100%{transform:translateY(66px) scale(.72);opacity:0}}
 @media (prefers-reduced-motion:reduce){.walletCoin{animation-duration:2.7s}}
 
 /* Davoud Dec 25: clock-in is always green and clock-out always

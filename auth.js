@@ -904,8 +904,8 @@
      "checking server" text beside it. Network waits come from
      supabase-client (wg-loading); local waits (camera/GPS, email,
      backup, saves) are read from the busy flags on every render.
-     The first signed-in server check already shows the animation
-     in the header/card, so the floating badge stays out of its way. */
+     Only one wallet is shown, centred and three times the base
+     size; there are no inline copies in header, card or photo. */
   var networkLoading = false;
   function localLoadingBusy(){
     if (typeof clockPhotoCapturing !== "undefined" && clockPhotoCapturing)
@@ -942,17 +942,16 @@
       document.body.appendChild(el);
     }
     el.setAttribute("aria-label", t("checking"));
-    var inlineServerCheck = !spaces && !serverCheckFailed &&
-      typeof WGSupa !== "undefined" && WGSupa.user();
-    el.hidden = inlineServerCheck ||
-      !(networkLoading || localLoadingBusy());
+    var initialServerCheck = !spaces && !serverCheckFailed;
+    el.hidden = !(initialServerCheck || networkLoading ||
+      localLoadingBusy());
   }
   window.addEventListener("wg-loading", function (event) {
     networkLoading = !!(event && event.detail && event.detail.active);
     syncGlobalLoading();
   });
   function headerSpacesHtml() {
-    if (!spaces) return serverCheckFailed ? '<p class="small headerSpacesChecking">' + esc(status || t("errAuthGeneric")) + "</p>" : '<p class="small headerSpacesChecking" role="status" aria-busy="true" aria-label="' + esc(t("checking")) + '">' + serverLoadingHtml() + "</p>";
+    if (!spaces) return serverCheckFailed ? '<p class="small headerSpacesChecking">' + esc(status || t("errAuthGeneric")) + "</p>" : "";
     if (accountBlocked || spaces.blocked)
       return '<div class="msg err" role="status">' + esc(t("blockedLoginMsg")) + "</div>";
     var orgs = spaces.orgs || [];
@@ -968,13 +967,11 @@
     el.innerHTML=u?headerSpacesHtml():"";
   }
   function spacesHtml() {
-    if (!spaces) return '<section class="card" id="serverCheckCard" data-no-fold="1">' +
-      (serverCheckFailed
-        ? '<p class="small" role="status">' + esc(status || t("errAuthGeneric")) + "</p>" +
-          '<button class="bigBtn" id="retryLoadBtn" type="button">' +
-          esc(t("geofenceLocationRetry")) + "</button>"
-        : '<p class="small serverChecking" role="status" aria-busy="true" aria-label="' + esc(t("checking")) + '">' +
-          serverLoadingHtml() + "</p>") + "</section>";
+    if (!spaces) return serverCheckFailed ?
+      '<section class="card" id="serverCheckCard" data-no-fold="1">' +
+        '<p class="small" role="status">' + esc(status || t("errAuthGeneric")) + "</p>" +
+        '<button class="bigBtn" id="retryLoadBtn" type="button">' +
+        esc(t("geofenceLocationRetry")) + "</button></section>" : "";
     var nav=bottomNavHtml(normalizeOrgTab());
     /* ورژن 3.78: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
     if(orgTab==="clock") return orgPanelsHtml() + myInvitesHtml() + nav;
@@ -2433,7 +2430,7 @@
     var url=path?clockPhotoUrls[path]:"";
     var photo=url?
       '<figure class="clockPunchPhoto"><button type="button" class="clockPunchPhotoBtn" data-clock-photo="'+esc(path)+'" data-clock-photo-label="'+esc(photoLabel)+'" aria-label="'+esc(t("viewPhoto"))+': '+esc(photoLabel)+'"><img src="'+esc(url)+'" alt="'+esc(photoLabel)+'"></button><figcaption>'+esc(photoLabel)+'</figcaption></figure>':
-      '<div class="clockPunchPhoto clockPunchPhotoEmpty" aria-label="'+esc(photoLabel)+'"><span>'+esc(photoLabel)+'</span>'+(path&&clockPhotoBusy[path]?walletLoadingHtml():'<b>—</b>')+'</div>';
+      '<div class="clockPunchPhoto clockPunchPhotoEmpty" aria-label="'+esc(photoLabel)+'"><span>'+esc(photoLabel)+'</span>'+'<b>—</b>' +'</div>';
     return '<section class="clockPunch"><div class="clockPunchHead"><span>'+esc(label)+'</span><b dir="ltr">'+esc(time)+'</b></div>'+photo+clockMapHtml(lat,lng,mapLabel)+'</section>';
   }
   function periodShortLabel(period,key){
@@ -3151,7 +3148,7 @@
     var status=open?t("clockWorking"):t("clockNotIn");
     var previewHtml="";
     if(clockPhotoCapturing)
-      previewHtml='<div class="clockPhotoPreview" id="clockPhotoPreview" role="status"><p class="walletLoadingLine">'+walletLoadingHtml()+'<span>'+esc(t("clockPhotoTaking"))+'</span></p></div>';
+      previewHtml='<div class="clockPhotoPreview" id="clockPhotoPreview" role="status"><p>'+esc(t("clockPhotoTaking"))+'</p></div>';
     else if(clockPhotoPreview&&clockPhotoPreview.orgId===o.id)
       previewHtml='<div class="clockPhotoPreview" id="clockPhotoPreview"><h3>'+esc(t("clockPhotoPreview"))+'</h3>'+
         '<img class="clockPhotoNoCallout" src="'+esc(clockPhotoPreview.url)+'" alt="'+esc(t("clockPhotoPreview"))+'" draggable="false">'+
