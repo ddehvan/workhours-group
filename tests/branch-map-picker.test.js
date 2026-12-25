@@ -32,11 +32,19 @@ ok(a.includes('map.on("click"')&&a.includes('map.easeTo({center:[e.lngLat.lng,e.
 ok(a.includes('state.selected={lat:center.lat,lng:center.lng}'),'selected coordinates are map center');
 ok(a.includes('pin.style.left="50%"')&&a.includes('pin.style.top="50%"'),'marker fixed at picker center');
 ok(css.includes('.branchMapPin{position:absolute;left:50%;top:50%'),'fixed center marker styling');
-ok(css.includes('width:42px;height:42px;margin:-20px 0 0 -21px'),'marker centre aligned to map centre, not pin tip');
-ok(css.includes('.branchMapPin span::after')&&css.includes('margin:11px auto'),'marker inner point centred in marker');
+ok(css.includes('width:42px;height:42px;margin:-48px 0 0 -21px'),'marker raised above exact point');
+ok(css.includes('.branchMapPin span{display:block;width:34px;height:34px'),'marker geometry known');
 ok(a.includes('branchMapExactPoint')&&a.includes('exactPoint.style.left="50%"')&&a.includes('exactPoint.style.top="50%"'),'exact point fixed at selected map centre');
-ok(css.includes('.branchMapExactPoint{position:absolute;left:50%;top:50%;z-index:6')&&css.includes('transform:translate(-50%,-50%)')&&css.includes('background:#d90000'),'exact centre dot contrasting and centred');
-ok(css.includes('.branchMapExactPoint::before')&&css.includes('.branchMapExactPoint::after'),'exact centre crosshair');
+ok(css.includes('.branchMapExactPoint{position:absolute;left:50%;top:50%;z-index:6;width:16px;height:16px;transform:translate(-50%,-50%)')&&css.includes('background:#d90000'),'simple red exact dot centred on map centre');
+ok(!css.includes('.branchMapExactPoint::before')&&!css.includes('.branchMapExactPoint::after'),'no crosshair or target rings obscuring exact dot');
+// Geometry: 34px rotated pin span centre is 17px from pin top; its tip is
+// 17 + 34/sqrt(2) = 41.04px from pin top. Pin top is 48px above map centre,
+// so tip is 6.96px above centre and touches the 16px dot (top at -8px)
+// with about 1px overlap, leaving the dot centre uncovered.
+const pinTipY=-48+17+34/Math.SQRT2;
+ok(Math.abs(pinTipY+6.96)<0.01,'pin tip just above exact dot centre');
+ok(pinTipY>=-8&&pinTipY<0,'pin tip touches dot without covering its centre');
+ok(css.includes('.branchMapRadiusCircle{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%)'),'radius circle centre matches red dot centre');
 ok(str.fa.mapHint.includes('نشانگر ثابت'),'Persian fixed-marker hint');
 ok(a.includes('map.dragRotate.disable()'),'map rotation disabled while panning');
 const bundle=fs.readFileSync(path.join(root,'hatch-maps.js'),'utf8');
@@ -161,6 +169,6 @@ ok(mapSearchUrl('Yonge',center,'en').includes('accept-language=en'),'search URL 
 const parts=mapSuggestionParts({name:'Berre Furniture',display_name:'Berre Furniture, Richmond Hill, Ontario, L4C 3P5, Canada',address:{city:'Richmond Hill',state:'Ontario',postcode:'L4C 3P5',country:'Canada'}});
 ok(parts.primary==='Berre Furniture'&&parts.secondary.includes('L4C 3P5'),'suggestion primary secondary parts');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.27':'Version 5.17'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v221':'workhours-group-v351'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.28':'Version 5.18'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v222':'workhours-group-v352'),'cache bumped');
 console.log('branch-map-picker',n,'checks passed');
