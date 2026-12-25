@@ -516,3 +516,10 @@ details[open]>summary{margin-bottom:var(--panel-gap)}
 @media(min-width:700px){
  .clockPunch .clockMapLink,.clockEditMaps .clockMapLink{font-size:14px}
 }
+/* Davoud Dec 24: collapsible heading text and arrow are exactly
+   vertically centred in the closed drawer and in an open heading. */
+details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOuterFold:not([open]),details.memberNestedFold:not([open]){display:flex;align-items:center}
+details.sectionFold:not([open])>summary,details.reportFold:not([open])>summary,details.memberOuterFold:not([open])>summary,details.memberNestedFold:not([open])>summary{flex:1 1 auto;width:100%}
+.sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary{align-items:center}
+.sectionFold>summary>h2,.sectionFold>summary>h3,.reportFold>summary>h2,.reportFold>summary>h3,.memberOuterFold>summary>h2,.memberNestedFold>summary>h3{display:flex;align-items:center;min-height:54px;margin:0}
+.sectionFold>summary::after,.reportFold>summary::after,.memberOuterFold>summary::after,.memberNestedFold>summary::after{align-self:center;line-height:1}
