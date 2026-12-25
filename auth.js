@@ -4504,6 +4504,32 @@
     }
     return (appLanguage==="fa"||appLanguage==="ar")?"rtl":"ltr";
   }
+  function mapKeyboardDirection(data){
+    /* Direction evidence comes from a keyboard/input event, not from
+       whatever text happens to remain in the field. */
+    var value=String(data||"");
+    for(var i=0;i<value.length;i++){
+      var code=value.charCodeAt(i);
+      if((code>=0x0590&&code<=0x08ff)||(code>=0xfb1d&&code<=0xfdff)||
+        (code>=0xfe70&&code<=0xfeff))return "rtl";
+      if((code>=48&&code<=57)||(code>=65&&code<=90)||
+        (code>=97&&code<=122)||code>=0x00c0)return "ltr";
+    }
+    return null;
+  }
+  function mapSearchDirectionAfterEvent(current,data,inputType){
+    if(inputType&&inputType!=="insertText"&&
+      inputType!=="insertCompositionText")return current;
+    return mapKeyboardDirection(data)||current;
+  }
+  function mapKeyboardLayoutDirection(values){
+    var rtl=0,ltr=0;
+    (values||[]).forEach(function(value){
+      var dir=mapKeyboardDirection(value);
+      if(dir==="rtl")rtl++;else if(dir==="ltr")ltr++;
+    });
+    return rtl>ltr?"rtl":(ltr>rtl?"ltr":null);
+  }
   function normalizeMapSearchQuery(query){
     var value=String(query||"").trim().replace(/\s+/g," ");
     var compact=value.replace(/[\s-]+/g,"").toUpperCase();
@@ -4712,6 +4738,9 @@
       if(state.map&&state.map.destroy)state.map.destroy();
       state.map=null; state.nativeMap=null;
       document.removeEventListener("keydown",onKey,true);
+      if(navigator.keyboard&&navigator.keyboard.removeEventListener)
+        navigator.keyboard.removeEventListener("layoutchange",
+          onKeyboardLayoutChange);
       window.removeEventListener("resize",positionPin);
       if(wrap.parentNode)wrap.parentNode.removeChild(wrap);
       document.body.classList.remove("branchMapOpen");
@@ -4749,14 +4778,42 @@
           mount();
         }
       };});
+    var searchDirection=mapTextDirection("",lang());
     function applySearchDirection(){
-      /* Typing is free in any language; direction follows the text.
-         Empty follows the app language. Address results stay English. */
-      var dir=mapTextDirection(searchInput.value,lang());
-      searchInput.dir=dir;
-      searchInput.style.textAlign=dir==="rtl"?"right":"left";
-      return dir;
+      /* Davoud: keyboard language, not remaining text. This state is
+         retained after deleting/clearing until opposite-script input. */
+      searchInput.dir=searchDirection;
+      searchInput.style.textAlign=searchDirection==="rtl"?"right":"left";
+      return searchDirection;
     }
+    function setSearchDirection(dir){
+      if(dir!=="rtl"&&dir!=="ltr")return searchDirection;
+      searchDirection=dir;
+      return applySearchDirection();
+    }
+    function noteKeyboardInput(data,inputType){
+      return setSearchDirection(mapSearchDirectionAfterEvent(
+        searchDirection,data,inputType));
+    }
+    function probeKeyboardLayout(){
+      /* Keyboard API layout maps exist in some desktop browsers. Phone
+         browsers generally do not expose virtual-keyboard language. */
+      if(state.closed||!navigator.keyboard||
+        typeof navigator.keyboard.getLayoutMap!=="function")return;
+      try{
+        navigator.keyboard.getLayoutMap().then(function(layout){
+          if(state.closed||!layout||typeof layout.forEach!=="function")
+            return;
+          var values=[];
+          layout.forEach(function(value){values.push(value);});
+          setSearchDirection(mapKeyboardLayoutDirection(values));
+        }).catch(function(){});
+      }catch(e){}
+    }
+    function onKeyboardLayoutChange(){probeKeyboardLayout();}
+    if(navigator.keyboard&&navigator.keyboard.addEventListener)
+      navigator.keyboard.addEventListener("layoutchange",
+        onKeyboardLayoutChange);
     function closeSuggestions(){
       results.hidden=true; results.innerHTML=""; searchActive=-1;
       searchInput.setAttribute("aria-expanded","false");
@@ -4857,9 +4914,22 @@
           return done;
         });
     }
-    applySearchDirection();
-    searchInput.addEventListener("input",function(){
-      applySearchDirection(); showMsg("");
+    applySearchDirection(); probeKeyboardLayout();
+    searchInput.addEventListener("beforeinput",function(e){
+      noteKeyboardInput(e.data,e.inputType);
+    });
+    ["compositionstart","compositionupdate","compositionend"].forEach(
+      function(type){
+        searchInput.addEventListener(type,function(e){
+          noteKeyboardInput(e.data,"insertCompositionText");
+        });
+      });
+    searchInput.addEventListener("paste",function(){
+      /* Paste/autofill is not keyboard-language evidence. */
+      applySearchDirection();
+    });
+    searchInput.addEventListener("input",function(e){
+      noteKeyboardInput(e.data,e.inputType); showMsg("");
       if(searchTimer)clearTimeout(searchTimer);
       var q=normalizeMapSearchQuery(searchInput.value);
       if(q.length<3){searchSeq++;closeSuggestions();return;}
@@ -4868,11 +4938,13 @@
       },350);
     });
     searchInput.addEventListener("focus",function(){
+      probeKeyboardLayout();
       if(searchRows.length&&
         normalizeMapSearchQuery(searchInput.value).length>=3)
         renderSuggestions();
     });
     searchInput.addEventListener("keydown",function(e){
+      if(e.key&&e.key.length===1)noteKeyboardInput(e.key,"insertText");
       if(e.key==="ArrowDown"||e.key==="ArrowUp"){
         if(results.hidden||!searchRows.length)return;
         e.preventDefault();
