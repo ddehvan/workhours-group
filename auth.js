@@ -892,11 +892,35 @@
      شخص در گزارش هم همیشه دیده می‌شود و تاشو نیست. */
   function walletLoadingHtml(){
     return '<span class="walletLoading" aria-hidden="true">' +
-      '<span class="walletCoin coin1"></span>' +
-      '<span class="walletCoin coin2"></span>' +
-      '<span class="walletCoin coin3"></span>' +
-      '<span class="walletBody"><span class="walletPocket"></span>' +
-      '<span class="walletStrap"></span></span></span>';
+      '<svg class="walletLoadingSvg" viewBox="0 0 490 360" focusable="false">' +
+      '<defs>' +
+      '<linearGradient id="walletFrontGrad" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="var(--th-accent)"/><stop offset=".55" stop-color="var(--th-accent2)"/><stop offset="1" stop-color="var(--th-dark)"/></linearGradient>' +
+      '<linearGradient id="walletRearGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="var(--th-accent2)"/><stop offset="1" stop-color="var(--th-dark)"/></linearGradient>' +
+      '<radialGradient id="walletCoinGrad" cx=".35" cy=".3" r=".85">' +
+      '<stop offset="0" stop-color="#fff0a6"/><stop offset=".45" stop-color="#ffc61a"/><stop offset="1" stop-color="#dd8a00"/></radialGradient>' +
+      '</defs>' +
+      '<ellipse class="walletShadow" cx="246" cy="343" rx="205" ry="13"/>' +
+      '<rect class="walletRear" x="62" y="130" width="368" height="80" rx="30"/>' +
+      '<path class="walletOpening" d="M82 194q6-42 52-44h238q42 2 44 44z"/>' +
+      '<path class="walletBill" d="M108 194l96-34 8 34z"/><path class="walletBillLine" d="M126 188l72-24"/>' +
+      '<g transform="translate(145 58)"><g class="walletCoinSvg coin1"><circle r="34"/><circle class="walletCoinRing" r="25"/><text y="13">$</text></g></g>' +
+      '<g transform="translate(292 58)"><g class="walletCoinSvg coin2"><circle r="34"/><circle class="walletCoinRing" r="25"/><text y="13">$</text></g></g>' +
+      '<g transform="translate(392 96)"><g class="walletCoinSvg coin3"><circle r="30"/><circle class="walletCoinRing" r="22"/><text y="12">$</text></g></g>' +
+      '<path class="walletSpark spark1" d="M342 154l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>' +
+      '<path class="walletSpark spark2" d="M372 176l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>' +
+      '<rect class="walletFront" x="24" y="176" width="438" height="164" rx="34"/>' +
+      '<path class="walletFold" d="M58 176h36v164H58q-34 0-34-34v-96q0-34 34-34z"/>' +
+      '<path class="walletStitch walletStitchTop" d="M100 198h326"/><path class="walletHighlight" d="M104 188h310"/>' +
+      '<path class="walletStitch walletStitchLeft" d="M48 214v104M74 214v104"/>' +
+      '<path class="walletCardLine" d="M122 252h188M122 292h188"/>' +
+      '<path class="walletCardLight" d="M122 258h188M122 298h188"/>' +
+      '<path class="walletStitch walletStitchBottom" d="M100 322h326"/>' +
+      '<rect class="walletStrap" x="322" y="238" width="150" height="64" rx="32"/>' +
+      '<path class="walletStitch walletStrapStitch" d="M350 252h82M350 288h82"/>' +
+      '<circle class="walletButton" cx="392" cy="270" r="20"/><circle class="walletButtonInner" cx="392" cy="270" r="8"/>' +
+      '</svg></span>';
   }
   function serverLoadingHtml(){ return walletLoadingHtml(); }
   /* Davoud Dec 25: the approved coins-into-wallet animation is the
