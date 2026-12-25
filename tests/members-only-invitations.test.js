@@ -34,7 +34,12 @@ ok(a.includes('noInvitedMembers:"کسی را دعوت نکرده اید."'),"pro
 ok(a.includes('noOrgMembers:"عضوی وجود ندارد."'),"other authorized empty members text");
 ok(sec.includes('t(isProgramManager()?"noInvitedMembers":"noOrgMembers")'),"empty members text by role");
 ok(!/زیر شما|below you|under you/.test(a),"no under-you wording anywhere");
+ok(a.includes('o.myRole==="accountant"'),"accountant sees members section");
+ok(!sec.includes("isMyInviteeMember(m)"),"authorized viewer sees all members including self manager and non-subordinates");
+ok(a.includes('["manager","assistant_manager","sales_manager"].indexOf(o.myRole)<0'),"accountant and others view-only");
+ok(sql.includes("me.role in ('accountant', 'sales_manager')"),"server returns all members to accountant and sales manager");
+ok(sql.includes("can_act_on_org_member")&&sql.includes("me.role in ('manager', 'assistant_manager',"),"server strict action hierarchy");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.14":"Version 5.04"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v208":"workhours-group-v338"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.16":"Version 5.06"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v210":"workhours-group-v340"),"cache");
 console.log("invite-members-authorized",n,"passed");

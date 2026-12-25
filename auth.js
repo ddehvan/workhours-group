@@ -1204,7 +1204,32 @@
      و بلاک دارد. مدیر برنامه فقط مدیر و معاونانی را می‌بیند
      که خودش دعوت کرده است، نه بقیه اعضا را. */
   function canSeeInviteMembers(){ var o=activeOrg();
-    return !!(o&&(isProgramManager()||canEditUsers())); }
+    return !!(o&&!isOrgBlocked(o)&&(isProgramManager()||canEditUsers()||
+      o.myRole==="accountant"||o.myRole==="sales_manager")); }
+  /* Davoud Dec 25: a member who is not a subordinate is still
+     visible, view-only. Remove-from-organization, edit-invitation
+     and block are only for the organization manager, assistant
+     manager and sales manager, and only on subordinates, never
+     on superiors or self. The program manager keeps only the
+     managers/deputies he invited. */
+  function canActOnInviteMember(m,allRows){
+    var o=activeOrg(),u=WGSupa.user()||{};
+    if(!o||!m||m.user_id===u.id) return false;
+    if(isProgramManager()) return (m.role==="manager"||m.role==="assistant_manager")&&
+      (m.invited_by===u.id||String(m.inviter_email||"").toLowerCase()===
+        String(u.email||"").toLowerCase());
+    if(["manager","assistant_manager","sales_manager"].indexOf(o.myRole)<0)
+      return false;
+    if(roleRankOf(o,m.role)<=roleRankOf(o,o.myRole)) return false;
+    if(o.myRole==="manager") return true;
+    var byUser={};(allRows||[]).forEach(function(x){if(x.user_id)byUser[x.user_id]=x;});
+    var cur=m,seen={};
+    while(cur&&cur.invited_by&&!seen[cur.invited_by]){
+      if(cur.invited_by===u.id) return true;
+      seen[cur.invited_by]=1;cur=byUser[cur.invited_by];
+    }
+    return false;
+  }
   function canSelectReportPhotoLanguage(){ var o=activeOrg();
     if(!(spaces&&o)||spaces.owner||isOrgBlocked(o)) return false;
     if(o.myRole==="manager") return true;
@@ -2045,12 +2070,11 @@
   function removeSelectedMemberHtml(o){
     /* Davoud Dec 24: «حذف از مجموعه» at the bottom of
        تنظیمات کاربر و نقش, for the selected member only. */
-    if(!o||!spaces||spaces.owner||!canEditUsers()) return "";
+    if(!o||!spaces||spaces.owner) return "";
     var row=(orgMemberRows||[]).find(function(m){return m.membership_id===accessPersonSel;});
     var m=row?orgMemberAsMember(row):(memberRows||[]).find(function(x){return x.membership_id===accessPersonSel;});
-    var me=(WGSupa.user()||{}).id;
-    if(!m||!m.membership_id||m.user_id===me) return "";
-    if(o.myRole==="assistant_manager"&&m.role==="manager") return "";
+    if(!m||!m.membership_id) return "";
+    if(!canActOnInviteMember(m,(orgMemberRows||[]).map(orgMemberAsMember))) return "";
     return '<button class="bigBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeFromOrg")+'</button>';
   }
   function accessHtml(o){
@@ -4070,7 +4094,7 @@
     if(!o||!canSeeInviteMembers()) return "";
     var sourceRows=(inviteMemberRows&&inviteMemberRows.length)?inviteMemberRows:(inviteMemberLoadFailed?(orgMemberRows||[]):[]);
     var rows=sourceRows.map(orgMemberAsMember).filter(function(m){
-      return !!m.membership_id&&m.membership_org_id===o.id&&isMyInviteeMember(m)&&
+      return !!m.membership_id&&m.membership_org_id===o.id&&
         (!isProgramManager()||((m.role==="manager"||m.role==="assistant_manager")&&
           (m.invited_by===(WGSupa.user()||{}).id||
            String(m.inviter_email||"").toLowerCase()===
@@ -4082,20 +4106,19 @@
       branchNames:branchNamesOf(memberBranchIds(m)),
       inviter:[m.inviter_name,m.inviter_email].filter(Boolean).join(" · ")};});
     var page=memberListPage("inviteMembers",norm);
-    var canEdit=canSeeInviteMembers();
     var list=page.rows.length?page.rows.map(function(x){var m=x.src;
       var name=memberName(m),email=memberEmail(m),blocked=memberBlocked(m);
-      var protectedManager=m.role==="manager"&&!isProgramManager();
+      var canEdit=canActOnInviteMember(m,rows);
       var branches=isProgramManager()?"":(branchNamesOf(memberBranchIds(m))||t("allBranches"));
       return '<div class="branchRow"><div><strong>'+esc(name||email)+'</strong> <span class="chip">'+t(blocked?"memberBlocked":"memberActive")+'</span>'+
         '<div class="small">'+esc(email)+(email?' · ':'')+esc(roleLabelFor(o,m.role))+'</div>'+
         '<div class="small">'+esc(o.name)+(branches?' · '+esc(branches):"")+
         (x.inviter?' · '+esc(t("invitedByLabel"))+': '+esc(x.inviter):"")+'</div></div>'+
-        '<span>'+(canEdit&&!protectedManager?'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button> '+
+        '<span>'+(canEdit?'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button> '+
         '<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editInvitation")+'</button> '+
         '<button class="smallBtn" type="button" data-block-member="'+esc(m.id)+'">'+t(blocked?"unblockMember":"blockMember")+'</button>':"")+
         '</span></div>'+
-        (editingMemberId===m.id&&canEdit&&!protectedManager?memberEditFormHtml(m,false,true):"");
+        (editingMemberId===m.id&&canEdit?memberEditFormHtml(m,false,true):"");
     }).join(""):'<p class="small">'+t(isProgramManager()?"noInvitedMembers":"noOrgMembers")+'</p>';
     return '<section class="card" id="inviteMembersCard"><h2>'+t("orgMembersTitle")+'</h2>'+
       (rows.length?page.controls:"")+list+(rows.length?page.footer:"")+'</section>';
