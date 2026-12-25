@@ -10,13 +10,13 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const dev = client.includes("wg-dev-supa-session");
 const KEY = dev ? "wg-dev-supa-session" : "wg-supa-session";
-const expected = dev ? "3.12" : "5.02";
+const expected = dev ? "3.13" : "5.03";
 
 t("canonical version", (app.match(/WG_APP_VERSION = "([0-9.]+)"/) || [])[1] === expected);
 const labels = [...app.matchAll(/"version": "[^"]*?([0-9]+\.[0-9]+)"/g)].map(m => m[1]);
 t("all 14 localized labels match", labels.length === 14 && labels.every(v => v === expected));
 t("index version matches", index.includes(expected));
-t("cache bumped", sw.includes(dev ? "workhours-group-dev-v206" : "workhours-group-v336"));
+t("cache bumped", sw.includes(dev ? "workhours-group-dev-v207" : "workhours-group-v337"));
 t("forgot button on sign-in", auth.includes('id="supaForgot"') && auth.includes('t("forgotPassword")'));
 t("forgot email form", auth.includes('id="supaResetSend"') && auth.includes('t("resetPasswordNote")'));
 t("recovery new-password form", auth.includes('passwordField("resetPass"') &&

@@ -2,7 +2,7 @@ const fs=require("fs"),path=require("path");const root=path.join(__dirname,"..")
 ok(!a.includes("function myInviteesHtml"),"my invitees section removed");
 ok(!a.includes('id="myInviteesCard"'),"my invitees card removed");
 ok(a.includes('orgTab==="invites"?inviteMembersHtml():""'),"members section replaces my invitees");
-ok(a.includes("function canSeeInviteMembers(){ return canEditUsers(); }"),"only member-management access sees section");
+ok(a.includes("isProgramManager()||canEditUsers()"),"member-management access or program manager sees section");
 const sec=a.slice(a.indexOf("function inviteMembersHtml"),a.indexOf("function ps(key)",a.indexOf("function inviteMembersHtml")));
 ok(sec.includes("!canSeeInviteMembers()"),"section gate");
 ok(sec.includes('t("orgMembersTitle")'),"members title");
@@ -11,7 +11,8 @@ ok(sec.includes("data-edit-member")&&sec.includes('t("editInvitation")'),"edit-i
 ok(sec.includes("data-block-member"),"block action");
 ok(!sec.includes("data-invite-member"),"no send-invitation action beside member");
 ok(!a.includes("data-invite-member"),"send-invitation beside member removed everywhere");
-ok(sec.includes("isProgramManager()"),"program manager excluded");
+ok(sec.includes('m.invited_by===(WGSupa.user()||{}).id')&&sec.includes('m.role==="assistant_manager"'),"program manager sees only own invited manager and deputies");
+ok(sec.includes('var protectedManager=m.role==="manager"&&!isProgramManager();'),"program manager can act on manager and deputies");
 ok(sec.includes("inviteMemberRows"),"authorized member rows");
 ok(sec.includes("memberEditFormHtml(m,false,true)"),"invite-only edit form");
 ok(a.includes("!inviteOnly&&canSetPhotoPolicy(m)"),"photo policy stays in definitions");
@@ -22,6 +23,7 @@ const sql=fs.readFileSync(path.join(root,"supabase/invite-members-authorized.sql
 ok(sql.includes("can_manage_org_members"),"server authorized helper");
 ok(sql.includes("invite_org_members"),"server authorized members RPC");
 ok(sql.includes("manage_members"),"server manage-members permission");
+ok(sql.includes("public.is_owner()")&&sql.includes("m.role in ('manager', 'assistant_manager')")&&sql.includes("m.invited_by = auth.uid()")&&sql.includes("invited_by uuid"),"server limits program manager to own invited manager and deputies");
 ok(!a.includes("deleteCurrentOrgHtml"),"no manager delete organization in definitions");
 ok(a.includes('removeMember:"حذف از مجموعه"'),"remove member label");
 ok(a.includes('editInvitation:"ویرایش دعوتنامه"'),"edit invitation label");
@@ -31,6 +33,6 @@ ok(a.includes("walletLoading")&&a.includes("walletCoinGif"),"coins into wallet l
 ok(a.includes("if (!spaces) return serverCheckFailed ?"),"retry only in failure branch");
 ok(fs.readFileSync(path.join(root,"styles.css"),"utf8").includes("@keyframes walletCoinDrop"),"coin drop animation");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.12":"Version 5.02"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v206":"workhours-group-v336"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.13":"Version 5.03"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v207":"workhours-group-v337"),"cache");
 console.log("invite-members-authorized",n,"passed");

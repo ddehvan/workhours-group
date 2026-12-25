@@ -47,16 +47,17 @@ ok(a.includes('open?"clockOutBtn":"clockInBtn"'),"clock in/out fixed classes");
 ok(css.includes("#clockPunchBtn.clockInBtn")&&css.includes("#16a34a"),"clock-in fixed green");
 ok(css.includes("#clockPunchBtn.clockOutBtn")&&css.includes("#dc2626"),"clock-out fixed red");
 ok(css.includes(".globalWalletLoading{position:fixed;inset:0"),"one wallet centred on screen");
-ok(css.includes("width:min(420px,92vw,52vh)")&&css.includes("aspect-ratio:240/420"),"exact GIF stage proportions");
+ok(css.includes("width:min(210px,46vw,26vh)")&&css.includes("aspect-ratio:240/420"),"wallet half former size, exact GIF stage proportions");
+ok(css.includes("height:100dvh")&&css.includes("align-items:center;justify-content:center")&&css.includes(".globalWalletLoading .walletLoading{transform:translateY(-10%)}"),"wallet visually centred vertically and horizontally");
 ok(css.includes(".walletRearGif{position:absolute;left:0;top:20.714%"),"exact wallet rear position");
 ok(css.includes(".walletFrontGif{position:absolute;left:0;top:72.381%"),"exact wallet front position");
 ok(css.includes("overflow:hidden"),"coins enter from top edge of frame");
 ok(a.includes("initialServerCheck"),"first check uses the one global wallet");
 ok(!a.includes("inlineServerCheck"),"no inline server-check wallet");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.12":"Version 5.02"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v206":"workhours-group-v336"),"cache");
-// Regression 5.02: wallet state exists before first loadUserPrefs(),
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.13":"Version 5.03"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v207":"workhours-group-v337"),"cache");
+// Regression 5.03: wallet state exists before first loadUserPrefs(),
 // whose applyTheme() starts the wallet asset load. In 5.01 the
 // state was initialised hundreds of lines later, so startup threw
 // before render() and the page stayed blank with no wallet.

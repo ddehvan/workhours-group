@@ -565,7 +565,7 @@ details>summary>h2,details>summary>h3,.plainFoldTitle>h2,.plainFoldTitle>h3{marg
    animation, transparent overlay with no white box and no text
    below it. Wallet colours follow the theme; coins stay gold. */
 .serverChecking,.headerSpacesChecking{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px}
-.walletLoading{position:relative;display:block;width:min(420px,92vw,52vh);aspect-ratio:240/420;background:transparent;border:0;box-shadow:none;overflow:hidden}
+.walletLoading{position:relative;display:block;width:min(210px,46vw,26vh);aspect-ratio:240/420;background:transparent;border:0;box-shadow:none;overflow:hidden}
 .walletRearGif{position:absolute;left:0;top:20.714%;width:100%;height:51.667%;z-index:1;pointer-events:none;user-select:none}
 .walletFrontGif{position:absolute;left:0;top:72.381%;width:100%;height:27.619%;z-index:3;pointer-events:none;user-select:none}
 .walletCoinGif{position:absolute;top:-9.048%;width:15.833%;aspect-ratio:1;z-index:2;pointer-events:none;user-select:none;transform:translateX(-50%);animation:walletCoinDropExactGif 5.62s linear infinite;will-change:top}
@@ -578,7 +578,8 @@ details>summary>h2,details>summary>h3,.plainFoldTitle>h2,.plainFoldTitle>h3{marg
 .walletCoinGif.coinPhase4{animation-delay:-2.81s}
 .walletCoinGif.coinPhase5{animation-delay:-4.683s}
 .walletCoinGif.coinPhase6{animation-delay:-0.937s}
-.globalWalletLoading{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:none;background:transparent}
+.globalWalletLoading{position:fixed;inset:0;height:100dvh;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:none;background:transparent}
+.globalWalletLoading .walletLoading{transform:translateY(-10%)}
 .globalWalletLoading[hidden]{display:none}
 @keyframes walletCoinDropExactGif{0%{top:-9.048%}100%{top:81.429%}}
 

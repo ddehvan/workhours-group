@@ -1,7 +1,8 @@
 -- Version 4.96: in Invitations, organization members are shown
 -- only to a current user with member-management access, and only
 -- for remove-from-organization, edit-invitation and block.
--- The program manager does not see organization members here.
+-- The program manager sees only managers and assistant
+-- managers invited by the program manager, never others.
 -- Run once in Supabase SQL Editor; idempotent.
 
 begin;
@@ -89,6 +90,7 @@ returns table (
   branch_names text,
   inviter_name text,
   inviter_email text,
+  invited_by uuid,
   status text,
   first_name text,
   last_name text,
@@ -133,6 +135,7 @@ as $$
        order by e.is_primary desc limit 1),
       (select u.email from auth.users u
        where u.id = m.invited_by), ''),
+    m.invited_by,
     coalesce(m.status, 'active'),
     coalesce(pr.first_name, ''),
     coalesce(pr.last_name, ''),
@@ -164,7 +167,13 @@ as $$
   where m.org_id = p_org
     and m.active
     and m.user_id <> auth.uid()
-    and public.can_manage_org_members(p_org)
+    and ((public.is_owner()
+           and m.role in ('manager', 'assistant_manager')
+           and (m.invited_by = auth.uid()
+                or lower(coalesce(m.invited_by_email, '')) =
+                   lower(coalesce((select u.email from auth.users u
+                                   where u.id = auth.uid()), ''))))
+         or public.can_manage_org_members(p_org))
     and not coalesce(pr.platform_owner, false)
   order by public.role_rank(m.role), 3, 4;
 $$;

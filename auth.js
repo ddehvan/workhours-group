@@ -942,7 +942,7 @@
      "checking server" text beside it. Network waits come from
      supabase-client (wg-loading); local waits (camera/GPS, email,
      backup, saves) are read from the busy flags on every render.
-     Only one wallet is shown, centred and three times the base
+     Only one wallet is shown, centred and half the former
      size; there are no inline copies in header, card or photo. */
   var networkLoading = false;
   function localLoadingBusy(){
@@ -1201,8 +1201,10 @@
   /* Davoud Dec 25: «کسانی که دعوت کرده ام دیده نشود»؛ اعضای
      مجموعه در دعوت‌ها فقط برای کاربر دارای دسترسی مدیریت
      اعضا دیده می‌شود و فقط حذف از مجموعه، ویرایش دعوتنامه
-     و بلاک دارد. مدیر برنامه اعضای مجموعه را نمی‌بیند. */
-  function canSeeInviteMembers(){ return canEditUsers(); }
+     و بلاک دارد. مدیر برنامه فقط مدیر و معاونانی را می‌بیند
+     که خودش دعوت کرده است، نه بقیه اعضا را. */
+  function canSeeInviteMembers(){ var o=activeOrg();
+    return !!(o&&(isProgramManager()||canEditUsers())); }
   function canSelectReportPhotoLanguage(){ var o=activeOrg();
     if(!(spaces&&o)||spaces.owner||isOrgBlocked(o)) return false;
     if(o.myRole==="manager") return true;
@@ -3922,7 +3924,7 @@
       display_name:m.name||"", invitee_name:m.name||"",
       role:m.role||"employee", status:m.status||"active",
       blocked:!!m.blocked, branch_id:m.branch_id||"", branch_ids:m.branch_ids||null,
-      org_names:o?o.name:"", inviter_name:m.inviter_name||"",
+      org_names:o?o.name:"", inviter_name:m.inviter_name||"", invited_by:m.invited_by||"",
       inviter_email:m.inviter_email||"",
       can_invite_override:(typeof m.can_invite_override==="boolean"?m.can_invite_override:null), edit_financial_override:(typeof m.edit_financial_override==="boolean"?m.edit_financial_override:null), can_edit_financial:(typeof m.can_edit_financial==="boolean"?m.can_edit_financial:null), perms:m.perms||null, pay_settings:m.pay_settings||null};
   }
@@ -4065,10 +4067,14 @@
      does not see organization members. */
   function inviteMembersHtml(){
     var o=activeOrg();
-    if(!o||isProgramManager()||!canSeeInviteMembers()) return "";
+    if(!o||!canSeeInviteMembers()) return "";
     var sourceRows=(inviteMemberRows&&inviteMemberRows.length)?inviteMemberRows:(inviteMemberLoadFailed?(orgMemberRows||[]):[]);
     var rows=sourceRows.map(orgMemberAsMember).filter(function(m){
-      return !!m.membership_id&&m.membership_org_id===o.id&&isMyInviteeMember(m);
+      return !!m.membership_id&&m.membership_org_id===o.id&&isMyInviteeMember(m)&&
+        (!isProgramManager()||((m.role==="manager"||m.role==="assistant_manager")&&
+          (m.invited_by===(WGSupa.user()||{}).id||
+           String(m.inviter_email||"").toLowerCase()===
+             String((WGSupa.user()||{}).email||"").toLowerCase())));
     });
     var norm=rows.map(function(m){return {src:m,name:memberName(m),email:memberEmail(m),
       role:m.role||"",branchId:m.branch_id||((m.membership_branches||[])[0]||{}).branch_id||"",
@@ -4079,11 +4085,11 @@
     var canEdit=canSeeInviteMembers();
     var list=page.rows.length?page.rows.map(function(x){var m=x.src;
       var name=memberName(m),email=memberEmail(m),blocked=memberBlocked(m);
-      var protectedManager=m.role==="manager";
-      var branches=branchNamesOf(memberBranchIds(m))||t("allBranches");
+      var protectedManager=m.role==="manager"&&!isProgramManager();
+      var branches=isProgramManager()?"":(branchNamesOf(memberBranchIds(m))||t("allBranches"));
       return '<div class="branchRow"><div><strong>'+esc(name||email)+'</strong> <span class="chip">'+t(blocked?"memberBlocked":"memberActive")+'</span>'+
         '<div class="small">'+esc(email)+(email?' · ':'')+esc(roleLabelFor(o,m.role))+'</div>'+
-        '<div class="small">'+esc(o.name)+' · '+esc(branches)+
+        '<div class="small">'+esc(o.name)+(branches?' · '+esc(branches):"")+
         (x.inviter?' · '+esc(t("invitedByLabel"))+': '+esc(x.inviter):"")+'</div></div>'+
         '<span>'+(canEdit&&!protectedManager?'<button class="smallBtn danger" type="button" data-remove-member="'+esc(m.id)+'">'+t("removeMember")+'</button> '+
         '<button class="smallBtn" type="button" data-edit-member="'+esc(m.id)+'">'+t("editInvitation")+'</button> '+
