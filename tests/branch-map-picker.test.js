@@ -8,7 +8,7 @@ let n=0;function ok(v,m){n++;if(!v)throw new Error(m)}
 function extractObj(name){let i=a.indexOf('var '+name+'=');if(i<0)i=a.indexOf('var '+name+' =');ok(i>=0,name);i=a.indexOf('{',i);let d=0,q=null,e=false;for(let j=i;j<a.length;j++){const c=a[j];if(q){if(e)e=false;else if(c==='\\')e=true;else if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`'){q=c;continue}if(c==='{')d++;if(c==='}'&&--d===0)return eval('('+a.slice(i,j+1)+')')}throw new Error('extract '+name)}
 const langs=['en','fr','tr','fa','az','es','ru','ar','pa','hi','zh','it','tl','uk'];
 const str=extractObj('MAP_PICKER_STR');
-const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching'];
+const keys=['chooseOnMap','mapTitle','mapSearchPlaceholder','mapSearch','mapClose','mapCancel','mapSave','mapHint','mapCurrentFailed','mapSearchFailed','mapNoResults','mapReverseFailed','mapFailed','mapRadius','mapRadiusInvalid','mapSearching','showOnMap','branchMapNoCoords','branchMapViewHint'];
 for(const l of langs){ok(str[l],'language '+l);for(const k of keys)ok(typeof str[l][k]==='string'&&str[l][k].length>1,l+' '+k)}
 ok(str.fa.chooseOnMap==='انتخاب از روی نقشه','Persian button exact');
 ok(str.fa.mapRadius==='شعاع محدوده: {radius} متر','Persian radius label exact');
@@ -169,6 +169,6 @@ ok(mapSearchUrl('Yonge',center,'en').includes('accept-language=en'),'search URL 
 const parts=mapSuggestionParts({name:'Berre Furniture',display_name:'Berre Furniture, Richmond Hill, Ontario, L4C 3P5, Canada',address:{city:'Richmond Hill',state:'Ontario',postcode:'L4C 3P5',country:'Canada'}});
 ok(parts.primary==='Berre Furniture'&&parts.secondary.includes('L4C 3P5'),'suggestion primary secondary parts');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.28':'Version 5.18'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v222':'workhours-group-v352'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.29':'Version 5.19'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v223':'workhours-group-v353'),'cache bumped');
 console.log('branch-map-picker',n,'checks passed');

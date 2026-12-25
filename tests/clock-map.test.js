@@ -2,9 +2,19 @@ const fs=require('fs'),path=require('path');const root=path.join(__dirname,'..')
 const auth=fs.readFileSync(path.join(root,'auth.js'),'utf8');
 let n=0;function ok(c,m){n++;if(!c)throw new Error(m)}
 ok(auth.includes('function clockMapHtml'),'map helper');
-ok(auth.includes('google.com/maps/search'),'maps url');
+ok(!auth.includes('google.com/maps/search'),'no old external Google clock map');
+ok(auth.includes('data-clock-map'),'clock map button');
+ok(auth.includes('openSharedMapView({'),'clock maps use shared in-app map');
 ok(auth.includes('r.clock_in_lat')&&auth.includes('r.clock_out_lat'),'report in/out coords');
+ok(auth.includes('t("mapIn"),r.branch_id')&&auth.includes('t("mapOut"),r.branch_id'),'report entrance and exit use shared map with branch');
 ok(auth.includes('editing.clock_in_lat')&&auth.includes('editing.clock_out_lat'),'edit in/out coords');
+ok(auth.includes('t("mapIn"),editing.branch_id')&&auth.includes('t("mapOut"),editing.branch_id'),'clock edit entrance and exit use shared map with branch');
 ok(auth.includes('مشاهده روی نقشه'),'fa label');
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 4.42'),'version');
+const shared=auth.slice(auth.indexOf('function openSharedMapView'),auth.indexOf('function openBranchMapView'));
+ok(shared.includes('enhanceMapPoiLayers(map)'),'shared clock/branch map enhances POI labels');
+ok(shared.includes('labels.scheduleFetch()'),'shared clock/branch map fetches OSM place labels');
+ok(shared.includes('mapOwnBranchLabels(activeOrg(),branchRows)'),'shared clock/branch map own-org labels');
+ok(auth.includes('placeLabels.scheduleFetch()'),'branch picker same place-label source');
+const dev=root.endsWith('-dev');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes(dev?'DEV 3.29':'Version 5.19'),'version');
 console.log('clock-map',n,'ok');

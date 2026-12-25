@@ -631,3 +631,21 @@ body.branchMapOpen{overflow:hidden}
 .branchMapActions .bigBtn{margin:0;min-height:60px}
 .branchMapReverseMsg{margin:10px 0}
 @media(max-width:560px){.branchMapBackdrop{padding:0;align-items:stretch}.branchMapBox{max-height:100dvh;border:0;border-radius:0;padding:14px}.branchMapWrap{height:48dvh;min-height:300px}.branchMapSearchBtn{padding-inline:14px}.branchMapActions{grid-template-columns:1fr 1fr}}
+
+/* Davoud Dec 25: nearby place names, saved-branch labels, branch
+   show-on-map action and read-only branch map view. */
+.branchInfo{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
+.branchActions{display:flex;flex-wrap:wrap;gap:8px;flex:0 1 380px;justify-content:flex-end}
+.branchActions .smallBtn{margin:0;min-height:50px;flex:1 1 120px;white-space:normal;overflow-wrap:anywhere}
+.branchActions .branchShowMap{flex:1 1 100%}
+.branchMapNoCoords{flex:1 1 100%;margin:2px 0 0}
+.branchMapPlaceLabels{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.branchMapPlaceLabel{position:absolute;max-width:230px;transform:translate(-50%,-118%);padding:3px 7px;border:1px solid rgba(255,255,255,.95);border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 1px 5px rgba(0,0,0,.28);color:#31566b;font-size:13px;font-weight:750;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.branchMapPlaceLabel::after{content:"";position:absolute;left:50%;bottom:-7px;width:7px;height:7px;transform:translateX(-50%);border:2px solid #fff;border-radius:50%;background:#4b87a8;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.branchMapPlaceLabel.own{transform:translate(-50%,-175%);background:var(--th-accent);color:#fff;font-size:14px;font-weight:900;z-index:2}
+.branchMapPlaceLabel.own::after{display:none}
+.branchMapViewAddress{margin:-2px 2px 12px;color:var(--th-mid);font-size:17px;font-weight:700;text-align:left;overflow-wrap:anywhere}
+.branchMapViewActions{grid-template-columns:1fr}
+@media(max-width:560px){.branchActions{flex-basis:100%;justify-content:stretch}.branchActions .smallBtn{flex:1 1 42%}.branchActions .branchShowMap{flex-basis:100%}}
+
+.clockMapLink{font:inherit;cursor:pointer}
