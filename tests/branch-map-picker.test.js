@@ -53,7 +53,7 @@ ok(bundle.includes('onMapReady:Mt')&&bundle.includes('Mt?.(It)'),'native map ins
 ok(bundle.includes('showNavigationControl:!1'),'duplicate native zoom controls hidden');
 ok(a.includes('data-map-zoom'),'zoom controls');
 ok(a.includes('branchMapClose')&&a.includes('branchMapCancel')&&a.includes('e.key==="Escape"'),'close cancel escape');
-ok(a.includes('wrap.querySelector(".branchMapCancel").onclick=cleanup'),'cancel changes nothing');
+ok(a.includes('wrap.querySelector(".branchMapCancel").onclick=function(){cleanup(false);}'),'cancel changes nothing');
 ok(a.includes('latEl.value=point.lat.toFixed(6)')&&a.includes('lngEl.value=point.lng.toFixed(6)'),'save fills lat lng');
 ok(a.includes('if(addressEl.value.trim()){cleanup();return;}'),'non-empty address not overwritten or reverse-geocoded');
 ok(a.includes('nominatim.openstreetmap.org/reverse'),'reverse geocode on save');
@@ -199,8 +199,8 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.42':'Version 5.32'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v236':'workhours-group-v366'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.43':'Version 5.33'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v237':'workhours-group-v367'),'cache bumped');
 
 // Google Maps copy/paste trial: branch picker only.
 ok(str.fa.mapPasteGoogle==='چسباندن آدرس یا لینک نقشه','Persian paste button exact');

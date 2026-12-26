@@ -4441,6 +4441,38 @@
     mapPickerBusy=!!on;
     if(typeof syncGlobalLoading==="function") syncGlobalLoading();
   }
+  /* Phone Back closes the top map modal instead of leaving the
+     app. Each modal pushes one history entry; closing it from
+     the screen pops that entry and the resulting popstate is
+     ignored so a parent modal underneath stays open. */
+  var mapModalStack=[],mapModalIgnorePop=0,mapModalPopBound=false;
+  function registerMapModalHistory(close){
+    var entry={close:close,closed:false,pushed:false};
+    mapModalStack.push(entry);
+    if(!mapModalPopBound){
+      mapModalPopBound=true;
+      window.addEventListener("popstate",function(){
+        if(mapModalIgnorePop>0){mapModalIgnorePop--;return;}
+        var top=mapModalStack[mapModalStack.length-1];
+        if(top&&!top.closed)top.close(true);
+      });
+    }
+    try{
+      history.pushState({wgMapModal:1},"",location.href);
+      entry.pushed=true;
+    }catch(e){}
+    return function(fromPop){
+      if(entry.closed)return;
+      entry.closed=true;
+      var i=mapModalStack.indexOf(entry);
+      if(i>=0)mapModalStack.splice(i,1);
+      if(entry.pushed&&!fromPop){
+        mapModalIgnorePop++;
+        try{history.back();}
+        catch(e){mapModalIgnorePop--;}
+      }
+    };
+  }
   function loadMapRuntime(){
     if(window.MapHelpers&&window.HatchMaps) return Promise.resolve();
     if(mapRuntimePromise) return mapRuntimePromise;
@@ -5603,13 +5635,17 @@
         }
       }
     }
-    function cleanup(){
+    var releaseHistory=registerMapModalHistory(function(fromPop){
+      cleanup(fromPop);});
+    function cleanup(fromPop){
       if(state.closed)return;
-      closeGoogleWeb(false);
-      state.closed=true; searchSeq++; state.locateSeq++; state.importSeq++; state.locating=false; placeLabels.destroy();
+      state.closed=true;
+      try{closeGoogleWeb(false);}catch(e){}
+      searchSeq++; state.locateSeq++; state.importSeq++; state.locating=false;
+      try{placeLabels.destroy();}catch(e){}
       if(searchTimer)clearTimeout(searchTimer);
-      if(searchController)searchController.abort();
-      if(state.map&&state.map.destroy)state.map.destroy();
+      if(searchController)try{searchController.abort();}catch(e){}
+      try{if(state.map&&state.map.destroy)state.map.destroy();}catch(e){}
       state.map=null; state.nativeMap=null;
       document.removeEventListener("keydown",onKey,true);
       if(navigator.keyboard&&navigator.keyboard.removeEventListener)
@@ -5620,7 +5656,8 @@
       document.body.classList.remove("branchMapOpen");
       branchMapPicker=null;
       setMapPickerBusy(false);
-      if(openBtn)openBtn.focus();
+      releaseHistory(fromPop===true);
+      if(openBtn)try{openBtn.focus();}catch(e){}
     }
     function onKey(e){
       if(e.key==="Escape"){
@@ -5637,8 +5674,8 @@
         closeSuggestions();
       if(e.target===wrap)cleanup();
     });
-    wrap.querySelector(".branchMapClose").onclick=cleanup;
-    wrap.querySelector(".branchMapCancel").onclick=cleanup;
+    wrap.querySelector(".branchMapClose").onclick=function(){cleanup(false);};
+    wrap.querySelector(".branchMapCancel").onclick=function(){cleanup(false);};
     Array.prototype.forEach.call(wrap.querySelectorAll("[data-map-zoom]"),
       function(btn){btn.onclick=function(){
         state.touched=true;
@@ -6020,8 +6057,13 @@
         searchInput.focus();showMsg(t("mapPasteClipboardDenied"));
       });
     };
-    function closeGoogleWeb(restoreFocus){
+    function closeGoogleWeb(restoreFocus,fromPop){
       if(!state.googleWeb)return;
+      if(state.googleReleaseHistory){
+        var releaseGoogle=state.googleReleaseHistory;
+        state.googleReleaseHistory=null;
+        releaseGoogle(fromPop===true);
+      }
       var frame=state.googleWeb.querySelector("iframe");
       if(frame)frame.src="about:blank";
       if(state.googleWeb.parentNode)
@@ -6071,6 +6113,7 @@
         '</div></div>';
       wrap.appendChild(overlay);
       state.googleWeb=overlay;
+      state.googleReleaseHistory=registerMapModalHistory(function(fromPop){closeGoogleWeb(true,fromPop);});
       var frame=overlay.querySelector(".branchMapGoogleFrame");
       var googleInput=overlay.querySelector(".branchMapGoogleSearch input");
       var useBtn=overlay.querySelector(".branchMapGoogleUse");
@@ -6553,18 +6596,25 @@
       }else radiusCircle.hidden=true;
       labels.render();
     }
-    function cleanup(){
+    var releaseHistory=registerMapModalHistory(function(fromPop){
+      cleanup(fromPop);});
+    function cleanup(fromPop){
       if(state.closed)return;
-      closeGoogleWeb(false);
-      state.closed=true;labels.destroy();
-      if(state.map&&state.map.destroy)state.map.destroy();
+      /* No closeGoogleWeb here: that helper lives inside the
+         branch picker only. Calling it from this shared view
+         threw before the modal was removed, so X, Close,
+         backdrop and Escape all appeared dead. */
+      state.closed=true;
+      try{labels.destroy();}catch(e){}
+      try{if(state.map&&state.map.destroy)state.map.destroy();}catch(e){}
       state.map=null;state.nativeMap=null;
       document.removeEventListener("keydown",onKey,true);
       window.removeEventListener("resize",positionBranch);
       if(wrap.parentNode)wrap.parentNode.removeChild(wrap);
       document.body.classList.remove("branchMapOpen");
       branchMapPicker=null;setMapPickerBusy(false);
-      if(openBtn)openBtn.focus();
+      releaseHistory(fromPop===true);
+      if(openBtn)try{openBtn.focus();}catch(e){}
     }
     function onKey(e){
       if(e.key==="Escape"){e.preventDefault();cleanup();}
@@ -6573,8 +6623,8 @@
     window.addEventListener("resize",positionBranch);
     wrap.addEventListener("click",function(e){
       if(e.target===wrap)cleanup();});
-    wrap.querySelector(".branchMapClose").onclick=cleanup;
-    wrap.querySelector(".branchMapCancel").onclick=cleanup;
+    wrap.querySelector(".branchMapClose").onclick=function(){cleanup(false);};
+    wrap.querySelector(".branchMapCancel").onclick=function(){cleanup(false);};
     Array.prototype.forEach.call(wrap.querySelectorAll("[data-map-zoom]"),
       function(btn){btn.onclick=function(){
         var next=Math.max(3,Math.min(19,state.zoom+

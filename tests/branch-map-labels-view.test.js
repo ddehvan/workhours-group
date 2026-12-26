@@ -76,7 +76,15 @@ ok(view.includes('data-map-zoom')&&view.includes('map.on("move",sync)'),'view zo
 ok(view.includes('branchMapCancel')&&view.includes('cleanup'),'view close');
 ok(!view.includes('saveBranch(')&&!view.includes('WGSupa.')&&!view.includes('branchSave'),'view cannot edit or save branch');
 ok(view.includes('mapOwnBranchLabels(activeOrg(),branchRows)'),'view own-org labels only');
+ok(!view.includes('closeGoogleWeb('),'shared view cleanup must not call picker-only closeGoogleWeb');
+ok(view.includes('registerMapModalHistory'),'shared view phone Back closes modal');
+ok(view.includes('branchMapClose\").onclick=function(){cleanup(false);}'),'shared view X closes');
+ok(view.includes('branchMapCancel\").onclick=function(){cleanup(false);}'),'shared view Close button closes');
+ok(view.includes('if(e.target===wrap)cleanup();'),'shared view backdrop closes');
+ok(view.includes('e.key==="Escape"'),'shared view Escape closes');
+ok(a.includes('mapModalIgnorePop'),'nested Google close does not close picker via popstate');
+ok(a.includes('googleReleaseHistory=registerMapModalHistory'),'Google modal phone Back closes only Google');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.42':'Version 5.32'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v236':'workhours-group-v366'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.43':'Version 5.33'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v237':'workhours-group-v367'),'cache bumped');
 console.log('branch-map-labels-view',n,'checks passed');
