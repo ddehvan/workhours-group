@@ -56,6 +56,10 @@ th{color:#0b5560}
 .orgTabs button:active{transform:scale(.97)}
 .orgTabs button:focus-visible{outline:3px solid #0b8a96;outline-offset:-3px}
 @media (max-width:420px){.orgTabs button{font-size:12.5px}}
+.orgTabs button{overflow:hidden}
+.orgTabs button span{white-space:nowrap;line-height:1.15;max-width:100%}
+.orgTabs[data-count="5"] button{font-size:clamp(9.5px,3vw,12px);padding-inline:0;letter-spacing:-.02em}
+.orgTabs[data-count="6"] button{font-size:clamp(8.2px,2.5vw,10.5px);padding-inline:0;letter-spacing:-.02em}
 .headerUser{display:flex;flex-direction:column;align-items:flex-end;gap:0;background:none;border:0;padding:2px 4px;margin:0;cursor:pointer;font-family:inherit;text-align:end;max-width:168px}
 .headerUser span{display:block;max-width:168px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #headerUserName{font-size:12px;font-weight:700;line-height:1.25;color:#0b5560}
