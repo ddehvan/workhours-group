@@ -41,9 +41,9 @@ ok(!a.includes("path&&clockPhotoBusy[path]?walletLoadingHtml()"),"no inline phot
 ok(!a.includes("walletLoadingLine"),"no inline camera wallet");
 // Retry only after failure.
 ok(a.includes("serverCheckFailed"),"failure state");
-const card=a.slice(a.indexOf("function spacesHtml()"),a.indexOf("function selectedOrg()"));
-ok(card.includes("serverCheckFailed")&&card.includes("serverRetryInline")&&card.includes("retryLoadBtn")&&!card.includes("serverCheckCard")&&!card.includes("bigBtn"),"small inline retry only, no retry page");
-ok(a.includes("scheduleServerRetry()")&&a.includes("[3000, 6000, 12000, 24000, 48000]"),"automatic capped background retry");
+const card=a.slice(a.indexOf("function serverRetryHtml()"),a.indexOf("function selectedOrg()"));
+ok(card.includes("serverCheckFailed")&&card.includes("serverRetryInline")&&card.includes("retryLoadBtn")&&card.includes("serverRetryShell")&&!card.includes("serverCheckCard"),"small inline retry in signed-in shell, no blank retry page");
+ok(a.includes("scheduleServerRetry()")&&a.includes("[2000, 5000, 10000, 20000, 30000, 60000]")&&!a.includes("serverRetryAttempt >= 5"),"automatic uncapped background retry");
 ok(a.includes('open?"clockOutBtn":"clockInBtn"'),"clock in/out fixed classes");
 ok(css.includes("#clockPunchBtn.clockInBtn")&&css.includes("#16a34a"),"clock-in fixed green");
 ok(css.includes("#clockPunchBtn.clockOutBtn")&&css.includes("#dc2626"),"clock-out fixed red");
@@ -56,8 +56,8 @@ ok(css.includes("overflow:hidden"),"coins enter from top edge of frame");
 ok(a.includes("initialServerCheck"),"first check uses the one global wallet");
 ok(!a.includes("inlineServerCheck"),"no inline server-check wallet");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.41":"Version 5.31"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v235":"workhours-group-v365"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.42":"Version 5.32"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v236":"workhours-group-v366"),"cache");
 // Regression 5.09: wallet state exists before first loadUserPrefs(),
 // whose applyTheme() starts the wallet asset load. In 5.01 the
 // state was initialised hundreds of lines later, so startup threw

@@ -20,7 +20,7 @@
   <div class="titleRow">
     <div>
       <h1 id="appTitle">Work Hours Group</h1>
-      <div class="sub"><span id="versionLabel">Version 5.31</span></div>
+      <div class="sub"><span id="versionLabel">Version 5.32</span></div>
     </div>
     <div class="comboWrap">
       <button id="langBtn" class="comboBtn hybridHeaderBtn" type="button" data-hybrid-choice="1" aria-haspopup="dialog" aria-expanded="false">🌐 <span id="langLabel">English (EN)</span> ▾</button>
@@ -68,7 +68,15 @@ if ("serviceWorker" in navigator) {
      controllerchange reloads once when the new worker takes over. */
   var swReg = null, swReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
-    if (swReloaded) return; swReloaded = true; location.reload();
+    if (swReloaded) return;
+    /* iOS: never reload while hidden or repeatedly; a reload loop
+       can strand a signed-in user on the startup screen. */
+    var last = 0;
+    try { last = Number(sessionStorage.getItem("wg-sw-reload") || 0); } catch (e) {}
+    if (document.hidden || Date.now() - last < 60000) return;
+    swReloaded = true;
+    try { sessionStorage.setItem("wg-sw-reload", String(Date.now())); } catch (e) {}
+    location.reload();
   });
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then(function (reg) {
@@ -78,6 +86,12 @@ if ("serviceWorker" in navigator) {
   });
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && swReg && swReg.update) swReg.update();
+  });
+  window.addEventListener("pageshow", function () {
+    if (swReg && swReg.update) swReg.update();
+  });
+  window.addEventListener("online", function () {
+    if (swReg && swReg.update) swReg.update();
   });
   /* Periodic update check while the app stays open; auth.js
      snapshots the user's place before the controllerchange reload. */

@@ -30,7 +30,7 @@ ok(a.includes('editInvitation:"ویرایش دعوتنامه"'),"edit invitation
 ok(a.includes('blockMember:"بلاک"'),"block label");
 ok(a.includes("serverCheckFailed"),"server failure state");
 ok(a.includes("walletLoading")&&a.includes("walletCoinGif"),"coins into wallet loading");
-ok(a.includes("if (!spaces) return serverCheckFailed ?"),"retry only in failure branch");
+ok(a.includes("if (!spaces)")&&a.includes("serverRetryShell"),"retry only in failure branch");
 ok(fs.readFileSync(path.join(root,"styles.css"),"utf8").includes("@keyframes walletCoinDrop"),"coin drop animation");
 ok(a.includes('noInvitedMembers:"کسی را دعوت نکرده اید."'),"program manager empty members text");
 ok(a.includes('noOrgMembers:"عضوی وجود ندارد."'),"other authorized empty members text");
@@ -42,6 +42,6 @@ ok(a.includes('["manager","assistant_manager","sales_manager"].indexOf(o.myRole)
 ok(sql.includes("me.role in ('accountant', 'sales_manager')"),"server returns all members to accountant and sales manager");
 ok(sql.includes("can_act_on_org_member")&&sql.includes("me.role in ('manager', 'assistant_manager',"),"server strict action hierarchy");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.41":"Version 5.31"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v235":"workhours-group-v365"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.42":"Version 5.32"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v236":"workhours-group-v366"),"cache");
 console.log("invite-members-authorized",n,"passed");

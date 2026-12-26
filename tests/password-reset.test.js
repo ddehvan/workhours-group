@@ -10,13 +10,13 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const dev = client.includes("wg-dev-supa-session");
 const KEY = dev ? "wg-dev-supa-session" : "wg-supa-session";
-const expected = dev ? "3.41" : "5.31";
+const expected = dev ? "3.42" : "5.32";
 
 t("canonical version", (app.match(/WG_APP_VERSION = "([0-9.]+)"/) || [])[1] === expected);
 const labels = [...app.matchAll(/"version": "[^"]*?([0-9]+\.[0-9]+)"/g)].map(m => m[1]);
 t("all 14 localized labels match", labels.length === 14 && labels.every(v => v === expected));
 t("index version matches", index.includes(expected));
-t("cache bumped", sw.includes(dev ? "workhours-group-dev-v235" : "workhours-group-v365"));
+t("cache bumped", sw.includes(dev ? "workhours-group-dev-v236" : "workhours-group-v366"));
 t("forgot button on sign-in", auth.includes('id="supaForgot"') && auth.includes('t("forgotPassword")'));
 t("forgot email form", auth.includes('id="supaResetSend"') && auth.includes('t("resetPasswordNote")'));
 t("recovery new-password form", auth.includes('passwordField("resetPass"') &&
@@ -46,7 +46,7 @@ t("client reset update endpoint", client.includes("resetPassword: function") &&
 t("capture detects recovery", client.includes('recovery: p.type === "recovery"') &&
   auth.includes("r.signedIn && r.recovery"));
 t("periodic guard every 30s",
-  auth.includes("setInterval(function () { checkAccountGuard(); checkAppVersion(); }, 30000)"));
+  auth.includes("setInterval(function () {") && auth.includes("checkAccountGuard(); checkAppVersion();") && auth.includes("}, 30000);"));
 t("guard checks focus/visibility/pageshow",
   auth.includes('addEventListener("visibilitychange"') &&
   auth.includes('addEventListener("focus", function(){ checkAccountGuard();') &&

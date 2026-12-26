@@ -121,7 +121,10 @@ var WGSupa = (function () {
        promise always settles and the UI can show an error. */
     var ctrl = typeof AbortController !== "undefined" ?
       new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    var timeoutMs = path === "/auth/v1/settings" ||
+        path.indexOf("/rest/v1/profiles?select=id") === 0 ? 30000 :
+        path.indexOf("grant_type=refresh_token") >= 0 ? 20000 : 15000;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs) : null;
     function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
     return trackLoading(fetch(cfg.url + path, { method: method, headers: headers(auth !== false, extraHeaders),
       body: body ? JSON.stringify(body) : undefined,

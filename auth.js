@@ -528,7 +528,7 @@
     if (/email_address_invalid|invalid email|unable to validate email|invalid format/.test(hay)) return t("errInvalidEmail");
     if (/rate_limit|too many requests|over_email_send_rate_limit|over_request_rate_limit/.test(hay) || (e && e.status === 429)) return t("errRateLimit");
     if (/signup_disabled|signups not allowed|signup.*disabled/.test(hay)) return t("errSignupsDisabled");
-    if ((e && e.sessionRefreshDeferred) || /session_refresh_deferred|failed to fetch|networkerror|load failed|network request failed|request_timeout|aborterror|55p03|lock timeout|statement timeout|canceling statement/.test(hay)) return t("errNetwork");
+    if ((e && e.status >= 500) || (e && e.sessionRefreshDeferred) || /session_refresh_deferred|failed to fetch|networkerror|load failed|network request failed|request_timeout|aborterror|55p03|lock timeout|statement timeout|canceling statement/.test(hay)) return t("errNetwork");
     if (/^clock_photo/.test(String(e&&e.step||""))) return t("clockPhotoFailed");
     return t("errAuthGeneric");
   }
@@ -1067,16 +1067,30 @@
     el.hidden=!u;
     el.innerHTML=u?headerSpacesHtml():"";
   }
+  function serverRetryHtml() {
+    return '<div class="serverRetryInline" role="status"><span>' +
+      esc(status || t("errNetwork")) + "</span>" +
+      '<button class="smallBtn" id="retryLoadBtn" type="button">' +
+      esc(t("geofenceLocationRetry")) + "</button></div>";
+  }
   function spacesHtml() {
-    if (!spaces) return serverCheckFailed ?
-      '<div class="serverRetryInline" role="status"><span>' +
-        esc(status || t("errAuthGeneric")) + "</span>" +
-        '<button class="smallBtn" id="retryLoadBtn" type="button">' +
-        esc(t("geofenceLocationRetry")) + "</button></div>" : "";
+    if (!spaces) {
+      if (!serverCheckFailed) return "";
+      var u = WGSupa.user();
+      /* Initial signed-in load failure must never leave a blank page:
+         keep a real signed-in shell (account + inline retry + sign
+         out) under the header while background retry continues. */
+      return '<section class="card" id="serverRetryShell" data-no-fold="1">' +
+        (u && u.email ? '<h2 dir="ltr">' + esc(u.email) + "</h2>" : "") +
+        serverRetryHtml() +
+        (u ? '<button class="bigBtn light" id="retrySignOutBtn" type="button">' +
+          esc(t("signOut")) + "</button>" : "") + "</section>";
+    }
     var nav=bottomNavHtml(normalizeOrgTab());
     /* ورژن 3.78: ورود و خروج در صفحه اصلی همیشه پنل بالایی است. */
-    if(orgTab==="clock") return orgPanelsHtml() + myInvitesHtml() + nav;
-    return myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?inviteMembersHtml():"") + nav;
+    var retryBanner = serverCheckFailed ? serverRetryHtml() : "";
+    if(orgTab==="clock") return retryBanner + orgPanelsHtml() + myInvitesHtml() + nav;
+    return retryBanner + myInvitesHtml() + orgPanelsHtml() + (orgTab==="invites"?inviteMembersHtml():"") + nav;
   }
 
   function selectedOrg(){ return spaces && (spaces.orgs||[]).find(function(o){return o.id===selectedOrgId;}); }
@@ -7113,6 +7127,10 @@
       if (serverRetryTimer) { clearTimeout(serverRetryTimer); serverRetryTimer = null; }
       checkServerAndLoad({background:true});
     };
+    if ((b = document.getElementById("retrySignOutBtn"))) b.onclick = function () {
+      clearServerRetry(); serverCheckFailed = false; spaces = null;
+      WGSupa.signOut().catch(function () {}).then(render);
+    };
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-photo]"),function(btn){
       btn.onclick=function(){
         if(btn._clockPhotoLongPressAt&&Date.now()-btn._clockPhotoLongPressAt<1500){btn._clockPhotoLongPressAt=0;return;}
@@ -8589,7 +8607,12 @@
     if (updateReloading || document.hidden) return Promise.resolve();
     if (passwordRecovery || clockPhotoPreview || clockBusy || saleBusy || payItemBusy ||
         manualClockBusy) return Promise.resolve();
-    return fetch("app.js?wg-check=" + Date.now(), { cache: "no-store" })
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+    return fetch("app.js?wg-check=" + Date.now(),
+        { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (timer) clearTimeout(timer); return r; },
+        function (e) { if (timer) clearTimeout(timer); throw e; })
       .then(function (r) { return r && r.ok ? r.text() : ""; })
       .then(function (text) {
         var m = String(text || "").match(
@@ -8600,6 +8623,9 @@
            A stale localized label must never cause a reload loop that
            leaves a signed-in user on the blank server-check screen. */
         if (!m || !versionIsNewer(m[1], currentAppVersion())) return;
+        /* Never reload into a failed/empty startup; the next check
+           after recovery applies the update with content preserved. */
+        if (serverCheckFailed || (WGSupa.user() && !spaces)) return;
         updateReloading = true;
         snapshotUpdateState();
         if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
@@ -8612,19 +8638,23 @@
   }
   if (navigator.serviceWorker)
     navigator.serviceWorker.addEventListener("controllerchange", snapshotUpdateState);
-  setInterval(function () { checkAccountGuard(); checkAppVersion(); }, 30000);
+  function resumeServerRetry() {
+    if (!serverCheckFailed || serverCheckBusy || passwordRecovery) return;
+    if (serverRetryTimer) { clearTimeout(serverRetryTimer); serverRetryTimer = null; }
+    checkServerAndLoad({background:true});
+  }
+  setInterval(function () {
+    checkAccountGuard(); checkAppVersion();
+    /* iOS may suspend/kill retry timers in the background; the
+       periodic check is the recovery path, with no attempt cap. */
+    if (serverCheckFailed && !serverRetryTimer) resumeServerRetry();
+  }, 30000);
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) { checkAccountGuard(); checkAppVersion(); }
+    if (!document.hidden) { checkAccountGuard(); checkAppVersion(); resumeServerRetry(); }
   });
-  window.addEventListener("online", function(){
-    if (!spaces && serverCheckFailed) {
-      serverRetryAttempt = 0; checkServerAndLoad({background:true});
-    }
-  });
+  window.addEventListener("online", resumeServerRetry);
   window.addEventListener("focus", function(){ checkAccountGuard(); checkAppVersion();
-    if (!spaces && serverCheckFailed && serverRetryAttempt >= 5) {
-      serverRetryAttempt = 0; checkServerAndLoad({background:true});
-    }
+    resumeServerRetry();
     /* ورژن 2.45: invite permission changed in settings (or a
        per-person exception) shows/hides دعوت‌ها on return to the
        portal, without reopening the app. Skip while typing. */
@@ -8632,18 +8662,20 @@
     if(spaces && WGSupa.user() && !(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)) &&
        Date.now()-lastFocusLoad>30000){ lastFocusLoad=Date.now(); loadSpaces(); }
   });
-  window.addEventListener("pageshow", function(){ checkAccountGuard(); checkAppVersion(); });
+  window.addEventListener("pageshow", function(){ checkAccountGuard(); checkAppVersion(); resumeServerRetry(); });
   window.addEventListener("wg-account-blocked", function () { passwordRecovery = false; forgotPassword = false; resetBusy = false; enterBlockedAccount(); });
   window.addEventListener("wg-account-deleted", function () { forceSignOut("deleted"); });
   function scheduleServerRetry() {
-    if (serverRetryTimer || spaces || passwordRecovery ||
-        serverRetryAttempt >= 5) return;
-    var delays = [3000, 6000, 12000, 24000, 48000];
-    var delay = delays[serverRetryAttempt++];
+    if (serverRetryTimer || passwordRecovery || !serverCheckFailed) return;
+    /* No attempt cap: a temporary iPhone/Supabase failure must keep
+       recovering in the background. Backoff caps at one minute. */
+    var delays = [2000, 5000, 10000, 20000, 30000, 60000];
+    var delay = delays[Math.min(serverRetryAttempt++, delays.length - 1)];
     serverRetryTimer = setTimeout(function () {
       serverRetryTimer = null;
-      if (!spaces && serverCheckFailed)
+      if (serverCheckFailed && !document.hidden)
         checkServerAndLoad({background:true});
+      else if (serverCheckFailed) scheduleServerRetry();
     }, delay);
   }
   function clearServerRetry() {
@@ -8656,14 +8688,24 @@
     if (serverCheckBusy) return Promise.resolve(null);
     serverCheckBusy = true;
     var background = !!(options && options.background);
+    /* Signed-in startup goes straight to the real data load. The
+       extra health + tables probes were sequential gates: a slow
+       Supabase auth-settings response (measured ~15s cold, at the
+       request abort limit) failed startup before any content load. */
+    if (WGSupa.user() && !passwordRecovery) {
+      return Promise.resolve(loadSpaces()).then(function (v) {
+        serverCheckBusy = false; return v;
+      }, function (e) { serverCheckBusy = false; throw e; });
+    }
     var doneFullLoading = background ? null : beginFullLoading();
-    if (!background) serverCheckFailed = false;
+    if (!background && !spaces) serverCheckFailed = false;
     statusKey = "checking"; status = t(statusKey); render();
     return WGSupa.health().then(function () { return WGSupa.tablesReady(); })
       .then(function (ready) {
         if (!ready) {
-          spaces = null; serverCheckFailed = true;
+          serverCheckFailed = true;
           statusKey = "tablesMissing"; status = t(statusKey); render();
+          scheduleServerRetry();
           return null;
         }
         clearServerRetry();
@@ -8680,7 +8722,8 @@
           if (WGSupa.user()) return WGSupa.signOut().catch(function(){}).then(render);
           render(); return null;
         }
-        spaces = null; serverCheckFailed = true;
+        /* Preserve any existing content/session/form state. */
+        serverCheckFailed = true;
         statusKey = ""; status = friendly(e); render();
         scheduleServerRetry();
         if (WGSupa.user()) checkAccountGuard();
@@ -8698,7 +8741,9 @@
   function loadSpaces() {
     var hadSpaces = !!spaces;
     var doneFullLoading = (!hadSpaces && WGSupa.user() && !passwordRecovery) ? beginFullLoading() : null;
-    if (!hadSpaces) serverCheckFailed = false;
+    /* Keep serverCheckFailed during a background retry so the
+       shell/content stays visible with the small wallet overlay;
+       only the first attempt uses the full-load wallet. */
     loadUserPrefs();
     var u = WGSupa.user(); if (!u) { spaces = null; render(); return Promise.resolve(); }
     if (passwordRecovery) { render(); return Promise.resolve(); }
@@ -8780,12 +8825,16 @@
           if (WGSupa.user()) return WGSupa.signOut().catch(function(){}).then(render);
           render(); return;
         }
-        if (!hadSpaces) {
-          spaces = null; serverCheckFailed = true;
+        if (!hadSpaces && !spaces) {
+          serverCheckFailed = true;
           statusKey = ""; status = friendly(e); render();
           scheduleServerRetry(); return;
         }
-        msgSeq++;msg = friendly(e); msgErr = true; render();
+        /* Existing or newly loaded content stays on screen; only a
+           small in-place retry note is added above it. */
+        serverCheckFailed = true;
+        statusKey = ""; status = friendly(e); render();
+        scheduleServerRetry(); return;
       }).then(function (v) { if (doneFullLoading) doneFullLoading(); return v; },
         function (e) { if (doneFullLoading) doneFullLoading(); throw e; });
   }
