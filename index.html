@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script>
+/* Force HTTPS on a real host (future own-server move). Local development
+   hosts stay on HTTP; HTTPS and file:// are left untouched. */
+(function () {
+  var l = window.location;
+  var h = (l.hostname || "").toLowerCase();
+  if (l.protocol !== "http:") return;
+  if (h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "[::1]" || /\.local$/.test(h)) return;
+  l.replace("https://" + l.host + l.pathname + l.search + l.hash);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Payroll</title>
@@ -20,7 +31,7 @@
   <div class="titleRow">
     <div>
       <h1 id="appTitle">Work Hours Group</h1>
-      <div class="sub"><span id="versionLabel">Version 5.36</span></div>
+      <div class="sub"><span id="versionLabel">Version 5.37</span></div>
     </div>
     <div class="comboWrap">
       <button id="langBtn" class="comboBtn hybridHeaderBtn" type="button" data-hybrid-choice="1" aria-haspopup="dialog" aria-expanded="false">🌐 <span id="langLabel">English (EN)</span> ▾</button>

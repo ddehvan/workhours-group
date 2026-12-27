@@ -524,7 +524,7 @@ var WGSupa = (function () {
         last_name: String(p.last_name || "").trim(),
         phone: String(p.phone || "").trim(),
         gender: p.gender || "" };
-      return req("PATCH", "/rest/v1/profiles?id=eq." + u.id, row, true,
+      return req("PATCH", "/rest/v1/profiles?id=eq." + encodeURIComponent(u.id), row, true,
         { "Prefer": "return=representation" })
         .then(function (rows) {
           /* ورژن 2.9 verify-after-save: a PATCH that matches 0 rows
@@ -552,7 +552,7 @@ var WGSupa = (function () {
           /* Columns missing: keep display_name saved, flag the one-time
              supabase/profile-fields.sql step for a clear message. */
           if (/first_name|last_name|phone|gender|column|schema cache/i.test(e.message || ""))
-            return req("PATCH", "/rest/v1/profiles?id=eq." + u.id,
+            return req("PATCH", "/rest/v1/profiles?id=eq." + encodeURIComponent(u.id),
               { display_name: row.display_name }, true,
               { "Prefer": "return=representation" })
               .then(function () { var err = new Error("profile setup");
@@ -561,7 +561,7 @@ var WGSupa = (function () {
         });
     },
     myProfile: function () { var u = api.user(); if (!u) return Promise.resolve(null);
-      return req("GET", "/rest/v1/profiles?id=eq." + u.id + "&select=*").then(function (r) { return r[0] || null; }); },
+      return req("GET", "/rest/v1/profiles?id=eq." + encodeURIComponent(u.id) + "&select=*").then(function (r) { return r[0] || null; }); },
     /* Organizations I belong to: only MY memberships. The user_id filter
        is required because RLS lets the platform owner (and managers with
        scope all) read other members' memberships too; without it the same
@@ -570,7 +570,7 @@ var WGSupa = (function () {
        a safety net, preferring my own membership. */
     myOrganizations: function () {
       var u = api.user(); if (!u) return Promise.resolve([]);
-      return req("GET", "/rest/v1/memberships?select=" + MEMBERSHIP_COLS + ",organizations(*),membership_branches(branch_id)&active=eq.true&user_id=eq." + u.id)
+      return req("GET", "/rest/v1/memberships?select=" + MEMBERSHIP_COLS + ",organizations(*),membership_branches(branch_id)&active=eq.true&user_id=eq." + encodeURIComponent(u.id))
         .then(function (ms) {
           var byOrg = {}, order = [];
           (ms || []).forEach(function (m) {
@@ -606,7 +606,7 @@ var WGSupa = (function () {
        so user 2 changing his settings never changes user 1's. */
     myUserSettings: function () {
       var u = api.user(); if (!u) return Promise.resolve([]);
-      return req("GET", "/rest/v1/user_settings?user_id=eq." + u.id +
+      return req("GET", "/rest/v1/user_settings?user_id=eq." + encodeURIComponent(u.id) +
         "&select=org_id,settings");
     },
     saveUserSettings: function (orgId, settings) {
@@ -640,7 +640,7 @@ var WGSupa = (function () {
           p_perms: perms || {} });
     },
     updateOrganization: function (id, row) {
-      return req("PATCH", "/rest/v1/organizations?id=eq." + id, row,
+      return req("PATCH", "/rest/v1/organizations?id=eq." + encodeURIComponent(id), row,
         true, { "Prefer": "return=representation" });
     },
     addMembership: function (orgId, userId, role, scope) {
@@ -651,29 +651,29 @@ var WGSupa = (function () {
     },
     branches: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
-      return req("GET", "/rest/v1/branches?org_id=eq." + orgId + "&select=*&order=name");
+      return req("GET", "/rest/v1/branches?org_id=eq." + encodeURIComponent(orgId) + "&select=*&order=name");
     },
     /* ورژن 2.69: نقش‌های اختصاصی هر مجموعه. RLS keeps each
        organization's custom roles inside that organization; only
        its مدیر مجموعه (or مدیر برنامه) can create/edit/delete. */
     organizationRoles: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
-      return req("GET", "/rest/v1/organization_roles?org_id=eq." + orgId +
+      return req("GET", "/rest/v1/organization_roles?org_id=eq." + encodeURIComponent(orgId) +
         "&select=*&order=rank_level.asc,name.asc");
     },
     createOrganizationRole: function (row) {
       return writeRow("POST", "/rest/v1/organization_roles", row);
     },
     updateOrganizationRole: function (id, row) {
-      return writeRow("PATCH", "/rest/v1/organization_roles?id=eq." + id, row);
+      return writeRow("PATCH", "/rest/v1/organization_roles?id=eq." + encodeURIComponent(id), row);
     },
     deleteOrganizationRole: function (id) {
-      return req("DELETE", "/rest/v1/organization_roles?id=eq." + id, null, true,
+      return req("DELETE", "/rest/v1/organization_roles?id=eq." + encodeURIComponent(id), null, true,
         { "Prefer": "return=representation" });
     },
     createBranch: function (row) { return writeRow("POST", "/rest/v1/branches", row); },
-    updateBranch: function (id, row) { return writeRow("PATCH", "/rest/v1/branches?id=eq." + id, row); },
-    deleteBranch: function (id) { return req("DELETE", "/rest/v1/branches?id=eq." + id); },
+    updateBranch: function (id, row) { return writeRow("PATCH", "/rest/v1/branches?id=eq." + encodeURIComponent(id), row); },
+    deleteBranch: function (id) { return req("DELETE", "/rest/v1/branches?id=eq." + encodeURIComponent(id)); },
     invitations: function (orgId) {
       /* Only invitations the signed-in user created ever come back:
          the program manager must not see the org manager's invitees
@@ -684,23 +684,23 @@ var WGSupa = (function () {
          pending invitation whose invited_by was cleared (parent
          deleted/recreated) still shows for the same inviter email. */
       var myEmail = String((api.user() || {}).email || "").toLowerCase();
-      var q = "/rest/v1/invitations?or=(invited_by.eq." + me +
+      var q = "/rest/v1/invitations?or=(invited_by.eq." + encodeURIComponent(me) +
         (myEmail ? ",invited_by_email.eq." + encodeURIComponent(myEmail) : "") +
         ")&select=" + INVITATION_COLS + "&order=expires_at.desc";
       return req("GET", q).catch(function (e) {
         if (/invited_by_email|column|schema cache/i.test(e.message || ""))
-          return req("GET", "/rest/v1/invitations?invited_by=eq." + me + "&select=" + INVITATION_COLS + "&order=expires_at.desc");
+          return req("GET", "/rest/v1/invitations?invited_by=eq." + encodeURIComponent(me) + "&select=" + INVITATION_COLS + "&order=expires_at.desc");
         throw e;
       });
     },
-    cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, { status: "cancelled" }); },
+    cancelInvitation: function (id) { return writeRow("PATCH", "/rest/v1/invitations?id=eq." + encodeURIComponent(id), { status: "cancelled" }); },
     /* ورژن 2.64: edit/send an invitation draft. */
     updateInvitation: function (id, row) {
       var r = Object.assign({}, row || {});
       if (!r.invited_by) r.invited_by = api.user() && api.user().id;
       if (!r.invited_by_email)
         r.invited_by_email = String((api.user() || {}).email || "").toLowerCase();
-      return writeRow("PATCH", "/rest/v1/invitations?id=eq." + id, r);
+      return writeRow("PATCH", "/rest/v1/invitations?id=eq." + encodeURIComponent(id), r);
     },
     myInvitations: function () { return req("POST", "/rest/v1/rpc/my_pending_invitations", {}); },
     acceptInvitation: function (id) { var call=function(){return req("POST", "/rest/v1/rpc/accept_invitation", { p_invitation: id });}; return call().catch(function(){return call();}); },
@@ -806,15 +806,15 @@ var WGSupa = (function () {
       if (!isUuid(orgId)) return Promise.resolve([]);
       /* Embedded profile/email join can fail on RLS/FK shape; never let
          that empty the list silently, fall back to plain memberships. */
-      return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
+      return req("GET", "/rest/v1/memberships?org_id=eq." + encodeURIComponent(orgId) +
         "&select=" + MEMBERSHIP_COLS + ",profiles(display_name,first_name,last_name,phone,gender,blocked,user_emails(email,is_primary)),membership_branches(branch_id)&order=role")
         .catch(function () {
           /* Before profile-fields.sql the name columns do not exist yet. */
-          return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
+          return req("GET", "/rest/v1/memberships?org_id=eq." + encodeURIComponent(orgId) +
             "&select=" + MEMBERSHIP_COLS + ",profiles(display_name,user_emails(email,is_primary))&order=role");
         })
         .catch(function () {
-          return req("GET", "/rest/v1/memberships?org_id=eq." + orgId +
+          return req("GET", "/rest/v1/memberships?org_id=eq." + encodeURIComponent(orgId) +
             "&select=" + MEMBERSHIP_COLS + "&order=role");
         }); },
     /* ورژن 2.19: edit own invitee (name/email + role/بخش; no phone,
@@ -832,7 +832,7 @@ var WGSupa = (function () {
       });
     },
     removeMember: function (id) {
-      return req("DELETE", "/rest/v1/memberships?id=eq." + id, null, true,
+      return req("DELETE", "/rest/v1/memberships?id=eq." + encodeURIComponent(id), null, true,
         { "Prefer": "return=representation" }); },
     /* No whole-user deletion: only remove from an organization. */
     setMyInviteeBlocked: function (membershipId, blocked) {
@@ -1106,14 +1106,14 @@ var WGSupa = (function () {
       var me = api.user() && api.user().id;
       var myEmail = String((api.user() || {}).email || "").toLowerCase();
       if (!me) return Promise.resolve([]);
-      var inv = req("GET", "/rest/v1/invitations?or=(invited_by.eq." + me +
+      var inv = req("GET", "/rest/v1/invitations?or=(invited_by.eq." + encodeURIComponent(me) +
         ",invited_by_email.eq." + encodeURIComponent(myEmail) + ")" +
         "&status=in.(pending,accepted)&select=" + INVITATION_COLS + ",organizations(name)&order=expires_at.desc")
         .catch(function () { return []; });
-      var mem = req("GET", "/rest/v1/memberships?invited_by=eq." + me +
+      var mem = req("GET", "/rest/v1/memberships?invited_by=eq." + encodeURIComponent(me) +
         "&select=" + MEMBERSHIP_COLS + ",organizations(name),profiles(display_name,first_name,last_name,blocked,user_emails(email,is_primary)),membership_branches(branch_id)")
         .catch(function () { return []; });
-      var links = req("GET", "/rest/v1/invitee_links?inviter_id=eq." + me +
+      var links = req("GET", "/rest/v1/invitee_links?inviter_id=eq." + encodeURIComponent(me) +
         "&select=*&order=updated_at.desc")
         .catch(function () { return []; });
       return Promise.all([inv, mem, links]).then(function (all) {
@@ -1246,12 +1246,12 @@ var WGSupa = (function () {
     /* Block = status blocked + active false (RLS everywhere keys on active);
        unblock reverses both. Only this organization's membership. */
     setMemberBlocked: function (id, blocked) {
-      return req("PATCH", "/rest/v1/memberships?id=eq." + id + "&select=" + MEMBERSHIP_COLS,
+      return req("PATCH", "/rest/v1/memberships?id=eq." + encodeURIComponent(id) + "&select=" + MEMBERSHIP_COLS,
         { status: blocked ? "blocked" : "active", active: !blocked }, true,
         { "Prefer": "return=representation" }); },
     employees: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
-      return req("GET", "/rest/v1/memberships?org_id=eq." + orgId + "&select=" + MEMBERSHIP_COLS + ",profiles(display_name)&order=role"); },
+      return req("GET", "/rest/v1/memberships?org_id=eq." + encodeURIComponent(orgId) + "&select=" + MEMBERSHIP_COLS + ",profiles(display_name)&order=role"); },
     /* ورژن 2.45: per-person invite-permission exception travels on
        the invitation (perms.can_invite) and lands on the membership
        at accept; "" = organization settings default for the role. */
@@ -1287,10 +1287,10 @@ var WGSupa = (function () {
     reportRecords: function (orgId, from, to, branchId, userId) {
       if ((orgId && !isUuid(orgId)) || (branchId && !isUuid(branchId)) ||
           (userId && !isUuid(userId))) return Promise.resolve([]);
-      var q = "/rest/v1/records?select=*&record_date=gte." + from + "&record_date=lte." + to + "&order=record_date";
-      q += orgId ? "&org_id=eq." + orgId : "&org_id=is.null";
-      if (branchId) q += "&branch_id=eq." + branchId;
-      if (userId) q += "&user_id=eq." + userId;
+      var q = "/rest/v1/records?select=*&record_date=gte." + encodeURIComponent(from) + "&record_date=lte." + encodeURIComponent(to) + "&order=record_date";
+      q += orgId ? "&org_id=eq." + encodeURIComponent(orgId) : "&org_id=is.null";
+      if (branchId) q += "&branch_id=eq." + encodeURIComponent(branchId);
+      if (userId) q += "&user_id=eq." + encodeURIComponent(userId);
       return req("GET", q);
     },
     uploadClockPhoto: function (blob, path) {
@@ -1349,8 +1349,8 @@ var WGSupa = (function () {
     },
     openClockRecord: function (orgId, userId) {
       if (!isUuid(orgId) || !isUuid(userId)) return Promise.resolve(null);
-      return req("GET", "/rest/v1/records?select=*&org_id=eq." + orgId +
-        "&user_id=eq." + userId + "&type=eq.shift&clock_out=is.null" +
+      return req("GET", "/rest/v1/records?select=*&org_id=eq." + encodeURIComponent(orgId) +
+        "&user_id=eq." + encodeURIComponent(userId) + "&type=eq.shift&clock_out=is.null" +
         "&order=clock_in.desc&limit=1").then(function (rows) {
           return rows && rows.length ? rows[0] : null;
         });
@@ -1371,8 +1371,8 @@ var WGSupa = (function () {
     updateOwnSale: function (id, row) {
       var u = api.user(); if (!u || !isUuid(id) || !isUuid(row.org_id))
         return Promise.reject(emptyUuidError());
-      var q = "/rest/v1/records?id=eq." + id + "&user_id=eq." + u.id +
-        "&org_id=eq." + row.org_id + "&type=eq.sale";
+      var q = "/rest/v1/records?id=eq." + encodeURIComponent(id) + "&user_id=eq." + encodeURIComponent(u.id) +
+        "&org_id=eq." + encodeURIComponent(row.org_id) + "&type=eq.sale";
       return req("PATCH", q, row, true,
         { "Prefer": "return=representation" }).then(function (rows) {
           if (!rows || !rows.length) throw new Error("sale not found");
@@ -1488,8 +1488,8 @@ var WGSupa = (function () {
     deleteOwnSale: function (id, orgId) {
       var u = api.user(); if (!u || !isUuid(id) || !isUuid(orgId))
         return Promise.reject(emptyUuidError());
-      var q = "/rest/v1/records?id=eq." + id + "&user_id=eq." + u.id +
-        "&org_id=eq." + orgId + "&type=eq.sale";
+      var q = "/rest/v1/records?id=eq." + encodeURIComponent(id) + "&user_id=eq." + encodeURIComponent(u.id) +
+        "&org_id=eq." + encodeURIComponent(orgId) + "&type=eq.sale";
       return req("DELETE", q, null, true,
         { "Prefer": "return=representation" }).then(function (rows) {
           if (!rows || !rows.length) throw new Error("sale not found");
@@ -1508,23 +1508,23 @@ var WGSupa = (function () {
        only my own photos can be cleared. */
     myPhotoRecords: function (orgId) {
       var u = api.user(); if (!u || (orgId && !isUuid(orgId))) return Promise.resolve([]);
-      var q = "/rest/v1/records?select=id,photo_path&user_id=eq." + u.id +
+      var q = "/rest/v1/records?select=id,photo_path&user_id=eq." + encodeURIComponent(u.id) +
         "&photo_path=not.is.null" +
-        (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
+        (orgId ? "&org_id=eq." + encodeURIComponent(orgId) : "&org_id=is.null");
       return req("GET", q);
     },
     clearMyPhotos: function (orgId) {
       var u = api.user(); if (!u) return Promise.reject(new Error("Sign in first"));
       if (orgId && !isUuid(orgId)) return Promise.reject(emptyUuidError());
-      var q = "/rest/v1/records?user_id=eq." + u.id +
+      var q = "/rest/v1/records?user_id=eq." + encodeURIComponent(u.id) +
         "&photo_path=not.is.null" +
-        (orgId ? "&org_id=eq." + orgId : "&org_id=is.null");
+        (orgId ? "&org_id=eq." + encodeURIComponent(orgId) : "&org_id=is.null");
       return req("PATCH", q, { photo_path: null }, true,
         { "Prefer": "return=representation" });
     },
     rates: function (orgId, userId) {
       if (!isUuid(orgId) || !isUuid(userId)) return Promise.resolve([]);
-      return req("GET", "/rest/v1/rates?org_id=eq." + orgId + "&user_id=eq." + userId + "&select=*&order=effective_from"); }
+      return req("GET", "/rest/v1/rates?org_id=eq." + encodeURIComponent(orgId) + "&user_id=eq." + encodeURIComponent(userId) + "&select=*&order=effective_from"); }
   };
   return api;
 })();

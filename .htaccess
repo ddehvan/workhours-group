@@ -1,0 +1,16 @@
+# Payroll HTTPS forcing for Apache / LiteSpeed.
+# Inert on GitHub Pages (which already redirects HTTP to HTTPS); this file
+# travels with the repository so a future move to our own server is ready.
+# A valid SSL certificate for the domain is still required on that server.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
+</IfModule>
+
+# Conservative HSTS: one year, this host only. No includeSubDomains and no
+# preload, so subdomains are not locked in before they are ready for HTTPS.
+# Browsers only honour HSTS received over HTTPS.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
