@@ -693,25 +693,25 @@
   function prefKey(name){ var u=WGSupa.user(); return (u && u.id) ? "wg-" + name + ":" + u.id : null; }
   /* Davoud Dec 23: تم در تنظیمات، کشوی تنظیمات ظاهری؛
      per-user saved, light cheerful themes only. */
-  var THEMES=["mint","sky","sunny","lavender","rose"];
+  var THEMES=["mint","sky","sunny","lavender","rose","turquoise","purple","sunset","pink","gold","forest","ocean","gray","night"];
   var THEME_STR={
     en:{title:"Appearance settings",note:"Choose a theme. It is saved for your account on this device.",
-      mint:"Mint",sky:"Sky blue",sunny:"Sunny peach",lavender:"Lavender",rose:"Rose",saved:"Theme saved."},
+      mint:"Mint",sky:"Sky blue",sunny:"Sunny peach",lavender:"Lavender",rose:"Rose",turquoise:"Turquoise",purple:"Purple",sunset:"Sunset orange",pink:"Pink",gold:"Gold",forest:"Forest green",ocean:"Ocean blue",gray:"Modern gray",night:"Night dark",saved:"Theme saved."},
     fa:{title:"تنظیمات ظاهری",note:"یک تم انتخاب کنید. برای حساب شما روی همین گوشی ذخیره می‌شود.",
-      mint:"نعنایی",sky:"آبی آسمانی",sunny:"هلویی آفتابی",lavender:"یاسی",rose:"صورتی",saved:"تم ذخیره شد."},
+      mint:"نعنایی",sky:"آبی آسمانی",sunny:"هلویی آفتابی",lavender:"یاسی",rose:"صورتی",turquoise:"فیروزه‌ای",purple:"بنفش",sunset:"غروب نارنجی",pink:"صورتی",gold:"طلایی",forest:"سبز جنگلی",ocean:"آبی اقیانوسی",gray:"خاکستری مدرن",night:"تیره شب",saved:"تم ذخیره شد."},
     tr:{title:"Görünüm ayarları",note:"Bir tema seçin. Hesabınız için bu cihazda kaydedilir.",
-      mint:"Nane",sky:"Gök mavisi",sunny:"Güneşli şeftali",lavender:"Lavanta",rose:"Gül",saved:"Tema kaydedildi."},
-    fr:{"title":"Paramètres d’apparence","note":"Choisissez un thème. Il est enregistré pour votre compte sur cet appareil.","mint":"Menthe","sky":"Bleu ciel","sunny":"Pêche ensoleillée","lavender":"Lavande","rose":"Rose","saved":"Thème enregistré."},
-    az:{"title":"Görünüş parametrləri","note":"Tema seçin. Hesabınız üçün bu cihazda saxlanılır.","mint":"Nanə","sky":"Səma mavisi","sunny":"Günəşli şaftalı","lavender":"Lavanda","rose":"Çəhrayı","saved":"Tema saxlanıldı."},
-    es:{"title":"Ajustes de apariencia","note":"Elige un tema. Se guarda para tu cuenta en este dispositivo.","mint":"Menta","sky":"Azul cielo","sunny":"Melocotón soleado","lavender":"Lavanda","rose":"Rosa","saved":"Tema guardado."},
-    ru:{"title":"Настройки внешнего вида","note":"Выберите тему. Она сохраняется для вашей учётной записи на этом устройстве.","mint":"Мятная","sky":"Небесно-голубая","sunny":"Солнечный персик","lavender":"Лавандовая","rose":"Розовая","saved":"Тема сохранена."},
-    ar:{"title":"إعدادات المظهر","note":"اختر سمة. تُحفظ لحسابك على هذا الجهاز.","mint":"نعناعي","sky":"أزرق سماوي","sunny":"خوخي مشمس","lavender":"خزامي","rose":"وردي","saved":"حُفظت السمة."},
-    pa:{"title":"ਦਿੱਖ ਸੈਟਿੰਗਾਂ","note":"ਥੀਮ ਚੁਣੋ। ਇਹ ਇਸ ਡਿਵਾਈਸ ਤੇ ਤੁਹਾਡੇ ਖਾਤੇ ਲਈ ਸੰਭਾਲਿਆ ਜਾਂਦਾ ਹੈ।","mint":"ਪੁਦੀਨਾ","sky":"ਅਸਮਾਨੀ ਨੀਲਾ","sunny":"ਧੁੱਪ ਵਾਲਾ ਆੜੂ","lavender":"ਲੈਵੈਂਡਰ","rose":"ਗੁਲਾਬੀ","saved":"ਥੀਮ ਸੰਭਾਲਿਆ ਗਿਆ।"},
-    hi:{"title":"रूप सेटिंग","note":"थीम चुनें। यह इस डिवाइस पर आपके खाते के लिए सहेजी जाती है।","mint":"पुदीना","sky":"आसमानी नीला","sunny":"धूप वाला आड़ू","lavender":"लैवेंडर","rose":"गुलाबी","saved":"थीम सहेजी गई।"},
-    zh:{"title":"外观设置","note":"选择主题。它会为您的账户保存在此设备上。","mint":"薄荷","sky":"天蓝","sunny":"阳光桃","lavender":"薰衣草","rose":"玫瑰","saved":"主题已保存。"},
-    it:{"title":"Impostazioni aspetto","note":"Scegli un tema. Viene salvato per il tuo account su questo dispositivo.","mint":"Menta","sky":"Azzurro cielo","sunny":"Pesca soleggiata","lavender":"Lavanda","rose":"Rosa","saved":"Tema salvato."},
-    tl:{"title":"Mga setting ng hitsura","note":"Pumili ng tema. Naka-save ito para sa account mo sa device na ito.","mint":"Mint","sky":"Asul langit","sunny":"Maliwanag na peach","lavender":"Lavender","rose":"Rosas","saved":"Na-save ang tema."},
-    uk:{"title":"Налаштування вигляду","note":"Виберіть тему. Вона зберігається для вашого облікового запису на цьому пристрої.","mint":"М’ятна","sky":"Небесно-блакитна","sunny":"Сонячний персик","lavender":"Лавандова","rose":"Рожева","saved":"Тему збережено."}};
+      mint:"Nane",sky:"Gök mavisi",sunny:"Güneşli şeftali",lavender:"Lavanta",rose:"Gül",turquoise:"Turkuaz",purple:"Mor",sunset:"Gün batımı turuncusu",pink:"Pembe",gold:"Altın",forest:"Orman yeşili",ocean:"Okyanus mavisi",gray:"Modern gri",night:"Gece koyu",saved:"Tema kaydedildi."},
+    fr:{"title":"Paramètres d’apparence","note":"Choisissez un thème. Il est enregistré pour votre compte sur cet appareil.","mint":"Menthe","sky":"Bleu ciel","sunny":"Pêche ensoleillée","lavender":"Lavande","rose":"Rose","turquoise":"Turquoise","purple":"Violet","sunset":"Orange couchant","pink":"Rose","gold":"Doré","forest":"Vert forêt","ocean":"Bleu océan","gray":"Gris moderne","night":"Nuit sombre","saved":"Thème enregistré."},
+    az:{"title":"Görünüş parametrləri","note":"Tema seçin. Hesabınız üçün bu cihazda saxlanılır.","mint":"Nanə","sky":"Səma mavisi","sunny":"Günəşli şaftalı","lavender":"Lavanda","rose":"Çəhrayı","turquoise":"Firuzəyi","purple":"Bənövşəyi","sunset":"Gün batımı narıncısı","pink":"Çəhrayı","gold":"Qızılı","forest":"Meşə yaşılı","ocean":"Okean mavisi","gray":"Müasir boz","night":"Gecə tünd","saved":"Tema saxlanıldı."},
+    es:{"title":"Ajustes de apariencia","note":"Elige un tema. Se guarda para tu cuenta en este dispositivo.","mint":"Menta","sky":"Azul cielo","sunny":"Melocotón soleado","lavender":"Lavanda","rose":"Rosa","turquoise":"Turquesa","purple":"Púrpura","sunset":"Naranja atardecer","pink":"Rosa","gold":"Dorado","forest":"Verde bosque","ocean":"Azul océano","gray":"Gris moderno","night":"Noche oscura","saved":"Tema guardado."},
+    ru:{"title":"Настройки внешнего вида","note":"Выберите тему. Она сохраняется для вашей учётной записи на этом устройстве.","mint":"Мятная","sky":"Небесно-голубая","sunny":"Солнечный персик","lavender":"Лавандовая","rose":"Розовая","turquoise":"Бирюзовая","purple":"Фиолетовая","sunset":"Закатная оранжевая","pink":"Розовая","gold":"Золотая","forest":"Лесная зелёная","ocean":"Океанская синяя","gray":"Современная серая","night":"Тёмная ночь","saved":"Тема сохранена."},
+    ar:{"title":"إعدادات المظهر","note":"اختر سمة. تُحفظ لحسابك على هذا الجهاز.","mint":"نعناعي","sky":"أزرق سماوي","sunny":"خوخي مشمس","lavender":"خزامي","rose":"وردي","turquoise":"فيروزي","purple":"بنفسجي","sunset":"برتقالي الغروب","pink":"وردي","gold":"ذهبي","forest":"أخضر غابي","ocean":"أزرق محيطي","gray":"رمادي حديث","night":"ليلي داكن","saved":"حُفظت السمة."},
+    pa:{"title":"ਦਿੱਖ ਸੈਟਿੰਗਾਂ","note":"ਥੀਮ ਚੁਣੋ। ਇਹ ਇਸ ਡਿਵਾਈਸ ਤੇ ਤੁਹਾਡੇ ਖਾਤੇ ਲਈ ਸੰਭਾਲਿਆ ਜਾਂਦਾ ਹੈ।","mint":"ਪੁਦੀਨਾ","sky":"ਅਸਮਾਨੀ ਨੀਲਾ","sunny":"ਧੁੱਪ ਵਾਲਾ ਆੜੂ","lavender":"ਲੈਵੈਂਡਰ","rose":"ਗੁਲਾਬੀ","turquoise":"ਫਿਰੋਜ਼ੀ","purple":"ਜਾਮਨੀ","sunset":"ਸੂਰਜ ਡੁੱਬਣ ਸੰਤਰੀ","pink":"ਗੁਲਾਬੀ","gold":"ਸੁਨਹਿਰੀ","forest":"ਜੰਗਲੀ ਹਰਾ","ocean":"ਸਮੁੰਦਰੀ ਨੀਲਾ","gray":"ਆਧੁਨਿਕ ਸਲੇਟੀ","night":"ਰਾਤ ਹਨੇਰੀ","saved":"ਥੀਮ ਸੰਭਾਲਿਆ ਗਿਆ।"},
+    hi:{"title":"रूप सेटिंग","note":"थीम चुनें। यह इस डिवाइस पर आपके खाते के लिए सहेजी जाती है।","mint":"पुदीना","sky":"आसमानी नीला","sunny":"धूप वाला आड़ू","lavender":"लैवेंडर","rose":"गुलाबी","turquoise":"फ़िरोज़ी","purple":"बैंगनी","sunset":"सूर्यास्त नारंगी","pink":"गुलाबी","gold":"सुनहरी","forest":"जंगल हरी","ocean":"समुद्री नीली","gray":"आधुनिक धूसर","night":"रात गहरी","saved":"थीम सहेजी गई।"},
+    zh:{"title":"外观设置","note":"选择主题。它会为您的账户保存在此设备上。","mint":"薄荷","sky":"天蓝","sunny":"阳光桃","lavender":"薰衣草","rose":"玫瑰","turquoise":"青绿","purple":"紫色","sunset":"日落橙","pink":"粉色","gold":"金色","forest":"森林绿","ocean":"海洋蓝","gray":"现代灰","night":"深夜","saved":"主题已保存。"},
+    it:{"title":"Impostazioni aspetto","note":"Scegli un tema. Viene salvato per il tuo account su questo dispositivo.","mint":"Menta","sky":"Azzurro cielo","sunny":"Pesca soleggiata","lavender":"Lavanda","rose":"Rosa","turquoise":"Turchese","purple":"Viola","sunset":"Arancio tramonto","pink":"Rosa","gold":"Oro","forest":"Verde foresta","ocean":"Blu oceano","gray":"Grigio moderno","night":"Notte scura","saved":"Tema salvato."},
+    tl:{"title":"Mga setting ng hitsura","note":"Pumili ng tema. Naka-save ito para sa account mo sa device na ito.","mint":"Mint","sky":"Asul langit","sunny":"Maliwanag na peach","lavender":"Lavender","rose":"Rosas","turquoise":"Turquoise","purple":"Lila","sunset":"Kahel na paglubog","pink":"Rosas","gold":"Ginto","forest":"Berdeng gubat","ocean":"Asul karagatan","gray":"Modernong abo","night":"Madilim na gabi","saved":"Na-save ang tema."},
+    uk:{"title":"Налаштування вигляду","note":"Виберіть тему. Вона зберігається для вашого облікового запису на цьому пристрої.","mint":"М’ятна","sky":"Небесно-блакитна","sunny":"Сонячний персик","lavender":"Лавандова","rose":"Рожева","turquoise":"Бірюзова","purple":"Фіолетова","sunset":"Західна помаранчева","pink":"Рожева","gold":"Золота","forest":"Лісова зелена","ocean":"Океанська синя","gray":"Сучасна сіра","night":"Темна ніч","saved":"Тему збережено."}};
   function themeStr(k){ var d=THEME_STR[lang()]||THEME_STR.en;
     return d[k]||THEME_STR.en[k]||k; }
   function currentTheme(){
@@ -723,6 +723,69 @@
       currentTheme()); }catch(e){}
     if(typeof loadWalletLoadingAssets==="function")
       loadWalletLoadingAssets(currentTheme()); }
+
+  /* Davoud Dec 27: sectional themes like Windows — user picks an
+     accent colour per main tab/section; base theme remains. */
+  var SECTION_IDS=["clock","report","invites","orgs","definitions","settings","user"];
+  var SECTION_LABEL_KEY={clock:"clockTab",report:"reportTab",invites:"invites",
+    orgs:"orgsTab",definitions:"definitionsTab",settings:"settings",user:"userTab"};
+  var SECTION_PRESETS=["#00897b","#1e88e5","#8e24aa","#d81b60","#fb8c00","#43a047","#c49002","#546e7a"];
+  var SECTION_STR={"en": {"title": "Section colours", "note": "Pick a colour for each section, like Windows. The base theme stays.", "custom": "Custom", "reset": "Reset", "resetAll": "Reset all sections"}, "fa": {"title": "رنگ بخش‌ها", "note": "برای هر بخش یک رنگ انتخاب کنید، مثل ویندوز. تم اصلی می‌ماند.", "custom": "دلخواه", "reset": "بازنشانی", "resetAll": "بازنشانی همه بخش‌ها"}, "tr": {"title": "Bölüm renkleri", "note": "Windows gibi her bölüm için bir renk seçin. Ana tema kalır.", "custom": "Özel", "reset": "Sıfırla", "resetAll": "Tüm bölümleri sıfırla"}, "fr": {"title": "Couleurs des sections", "note": "Choisissez une couleur par section, comme Windows. Le thème de base reste.", "custom": "Personnalisée", "reset": "Réinitialiser", "resetAll": "Tout réinitialiser"}, "az": {"title": "Bölmə rəngləri", "note": "Windows kimi hər bölmə üçün rəng seçin. Əsas tema qalır.", "custom": "Fərdi", "reset": "Sıfırla", "resetAll": "Bütün bölmələri sıfırla"}, "es": {"title": "Colores de sección", "note": "Elige un color para cada sección, como Windows. El tema base se mantiene.", "custom": "Personalizado", "reset": "Restablecer", "resetAll": "Restablecer todo"}, "ru": {"title": "Цвета разделов", "note": "Выберите цвет для каждого раздела, как в Windows. Базовая тема остаётся.", "custom": "Свой", "reset": "Сбросить", "resetAll": "Сбросить все разделы"}, "ar": {"title": "ألوان الأقسام", "note": "اختر لونًا لكل قسم، مثل ويندوز. تبقى السمة الأساسية.", "custom": "مخصص", "reset": "إعادة تعيين", "resetAll": "إعادة تعيين الكل"}, "pa": {"title": "ਭਾਗ ਰੰਗ", "note": "Windows ਵਾਂਗ ਹਰ ਭਾਗ ਲਈ ਰੰਗ ਚੁਣੋ। ਮੁੱਖ ਥੀਮ ਰਹਿੰਦੀ ਹੈ।", "custom": "ਕਸਟਮ", "reset": "ਰੀਸੈੱਟ", "resetAll": "ਸਾਰੇ ਭਾਗ ਰੀਸੈੱਟ ਕਰੋ"}, "hi": {"title": "खंड रंग", "note": "Windows की तरह हर खंड के लिए रंग चुनें। मूल थीम रहती है।", "custom": "कस्टम", "reset": "रीसेट", "resetAll": "सभी खंड रीसेट करें"}, "zh": {"title": "分区颜色", "note": "像 Windows 一样为每个分区选择颜色。基础主题保持不变。", "custom": "自定义", "reset": "重置", "resetAll": "重置所有分区"}, "it": {"title": "Colori sezioni", "note": "Scegli un colore per ogni sezione, come Windows. Il tema base resta.", "custom": "Personalizzato", "reset": "Ripristina", "resetAll": "Ripristina tutto"}, "tl": {"title": "Kulay ng seksyon", "note": "Pumili ng kulay para sa bawat seksyon, tulad ng Windows. Mananatili ang base theme.", "custom": "Custom", "reset": "I-reset", "resetAll": "I-reset lahat"}, "uk": {"title": "Кольори розділів", "note": "Оберіть колір для кожного розділу, як у Windows. Базова тема лишається.", "custom": "Власний", "reset": "Скинути", "resetAll": "Скинути всі розділи"}};
+  function sectionStr(k){ var d=SECTION_STR[lang()]||SECTION_STR.en;
+    return d[k]||SECTION_STR.en[k]||k; }
+  function sectionAccents(){
+    try{ var k=prefKey("section-accents");
+      var v=k?JSON.parse(localStorage.getItem(k)||"{}"):{};
+      return (v&&typeof v==="object")?v:{}; }catch(e){ return {}; } }
+  function saveSectionAccents(v){ savePref("section-accents",JSON.stringify(v)); }
+  function sectionAccent(id){
+    var v=sectionAccents()[id||orgTab];
+    return /^#[0-9a-fA-F]{6}$/.test(v||"")?v:""; }
+  function accentOnColor(hex){
+    var c=[1,3,5].map(function(i){return parseInt(hex.substr(i,2),16)/255;})
+      .map(function(x){return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);});
+    var lum=0.2126*c[0]+0.7152*c[1]+0.0722*c[2];
+    return lum>0.35?"#1a1a1a":"#ffffff"; }
+  function applySectionAccent(){
+    try{
+      var root=document.documentElement, acc=sectionAccent(orgTab);
+      root.setAttribute("data-section",orgTab||"");
+      if(acc){ root.setAttribute("data-section-accent","1");
+        root.style.setProperty("--th-accent",acc);
+        root.style.setProperty("--th-accent2",acc);
+        root.style.setProperty("--th-border",acc);
+        root.style.setProperty("--sec-on",accentOnColor(acc));
+      } else { root.removeAttribute("data-section-accent");
+        root.style.removeProperty("--th-accent");
+        root.style.removeProperty("--th-accent2");
+        root.style.removeProperty("--th-border");
+        root.style.removeProperty("--sec-on"); }
+    }catch(e){}
+  }
+  function sectionAccentsHtml(){
+    var acc=sectionAccents();
+    var rows=SECTION_IDS.map(function(id){
+      var cur=acc[id]||"";
+      var sw=SECTION_PRESETS.map(function(c){
+        return '<button type="button" class="sectionSwatch'+
+          (cur.toLowerCase()===c?" sel":"")+'" style="background:'+c+'"'+
+          ' data-section-preset="'+id+'" data-color="'+c+'"'+
+          ' aria-label="'+esc(t(SECTION_LABEL_KEY[id]))+" "+c+'"></button>';
+      }).join("");
+      return '<div class="sectionAccentRow"><span class="sectionAccentName">'+
+        esc(t(SECTION_LABEL_KEY[id]))+'</span><span class="sectionSwatches">'+sw+
+        '<label class="sectionCustom" title="'+esc(sectionStr("custom"))+'">'+
+        '<input type="color" data-section-custom="'+id+'" value="'+(cur||"#00897b")+'"'+
+        ' aria-label="'+esc(t(SECTION_LABEL_KEY[id]))+" "+esc(sectionStr("custom"))+'"></label>'+
+        (cur?'<button type="button" class="smallBtn sectionReset" data-section-reset="'+id+'">'+
+          esc(sectionStr("reset"))+'</button>':"")+
+        '</span></div>';
+    }).join("");
+    return '<h3>'+esc(sectionStr("title"))+'</h3><p class="small">'+
+      esc(sectionStr("note"))+'</p>'+rows+
+      '<button type="button" class="smallBtn" id="sectionResetAll">'+
+      esc(sectionStr("resetAll"))+'</button>';
+  }
   function appearanceHtml(){
     var cur=currentTheme();
     var sw=THEMES.map(function(id){
@@ -737,7 +800,7 @@
     return '<section class="card" id="appearanceCard">'+
       memberNestedFold("appearanceFold",themeStr("title"),
         '<p class="small">'+esc(themeStr("note"))+'</p>'+
-        '<div class="themeGrid">'+sw+'</div>')+'</section>';
+        '<div class="themeGrid">'+sw+'</div>'+sectionAccentsHtml())+'</section>';
   }
   /* Davoud Dec 23: دکمه رفتن به دولوپر را همه کاربران ببینند،
      مدیر برنامه هم؛ در تنظیمات زیر تم ظاهری است. */
@@ -962,8 +1025,41 @@
       .catch(function(){ delete walletLoadingPromises[theme]; return null; });
     return walletLoadingPromises[theme];
   }
+
+  var sectionWalletCache={};
+  function recolorWalletSrc(src,accent,darken){
+    return new Promise(function(resolve){
+      var img=new Image();
+      img.onload=function(){ try{
+        var cv=document.createElement("canvas");cv.width=img.width;cv.height=img.height;
+        var ctx=cv.getContext("2d");ctx.drawImage(img,0,0);
+        var d=ctx.getImageData(0,0,cv.width,cv.height),px=d.data;
+        var tr=parseInt(accent.substr(1,2),16),tg=parseInt(accent.substr(3,2),16),tb=parseInt(accent.substr(5,2),16);
+        for(var i=0;i<px.length;i+=4){ if(!px[i+3])continue;
+          var r=px[i],g=px[i+1],b=px[i+2];
+          if(r>210&&g>180&&b<215&&r>b+35)continue;
+          var lum=(r*299+g*587+b*114)/1000, f=Math.max(.3,Math.min(1.5,lum/110))*darken;
+          px[i]=Math.min(255,tr*f);px[i+1]=Math.min(255,tg*f);px[i+2]=Math.min(255,tb*f); }
+        ctx.putImageData(d,0,0);resolve(cv.toDataURL("image/png"));
+      }catch(e){resolve(src);} };
+      img.onerror=function(){resolve(src);}; img.src=src;
+    });
+  }
+  function sectionWalletAssets(theme,assets){
+    var acc=sectionAccent(orgTab); if(!acc||!assets.rear)return assets;
+    var key=theme+"|"+acc;
+    if(sectionWalletCache[key])return sectionWalletCache[key];
+    sectionWalletCache[key]={rear:assets.rear,front:assets.front};
+    Promise.all([recolorWalletSrc(assets.rear,acc,.55),
+                 recolorWalletSrc(assets.front,acc,1)]).then(function(r){
+      sectionWalletCache[key]={rear:r[0],front:r[1]};
+      var el=document.getElementById("globalWalletLoading");
+      if(el&&sectionAccent(orgTab)===acc)el.innerHTML=walletLoadingHtml();
+    });
+    return sectionWalletCache[key];
+  }
   function walletLoadingHtml(){
-    var theme=currentTheme(), assets=walletLoadingAssets[theme]||{};
+    var theme=currentTheme(), assets=sectionWalletAssets(theme,walletLoadingAssets[theme]||{});
     if(!assets.rear) loadWalletLoadingAssets(theme);
     var coins=[["coinLane1","coinPhase1"],["coinLane2","coinPhase2"],
       ["coinLane3","coinPhase3"],["coinLane1","coinPhase4"],
@@ -7389,6 +7485,7 @@
     syncGlobalLoading();
     captureFoldState();
     loadUserPrefs();
+    applySectionAccent();
     saveKeep();
     var u = WGSupa.user();
     var signupForm = canRegister() && !inviteLogin;
@@ -8177,6 +8274,25 @@
         memberFoldOpen.appearanceFold=true;
         msgSeq++;msg=themeStr("saved");msgErr=false;render();
       };});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-section-preset]"),function(btn){
+      btn.onclick=function(){ var v=sectionAccents();
+        v[btn.getAttribute("data-section-preset")]=btn.getAttribute("data-color");
+        saveSectionAccents(v); applySectionAccent();
+        memberFoldOpen.appearanceFold=true; render(); };});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-section-custom]"),function(inp){
+      inp.onchange=function(){ var v=sectionAccents();
+        v[inp.getAttribute("data-section-custom")]=inp.value;
+        saveSectionAccents(v); applySectionAccent();
+        memberFoldOpen.appearanceFold=true; render(); };});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-section-reset]"),function(btn){
+      btn.onclick=function(){ var v=sectionAccents();
+        delete v[btn.getAttribute("data-section-reset")];
+        saveSectionAccents(v); applySectionAccent();
+        memberFoldOpen.appearanceFold=true; render(); };});
+    if((b=document.getElementById("sectionResetAll")))b.onclick=function(){
+      saveSectionAccents({}); applySectionAccent();
+      memberFoldOpen.appearanceFold=true; render(); };
+
 
 
   }

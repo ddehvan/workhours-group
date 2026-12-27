@@ -14,7 +14,7 @@ ok(css.includes("animation:walletCoinDropExactGif 5.62s linear infinite"),"coins
 ok(css.includes(".walletCoinGif.coinPhase4{animation-delay:-2.81s}"),"second coin stream has no standing pause");
 ok(!css.includes("walletCoinDropExactGif 5.62s ease")&&!css.includes("84%,100%"),"no easing or held pause");
 ok(a.includes('fetch("wallet-loading-"+theme+".json")'),"wallet colour follows selected theme");
-for(const theme of ["mint","sky","sunny","lavender","rose"]){
+for(const theme of ["mint","sky","sunny","lavender","rose","turquoise","purple","sunset","pink","gold","forest","ocean","gray","night"]){
   const asset=JSON.parse(fs.readFileSync(path.join(root,"wallet-loading-"+theme+".json"),"utf8"));
   ok(asset.theme===theme&&asset.rear.startsWith("data:image/png;base64,")&&asset.front.startsWith("data:image/png;base64,"),"exact GIF wallet asset "+theme);
 }
@@ -56,8 +56,8 @@ ok(css.includes("overflow:hidden"),"coins enter from top edge of frame");
 ok(a.includes("initialServerCheck"),"first check uses the one global wallet");
 ok(!a.includes("inlineServerCheck"),"no inline server-check wallet");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.55":"Version 5.47"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v249":"workhours-group-v380"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.56":"Version 5.48"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v250":"workhours-group-v382"),"cache");
 // Regression 5.09: wallet state exists before first loadUserPrefs(),
 // whose applyTheme() starts the wallet asset load. In 5.01 the
 // state was initialised hundreds of lines later, so startup threw

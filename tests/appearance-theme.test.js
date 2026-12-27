@@ -6,7 +6,7 @@ for(const dir of [root,dev]){
  const c=fs.readFileSync(path.join(dir,'styles.css'),'utf8');
  ok(a.includes('memberNestedFold("appearanceFold",themeStr("title")'),'appearance drawer in settings');
  ok(a.includes('title:"تنظیمات ظاهری"'),'fa title');
- for(const id of ['mint','sky','sunny','lavender','rose']){
+ for(const id of ['mint','sky','sunny','lavender','rose','turquoise','purple','sunset','pink','gold','forest','ocean','gray','night']){
    ok(a.includes('"'+id+'"'),'theme '+id);
    ok(c.includes('html[data-theme="'+id+'"]'),'css theme '+id);
  }
@@ -14,9 +14,13 @@ for(const dir of [root,dev]){
  ok(a.includes('prefKey("theme")'),'per-user theme key');
  ok(a.includes('applyTheme();'),'theme applied on prefs load');
  ok(a.includes('appearanceHtml()+((manager||showReportLang)'),'appearance in personal settings');
- ok(a.includes('return appearanceHtml();'),'settings theme only');
+ ok(a.includes('return appearanceHtml()'),'settings appearance');
  const s=a.slice(a.indexOf('function settingsHasContent()'));
  ok(s.slice(0,220).includes('return true'),'settings tab for every user');
  ok(c.includes('.themeSwatch'),'swatches styled');
 }
+for(const id of ['clock','report','invites','orgs','definitions','settings','user'])
+  ok(fs.readFileSync(path.join(root,'auth.js'),'utf8').includes('"'+id+'"'),'section '+id);
+ok(fs.readFileSync(path.join(root,'auth.js'),'utf8').includes('data-section-custom'),'custom colour picker');
+ok(fs.readFileSync(path.join(root,'auth.js'),'utf8').includes('sectionResetAll'),'reset all sections');
 console.log('appearance-theme',n,'checks passed');

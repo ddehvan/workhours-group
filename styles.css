@@ -336,6 +336,15 @@ html[data-theme="sky"]{--th-bg1:#c3e7ff;--th-bg2:#d8f1ff;--th-bg3:#e3e9ff;--th-b
 html[data-theme="sunny"]{--th-bg1:#ffe9c7;--th-bg2:#fff3d6;--th-bg3:#ffe0d1;--th-bg4:#e6f7d4;--th-head1:#ffc978;--th-head2:#ffab7a;--th-head3:#ffe29a;--th-accent:#e07b24;--th-accent2:#c95f12;--th-dark:#6b3410;--th-mid:#7a4a1d;--th-card2:#fff6e8;--th-border:#f0a35e;--th-soft:#fff0dc;--th-soft2:#ffe8dc;--th-light:#fffaf0;--th-light2:#ffe6c7;--th-sel:#ffe6c7;--th-shadow:rgba(107,52,16,.16)}
 html[data-theme="lavender"]{--th-bg1:#e6dcff;--th-bg2:#efe9ff;--th-bg3:#d9ecff;--th-bg4:#ffe6f2;--th-head1:#b79ced;--th-head2:#9d8fe8;--th-head3:#c3b8f7;--th-accent:#7a5fd0;--th-accent2:#6247b8;--th-dark:#372463;--th-mid:#4d3a7a;--th-card2:#f4f0ff;--th-border:#a58ae0;--th-soft:#ece5ff;--th-soft2:#e2ecff;--th-light:#faf8ff;--th-light2:#e6dcff;--th-sel:#e6dcff;--th-shadow:rgba(55,36,99,.16)}
 html[data-theme="rose"]{--th-bg1:#ffd9e4;--th-bg2:#ffe9ef;--th-bg3:#ffe3d6;--th-bg4:#e8f7dc;--th-head1:#f7a8bf;--th-head2:#f28bab;--th-head3:#ffc4a3;--th-accent:#d94f78;--th-accent2:#b83a61;--th-dark:#641c34;--th-mid:#7a2f47;--th-card2:#fff0f4;--th-border:#ec86a6;--th-soft:#ffe3ec;--th-soft2:#ffe9dc;--th-light:#fff8fa;--th-light2:#ffd9e4;--th-sel:#ffd9e4;--th-shadow:rgba(100,28,52,.16)}
+html[data-theme="turquoise"]{--th-bg1:#e0f2f1;--th-bg2:#e0f2f1;--th-bg3:#d7f0ee;--th-bg4:#f2fbfa;--th-head1:#80cbc4;--th-head2:#4db6ac;--th-head3:#80cbc4;--th-accent:#00897b;--th-accent2:#00695c;--th-dark:#004d40;--th-mid:#00695c;--th-card2:#d7f0ee;--th-border:#26a69a;--th-soft:#d7f0ee;--th-soft2:#d7f0ee;--th-light:#f2fbfa;--th-light2:#b2dfdb;--th-sel:#b2dfdb;--th-shadow:rgba(0,0,0,.18)}
+html[data-theme="purple"]{--th-bg1:#f3e5f5;--th-bg2:#f3e5f5;--th-bg3:#f6e3f8;--th-bg4:#fcf5fd;--th-head1:#ce93d8;--th-head2:#ba68c8;--th-head3:#ce93d8;--th-accent:#8e24aa;--th-accent2:#6a1b9a;--th-dark:#4a148c;--th-mid:#6a1b9a;--th-card2:#f6e3f8;--th-border:#ab47bc;--th-soft:#f6e3f8;--th-soft2:#f6e3f8;--th-light:#fcf5fd;--th-light2:#e1bee7;--th-sel:#e1bee7;--th-shadow:rgba(0,0,0,.18)}
+html[data-theme="sunset"]{--th-bg1:#fff3e0;--th-bg2:#fff3e0;--th-bg3:#ffedd6;--th-bg4:#fffaf2;--th-head1:#ffcc80;--th-head2:#ffb74d;--th-head3:#ffcc80;--th-accent:#fb8c00;--th-accent2:#ef6c00;--th-dark:#e65100;--th-mid:#bf360c;--th-card2:#ffedd6;--th-border:#ffa726;--th-soft:#ffedd6;--th-soft2:#ffedd6;--th-light:#fffaf2;--th-light2:#ffe0b2;--th-sel:#ffe0b2;--th-shadow:rgba(0,0,0,.18)}
+html[data-theme="pink"]{--th-bg1:#fce4ec;--th-bg2:#fce4ec;--th-bg3:#fbdcea;--th-bg4:#fff5f8;--th-head1:#f48fb1;--th-head2:#f06292;--th-head3:#f48fb1;--th-accent:#d81b60;--th-accent2:#ad1457;--th-dark:#880e4f;--th-mid:#ad1457;--th-card2:#fbdcea;--th-border:#ec407a;--th-soft:#fbdcea;--th-soft2:#fbdcea;--th-light:#fff5f8;--th-light2:#f8bbd0;--th-sel:#f8bbd0;--th-shadow:rgba(0,0,0,.18)}
+html[data-theme="gold"]{--th-bg1:#fff8e1;--th-bg2:#fff8e1;--th-bg3:#fff2c4;--th-bg4:#fffdf4;--th-head1:#ffe082;--th-head2:#ffd54f;--th-head3:#ffe082;--th-accent:#c49002;--th-accent2:#9c7200;--th-dark:#5d4037;--th-mid:#795548;--th-card2:#fff2c4;--th-border:#d9a80a;--th-soft:#fff2c4;--th-soft2:#fff2c4;--th-light:#fffdf4;--th-light2:#ffecb3;--th-sel:#ffecb3;--th-shadow:rgba(0,0,0,.18)}
+html[data-theme="forest"]{--th-bg1:#e8f5e9;--th-bg2:#e8f5e9;--th-bg3:#dcf2de;--th-bg4:#f4fbf4;--th-head1:#a5d6a7;--th-head2:#81c784;--th-head3:#a5d6a7;--th-accent:#43a047;--th-accent2:#2e7d32;--th-dark:#1b5e20;--th-mid:#2e7d32;--th-card2:#dcf2de;--th-border:#66bb6a;--th-soft:#dcf2de;--th-soft2:#dcf2de;--th-light:#f4fbf4;--th-light2:#c8e6c9;--th-sel:#c8e6c9;--th-shadow:rgba(0,0,0,.18)}
+html[data-theme="ocean"]{--th-bg1:#e3f2fd;--th-bg2:#e3f2fd;--th-bg3:#d8ecfd;--th-bg4:#f3f9ff;--th-head1:#90caf9;--th-head2:#64b5f6;--th-head3:#90caf9;--th-accent:#1e88e5;--th-accent2:#1565c0;--th-dark:#0d47a1;--th-mid:#1565c0;--th-card2:#d8ecfd;--th-border:#42a5f5;--th-soft:#d8ecfd;--th-soft2:#d8ecfd;--th-light:#f3f9ff;--th-light2:#bbdefb;--th-sel:#bbdefb;--th-shadow:rgba(0,0,0,.18)}
+html[data-theme="gray"]{--th-bg1:#eceff1;--th-bg2:#eceff1;--th-bg3:#e2e8eb;--th-bg4:#f7f9fa;--th-head1:#b0bec5;--th-head2:#90a4ae;--th-head3:#b0bec5;--th-accent:#546e7a;--th-accent2:#37474f;--th-dark:#263238;--th-mid:#455a64;--th-card2:#e2e8eb;--th-border:#78909c;--th-soft:#e2e8eb;--th-soft2:#e2e8eb;--th-light:#f7f9fa;--th-light2:#cfd8dc;--th-sel:#cfd8dc;--th-shadow:rgba(0,0,0,.18)}
+html[data-theme="night"]{--th-bg1:#121212;--th-bg2:#121212;--th-bg3:#242424;--th-bg4:#1e1e1e;--th-head1:#2a1a3e;--th-head2:#1e1e1e;--th-head3:#2a1a3e;--th-accent:#bb86fc;--th-accent2:#9a67ea;--th-dark:#eeeeee;--th-mid:#cfcfcf;--th-card2:#1e1e1e;--th-border:#4a4a4a;--th-soft:#242424;--th-soft2:#242424;--th-light:#1e1e1e;--th-light2:#3a2d55;--th-sel:#3a2d55;--th-shadow:rgba(0,0,0,.18)}
 body{background:linear-gradient(160deg,var(--th-bg1) 0%,var(--th-bg2) 34%,var(--th-bg3) 72%,var(--th-bg4) 130%);background-attachment:fixed}
 header{background:linear-gradient(135deg,var(--th-head1),var(--th-head2) 58%,var(--th-head3));border-bottom-color:var(--th-accent);box-shadow:0 4px 16px var(--th-shadow)}
 h1,.card h2,.hero h2,.card h3{color:var(--th-dark)}
@@ -374,6 +383,15 @@ th{color:var(--th-dark)}
 [data-theme-preview="sunny"] i:nth-child(1){background:#f0a35e}[data-theme-preview="sunny"] i:nth-child(2){background:#ffab7a}[data-theme-preview="sunny"] i:nth-child(3){background:#a8dd8a}
 [data-theme-preview="lavender"] i:nth-child(1){background:#a58ae0}[data-theme-preview="lavender"] i:nth-child(2){background:#9d8fe8}[data-theme-preview="lavender"] i:nth-child(3){background:#f7a8bf}
 [data-theme-preview="rose"] i:nth-child(1){background:#ec86a6}[data-theme-preview="rose"] i:nth-child(2){background:#f28bab}[data-theme-preview="rose"] i:nth-child(3){background:#ffc4a3}
+[data-theme-preview="turquoise"] i:nth-child(1){background:#00897b}[data-theme-preview="turquoise"] i:nth-child(2){background:#80cbc4}[data-theme-preview="turquoise"] i:nth-child(3){background:#e0f2f1}
+[data-theme-preview="purple"] i:nth-child(1){background:#8e24aa}[data-theme-preview="purple"] i:nth-child(2){background:#ce93d8}[data-theme-preview="purple"] i:nth-child(3){background:#f3e5f5}
+[data-theme-preview="sunset"] i:nth-child(1){background:#fb8c00}[data-theme-preview="sunset"] i:nth-child(2){background:#ffcc80}[data-theme-preview="sunset"] i:nth-child(3){background:#fff3e0}
+[data-theme-preview="pink"] i:nth-child(1){background:#d81b60}[data-theme-preview="pink"] i:nth-child(2){background:#f48fb1}[data-theme-preview="pink"] i:nth-child(3){background:#fce4ec}
+[data-theme-preview="gold"] i:nth-child(1){background:#c49002}[data-theme-preview="gold"] i:nth-child(2){background:#ffe082}[data-theme-preview="gold"] i:nth-child(3){background:#fff8e1}
+[data-theme-preview="forest"] i:nth-child(1){background:#43a047}[data-theme-preview="forest"] i:nth-child(2){background:#a5d6a7}[data-theme-preview="forest"] i:nth-child(3){background:#e8f5e9}
+[data-theme-preview="ocean"] i:nth-child(1){background:#1e88e5}[data-theme-preview="ocean"] i:nth-child(2){background:#90caf9}[data-theme-preview="ocean"] i:nth-child(3){background:#e3f2fd}
+[data-theme-preview="gray"] i:nth-child(1){background:#546e7a}[data-theme-preview="gray"] i:nth-child(2){background:#b0bec5}[data-theme-preview="gray"] i:nth-child(3){background:#eceff1}
+[data-theme-preview="night"] i:nth-child(1){background:#bb86fc}[data-theme-preview="night"] i:nth-child(2){background:#2a1a3e}[data-theme-preview="night"] i:nth-child(3){background:#121212}
 .themeCheck{margin-inline-start:auto;font-size:19px;color:var(--th-dark)}
 
 /* Davoud Dec 23 ورژن 4.19: کاربر tab — name/email,
@@ -703,3 +721,42 @@ body.branchMapOpen{overflow:hidden}
    behind the wallet; nothing here suppresses the wallet. */
 html.wg-update-restore #globalWalletLoading{display:flex!important}
 html.wg-update-restore #globalWalletLoading[hidden]{display:none!important}
+
+/* Night dark theme: readable everywhere, no white-on-white. */
+html[data-theme="night"]{color-scheme:dark}
+html[data-theme="night"] body{background:#121212;color:#eeeeee}
+html[data-theme="night"] .card,html[data-theme="night"] .hero,html[data-theme="night"] details.sectionFold,html[data-theme="night"] details.reportFold,html[data-theme="night"] details.memberOuterFold,html[data-theme="night"] details.memberNestedFold,html[data-theme="night"] .orgSheet,html[data-theme="night"] .msgBox,html[data-theme="night"] .branchMapGoogleBox,html[data-theme="night"] .choiceSheet,html[data-theme="night"] .hybridSheet{background:#1e1e1e!important;color:#eeeeee;border-color:#4a4a4a}
+html[data-theme="night"] input,html[data-theme="night"] select,html[data-theme="night"] textarea,html[data-theme="night"] .choiceSearch,html[data-theme="night"] .branchMapSearch input{background:#242424!important;color:#eeeeee!important;border-color:#555555}
+html[data-theme="night"] input::placeholder,html[data-theme="night"] textarea::placeholder{color:#a8a8a8;opacity:1}
+html[data-theme="night"] input:disabled,html[data-theme="night"] select:disabled,html[data-theme="night"] textarea:disabled,html[data-theme="night"] button:disabled{color:#9e9e9e!important;background:#2c2c2c!important}
+html[data-theme="night"] .comboBtn,html[data-theme="night"] .choiceBtn,html[data-theme="night"] .orgPickerBtn,html[data-theme="night"] .hybridChoiceBtn,html[data-theme="night"] .smallBtn,html[data-theme="night"] .light,html[data-theme="night"] .btn.alt,html[data-theme="night"] .themeSwatch,html[data-theme="night"] .chip,html[data-theme="night"] .varChip,html[data-theme="night"] .passToggle,html[data-theme="night"] .orgSheetClose,html[data-theme="night"] .orgSearchClear,html[data-theme="night"] .msgBoxCancel{background:#2c2c2c!important;color:#eeeeee!important;border-color:#bb86fc}
+html[data-theme="night"] .choiceItem,html[data-theme="night"] .hybridChoiceItem,html[data-theme="night"] .orgItem,html[data-theme="night"] .branchMapResults,html[data-theme="night"] .branchMapResults button,html[data-theme="night"] .branchChecklist,html[data-theme="night"] .clockPunch,html[data-theme="night"] .paySummary,html[data-theme="night"] .clockRecord,html[data-theme="night"] .previewBox{background:#242424!important;color:#eeeeee!important;border-color:#4a4a4a}
+html[data-theme="night"] .choiceItem.sel,html[data-theme="night"] .hybridChoiceItem.sel,html[data-theme="night"] .hybridChoiceItem.isSelected,html[data-theme="night"] .orgItem.isSelected,html[data-theme="night"] .themeSwatch.sel{background:#3a2d55!important;color:#ffffff!important}
+html[data-theme="night"] .choiceItem.sel *,html[data-theme="night"] .hybridChoiceItem.sel *,html[data-theme="night"] .orgItem.isSelected *{color:#ffffff!important}
+html[data-theme="night"] #tabs,html[data-theme="night"] .orgTabs{background:#1a1a1a!important;border-top-color:#bb86fc}
+html[data-theme="night"] #tabs button,html[data-theme="night"] .orgTabs button{background:transparent!important;color:#cfcfcf!important}
+html[data-theme="night"] #tabs button.sel,html[data-theme="night"] .orgTabs button.on,html[data-theme="night"] .orgTabs button.sel{background:#bb86fc!important;color:#1a1025!important}
+html[data-theme="night"] .teal,html[data-theme="night"] .btn,html[data-theme="night"] .authTabs button.sel,html[data-theme="night"] .selectedChip,html[data-theme="night"] .clockPeriods .smallBtn.sel{background:linear-gradient(135deg,#bb86fc,#9a67ea)!important;color:#1a1025!important}
+html[data-theme="night"] table,html[data-theme="night"] th,html[data-theme="night"] td{color:#eeeeee;border-color:#4a4a4a}
+html[data-theme="night"] .msg.ok{background:#1e3325!important;color:#c8f2d4!important}
+html[data-theme="night"] .msg.err,html[data-theme="night"] .inviteAlertCard{background:#3a1d1d!important;color:#ffd7d7!important}
+html[data-theme="night"] .backupStatus.ok{background:#1e3325;color:#c8f2d4}
+html[data-theme="night"] .backupStatus.err{background:#3a1d1d;color:#ffd7d7}
+html[data-theme="night"] .branchRow,html[data-theme="night"] .orgItemMeta,html[data-theme="night"] .choiceItemText span,html[data-theme="night"] .orgPickerText span,html[data-theme="night"] .small,html[data-theme="night"] .sub,html[data-theme="night"] .hint{color:#cfcfcf!important}
+html[data-theme="night"] h1,html[data-theme="night"] h2,html[data-theme="night"] h3,html[data-theme="night"] strong,html[data-theme="night"] label{color:#eeeeee}
+html[data-theme="night"] header{background:linear-gradient(135deg,#2a1a3e,#1e1e1e 58%,#2a1a3e)}
+html[data-theme="night"] .msgBoxBackdrop{background:rgba(0,0,0,.62)}
+
+/* Sectional accent (Windows-like): active nav/buttons follow the
+   section colour; clock-in green / clock-out red never change. */
+html[data-section-accent="1"] .teal,html[data-section-accent="1"] .btn,html[data-section-accent="1"] .orgTabs button.on,html[data-section-accent="1"] .orgTabs button.sel,html[data-section-accent="1"] #tabs button.sel,html[data-section-accent="1"] .authTabs button.sel,html[data-section-accent="1"] .selectedChip{color:var(--sec-on,#ffffff)!important}
+html[data-section-accent="1"] header{border-bottom-color:var(--th-accent)}
+.sectionAccentRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--th-border)}
+.sectionAccentName{font-weight:800;color:var(--th-dark)}
+.sectionSwatches{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sectionSwatch{width:30px;height:30px;border-radius:999px;border:2px solid #ffffff;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;padding:0}
+.sectionSwatch.sel{outline:3px solid var(--th-dark);outline-offset:1px}
+.sectionCustom{display:inline-flex}
+.sectionCustom input[type="color"]{width:34px;height:34px;padding:0;border:2px solid var(--th-border);border-radius:999px;background:none;cursor:pointer}
+.sectionReset{padding:6px 10px}
+@media (max-width:430px){.sectionAccentRow{flex-direction:column;align-items:flex-start}.sectionSwatches{justify-content:flex-start}}
