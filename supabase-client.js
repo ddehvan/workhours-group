@@ -627,6 +627,18 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/set_effective_invite_roles",
         { p_org: orgId, p_roles: roles || {} });
     },
+    effectiveInviteMessageSettings: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve(null);
+      return req("POST",
+        "/rest/v1/rpc/effective_invite_message_settings",
+        { p_org: orgId });
+    },
+    setInviteMessageSettings: function (orgId, language, templates) {
+      return req("POST",
+        "/rest/v1/rpc/set_invite_message_settings",
+        { p_org: orgId, p_language: language,
+          p_templates: templates || {} });
+    },
     effectiveRolePermissions: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve(null);
       return req("POST",

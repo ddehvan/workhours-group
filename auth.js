@@ -383,9 +383,20 @@
     uk:{branchPickOne:"Позначте хоча б один відділ.",branchScopeSetup:"Збереження кількох відділів потребує разового оновлення бази даних із supabase/branch-scope.sql. Виконайте цей файл один раз у Supabase SQL Editor і збережіть знову."}
   };
   var SETTINGS_STR={
-    en:{settingsSetup:"Saving your personal settings needs the one-time database update in supabase/per-user-settings.sql and supabase/invite-roles-govern.sql. Run those files once in Supabase SQL Editor, then save again."},
-    fa:{settingsSetup:"ذخیره تنظیمات شخصی شما به به‌روزرسانی یک‌باره دیتابیس در supabase/per-user-settings.sql و supabase/invite-roles-govern.sql نیاز دارد. آن فایل‌ها را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید."},
-    tr:{settingsSetup:"Kişisel ayarlarınızı kaydetmek için supabase/per-user-settings.sql ve supabase/invite-roles-govern.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin."}
+    en:{settingsSetup:"Saving your personal settings needs the one-time database update in supabase/per-user-settings.sql and supabase/invite-roles-govern.sql. Run those files once in Supabase SQL Editor, then save again.",reportPhotoLanguageSetup:"Saving the shared language needs the one-time database update in supabase/report-photo-language.sql. Run that file once in Supabase SQL Editor, then save again."},
+    fa:{settingsSetup:"ذخیره تنظیمات شخصی شما به به‌روزرسانی یک‌باره دیتابیس در supabase/per-user-settings.sql و supabase/invite-roles-govern.sql نیاز دارد. آن فایل‌ها را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.",reportPhotoLanguageSetup:"ذخیره زبان مشترک به به‌روزرسانی یک‌باره دیتابیس در supabase/report-photo-language.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید، بعد دوباره ذخیره کنید."},
+    tr:{settingsSetup:"Kişisel ayarlarınızı kaydetmek için supabase/per-user-settings.sql ve supabase/invite-roles-govern.sql tek seferlik veritabanı güncellemesi gerekir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin.",reportPhotoLanguageSetup:"Ortak dili kaydetmek, supabase/report-photo-language.sql içindeki tek seferlik veritabanı güncellemesini gerektirir. Dosyayı Supabase SQL Editor içinde bir kez çalıştırın, sonra tekrar kaydedin."},
+    fr:{reportPhotoLanguageSetup:"Enregistrer la langue commune demande la mise à jour unique dans supabase/report-photo-language.sql. Exécutez ce fichier une fois dans Supabase SQL Editor, puis enregistrez de nouveau."},
+    az:{reportPhotoLanguageSetup:"Ortaq dili saxlamaq supabase/report-photo-language.sql faylındakı birdəfəlik yeniləməni tələb edir. Faylı Supabase SQL Editor-da bir dəfə işlədib yenidən saxlayın."},
+    es:{reportPhotoLanguageSetup:"Guardar el idioma común necesita la actualización única de supabase/report-photo-language.sql. Ejecute ese archivo una vez en Supabase SQL Editor y guarde de nuevo."},
+    ru:{reportPhotoLanguageSetup:"Для сохранения общего языка нужно разовое обновление из supabase/report-photo-language.sql. Выполните файл один раз в Supabase SQL Editor и сохраните снова."},
+    ar:{reportPhotoLanguageSetup:"حفظ اللغة المشتركة يحتاج إلى التحديث لمرة واحدة في supabase/report-photo-language.sql. شغل الملف مرة واحدة في Supabase SQL Editor ثم احفظ من جديد."},
+    pa:{reportPhotoLanguageSetup:"ਸਾਂਝੀ ਭਾਸ਼ਾ ਸੰਭਾਲਣ ਲਈ supabase/report-photo-language.sql ਵਿੱਚ ਇੱਕ ਵਾਰ ਦਾ ਅੱਪਡੇਟ ਚਾਹੀਦਾ ਹੈ। ਫਾਈਲ Supabase SQL Editor ਵਿੱਚ ਇੱਕ ਵਾਰ ਚਲਾਓ ਅਤੇ ਫਿਰ ਸੰਭਾਲੋ।"},
+    hi:{reportPhotoLanguageSetup:"साझा भाषा सहेजने के लिए supabase/report-photo-language.sql में एक बार का अपडेट चाहिए। फ़ाइल Supabase SQL Editor में एक बार चलाएँ और फिर सहेजें।"},
+    zh:{reportPhotoLanguageSetup:"保存共同语言需要 supabase/report-photo-language.sql 中的一次性更新。请在 Supabase SQL Editor 中运行该文件一次，然后重新保存。"},
+    it:{reportPhotoLanguageSetup:"Salvare la lingua comune richiede l’aggiornamento unico in supabase/report-photo-language.sql. Esegui il file una volta in Supabase SQL Editor, poi salva di nuovo."},
+    tl:{reportPhotoLanguageSetup:"Ang pag-save ng pinagsamang wika ay nangangailangan ng isang beses na update sa supabase/report-photo-language.sql. Patakbuhin ang file nang isang beses sa Supabase SQL Editor, tapos i-save ulit."},
+    uk:{reportPhotoLanguageSetup:"Для збереження спільної мови потрібне разове оновлення з supabase/report-photo-language.sql. Виконайте файл один раз у Supabase SQL Editor і збережіть знову."}
   };
   /* ورژن 2.55: مجموعه‌ها برای مدیر برنامه (Davoud Dec 20:
      «مجموعه ها را نشان دهد و حذف ویرایش و بلاک داشته باشد»). */
@@ -412,20 +423,20 @@
   /* ورژن 2.71: زبان مجموعه در فرم ساخت/ویرایش (Davoud Dec 21:
      «زبان را اینجا اضافه کنی میشود زبان مجموعه»). */
   var ORG_LANG_STR={
-    en:{orgLanguage:"Organization language",orgLanguageNote:"Invitation language starts with the organization language. You can still change it before sending.",inviteLangDefaultNote:"The default language is this organization's language. You can change it here before sending."},
-    fa:{orgLanguage:"زبان مجموعه",orgLanguageNote:"زبان دعوتنامه با زبان مجموعه شروع می‌شود. پیش از ارسال هنوز می‌توانید آن را عوض کنید.",inviteLangDefaultNote:"زبان پیش‌فرض، زبان همین مجموعه است. پیش از ارسال می‌توانید اینجا عوضش کنید."},
-    tr:{orgLanguage:"Kuruluş dili",orgLanguageNote:"Davet dili, kuruluş diliyle başlar. Göndermeden önce yine değiştirebilirsiniz.",inviteLangDefaultNote:"Varsayılan dil, bu kuruluşun dilidir. Göndermeden önce burada değiştirebilirsiniz."},
-    fr:{orgLanguage:"Langue de l’organisation",orgLanguageNote:"La langue de l’invitation commence par celle de l’organisation. Vous pouvez encore la changer avant l’envoi.",inviteLangDefaultNote:"La langue par défaut est celle de cette organisation. Vous pouvez la changer ici avant l’envoi."},
-    az:{orgLanguage:"Təşkilat dili",orgLanguageNote:"Dəvət dili təşkilat dili ilə başlayır. Göndərməzdən əvvəl yenə dəyişə bilərsiniz.",inviteLangDefaultNote:"Standart dil bu təşkilatın dilidir. Göndərməzdən əvvəl burada dəyişə bilərsiniz."},
-    es:{orgLanguage:"Idioma de la organización",orgLanguageNote:"El idioma de la invitación empieza con el de la organización. Aún puede cambiarlo antes de enviar.",inviteLangDefaultNote:"El idioma predeterminado es el de esta organización. Puede cambiarlo aquí antes de enviar."},
-    ru:{orgLanguage:"Язык организации",orgLanguageNote:"Язык приглашения начинается с языка организации. Перед отправкой его всё ещё можно изменить.",inviteLangDefaultNote:"Язык по умолчанию — язык этой организации. Перед отправкой его можно изменить здесь."},
-    ar:{orgLanguage:"لغة المنظمة",orgLanguageNote:"تبدأ لغة الدعوة بلغة المنظمة. ما زال بإمكانك تغييرها قبل الإرسال.",inviteLangDefaultNote:"اللغة الافتراضية هي لغة هذه المنظمة. يمكنك تغييرها هنا قبل الإرسال."},
-    pa:{orgLanguage:"ਸੰਸਥਾ ਦੀ ਭਾਸ਼ਾ",orgLanguageNote:"ਸੱਦੇ ਦੀ ਭਾਸ਼ਾ ਸੰਸਥਾ ਦੀ ਭਾਸ਼ਾ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਇਸਨੂੰ ਫਿਰ ਵੀ ਬਦਲ ਸਕਦੇ ਹੋ।",inviteLangDefaultNote:"ਮੂਲ ਭਾਸ਼ਾ ਇਸ ਸੰਸਥਾ ਦੀ ਭਾਸ਼ਾ ਹੈ। ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਇਸਨੂੰ ਇੱਥੇ ਬਦਲ ਸਕਦੇ ਹੋ।"},
-    hi:{orgLanguage:"संगठन की भाषा",orgLanguageNote:"निमंत्रण की भाषा संगठन की भाषा से शुरू होती है। भेजने से पहले आप इसे फिर भी बदल सकते हैं।",inviteLangDefaultNote:"डिफ़ॉल्ट भाषा इस संगठन की भाषा है। भेजने से पहले आप इसे यहाँ बदल सकते हैं।"},
-    zh:{orgLanguage:"组织语言",orgLanguageNote:"邀请语言从组织语言开始。发送前仍可更改。",inviteLangDefaultNote:"默认语言是此组织的语言。发送前可在此更改。"},
-    it:{orgLanguage:"Lingua dell’organizzazione",orgLanguageNote:"La lingua dell’invito inizia con quella dell’organizzazione. Puoi ancora cambiarla prima dell’invio.",inviteLangDefaultNote:"La lingua predefinita è quella di questa organizzazione. Puoi cambiarla qui prima dell’invio."},
-    tl:{orgLanguage:"Wika ng organisasyon",orgLanguageNote:"Nagsisimula ang wika ng imbitasyon sa wika ng organisasyon. Maaari mo pa rin itong baguhin bago ipadala.",inviteLangDefaultNote:"Ang default na wika ay wika ng organisasyong ito. Maaari mo itong baguhin dito bago ipadala."},
-    uk:{orgLanguage:"Мова організації",orgLanguageNote:"Мова запрошення починається з мови організації. Перед надсиланням її все ще можна змінити.",inviteLangDefaultNote:"Мова за замовчуванням — мова цієї організації. Перед надсиланням її можна змінити тут."}
+    en:{orgLanguage:"Shared organization language",orgLanguageNote:"One shared default for clock-photo/report and invitation language. Each department inherits it; the organization manager can edit a department default.",branchLanguage:"Shared department language",branchLanguageNote:"One shared default for this department’s clock-photo/report and invitations. Leave it inherited to follow the organization language.",branchLanguageInherited:"Inherited from organization",inviteDefaultManagerNote:"Edit the invitation template text here. The default language comes from the organization, or from the selected department.",inviteLangDefaultNote:"The default follows the selected department; with all or several departments it follows the organization. You can change it for this invitation only."},
+    fa:{orgLanguage:"زبان مشترک مجموعه",orgLanguageNote:"یک پیش‌فرض مشترک برای زبان عکس و گزارش ورود و خروج و دعوت‌نامه. هر بخش آن را به ارث می‌برد و مدیر مجموعه می‌تواند پیش‌فرض هر بخش را ویرایش کند.",branchLanguage:"زبان مشترک بخش",branchLanguageNote:"یک پیش‌فرض مشترک برای زبان عکس و گزارش و دعوت‌نامه‌های همین بخش. اگر روی ارث‌بری بماند، از زبان مجموعه پیروی می‌کند.",branchLanguageInherited:"ارث‌بری از مجموعه",inviteDefaultManagerNote:"متن قالب دعوت‌نامه را اینجا ویرایش کنید. زبان پیش‌فرض از مجموعه یا بخش انتخاب‌شده می‌آید.",inviteLangDefaultNote:"پیش‌فرض از بخش انتخاب‌شده می‌آید؛ برای همه یا چند بخش، از مجموعه می‌آید. می‌توانید فقط برای همین دعوت عوضش کنید."},
+    tr:{orgLanguage:"Ortak kuruluş dili",orgLanguageNote:"Giriş-çıkış fotoğrafı/raporu ve davet dili için tek ortak varsayılan. Her bölüm bunu devralır; kuruluş yöneticisi bölüm varsayılanını düzenleyebilir.",branchLanguage:"Ortak bölüm dili",branchLanguageNote:"Bu bölümün giriş-çıkış fotoğrafı/raporu ve davetleri için tek ortak varsayılan. Devralınan olarak bırakılırsa kuruluş dilini izler.",branchLanguageInherited:"Kuruluştan devralınan",inviteDefaultManagerNote:"Davet şablonu metnini burada düzenleyin. Varsayılan dil kuruluştan veya seçili bölümden gelir.",inviteLangDefaultNote:"Varsayılan seçili bölümü izler; tümü veya birkaç bölümde kuruluşu izler. Yalnızca bu davet için değiştirebilirsiniz."},
+    fr:{orgLanguage:"Langue commune de l’organisation",orgLanguageNote:"Un seul défaut commun pour la photo/rapport de pointage et l’invitation. Chaque département en hérite; le responsable peut modifier le défaut d’un département.",branchLanguage:"Langue commune du département",branchLanguageNote:"Un seul défaut commun pour la photo/rapport de pointage et les invitations de ce département. Laissez l’héritage pour suivre l’organisation.",branchLanguageInherited:"Héritée de l’organisation",inviteDefaultManagerNote:"Modifiez ici le texte du modèle d’invitation. La langue par défaut vient de l’organisation ou du département choisi.",inviteLangDefaultNote:"Le défaut suit le département choisi; pour tous ou plusieurs, il suit l’organisation. Vous pouvez le changer pour cette invitation seulement."},
+    az:{orgLanguage:"Təşkilatın ortaq dili",orgLanguageNote:"Giriş-çıxış fotosu/hesabatı və dəvət dili üçün bir ortaq standart. Hər bölmə onu miras alır; təşkilat rəhbəri bölmə standartını redaktə edə bilər.",branchLanguage:"Bölmənin ortaq dili",branchLanguageNote:"Bu bölmənin giriş-çıxış fotosu/hesabatı və dəvətləri üçün bir ortaq standart. Miras kimi qalarsa təşkilat dilini izləyir.",branchLanguageInherited:"Təşkilatdan miras",inviteDefaultManagerNote:"Dəvət şablonu mətnini burada redaktə edin. Standart dil təşkilatdan və ya seçilmiş bölmədən gəlir.",inviteLangDefaultNote:"Standart seçilmiş bölməni izləyir; hamısı və ya bir neçə bölmədə təşkilatı izləyir. Yalnız bu dəvət üçün dəyişə bilərsiniz."},
+    es:{orgLanguage:"Idioma común de la organización",orgLanguageNote:"Un único valor común para la foto/informe de fichaje y la invitación. Cada departamento lo hereda; el gerente puede editar el valor de un departamento.",branchLanguage:"Idioma común del departamento",branchLanguageNote:"Un único valor común para la foto/informe de fichaje y las invitaciones de este departamento. Déjelo heredado para seguir a la organización.",branchLanguageInherited:"Heredado de la organización",inviteDefaultManagerNote:"Edite aquí el texto de la plantilla. El idioma predeterminado viene de la organización o del departamento elegido.",inviteLangDefaultNote:"El valor sigue al departamento elegido; con todos o varios sigue a la organización. Puede cambiarlo solo para esta invitación."},
+    ru:{orgLanguage:"Общий язык организации",orgLanguageNote:"Один общий язык по умолчанию для фото/отчёта отметок и приглашения. Каждый отдел наследует его; руководитель может изменить значение отдела.",branchLanguage:"Общий язык отдела",branchLanguageNote:"Один общий язык по умолчанию для фото/отчёта отметок и приглашений этого отдела. Оставьте наследование, чтобы следовать организации.",branchLanguageInherited:"Наследуется от организации",inviteDefaultManagerNote:"Здесь редактируется текст шаблона приглашения. Язык по умолчанию берётся из организации или выбранного отдела.",inviteLangDefaultNote:"Значение следует выбранному отделу; для всех или нескольких — организации. Его можно изменить только для этого приглашения."},
+    ar:{orgLanguage:"لغة المنظمة المشتركة",orgLanguageNote:"افتراضي واحد مشترك للغة صورة/تقرير الحضور والدعوة. يرثه كل قسم، ويمكن لمدير المنظمة تعديل افتراضي القسم.",branchLanguage:"لغة القسم المشتركة",branchLanguageNote:"افتراضي واحد مشترك لصورة/تقرير الحضور ودعوات هذا القسم. اتركه موروثًا ليتبع لغة المنظمة.",branchLanguageInherited:"موروث من المنظمة",inviteDefaultManagerNote:"عدّل نص قالب الدعوة هنا. تأتي اللغة الافتراضية من المنظمة أو القسم المحدد.",inviteLangDefaultNote:"يتبع الافتراضي القسم المحدد؛ ومع الكل أو عدة أقسام يتبع المنظمة. يمكنك تغييره لهذه الدعوة فقط."},
+    pa:{orgLanguage:"ਸੰਸਥਾ ਦੀ ਸਾਂਝੀ ਭਾਸ਼ਾ",orgLanguageNote:"ਕਲਾਕ ਫੋਟੋ/ਰਿਪੋਰਟ ਅਤੇ ਸੱਦੇ ਲਈ ਇੱਕ ਸਾਂਝਾ ਮੂਲ। ਹਰ ਵਿਭਾਗ ਇਸਨੂੰ ਵਿਰਾਸਤ ਵਿੱਚ ਲੈਂਦਾ ਹੈ; ਮੈਨੇਜਰ ਵਿਭਾਗ ਦਾ ਮੂਲ ਬਦਲ ਸਕਦਾ ਹੈ।",branchLanguage:"ਵਿਭਾਗ ਦੀ ਸਾਂਝੀ ਭਾਸ਼ਾ",branchLanguageNote:"ਇਸ ਵਿਭਾਗ ਦੀ ਕਲਾਕ ਫੋਟੋ/ਰਿਪੋਰਟ ਅਤੇ ਸੱਦਿਆਂ ਲਈ ਇੱਕ ਸਾਂਝਾ ਮੂਲ। ਵਿਰਾਸਤ ਵਿੱਚ ਰੱਖਣ ਤੇ ਸੰਸਥਾ ਦੀ ਭਾਸ਼ਾ ਚੱਲੇਗੀ।",branchLanguageInherited:"ਸੰਸਥਾ ਤੋਂ ਵਿਰਾਸਤ",inviteDefaultManagerNote:"ਸੱਦਾ ਟੈਂਪਲੇਟ ਦਾ ਪਾਠ ਇੱਥੇ ਬਦਲੋ। ਮੂਲ ਭਾਸ਼ਾ ਸੰਸਥਾ ਜਾਂ ਚੁਣੇ ਵਿਭਾਗ ਤੋਂ ਆਉਂਦੀ ਹੈ।",inviteLangDefaultNote:"ਮੂਲ ਚੁਣੇ ਵਿਭਾਗ ਅਨੁਸਾਰ ਹੈ; ਸਭ ਜਾਂ ਕਈ ਵਿਭਾਗਾਂ ਲਈ ਸੰਸਥਾ ਅਨੁਸਾਰ। ਸਿਰਫ਼ ਇਸ ਸੱਦੇ ਲਈ ਬਦਲ ਸਕਦੇ ਹੋ।"},
+    hi:{orgLanguage:"संगठन की साझा भाषा",orgLanguageNote:"क्लॉक फोटो/रिपोर्ट और निमंत्रण के लिए एक साझा डिफ़ॉल्ट। हर विभाग इसे विरासत में लेता है; प्रबंधक विभाग का डिफ़ॉल्ट बदल सकता है।",branchLanguage:"विभाग की साझा भाषा",branchLanguageNote:"इस विभाग की क्लॉक फोटो/रिपोर्ट और निमंत्रणों के लिए एक साझा डिफ़ॉल्ट। विरासत में छोड़ने पर संगठन की भाषा चलेगी।",branchLanguageInherited:"संगठन से विरासत",inviteDefaultManagerNote:"निमंत्रण टेम्पलेट का पाठ यहाँ बदलें। डिफ़ॉल्ट भाषा संगठन या चुने विभाग से आती है।",inviteLangDefaultNote:"डिफ़ॉल्ट चुने विभाग के अनुसार है; सभी या कई विभागों के लिए संगठन के अनुसार। केवल इस निमंत्रण के लिए बदल सकते हैं।"},
+    zh:{orgLanguage:"组织共同语言",orgLanguageNote:"打卡照片/报告和邀请共用一个默认语言。每个部门继承它；组织经理可编辑部门默认值。",branchLanguage:"部门共同语言",branchLanguageNote:"此部门的打卡照片/报告和邀请共用一个默认语言。保持继承则跟随组织语言。",branchLanguageInherited:"继承自组织",inviteDefaultManagerNote:"在此编辑邀请模板文本。默认语言来自组织或所选部门。",inviteLangDefaultNote:"默认值跟随所选部门；全部或多个部门时跟随组织。只能为本次邀请更改。"},
+    it:{orgLanguage:"Lingua comune dell’organizzazione",orgLanguageNote:"Un unico valore comune per foto/report di timbratura e invito. Ogni reparto lo eredita; il responsabile può modificare il valore del reparto.",branchLanguage:"Lingua comune del reparto",branchLanguageNote:"Un unico valore comune per foto/report di timbratura e inviti di questo reparto. Lascia l’eredità per seguire l’organizzazione.",branchLanguageInherited:"Ereditata dall’organizzazione",inviteDefaultManagerNote:"Modifica qui il testo del modello di invito. La lingua predefinita viene dall’organizzazione o dal reparto scelto.",inviteLangDefaultNote:"Il valore segue il reparto scelto; con tutti o più reparti segue l’organizzazione. Puoi cambiarlo solo per questo invito."},
+    tl:{orgLanguage:"Pinagsamang wika ng organisasyon",orgLanguageNote:"Isang pinagsamang default para sa clock photo/report at imbitasyon. Minamana ito ng bawat departamento; maaaring baguhin ng manager ang default ng departamento.",branchLanguage:"Pinagsamang wika ng departamento",branchLanguageNote:"Isang pinagsamang default para sa clock photo/report at mga imbitasyon ng departamentong ito. Iwanang minana upang sumunod sa organisasyon.",branchLanguageInherited:"Minana sa organisasyon",inviteDefaultManagerNote:"I-edit dito ang teksto ng template ng imbitasyon. Ang default na wika ay mula sa organisasyon o napiling departamento.",inviteLangDefaultNote:"Sumusunod ang default sa napiling departamento; sa lahat o ilan, sa organisasyon. Maaari itong baguhin para sa imbitasyong ito lang."},
+    uk:{orgLanguage:"Спільна мова організації",orgLanguageNote:"Одне спільне значення для фото/звіту відміток і запрошення. Кожен відділ успадковує його; керівник може змінити значення відділу.",branchLanguage:"Спільна мова відділу",branchLanguageNote:"Одне спільне значення для фото/звіту відміток і запрошень цього відділу. Залиште успадкування, щоб слідувати організації.",branchLanguageInherited:"Успадковано від організації",inviteDefaultManagerNote:"Тут редагується текст шаблону запрошення. Мова за замовчуванням береться з організації або вибраного відділу.",inviteLangDefaultNote:"Значення слідує вибраному відділу; для всіх або кількох — організації. Його можна змінити лише для цього запрошення."}
   };
   var CHOICE_SEARCH_STR={
     en:{searchChoice:"Search...",noChoiceMatch:"No match found."},
@@ -753,7 +764,7 @@
        کاربر ۱ به هم میخورد»). Nothing of the previous signed-in
        user may leak into the next account on the same device:
        invite draft/template, filters, backup form, editing rows. */
-    inviteDraft={orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},settingsLang:"",settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",pendingSendMode:false,orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:""};
+    inviteDraft={orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",langTouched:false,texts:{},settingsLang:"",settingsTouched:false,settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",pendingSendMode:false,orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:""};
     memberFilters={invitees:{q:"",role:"",branch:"",inviter:"",shown:50},orgMembers:{q:"",role:"",branch:"",inviter:"",shown:50},inviteMembers:{q:"",role:"",branch:"",inviter:"",shown:50}};
     backupState={dest:"",branch:"",branches:{},parsed:null,fileName:"",busy:false,status:"",statusErr:false,emailTick:false,email:""};
     orgSearch=""; orgPickerOpen=false; createOrgOpen=false;
@@ -781,7 +792,7 @@
     savePref("recent-orgs", JSON.stringify(recentOrgIds));
   }
   loadUserPrefs();
-  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",texts:{},settingsLang:"",settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",pendingSendMode:false,orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:""};
+  var inviteDraft = {orgId:"",name:"",email:"",role:"manager",branches:null,lang:"",langTouched:false,texts:{},settingsLang:"",settingsTouched:false,settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",pendingSendMode:false,orgChoiceId:"",emailMember:false,emailTick:false,emailTickFor:""};
   /* Personal invitation link (?invite=<uuid>): registration shows only for
      a valid pending invitation; public landing is sign-in only. */
   var inviteLinkId=""; try{ inviteLinkId=new URLSearchParams(location.search).get("invite")||""; }catch(e){}
@@ -1649,29 +1660,62 @@
      by organizations.payroll_rules at creation). Changing one
      organization never changes another. */
   function savedTemplates(o){
+    var effective=(o && o.inviteMessageSettings) || {};
     return Object.assign({},
+      mySettingsOf(o).inviteTemplates || {},
       (o && o.payroll_rules && o.payroll_rules.inviteTemplates) || {},
-      mySettingsOf(o).inviteTemplates || {});
+      effective.inviteTemplates || {});
   }
   function orgLanguage(o){
     var saved=o && o.payroll_rules &&
-      (o.payroll_rules.organizationLanguage || o.payroll_rules.inviteTemplateLang);
+      (o.payroll_rules.sharedLanguage ||
+       o.payroll_rules.organizationLanguage ||
+       o.payroll_rules.inviteDefaultLanguage ||
+       o.payroll_rules.inviteTemplateLang);
     return saved && WGInvite.LANGUAGES.indexOf(saved)>=0 ? saved : "";
   }
-  function defaultInviteLang(o){
+  function branchLanguageFor(branch,o){
+    var saved=branch && branch.default_language;
+    if(saved && WGInvite.LANGUAGES.indexOf(saved)>=0) return saved;
+    return orgLanguage(o);
+  }
+  function defaultInviteLang(o,branchIds){
+    if(!branchIds){
+      var scope=myBranchScope();
+      if(scope && scope.length===1) branchIds=scope;
+    }
+    if(branchIds && branchIds.length===1){
+      var branch=(branchRows||[]).find(function(b){
+        return b.id===branchIds[0];});
+      var branchLang=branchLanguageFor(branch,o);
+      if(branchLang) return branchLang;
+    }
     var saved=orgLanguage(o) || mySettingsOf(o).inviteTemplateLang;
     if(saved && WGInvite.LANGUAGES.indexOf(saved)>=0) return saved;
     return WGInvite.LANGUAGES.indexOf(lang())>=0 ? lang() : "en";
   }
+  function sharedLanguageForClock(o,branchId){
+    var branch=(branchRows||[]).find(function(b){return b.id===branchId;});
+    return branchLanguageFor(branch,o) ||
+      personalSettings().photoLang || "en";
+  }
   function inviteTemplateFor(o,code){
     return savedTemplates(o)[code] || WGInvite.defaultTemplate(code);
   }
-  function applyOrgInviteLang(d,o,override){
+  function applyOrgInviteLang(d,o,override,branchIds){
     d.lang=(override && WGInvite.LANGUAGES.indexOf(override)>=0)
-      ? override : defaultInviteLang(o);
+      ? override : defaultInviteLang(o,branchIds||d.branches);
+    d.langTouched=!!override;
     d.texts={};
     d.texts[d.lang]=inviteTemplateFor(o,d.lang);
     return d;
+  }
+  function refreshInviteMessageSettings(o,after){
+    if(!o||!WGSupa.isUuid(o.id)) return Promise.resolve();
+    return WGSupa.effectiveInviteMessageSettings(o.id).then(function(v){
+      o.inviteMessageSettings=v||null;
+      if(after) after();
+    }).catch(function(){});
   }
   function ensureInviteDraft(o){
     if(!o) return inviteDraft;
@@ -1683,7 +1727,7 @@
          identity, template language/text) resets to that org. */
       var keepName=inviteDraft.name||"", keepEmail=inviteDraft.email||"",
           keepRole=inviteDraft.role||"manager";
-      inviteDraft={orgId:o.id,name:keepName,email:keepEmail,role:keepRole,branches:null,lang:defaultInviteLang(o),texts:{},settingsLang:defaultInviteLang(o),settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",pendingSendMode:false,orgChoiceId:o.id,emailMember:false,emailTick:false,emailTickFor:""};
+      inviteDraft={orgId:o.id,name:keepName,email:keepEmail,role:keepRole,branches:null,lang:defaultInviteLang(o),langTouched:false,texts:{},settingsLang:defaultInviteLang(o),settingsTouched:false,settingsTexts:{},inviteId:"",draftId:"",pendingEditId:"",pendingOriginalEmail:"",pendingExpiresAt:"",pendingSendMode:false,orgChoiceId:o.id,emailMember:false,emailTick:false,emailTickFor:""};
     }
     if(!inviteDraft.orgChoiceId) inviteDraft.orgChoiceId=o.id;
     if(!inviteDraft.lang) applyOrgInviteLang(inviteDraft,orgById(inviteDraft.orgChoiceId)||o);
@@ -2123,7 +2167,7 @@
       var person=(accessPeople(o)||[]).find(function(x){
         return (x.membership_id||x.id)===accessPersonSel;})||{};
       var selfM={membership_id:accessPersonSel,
-        membership_org_id:o.id,role:person.role||o.myRole};
+        membership_org_id:o.id,user_id:me,role:person.role||o.myRole};
       var ticks=(canSetPhotoPolicy(selfM)?
           photoPolicyHtml(selfM,"memberEditPhotoPolicy"):"")+
         (canSetLocationPolicy(selfM)?
@@ -2233,7 +2277,7 @@
     var vars=WGInvite.VARIABLES.map(function(v){
       return '<button class="chip varChip" type="button" data-insert-var="'+v+'">{{'+v+'}}</button>';}).join("");
     return '<h2 style="margin-top:18px">'+t("inviteMsg")+'</h2><p class="small">'+t("sendNote")+'</p>'+
-      '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("templateLangNote")+'</p>'+hybridChoiceHtml("inviteTemplateLang",langOpts,d.settingsLang,t("templateLang"))+
+      '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("inviteDefaultManagerNote")+'</p>'+hybridChoiceHtml("inviteTemplateLang",langOpts,d.settingsLang,t("templateLang"))+
       '<label class="f" for="inviteTemplate">'+t("templateText")+'</label>'+
       '<textarea id="inviteTemplate" name="invite-template" autocomplete="off" rows="9" dir="auto">'+esc(d.settingsTexts[d.settingsLang])+'</textarea>'+
       '<p class="small">'+t("variables")+'</p><p>'+vars+'</p>'+
@@ -3655,10 +3699,9 @@
       return pair;
     });
   }
-  /* Photo stamp words follow the saved report/photo language
-     (set by manager/report-permitted person), never the app
-     language: app fa + photoLang tr stamps "Giriş", not "ورود"
-     (Davoud Dec 22). */
+  /* Photo stamp words follow the selected department shared
+     language, inherited from the organization when the department
+     has no explicit value, never the app language. */
   var CLOCK_STAMP_STR={
     en:["Clock in","Clock out","Location"],fa:["ورود","خروج","موقعیت"],
     tr:["Giriş","Çıkış","Konum"],fr:["Entrée","Sortie","Position"],
@@ -3668,7 +3711,7 @@
     zh:["上班","下班","位置"],it:["Entrata","Uscita","Posizione"],
     tl:["Pasok","Labas","Lokasyon"],uk:["Вхід","Вихід","Місцезнаходження"]};
   function clockStampText(o,branchId,isOut,when,gps){
-    var photoLang=personalSettings().photoLang||"en";
+    var photoLang=sharedLanguageForClock(o,branchId);
     var words=CLOCK_STAMP_STR[photoLang]||CLOCK_STAMP_STR.en;
     var branch=(branchRows||[]).find(function(b){return b.id===branchId;});
     var place=branch?branch.name:o.name;
@@ -4490,6 +4533,12 @@
     d.name=inv.invitee_name||""; d.email=inv.email||""; d.role=inv.role||"employee";
     d.branches=memberBranchIds(inv);
     applyOrgInviteLang(d,orgById(d.orgChoiceId)||o,inv.language);
+    refreshInviteMessageSettings(orgById(d.orgChoiceId)||o,function(){
+      if(d.draftId===inv.id){
+        applyOrgInviteLang(d,orgById(d.orgChoiceId)||o,inv.language);
+        render();
+      }
+    });
     d.emailMember=knownExistingEmail(d.email); d.emailTick=false; d.emailTickFor="";
     d.permInviteChecked=(inv.perms&&typeof inv.perms.can_invite==="boolean")?inv.perms.can_invite:null;
     showInviteForm();
@@ -4505,6 +4554,12 @@
     d.name=inv.invitee_name||""; d.email=inv.email||""; d.role=inv.role||"employee";
     d.branches=memberBranchIds(inv);
     applyOrgInviteLang(d,orgById(d.orgChoiceId)||o,inv.language);
+    refreshInviteMessageSettings(orgById(d.orgChoiceId)||o,function(){
+      if(d.pendingEditId===inv.id){
+        applyOrgInviteLang(d,orgById(d.orgChoiceId)||o,inv.language);
+        render();
+      }
+    });
     d.emailMember=knownExistingEmail(d.email);
     d.emailTick=false; d.emailTickFor="";
     d.permInviteChecked=(inv.perms&&typeof inv.perms.can_invite==="boolean")?inv.perms.can_invite:null;
@@ -6872,7 +6927,7 @@
     /* Davoud Dec 23: افزودن بخش inside بخش‌ها fold only; its
        heading must not make a sibling fold visible while closed. */
     var branchPage=listPage("branches",branchRows,editingBranch&&editingBranch.id); var list=branchPage.rows.length?branchPage.rows.map(function(b){
-      return '<div class="branchRow" data-branch-row="'+esc(b.id)+'"><div class="branchInfo"><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small"><span dir="ltr" style="text-align:left">'+esc(b.address||"")+'</span>'+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||50)+' m</div></div>'+
+      return '<div class="branchRow" data-branch-row="'+esc(b.id)+'"><div class="branchInfo"><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small"><span dir="ltr" style="text-align:left">'+esc(b.address||"")+'</span>'+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||50)+' m · '+esc(WGInvite.languageLabel(lang(),branchLanguageFor(b,o)||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null))+'</div></div>'+
       '<span class="branchActions"><button class="smallBtn branchShowMap" type="button" data-show-branch-map="'+esc(b.id)+'">'+t("showOnMap")+'</button>'+
       (canWriteBranchRow(b)?'<button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button><button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button>':'')+
       '</span><p class="msg err branchMapNoCoords" data-branch-map-msg="'+esc(b.id)+'" role="status" hidden></p></div>';
@@ -6893,6 +6948,7 @@
       '<label class="f">'+t("latitude")+'</label><div class="coordWrap"><input id="branchLat" name="latitude" autocomplete="off" type="text" inputmode="text" dir="ltr" pattern="-?[0-9]*[.]?[0-9]*" value="'+esc(e.lat==null?"":e.lat)+'"></div>'+
       '<label class="f">'+t("longitude")+'</label><div class="coordWrap"><input id="branchLng" name="longitude" autocomplete="off" type="text" inputmode="text" dir="ltr" pattern="-?[0-9]*[.]?[0-9]*" value="'+esc(e.lng==null?"":e.lng)+'"></div>'+
       '<button class="bigBtn light" id="branchMapPick" type="button">'+t("chooseOnMap")+'</button>'+
+      '<label class="f">'+t("branchLanguage")+'</label><p class="small langHelp">'+t("branchLanguageNote")+'</p>'+hybridChoiceHtml("branchDefaultLanguage",[{value:"",label:t("branchLanguageInherited")+" ("+WGInvite.languageLabel(lang(),orgLanguage(o)||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null)+")",primary:t("branchLanguageInherited"),meta:(orgLanguage(o)||defaultInviteLang(o)).toUpperCase()}].concat(inviteLangOptions()),e.default_language||"",t("branchLanguage"))+
       '<label class="f">'+t("radius")+'</label><input id="branchRadius" name="radius" autocomplete="off" type="number" min="1" step="1" value="'+esc(e.radius_m||50)+'" dir="ltr">'+
       '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
@@ -6914,7 +6970,11 @@
       /* Davoud Dec 23: تنظیمات تم ظاهری و دکمه حالت برنامه‌نویس است؛
          برگشت به تنظیمات اولیه موقتا برداشته شد. دکمه حالت برنامه‌نویس
          برای همه کاربران و مدیر برنامه دیده می‌شود. */
-      return appearanceHtml()+developerCardHtml();
+      return appearanceHtml()+
+        (o&&canManageOrg()
+          ? '<section class="card" id="inviteTemplateSettings">'+
+            inviteMessageHtml(o)+'</section>' : '')+
+        developerCardHtml();
     }
     if(!o) return "";
     if(isOrgBlocked(o) && !(spaces&&spaces.owner))
@@ -7874,6 +7934,7 @@
         syncInviteDraftFromDom();
         var o=selectedOrg(), d=ensureInviteDraft(o);
         d.settingsLang=item.getAttribute("data-choice-value");
+        d.settingsTouched=true;
         if(d.settingsTexts[d.settingsLang]==null)
           d.settingsTexts[d.settingsLang]=inviteTemplateFor(o,d.settingsLang);
         render(); return;
@@ -7883,6 +7944,7 @@
         var so=selectedOrg(), sd=ensureInviteDraft(so);
         var target=orgById(sd.orgChoiceId)||so;
         sd.lang=item.getAttribute("data-choice-value");
+        sd.langTouched=true;
         sd.texts={};
         sd.texts[sd.lang]=inviteTemplateFor(target,sd.lang);
         render(); return;
@@ -7891,7 +7953,14 @@
         syncInviteDraftFromDom();
         var oo=selectedOrg(), dd=ensureInviteDraft(oo);
         dd.orgChoiceId=item.getAttribute("data-choice-value");
+        dd.branches=null; dd.langTouched=false;
         applyOrgInviteLang(dd,orgById(dd.orgChoiceId)||oo);
+        refreshInviteMessageSettings(orgById(dd.orgChoiceId)||oo,function(){
+          if(!dd.langTouched){
+            applyOrgInviteLang(dd,orgById(dd.orgChoiceId)||oo);
+            render();
+          }
+        });
         render(); return;
       }
       if(id==="branchKind"){ var w=document.getElementById("branchCustomWrap"); if(w) w.hidden=item.getAttribute("data-choice-value")!=="custom"; }
@@ -7916,7 +7985,15 @@
       var checks=document.querySelectorAll('[data-branch-check="'+prefix+'"]');
       if(el===allEl&&el.checked) Array.prototype.forEach.call(checks,function(c){c.checked=false;});
       if(el!==allEl&&el.checked&&allEl) allEl.checked=false;
-      if(prefix==="inviteBranch") updateInvitePreview();
+      if(prefix==="inviteBranch"){
+        syncInviteDraftFromDom();
+        var io=selectedOrg(), idd=ensureInviteDraft(io);
+        if(!idd.langTouched){
+          applyOrgInviteLang(idd,orgById(idd.orgChoiceId)||io,null,idd.branches);
+          render(); return;
+        }
+        updateInvitePreview();
+      }
     };});
     if(document.getElementById("inviteEmailTick")) checkInviteEmailMember();
     Array.prototype.forEach.call(document.querySelectorAll("[data-insert-var]"),function(btn){btn.onclick=function(){
@@ -8261,6 +8338,19 @@
         if(canManageAccess()||canEditUsers()) jobs.push(WGSupa.memberPhotoPolicies(o.id).then(function(r){photoPolicyRows=r||[];}).catch(function(){photoPolicyRows=[];}));
         if(canManageAccess()||canEditUsers()) jobs.push(WGSupa.memberLocationPolicies(o.id).then(function(r){locationPolicyRows=r||[];}).catch(function(){locationPolicyRows=[];}));
         jobs.push(WGSupa.memberGeofencePolicies(o.id).then(function(r){geofencePolicyRows=r||[];}).catch(function(){geofencePolicyRows=[];}));
+        jobs.push(WGSupa.effectiveInviteMessageSettings(o.id).then(function(v){
+          o.inviteMessageSettings=v||null;
+          if(inviteDraft.orgId===o.id&&!inviteDraft.draftId&&
+             !inviteDraft.pendingEditId){
+            if(!inviteDraft.langTouched) applyOrgInviteLang(inviteDraft,o,null,inviteDraft.branches);
+            if(!inviteDraft.settingsTouched){
+              inviteDraft.settingsLang=defaultInviteLang(o);
+              inviteDraft.settingsTexts={};
+              inviteDraft.settingsTexts[inviteDraft.settingsLang]=
+                inviteTemplateFor(o,inviteDraft.settingsLang);
+            }
+          }
+        }).catch(function(){}));
         if(!isProgramManager()) jobs.push(WGSupa.financialMembers(o.id).then(function(r){financialRows=r||[];financialLoadFailed=false;var self=financialRows.find(function(m){return m.is_self;});if(self&&o.membership)o.membership.pay_settings=self.pay_settings;}).catch(function(){financialRows=[];financialLoadFailed=!(o.membership&&o.membership.pay_settings);}));
         if(!isProgramManager()) jobs.push(WGSupa.specialCommissions(o.id).then(function(r){specialCommissionRows=r||[];}).catch(function(){specialCommissionRows=[];}));
         if(canClock()) jobs.push(canReportOthers(o)?
@@ -8290,12 +8380,12 @@
     if(kind==="custom"){ var ck=document.getElementById("branchCustomKind"); kind=ck?ck.value.trim():"";
       if(!kind){fieldError("branchCustomKind",t("customTypeRequired"));return;} kind=kind.slice(0,60); }
     if(!canManageBranches()){msgSeq++;msg=t("branchOwnerOnly");msgErr=true;render();return;}
-    var row={org_id:o.id,name:name,kind:kind,address:document.getElementById("branchAddress").value.trim()||null,lat:lat,lng:lng,radius_m:radius};
+    var branchLang=(document.getElementById("branchDefaultLanguage")||{}).value||"";var row={org_id:o.id,name:name,kind:kind,address:document.getElementById("branchAddress").value.trim()||null,lat:lat,lng:lng,radius_m:radius,default_language:WGInvite.LANGUAGES.indexOf(branchLang)>=0?branchLang:null};
     var wasEdit=!!editingBranch;
     (wasEdit?WGSupa.updateBranch(editingBranch.id,row):WGSupa.createBranch(row)).then(function(rows){
       var notSaved=rows&&rows[0]&&rows[0]._addressNotSaved;
       msgSeq++;msg=notSaved?t("addressNotSaved"):t(wasEdit?"branchUpdated":"branchSaved");msgErr=!!notSaved;editingBranch=null;return loadOrgData({preserveMsg:true}).catch(function(){});
-    }).then(render).catch(function(e){msgSeq++;msg=/branches_kind_check|check constraint/i.test(e.message||"")?t("deptSetup"):friendly(e);msgErr=true;render();});
+    }).then(render).catch(function(e){msgSeq++;msg=/default_language|branches_default_language/i.test(e.message||"")?t("reportPhotoLanguageSetup"):/branches_kind_check|check constraint/i.test(e.message||"")?t("deptSetup"):friendly(e);msgErr=true;render();});
   }
 
   function copyInviteMessage(){
@@ -8346,11 +8436,21 @@
     var templates=Object.assign({},savedTemplates(o));
     if(reset) delete templates[d.settingsLang];
     else templates[d.settingsLang]=d.settingsTexts[d.settingsLang];
-    saveMySettings(o,{inviteTemplates:templates,inviteTemplateLang:d.settingsLang})
-    .then(function(){
-      if((d.orgChoiceId||o.id)===o.id) applyOrgInviteLang(d,o,d.settingsLang);
+    WGSupa.setInviteMessageSettings(o.id,d.settingsLang,templates)
+    .then(function(saved){
+      o.inviteMessageSettings=saved || {inviteTemplates:templates};
+      if(o.myRole==="manager"){
+        o.mySettings=Object.assign({},mySettingsOf(o),{
+          inviteTemplates:templates});
+      }
+      d.settingsTouched=false;
       msgSeq++;msg=t(reset?"templateReset":"templateSaved");msgErr=false;render();
-    }).catch(function(e){msgSeq++;msg=settingsSaveError(e);msgErr=true;render();});
+    }).catch(function(e){
+      msgSeq++;
+      msg=/effective_invite_message_settings|set_invite_message_settings|schema cache|404/i.test(e.message||"")
+        ? t("reportPhotoLanguageSetup") : settingsSaveError(e);
+      msgErr=true;render();
+    });
   }
   function customRoleError(e){
     var text=String((e&&e.message)||"");
@@ -8471,7 +8571,7 @@
       currency:document.getElementById("editOrgCurrency-"+id).value,
       timezone:document.getElementById("editOrgTz-"+id).value,
       payroll_rules:Object.assign({},o.payroll_rules||{},
-        {organizationLanguage:orgLang,inviteTemplateLang:orgLang})})
+        {sharedLanguage:orgLang,organizationLanguage:orgLang,inviteTemplateLang:orgLang})})
       .then(function(rows){
         var row=Array.isArray(rows)?rows[0]:rows;
         if(!row) throw new Error(t("orgNameRequired"));
@@ -9025,9 +9125,12 @@
           WGSupa.myUserSettings().catch(function(){return [];}),
           /* ورژن 2.62: only the selected organization's invite
              roles are read, not one request per organization. */
-          Promise.all(spaces.owner?[]:mine.filter(function(o){return o.id===selectedOrgId;}).map(function(o){
+          Promise.all(mine.filter(function(o){return o.id===selectedOrgId;}).map(function(o){
             return Promise.all([
-              WGSupa.effectiveInviteRoles(o.id)
+              WGSupa.effectiveInviteMessageSettings(o.id)
+                .then(function(v){ o.inviteMessageSettings=v||null; })
+                .catch(function(){ o.inviteMessageSettings=null; }),
+              spaces.owner?Promise.resolve():WGSupa.effectiveInviteRoles(o.id)
                 .then(function(roles){ o.effectiveInviteRoles=roles||null; })
                 .catch(function(){ o.effectiveInviteRoles=null; }),
               WGSupa.effectiveRolePermissions(o.id)
@@ -9104,7 +9207,7 @@
     var createdOrg = null, managerInvite = null;
     var newOrgLang=(document.getElementById("newOrgLanguage")||{}).value;
     if(WGInvite.LANGUAGES.indexOf(newOrgLang)<0) newOrgLang=WGInvite.LANGUAGES.indexOf(lang())>=0?lang():"en";
-    WGSupa.createOrganization(name, null, {organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang})
+    WGSupa.createOrganization(name, null, {sharedLanguage:newOrgLang,organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang})
       .then(function (rows) {
         var org = Array.isArray(rows) ? rows[0] : null;
         if (!org || !org.id) throw new Error((rows && (rows.message || rows.msg)) || "Create failed");
@@ -9119,7 +9222,7 @@
         .then(function () {
           if (!mgr) return null;
           var orgRow = Object.assign({}, org, { currency: currency, timezone: tz,
-            payroll_rules:{organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang} });
+            payroll_rules:{sharedLanguage:newOrgLang,organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang} });
           var draftLang = defaultInviteLang(orgRow);
           return WGSupa.invite(org.id, mgr, "manager", null, null,
             { status: "draft", name: mgrName, language: draftLang })
