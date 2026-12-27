@@ -9236,16 +9236,35 @@
     return false;
   }
   var versionCheckBusy = false;
+  var versionCheckStartedAt = 0, versionCheckHiddenAt = 0;
+  var versionCheckController = null, versionCheckGeneration = 0;
+  var pendingUpdateVersion = "", pendingUpdateTimer = null;
   var lastVersionFallbackCheck = 0;
+  function schedulePendingUpdate() {
+    if (pendingUpdateTimer || !pendingUpdateVersion) return;
+    pendingUpdateTimer = setTimeout(function () {
+      pendingUpdateTimer = null;
+      if (document.hidden || !pendingUpdateVersion) return;
+      reloadForAppUpdate(pendingUpdateVersion);
+    }, 500);
+  }
   function reloadForAppUpdate(nextVersion) {
     /* Canonical version only, and only reload for a newer build.
        A stale localized label must never cause a reload loop that
        leaves a signed-in user on the blank server-check screen. */
     if (!versionIsNewer(nextVersion, currentAppVersion())) return;
-    /* Never reload into a failed/empty startup; the next check
-       after recovery applies the update with content preserved. */
+    /* Never reload into a failed/empty startup or mid camera/modal/
+       busy write; remember the update and retry every 500ms while
+       visible instead of waiting for the next 2s check + refetch.
+       Davoud Dec 27: on return to the app the refresh must land
+       within about 2 seconds once the new version is served. */
     if (updateReloading || serverCheckFailed ||
-        (WGSupa.user() && !spaces) || updateUnsafeToReload()) return;
+        (WGSupa.user() && !spaces) || updateUnsafeToReload()) {
+      pendingUpdateVersion = String(nextVersion);
+      schedulePendingUpdate();
+      return;
+    }
+    pendingUpdateVersion = "";
     updateReloading = true;
     snapshotUpdateState();
     /* Show the coin wallet for the refresh itself, then reload at
@@ -9261,8 +9280,7 @@
       setTimeout(function () { location.reload(); }, 30);
     });
   }
-  function fetchVersionText(path) {
-    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  function fetchVersionText(path, ctrl) {
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 1800) : null;
     return fetch(path + "?wg-check=" + Date.now() + "-" +
         Math.random().toString(36).slice(2),
@@ -9271,13 +9289,31 @@
         function (e) { if (timer) clearTimeout(timer); throw e; })
       .then(function (r) { return r && r.ok ? r.text() : ""; });
   }
-  function checkAppVersion(allowFallback) {
-    if (versionCheckBusy || updateReloading || document.hidden)
-      return Promise.resolve();
-    if (updateUnsafeToReload()) return Promise.resolve();
+  function checkAppVersion(allowFallback, forceFresh) {
+    if (updateReloading || document.hidden) return Promise.resolve();
+    if (versionCheckBusy) {
+      /* Android freezes the page in the background: a check started
+         before hiding can sit pending with its abort timer frozen,
+         and every resume handler then no-ops on the busy flag until
+         the dead fetch settles (the ~15s return delay). On resume,
+         abort that stale check and start a fresh one at once. */
+      var stale = versionCheckStartedAt < versionCheckHiddenAt ||
+        Date.now() - versionCheckStartedAt > 2500;
+      if (!forceFresh || !stale) return Promise.resolve();
+      versionCheckGeneration++;
+      if (versionCheckController) {
+        try { versionCheckController.abort(); } catch (e) {}
+      }
+      versionCheckBusy = false;
+    }
+    var generation = ++versionCheckGeneration;
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     versionCheckBusy = true;
-    return fetchVersionText("version.json")
+    versionCheckStartedAt = Date.now();
+    versionCheckController = ctrl;
+    return fetchVersionText("version.json", ctrl)
       .then(function (text) {
+        if (generation !== versionCheckGeneration) return null;
         var data = null;
         try { data = JSON.parse(String(text || "")); } catch (e) {}
         var next = data && String(data.version || "");
@@ -9290,7 +9326,8 @@
         if (!allowFallback || Date.now() - lastVersionFallbackCheck < 30000)
           return null;
         lastVersionFallbackCheck = Date.now();
-        return fetchVersionText("app.js").then(function (appText) {
+        return fetchVersionText("app.js", ctrl).then(function (appText) {
+          if (generation !== versionCheckGeneration) return;
           var m = String(appText || "").match(
               /WG_APP_VERSION\s*=\s*"([0-9]+\.[0-9]+)"/) ||
             String(appText || "").match(
@@ -9298,9 +9335,18 @@
           if (m) reloadForAppUpdate(m[1]);
         });
       })
-      .catch(function () { /* offline/invalid: retry on a later check */ })
-      .then(function () { versionCheckBusy = false; },
-        function () { versionCheckBusy = false; });
+      .catch(function () { /* offline/invalid/aborted: retry on a later check */ })
+      .then(function () {
+        if (generation === versionCheckGeneration) {
+          versionCheckBusy = false; versionCheckController = null;
+        }
+      });
+  }
+  function resumeVersionCheck() {
+    if (document.hidden) return;
+    if (pendingUpdateVersion) reloadForAppUpdate(pendingUpdateVersion);
+    checkAppVersion(true, true);
+    startVersionCheckTimer();
   }
   if (navigator.serviceWorker)
     navigator.serviceWorker.addEventListener("controllerchange", snapshotUpdateState);
@@ -9330,18 +9376,24 @@
     versionCheckTimer = null;
   }
   startVersionCheckTimer();
-  window.addEventListener("pagehide", stopVersionCheckTimer);
-  document.addEventListener("freeze", stopVersionCheckTimer);
+  window.addEventListener("pagehide", function () {
+    versionCheckHiddenAt = Date.now(); stopVersionCheckTimer();
+  });
+  document.addEventListener("freeze", function () {
+    versionCheckHiddenAt = Date.now(); stopVersionCheckTimer();
+  });
+  document.addEventListener("resume", resumeVersionCheck);
   /* No blur stop: a visible app that merely lost window focus
      (keyboard, split screen, system sheet) is still on screen and
      must keep the 2s check. Hidden/pagehide/freeze stop it. */
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { stopVersionCheckTimer(); return; }
-    checkAccountGuard(); checkAppVersion(true); resumeServerRetry();
-    startVersionCheckTimer();
+    if (document.hidden) {
+      versionCheckHiddenAt = Date.now(); stopVersionCheckTimer(); return;
+    }
+    checkAccountGuard(); resumeVersionCheck(); resumeServerRetry();
   });
   window.addEventListener("online", resumeServerRetry);
-  window.addEventListener("focus", function(){ checkAccountGuard(); checkAppVersion(true); startVersionCheckTimer();
+  window.addEventListener("focus", function(){ checkAccountGuard(); resumeVersionCheck();
     resumeServerRetry();
     /* ورژن 2.45: invite permission changed in settings (or a
        per-person exception) shows/hides دعوت‌ها on return to the
@@ -9350,7 +9402,7 @@
     if(spaces && WGSupa.user() && !(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)) &&
        Date.now()-lastFocusLoad>30000){ lastFocusLoad=Date.now(); loadSpaces(); }
   });
-  window.addEventListener("pageshow", function(){ checkAccountGuard(); checkAppVersion(true); startVersionCheckTimer(); resumeServerRetry(); });
+  window.addEventListener("pageshow", function(){ checkAccountGuard(); resumeVersionCheck(); resumeServerRetry(); });
   window.addEventListener("wg-account-blocked", function () { passwordRecovery = false; forgotPassword = false; resetBusy = false; enterBlockedAccount(); });
   window.addEventListener("wg-account-deleted", function () { forceSignOut("deleted"); });
   function scheduleServerRetry() {
