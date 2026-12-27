@@ -8947,38 +8947,65 @@
     }
     return false;
   }
-  function checkAppVersion() {
-    if (updateReloading || document.hidden) return Promise.resolve();
-    if (passwordRecovery || clockPhotoPreview || clockBusy || saleBusy || payItemBusy ||
-        manualClockBusy) return Promise.resolve();
+  var versionCheckBusy = false;
+  var lastVersionFallbackCheck = 0;
+  function reloadForAppUpdate(nextVersion) {
+    /* Canonical version only, and only reload for a newer build.
+       A stale localized label must never cause a reload loop that
+       leaves a signed-in user on the blank server-check screen. */
+    if (!versionIsNewer(nextVersion, currentAppVersion())) return;
+    /* Never reload into a failed/empty startup; the next check
+       after recovery applies the update with content preserved. */
+    if (serverCheckFailed || (WGSupa.user() && !spaces)) return;
+    updateReloading = true;
+    snapshotUpdateState();
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg && reg.update) return reg.update();
+      }).catch(function () {}).then(function () { location.reload(); });
+      setTimeout(function () { location.reload(); }, 3000);
+    } else location.reload();
+  }
+  function fetchVersionText(path) {
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
-    return fetch("app.js?wg-check=" + Date.now(),
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 1800) : null;
+    return fetch(path + "?wg-check=" + Date.now(),
         { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { if (timer) clearTimeout(timer); return r; },
         function (e) { if (timer) clearTimeout(timer); throw e; })
-      .then(function (r) { return r && r.ok ? r.text() : ""; })
+      .then(function (r) { return r && r.ok ? r.text() : ""; });
+  }
+  function checkAppVersion(allowFallback) {
+    if (versionCheckBusy || updateReloading || document.hidden)
+      return Promise.resolve();
+    if (passwordRecovery || clockPhotoPreview || clockBusy || saleBusy || payItemBusy ||
+        manualClockBusy) return Promise.resolve();
+    versionCheckBusy = true;
+    return fetchVersionText("version.json")
       .then(function (text) {
-        var m = String(text || "").match(
-            /WG_APP_VERSION\s*=\s*"([0-9]+\.[0-9]+)"/) ||
-          String(text || "").match(
-            /version:"(?:Version|DEV|ورژن|Versiyon) ([0-9]+\.[0-9]+)"/);
-        /* Canonical version only, and only reload for a newer build.
-           A stale localized label must never cause a reload loop that
-           leaves a signed-in user on the blank server-check screen. */
-        if (!m || !versionIsNewer(m[1], currentAppVersion())) return;
-        /* Never reload into a failed/empty startup; the next check
-           after recovery applies the update with content preserved. */
-        if (serverCheckFailed || (WGSupa.user() && !spaces)) return;
-        updateReloading = true;
-        snapshotUpdateState();
-        if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
-          navigator.serviceWorker.getRegistration().then(function (reg) {
-            if (reg && reg.update) return reg.update();
-          }).catch(function () {}).then(function () { location.reload(); });
-          setTimeout(function () { location.reload(); }, 3000);
-        } else location.reload();
-      }).catch(function () { /* offline: retry next check */ });
+        var data = null;
+        try { data = JSON.parse(String(text || "")); } catch (e) {}
+        var next = data && String(data.version || "");
+        if (/^[0-9]+\.[0-9]+$/.test(next)) {
+          reloadForAppUpdate(next);
+          return null;
+        }
+        /* Missing/invalid version.json: use the old app.js source only
+           on the 30-second/return-to-app path, never every 2 seconds. */
+        if (!allowFallback || Date.now() - lastVersionFallbackCheck < 30000)
+          return null;
+        lastVersionFallbackCheck = Date.now();
+        return fetchVersionText("app.js").then(function (appText) {
+          var m = String(appText || "").match(
+              /WG_APP_VERSION\s*=\s*"([0-9]+\.[0-9]+)"/) ||
+            String(appText || "").match(
+              /version:"(?:Version|DEV|ورژن|Versiyon) ([0-9]+\.[0-9]+)"/);
+          if (m) reloadForAppUpdate(m[1]);
+        });
+      })
+      .catch(function () { /* offline/invalid: retry on a later check */ })
+      .then(function () { versionCheckBusy = false; },
+        function () { versionCheckBusy = false; });
   }
   if (navigator.serviceWorker)
     navigator.serviceWorker.addEventListener("controllerchange", snapshotUpdateState);
@@ -8988,16 +9015,32 @@
     checkServerAndLoad({background:true});
   }
   setInterval(function () {
-    checkAccountGuard(); checkAppVersion();
+    checkAccountGuard(); checkAppVersion(true);
     /* iOS may suspend/kill retry timers in the background; the
        periodic check is the recovery path, with no attempt cap. */
     if (serverCheckFailed && !serverRetryTimer) resumeServerRetry();
   }, 30000);
+  var versionCheckTimer = null;
+  function startVersionCheckTimer() {
+    if (versionCheckTimer || document.hidden) return;
+    versionCheckTimer = setInterval(function () {
+      if (document.hidden) { stopVersionCheckTimer(); return; }
+      checkAppVersion(false);
+    }, 2000);
+  }
+  function stopVersionCheckTimer() {
+    if (!versionCheckTimer) return;
+    clearInterval(versionCheckTimer);
+    versionCheckTimer = null;
+  }
+  startVersionCheckTimer();
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) { checkAccountGuard(); checkAppVersion(); resumeServerRetry(); }
+    if (document.hidden) { stopVersionCheckTimer(); return; }
+    checkAccountGuard(); checkAppVersion(true); resumeServerRetry();
+    startVersionCheckTimer();
   });
   window.addEventListener("online", resumeServerRetry);
-  window.addEventListener("focus", function(){ checkAccountGuard(); checkAppVersion();
+  window.addEventListener("focus", function(){ checkAccountGuard(); checkAppVersion(true);
     resumeServerRetry();
     /* ورژن 2.45: invite permission changed in settings (or a
        per-person exception) shows/hides دعوت‌ها on return to the
@@ -9006,7 +9049,7 @@
     if(spaces && WGSupa.user() && !(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)) &&
        Date.now()-lastFocusLoad>30000){ lastFocusLoad=Date.now(); loadSpaces(); }
   });
-  window.addEventListener("pageshow", function(){ checkAccountGuard(); checkAppVersion(); resumeServerRetry(); });
+  window.addEventListener("pageshow", function(){ checkAccountGuard(); checkAppVersion(true); resumeServerRetry(); });
   window.addEventListener("wg-account-blocked", function () { passwordRecovery = false; forgotPassword = false; resetBusy = false; enterBlockedAccount(); });
   window.addEventListener("wg-account-deleted", function () { forceSignOut("deleted"); });
   function scheduleServerRetry() {

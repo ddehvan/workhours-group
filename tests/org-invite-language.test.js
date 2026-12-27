@@ -26,6 +26,6 @@ ok(auth.includes("settingsLang"),"settings language separate from send draft");
 ok(auth.includes("WGSupa.setInviteMessageSettings(o.id,d.settingsLang,templates)"),"manager save keyed to selected org");
 ok(auth.includes("inviteSubject(targetOrg,d.lang)"),"resend subject uses invitation org/language");
 ok(auth.includes("language:d.lang"),"send stores chosen language");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 5.40"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v374"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("Version 5.41"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes("workhours-group-v375"),"cache");
 console.log("org-invite-language tests passed:",n);

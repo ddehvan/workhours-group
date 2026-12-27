@@ -1,5 +1,5 @@
 "use strict";
-var CACHE = "workhours-group-v374";
+var CACHE = "workhours-group-v375";
 var SHELL = ["./", "index.html", "styles.css", "langnames.js", "app.js", "supabase-config.js", "supabase-client.js",
   "auth.js", "restore-backup.js", "password-policy.js", "profile-fields.js", "invite-template.js", "org-search.js", "member-search.js", "personal-settings.js", "manifest.webmanifest", "wallet-loading-mint.json", "wallet-loading-sky.json", "wallet-loading-sunny.json", "wallet-loading-lavender.json", "wallet-loading-rose.json", "icon.svg", "icon-maskable.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 function fetchWithTimeout(request, ms) {
@@ -30,6 +30,17 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
   // Never cache Supabase API/auth traffic.
   if (url.origin !== self.location.origin || e.request.method !== "GET") return;
+  if (/\/version\.json$/.test(url.pathname)) {
+    /* The tiny update marker must always come from the network and
+       must never be stored in or served from the app-shell cache. */
+    e.respondWith(fetch(e.request, { cache: "no-store" }).catch(function () {
+      return new Response('{"version":""}', {
+        status: 503,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
+      });
+    }));
+    return;
+  }
   if (e.request.mode === "navigate") {
     e.respondWith(fetchWithTimeout(e.request, 4000).then(function (r) {
       var copy = r.clone();
