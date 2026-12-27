@@ -9034,13 +9034,16 @@
     versionCheckTimer = null;
   }
   startVersionCheckTimer();
+  window.addEventListener("pagehide", stopVersionCheckTimer);
+  document.addEventListener("freeze", stopVersionCheckTimer);
+  window.addEventListener("blur", stopVersionCheckTimer);
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) { stopVersionCheckTimer(); return; }
     checkAccountGuard(); checkAppVersion(true); resumeServerRetry();
     startVersionCheckTimer();
   });
   window.addEventListener("online", resumeServerRetry);
-  window.addEventListener("focus", function(){ checkAccountGuard(); checkAppVersion(true);
+  window.addEventListener("focus", function(){ checkAccountGuard(); checkAppVersion(true); startVersionCheckTimer();
     resumeServerRetry();
     /* ورژن 2.45: invite permission changed in settings (or a
        per-person exception) shows/hides دعوت‌ها on return to the
@@ -9049,7 +9052,7 @@
     if(spaces && WGSupa.user() && !(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)) &&
        Date.now()-lastFocusLoad>30000){ lastFocusLoad=Date.now(); loadSpaces(); }
   });
-  window.addEventListener("pageshow", function(){ checkAccountGuard(); checkAppVersion(true); resumeServerRetry(); });
+  window.addEventListener("pageshow", function(){ checkAccountGuard(); checkAppVersion(true); startVersionCheckTimer(); resumeServerRetry(); });
   window.addEventListener("wg-account-blocked", function () { passwordRecovery = false; forgotPassword = false; resetBusy = false; enterBlockedAccount(); });
   window.addEventListener("wg-account-deleted", function () { forceSignOut("deleted"); });
   function scheduleServerRetry() {

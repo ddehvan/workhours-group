@@ -85,6 +85,6 @@ ok(view.includes('e.key==="Escape"'),'shared view Escape closes');
 ok(a.includes('mapModalIgnorePop'),'nested Google close does not close picker via popstate');
 ok(a.includes('googleReleaseHistory=registerMapModalHistory'),'Google modal phone Back closes only Google');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.51':'Version 5.41'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v245':'workhours-group-v375'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.52':'Version 5.42'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v246':'workhours-group-v376'),'cache bumped');
 console.log('branch-map-labels-view',n,'checks passed');
