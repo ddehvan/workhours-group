@@ -199,7 +199,7 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.55':'Version 5.46'),'version bumped');
+ok(idx.includes(dev?'DEV 3.55':'Version 5.47'),'version bumped');
 ok(sw.includes(dev?'workhours-group-dev-v249':'workhours-group-v380'),'cache bumped');
 
 // Google Maps copy/paste trial: branch picker only.

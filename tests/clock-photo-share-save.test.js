@@ -53,7 +53,7 @@ for(const dir of [root,dev]){
   ';this.name=clockPhotoFileName({person:"Elina Abbasi Param",date:"2026-12-26",time:"14:44",kind:"in"},{type:"image/jpeg"},"x/y.jpg")',ctx);
  ok(ctx.name==='Elina-Abbasi-Param-2026-12-26-14-44-clock-in.jpg','meaningful filename '+ctx.name);
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 5.46'),'normal version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 5.47'),'normal version');
 ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v380'),'normal cache');
 ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 3.55'),'DEV version');
 ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v249'),'DEV cache');

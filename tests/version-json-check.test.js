@@ -55,7 +55,7 @@ ok(!sw.includes('"version.json"'),"version.json not in shell cache list");
 const fn=(auth.match(/function versionIsNewer[\s\S]*?\n  }\n  var versionCheckBusy/)||[])[0];
 ok(!!fn,"comparison function found");
 const ctx={};vm.runInNewContext(fn.replace(/\n  var versionCheckBusy$/,"")+";this.versionIsNewer=versionIsNewer;",ctx);
-ok(ctx.versionIsNewer("5.46","5.43")===true,"newer detected");
+ok(ctx.versionIsNewer("5.47","5.43")===true,"newer detected");
 ok(ctx.versionIsNewer("5.43","5.43")===false,"equal does not reload");
 ok(ctx.versionIsNewer("5.42","5.43")===false,"older does not reload");
 ok(ctx.versionIsNewer("bad","5.43")===false,"invalid does not reload");
