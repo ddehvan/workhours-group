@@ -21,7 +21,11 @@ for(const dir of [root,dev]){
  ok(a.includes('WGSupa.clockPhotoUrl(path)'),'signed URL refresh');
  ok(a.includes('e.name==="AbortError"'),'cancel silent');
  ok(a.includes('clockPhotoActionBusy'),'duplicate tap guard + wallet busy');
- ok(css.includes('.clockPhotoActions{display:grid'),'compact action row');
+ ok(css.includes('.clockPhotoActions{display:grid;grid-template-columns:minmax(0,1fr)'),'actions stacked full width');
+ ok(!css.includes('.clockPhotoActions{display:grid;grid-auto-flow:column'),'actions not side by side');
+ ok(css.includes('.clockPhotoActionBtn{box-sizing:border-box')&&css.includes('width:100%')&&css.includes('white-space:nowrap'),'one-line full-width buttons');
+ ok(css.includes('color:var(--th-dark,#064e5a)')&&css.includes('border:2px solid var(--th-accent2'),'readable dark label/icon in themes');
+ ok(css.includes('.clockPhotoViewerActions .clockPhotoActionBtn{min-height:54px'),'fullscreen stacked buttons');
  ok(css.includes('@media(max-width:360px){.clockPhotoActionBtn'),'small phone layout');
  // Capability matrix from the real functions.
  const start=a.indexOf('function clockPhotoIsIOS()');
@@ -49,8 +53,8 @@ for(const dir of [root,dev]){
   ';this.name=clockPhotoFileName({person:"Elina Abbasi Param",date:"2026-12-26",time:"14:44",kind:"in"},{type:"image/jpeg"},"x/y.jpg")',ctx);
  ok(ctx.name==='Elina-Abbasi-Param-2026-12-26-14-44-clock-in.jpg','meaningful filename '+ctx.name);
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 5.35'),'normal version');
-ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v369'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 3.45'),'DEV version');
-ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v239'),'DEV cache');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 5.36'),'normal version');
+ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v370'),'normal cache');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 3.46'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v240'),'DEV cache');
 console.log('clock-photo-share-save',n,'checks passed');
