@@ -54,3 +54,38 @@ auto-renewing, before HTTPS forcing is switched on. The in-page guard in
   scheduled (Certbot timer / win-acme task), tested with a dry run.
 - Only consider HSTS `includeSubDomains` / `preload` later, once every
   subdomain is confirmed HTTPS-ready; preload is hard to undo.
+
+## Dedicated-server migration: security checklist
+
+Two different moves, two different risk levels:
+
+- **Frontend-only move** (the app files go to our server, Supabase stays):
+  today's protections stay as they are — Supabase Auth holds the passwords,
+  row-level security isolates organizations, and queries stay parameterized.
+  Only the HTTPS items above are new work.
+- **Backend/database move** (our own API and database replace Supabase):
+  every protection Supabase gives today must be rebuilt and tested before
+  go-live, then live-tested again after the move. Do not go live on the
+  checklist below unchecked:
+
+  - [ ] HTTPS everywhere with HSTS and an auto-renewing certificate
+        (Let's Encrypt / Certbot or win-acme), renewal dry-run tested.
+  - [ ] Parameterized queries only, never string-built SQL
+        (in .NET: `SqlParameter` or Entity Framework parameters;
+        no `"SELECT ..." + userInput` anywhere).
+  - [ ] Passwords stored only as Argon2 or bcrypt hashes — never plain,
+        never reversibly encrypted, never in code or logs.
+  - [ ] Secrets (DB connection, API keys, mail password) in environment
+        variables or a vault, never committed to the repository.
+  - [ ] Server-side authorization on every request, the equivalent of
+        today's row-level security: a user can only ever reach their own
+        organizations' data, checked on the server, not just hidden in UI.
+  - [ ] XSS escaping: user text is escaped on output, no raw HTML from
+        user input, no `javascript:` links.
+  - [ ] Login rate limiting / lockout after repeated failures, plus
+        generic error messages that do not reveal whether an account exists.
+  - [ ] Least-privilege database user: the app account can do only what
+        the app needs, no admin/owner rights.
+  - [ ] Firewall on, only needed ports open; OS and web-server updates
+        applied regularly.
+  - [ ] Backups scheduled and restore actually tested, not just assumed.
