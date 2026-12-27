@@ -781,6 +781,25 @@
           if(updateRestore.selectedOrgId) selectedOrgId=updateRestore.selectedOrgId;
           if(updateRestore.selectedSpace) selectedSpace=updateRestore.selectedSpace;
           entryTabPending=false; entryFocusPending=false;
+          orgSearch=updateRestore.orgSearch||"";
+          orgListSearch=updateRestore.orgListSearch||"";
+          if(updateRestore.orgListShown)orgListShown=updateRestore.orgListShown;
+          createOrgOpen=!!updateRestore.createOrgOpen;
+          inviteNoticeOpen=!!updateRestore.inviteNoticeOpen;
+          inviteNoticeShownFor=updateRestore.inviteNoticeShownFor||"";
+          inviteNoticeId=updateRestore.inviteNoticeId||"";
+          editingOrgId=updateRestore.editingOrgId||"";
+          editingMemberId=updateRestore.editingMemberId||null;
+          editingCustomRoleId=updateRestore.editingCustomRoleId||null;
+          editingSpecialCommissionId=updateRestore.editingSpecialCommissionId||"";
+          editingFinancialId=updateRestore.editingFinancialId||null;
+          if(updateRestore.accessTypeSel)accessTypeSel=updateRestore.accessTypeSel;
+          if(updateRestore.accessRoleSel)accessRoleSel=updateRestore.accessRoleSel;
+          if(updateRestore.accessPersonSel)accessPersonSel=updateRestore.accessPersonSel;
+          if(updateRestore.accessPersonTypeSel)accessPersonTypeSel=updateRestore.accessPersonTypeSel;
+          msg=updateRestore.msg||""; msgErr=!!updateRestore.msgErr;
+          lastActionAnchor=updateRestore.lastActionAnchor||"";
+          lastActionSection=updateRestore.lastActionSection||"";
         } } catch(e) {}
       pinnedOrgIds=storedIds(prefKey("pinned-orgs"));
       recentOrgIds=storedIds(prefKey("recent-orgs"));
@@ -1030,8 +1049,10 @@
     var initialServerCheck = !spaces && !serverCheckFailed &&
       !passwordRecovery &&
       (statusKey === "checking" || !!WGSupa.user());
-    var fullLoading = !!(fullLoadingCount > 0 || initialServerCheck);
-    var smallLoading = !!(networkLoading || localLoadingBusy());
+    var fullLoading = !updateRestore &&
+      !!(fullLoadingCount > 0 || initialServerCheck);
+    var smallLoading = !updateRestore &&
+      !!(networkLoading || localLoadingBusy());
     var loadingActive = fullLoading || smallLoading;
     el.setAttribute("aria-busy", loadingActive ? "true" : "false");
     el.classList.toggle("walletOverlay", !fullLoading && smallLoading);
@@ -2349,9 +2370,14 @@
     if(updateRestore.reportClockShown)reportClockShown=updateRestore.reportClockShown;
     if(updateRestore.reportSalesShown)reportSalesShown=updateRestore.reportSalesShown;
     if(updateRestore.reportPayItemsShown)reportPayItemsShown=updateRestore.reportPayItemsShown;
+    reportDeductionsOpen=!!updateRestore.reportDeductionsOpen;
+    reportAdditionsOpen=!!updateRestore.reportAdditionsOpen;
+    if(updateRestore.reportDeductionsShown)reportDeductionsShown=updateRestore.reportDeductionsShown;
+    if(updateRestore.reportAdditionsShown)reportAdditionsShown=updateRestore.reportAdditionsShown;
     if(updateRestore.clockPeriod)clockPeriod=updateRestore.clockPeriod;
     if(typeof updateRestore.clockOffset==="number")clockOffset=updateRestore.clockOffset;
     clockRangeFrom=updateRestore.clockRangeFrom||""; clockRangeTo=updateRestore.clockRangeTo||"";
+    clockBranchId=updateRestore.clockBranchId||""; clockBranchManual=!!updateRestore.clockBranchManual;
   }
   function resetReportShown(){reportClockShown=REPORT_PAGE;reportSalesShown=REPORT_PAGE;reportPayItemsShown=REPORT_PAGE;reportDeductionsShown=REPORT_PAGE;reportAdditionsShown=REPORT_PAGE;}
   function reportMoreHtml(kind,shown,total){
@@ -7129,7 +7155,7 @@
      photo preview) opens itself; messages and field errors open
      their own fold. Open state survives rerenders. */
   var sectionFoldOpen=(updateRestore&&updateRestore.sectionFoldOpen)||{};
-  var memberFoldOpen={};
+  var memberFoldOpen=(updateRestore&&updateRestore.memberFoldOpen)||{};
   function captureFoldState(){
     if(!host||!host.querySelectorAll)return;
     Array.prototype.forEach.call(host.querySelectorAll("details.memberOuterFold,details.memberNestedFold"),function(el){
@@ -8794,40 +8820,158 @@
         the refresh. Never refresh mid clock-photo preview or while
         a save is in flight; the next check retries. */
   var updateReloading = false;
+  var updateRestoreUserMoved = false, updateRestoreRevealAt = 0;
+  ["pointerdown","touchstart","wheel","keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () {
+      if (updateRestore) updateRestoreUserMoved = true;
+    }, { passive: true, capture: true });
+  });
+  function updateStableSelector(el) {
+    if (!el || el === document.body) return "";
+    if (el.id) return "#" + cssEsc(el.id);
+    var attrs = ["data-section-fold","data-org-tab","data-choice-id",
+      "data-clock-photo","data-report-more","data-list-more",
+      "data-member-id","data-branch-id","data-org-id"];
+    for (var i = 0; i < attrs.length; i++) {
+      var v = el.getAttribute && el.getAttribute(attrs[i]);
+      if (v) {
+        var sel = "[" + attrs[i] + '="' + cssEsc(v) + '"]';
+        try { if (document.querySelectorAll(sel).length === 1) return sel; }
+        catch (e) {}
+      }
+    }
+    var hostEl = el.closest && el.closest("section[id],.card[id],form[id],details[id]");
+    if (hostEl && hostEl !== el) {
+      var tag = el.tagName.toLowerCase();
+      var peers = hostEl.querySelectorAll(tag);
+      var idx = Array.prototype.indexOf.call(peers, el);
+      if (idx >= 0) return "#" + cssEsc(hostEl.id) + " " + tag +
+        ":nth-of-type(" + (idx + 1) + ")";
+    }
+    return "";
+  }
+  function captureUpdateAnchor() {
+    var y = Math.max(80, Math.min(window.innerHeight * 0.38,
+      window.innerHeight - 80));
+    var x = Math.max(8, Math.min(window.innerWidth - 8,
+      window.innerWidth / 2));
+    var el = document.elementFromPoint(x, y);
+    var ae = document.activeElement;
+    if (ae && /INPUT|TEXTAREA|SELECT|BUTTON/.test(ae.tagName || "")) {
+      var ar = ae.getBoundingClientRect();
+      if (ar.bottom > 0 && ar.top < window.innerHeight) el = ae;
+    }
+    while (el && el !== document.body) {
+      var sel = updateStableSelector(el);
+      if (sel) {
+        var r = el.getBoundingClientRect();
+        return { selector: sel, offset: r.top - y,
+          section: (el.closest && el.closest("section[id],.card[id]") || {}).id || "" };
+      }
+      el = el.parentElement;
+    }
+    return { selector: "", offset: 0, section: lastActionSection || "" };
+  }
+  function captureDetailsState() {
+    var out = {};
+    Array.prototype.forEach.call(document.querySelectorAll("details"),
+      function (el, i) {
+        var key = el.id ? "#" + el.id
+          : el.getAttribute("data-section-fold")
+            ? "section:" + el.getAttribute("data-section-fold")
+            : updateStableSelector(el) || ("details:" + i);
+        out[key] = !!el.open;
+      });
+    return out;
+  }
+  function applyDetailsState(map) {
+    Object.keys(map || {}).forEach(function (key) {
+      var el = null;
+      if (key.charAt(0) === "#") el = document.getElementById(key.slice(1));
+      else if (key.indexOf("section:") === 0)
+        el = document.querySelector('[data-section-fold="' +
+          cssEsc(key.slice(8)) + '"]');
+      else { try { el = document.querySelector(key); } catch (e) {} }
+      if (el && el.tagName === "DETAILS") el.open = !!map[key];
+    });
+  }
+  function captureScrollBoxes() {
+    var out = [];
+    Array.prototype.forEach.call(document.querySelectorAll("*"), function (el) {
+      if (!el || el === document.body || el === document.documentElement) return;
+      if ((el.scrollLeft || el.scrollTop) &&
+          (el.scrollWidth > el.clientWidth + 2 ||
+           el.scrollHeight > el.clientHeight + 2)) {
+        var sel = updateStableSelector(el);
+        if (sel) out.push({ selector: sel, left: el.scrollLeft || 0,
+          top: el.scrollTop || 0 });
+      }
+    });
+    return out.slice(0, 30);
+  }
+  function fieldKey(el, counters) {
+    if (el.id) return "#" + el.id;
+    var bc = el.getAttribute("data-branch-check");
+    if (bc) return "branch:" + bc + ":" + el.value;
+    var cs = el.getAttribute("data-choice-search");
+    if (cs) return "choice-search:" + cs;
+    if (el.name) {
+      var type = (el.type || "").toLowerCase();
+      if (type === "checkbox" || type === "radio")
+        return "name:" + el.name + ":" + el.value;
+      counters[el.name] = (counters[el.name] || 0) + 1;
+      return "name-index:" + el.name + ":" + (counters[el.name] - 1);
+    }
+    var sel = updateStableSelector(el);
+    return sel ? "selector:" + sel : "";
+  }
   function captureFieldValues() {
-    var fields = {};
+    var fields = {}, counters = {};
     Array.prototype.forEach.call(
       document.querySelectorAll("input,select,textarea"),
       function (el) {
         var type = (el.type || "").toLowerCase();
         if (type === "password" || type === "file") return;
-        if (el.getAttribute("data-choice-search")) return;
-        if (el.id === "orgSearch" || el.id === "inviteTemplate") return;
-        var key = el.id ? "#" + el.id
-          : el.getAttribute("data-branch-check")
-            ? "branch:" + el.getAttribute("data-branch-check") + ":" + el.value
-            : el.name ? "name:" + el.name + ":" + el.value : "";
+        var key = fieldKey(el, counters);
         if (!key) return;
         fields[key] = (type === "checkbox" || type === "radio")
-          ? { checked: !!el.checked } : { value: el.value };
+          ? { checked: !!el.checked }
+          : { value: el.value, scrollLeft: el.scrollLeft || 0,
+              scrollTop: el.scrollTop || 0,
+              dir: el.getAttribute("dir") || "" };
       });
     return fields;
+  }
+  function findFieldByKey(key) {
+    if (key.charAt(0) === "#") return document.getElementById(key.slice(1));
+    if (key.indexOf("branch:") === 0) {
+      var p = key.split(":");
+      return document.querySelector('[data-branch-check="' + cssEsc(p[1]) +
+        '"][value="' + cssEsc(p.slice(2).join(":")) + '"]');
+    }
+    if (key.indexOf("choice-search:") === 0)
+      return document.querySelector('[data-choice-search="' +
+        cssEsc(key.slice(14)) + '"]');
+    if (key.indexOf("name-index:") === 0) {
+      var q = key.split(":");
+      return document.querySelectorAll('[name="' + cssEsc(q[1]) + '"]')
+        [Number(q[2]) || 0] || null;
+    }
+    if (key.indexOf("name:") === 0) {
+      var n = key.split(":");
+      return document.querySelector('[name="' + cssEsc(n[1]) +
+        '"][value="' + cssEsc(n.slice(2).join(":")) + '"]');
+    }
+    if (key.indexOf("selector:") === 0) {
+      try { return document.querySelector(key.slice(9)); } catch (e) {}
+    }
+    return null;
   }
   function applyFieldValues(fields, done) {
     var pending = false;
     Object.keys(fields || {}).forEach(function (key) {
       if (done[key]) return;
-      var el = null;
-      if (key.charAt(0) === "#") el = document.getElementById(key.slice(1));
-      else if (key.indexOf("branch:") === 0) {
-        var parts = key.split(":");
-        el = document.querySelector('[data-branch-check="' + parts[1] +
-          '"][value="' + parts.slice(2).join(":") + '"]');
-      } else if (key.indexOf("name:") === 0) {
-        var np = key.split(":");
-        el = document.querySelector('[name="' + np[1] + '"][value="' +
-          np.slice(2).join(":") + '"]');
-      }
+      var el = findFieldByKey(key);
       if (!el) { pending = true; return; }
       var f = fields[key];
       if ("checked" in f) el.checked = !!f.checked;
@@ -8836,28 +8980,53 @@
                  return o.value === f.value; })) { pending = true; return; }
       else {
         el.value = f.value;
+        if (f.dir) el.setAttribute("dir", f.dir);
         if (el.id) {
-          var item = document.querySelector('[data-choice-id="' + el.id +
-            '"][data-choice-value="' + String(f.value).replace(/"/g, "") + '"]');
+          var item = document.querySelector('[data-choice-id="' + cssEsc(el.id) +
+            '"][data-choice-value="' + cssEsc(String(f.value)) + '"]');
           if (item) {
-            var label = document.querySelector('[data-choice-label="' + el.id + '"]');
+            var label = document.querySelector('[data-choice-label="' + cssEsc(el.id) + '"]');
             if (label) label.textContent = item.getAttribute("data-choice-text");
-            var primary = document.querySelector('[data-choice-primary="' + el.id + '"]');
+            var primary = document.querySelector('[data-choice-primary="' + cssEsc(el.id) + '"]');
             if (primary) primary.textContent =
               item.getAttribute("data-choice-primary-text") ||
               item.getAttribute("data-choice-text");
-            var meta = document.querySelector('[data-choice-meta="' + el.id + '"]');
+            var meta = document.querySelector('[data-choice-meta="' + cssEsc(el.id) + '"]');
             if (meta) { meta.textContent = item.getAttribute("data-choice-meta-text") || "";
               meta.hidden = !meta.textContent; }
           }
         }
         if ((el.type || "").toLowerCase() !== "hidden")
           try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+        if (f.scrollLeft) el.scrollLeft = f.scrollLeft;
+        if (f.scrollTop) el.scrollTop = f.scrollTop;
       }
       done[key] = true;
     });
     return pending;
   }
+  function updateUnsafeToReload() {
+    if (passwordRecovery || clockPhotoPreview || clockPhotoCapturing ||
+        clockBusy || saleBusy || payItemBusy || manualClockBusy ||
+        specialCommissionBusy || mapPickerBusy || resetBusy ||
+        branchMapPicker || orgPickerOpen || inviteNoticeOpen)
+      return true;
+    if (backupState && backupState.busy) return true;
+    if (Object.keys(inviteEmailState || {}).some(function (id) {
+      return inviteEmailState[id] && inviteEmailState[id].busy;
+    })) return true;
+    if (typeof clockPhotoActionBusy !== "undefined" &&
+        Object.keys(clockPhotoActionBusy || {}).length) return true;
+    if (typeof localLoadingBusy === "function" && localLoadingBusy())
+      return true;
+    return !!document.querySelector(
+      ".msgBoxBackdrop,.clockPhotoViewer,.branchMapBackdrop," +
+      ".choiceSheetBackdrop:not([hidden]),.orgSheetBackdrop:not([hidden])");
+  }
+  window.__wgCanReloadForUpdate = function () {
+    return !updateReloading && !serverCheckFailed &&
+      !(WGSupa.user() && !spaces) && !updateUnsafeToReload();
+  };
   function snapshotUpdateState() {
     try {
       captureFoldState();
@@ -8867,34 +9036,101 @@
       sessionStorage.setItem(updateRestoreKey, JSON.stringify({
         at: Date.now(), uid: (u && u.id) || "",
         orgTab: orgTab, selectedOrgId: selectedOrgId,
-        selectedSpace: selectedSpace,
-        sectionFoldOpen: sectionFoldOpen,
+        selectedSpace: selectedSpace, language: lang(),
+        theme: currentTheme(),
+        sectionFoldOpen: sectionFoldOpen, memberFoldOpen: memberFoldOpen,
+        detailsOpen: captureDetailsState(),
         reportClockOpen: reportClockOpen, reportSalesOpen: reportSalesOpen,
         reportPayItemsOpen: reportPayItemsOpen,
+        reportDeductionsOpen: reportDeductionsOpen,
+        reportAdditionsOpen: reportAdditionsOpen,
         reportClockShown: reportClockShown, reportSalesShown: reportSalesShown,
-        reportPayItemsShown: reportPayItemsShown, listShown: listShown,
+        reportPayItemsShown: reportPayItemsShown,
+        reportDeductionsShown: reportDeductionsShown,
+        reportAdditionsShown: reportAdditionsShown, listShown: listShown,
         clockPeriod: clockPeriod, clockOffset: clockOffset,
         clockRangeFrom: clockRangeFrom, clockRangeTo: clockRangeTo,
+        clockBranchId: clockBranchId, clockBranchManual: clockBranchManual,
         reportPersonId: reportPersonId, reportPersonOrgId: reportPersonOrgId,
         editingSaleId: editingSaleId, editingManualClockId: editingManualClockId,
         editingPayItemId: editingPayItemId, editingOrgId: editingOrgId,
         editingMemberId: editingMemberId,
+        editingBranchId: editingBranch && editingBranch.id || "",
+        editingCustomRoleId: editingCustomRoleId,
+        editingSpecialCommissionId: editingSpecialCommissionId,
+        editingFinancialId: editingFinancialId,
         accessTypeSel: accessTypeSel, accessRoleSel: accessRoleSel,
         accessPersonSel: accessPersonSel,
+        accessPersonTypeSel: accessPersonTypeSel,
+        orgSearch: orgSearch, orgListSearch: orgListSearch,
+        orgListShown: orgListShown, createOrgOpen: createOrgOpen,
+        inviteNoticeOpen: inviteNoticeOpen,
+        inviteNoticeShownFor: inviteNoticeShownFor,
+        inviteNoticeId: inviteNoticeId,
         inviteDraft: inviteDraft, memberFilters: memberFilters,
-        scrollY: window.scrollY || 0, fields: fields,
+        msg: msg, msgErr: msgErr, lastActionAnchor: lastActionAnchor,
+        lastActionSection: lastActionSection,
+        anchor: captureUpdateAnchor(), scrollBoxes: captureScrollBoxes(),
+        scrollX: window.scrollX || 0, scrollY: window.scrollY || 0,
+        fields: fields,
         focusId: (ae && ae.id) || "",
+        focusSelector: ae ? updateStableSelector(ae) : "",
         selStart: ae && typeof ae.selectionStart === "number" ? ae.selectionStart : null,
         selEnd: ae && typeof ae.selectionEnd === "number" ? ae.selectionEnd : null
       }));
     } catch (e) {}
   }
+  function revealUpdateRestore() {
+    document.documentElement.classList.remove("wg-update-restore");
+    if (!updateRestoreRevealAt) updateRestoreRevealAt = Date.now();
+  }
+  function applyUpdateScrollAndFocus() {
+    if (!updateRestore || updateRestoreUserMoved) return;
+    var anchor = updateRestore.anchor || {};
+    var el = null;
+    if (anchor.selector) {
+      try { el = document.querySelector(anchor.selector); } catch (e) {}
+    }
+    if (!el && anchor.section) el = document.getElementById(anchor.section);
+    if (el) {
+      var y = Math.max(80, Math.min(window.innerHeight * 0.38,
+        window.innerHeight - 80));
+      var target = window.scrollY + el.getBoundingClientRect().top -
+        y - (anchor.offset || 0);
+      window.scrollTo(updateRestore.scrollX || 0, Math.max(0, target));
+    } else {
+      window.scrollTo(updateRestore.scrollX || 0, updateRestore.scrollY || 0);
+    }
+    (updateRestore.scrollBoxes || []).forEach(function (box) {
+      try {
+        var b = document.querySelector(box.selector);
+        if (b) { b.scrollLeft = box.left || 0; b.scrollTop = box.top || 0; }
+      } catch (e) {}
+    });
+    var fe = updateRestore.focusId &&
+      document.getElementById(updateRestore.focusId);
+    if (!fe && updateRestore.focusSelector) {
+      try { fe = document.querySelector(updateRestore.focusSelector); }
+      catch (e) {}
+    }
+    if (fe && fe.focus && document.activeElement !== fe) {
+      try { fe.focus({ preventScroll: true }); } catch (e) { fe.focus(); }
+      if (updateRestore.selStart != null && fe.setSelectionRange)
+        try { fe.setSelectionRange(updateRestore.selStart,
+          updateRestore.selEnd == null ? updateRestore.selStart
+            : updateRestore.selEnd); } catch (e) {}
+    }
+  }
   function restoreUpdateState() {
-    if (!updateRestore) return;
+    if (!updateRestore) { revealUpdateRestore(); return; }
+    if (serverCheckFailed) revealUpdateRestore();
     var u = WGSupa.user();
-    if (updateRestore.uid && (!u || u.id !== updateRestore.uid)) return;
+    if (updateRestore.uid && (!u || u.id !== updateRestore.uid)) {
+      revealUpdateRestore(); return;
+    }
     if (!updateRestoreStateDone) {
       updateRestoreStateDone = true;
+      entryTabPending = false; entryFocusPending = false;
       if (updateRestore.reportPersonId) {
         reportPersonId = updateRestore.reportPersonId;
         reportPersonOrgId = updateRestore.reportPersonOrgId || "";
@@ -8904,31 +9140,73 @@
       editingPayItemId = updateRestore.editingPayItemId || "";
       editingOrgId = updateRestore.editingOrgId || "";
       editingMemberId = updateRestore.editingMemberId || null;
+      editingCustomRoleId = updateRestore.editingCustomRoleId || null;
+      editingSpecialCommissionId =
+        updateRestore.editingSpecialCommissionId || "";
+      editingFinancialId = updateRestore.editingFinancialId || null;
       if (updateRestore.accessTypeSel) accessTypeSel = updateRestore.accessTypeSel;
       if (updateRestore.accessRoleSel) accessRoleSel = updateRestore.accessRoleSel;
       if (updateRestore.accessPersonSel) accessPersonSel = updateRestore.accessPersonSel;
+      if (updateRestore.accessPersonTypeSel)
+        accessPersonTypeSel = updateRestore.accessPersonTypeSel;
+      if (typeof updateRestore.orgSearch === "string")
+        orgSearch = updateRestore.orgSearch;
+      if (typeof updateRestore.orgListSearch === "string")
+        orgListSearch = updateRestore.orgListSearch;
+      if (updateRestore.orgListShown) orgListShown = updateRestore.orgListShown;
+      createOrgOpen = !!updateRestore.createOrgOpen;
+      inviteNoticeOpen = !!updateRestore.inviteNoticeOpen;
+      inviteNoticeShownFor = updateRestore.inviteNoticeShownFor || "";
+      inviteNoticeId = updateRestore.inviteNoticeId || "";
+      clockBranchId = updateRestore.clockBranchId || clockBranchId;
+      clockBranchManual = !!updateRestore.clockBranchManual;
       if (updateRestore.inviteDraft) inviteDraft = updateRestore.inviteDraft;
       if (updateRestore.memberFilters) memberFilters = updateRestore.memberFilters;
+      msg = updateRestore.msg || ""; msgErr = !!updateRestore.msgErr;
+      lastActionAnchor = updateRestore.lastActionAnchor || "";
+      lastActionSection = updateRestore.lastActionSection || "";
+      shownMsgSeq = msgSeq;
+      if (updateRestore.theme && THEMES.indexOf(updateRestore.theme) >= 0) {
+        savePref("theme", updateRestore.theme); applyTheme();
+      }
     }
+    if (updateRestore.editingBranchId && !editingBranch &&
+        branchRows && branchRows.length) {
+      editingBranch = branchRows.filter(function (b) {
+        return b.id === updateRestore.editingBranchId;
+      })[0] || null;
+      if (editingBranch) {
+        memberFoldOpen.addBranchFold = true;
+        setTimeout(render, 0);
+      }
+    }
+    applyDetailsState(updateRestore.detailsOpen);
     var pending = applyFieldValues(updateRestore.fields || {},
       updateRestoreFieldsDone);
-    if (!updateRestoreScrollDone && (!u || spaces)) {
-      updateRestoreScrollDone = true;
-      var y = updateRestore.scrollY || 0, fid = updateRestore.focusId || "";
-      var ss = updateRestore.selStart, se = updateRestore.selEnd;
-      setTimeout(function () {
-        var fe = fid && document.getElementById(fid);
-        if (fe && fe.focus) {
-          try { fe.focus({ preventScroll: true }); } catch (e) { fe.focus(); }
-          if (ss != null && fe.setSelectionRange)
-            try { fe.setSelectionRange(ss, se == null ? ss : se); } catch (e) {}
-        }
-        if (y) window.scrollTo(0, y);
-      }, 60);
+    if (!u || spaces) {
+      applyUpdateScrollAndFocus();
+      requestAnimationFrame(function () {
+        applyDetailsState(updateRestore && updateRestore.detailsOpen);
+        applyUpdateScrollAndFocus();
+        revealUpdateRestore();
+        [50, 180, 500, 1100].forEach(function (ms) {
+          setTimeout(function () {
+            if (!updateRestore || updateRestoreUserMoved) return;
+            applyDetailsState(updateRestore.detailsOpen);
+            applyUpdateScrollAndFocus();
+          }, ms);
+        });
+      });
     }
     if (!pending && (!u || spaces)) {
-      updateRestore = null;
-      try { sessionStorage.removeItem(updateRestoreKey); } catch (e) {}
+      var keep = updateRestore;
+      setTimeout(function () {
+        if (updateRestore === keep) {
+          updateRestore = null;
+          try { sessionStorage.removeItem(updateRestoreKey); } catch (e) {}
+          revealUpdateRestore();
+        }
+      }, 1600);
     }
   }
   function currentAppVersion() {
@@ -8956,14 +9234,17 @@
     if (!versionIsNewer(nextVersion, currentAppVersion())) return;
     /* Never reload into a failed/empty startup; the next check
        after recovery applies the update with content preserved. */
-    if (serverCheckFailed || (WGSupa.user() && !spaces)) return;
+    if (updateReloading || serverCheckFailed ||
+        (WGSupa.user() && !spaces) || updateUnsafeToReload()) return;
     updateReloading = true;
     snapshotUpdateState();
     if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
       navigator.serviceWorker.getRegistration().then(function (reg) {
         if (reg && reg.update) return reg.update();
       }).catch(function () {}).then(function () { location.reload(); });
-      setTimeout(function () { location.reload(); }, 3000);
+      setTimeout(function () {
+        if (updateReloading) location.reload();
+      }, 3000);
     } else location.reload();
   }
   function fetchVersionText(path) {
@@ -8978,8 +9259,7 @@
   function checkAppVersion(allowFallback) {
     if (versionCheckBusy || updateReloading || document.hidden)
       return Promise.resolve();
-    if (passwordRecovery || clockPhotoPreview || clockBusy || saleBusy || payItemBusy ||
-        manualClockBusy) return Promise.resolve();
+    if (updateUnsafeToReload()) return Promise.resolve();
     versionCheckBusy = true;
     return fetchVersionText("version.json")
       .then(function (text) {

@@ -12,6 +12,9 @@
   l.replace("https://" + l.host + l.pathname + l.search + l.hash);
 })();
 </script>
+<script>
+(function(){try{var r=JSON.parse(sessionStorage.getItem("wg-update-restore:"+location.pathname)||"null");if(r&&Date.now()-(r.at||0)<600000){document.documentElement.classList.add("wg-update-restore");setTimeout(function(){document.documentElement.classList.remove("wg-update-restore");},10000);}}catch(e){}})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Payroll</title>
@@ -31,7 +34,7 @@
   <div class="titleRow">
     <div>
       <h1 id="appTitle">Work Hours Group</h1>
-      <div class="sub"><span id="versionLabel">Version 5.42</span></div>
+      <div class="sub"><span id="versionLabel">Version 5.43</span></div>
     </div>
     <div class="comboWrap">
       <button id="langBtn" class="comboBtn hybridHeaderBtn" type="button" data-hybrid-choice="1" aria-haspopup="dialog" aria-expanded="false">🌐 <span id="langLabel">English (EN)</span> ▾</button>
@@ -85,6 +88,7 @@ if ("serviceWorker" in navigator) {
     var last = 0;
     try { last = Number(sessionStorage.getItem("wg-sw-reload") || 0); } catch (e) {}
     if (document.hidden || Date.now() - last < 60000) return;
+    if (window.__wgCanReloadForUpdate && !window.__wgCanReloadForUpdate()) return;
     swReloaded = true;
     try { sessionStorage.setItem("wg-sw-reload", String(Date.now())); } catch (e) {}
     location.reload();

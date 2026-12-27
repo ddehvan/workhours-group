@@ -56,8 +56,8 @@ ok(css.includes("overflow:hidden"),"coins enter from top edge of frame");
 ok(a.includes("initialServerCheck"),"first check uses the one global wallet");
 ok(!a.includes("inlineServerCheck"),"no inline server-check wallet");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.52":"Version 5.42"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v246":"workhours-group-v376"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.53":"Version 5.43"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v247":"workhours-group-v377"),"cache");
 // Regression 5.09: wallet state exists before first loadUserPrefs(),
 // whose applyTheme() starts the wallet asset load. In 5.01 the
 // state was initialised hundreds of lines later, so startup threw
@@ -86,8 +86,8 @@ ok(a.includes("el.hidden = false")&&a.includes("el.hidden = true"),"animation or
 ok(a.includes('statusKey === "checking" || !!WGSupa.user()'),"no lingering wallet after login elements appear");
 ok(!a.includes('var initialServerCheck = !spaces && !serverCheckFailed;'),"signed-out null spaces does not keep wallet forever");
 ok(css.includes("body.walletLoadingExclusive>*:not(#globalWalletLoading)"),"full load wallet only on empty screen");
-ok(a.includes("var fullLoading = !!(fullLoadingCount > 0 || initialServerCheck)"),"full load tracked until complete");
-ok(a.includes("var smallLoading = !!(networkLoading || localLoadingBusy())"),"small load tracked separately");
+ok(a.includes("var fullLoading = !updateRestore"),"full load tracked, suppressed only on update restore");
+ok(a.includes("var smallLoading = !updateRestore"),"small load tracked, suppressed only on update restore");
 ok(a.includes('el.classList.toggle("walletOverlay", !fullLoading && smallLoading)'),"small load elements visible under wallet overlay");
 ok(a.includes("!passwordRecovery"),"password recovery form is not trapped in full load");
 ok(c.includes("loadingSettleTimer")&&c.includes("}, 160);"),"chained small loads do not flicker");
