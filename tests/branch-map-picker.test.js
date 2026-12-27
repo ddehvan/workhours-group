@@ -199,8 +199,8 @@ ok(mapCurrentLocationZoom(100,43.79225)===17,'100m radius stays visible at zoom 
 ok(mapCurrentLocationZoom(300,43.79225)===15,'300m radius zooms out enough to stay visible');
 ok(mapCurrentLocationZoom(0,43.79225)===16,'invalid radius uses normal current-location zoom');
 const dev=root.endsWith('-dev');
-ok(idx.includes(dev?'DEV 3.53':'Version 5.44'),'version bumped');
-ok(sw.includes(dev?'workhours-group-dev-v247':'workhours-group-v378'),'cache bumped');
+ok(idx.includes(dev?'DEV 3.54':'Version 5.45'),'version bumped');
+ok(sw.includes(dev?'workhours-group-dev-v248':'workhours-group-v379'),'cache bumped');
 
 // Google Maps copy/paste trial: branch picker only.
 ok(str.fa.mapPasteGoogle==='چسباندن آدرس یا لینک نقشه','Persian paste button exact');

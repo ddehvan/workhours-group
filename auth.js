@@ -660,6 +660,7 @@
       updateRestore = null;
   } catch (e) { updateRestore = null; }
   var updateRestoreFieldsDone = {}, updateRestoreStateDone = false, updateRestoreScrollDone = false;
+  var updateRestoreRevealed = false;
   /* Unsaved fields captured just before switching organization
      (فضاهای من) and restored once after the new org renders, so
      typed-but-unsaved values survive the switch everywhere.
@@ -1049,9 +1050,13 @@
     var initialServerCheck = !spaces && !serverCheckFailed &&
       !passwordRecovery &&
       (statusKey === "checking" || !!WGSupa.user());
-    var fullLoading = !updateRestore &&
+    /* Davoud Dec 27: a version refresh is a full refresh, so the
+       coin-wallet animation MUST show while the new version loads
+       and the saved place is restored; it leaves at reveal. */
+    var updateWallet = !!(updateRestore && !updateRestoreRevealed);
+    var fullLoading = updateWallet ||
       !!(fullLoadingCount > 0 || initialServerCheck);
-    var smallLoading = !updateRestore &&
+    var smallLoading = !updateWallet &&
       !!(networkLoading || localLoadingBusy());
     var loadingActive = fullLoading || smallLoading;
     el.setAttribute("aria-busy", loadingActive ? "true" : "false");
@@ -9083,6 +9088,11 @@
   function revealUpdateRestore() {
     document.documentElement.classList.remove("wg-update-restore");
     if (!updateRestoreRevealAt) updateRestoreRevealAt = Date.now();
+    if (!updateRestoreRevealed) {
+      updateRestoreRevealed = true;
+      /* Wallet leaves only now that tab/collapsibles/scroll are back. */
+      if (typeof syncGlobalLoading === "function") syncGlobalLoading();
+    }
   }
   function applyUpdateScrollAndFocus() {
     if (!updateRestore || updateRestoreUserMoved) return;
@@ -9238,19 +9248,24 @@
         (WGSupa.user() && !spaces) || updateUnsafeToReload()) return;
     updateReloading = true;
     snapshotUpdateState();
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
-      navigator.serviceWorker.getRegistration().then(function (reg) {
-        if (reg && reg.update) return reg.update();
-      }).catch(function () {}).then(function () { location.reload(); });
-      setTimeout(function () {
-        if (updateReloading) location.reload();
-      }, 3000);
-    } else location.reload();
+    /* Show the coin wallet for the refresh itself, then reload at
+       once. Waiting for serviceWorker reg.update() here added an
+       app-side delay (up to the old 3s fallback); the shell is
+       network-first and version.json bypasses the SW cache, so a
+       plain reload picks the new build. One painted frame lets the
+       wallet appear before the page goes away. */
+    if (!updateRestore) updateRestore = { at: Date.now() };
+    updateRestoreRevealed = false;
+    if (typeof syncGlobalLoading === "function") syncGlobalLoading();
+    requestAnimationFrame(function () {
+      setTimeout(function () { location.reload(); }, 30);
+    });
   }
   function fetchVersionText(path) {
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 1800) : null;
-    return fetch(path + "?wg-check=" + Date.now(),
+    return fetch(path + "?wg-check=" + Date.now() + "-" +
+        Math.random().toString(36).slice(2),
         { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { if (timer) clearTimeout(timer); return r; },
         function (e) { if (timer) clearTimeout(timer); throw e; })
@@ -9296,6 +9311,7 @@
   }
   setInterval(function () {
     checkAccountGuard(); checkAppVersion(true);
+    if (!document.hidden) startVersionCheckTimer();
     /* iOS may suspend/kill retry timers in the background; the
        periodic check is the recovery path, with no attempt cap. */
     if (serverCheckFailed && !serverRetryTimer) resumeServerRetry();
@@ -9316,7 +9332,9 @@
   startVersionCheckTimer();
   window.addEventListener("pagehide", stopVersionCheckTimer);
   document.addEventListener("freeze", stopVersionCheckTimer);
-  window.addEventListener("blur", stopVersionCheckTimer);
+  /* No blur stop: a visible app that merely lost window focus
+     (keyboard, split screen, system sheet) is still on screen and
+     must keep the 2s check. Hidden/pagehide/freeze stop it. */
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) { stopVersionCheckTimer(); return; }
     checkAccountGuard(); checkAppVersion(true); resumeServerRetry();

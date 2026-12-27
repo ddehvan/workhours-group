@@ -696,9 +696,10 @@ body.branchMapOpen{overflow:hidden}
 .clockPhotoViewerActions .clockPhotoActionMsg{max-width:560px;margin-inline:auto}
 @media(max-width:360px){.clockPhotoActionBtn{gap:5px;padding-inline:4px;font-size:13px}.clockPhotoActionBtn svg{width:16px;height:16px}}
 
-/* Seamless version update: keep header/version visible, hide the
-   coin loader and not-yet-restored content so nothing jumps. */
-html.wg-update-restore #globalWalletLoading{display:none!important}
-html.wg-update-restore body.walletLoadingExclusive{overflow:auto}
-html.wg-update-restore body.walletLoadingExclusive>*:not(#globalWalletLoading){visibility:visible!important}
-html.wg-update-restore #authCard{visibility:hidden}
+/* Version update refresh (Davoud Dec 27): the coin-wallet
+   animation MUST show during the refresh/restore, then leave with
+   the same tab, collapsibles and standing place restored. The
+   exclusive-loading rules above hide not-yet-restored content
+   behind the wallet; nothing here suppresses the wallet. */
+html.wg-update-restore #globalWalletLoading{display:flex!important}
+html.wg-update-restore #globalWalletLoading[hidden]{display:none!important}

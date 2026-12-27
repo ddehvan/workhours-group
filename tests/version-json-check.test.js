@@ -20,7 +20,12 @@ ok(auth.includes('clearInterval(versionCheckTimer)'),"timer actually cleared");
 ok(auth.includes('checkAccountGuard(); checkAppVersion(true); resumeServerRetry();\n    startVersionCheckTimer();'),"return checks immediately and resumes");
 ok(auth.includes('window.addEventListener("pagehide", stopVersionCheckTimer)'),"pagehide stops checks");
 ok(auth.includes('document.addEventListener("freeze", stopVersionCheckTimer)'),"freeze stops checks");
-ok(auth.includes('window.addEventListener("blur", stopVersionCheckTimer)'),"blur stops checks");
+ok(!auth.includes('window.addEventListener("blur", stopVersionCheckTimer)'),
+  "blur does not kill 2s check while visible");
+ok(auth.includes("if (!document.hidden) startVersionCheckTimer();"),
+  "30s guard restarts 2s timer if ever stopped while visible");
+ok(!auth.includes("getRegistration"),"reload does not wait for SW update");
+ok(auth.includes("Math.random().toString(36)"),"unique cache-busting query");
 ok(auth.includes('checkAppVersion(true); startVersionCheckTimer();'),"focus/pageshow checks and resumes");
 ok(auth.includes('checkAccountGuard(); checkAppVersion(true);'),"30 second account guard with fallback-capable version check");
 ok((auth.match(/checkAccountGuard\(\)/g)||[]).length>=4,"account guard call sites retained");
@@ -42,7 +47,7 @@ ok(!sw.includes('"version.json"'),"version.json not in shell cache list");
 const fn=(auth.match(/function versionIsNewer[\s\S]*?\n  }\n  var versionCheckBusy/)||[])[0];
 ok(!!fn,"comparison function found");
 const ctx={};vm.runInNewContext(fn.replace(/\n  var versionCheckBusy$/,"")+";this.versionIsNewer=versionIsNewer;",ctx);
-ok(ctx.versionIsNewer("5.44","5.43")===true,"newer detected");
+ok(ctx.versionIsNewer("5.45","5.43")===true,"newer detected");
 ok(ctx.versionIsNewer("5.43","5.43")===false,"equal does not reload");
 ok(ctx.versionIsNewer("5.42","5.43")===false,"older does not reload");
 ok(ctx.versionIsNewer("bad","5.43")===false,"invalid does not reload");

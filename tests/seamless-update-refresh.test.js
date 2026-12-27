@@ -4,8 +4,8 @@ const root=path.join(__dirname,".."),dev=root.includes("workhours-group-dev");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const auth=read("auth.js"),index=read("index.html"),css=read("styles.css"),sw=read("sw.js");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(index.includes(dev?"DEV 3.53":"Version 5.44"),"version label bumped");
-ok(sw.includes(dev?"workhours-group-dev-v247":"workhours-group-v378"),"cache bumped");
+ok(index.includes(dev?"DEV 3.54":"Version 5.45"),"version label bumped");
+ok(sw.includes(dev?"workhours-group-dev-v248":"workhours-group-v379"),"cache bumped");
 for(const key of ["orgTab","selectedOrgId","selectedSpace","language","theme",
 "sectionFoldOpen","memberFoldOpen","detailsOpen","reportDeductionsOpen",
 "reportAdditionsOpen","reportDeductionsShown","reportAdditionsShown",
@@ -35,11 +35,15 @@ for(const guard of ["clockPhotoPreview","branchMapPicker","orgPickerOpen",
 ok(auth.includes("window.__wgCanReloadForUpdate"),"service worker reload gate exposed");
 ok(index.includes("__wgCanReloadForUpdate"),"controllerchange respects modal/busy gate");
 ok(index.includes("wg-update-restore"),"boot restore class before paint");
-ok(css.includes("html.wg-update-restore #globalWalletLoading{display:none!important}"),
-  "coin loader suppressed on update restore");
-ok(css.includes("html.wg-update-restore #authCard{visibility:hidden}"),
-  "unrestored content hidden until placed");
-ok(auth.includes("var fullLoading = !updateRestore"),"full loader suppressed in auth");
+ok(css.includes("html.wg-update-restore #globalWalletLoading{display:flex!important}"),
+  "coin wallet shown during update refresh");
+ok(!css.includes("html.wg-update-restore #globalWalletLoading{display:none"),
+  "coin wallet never suppressed on update restore");
+ok(auth.includes("var updateWallet = !!(updateRestore && !updateRestoreRevealed)"),
+  "wallet active until restore revealed");
+ok(auth.includes("updateRestoreRevealed = true;"),"reveal ends wallet");
+ok(auth.includes("if (typeof syncGlobalLoading === \"function\") syncGlobalLoading();"),
+  "wallet syncs on reveal and reload");
 ok(auth.includes("entryTabPending = false; entryFocusPending = false;"),
   "entry logic cannot override restored tab/focus");
 ok(auth.includes("shownMsgSeq = msgSeq"),"restored message does not scroll page");
