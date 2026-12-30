@@ -1,5 +1,5 @@
 "use strict";
-/* 5.81/DEV 3.89 Davoud: «با فشار دادن دکمه ها مطمعنا رفرش
+/* 5.82/DEV 3.89 Davoud: «با فشار دادن دکمه ها مطمعنا رفرش
    میشه و از حالت فعلی خارج میشه». Exact sequence: افزودن بخش
    open inside بخش‌ها, بخش‌ها closed, اعضای مجموعه > ورود و
    خروج open, press period/arrow/range/search/more. Those

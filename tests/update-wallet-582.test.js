@@ -1,0 +1,20 @@
+"use strict";
+const assert=require("assert"),fs=require("fs"),path=require("path");
+const root=path.join(__dirname,".."),dev=root.includes("workhours-group-dev");
+const read=f=>fs.readFileSync(path.join(root,f),"utf8");
+const auth=read("auth.js"),index=read("index.html"),sw=read("sw.js");
+let n=0;function ok(c,m){assert.ok(c,m);n++}
+ok(index.includes(dev?"DEV 3.90":"Version 5.82"),"version label");
+ok(sw.includes(dev?"workhours-group-dev-v284":"workhours-group-v416"),"cache bumped");
+ok(index.includes("retrySwReload"),"controllerchange reload retried, never dropped");
+ok(!index.includes("if (document.hidden || Date.now() - last < 60000) return;"),"60s guard no longer drops reload");
+ok(index.includes("}, 2000);"),"SW update check every 2s while active");
+ok(!index.includes('window.addEventListener("load"'),"SW registers immediately");
+ok(sw.includes('fetch(path, { cache: "no-store" })'),"precache bypasses HTTP cache");
+ok(!sw.includes("c.add(path)"),"no stale c.add precache");
+ok(auth.includes("walletWatchdog"),"wallet watchdog present");
+ok(auth.includes("Date.now() - walletShownSince > 15000"),"wallet hard timeout 15s");
+ok(auth.includes("setTimeout(finish, 15000)"),"full loading hard cap");
+ok(auth.includes("pendingUpdateSince"),"pending update escape present");
+ok(auth.includes("checkAppVersion(false)"),"2s version check kept");
+console.log("update-wallet-582 tests passed:",n);

@@ -1,5 +1,5 @@
 "use strict";
-var CACHE = "workhours-group-v415";
+var CACHE = "workhours-group-v416";
 var SHELL = ["./", "index.html", "styles.css", "langnames.js", "app.js", "supabase-config.js", "supabase-client.js",
   "auth.js", "restore-backup.js", "password-policy.js", "profile-fields.js", "invite-template.js", "org-search.js", "member-search.js", "personal-settings.js", "manifest.webmanifest", "wallet-loading-mint.json", "wallet-loading-sky.json", "wallet-loading-sunny.json", "wallet-loading-lavender.json", "wallet-loading-rose.json", "wallet-loading-turquoise.json", "wallet-loading-purple.json", "wallet-loading-sunset.json", "wallet-loading-pink.json", "wallet-loading-gold.json", "wallet-loading-forest.json", "wallet-loading-ocean.json", "wallet-loading-gray.json", "wallet-loading-night.json", "icon.svg", "icon-maskable.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 function fetchWithTimeout(request, ms) {
@@ -16,7 +16,11 @@ self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     /* One failed asset must not block the whole update forever. */
     return Promise.all(SHELL.map(function (path) {
-      return c.add(path).catch(function () {});
+      /* 5.82: c.add() may precache the stale GitHub Pages HTTP
+         copy; always fetch the shell no-store. */
+      return fetch(path, { cache: "no-store" }).then(function (r) {
+        if (r && r.ok) return c.put(path, r);
+      }).catch(function () {});
     }));
   }).then(function () { return self.skipWaiting(); }));
 });
@@ -55,6 +59,7 @@ self.addEventListener("fetch", function (e) {
         var copy = r.clone();
         caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
       }
+      if (r && !r.ok) return caches.match(e.request).then(function (hit) { return hit || r; });
       return r;
     }).catch(function () { return caches.match(e.request); }));
     return;

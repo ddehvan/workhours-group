@@ -1358,12 +1358,16 @@
      until loading is complete; small load keeps the elements
      visible under a small wallet overlay. */
   var networkLoading = false, fullLoadingCount = 0;
+  var walletShownSince = 0, walletWatchdog = null;
   function beginFullLoading(){
     fullLoadingCount++;
     var done=false;
-    return function(){ if(done)return; done=true;
+    var finish=function(){ if(done)return; done=true;
       fullLoadingCount=Math.max(0,fullLoadingCount-1);
       syncGlobalLoading(); };
+    /* 5.82 hard cap: a lost completion can never strand the wallet. */
+    setTimeout(finish, 15000);
+    return finish;
   }
   function localLoadingBusy(){
     if (typeof clockPhotoCapturing !== "undefined" && clockPhotoCapturing)
@@ -1430,6 +1434,25 @@
     var smallLoading = !updateWallet &&
       !!(networkLoading || localLoadingBusy());
     var loadingActive = fullLoading || smallLoading;
+    /* 5.82 wallet watchdog: whatever flag leaked (network count,
+       busy flag, unrevealed restore), the overlay auto-dismisses
+       after 15s continuous display instead of sitting over the
+       page (Davoud screenshot, wallet stuck over تعاریف). */
+    if (loadingActive && !walletShownSince) walletShownSince = Date.now();
+    if (!loadingActive) walletShownSince = 0;
+    if (loadingActive && Date.now() - walletShownSince > 15000) {
+      networkLoading = false; fullLoadingCount = 0;
+      if (updateRestore && !updateRestoreRevealed) revealUpdateRestore();
+      walletShownSince = 0; loadingActive = false;
+      fullLoading = false; smallLoading = false;
+    }
+    if (loadingActive && !walletWatchdog) {
+      walletWatchdog = setInterval(function () {
+        if (!walletShownSince) { clearInterval(walletWatchdog);
+          walletWatchdog = null; return; }
+        syncGlobalLoading();
+      }, 1000);
+    }
     el.setAttribute("aria-busy", loadingActive ? "true" : "false");
     el.classList.toggle("walletOverlay", loadingActive); /* 5.68: overlay only, page visible behind */
     if (loadingActive) {
@@ -11424,6 +11447,7 @@
   var versionCheckStartedAt = 0, versionCheckHiddenAt = 0;
   var versionCheckController = null, versionCheckGeneration = 0;
   var pendingUpdateVersion = "", pendingUpdateTimer = null;
+  var pendingUpdateSince = 0;
   var lastVersionFallbackCheck = 0;
   function schedulePendingUpdate() {
     if (pendingUpdateTimer || !pendingUpdateVersion) return;
@@ -11443,13 +11467,24 @@
        visible instead of waiting for the next 2s check + refetch.
        Davoud Dec 27: on return to the app the refresh must land
        within about 2 seconds once the new version is served. */
+    var unsafe = updateUnsafeToReload();
+    /* 5.82: a leaked busy/loading flag must not block the update
+       forever; after 15s pending, only a real modal/camera blocks. */
+    if (unsafe && pendingUpdateSince &&
+        Date.now() - pendingUpdateSince > 15000 &&
+        !document.querySelector(".msgBoxBackdrop,.clockPhotoViewer," +
+          ".branchMapBackdrop,.choiceSheetBackdrop:not([hidden])," +
+          ".orgSheetBackdrop:not([hidden])") &&
+        !clockPhotoPreview && !clockPhotoCapturing)
+      unsafe = false;
     if (updateReloading || serverCheckFailed ||
-        (WGSupa.user() && !spaces) || updateUnsafeToReload()) {
+        (WGSupa.user() && !spaces) || unsafe) {
+      if (!pendingUpdateSince) pendingUpdateSince = Date.now();
       pendingUpdateVersion = String(nextVersion);
       schedulePendingUpdate();
       return;
     }
-    pendingUpdateVersion = "";
+    pendingUpdateVersion = ""; pendingUpdateSince = 0;
     updateReloading = true;
     snapshotUpdateState();
     /* Show the coin wallet for the refresh itself, then reload at

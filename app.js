@@ -1,7 +1,7 @@
 "use strict";
 /* Header title/version + app language selector. Data lives in auth.js
    (Supabase). */
-var WG_APP_VERSION = "5.81";
+var WG_APP_VERSION = "5.82";
 var WG_LANG_ORDER = ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"];
 var WG_HEADER = {
   "en": {

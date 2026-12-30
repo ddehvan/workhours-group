@@ -34,7 +34,7 @@
   <div class="titleRow">
     <div>
       <h1 id="appTitle">Work Hours Group</h1>
-      <div class="sub"><span id="versionLabel">Version 5.81</span></div>
+      <div class="sub"><span id="versionLabel">Version 5.82</span></div>
     </div>
     <div class="comboWrap">
       <button id="langBtn" class="comboBtn hybridHeaderBtn" type="button" data-hybrid-choice="1" aria-haspopup="dialog" aria-expanded="false">🌐 <span id="langLabel">English (EN)</span> ▾</button>
@@ -80,25 +80,34 @@ if ("serviceWorker" in navigator) {
      GitHub Pages 10-minute HTTP cache, so a new version reaches the
      installed app on open/resume instead of waiting for cache expiry.
      controllerchange reloads once when the new worker takes over. */
-  var swReg = null, swReloaded = false;
-  navigator.serviceWorker.addEventListener("controllerchange", function () {
+  var swReg = null, swReloaded = false, swReloadTimer = null;
+  function retrySwReload() {
+    if (swReloaded || swReloadTimer) return;
+    swReloadTimer = setTimeout(function () {
+      swReloadTimer = null; trySwReload();
+    }, 2000);
+  }
+  function trySwReload() {
     if (swReloaded) return;
     /* iOS: never reload while hidden or repeatedly; a reload loop
        can strand a signed-in user on the startup screen. */
     var last = 0;
     try { last = Number(sessionStorage.getItem("wg-sw-reload") || 0); } catch (e) {}
-    if (document.hidden || Date.now() - last < 60000) return;
-    if (window.__wgCanReloadForUpdate && !window.__wgCanReloadForUpdate()) return;
+    /* 5.82: never drop this reload. Rapid releases inside the
+       60s guard (or a busy/hidden moment) used to strand the
+       phone on the old version with the new worker already
+       controlling and no further controllerchange coming. */
+    if (document.hidden || Date.now() - last < 60000) { retrySwReload(); return; }
+    if (window.__wgCanReloadForUpdate && !window.__wgCanReloadForUpdate()) { retrySwReload(); return; }
     swReloaded = true;
     try { sessionStorage.setItem("wg-sw-reload", String(Date.now())); } catch (e) {}
     location.reload();
-  });
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then(function (reg) {
-      swReg = reg;
-      if (reg.update) reg.update();
-    }).catch(function () {});
-  });
+  }
+  navigator.serviceWorker.addEventListener("controllerchange", trySwReload);
+  navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then(function (reg) {
+    swReg = reg;
+    if (reg.update) reg.update();
+  }).catch(function () {});
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && swReg && swReg.update) swReg.update();
   });
@@ -112,7 +121,7 @@ if ("serviceWorker" in navigator) {
      snapshots the user's place before the controllerchange reload. */
   setInterval(function () {
     if (!document.hidden && swReg && swReg.update) swReg.update();
-  }, 30000);
+  }, 2000);
 }
 var deferredInstallPrompt = null;
 window.addEventListener("beforeinstallprompt", function (e) {
