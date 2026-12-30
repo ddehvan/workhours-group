@@ -9341,7 +9341,7 @@
     (wasEdit?WGSupa.updateBranch(branchId,row):WGSupa.createBranch(row)).then(function(rows){
       var notSaved=rows&&rows[0]&&rows[0]._addressNotSaved;
       if(!hasPeriod){
-        branchSaveBusy=false;clearBranchMapGoogleDraft();
+        branchSaveBusy=false;clearBranchMapGoogleDraft();clearPayPeriodDraft(payPeriodDraftKey("branch",branchId));
         msgSeq++;msg=notSaved?t("addressNotSaved"):t(wasEdit?"branchUpdated":"branchSaved");msgErr=!!notSaved;editingBranch=null;memberFoldOpen.addBranchFold=false;lastActionAnchor="";lastActionSection="branchesCard";render();return loadOrgData({preserveMsg:true}).catch(function(){});
       }
       setPayPeriodStage("dispatch");
@@ -10040,7 +10040,9 @@
         editingSaleId: editingSaleId, editingManualClockId: editingManualClockId,
         editingPayItemId: editingPayItemId, editingOrgId: editingOrgId,
         editingMemberId: editingMemberId,
-        editingBranchId: editingBranch && editingBranch.id || "",
+        /* 5.67: branch edit restores only on its own page;
+           refresh on اصلی must never jump to branch edit. */
+        editingBranchId: (orgTab === "definitions" && editingBranch) ? editingBranch.id : "",
         editingCustomRoleId: editingCustomRoleId,
         editingSpecialCommissionId: editingSpecialCommissionId,
         editingFinancialId: editingFinancialId,
@@ -10181,6 +10183,7 @@
       }
     }
     if (updateRestore.editingBranchId && !editingBranch &&
+        updateRestore.orgTab === "definitions" &&
         branchRows && branchRows.length &&
         updateRestore.memberFoldOpen &&
         updateRestore.memberFoldOpen.addBranchFold) {
@@ -10201,7 +10204,8 @@
        and reopen folds after the wallet left. Now the final
        fold/scroll apply happens under the wallet, then reveal,
        and nothing mutates folds or scroll after reveal. */
-    var branchPending = !!(updateRestore.editingBranchId &&
+    var branchPending = !!(updateRestore.orgTab === "definitions" &&
+      updateRestore.editingBranchId &&
       !editingBranch && !(branchRows && branchRows.length) &&
       updateRestore.memberFoldOpen &&
       updateRestore.memberFoldOpen.addBranchFold);

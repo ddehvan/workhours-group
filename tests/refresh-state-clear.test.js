@@ -71,4 +71,6 @@ ok(afterRefresh(closedSnap).parentOpen===false,"video: بخش‌ها stays close
 ok(afterRefresh(closedSnap).editVisible===false,"video: edit form not visible");
 const openSnap={sectionFoldOpen:{"branchesCard:0:H2":true},memberFoldOpen:{addBranchFold:true}};
 ok(afterRefresh(openSnap).editVisible===true,"genuinely open edit stays open");
+ok(auth.includes('orgTab === "definitions" && editingBranch'),"branch edit snapshot only on definitions page");
+ok(auth.includes('updateRestore.orgTab === "definitions"'),"branch edit restore only on definitions page");
 console.log("refresh-state-clear",n,"checks passed");
