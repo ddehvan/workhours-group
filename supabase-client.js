@@ -1033,6 +1033,22 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/delete_special_commission",
         { p_id: id });
     },
+    payPeriods: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/pay_periods", { p_org: orgId });
+    },
+    setOrgPayPeriod: function (orgId, period) {
+      return req("POST", "/rest/v1/rpc/set_org_pay_period",
+        { p_org: orgId, p_period: period });
+    },
+    setBranchPayPeriod: function (branchId, period) {
+      return req("POST", "/rest/v1/rpc/set_branch_pay_period",
+        { p_branch: branchId, p_period: period });
+    },
+    setMemberPayPeriod: function (membershipId, period) {
+      return req("POST", "/rest/v1/rpc/set_member_pay_period",
+        { p_membership: membershipId, p_period: period });
+    },
     setMemberPaySettings: function (membershipId, pay) {
       return req("POST", "/rest/v1/rpc/set_member_pay_settings", {
         p_membership: membershipId, p_link: null, p_pay: pay

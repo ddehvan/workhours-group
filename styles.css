@@ -432,7 +432,7 @@ details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOut
 
 /* Davoud Dec 23: compact professional report period controls —
    four periods in one segmented row, prev/range/next in one row. */
-.clockPeriodBar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 8px;padding:4px;border:2px solid var(--th-border);border-radius:15px;background:linear-gradient(135deg,var(--th-light),var(--th-soft))}
+.clockPeriodBar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0 8px;padding:4px;border:2px solid var(--th-border);border-radius:15px;background:linear-gradient(135deg,var(--th-light),var(--th-soft))}
 .clockPeriodBar .smallBtn{margin:0;min-width:0;min-height:44px;padding:6px 3px;border:0;border-radius:11px;background:transparent;box-shadow:none;font-size:14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
 .clockPeriodBar .smallBtn.sel{background:linear-gradient(135deg,var(--th-accent),var(--th-accent2));color:#ffffff;box-shadow:0 3px 9px var(--th-shadow)}
 .clockPeriodNav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0 0 10px}
@@ -780,3 +780,6 @@ details.sectionFold:not([open]):has(>summary .reportHeadingName),details.reportF
 #reportPeriodCard{margin:0 0 12px}
 #reportPeriodCard .clockPeriodBar{margin-top:0}
 #reportPeriodCard .clockPeriodNav,#reportPeriodCard .clockRangeFields{margin-bottom:0}
+
+/* Davoud Dec 30: report lists scroll inside their collapsible box; search, totals and نمایش بیشتر stay outside the scrolling area. */
+.reportListScroll{max-height:min(55vh,520px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;padding-inline-end:2px}

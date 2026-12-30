@@ -8,7 +8,7 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
  ok(a.includes('["all","clockAll"]'),dir+" all period");
  ok(a.includes('clockPeriod==="all"?"":clockPeriod==="range"'),dir+" no nav in all");
  ok(a.includes('return {from:"2000-01-01",to:"9999-12-31"}'),dir+" all range fetch");
- ok(s.includes("grid-template-columns:repeat(5,minmax(0,1fr))"),dir+" 5-col bar");
+ ok(s.includes("grid-template-columns:repeat(6,minmax(0,1fr))"),dir+" 5-col bar");
  // 14 languages for new keys
  for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa","hi","zh","it","tl","uk"]){
    const m=a.match(new RegExp(lang+":\\{clockAll:\"([^\"]+)\""));
@@ -83,5 +83,8 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
  // clearing search returns to batched view of the full list
  const cleared=list.filter(r=>fn.reportSearchMatch("",[r.invoice]));
  ok(cleared.length===35&&cleared.slice(0,10).length===10,dir+" clear returns to first 10 of all");
+ ok(a.includes('class="reportListScroll clockRecords" id="reportClockScroll"'),dir+" clock inner scroll");
+ ok(a.includes('class="reportListScroll" id="reportSalesScroll"'),dir+" sales inner scroll");
+ ok(s.includes(".reportListScroll{max-height:min(55vh,520px);overflow-y:auto;overscroll-behavior:contain"),dir+" inner scroll css");
 }
 console.log("report-all-search ok",checks,"checks");

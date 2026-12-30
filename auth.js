@@ -536,7 +536,25 @@
     tl:{clockAll:"Lahat",reportSearchSales:"Maghanap ng invoice, petsa, halaga o departamento",reportSearchClock:"Maghanap ng petsa o departamento",reportNoMatch:"Walang nahanap.",reportMatchCount:"{count} tumutugmang record",reportRecordCount:"{count} record sa kabuuan",reportFilteredSales:"Kabuuan ng tumutugmang benta",reportFilteredHours:"Tumutugmang oras"},
     uk:{clockAll:"Усе",reportSearchSales:"Пошук: рахунок, дата, сума або відділ",reportSearchClock:"Пошук: дата або відділ",reportNoMatch:"Нічого не знайдено.",reportMatchCount:"Знайдено записів: {count}",reportRecordCount:"Усього записів: {count}",reportFilteredSales:"Сума знайдених продажів",reportFilteredHours:"Знайдені години"}
   };
-  function t(k) { return (REPORT_ALL_STR[lang()] && REPORT_ALL_STR[lang()][k]) || (SALE_DELIVERY_STR[lang()] && SALE_DELIVERY_STR[lang()][k]) || (PHOTO_SHARE_STR[lang()] && PHOTO_SHARE_STR[lang()][k]) || (MAP_PICKER_STR[lang()] && MAP_PICKER_STR[lang()][k]) || (PASSWORD_RESET_STR[lang()] && PASSWORD_RESET_STR[lang()][k]) || (SPECIAL_COMMISSION_STR[lang()] && SPECIAL_COMMISSION_STR[lang()][k]) || (DUPLICATE_INVITE_STR[lang()] && DUPLICATE_INVITE_STR[lang()][k]) || (UI14B_STR[lang()] && UI14B_STR[lang()][k]) || (UI14_STR[lang()] && UI14_STR[lang()][k]) || (MSG_BOX_STR[lang()] && MSG_BOX_STR[lang()][k]) || (PROMOTE_MANAGER_STR[lang()] && PROMOTE_MANAGER_STR[lang()][k]) || (INVITE_NOTICE_STR[lang()] && INVITE_NOTICE_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || MAP_PICKER_STR.en[k] || MSG_BOX_STR.en[k] || PROMOTE_MANAGER_STR.en[k] || INVITE_NOTICE_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || DUPLICATE_INVITE_STR.en[k] || PASSWORD_RESET_STR.en[k] || k; }
+
+  /* Davoud Dec 30: pay-period hierarchy org -> branch -> person. */
+  var PAY_PERIOD_STR={
+    en:{payPeriodTitle:"Pay period",payPeriodOrgDefault:"Organization default",payPeriodBranch:"Department pay period",payPeriodType:"Pay period type",payPeriodDaily:"Daily",payPeriodWeekly:"Weekly",payPeriodBiweekly:"Every two weeks",payPeriodMonthly:"Monthly",payPeriodWeekStart:"Week starts on",payPeriodAnchor:"Period start date",payPeriodInherited:"Inherited",payPeriodCustom:"Custom",payPeriodInheritOrg:"Inherit from organization",payPeriodInheritBranch:"Inherit from department",payPeriodEffective:"Effective",payPeriodSave:"Save pay period",payPeriodSaved:"Pay period saved.",payPeriodAnchorRequired:"Enter the period start date.",payPeriodSetup:"Pay period needs the one-time database update in supabase/pay-period.sql. Run that file once in Supabase SQL Editor, then save again.",payPeriodNote:"The organization default applies to every department. A department can have its own, and a person can have their own. No custom setting means it is inherited from above.",clockDaily:"Daily"},
+    fa:{payPeriodTitle:"دوره پرداخت",payPeriodOrgDefault:"پیش‌فرض مجموعه",payPeriodBranch:"دوره پرداخت بخش",payPeriodType:"نوع دوره پرداخت",payPeriodDaily:"روزانه",payPeriodWeekly:"هفتگی",payPeriodBiweekly:"دو هفته‌ای",payPeriodMonthly:"ماهانه",payPeriodWeekStart:"روز شروع هفته",payPeriodAnchor:"تاریخ شروع دوره",payPeriodInherited:"ارث‌بری",payPeriodCustom:"جداگانه",payPeriodInheritOrg:"ارث‌بری از مجموعه",payPeriodInheritBranch:"ارث‌بری از بخش",payPeriodEffective:"دوره مؤثر",payPeriodSave:"ذخیره دوره پرداخت",payPeriodSaved:"دوره پرداخت ذخیره شد.",payPeriodAnchorRequired:"تاریخ شروع دوره را وارد کنید.",payPeriodSetup:"دوره پرداخت به به‌روزرسانی یک‌باره دیتابیس در supabase/pay-period.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.",payPeriodNote:"پیش‌فرض مجموعه برای همه بخش‌ها اعمال می‌شود. هر بخش می‌تواند جداگانه داشته باشد و هر شخص هم جداگانه. اگر جداگانه نباشد از سطح بالاتر ارث می‌برد.",clockDaily:"روزانه"},
+    tr:{payPeriodTitle:"Ödeme dönemi",payPeriodOrgDefault:"Kuruluş varsayılanı",payPeriodBranch:"Bölüm ödeme dönemi",payPeriodType:"Ödeme dönemi türü",payPeriodDaily:"Günlük",payPeriodWeekly:"Haftalık",payPeriodBiweekly:"İki haftalık",payPeriodMonthly:"Aylık",payPeriodWeekStart:"Hafta başlangıcı",payPeriodAnchor:"Dönem başlangıç tarihi",payPeriodInherited:"Devralınan",payPeriodCustom:"Özel",payPeriodInheritOrg:"Kuruluştan devral",payPeriodInheritBranch:"Bölümden devral",payPeriodEffective:"Geçerli",payPeriodSave:"Ödeme dönemini kaydet",payPeriodSaved:"Ödeme dönemi kaydedildi.",payPeriodAnchorRequired:"Dönem başlangıç tarihini girin.",payPeriodSetup:"Ödeme dönemi, supabase/pay-period.sql içindeki tek seferlik veritabanı güncellemesini gerektirir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin.",payPeriodNote:"Kuruluş varsayılanı her bölüme uygulanır. Bir bölümün ve bir kişinin kendi ayarı olabilir. Özel ayar yoksa üst düzeyden devralınır.",clockDaily:"Günlük"},
+    fr:{payPeriodTitle:"Période de paie",payPeriodOrgDefault:"Valeur par défaut de l’organisation",payPeriodBranch:"Période de paie du service",payPeriodType:"Type de période de paie",payPeriodDaily:"Quotidienne",payPeriodWeekly:"Hebdomadaire",payPeriodBiweekly:"Toutes les deux semaines",payPeriodMonthly:"Mensuelle",payPeriodWeekStart:"La semaine commence le",payPeriodAnchor:"Date de début de période",payPeriodInherited:"Hérité",payPeriodCustom:"Personnalisé",payPeriodInheritOrg:"Hériter de l’organisation",payPeriodInheritBranch:"Hériter du service",payPeriodEffective:"En vigueur",payPeriodSave:"Enregistrer la période de paie",payPeriodSaved:"Période de paie enregistrée.",payPeriodAnchorRequired:"Saisissez la date de début de période.",payPeriodSetup:"La période de paie nécessite la mise à jour unique de la base dans supabase/pay-period.sql. Exécutez ce fichier une fois dans Supabase SQL Editor, puis enregistrez à nouveau.",payPeriodNote:"La valeur de l’organisation s’applique à chaque service. Un service et une personne peuvent avoir la leur. Sans réglage personnalisé, elle est héritée du niveau supérieur.",clockDaily:"Quotidien"},
+    az:{payPeriodTitle:"Ödəniş dövrü",payPeriodOrgDefault:"Təşkilatın standartı",payPeriodBranch:"Şöbənin ödəniş dövrü",payPeriodType:"Ödəniş dövrünün növü",payPeriodDaily:"Gündəlik",payPeriodWeekly:"Həftəlik",payPeriodBiweekly:"İki həftəlik",payPeriodMonthly:"Aylıq",payPeriodWeekStart:"Həftənin başlanğıcı",payPeriodAnchor:"Dövrün başlanğıc tarixi",payPeriodInherited:"İrsən",payPeriodCustom:"Ayrıca",payPeriodInheritOrg:"Təşkilatdan irsən götür",payPeriodInheritBranch:"Şöbədən irsən götür",payPeriodEffective:"Qüvvədə olan",payPeriodSave:"Ödəniş dövrünü saxla",payPeriodSaved:"Ödəniş dövrü saxlanıldı.",payPeriodAnchorRequired:"Dövrün başlanğıc tarixini daxil edin.",payPeriodSetup:"Ödəniş dövrü supabase/pay-period.sql faylındakı birdəfəlik verilənlər bazası yeniləməsini tələb edir. Faylı Supabase SQL Editor-da bir dəfə işlədib yenidən saxlayın.",payPeriodNote:"Təşkilatın standartı hər şöbəyə tətbiq olunur. Şöbənin və şəxsin ayrıca ayarı ola bilər. Ayrıca ayar yoxdursa yuxarı səviyyədən irsən götürülür.",clockDaily:"Gündəlik"},
+    es:{payPeriodTitle:"Período de pago",payPeriodOrgDefault:"Valor predeterminado de la organización",payPeriodBranch:"Período de pago del departamento",payPeriodType:"Tipo de período de pago",payPeriodDaily:"Diario",payPeriodWeekly:"Semanal",payPeriodBiweekly:"Cada dos semanas",payPeriodMonthly:"Mensual",payPeriodWeekStart:"La semana empieza el",payPeriodAnchor:"Fecha de inicio del período",payPeriodInherited:"Heredado",payPeriodCustom:"Personalizado",payPeriodInheritOrg:"Heredar de la organización",payPeriodInheritBranch:"Heredar del departamento",payPeriodEffective:"Vigente",payPeriodSave:"Guardar período de pago",payPeriodSaved:"Período de pago guardado.",payPeriodAnchorRequired:"Ingrese la fecha de inicio del período.",payPeriodSetup:"El período de pago necesita la actualización única de la base de datos en supabase/pay-period.sql. Ejecute ese archivo una vez en Supabase SQL Editor y guarde de nuevo.",payPeriodNote:"El valor de la organización se aplica a cada departamento. Un departamento y una persona pueden tener el suyo. Sin ajuste personalizado se hereda del nivel superior.",clockDaily:"Diario"},
+    ru:{payPeriodTitle:"Период оплаты",payPeriodOrgDefault:"По умолчанию для организации",payPeriodBranch:"Период оплаты отдела",payPeriodType:"Тип периода оплаты",payPeriodDaily:"Ежедневно",payPeriodWeekly:"Еженедельно",payPeriodBiweekly:"Каждые две недели",payPeriodMonthly:"Ежемесячно",payPeriodWeekStart:"Первый день недели",payPeriodAnchor:"Дата начала периода",payPeriodInherited:"Наследуется",payPeriodCustom:"Отдельно",payPeriodInheritOrg:"Наследовать от организации",payPeriodInheritBranch:"Наследовать от отдела",payPeriodEffective:"Действующий",payPeriodSave:"Сохранить период оплаты",payPeriodSaved:"Период оплаты сохранён.",payPeriodAnchorRequired:"Введите дату начала периода.",payPeriodSetup:"Периоду оплаты нужно одноразовое обновление базы из supabase/pay-period.sql. Выполните файл один раз в Supabase SQL Editor и сохраните снова.",payPeriodNote:"Значение организации применяется к каждому отделу. У отдела и у человека может быть своё. Без отдельной настройки наследуется сверху.",clockDaily:"Ежедневно"},
+    ar:{payPeriodTitle:"فترة الدفع",payPeriodOrgDefault:"الافتراضي للمؤسسة",payPeriodBranch:"فترة دفع القسم",payPeriodType:"نوع فترة الدفع",payPeriodDaily:"يومي",payPeriodWeekly:"أسبوعي",payPeriodBiweekly:"كل أسبوعين",payPeriodMonthly:"شهري",payPeriodWeekStart:"يبدأ الأسبوع يوم",payPeriodAnchor:"تاريخ بدء الفترة",payPeriodInherited:"موروث",payPeriodCustom:"خاص",payPeriodInheritOrg:"الوراثة من المؤسسة",payPeriodInheritBranch:"الوراثة من القسم",payPeriodEffective:"الساري",payPeriodSave:"حفظ فترة الدفع",payPeriodSaved:"تم حفظ فترة الدفع.",payPeriodAnchorRequired:"أدخل تاريخ بدء الفترة.",payPeriodSetup:"تحتاج فترة الدفع إلى تحديث قاعدة البيانات لمرة واحدة في supabase/pay-period.sql. شغّل الملف مرة واحدة في Supabase SQL Editor ثم احفظ مجددًا.",payPeriodNote:"ينطبق افتراضي المؤسسة على كل قسم. يمكن أن يكون للقسم وللشخص إعداد خاص. بدون إعداد خاص يُورث من المستوى الأعلى.",clockDaily:"يومي"},
+    pa:{payPeriodTitle:"ਭੁਗਤਾਨ ਮਿਆਦ",payPeriodOrgDefault:"ਸੰਸਥਾ ਦਾ ਮੂਲ",payPeriodBranch:"ਵਿਭਾਗ ਦੀ ਭੁਗਤਾਨ ਮਿਆਦ",payPeriodType:"ਭੁਗਤਾਨ ਮਿਆਦ ਦੀ ਕਿਸਮ",payPeriodDaily:"ਰੋਜ਼ਾਨਾ",payPeriodWeekly:"ਹਫ਼ਤਾਵਾਰੀ",payPeriodBiweekly:"ਹਰ ਦੋ ਹਫ਼ਤੇ",payPeriodMonthly:"ਮਹੀਨਾਵਾਰ",payPeriodWeekStart:"ਹਫ਼ਤਾ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ",payPeriodAnchor:"ਮਿਆਦ ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ਼",payPeriodInherited:"ਵਿਰਾਸਤ ਵਿੱਚ",payPeriodCustom:"ਅਲੱਗ",payPeriodInheritOrg:"ਸੰਸਥਾ ਤੋਂ ਵਿਰਾਸਤ",payPeriodInheritBranch:"ਵਿਭਾਗ ਤੋਂ ਵਿਰਾਸਤ",payPeriodEffective:"ਲਾਗੂ",payPeriodSave:"ਭੁਗਤਾਨ ਮਿਆਦ ਸੰਭਾਲੋ",payPeriodSaved:"ਭੁਗਤਾਨ ਮਿਆਦ ਸੰਭਾਲੀ ਗਈ।",payPeriodAnchorRequired:"ਮਿਆਦ ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ਼ ਪਾਓ।",payPeriodSetup:"ਭੁਗਤਾਨ ਮਿਆਦ ਲਈ supabase/pay-period.sql ਵਿੱਚ ਇੱਕ ਵਾਰ ਦਾ ਡਾਟਾਬੇਸ ਅੱਪਡੇਟ ਚਾਹੀਦਾ ਹੈ। ਫਾਈਲ ਨੂੰ Supabase SQL Editor ਵਿੱਚ ਇੱਕ ਵਾਰ ਚਲਾ ਕੇ ਦੁਬਾਰਾ ਸੰਭਾਲੋ।",payPeriodNote:"ਸੰਸਥਾ ਦਾ ਮੂਲ ਹਰ ਵਿਭਾਗ ਉੱਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਵਿਭਾਗ ਅਤੇ ਵਿਅਕਤੀ ਦੀ ਅਲੱਗ ਸੈਟਿੰਗ ਹੋ ਸਕਦੀ ਹੈ। ਅਲੱਗ ਸੈਟਿੰਗ ਨਾ ਹੋਵੇ ਤਾਂ ਉੱਪਰਲੇ ਪੱਧਰ ਤੋਂ ਵਿਰਾਸਤ ਮਿਲਦੀ ਹੈ।",clockDaily:"ਰੋਜ਼ਾਨਾ"},
+    hi:{payPeriodTitle:"भुगतान अवधि",payPeriodOrgDefault:"संगठन का डिफ़ॉल्ट",payPeriodBranch:"विभाग की भुगतान अवधि",payPeriodType:"भुगतान अवधि का प्रकार",payPeriodDaily:"दैनिक",payPeriodWeekly:"साप्ताहिक",payPeriodBiweekly:"हर दो सप्ताह",payPeriodMonthly:"मासिक",payPeriodWeekStart:"सप्ताह शुरू होता है",payPeriodAnchor:"अवधि शुरू होने की तारीख",payPeriodInherited:"विरासत में",payPeriodCustom:"अलग",payPeriodInheritOrg:"संगठन से विरासत",payPeriodInheritBranch:"विभाग से विरासत",payPeriodEffective:"लागू",payPeriodSave:"भुगतान अवधि सहेजें",payPeriodSaved:"भुगतान अवधि सहेजी गई।",payPeriodAnchorRequired:"अवधि शुरू होने की तारीख डालें।",payPeriodSetup:"भुगतान अवधि के लिए supabase/pay-period.sql में एक बार का डेटाबेस अपडेट चाहिए। फ़ाइल को Supabase SQL Editor में एक बार चलाकर फिर सहेजें।",payPeriodNote:"संगठन का डिफ़ॉल्ट हर विभाग पर लागू होता है। विभाग और व्यक्ति की अलग सेटिंग हो सकती है। अलग सेटिंग न हो तो ऊपर के स्तर से विरासत मिलती है।",clockDaily:"दैनिक"},
+    zh:{payPeriodTitle:"付款周期",payPeriodOrgDefault:"组织默认",payPeriodBranch:"部门付款周期",payPeriodType:"付款周期类型",payPeriodDaily:"每日",payPeriodWeekly:"每周",payPeriodBiweekly:"每两周",payPeriodMonthly:"每月",payPeriodWeekStart:"一周开始于",payPeriodAnchor:"周期开始日期",payPeriodInherited:"继承",payPeriodCustom:"单独设置",payPeriodInheritOrg:"从组织继承",payPeriodInheritBranch:"从部门继承",payPeriodEffective:"生效中",payPeriodSave:"保存付款周期",payPeriodSaved:"付款周期已保存。",payPeriodAnchorRequired:"请输入周期开始日期。",payPeriodSetup:"付款周期需要 supabase/pay-period.sql 中的一次性数据库更新。请在 Supabase SQL Editor 中运行该文件一次，然后重新保存。",payPeriodNote:"组织默认适用于每个部门。部门和个人可以有自己的设置。没有单独设置时从上一级继承。",clockDaily:"每日"},
+    it:{payPeriodTitle:"Periodo di paga",payPeriodOrgDefault:"Predefinito dell’organizzazione",payPeriodBranch:"Periodo di paga del reparto",payPeriodType:"Tipo di periodo di paga",payPeriodDaily:"Giornaliero",payPeriodWeekly:"Settimanale",payPeriodBiweekly:"Ogni due settimane",payPeriodMonthly:"Mensile",payPeriodWeekStart:"La settimana inizia di",payPeriodAnchor:"Data di inizio periodo",payPeriodInherited:"Ereditato",payPeriodCustom:"Personalizzato",payPeriodInheritOrg:"Eredita dall’organizzazione",payPeriodInheritBranch:"Eredita dal reparto",payPeriodEffective:"In vigore",payPeriodSave:"Salva periodo di paga",payPeriodSaved:"Periodo di paga salvato.",payPeriodAnchorRequired:"Inserisci la data di inizio periodo.",payPeriodSetup:"Il periodo di paga richiede l’aggiornamento unico del database in supabase/pay-period.sql. Esegui il file una volta in Supabase SQL Editor, poi salva di nuovo.",payPeriodNote:"Il predefinito dell’organizzazione vale per ogni reparto. Un reparto e una persona possono avere il proprio. Senza impostazione personalizzata si eredita dal livello superiore.",clockDaily:"Giornaliero"},
+    tl:{payPeriodTitle:"Panahon ng bayad",payPeriodOrgDefault:"Default ng organisasyon",payPeriodBranch:"Panahon ng bayad ng departamento",payPeriodType:"Uri ng panahon ng bayad",payPeriodDaily:"Araw-araw",payPeriodWeekly:"Lingguhan",payPeriodBiweekly:"Tuwing dalawang linggo",payPeriodMonthly:"Buwanan",payPeriodWeekStart:"Nagsisimula ang linggo sa",payPeriodAnchor:"Petsa ng simula ng panahon",payPeriodInherited:"Minana",payPeriodCustom:"Sarili",payPeriodInheritOrg:"Manahin mula sa organisasyon",payPeriodInheritBranch:"Manahin mula sa departamento",payPeriodEffective:"Epektibo",payPeriodSave:"I-save ang panahon ng bayad",payPeriodSaved:"Na-save ang panahon ng bayad.",payPeriodAnchorRequired:"Ilagay ang petsa ng simula ng panahon.",payPeriodSetup:"Kailangan ng panahon ng bayad ang isang beses na update ng database sa supabase/pay-period.sql. Patakbuhin ang file nang isang beses sa Supabase SQL Editor, pagkatapos ay i-save muli.",payPeriodNote:"Ang default ng organisasyon ay para sa bawat departamento. Maaaring may sarili ang departamento at ang tao. Kung walang sarili, minamana ito mula sa itaas.",clockDaily:"Araw-araw"},
+    uk:{payPeriodTitle:"Період оплати",payPeriodOrgDefault:"За замовчуванням для організації",payPeriodBranch:"Період оплати відділу",payPeriodType:"Тип періоду оплати",payPeriodDaily:"Щоденно",payPeriodWeekly:"Щотижня",payPeriodBiweekly:"Кожні два тижні",payPeriodMonthly:"Щомісяця",payPeriodWeekStart:"Тиждень починається з",payPeriodAnchor:"Дата початку періоду",payPeriodInherited:"Успадковується",payPeriodCustom:"Окремо",payPeriodInheritOrg:"Успадкувати від організації",payPeriodInheritBranch:"Успадкувати від відділу",payPeriodEffective:"Діючий",payPeriodSave:"Зберегти період оплати",payPeriodSaved:"Період оплати збережено.",payPeriodAnchorRequired:"Введіть дату початку періоду.",payPeriodSetup:"Періоду оплати потрібне одноразове оновлення бази з supabase/pay-period.sql. Виконайте файл один раз у Supabase SQL Editor і збережіть знову.",payPeriodNote:"Значення організації діє для кожного відділу. У відділу та в людини може бути своє. Без окремого налаштування успадковується згори.",clockDaily:"Щоденно"}
+  };
+  function t(k) { return (PAY_PERIOD_STR[lang()] && PAY_PERIOD_STR[lang()][k]) || (REPORT_ALL_STR[lang()] && REPORT_ALL_STR[lang()][k]) || (SALE_DELIVERY_STR[lang()] && SALE_DELIVERY_STR[lang()][k]) || (PHOTO_SHARE_STR[lang()] && PHOTO_SHARE_STR[lang()][k]) || (MAP_PICKER_STR[lang()] && MAP_PICKER_STR[lang()][k]) || (PASSWORD_RESET_STR[lang()] && PASSWORD_RESET_STR[lang()][k]) || (SPECIAL_COMMISSION_STR[lang()] && SPECIAL_COMMISSION_STR[lang()][k]) || (DUPLICATE_INVITE_STR[lang()] && DUPLICATE_INVITE_STR[lang()][k]) || (UI14B_STR[lang()] && UI14B_STR[lang()][k]) || (UI14_STR[lang()] && UI14_STR[lang()][k]) || (MSG_BOX_STR[lang()] && MSG_BOX_STR[lang()][k]) || (PROMOTE_MANAGER_STR[lang()] && PROMOTE_MANAGER_STR[lang()][k]) || (INVITE_NOTICE_STR[lang()] && INVITE_NOTICE_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || MAP_PICKER_STR.en[k] || MSG_BOX_STR.en[k] || PROMOTE_MANAGER_STR.en[k] || INVITE_NOTICE_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || DUPLICATE_INVITE_STR.en[k] || PASSWORD_RESET_STR.en[k] || k; }
   function isSamePasswordError(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -1563,7 +1581,7 @@
       (["manager","assistant_manager","accountant"].indexOf(o.myRole)>=0||
        hasFinancialPermission(o))); }
   function canSeeDefinitionsTab(){ var o=activeOrg();
-    return !!(o&&(canManageBranches()||canSeeAccessTab()||canSeeOrgMembers()||canManageSpecialCommission())); }
+    return !!(o&&(canManageBranches()||canSeeAccessTab()||canSeeOrgMembers()||canManageSpecialCommission()||canSetPayPeriod(o))); }
   /* Davoud Dec 23: «حذف مجموعه باید فقط دست مدیر برنامه باشد» —
      no organization-manager delete card in Definitions; the
      platform manager deletes from the Organizations list. */
@@ -2285,6 +2303,16 @@
         '<button class="bigBtn teal" type="button" '+
         'data-save-financial="'+esc(id)+'">'+
         t("saveFinancial")+'</button></div></div>';
+    }else if(canSetPayPeriodFor(m)){
+      var inhP=inheritedPayPeriod(o,m);
+      fin='<div id="userFinancialSettings"><div class="memberEditForm">'+
+        payPeriodEditorHtml("financialEditPayPeriod",
+          personPayPeriodRaw(m),inhP.setting,
+          t(inhP.source==="branch"?"payPeriodInheritBranch":
+            "payPeriodInheritOrg"))+
+        '<button class="bigBtn teal" type="button" '+
+        'data-save-pay-period="'+esc(id)+'">'+
+        t("payPeriodSave")+'</button></div></div>';
     }
     if(part==="financial")return fin;
     return combo+html+'</div>'+fin;
@@ -2589,6 +2617,13 @@
     reportPersonOrgId=o.id;
     return WGSupa.reportPeople(o.id).then(function(rows){
       reportPeople=rows||[];
+      var ppKey=o.id+":"+(reportPersonId||"");
+      if(payPeriodPersonKey!==ppKey){
+        payPeriodPersonKey=ppKey;
+        var effT=effectivePayPeriod(o,selectedReportPerson(o)).setting.type;
+        clockPeriod={daily:"day",weekly:"week",biweekly:"biweekly",monthly:"month"}[effT]||"week";
+        clockOffset=0;
+      }
       if(!reportPersonId&&reportPeople.length){
         var self=reportPeople.find(function(m){return m.is_self;});
         reportPersonId=self?self.membership_id:reportPeople[0].membership_id;
@@ -2642,6 +2677,220 @@
     if(!/^\d{4}-\d{2}-\d{2}$/.test(String(k||"")))return false;
     var d=clockParseKey(k); return !!(d&&!isNaN(d)&&clockDateKey(d)===k);
   }
+  /* Davoud Dec 30: pay-period hierarchy. Organization default
+     (تعاریف, not تنظیمات مجموعه) -> branch override -> person
+     override; no override = inherit. Only مدیر مجموعه، معاون،
+     مدیر فروش، حسابدار may change any level (server enforces
+     the same in supabase/pay-period.sql). */
+  var payPeriodBranchSel="", payPeriodRows={}, payPeriodPersonKey="";
+  function normalizePayPeriod(v){
+    if(!v||typeof v!=="object")return null;
+    if(v.type==="daily")return {type:"daily"};
+    if(v.type==="weekly"){
+      var ws=Number(v.weekStart);
+      return {type:"weekly",weekStart:(ws>=0&&ws<=6&&Math.floor(ws)===ws)?ws:1};
+    }
+    if(v.type==="biweekly"||v.type==="monthly"){
+      return clockValidKey(v.anchor)?{type:v.type,anchor:v.anchor}:null;
+    }
+    return null;
+  }
+  function orgPayPeriod(o){
+    var saved=normalizePayPeriod(o&&o.payroll_rules&&o.payroll_rules.payPeriod);
+    if(saved)return saved;
+    var ws=Number(o&&o.payroll_rules&&o.payroll_rules.weekStart);
+    return {type:"weekly",weekStart:[0,1,6].indexOf(ws)>=0?ws:1};
+  }
+  function branchPayPeriodRaw(b){ return normalizePayPeriod(b&&b.pay_period); }
+  function personPayPeriodRaw(m){
+    if(!m)return null;
+    var raw=normalizePayPeriod(m.pay_period)||
+      normalizePayPeriod(m.pay_settings&&m.pay_settings.payPeriod);
+    if(raw)return raw;
+    var id=m.membership_id||m.id;
+    return normalizePayPeriod(id&&payPeriodRows[id]);
+  }
+  function memberBranchForPayPeriod(m){
+    var ids=memberBranchIds(m||{});
+    if(ids.length!==1){
+      var row=(orgMemberRows||[]).concat(reportPeople||[]).find(function(x){
+        return (x.membership_id||x.id)===(m&&(m.membership_id||m.id));});
+      if(row)ids=memberBranchIds(row);
+    }
+    if(ids.length!==1)return null;
+    return (branchRows||[]).find(function(b){return b.id===ids[0];})||null;
+  }
+  function inheritedPayPeriod(o,m){
+    var branch=memberBranchForPayPeriod(m);
+    var raw=branchPayPeriodRaw(branch);
+    if(raw)return {setting:raw,source:"branch",branch:branch};
+    return {setting:orgPayPeriod(o),source:"org",branch:branch};
+  }
+  function effectivePayPeriod(o,m){
+    var raw=personPayPeriodRaw(m);
+    if(raw)return {setting:raw,source:"person",
+      branch:memberBranchForPayPeriod(m)};
+    return inheritedPayPeriod(o,m);
+  }
+  function canSetPayPeriod(o){
+    o=o||activeOrg();
+    return !!(spaces&&o&&!spaces.owner&&!isOrgBlocked(o)&&
+      ["manager","assistant_manager","sales_manager","accountant"]
+        .indexOf(o.myRole)>=0);
+  }
+  function canSetPayPeriodFor(m){
+    var o=activeOrg();
+    if(!canSetPayPeriod(o)||!m)return false;
+    if(o.myRole==="assistant_manager"&&m.role==="manager")return false;
+    return true;
+  }
+  function payPeriodTypeLabel(type){
+    return t(type==="daily"?"payPeriodDaily":type==="weekly"?"payPeriodWeekly":
+      type==="biweekly"?"payPeriodBiweekly":"payPeriodMonthly");
+  }
+  function weekdayLabel(day){
+    try{
+      return new Intl.DateTimeFormat(lang()||"en",{weekday:"long"})
+        .format(new Date(2024,0,7+Number(day)));
+    }catch(e){return String(day);}
+  }
+  function payPeriodSummary(s){
+    s=normalizePayPeriod(s); if(!s)return "";
+    if(s.type==="weekly")
+      return payPeriodTypeLabel(s.type)+" · "+weekdayLabel(s.weekStart);
+    if(s.type==="biweekly"||s.type==="monthly")
+      return payPeriodTypeLabel(s.type)+" · "+s.anchor;
+    return payPeriodTypeLabel(s.type);
+  }
+  function addMonthsClamped(anchor,k){
+    var a=clockParseKey(anchor);
+    var first=new Date(a.getFullYear(),a.getMonth()+k,1);
+    var last=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+    return new Date(first.getFullYear(),first.getMonth(),
+      Math.min(a.getDate(),last));
+  }
+  function payPeriodRange(s,offset,today){
+    s=normalizePayPeriod(s)||{type:"weekly",weekStart:1};
+    offset=Number(offset)||0;
+    today=today?new Date(today.getFullYear(),today.getMonth(),today.getDate())
+      :new Date(); today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    var start,end;
+    if(s.type==="daily"){
+      start=clockAddDays(today,offset); end=start;
+    }else if(s.type==="weekly"){
+      start=clockAddDays(today,-((today.getDay()-s.weekStart+7)%7)+offset*7);
+      end=clockAddDays(start,6);
+    }else if(s.type==="biweekly"){
+      var anchor=clockParseKey(s.anchor);
+      var cycle=Math.floor((today-anchor)/86400000/14)+offset;
+      start=clockAddDays(anchor,cycle*14); end=clockAddDays(start,13);
+    }else{
+      var a=clockParseKey(s.anchor);
+      var k=(today.getFullYear()-a.getFullYear())*12+
+        (today.getMonth()-a.getMonth());
+      while(addMonthsClamped(s.anchor,k)>today)k--;
+      while(addMonthsClamped(s.anchor,k+1)<=today)k++;
+      start=addMonthsClamped(s.anchor,k+offset);
+      end=clockAddDays(addMonthsClamped(s.anchor,k+offset+1),-1);
+    }
+    return {from:clockDateKey(start),to:clockDateKey(end)};
+  }
+  function payPeriodEditorHtml(prefix,raw,inheritSetting,inheritLabel){
+    var cur=normalizePayPeriod(raw);
+    var base=cur||normalizePayPeriod(inheritSetting)||
+      {type:"weekly",weekStart:1};
+    var mode=cur?"custom":"inherit";
+    var typeOpts=["daily","weekly","biweekly","monthly"].map(function(x){
+      return {value:x,label:payPeriodTypeLabel(x)};});
+    var dayOpts=[0,1,2,3,4,5,6].map(function(d){
+      return {value:String(d),label:weekdayLabel(d)};});
+    var html="";
+    if(inheritSetting){
+      html+='<label class="f">'+esc(t("payPeriodTitle"))+'</label>'+
+        choiceHtml(prefix+"Mode",[
+          {value:"inherit",label:inheritLabel},
+          {value:"custom",label:t("payPeriodCustom")}],
+          mode,'data-pay-period-editor="'+prefix+'"',
+          t("payPeriodTitle"))+
+        '<p class="small">'+esc(t("payPeriodEffective"))+": "+
+        esc(payPeriodSummary(cur||inheritSetting))+
+        (cur?"":" ("+esc(t("payPeriodInherited"))+")")+"</p>";
+    }
+    html+='<div id="'+prefix+'CustomWrap"'+
+      (inheritSetting&&mode==="inherit"?" hidden":"")+'>'+
+      '<label class="f">'+esc(t("payPeriodType"))+'</label>'+
+      choiceHtml(prefix+"Type",typeOpts,base.type,
+        'data-pay-period-editor="'+prefix+'"',t("payPeriodType"))+
+      '<div id="'+prefix+'WeekWrap"'+(base.type==="weekly"?"":" hidden")+'>'+
+      '<label class="f">'+esc(t("payPeriodWeekStart"))+'</label>'+
+      choiceHtml(prefix+"WeekStart",dayOpts,
+        String(base.weekStart==null?1:base.weekStart),null,
+        t("payPeriodWeekStart"))+"</div>"+
+      '<div id="'+prefix+'AnchorWrap"'+
+      ((base.type==="biweekly"||base.type==="monthly")?"":" hidden")+'>'+
+      '<label class="f" for="'+prefix+'Anchor">'+
+      esc(t("payPeriodAnchor"))+'</label>'+
+      '<input id="'+prefix+'Anchor" type="date" dir="ltr" value="'+
+      esc(base.anchor||clockTodayKey())+'"></div></div>';
+    return html;
+  }
+  function syncPayPeriodEditor(prefix){
+    var modeEl=document.getElementById(prefix+"Mode");
+    var typeEl=document.getElementById(prefix+"Type");
+    if(!typeEl)return;
+    var custom=document.getElementById(prefix+"CustomWrap");
+    if(custom)custom.hidden=!!(modeEl&&modeEl.value==="inherit");
+    var week=document.getElementById(prefix+"WeekWrap");
+    if(week)week.hidden=typeEl.value!=="weekly";
+    var anchor=document.getElementById(prefix+"AnchorWrap");
+    if(anchor)anchor.hidden=
+      !(typeEl.value==="biweekly"||typeEl.value==="monthly");
+  }
+  function readPayPeriodEditor(prefix,allowInherit){
+    var modeEl=document.getElementById(prefix+"Mode");
+    if(allowInherit&&modeEl&&modeEl.value==="inherit")return null;
+    var type=(document.getElementById(prefix+"Type")||{}).value||"weekly";
+    if(type==="daily")return {type:"daily"};
+    if(type==="weekly")return {type:"weekly",
+      weekStart:Number((document.getElementById(prefix+"WeekStart")||{}).value||1)};
+    var anchor=(document.getElementById(prefix+"Anchor")||{}).value||"";
+    if(!clockValidKey(anchor)){
+      var e=new Error(t("payPeriodAnchorRequired"));
+      e.fieldId=prefix+"Anchor"; throw e;
+    }
+    return {type:type,anchor:anchor};
+  }
+  function payPeriodSettingsHtml(o){
+    if(!canSetPayPeriod(o))return "";
+    var orgRaw=normalizePayPeriod(o.payroll_rules&&o.payroll_rules.payPeriod);
+    var branches=branchRows||[];
+    if(!branches.some(function(b){return b.id===payPeriodBranchSel;}))
+      payPeriodBranchSel=branches.length?branches[0].id:"";
+    var branch=branches.find(function(b){return b.id===payPeriodBranchSel;});
+    var body='<p class="small">'+esc(t("payPeriodNote"))+"</p>"+
+      "<h3>"+esc(t("payPeriodOrgDefault"))+"</h3>"+
+      payPeriodEditorHtml("orgPayPeriod",orgRaw||orgPayPeriod(o),null,"")+
+      '<button class="bigBtn teal" type="button" id="orgPayPeriodSave">'+
+      esc(t("payPeriodSave"))+"</button>";
+    if(branch){
+      body+="<h3>"+esc(t("payPeriodBranch"))+"</h3>"+
+        '<label class="f">'+esc(t("branches"))+"</label>"+
+        choiceHtml("payPeriodBranchChoice",branches.map(function(b){
+          return {value:b.id,label:branchLabel(b),primary:b.name,
+            meta:branchKindLabel(b)};}),branch.id,null,t("branches"))+
+        payPeriodEditorHtml("branchPayPeriod",branchPayPeriodRaw(branch),
+          orgPayPeriod(o),t("payPeriodInheritOrg"))+
+        '<button class="bigBtn teal" type="button" id="branchPayPeriodSave">'+
+        esc(t("payPeriodSave"))+"</button>";
+    }
+    return '<section class="card" id="payPeriodSettings" data-no-fold="1">'+
+      memberNestedFold("payPeriodFold",t("payPeriodTitle"),body,true)+
+      "</section>";
+  }
+  function payPeriodSaveError(e){
+    return /pay_period|payPeriod|set_org_pay_period|set_branch_pay_period|set_member_pay_period|schema cache|function/i
+      .test((e&&e.message)||"")?t("payPeriodSetup"):friendly(e);
+  }
   function clockRange(o){
     var today=new Date(); today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
     var start,end;
@@ -2655,14 +2904,20 @@
       return clockRangeFrom<=clockRangeTo?
         {from:clockRangeFrom,to:clockRangeTo}:
         {from:clockRangeTo,to:clockRangeFrom};
-    }else if(clockPeriod==="month"){
-      start=new Date(today.getFullYear(),today.getMonth()+clockOffset,1);
-      end=new Date(start.getFullYear(),start.getMonth()+1,0);
-    }else if(clockPeriod==="biweekly"){
-      var anchor=null; try{ anchor=clockParseKey(personalSettings().anchor); }catch(e){}
-      if(!anchor||isNaN(anchor)) anchor=today;
-      var cycle=Math.floor((today-anchor)/86400000/14)+clockOffset;
-      start=clockAddDays(anchor,cycle*14); end=clockAddDays(start,13);
+    }else if(clockPeriod==="day"||clockPeriod==="week"||
+             clockPeriod==="biweekly"||clockPeriod==="month"){
+      var eff=effectivePayPeriod(o,selectedReportPerson(o)).setting;
+      var want={day:"daily",week:"weekly",biweekly:"biweekly",
+        month:"monthly"}[clockPeriod];
+      var setting=eff.type===want?eff:
+        want==="daily"?{type:"daily"}:
+        want==="weekly"?{type:"weekly",
+          weekStart:orgPayPeriod(o).weekStart==null?1:orgPayPeriod(o).weekStart}:
+        want==="biweekly"?{type:"biweekly",
+          anchor:eff.anchor||clockDateKey(new Date(today.getFullYear(),today.getMonth(),1))}:
+        {type:"monthly",
+          anchor:eff.anchor||clockDateKey(new Date(today.getFullYear(),today.getMonth(),1))};
+      return payPeriodRange(setting,clockOffset,today);
     }else{
       var ws=Number(o&&o.payroll_rules&&o.payroll_rules.weekStart); if([0,1,6].indexOf(ws)<0)ws=1;
       start=clockAddDays(today,-((today.getDay()-ws+7)%7)+clockOffset*7); end=clockAddDays(start,6);
@@ -2972,7 +3227,7 @@
       (value?"":" hidden")+'>×</button></div>';
   }
   function periodShortLabel(period,key){
-    var short={en:{range:"Range",week:"Weekly",biweekly:"2 weeks",month:"Monthly",all:"All"},fa:{range:"بازه",week:"هفتگی",biweekly:"دو هفته",month:"ماهانه",all:"همه"},tr:{range:"Aralık",week:"Haftalık",biweekly:"2 hafta",month:"Aylık",all:"Tümü"}};
+    var short={en:{range:"Range",day:"Daily",week:"Weekly",biweekly:"2 weeks",month:"Monthly",all:"All"},fa:{range:"بازه",day:"روزانه",week:"هفتگی",biweekly:"دو هفته",month:"ماهانه",all:"همه"},tr:{range:"Aralık",day:"Günlük",week:"Haftalık",biweekly:"2 hafta",month:"Aylık",all:"Tümü"}};
     return (short[lang()]&&short[lang()][period])||t(key);
   }
   function clockTableHtml(o,viewOnly){
@@ -3010,7 +3265,7 @@
       (viewOnly?"":reportPeriodHtml(o))+reportSearchHtml("reportSearchClock",reportSearchClock,"reportSearchClock")+
       (reportSearchClock?'<p class="small">'+esc(t("reportMatchCount").replace("{count}",clockFiltered.length))+' · '+esc(t("reportFilteredHours"))+': <span dir="ltr">'+clockFilteredHours.toFixed(2)+'</span></p>':
         (clockPeriod==="all"?'<p class="small">'+esc(t("reportRecordCount").replace("{count}",clockRowsAll.length))+'</p>':""))+
-      '<div class="clockRecords">'+body+reportMoreHtml("clock",clockShown,clockFiltered.length)+'<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+'</span><strong dir="ltr">'+total.toFixed(2)+'</strong></div></div></details></section>';
+      '<div class="reportListScroll clockRecords" id="reportClockScroll">'+body+'</div>'+reportMoreHtml("clock",clockShown,clockFiltered.length)+'<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+'</span><strong dir="ltr">'+total.toFixed(2)+'</strong></div></div></details></section>';
   }
 
   function payNum(v){ var n=Number(v); return isFinite(n)?n:0; }
@@ -3217,7 +3472,7 @@
     if(part==="sales")return reportSearchHtml("reportSearchSales",reportSearchSales,"reportSearchSales")+
       (reportSearchSales?'<p class="small">'+esc(t("reportMatchCount").replace("{count}",salesFiltered.length))+' · '+esc(t("reportFilteredSales"))+': <span dir="ltr">'+esc(payMoney(o,salesFilteredTotal))+'</span></p>':
         (clockPeriod==="all"?'<p class="small">'+esc(t("reportRecordCount").replace("{count}",sales.length))+'</p>':""))+
-      saleHtml+reportMoreHtml("sales",salesShown,salesFiltered.length);
+      '<div class="reportListScroll" id="reportSalesScroll">'+saleHtml+'</div>'+reportMoreHtml("sales",salesShown,salesFiltered.length);
     return (clockPeriod==="all"?'<p class="small">'+esc(t("clockAll"))+' · '+esc(t("reportRecordCount").replace("{count}",rows.length))+'</p>':
       '<p class="small" dir="ltr">'+range.from+' — '+range.to+'</p>')+
       '<div class="paySummary">'+
@@ -3435,7 +3690,8 @@
         '</button></div>')+'</div>';
     }).join("");
     var title=t(isDed?"payDeductionList":"payAdditionList");
-    var list=(rows||'<p class="small">'+esc(t("payItemNone"))+'</p>')+
+    var list='<div class="reportListScroll" id="'+p+'Scroll">'+
+      (rows||'<p class="small">'+esc(t("payItemNone"))+'</p>')+'</div>'+
       reportMoreHtml(p+"s",shown,rowsAll.length);
     if(viewOnly)return '<section class="card" id="'+p+'Card">'+
       '<details class="reportFold" id="'+p+'Details"'+
@@ -3790,7 +4046,7 @@
      whichever financial fold is open; not inside ورود و خروج. */
   function reportPeriodHtml(o){
     var range=clockRange(o);
-    var periods=[["range","clockRange"],["week","clockWeekly"],["biweekly","clockBiweekly"],["month","clockMonthly"],["all","clockAll"]];
+    var periods=[["range","clockRange"],["day","clockDaily"],["week","clockWeekly"],["biweekly","clockBiweekly"],["month","clockMonthly"],["all","clockAll"]];
     var navRtl=(lang()==="fa"||lang()==="ar");
     var periodNav=clockPeriod==="all"?"":clockPeriod==="range"?
       '<div class="clockRangeFields"><div><label class="f" for="clockRangeFrom">'+esc(t("clockFrom"))+'</label><input id="clockRangeFrom" type="date" value="'+esc(range.from)+'"></div>'+
@@ -4611,8 +4867,13 @@
       '<input type="number" id="'+prefix+'Percent" min="0" step="0.01" inputmode="decimal" placeholder="5" value="'+esc(v.percent||"")+'" dir="ltr">'+
       '<label class="f" for="'+prefix+'TaxRate">'+esc(ps("taxRate"))+'</label>'+
       '<input type="number" id="'+prefix+'TaxRate" min="0" step="0.01" inputmode="decimal" placeholder="13" value="'+esc(v.taxRate)+'" dir="ltr">'+
-      '<label class="f" for="'+prefix+'Anchor">'+esc(ps("anchor"))+'</label>'+
-      '<input type="text" id="'+prefix+'Anchor" inputmode="numeric" placeholder="YYYY-MM-DD" dir="ltr" autocomplete="off" value="'+esc(v.anchor)+'">';
+      (function(){
+        var inh=inheritedPayPeriod(activeOrg(),m);
+        return payPeriodEditorHtml(prefix+"PayPeriod",
+          personPayPeriodRaw(m),inh.setting,
+          t(inh.source==="branch"?"payPeriodInheritBranch":
+            "payPeriodInheritOrg"));
+      })();
   }
   function readMemberPay(prefix){
     prefix=prefix||"memberEdit";
@@ -4621,7 +4882,7 @@
     if(!isFinite(rate)||rate<0) throw new Error(ps("enterRate"));
     if(!isFinite(percent)||percent<0) throw new Error(ps("enterPercent"));
     if(!isFinite(tax)||tax<0) throw new Error(ps("enterTaxRate"));
-    return WGPersonalSettings.normalizePay({rate:rate,percent:percent,taxRate:tax,anchor:val(prefix+"Anchor")},lang());
+    return WGPersonalSettings.normalizePay({rate:rate,percent:percent,taxRate:tax,anchor:val(prefix+"Anchor")||undefined},lang());
   }
   function memberEditFormHtml(m,hideCancel,inviteOnly){
     var p=m.profiles||{};
@@ -7206,7 +7467,7 @@
     /* Davoud Dec 23: افزودن بخش inside بخش‌ها fold only; its
        heading must not make a sibling fold visible while closed. */
     var branchPage=listPage("branches",branchRows,editingBranch&&editingBranch.id); var list=branchPage.rows.length?branchPage.rows.map(function(b){
-      return '<div class="branchRow" data-branch-row="'+esc(b.id)+'"><div class="branchInfo"><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small"><span dir="ltr" style="text-align:left">'+esc(b.address||"")+'</span>'+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||50)+' m · '+esc(WGInvite.languageLabel(lang(),branchLanguageFor(b,o)||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null))+'</div></div>'+
+      return '<div class="branchRow" data-branch-row="'+esc(b.id)+'"><div class="branchInfo"><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small"><span dir="ltr" style="text-align:left">'+esc(b.address||"")+'</span>'+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||50)+' m · '+esc(WGInvite.languageLabel(lang(),branchLanguageFor(b,o)||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null))+'</div><div class="small">'+esc(t("payPeriodTitle"))+': '+esc(payPeriodSummary(branchPayPeriodRaw(b)||orgPayPeriod(o)))+' ('+esc(t(branchPayPeriodRaw(b)?"payPeriodCustom":"payPeriodInherited"))+')</div></div>'+
       '<span class="branchActions"><button class="smallBtn branchShowMap" type="button" data-show-branch-map="'+esc(b.id)+'">'+t("showOnMap")+'</button>'+
       (canWriteBranchRow(b)?'<button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button><button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button>':'')+
       '</span><p class="msg err branchMapNoCoords" data-branch-map-msg="'+esc(b.id)+'" role="status" hidden></p></div>';
@@ -7243,7 +7504,7 @@
     if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
     if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
     if(orgTab==="definitions"&&o&&canSeeDefinitionsTab())
-      return (canManageBranches()?branchesPanelHtml(o):"")+specialCommissionHtml(o)+accessHtml(o);
+      return (canManageBranches()?branchesPanelHtml(o):"")+payPeriodSettingsHtml(o)+specialCommissionHtml(o)+accessHtml(o);
     if(orgTab==="definitions"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
       /* Davoud Dec 23: تنظیمات تم ظاهری و دکمه حالت برنامه‌نویس است؛
@@ -7773,7 +8034,7 @@
     if((b=document.getElementById("deductionDetails")))(function(el){el.ontoggle=function(){reportDeductionsOpen=el.open;};})(b);
     if((b=document.getElementById("additionDetails")))(function(el){el.ontoggle=function(){reportAdditionsOpen=el.open;};})(b);
     if ((b = document.getElementById("reportPerson"))) (function(el){el.onchange = function(){
-      reportPersonId=el.value;rememberReportPerson(activeOrg(),el.value);resetReportShown();reportClockOpen=false;reportSalesOpen=false;reportPayItemsOpen=false;reportDeductionsOpen=false;reportAdditionsOpen=false;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};clockPhotoBusy={};clockPhotoFailed={};clockPhotoBlobCache={};render();
+      reportPersonId=el.value;payPeriodPersonKey="";rememberReportPerson(activeOrg(),el.value);resetReportShown();reportClockOpen=false;reportSalesOpen=false;reportPayItemsOpen=false;reportDeductionsOpen=false;reportAdditionsOpen=false;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};clockPhotoBusy={};clockPhotoFailed={};clockPhotoBlobCache={};render();
       Promise.all([loadClockRows(),loadPayItems()]).then(render);};})(b);
     if ((b = document.getElementById("saleCommission"))) {
       var commissionInput = b;
@@ -8271,6 +8532,7 @@
         });
         render(); return;
       }
+      if(id==="payPeriodBranchChoice"){payPeriodBranchSel=item.getAttribute("data-choice-value");memberFoldOpen.payPeriodFold=true;render();return;}
       if(id==="branchKind"){ var w=document.getElementById("branchCustomWrap"); if(w) w.hidden=item.getAttribute("data-choice-value")!=="custom"; }
       if(id==="inviteRole") updateInvitePreview();
       if(id==="supaGender") updatePwState();
@@ -8409,7 +8671,55 @@
     };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-financial");editingFinancialId=editingFinancialId===id?null:id;render();if(editingFinancialId)scrollToEditSelector("#userFinancialSettings");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-financial]"),function(btn){btn.onclick=function(){editingFinancialId=null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay;try{pay=readMemberPay("financialEdit");}catch(e){msgSeq++;msg=e.message;msgErr=true;render();return;}btn.disabled=true;WGSupa.setMemberPaySettings(id,pay).then(function(){m.pay_settings=pay;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay,period,hasPeriod=false;try{pay=readMemberPay("financialEdit");if(canSetPayPeriodFor(m)&&document.getElementById("financialEditPayPeriodType")){period=readPayPeriodEditor("financialEditPayPeriod",true);hasPeriod=true;}}catch(e){if(e.fieldId)fieldError(e.fieldId,e.message);else{msgSeq++;msg=e.message;msgErr=true;render();}return;}btn.disabled=true;WGSupa.setMemberPaySettings(id,pay).then(function(){return hasPeriod?WGSupa.setMemberPayPeriod(id,period):null;}).then(function(){if(hasPeriod){if(period)payPeriodRows[id]=period;else delete payPeriodRows[id];payPeriodPersonKey="";}m.pay_settings=Object.assign({},pay,hasPeriod&&period?{payPeriod:period}:{});if(hasPeriod&&!period)delete m.pay_settings.payPeriod;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pay-period-editor]"),function(el){
+      el.addEventListener("change",function(){
+        syncPayPeriodEditor(el.getAttribute("data-pay-period-editor"));});});
+    if((b=document.getElementById("orgPayPeriodSave")))b.onclick=function(){
+      var o=activeOrg(); if(!o||!canSetPayPeriod(o))return;
+      var period; try{period=readPayPeriodEditor("orgPayPeriod",false);}
+      catch(e){fieldError(e.fieldId||"orgPayPeriodAnchor",e.message);return;}
+      b.disabled=true;
+      WGSupa.setOrgPayPeriod(o.id,period).then(function(){
+        o.payroll_rules=Object.assign({},o.payroll_rules||{},
+          {payPeriod:period});
+        if(period.type==="weekly")o.payroll_rules.weekStart=period.weekStart;
+        memberFoldOpen.payPeriodFold=true;
+        msgSeq++;msg=t("payPeriodSaved");msgErr=false;
+        payPeriodPersonKey="";
+        return loadOrgData({preserveMsg:true}).catch(function(){});
+      }).then(render).catch(function(e){
+        msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});
+    };
+    if((b=document.getElementById("branchPayPeriodSave")))b.onclick=function(){
+      var o=activeOrg(); if(!o||!canSetPayPeriod(o)||!payPeriodBranchSel)return;
+      var period; try{period=readPayPeriodEditor("branchPayPeriod",true);}
+      catch(e){fieldError(e.fieldId||"branchPayPeriodAnchor",e.message);return;}
+      b.disabled=true;
+      WGSupa.setBranchPayPeriod(payPeriodBranchSel,period).then(function(){
+        var br=(branchRows||[]).find(function(x){
+          return x.id===payPeriodBranchSel;});
+        if(br)br.pay_period=period;
+        memberFoldOpen.payPeriodFold=true;
+        msgSeq++;msg=t("payPeriodSaved");msgErr=false;
+        payPeriodPersonKey="";
+        return loadOrgData({preserveMsg:true}).catch(function(){});
+      }).then(render).catch(function(e){
+        msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});
+    };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-pay-period]"),function(btn){btn.onclick=function(){
+      var id=btn.getAttribute("data-save-pay-period");
+      var period; try{period=readPayPeriodEditor("financialEditPayPeriod",true);}
+      catch(e){fieldError(e.fieldId||"financialEditPayPeriodAnchor",e.message);return;}
+      btn.disabled=true;
+      WGSupa.setMemberPayPeriod(id,period).then(function(){
+        if(period)payPeriodRows[id]=period; else delete payPeriodRows[id];
+        msgSeq++;msg=t("payPeriodSaved");msgErr=false;
+        payPeriodPersonKey="";
+        return loadOrgData({preserveMsg:true}).catch(function(){});
+      }).then(render).catch(function(e){
+        msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});
+    };});
     [["accessAccessTick","accessViewTick"],
      ["accessPersonAccessTick","accessPersonViewTick"]]
     .forEach(function(pair){
@@ -8658,7 +8968,8 @@
       var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[]; orgMemberRows=[]; inviteMemberRows=[]; inviteMemberLoadFailed=false; payItemRows=[]; payItemTargets=[]; editingPayItemId=""; manualClockTargets=[]; manualClockRows=[]; editingManualClockId=""; photoPolicyRows=[]; locationPolicyRows=[]; geofencePolicyRows=[]; financialRows=[]; financialLoadFailed=false; specialCommissionRows=[];
       var jobs=[];
       if(o && WGSupa.isUuid(o.id) && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
-        if(canSeeBranches()) jobs.push(WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){branchRows=[];if(!preserveMsg){lastActionAnchor="";lastActionSection="branchesCard";msgSeq++;msg=friendly(e);msgErr=true;}}));
+        var branchJob=canSeeBranches()?WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){branchRows=[];if(!preserveMsg){lastActionAnchor="";lastActionSection="branchesCard";msgSeq++;msg=friendly(e);msgErr=true;}}):Promise.resolve();
+        jobs.push(branchJob);
         if(canSeeOrgMembers()) jobs.push(WGSupa.orgMembersBelow(o.id).then(function(r){orgMemberRows=r||[];}).catch(function(){orgMemberRows=[];}));
         if(canSeeInviteMembers()) jobs.push(WGSupa.inviteOrgMembers(o.id).then(function(r){inviteMemberRows=r||[];inviteMemberLoadFailed=false;}).catch(function(){inviteMemberRows=[];inviteMemberLoadFailed=true;}));
         if(canManageAccess()) jobs.push(WGSupa.memberAccessPerms(o.id).then(function(r){memberAccessPermRows=r||[];}).catch(function(){memberAccessPermRows=[];}));
@@ -8679,11 +8990,15 @@
           }
         }).catch(function(){}));
         if(!isProgramManager()) jobs.push(WGSupa.financialMembers(o.id).then(function(r){financialRows=r||[];financialLoadFailed=false;var self=financialRows.find(function(m){return m.is_self;});if(self&&o.membership)o.membership.pay_settings=self.pay_settings;}).catch(function(){financialRows=[];financialLoadFailed=!(o.membership&&o.membership.pay_settings);}));
+        var payPeriodJob=WGSupa.payPeriods(o.id).then(function(r){payPeriodRows={};(r||[]).forEach(function(x){if(x.pay_period)payPeriodRows[x.membership_id]=x.pay_period;});}).catch(function(){payPeriodRows={};});
+        jobs.push(payPeriodJob);
         if(!isProgramManager()) jobs.push(WGSupa.specialCommissions(o.id).then(function(r){specialCommissionRows=r||[];}).catch(function(){specialCommissionRows=[];}));
-        if(canClock()) jobs.push(canReportOthers(o)?
+        if(canClock()) jobs.push(Promise.all([branchJob,payPeriodJob]).then(function(){
+          return canReportOthers(o)?
           loadReportPeople().then(function(){
             return Promise.all([loadClockRows(),loadPayItems()]);
-          }):Promise.all([loadClockRows(),loadPayItems()]));
+          }):Promise.all([loadClockRows(),loadPayItems()]);
+        }));
         else if(canManagePayItems(o)) jobs.push(loadPayItems());
         if(canManualClock(o)) jobs.push(loadManualClockTargets());
         if(canInvite()) jobs.push(WGSupa.invitations(o.id).then(function(r){inviteRows=r||[];}).catch(function(){}));
