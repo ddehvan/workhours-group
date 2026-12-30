@@ -15,4 +15,6 @@ ok(sql.includes("punch_delayed boolean"),"sql column");
 ok(sql.includes("v_now-v_punch>interval '10 min'"),"sql delayed");
 ok(sql.includes("outside_geofence"),"geofence kept");
 ok(!auth.includes("clock_in:now"),"no phone-time fallback insert");
+ok(auth.includes("ts:pos.timestamp"),"gps timestamp stored");
+ok(auth.includes("gps.ts"),"offline gps time used");
 console.log("server-time-photo-577",n,"passed");

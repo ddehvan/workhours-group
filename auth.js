@@ -5088,7 +5088,7 @@
     clockGpsOrg=o.id;
     clockGpsPromise=new Promise(function(resolve){
       navigator.geolocation.getCurrentPosition(function(pos){
-        clockGps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};clockGpsAt=Date.now();clockGpsPromise=null;
+        clockGps={lat:pos.coords.latitude,lng:pos.coords.longitude,ts:pos.timestamp,accuracy:pos.coords.accuracy,ts:pos.timestamp};clockGpsAt=Date.now();clockGpsPromise=null;
         if(!clockBusy&&!clockBranchManual){var near=nearestClockBranch(o);if(near&&near.id!==clockBranchId){clockBranchId=near.id;render();}}
         resolve(clockGps);
       },function(){clockGpsAt=Date.now();clockGpsPromise=null;resolve(null);},
@@ -5106,7 +5106,7 @@
     if(!navigator.geolocation)return Promise.resolve(null);
     return new Promise(function(resolve){
       navigator.geolocation.getCurrentPosition(function(pos){
-        clockGps={lat:pos.coords.latitude,lng:pos.coords.longitude,
+        clockGps={lat:pos.coords.latitude,lng:pos.coords.longitude,ts:pos.timestamp,
           accuracy:pos.coords.accuracy};
         clockGpsAt=Date.now();resolve(clockGps);
       },function(){clockGps=null;clockGpsAt=0;resolve(null);},
@@ -5364,7 +5364,7 @@
         words[isOut?1:0]+"  "+place,
       line2:loc?words[2]+": "+loc:""};
   }
-  var clockServerTimePromise=null;
+  var clockServerTimePromise=null, clockTimeUnverified=false;
   function pendingServerTime(o){return clockServerTimePromise||Promise.resolve(null);}
   function dualCameraBlob(o,branchId,isOut,when,gpsPromise){
     var policy=(o&&o.membership&&o.membership.photo_policy)||"required";
@@ -5374,7 +5374,7 @@
     var gpsRace=Promise.race([Promise.resolve(gpsPromise).catch(function(){return null;}),
       new Promise(function(resolve){setTimeout(function(){resolve(clockGps);},1200);})]);
     return Promise.all([captureDualCamera(),gpsRace,Promise.race([pendingServerTime(o),new Promise(function(resolve){setTimeout(function(){resolve(when);},1500);})])]).then(function(res){when=res[2]||when;
-      var pair=res[0],gps=res[1];
+      var pair=res[0],gps=res[1];if(clockTimeUnverified&&gps&&gps.ts)when=new Date(gps.ts);
       var rear=pair[0],front=pair[1],main=rear||front;
       if(!main)throw clockPhotoError("clock_photo_capture",new Error("no camera frame"));
       var w=main.width,h=main.height,band=Math.max(64,Math.round(h*0.17));
@@ -5490,6 +5490,9 @@
     /* Upload starts only after the user keeps the previewed photo. */
     var photoPromise=photoBlob?uploadDualCameraPhoto(o,photoBlob,isOut):Promise.resolve(null);
     pending.gpsPromise.then(function(gps){
+      /* Offline: GPS fix timestamp (satellite time), marked for
+         manager; no GPS -> phone time, still marked offline. */
+      if(pending.timeUnverified&&gps&&gps.ts){when=new Date(gps.ts);now=when.toISOString();}
       var clientId="shift:"+(isOut?"out:":"in:")+Date.now()+":"+Math.random().toString(36).slice(2);
       return WGSupa.clockPunch(o.id,branchId,isOut?"out":"in",clientId,now,
         gps?gps.lat:null,gps?gps.lng:null,!!pending.timeUnverified).catch(function(e){
@@ -5529,7 +5532,7 @@
        then the record is marked delayed/unverified for manager. */
     pending.serverTimePromise=clockServerTimePromise=(WGSupa.serverNow?WGSupa.serverNow():Promise.reject(new Error("server_now unavailable")))
       .then(function(iso){var d=new Date(iso);if(isNaN(d))throw new Error("bad server time");pending.when=d;return d;})
-      .catch(function(){pending.timeUnverified=true;return pending.when;});
+      .catch(function(){pending.timeUnverified=true;clockTimeUnverified=true;return pending.when;});
     function start(gps){
       pending.gpsPromise=Promise.resolve(gps||null);
       var policy=(o.membership&&o.membership.photo_policy)||"required";
