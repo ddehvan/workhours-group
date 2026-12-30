@@ -521,20 +521,20 @@
 
   /* Davoud Dec 30: «همه» all-time report period + report search. */
   var REPORT_ALL_STR={
-    en:{clockAll:"All",reportSearchSales:"Search invoice, date, amount or department",reportSearchClock:"Search date or department",reportNoMatch:"Nothing found.",reportMatchCount:"{count} matching records",reportRecordCount:"{count} records in all",reportFilteredSales:"Matching sales total",reportFilteredHours:"Matching hours"},
-    fa:{clockAll:"همه",reportSearchSales:"جستجوی فاکتور، تاریخ، مبلغ یا بخش",reportSearchClock:"جستجوی تاریخ یا بخش",reportNoMatch:"چیزی پیدا نشد.",reportMatchCount:"{count} رکورد پیدا شد",reportRecordCount:"در کل {count} رکورد",reportFilteredSales:"مجموع فروش‌های پیدا شده",reportFilteredHours:"ساعت‌های پیدا شده"},
-    tr:{clockAll:"Tümü",reportSearchSales:"Fatura, tarih, tutar veya bölüm ara",reportSearchClock:"Tarih veya bölüm ara",reportNoMatch:"Hiçbir şey bulunamadı.",reportMatchCount:"{count} eşleşen kayıt",reportRecordCount:"Toplam {count} kayıt",reportFilteredSales:"Eşleşen satış toplamı",reportFilteredHours:"Eşleşen saatler"},
-    fr:{clockAll:"Tout",reportSearchSales:"Rechercher facture, date, montant ou service",reportSearchClock:"Rechercher date ou service",reportNoMatch:"Rien trouvé.",reportMatchCount:"{count} enregistrements trouvés",reportRecordCount:"{count} enregistrements au total",reportFilteredSales:"Total des ventes trouvées",reportFilteredHours:"Heures trouvées"},
-    az:{clockAll:"Hamısı",reportSearchSales:"Qaimə, tarix, məbləğ və ya şöbə axtar",reportSearchClock:"Tarix və ya şöbə axtar",reportNoMatch:"Heç nə tapılmadı.",reportMatchCount:"{count} uyğun qeyd",reportRecordCount:"Cəmi {count} qeyd",reportFilteredSales:"Tapılan satışların cəmi",reportFilteredHours:"Tapılan saatlar"},
-    es:{clockAll:"Todo",reportSearchSales:"Buscar factura, fecha, importe o departamento",reportSearchClock:"Buscar fecha o departamento",reportNoMatch:"No se encontró nada.",reportMatchCount:"{count} registros coincidentes",reportRecordCount:"{count} registros en total",reportFilteredSales:"Total de ventas coincidentes",reportFilteredHours:"Horas coincidentes"},
-    ru:{clockAll:"Всё",reportSearchSales:"Поиск: счёт, дата, сумма или отдел",reportSearchClock:"Поиск: дата или отдел",reportNoMatch:"Ничего не найдено.",reportMatchCount:"Найдено записей: {count}",reportRecordCount:"Всего записей: {count}",reportFilteredSales:"Сумма найденных продаж",reportFilteredHours:"Найденные часы"},
-    ar:{clockAll:"الكل",reportSearchSales:"ابحث عن فاتورة أو تاريخ أو مبلغ أو قسم",reportSearchClock:"ابحث عن تاريخ أو قسم",reportNoMatch:"لم يتم العثور على شيء.",reportMatchCount:"{count} سجل مطابق",reportRecordCount:"{count} سجل في المجموع",reportFilteredSales:"مجموع المبيعات المطابقة",reportFilteredHours:"الساعات المطابقة"},
-    pa:{clockAll:"ਸਭ",reportSearchSales:"ਇਨਵੌਇਸ, ਤਾਰੀਖ਼, ਰਕਮ ਜਾਂ ਵਿਭਾਗ ਖੋਜੋ",reportSearchClock:"ਤਾਰੀਖ਼ ਜਾਂ ਵਿਭਾਗ ਖੋਜੋ",reportNoMatch:"ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।",reportMatchCount:"{count} ਮੇਲ ਖਾਂਦੇ ਰਿਕਾਰਡ",reportRecordCount:"ਕੁੱਲ {count} ਰਿਕਾਰਡ",reportFilteredSales:"ਮੇਲ ਖਾਂਦੀ ਵਿਕਰੀ ਦਾ ਕੁੱਲ",reportFilteredHours:"ਮੇਲ ਖਾਂਦੇ ਘੰਟੇ"},
-    hi:{clockAll:"सभी",reportSearchSales:"चालान, तारीख, राशि या विभाग खोजें",reportSearchClock:"तारीख या विभाग खोजें",reportNoMatch:"कुछ नहीं मिला।",reportMatchCount:"{count} मिलते रिकॉर्ड",reportRecordCount:"कुल {count} रिकॉर्ड",reportFilteredSales:"मिलती बिक्री का कुल",reportFilteredHours:"मिलते घंटे"},
-    zh:{clockAll:"全部",reportSearchSales:"搜索发票、日期、金额或部门",reportSearchClock:"搜索日期或部门",reportNoMatch:"未找到任何内容。",reportMatchCount:"找到 {count} 条记录",reportRecordCount:"共 {count} 条记录",reportFilteredSales:"匹配销售总额",reportFilteredHours:"匹配小时数"},
-    it:{clockAll:"Tutto",reportSearchSales:"Cerca fattura, data, importo o reparto",reportSearchClock:"Cerca data o reparto",reportNoMatch:"Nessun risultato.",reportMatchCount:"{count} record corrispondenti",reportRecordCount:"{count} record in totale",reportFilteredSales:"Totale vendite corrispondenti",reportFilteredHours:"Ore corrispondenti"},
-    tl:{clockAll:"Lahat",reportSearchSales:"Maghanap ng invoice, petsa, halaga o departamento",reportSearchClock:"Maghanap ng petsa o departamento",reportNoMatch:"Walang nahanap.",reportMatchCount:"{count} tumutugmang record",reportRecordCount:"{count} record sa kabuuan",reportFilteredSales:"Kabuuan ng tumutugmang benta",reportFilteredHours:"Tumutugmang oras"},
-    uk:{clockAll:"Усе",reportSearchSales:"Пошук: рахунок, дата, сума або відділ",reportSearchClock:"Пошук: дата або відділ",reportNoMatch:"Нічого не знайдено.",reportMatchCount:"Знайдено записів: {count}",reportRecordCount:"Усього записів: {count}",reportFilteredSales:"Сума знайдених продажів",reportFilteredHours:"Знайдені години"}
+    en:{clockAll:"All",reportSearchSales:"Invoice, date, amount, department",reportSearchClock:"Search date or department",reportNoMatch:"Nothing found.",reportMatchCount:"{count} matching records",reportRecordCount:"{count} records in all",reportFilteredSales:"Matching sales total",reportFilteredHours:"Matching hours"},
+    fa:{clockAll:"همه",reportSearchSales:"فاکتور، تاریخ، مبلغ، بخش",reportSearchClock:"جستجوی تاریخ یا بخش",reportNoMatch:"چیزی پیدا نشد.",reportMatchCount:"{count} رکورد پیدا شد",reportRecordCount:"در کل {count} رکورد",reportFilteredSales:"مجموع فروش‌های پیدا شده",reportFilteredHours:"ساعت‌های پیدا شده"},
+    tr:{clockAll:"Tümü",reportSearchSales:"Fatura, tarih, tutar, bölüm",reportSearchClock:"Tarih veya bölüm ara",reportNoMatch:"Hiçbir şey bulunamadı.",reportMatchCount:"{count} eşleşen kayıt",reportRecordCount:"Toplam {count} kayıt",reportFilteredSales:"Eşleşen satış toplamı",reportFilteredHours:"Eşleşen saatler"},
+    fr:{clockAll:"Tout",reportSearchSales:"Facture, date, montant, service",reportSearchClock:"Rechercher date ou service",reportNoMatch:"Rien trouvé.",reportMatchCount:"{count} enregistrements trouvés",reportRecordCount:"{count} enregistrements au total",reportFilteredSales:"Total des ventes trouvées",reportFilteredHours:"Heures trouvées"},
+    az:{clockAll:"Hamısı",reportSearchSales:"Qaimə, tarix, məbləğ, şöbə",reportSearchClock:"Tarix və ya şöbə axtar",reportNoMatch:"Heç nə tapılmadı.",reportMatchCount:"{count} uyğun qeyd",reportRecordCount:"Cəmi {count} qeyd",reportFilteredSales:"Tapılan satışların cəmi",reportFilteredHours:"Tapılan saatlar"},
+    es:{clockAll:"Todo",reportSearchSales:"Factura, fecha, importe, departamento",reportSearchClock:"Buscar fecha o departamento",reportNoMatch:"No se encontró nada.",reportMatchCount:"{count} registros coincidentes",reportRecordCount:"{count} registros en total",reportFilteredSales:"Total de ventas coincidentes",reportFilteredHours:"Horas coincidentes"},
+    ru:{clockAll:"Всё",reportSearchSales:"Счёт, дата, сумма, отдел",reportSearchClock:"Поиск: дата или отдел",reportNoMatch:"Ничего не найдено.",reportMatchCount:"Найдено записей: {count}",reportRecordCount:"Всего записей: {count}",reportFilteredSales:"Сумма найденных продаж",reportFilteredHours:"Найденные часы"},
+    ar:{clockAll:"الكل",reportSearchSales:"فاتورة، تاريخ، مبلغ، قسم",reportSearchClock:"ابحث عن تاريخ أو قسم",reportNoMatch:"لم يتم العثور على شيء.",reportMatchCount:"{count} سجل مطابق",reportRecordCount:"{count} سجل في المجموع",reportFilteredSales:"مجموع المبيعات المطابقة",reportFilteredHours:"الساعات المطابقة"},
+    pa:{clockAll:"ਸਭ",reportSearchSales:"ਇਨਵੌਇਸ, ਤਾਰੀਖ਼, ਰਕਮ, ਵਿਭਾਗ",reportSearchClock:"ਤਾਰੀਖ਼ ਜਾਂ ਵਿਭਾਗ ਖੋਜੋ",reportNoMatch:"ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।",reportMatchCount:"{count} ਮੇਲ ਖਾਂਦੇ ਰਿਕਾਰਡ",reportRecordCount:"ਕੁੱਲ {count} ਰਿਕਾਰਡ",reportFilteredSales:"ਮੇਲ ਖਾਂਦੀ ਵਿਕਰੀ ਦਾ ਕੁੱਲ",reportFilteredHours:"ਮੇਲ ਖਾਂਦੇ ਘੰਟੇ"},
+    hi:{clockAll:"सभी",reportSearchSales:"चालान, तारीख, राशि, विभाग",reportSearchClock:"तारीख या विभाग खोजें",reportNoMatch:"कुछ नहीं मिला।",reportMatchCount:"{count} मिलते रिकॉर्ड",reportRecordCount:"कुल {count} रिकॉर्ड",reportFilteredSales:"मिलती बिक्री का कुल",reportFilteredHours:"मिलते घंटे"},
+    zh:{clockAll:"全部",reportSearchSales:"发票、日期、金额、部门",reportSearchClock:"搜索日期或部门",reportNoMatch:"未找到任何内容。",reportMatchCount:"找到 {count} 条记录",reportRecordCount:"共 {count} 条记录",reportFilteredSales:"匹配销售总额",reportFilteredHours:"匹配小时数"},
+    it:{clockAll:"Tutto",reportSearchSales:"Fattura, data, importo, reparto",reportSearchClock:"Cerca data o reparto",reportNoMatch:"Nessun risultato.",reportMatchCount:"{count} record corrispondenti",reportRecordCount:"{count} record in totale",reportFilteredSales:"Totale vendite corrispondenti",reportFilteredHours:"Ore corrispondenti"},
+    tl:{clockAll:"Lahat",reportSearchSales:"Invoice, petsa, halaga, departamento",reportSearchClock:"Maghanap ng petsa o departamento",reportNoMatch:"Walang nahanap.",reportMatchCount:"{count} tumutugmang record",reportRecordCount:"{count} record sa kabuuan",reportFilteredSales:"Kabuuan ng tumutugmang benta",reportFilteredHours:"Tumutugmang oras"},
+    uk:{clockAll:"Усе",reportSearchSales:"Рахунок, дата, сума, відділ",reportSearchClock:"Пошук: дата або відділ",reportNoMatch:"Нічого не знайдено.",reportMatchCount:"Знайдено записів: {count}",reportRecordCount:"Усього записів: {count}",reportFilteredSales:"Сума знайдених продажів",reportFilteredHours:"Знайдені години"}
   };
 
   /* Davoud Dec 30: pay-period hierarchy org -> branch -> person. */
@@ -2668,6 +2668,7 @@
 
   /* Minimal clock in/out only (rollback base + clock). */
   var clockRows=[], clockTableRows=[], payReportRows=[], clockBusy=false, clockPeriod="week", clockOffset=0, clockRangeFrom="", clockRangeTo="";
+  var clockPeriodRestored=false;
   var reportSearchClock="", reportSearchSales="";
   var clockBranchId="", clockBranchManual=false, clockGps=null, clockGpsAt=0, clockGpsOrg="", clockGpsPromise=null;
   var editingSaleId="", saleBusy=false;
@@ -2689,7 +2690,7 @@
     reportAdditionsOpen=!!updateRestore.reportAdditionsOpen;
     if(updateRestore.reportDeductionsShown)reportDeductionsShown=updateRestore.reportDeductionsShown;
     if(updateRestore.reportAdditionsShown)reportAdditionsShown=updateRestore.reportAdditionsShown;
-    if(updateRestore.clockPeriod)clockPeriod=updateRestore.clockPeriod;
+    if(updateRestore.clockPeriod){clockPeriod=updateRestore.clockPeriod;clockPeriodRestored=true;}
     if(typeof updateRestore.clockOffset==="number")clockOffset=updateRestore.clockOffset;
     clockRangeFrom=updateRestore.clockRangeFrom||""; clockRangeTo=updateRestore.clockRangeTo||"";
     reportSearchClock=updateRestore.reportSearchClock||""; reportSearchSales=updateRestore.reportSearchSales||"";
@@ -2783,17 +2784,23 @@
     reportPersonOrgId=o.id;
     return WGSupa.reportPeople(o.id).then(function(rows){
       reportPeople=rows||[];
-      var ppKey=o.id+":"+(reportPersonId||"");
-      if(payPeriodPersonKey!==ppKey){
-        payPeriodPersonKey=ppKey;
-        var effT=effectivePayPeriod(o,selectedReportPerson(o)).setting.type;
-        clockPeriod={daily:"day",weekly:"week",biweekly:"biweekly",monthly:"month"}[effT]||"week";
-        clockOffset=0;
-      }
       if(!reportPersonId&&reportPeople.length){
         var self=reportPeople.find(function(m){return m.is_self;});
         reportPersonId=self?self.membership_id:reportPeople[0].membership_id;
         rememberReportPerson(o,reportPersonId);
+      }
+      var ppKey=o.id+":"+(reportPersonId||"");
+      if(payPeriodPersonKey!==ppKey){
+        payPeriodPersonKey=ppKey;
+        if(clockPeriodRestored){
+          /* Refresh: exactly as it was («انگار رفرش نشده»);
+             only a tab that no longer exists falls back. */
+          normalizeClockPeriod(o);clockPeriodRestored=false;
+        }else{
+          clockPeriod=reportPeriodTabForType(
+            effectivePayPeriod(o,selectedReportPerson(o)).setting.type);
+          clockOffset=0;
+        }
       }
     }).catch(function(){/* keep selected person on transient failure */});
   }
@@ -3014,6 +3021,33 @@
     if(raw)return {setting:raw,source:"person",
       branch:memberBranchForPayPeriod(m)};
     return inheritedPayPeriod(o,m);
+  }
+  /* Davoud Dec 30: report period tabs follow the selected
+     member's effective pay period. Monthly member sees روزانه،
+     ماهانه، بازه، همه only (no هفتگی/دو هفته); weekly, biweekly
+     and daily likewise. Default tab is the member's own period;
+     a restored/selected tab that disappears falls back to it. */
+  function reportPeriodTabForType(type){
+    return {daily:"day",weekly:"week",biweekly:"biweekly",
+      monthly:"month"}[type]||"week";
+  }
+  function reportPeriodTabs(o){
+    var own=reportPeriodTabForType(
+      effectivePayPeriod(o,selectedReportPerson(o)).setting.type);
+    var ownKey={week:"clockWeekly",biweekly:"clockBiweekly",
+      month:"clockMonthly"}[own];
+    var tabs=[["range","clockRange"],["day","clockDaily"]];
+    if(ownKey)tabs.push([own,ownKey]);
+    tabs.push(["all","clockAll"]);
+    return tabs;
+  }
+  function normalizeClockPeriod(o){
+    var tabs=reportPeriodTabs(o).map(function(p){return p[0];});
+    if(tabs.indexOf(clockPeriod)<0){
+      clockPeriod=reportPeriodTabForType(
+        effectivePayPeriod(o,selectedReportPerson(o)).setting.type);
+      clockOffset=0;
+    }
   }
   function canSetPayPeriod(o){
     o=o||activeOrg();
@@ -4340,8 +4374,9 @@
      گزارشات مالی under the person selector, always visible
      whichever financial fold is open; not inside ورود و خروج. */
   function reportPeriodHtml(o){
+    normalizeClockPeriod(o);
     var range=clockRange(o);
-    var periods=[["range","clockRange"],["day","clockDaily"],["week","clockWeekly"],["biweekly","clockBiweekly"],["month","clockMonthly"],["all","clockAll"]];
+    var periods=reportPeriodTabs(o);
     var navRtl=(lang()==="fa"||lang()==="ar");
     var periodNav=clockPeriod==="all"?"":clockPeriod==="range"?
       '<div class="clockRangeFields"><div><label class="f" for="clockRangeFrom">'+esc(t("clockFrom"))+'</label><input id="clockRangeFrom" type="date" value="'+esc(range.from)+'"></div>'+
@@ -8403,7 +8438,7 @@
     if((b=document.getElementById("deductionDetails")))(function(el){el.ontoggle=function(){reportDeductionsOpen=el.open;};})(b);
     if((b=document.getElementById("additionDetails")))(function(el){el.ontoggle=function(){reportAdditionsOpen=el.open;};})(b);
     if ((b = document.getElementById("reportPerson"))) (function(el){el.onchange = function(){
-      reportPersonId=el.value;payPeriodPersonKey="";rememberReportPerson(activeOrg(),el.value);resetReportShown();reportClockOpen=false;reportSalesOpen=false;reportPayItemsOpen=false;reportDeductionsOpen=false;reportAdditionsOpen=false;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};clockPhotoBusy={};clockPhotoFailed={};clockPhotoBlobCache={};render();
+      reportPersonId=el.value;payPeriodPersonKey="";clockPeriodRestored=false;clockPeriod=reportPeriodTabForType(effectivePayPeriod(activeOrg(),selectedReportPerson(activeOrg())).setting.type);clockOffset=0;rememberReportPerson(activeOrg(),el.value);resetReportShown();reportClockOpen=false;reportSalesOpen=false;reportPayItemsOpen=false;reportDeductionsOpen=false;reportAdditionsOpen=false;editingSaleId="";editingManualClockId="";editingPayItemId="";clockTableRows=[];payReportRows=[];clockPhotoUrls={};clockPhotoBusy={};clockPhotoFailed={};clockPhotoBlobCache={};render();
       Promise.all([loadClockRows(),loadPayItems()]).then(render);};})(b);
     if ((b = document.getElementById("saleCommission"))) {
       var commissionInput = b;

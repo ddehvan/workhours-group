@@ -775,6 +775,11 @@ details.sectionFold:not([open]):has(>summary .reportHeadingName),details.reportF
 .sectionFold>summary::after,.reportFold>summary::after,.memberOuterFold>summary::after,.memberNestedFold>summary::after{align-self:center}
 
 .reportSearchWrap{margin:0 0 var(--panel-gap)}
+/* 5.71: sales/clock search placeholder fully visible, never
+   clipped: shorter text in all languages + smaller font and
+   no reserved clear-button padding while placeholder shows. */
+.reportSearchWrap input{font-size:16px}
+.reportSearchWrap input:placeholder-shown{padding-inline-end:14px}
 
 /* Davoud Dec 30: period selector at top of financial reports */
 #reportPeriodCard{margin:0 0 12px}
