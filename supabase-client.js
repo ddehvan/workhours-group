@@ -1435,14 +1435,15 @@ var WGSupa = (function () {
     },
     saveReportSale: function (id, membershipId, branchId,
                               date, invoice, amount, cash,
-                              commissionPct) {
+                              commissionPct, delivery) {
       return req("POST", "/rest/v1/rpc/save_report_sale", {
         p_id: id || null, p_membership: membershipId,
         p_branch: branchId || null, p_date: date,
         p_invoice: invoice || null, p_amount: amount,
         p_cash: !!cash,
         p_commission_pct: commissionPct == null ? null :
-          Number(commissionPct)
+          Number(commissionPct),
+        p_delivery: delivery == null ? 0 : Number(delivery)
       });
     },
     deleteReportSale: function (id) {
