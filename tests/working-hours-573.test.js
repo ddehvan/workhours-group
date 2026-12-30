@@ -2,8 +2,8 @@
 const fs=require("fs");
 let n=0;
 function ok(c,m){n++;if(!c){console.error("FAIL",m);process.exit(1);}}
-for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.76"],
-  ["/home/hatch/workspace/workhours-group-dev","3.84"]]){
+for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.77"],
+  ["/home/hatch/workspace/workhours-group-dev","3.85"]]){
   const auth=fs.readFileSync(root+"/auth.js","utf8");
   const client=fs.readFileSync(root+"/supabase-client.js","utf8");
   const css=fs.readFileSync(root+"/styles.css","utf8");
@@ -27,7 +27,7 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.76"],
   ok(auth.includes("setMemberOvertime(id,ot.checked)"),root+" overtime save financial");
   ok(auth.includes("autoClockOutSweep(o.id)"),root+" sweep on load");
   ok(auth.includes("autoClockWarningsHtml(o)"),root+" manager warning shown");
-  ok(auth.includes("r.auto_clock_out?' autoClockOut'"),root+" red record row");
+  ok(auth.includes("(r.auto_clock_out||r.punch_delayed)?' autoClockOut'"),root+" red record row");
   ok(css.includes(".clockRecord.autoClockOut"),root+" red css");
   for(const rpc of ["set_org_clock_rounding","set_branch_clock_rounding","set_branch_working_hours",
     "overtime_members","set_member_overtime","auto_clock_out_sweep",

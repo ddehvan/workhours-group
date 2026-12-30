@@ -1,0 +1,18 @@
+const fs=require("fs"),assert=require("assert");
+const auth=fs.readFileSync("auth.js","utf8"),client=fs.readFileSync("supabase-client.js","utf8"),sql=fs.readFileSync("supabase/server-time.sql","utf8");
+let n=0;const ok=(c,m)=>{assert(c,m);n++;};
+ok(auth.includes("640/Math.max(vw,vh)"),"640px photo");
+ok(auth.includes('"image/jpeg",0.62'),"jpeg 0.62");
+ok(!auth.includes('"image/jpeg",0.82'),"old quality gone");
+ok(client.includes("/rest/v1/rpc/server_now"),"serverNow rpc");
+ok(client.includes("p_time_unverified"),"unverified flag sent");
+ok(auth.includes("pending.timeUnverified=true"),"fallback marked");
+ok(auth.includes("r.punch_delayed"),"red badge");
+ok((auth.match(/punchDelayed:/g)||[]).length===14,"14 languages punchDelayed");
+ok((auth.match(/serverTimeSetup:/g)||[]).length===14,"14 languages setup");
+ok(sql.includes("create or replace function public.server_now()"),"sql server_now");
+ok(sql.includes("punch_delayed boolean"),"sql column");
+ok(sql.includes("v_now-v_punch>interval '10 min'"),"sql delayed");
+ok(sql.includes("outside_geofence"),"geofence kept");
+ok(!auth.includes("clock_in:now"),"no phone-time fallback insert");
+console.log("server-time-photo-577",n,"passed");

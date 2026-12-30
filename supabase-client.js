@@ -1550,12 +1550,13 @@ var WGSupa = (function () {
           return rows && rows.length ? rows[0] : null;
         });
     },
-    clockPunch: function (orgId, branchId, action, clientId, punchedAt, lat, lng) {
+    serverNow: function () { return req("POST", "/rest/v1/rpc/server_now", {}); },
+    clockPunch: function (orgId, branchId, action, clientId, punchedAt, lat, lng, timeUnverified) {
       return req("POST", "/rest/v1/rpc/clock_punch", {
         p_org: orgId, p_branch: branchId || null, p_action: action,
         p_client_id: clientId, p_punched_at: punchedAt,
         p_lat: lat == null ? null : lat, p_lng: lng == null ? null : lng,
-        p_photo_path: null
+        p_photo_path: null, p_time_unverified: !!timeUnverified
       });
     },
     attachClockPhoto: function (recordId, action, path) {
