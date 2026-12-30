@@ -97,7 +97,7 @@ ok(!auth.includes('if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_se
   "sale edit no longer abandons report");
 ok(auth.includes('if(orgTab==="report")scrollToEditSelector("#reportSalesFold")'),
   "sale cancel returns to sales list");
-ok(["5.77","3.85"].includes(version),"version bumped: "+version);
+ok(["5.78","3.86"].includes(version),"version bumped: "+version);
 
 /* Follow wording, not inherit (Davoud Dec 30) */
 ok(auth.includes('payPeriodInheritOrg:"Follow organization"'),"follow org en");

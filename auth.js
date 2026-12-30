@@ -7314,7 +7314,7 @@
     try{sessionStorage.removeItem(branchMapGoogleDraftKey());}catch(e){}
   }
   function maybeRestoreBranchMapGoogleDraft(){
-    if(branchMapPicker)return;
+    if(branchMapPicker||periodViewKeep)return;
     var draft=null;
     try{
       draft=JSON.parse(sessionStorage.getItem(
@@ -9152,6 +9152,58 @@
     shownMsgSeq=msgSeq;
     placeMessage(freshMsg);
   }
+
+  /* 5.78: changing the member clock period/range must keep the
+     current page exactly — same scroll place, same folds open or
+     closed. The full-page render after loadClockRows shrank the
+     page and Chrome scroll-anchoring jumped to بخش‌ها at the top
+     of تعاریف, and a stale branch-map draft could reopen the
+     branch fold during that render (Davoud: «وقتی بازه ورود و
+     خروج عضو تغییر داده میشود میپرد روی بخش ها و بخش باز
+     میشود»). Capture view before, restore it after; explicit
+     edit taps still scroll to their form. */
+  var periodViewKeep=null;
+  function keepPeriodView(){
+    captureFoldState();
+    var a=document.getElementById("reportPeriodCard");
+    return {y:window.scrollY||0,
+      top:a?a.getBoundingClientRect().top:null,
+      member:Object.assign({},memberFoldOpen),
+      section:Object.assign({},sectionFoldOpen),
+      clock:reportClockOpen,sales:reportSalesOpen,
+      ded:reportDeductionsOpen,add:reportAdditionsOpen};
+  }
+  function restorePeriodView(k){
+    if(!k)return;
+    memberFoldOpen=Object.assign({},k.member);
+    sectionFoldOpen=Object.assign({},k.section);
+    reportClockOpen=k.clock;reportSalesOpen=k.sales;
+    reportDeductionsOpen=k.ded;reportAdditionsOpen=k.add;
+    Array.prototype.forEach.call(
+      host.querySelectorAll("details.memberOuterFold,details.memberNestedFold"),
+      function(el){if(el.id&&el.id in k.member)el.open=!!k.member[el.id];});
+    Array.prototype.forEach.call(
+      host.querySelectorAll("details.sectionFold[data-section-fold]"),
+      function(el){var key=el.getAttribute("data-section-fold");
+        if(key in k.section)el.open=!!k.section[key];});
+    [["reportClockDetails",k.clock],["reportSalesDetails",k.sales],
+     ["deductionDetails",k.ded],["additionDetails",k.add]
+    ].forEach(function(p){var el=document.getElementById(p[0]);
+      if(el)el.open=!!p[1];});
+    var a=document.getElementById("reportPeriodCard");
+    if(a&&k.top!=null){
+      var dy=a.getBoundingClientRect().top-k.top;
+      if(dy)window.scrollTo(window.scrollX||0,
+        Math.max(0,(window.scrollY||0)+dy));
+    }else{
+      window.scrollTo(window.scrollX||0,k.y);
+    }
+  }
+  function renderKeepingPeriodView(k){
+    periodViewKeep=k;
+    try{render();}finally{periodViewKeep=null;}
+    restorePeriodView(k);
+  }
   function bind() {
     bindAllKeyboardDirectionFields(document);
     var b;
@@ -9181,7 +9233,7 @@
     if ((b = document.getElementById("clockPhotoKeepBtn"))) b.onclick = keepClockPhoto;
     if ((b = document.getElementById("clockPhotoRetakeBtn"))) b.onclick = retakeClockPhoto;
     if ((b = document.getElementById("clockBranch"))) (function(el){el.onchange = function(){clockBranchId=el.value;clockBranchManual=true;};})(b);
-    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-period]"),function(btn){btn.onclick=function(){clockPeriod=btn.getAttribute("data-clock-period");clockOffset=0;resetReportShown();loadClockRows().then(render);};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-period]"),function(btn){btn.onclick=function(){var keep=keepPeriodView();clockPeriod=btn.getAttribute("data-clock-period");clockOffset=0;resetReportShown();loadClockRows().then(function(){renderKeepingPeriodView(keep);});};});
 
     ["reportSearchClock","reportSearchSales"].forEach(function(id){
       var el=document.getElementById(id); if(!el)return;
@@ -9202,14 +9254,15 @@
         var next=document.getElementById(id); if(next)next.focus();
       };
     });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-nav]"),function(btn){btn.onclick=function(){clockOffset+=Number(btn.getAttribute("data-clock-nav"))||0;resetReportShown();loadClockRows().then(render);};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-nav]"),function(btn){btn.onclick=function(){var keep=keepPeriodView();clockOffset+=Number(btn.getAttribute("data-clock-nav"))||0;resetReportShown();loadClockRows().then(function(){renderKeepingPeriodView(keep);});};});
     if ((b = document.getElementById("clockRangeApply"))) b.onclick = function(){
       var fromEl=document.getElementById("clockRangeFrom"),toEl=document.getElementById("clockRangeTo");
       var from=fromEl?fromEl.value:"",to=toEl?toEl.value:"";
       if(!clockValidKey(from)){fieldError("clockRangeFrom",t("clockRangeInvalid"));return;}
       if(!clockValidKey(to)||from>to){fieldError("clockRangeTo",t("clockRangeInvalid"));return;}
+      var keep=keepPeriodView();
       clockRangeFrom=from;clockRangeTo=to;clockPeriod="range";clockOffset=0;resetReportShown();
-      loadClockRows().then(render);
+      loadClockRows().then(function(){renderKeepingPeriodView(keep);});
     };
     Array.prototype.forEach.call(document.querySelectorAll("[data-report-more]"),function(btn){btn.onclick=function(){
       if(btn.getAttribute("data-report-more")==="clock")reportClockShown+=REPORT_PAGE;
