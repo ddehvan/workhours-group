@@ -1155,6 +1155,27 @@ var WGSupa = (function () {
         { p_org: orgId, p_hours: hours,
           p_rounding: rounding || "free" });
     },
+    overtimeExceptions: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/list_overtime_exceptions",
+        { p_org: orgId });
+    },
+    saveOvertimeException: function (id, orgId, scope, branchId,
+                                     members, startsOn, endsOn) {
+      return req("POST", "/rest/v1/rpc/save_overtime_exception", {
+        p_id: id || null, p_org: orgId, p_scope: scope,
+        p_branch: branchId || null, p_members: members || [],
+        p_starts_on: startsOn, p_ends_on: endsOn
+      });
+    },
+    deleteOvertimeException: function (id) {
+      return req("POST", "/rest/v1/rpc/delete_overtime_exception",
+        { p_id: id });
+    },
+    setBranchTimezone: function (branchId, timezone) {
+      return req("POST", "/rest/v1/rpc/set_branch_timezone",
+        { p_branch: branchId, p_timezone: timezone });
+    },
     setBranchWorkingHours: function (branchId, hours) {
       return req("POST", "/rest/v1/rpc/set_branch_working_hours",
         { p_branch: branchId, p_hours: hours });

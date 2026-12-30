@@ -2,8 +2,8 @@
 const fs=require("fs");
 let n=0;
 function ok(c,m){n++;if(!c){console.error("FAIL",m);process.exit(1);}}
-for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.74"],
-  ["/home/hatch/workspace/workhours-group-dev","3.82"]]){
+for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.75"],
+  ["/home/hatch/workspace/workhours-group-dev","3.83"]]){
   const auth=fs.readFileSync(root+"/auth.js","utf8");
   const client=fs.readFileSync(root+"/supabase-client.js","utf8");
   const css=fs.readFileSync(root+"/styles.css","utf8");

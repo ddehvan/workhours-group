@@ -16,7 +16,7 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
  ok(a.includes('payPeriodTitle:"دوره پرداخت"'),dir+" fa title");
  ok(a.includes('payPeriodInheritBranch:"همان پیش‌فرض بخش"'),dir+" fa inherit branch");
  // org default lives in تعاریف, not تنظیمات
- ok(a.includes("payPeriodSettingsHtml(o)+specialCommissionHtml(o)"),
+ ok(a.includes("payPeriodSettingsHtml(o)+workingHoursSettingsHtml(o)+overtimeExceptionHtml(o)+specialCommissionHtml(o)"),
     dir+" org fold in definitions");
  ok(a.includes('memberNestedFold("payPeriodFold",t("payPeriodTitle")'),
     dir+" labelled collapsible");
