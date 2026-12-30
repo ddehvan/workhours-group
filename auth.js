@@ -1162,17 +1162,18 @@
      smooth touch scroll. No stuck dropdown overlay. */
   function orgPickerHtml(orgs) {
     var personalSel = PERSONAL_SPACE_ENABLED && (selectedSpace === "personal" || !orgs.length);
+    var orgSearchable = orgs.length > 10;
     var sheet = !orgPickerOpen ? "" :
       '<div class="orgSheetBackdrop hybridSheetBackdrop" id="orgPickerPanel" data-hybrid-org-sheet="1" role="dialog" aria-modal="true" aria-label="' + esc(t("chooseSpace")) + '">' +
       '<div class="orgSheet hybridSheet" role="listbox" aria-label="' + esc(t("chooseSpace")) + '">' +
       '<div class="orgSheetHead"><strong>' + t("mySpaces") + '</strong>' +
       '<button class="orgSheetClose" id="orgSheetClose" type="button" aria-label="' + esc(t("closeSheet")) + '" title="' + esc(t("closeSheet")) + '">×</button></div>' +
-      '<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>' +
+      (orgSearchable ? '<div class="orgSearchWrap"><span class="orgSearchIcon" aria-hidden="true">⌕</span>' +
       '<input id="orgSearch" name="org-search" type="search" autocomplete="off" value="' + esc(orgSearch) +
       '" placeholder="' + esc(t("searchOrg")) + '" aria-label="' + esc(t("searchOrg")) + '">' +
       '<button class="orgSearchClear" id="orgSearchClear" type="button" aria-label="' + esc(t("clearSearch")) +
       '" title="' + esc(t("clearSearch")) + '"' + (orgSearch ? "" : " hidden") + '>×</button></div>' +
-      '<p class="small orgCount" id="orgCount"></p>' +
+      '<p class="small orgCount" id="orgCount"></p>' : '') +
       '<div class="orgSheetList">' +
       (PERSONAL_SPACE_ENABLED ?
       '<div class="orgItem personalItem' + (personalSel ? ' isSelected' : '') + '" id="personalSpaceItem" role="option" aria-selected="' + personalSel + '"' + (personalMatchesSearch() ? '' : ' hidden') + '>' +
@@ -1887,7 +1888,8 @@
      and selected check. Closed height reduced at his request. */
   function hybridChoiceHtml(id, options, selected, title, fieldAttrs, forceSearch){
     var cur=options.find(function(o){return o.value===selected;})||options[0];
-    var searchable=!!forceSearch||options.length>6;
+    /* 5.66: short lists (10 or fewer, e.g. 7 weekdays) show options directly: no search box, no count, no keyboard. Long lists keep search. */
+    var searchable=!!forceSearch||options.length>10;
     var count=t("memberCount").replace("{shown}",options.length).replace("{total}",options.length);
     return             '<div class="choiceWrap hybridChoice"><input type="hidden" id="'+id+'" '+(fieldAttrs||('name="'+esc(id)+'" autocomplete="off"'))+' value="'+esc(cur.value)+'">'+
       '<button class="choiceBtn hybridChoiceBtn orgPickerBtn" type="button" data-choice-btn="'+id+'" data-hybrid-choice="1" aria-haspopup="dialog" aria-expanded="false" aria-label="'+esc(title)+'">'+
@@ -9093,7 +9095,7 @@
   function bindOrgRows(){
     var pickerBtn=document.getElementById("orgPickerBtn");
     if(pickerBtn) pickerBtn.onclick=function(ev){
-      ev.stopPropagation(); orgPickerOpen=!orgPickerOpen; render();
+      ev.stopPropagation(); orgPickerOpen=!orgPickerOpen; if(orgPickerOpen&&spaces&&(spaces.orgs||[]).length<=10)orgSearch=""; render();
     };
     try{ document.body.style.overflow=orgPickerOpen?"hidden":""; }catch(e){}
     var panel=document.getElementById("orgPickerPanel");

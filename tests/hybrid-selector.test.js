@@ -19,7 +19,7 @@ ok(auth.includes('data-hybrid-sheet="1"'),"bottom sheet");
 ok(auth.includes("data-choice-clear"),"clear search");
 ok(auth.includes("data-choice-count"),"count");
 ok(auth.includes("data-choice-check"),"selected check");
-ok(auth.includes("options.length>6"),"search where useful");
+ok(auth.includes("options.length>10"),"search only for long lists");
 for(const id of ["newOrgCurrency","newOrgTz","newOrgLanguage","editOrgCurrency-","editOrgTz-","editOrgLanguage-","inviteTemplateLang","photoLangSelect","inviteSendLang","backupDest","backupBranch"])
   ok(auth.includes('hybridChoiceHtml("'+id),id+" hybrid");
 for(const id of ["inviteRole","memberEditRole","weekStartSelect","branchKind","inviteOrg"])
