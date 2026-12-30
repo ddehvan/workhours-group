@@ -2,7 +2,7 @@
 const fs=require("fs");
 let n=0;
 function ok(c,m){n++;if(!c){console.error("FAIL",m);process.exit(1);}}
-for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.72"],["/home/hatch/workspace/workhours-group-dev","3.80"]]){
+for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.73"],["/home/hatch/workspace/workhours-group-dev","3.81"]]){
   const auth=fs.readFileSync(root+"/auth.js","utf8");
   const client=fs.readFileSync(root+"/supabase-client.js","utf8");
   const sql=fs.readFileSync(root+"/supabase/org-branch-location.sql","utf8");
@@ -20,7 +20,7 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.72"],["/hom
   ok(auth.includes('t("payPeriodInheritOrg")'),root+" inherit label reused");
   ok(auth.includes("locationSettingsHtml(o)+payPeriodSettingsHtml(o)"),root+" org fold in definitions");
   ok(auth.includes('id="orgLocationSave"'),root+" org save button");
-  ok(auth.includes('"#orgPayPeriodSave,#orgLocationSave,"'),root+" feedback under org save");
+  ok(auth.includes('"#orgPayPeriodSave,#orgLocationSave,#orgWorkingHoursSave,"'),root+" feedback under org save");
   ok(auth.includes('locationEditorHtml("newOrgLocation"'),root+" create org fields");
   ok(auth.includes('locationEditorHtml("editOrgLocation-"+id'),root+" edit org fields");
   ok(auth.includes("locationSummary(effectiveBranchLocation(o,b))"),root+" branch list effective");

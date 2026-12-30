@@ -574,6 +574,25 @@
     uk:{locationTitle:"Країна і провінція/штат",locationCountry:"Країна",locationRegion:"Провінція / штат",locationOrgDefault:"За замовчуванням для організації",locationBranch:"Країна і провінція/штат відділу",locationSave:"Зберегти країну і провінцію/штат",locationSaved:"Країну і провінцію/штат збережено.",locationNote:"Значення організації діє для кожного відділу. Відділ може мати власні країну і провінцію/штат; без власного налаштування він іде за організацією.",locationSetup:"Для країни і провінції/штату потрібне одноразове оновлення бази з supabase/org-branch-location.sql. Виконайте файл один раз у Supabase SQL Editor і збережіть знову.",branchLocationSaveFailed:"Відділ оновлено, але країну і провінцію/штат не збережено: {error}",branchSaveFailedLocationNotSaved:"Відділ не оновлено, тому країну і провінцію/штат теж не збережено: {error}"}
   };
 
+
+  /* Davoud Dec 30: branch working hours + auto clock-out. */
+  var WORKING_HOURS_STR={
+    en:{workingHoursTitle:"Working hours",workingHoursOrgDefault:"Organization default",workingHoursBranch:"Department working hours",workingHoursNote:"If a person does not clock out by the end of working hours, clock-out is stamped at that end time, the record turns red and the manager is warned. With overtime permission, it waits until 3 hours before the next working-hours start.",workingHoursSave:"Save working hours",workingHoursSaved:"Working hours saved.",workingHoursClosed:"Closed",workingHoursStart:"Start",workingHoursEnd:"End",workingHoursNotSet:"Not set",workingHoursSetup:"Working hours need the one-time database update in supabase/branch-working-hours.sql.",workingHoursBranchSaveFailed:"Department updated, but working hours were not saved: {error}",overtimeAllowed:"Overtime permission",overtimeNote:"With permission, auto clock-out waits until 3 hours before the next working-hours start.",autoClockOut:"Auto clock-out",autoClockOutWarning:"Auto clock-out warning",autoClockOutWarningText:"{name} did not clock out in {branch} on {date}; auto clock-out was stamped at the end of working hours."},
+    fa:{workingHoursTitle:"ساعت کاری",workingHoursOrgDefault:"پیش‌فرض مجموعه",workingHoursBranch:"ساعت کاری بخش",workingHoursNote:"اگر طرف تا پایان ساعت کاری خروج نزند، خروج در همان پایان ساعت کاری ثبت می‌شود، رکورد قرمز می‌شود و به مدیر اخطار داده می‌شود. با اجازه اضافه‌کاری، تا ۳ ساعت مانده به شروع ساعت کاری بعدی صبر می‌کند.",workingHoursSave:"ذخیره ساعت کاری",workingHoursSaved:"ساعت کاری ذخیره شد.",workingHoursClosed:"تعطیل",workingHoursStart:"شروع",workingHoursEnd:"پایان",workingHoursNotSet:"تنظیم نشده",workingHoursSetup:"ساعت کاری نیاز به به‌روزرسانی یک‌باره دیتابیس در supabase/branch-working-hours.sql دارد.",workingHoursBranchSaveFailed:"بخش به‌روزرسانی شد، ولی ساعت کاری ذخیره نشد: {error}",overtimeAllowed:"اجازه اضافه‌کاری",overtimeNote:"با اجازه، خروج خودکار تا ۳ ساعت مانده به شروع ساعت کاری بعدی صبر می‌کند.",autoClockOut:"خروج خودکار",autoClockOutWarning:"اخطار خروج خودکار",autoClockOutWarningText:"{name} در بخش {branch} تاریخ {date} خروج نزد؛ خروج خودکار در پایان ساعت کاری ثبت شد."},
+    tr:{workingHoursTitle:"Çalışma saatleri",workingHoursOrgDefault:"Kuruluş varsayılanı",workingHoursBranch:"Departman çalışma saatleri",workingHoursNote:"Kişi çalışma saati bitimine kadar çıkış yapmazsa çıkış o bitiş saatine yazılır, kayıt kırmızı olur ve yönetici uyarılır. Fazla mesai izniyle, sonraki çalışma başlangıcından 3 saat öncesine kadar bekler.",workingHoursSave:"Çalışma saatlerini kaydet",workingHoursSaved:"Çalışma saatleri kaydedildi.",workingHoursClosed:"Kapalı",workingHoursStart:"Başlangıç",workingHoursEnd:"Bitiş",workingHoursNotSet:"Ayarlanmadı",workingHoursSetup:"Çalışma saatleri supabase/branch-working-hours.sql güncellemesini gerektirir.",workingHoursBranchSaveFailed:"Departman güncellendi ama çalışma saatleri kaydedilmedi: {error}",overtimeAllowed:"Fazla mesai izni",overtimeNote:"İzinle otomatik çıkış, sonraki başlangıçtan 3 saat öncesine kadar bekler.",autoClockOut:"Otomatik çıkış",autoClockOutWarning:"Otomatik çıkış uyarısı",autoClockOutWarningText:"{name}, {date} tarihinde {branch} bölümünde çıkış yapmadı; otomatik çıkış çalışma bitişine yazıldı."},
+    fr:{workingHoursTitle:"Heures de travail",workingHoursOrgDefault:"Valeur par défaut de l'organisation",workingHoursBranch:"Heures de travail du service",workingHoursNote:"Sans sortie à la fin des heures, la sortie est marquée à cette fin, l'enregistrement devient rouge et le gestionnaire est averti. Avec autorisation d'heures supplémentaires, attente jusqu'à 3 heures avant le prochain début.",workingHoursSave:"Enregistrer les heures",workingHoursSaved:"Heures enregistrées.",workingHoursClosed:"Fermé",workingHoursStart:"Début",workingHoursEnd:"Fin",workingHoursNotSet:"Non défini",workingHoursSetup:"Mise à jour requise : supabase/branch-working-hours.sql.",workingHoursBranchSaveFailed:"Service mis à jour, heures non enregistrées : {error}",overtimeAllowed:"Autorisation d'heures supplémentaires",overtimeNote:"Avec autorisation, attente jusqu'à 3 heures avant le prochain début.",autoClockOut:"Sortie automatique",autoClockOutWarning:"Alerte de sortie automatique",autoClockOutWarningText:"{name} n'a pas pointé la sortie à {branch} le {date} ; sortie automatique à la fin des heures."},
+    az:{workingHoursTitle:"İş saatları",workingHoursOrgDefault:"Təşkilatın standartı",workingHoursBranch:"Şöbənin iş saatları",workingHoursNote:"Şəxs iş saatı bitənə qədər çıxış etməsə, çıxış həmin bitmə vaxtına yazılır, qeyd qırmızı olur və menecer xəbərdar edilir. Əlavə iş icazəsi ilə növbəti başlanğıcdan 3 saat əvvələ qədər gözləyir.",workingHoursSave:"İş saatlarını saxla",workingHoursSaved:"İş saatları saxlanıldı.",workingHoursClosed:"Bağlı",workingHoursStart:"Başlanğıc",workingHoursEnd:"Son",workingHoursNotSet:"Qoyulmayıb",workingHoursSetup:"supabase/branch-working-hours.sql yeniləməsi lazımdır.",workingHoursBranchSaveFailed:"Şöbə yeniləndi, iş saatları saxlanılmadı: {error}",overtimeAllowed:"Əlavə iş icazəsi",overtimeNote:"İcazə ilə avtomatik çıxış növbəti başlanğıcdan 3 saat əvvələ qədər gözləyir.",autoClockOut:"Avtomatik çıxış",autoClockOutWarning:"Avtomatik çıxış xəbərdarlığı",autoClockOutWarningText:"{name} {date} tarixində {branch} şöbəsində çıxış etmədi; avtomatik çıxış iş bitməsinə yazıldı."},
+    es:{workingHoursTitle:"Horario laboral",workingHoursOrgDefault:"Valor predeterminado de la organización",workingHoursBranch:"Horario del departamento",workingHoursNote:"Sin salida al final del horario, la salida se marca a esa hora, el registro se pone rojo y se avisa al gerente. Con permiso de horas extra, espera hasta 3 horas antes del próximo inicio.",workingHoursSave:"Guardar horario",workingHoursSaved:"Horario guardado.",workingHoursClosed:"Cerrado",workingHoursStart:"Inicio",workingHoursEnd:"Fin",workingHoursNotSet:"Sin definir",workingHoursSetup:"Se requiere supabase/branch-working-hours.sql.",workingHoursBranchSaveFailed:"Departamento actualizado, horario no guardado: {error}",overtimeAllowed:"Permiso de horas extra",overtimeNote:"Con permiso, espera hasta 3 horas antes del próximo inicio.",autoClockOut:"Salida automática",autoClockOutWarning:"Aviso de salida automática",autoClockOutWarningText:"{name} no marcó salida en {branch} el {date}; salida automática al final del horario."},
+    ru:{workingHoursTitle:"Рабочие часы",workingHoursOrgDefault:"По умолчанию для организации",workingHoursBranch:"Рабочие часы отдела",workingHoursNote:"Если человек не отметит уход к концу рабочего времени, уход ставится на это время, запись краснеет и менеджер предупреждается. С разрешением на сверхурочные — ожидание до 3 часов перед следующим началом.",workingHoursSave:"Сохранить рабочие часы",workingHoursSaved:"Рабочие часы сохранены.",workingHoursClosed:"Закрыто",workingHoursStart:"Начало",workingHoursEnd:"Конец",workingHoursNotSet:"Не задано",workingHoursSetup:"Нужно обновление supabase/branch-working-hours.sql.",workingHoursBranchSaveFailed:"Отдел обновлён, рабочие часы не сохранены: {error}",overtimeAllowed:"Разрешение на сверхурочные",overtimeNote:"С разрешением ожидание до 3 часов перед следующим началом.",autoClockOut:"Автоматический уход",autoClockOutWarning:"Предупреждение об автоматическом уходе",autoClockOutWarningText:"{name} не отметил уход в {branch} {date}; автоматический уход поставлен на конец рабочего времени."},
+    ar:{workingHoursTitle:"ساعات العمل",workingHoursOrgDefault:"افتراضي المؤسسة",workingHoursBranch:"ساعات عمل القسم",workingHoursNote:"إذا لم يسجل الشخص الخروج بنهاية ساعات العمل، يُسجل الخروج في ذلك الوقت ويصبح السجل أحمر ويُحذر المدير. مع إذن العمل الإضافي، ينتظر حتى 3 ساعات قبل بداية العمل التالية.",workingHoursSave:"حفظ ساعات العمل",workingHoursSaved:"تم حفظ ساعات العمل.",workingHoursClosed:"مغلق",workingHoursStart:"البداية",workingHoursEnd:"النهاية",workingHoursNotSet:"غير محدد",workingHoursSetup:"يلزم تحديث supabase/branch-working-hours.sql.",workingHoursBranchSaveFailed:"تم تحديث القسم لكن لم تُحفظ ساعات العمل: {error}",overtimeAllowed:"إذن العمل الإضافي",overtimeNote:"مع الإذن ينتظر حتى 3 ساعات قبل البداية التالية.",autoClockOut:"خروج تلقائي",autoClockOutWarning:"تحذير الخروج التلقائي",autoClockOutWarningText:"لم يسجل {name} الخروج في {branch} بتاريخ {date}؛ سُجل خروج تلقائي في نهاية ساعات العمل."},
+    pa:{workingHoursTitle:"ਕੰਮ ਦੇ ਘੰਟੇ",workingHoursOrgDefault:"ਸੰਸਥਾ ਦਾ ਡਿਫ਼ਾਲਟ",workingHoursBranch:"ਵਿਭਾਗ ਦੇ ਕੰਮ ਦੇ ਘੰਟੇ",workingHoursNote:"ਜੇ ਵਿਅਕਤੀ ਕੰਮ ਖਤਮ ਹੋਣ ਤੱਕ ਬਾਹਰ ਨਾ ਜਾਵੇ, ਬਾਹਰ ਜਾਣਾ ਉਸੇ ਸਮੇਂ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ, ਰਿਕਾਰਡ ਲਾਲ ਹੁੰਦਾ ਹੈ ਅਤੇ ਮੈਨੇਜਰ ਨੂੰ ਚੇਤਾਵਨੀ ਮਿਲਦੀ ਹੈ। ਓਵਰਟਾਈਮ ਇਜਾਜ਼ਤ ਨਾਲ ਅਗਲੀ ਸ਼ੁਰੂਆਤ ਤੋਂ 3 ਘੰਟੇ ਪਹਿਲਾਂ ਤੱਕ ਉਡੀਕ ਹੁੰਦੀ ਹੈ।",workingHoursSave:"ਕੰਮ ਦੇ ਘੰਟੇ ਸੰਭਾਲੋ",workingHoursSaved:"ਕੰਮ ਦੇ ਘੰਟੇ ਸੰਭਾਲੇ ਗਏ।",workingHoursClosed:"ਬੰਦ",workingHoursStart:"ਸ਼ੁਰੂ",workingHoursEnd:"ਅੰਤ",workingHoursNotSet:"ਸੈੱਟ ਨਹੀਂ",workingHoursSetup:"supabase/branch-working-hours.sql ਅੱਪਡੇਟ ਚਾਹੀਦਾ ਹੈ।",workingHoursBranchSaveFailed:"ਵਿਭਾਗ ਅੱਪਡੇਟ ਹੋਇਆ, ਘੰਟੇ ਸੰਭਾਲੇ ਨਹੀਂ: {error}",overtimeAllowed:"ਓਵਰਟਾਈਮ ਇਜਾਜ਼ਤ",overtimeNote:"ਇਜਾਜ਼ਤ ਨਾਲ ਅਗਲੀ ਸ਼ੁਰੂਆਤ ਤੋਂ 3 ਘੰਟੇ ਪਹਿਲਾਂ ਤੱਕ ਉਡੀਕ।",autoClockOut:"ਆਟੋ ਬਾਹਰ",autoClockOutWarning:"ਆਟੋ ਬਾਹਰ ਚੇਤਾਵਨੀ",autoClockOutWarningText:"{name} ਨੇ {date} ਨੂੰ {branch} ਵਿੱਚ ਬਾਹਰ ਨਹੀਂ ਲਿਖਿਆ; ਆਟੋ ਬਾਹਰ ਕੰਮ ਦੇ ਅੰਤ ਤੇ ਲਿਖਿਆ ਗਿਆ।"},
+    hi:{workingHoursTitle:"कार्य घंटे",workingHoursOrgDefault:"संगठन का डिफ़ॉल्ट",workingHoursBranch:"विभाग के कार्य घंटे",workingHoursNote:"यदि व्यक्ति कार्य समय समाप्त होने तक आउट न करे, आउट उसी समय दर्ज होता है, रिकॉर्ड लाल होता है और प्रबंधक को चेतावनी मिलती है। ओवरटाइम अनुमति से अगली शुरुआत से 3 घंटे पहले तक प्रतीक्षा होती है।",workingHoursSave:"कार्य घंटे सहेजें",workingHoursSaved:"कार्य घंटे सहेजे गए।",workingHoursClosed:"बंद",workingHoursStart:"शुरू",workingHoursEnd:"अंत",workingHoursNotSet:"सेट नहीं",workingHoursSetup:"supabase/branch-working-hours.sql अपडेट चाहिए।",workingHoursBranchSaveFailed:"विभाग अपडेट हुआ, घंटे सहेजे नहीं: {error}",overtimeAllowed:"ओवरटाइम अनुमति",overtimeNote:"अनुमति से अगली शुरुआत से 3 घंटे पहले तक प्रतीक्षा।",autoClockOut:"स्वचालित आउट",autoClockOutWarning:"स्वचालित आउट चेतावनी",autoClockOutWarningText:"{name} ने {date} को {branch} में आउट नहीं किया; स्वचालित आउट कार्य अंत पर दर्ज हुआ।"},
+    zh:{workingHoursTitle:"工作时间",workingHoursOrgDefault:"组织默认值",workingHoursBranch:"部门工作时间",workingHoursNote:"若到工作结束仍未打卡下班，下班记在结束时间，记录变红并警告经理。有加班许可时，等到下一次开始前3小时。",workingHoursSave:"保存工作时间",workingHoursSaved:"工作时间已保存。",workingHoursClosed:"休息",workingHoursStart:"开始",workingHoursEnd:"结束",workingHoursNotSet:"未设置",workingHoursSetup:"需要 supabase/branch-working-hours.sql 更新。",workingHoursBranchSaveFailed:"部门已更新，工作时间未保存：{error}",overtimeAllowed:"加班许可",overtimeNote:"有许可时等到下一次开始前3小时。",autoClockOut:"自动下班",autoClockOutWarning:"自动下班警告",autoClockOutWarningText:"{name} 于 {date} 在 {branch} 未打卡下班；已在工作结束时自动下班。"},
+    it:{workingHoursTitle:"Orario di lavoro",workingHoursOrgDefault:"Predefinito dell'organizzazione",workingHoursBranch:"Orario del reparto",workingHoursNote:"Senza uscita a fine orario, l'uscita è segnata a quella fine, il record diventa rosso e il manager è avvisato. Con permesso straordinari, attesa fino a 3 ore prima del prossimo inizio.",workingHoursSave:"Salva orario",workingHoursSaved:"Orario salvato.",workingHoursClosed:"Chiuso",workingHoursStart:"Inizio",workingHoursEnd:"Fine",workingHoursNotSet:"Non impostato",workingHoursSetup:"Serve supabase/branch-working-hours.sql.",workingHoursBranchSaveFailed:"Reparto aggiornato, orario non salvato: {error}",overtimeAllowed:"Permesso straordinari",overtimeNote:"Con permesso, attesa fino a 3 ore prima del prossimo inizio.",autoClockOut:"Uscita automatica",autoClockOutWarning:"Avviso uscita automatica",autoClockOutWarningText:"{name} non ha segnato l'uscita a {branch} il {date}; uscita automatica a fine orario."},
+    tl:{workingHoursTitle:"Oras ng trabaho",workingHoursOrgDefault:"Default ng organisasyon",workingHoursBranch:"Oras ng departamento",workingHoursNote:"Kung walang clock-out sa pagtatapos, clock-out ay sa oras na iyon, namumula ang record at binabalaan ang manager. May overtime permission, maghihintay hanggang 3 oras bago ang susunod na simula.",workingHoursSave:"I-save ang oras",workingHoursSaved:"Na-save ang oras.",workingHoursClosed:"Sarado",workingHoursStart:"Simula",workingHoursEnd:"Tapos",workingHoursNotSet:"Hindi nakaset",workingHoursSetup:"Kailangan ang supabase/branch-working-hours.sql.",workingHoursBranchSaveFailed:"Na-update ang departamento, hindi na-save ang oras: {error}",overtimeAllowed:"Overtime permission",overtimeNote:"May permiso, maghihintay hanggang 3 oras bago ang susunod na simula.",autoClockOut:"Auto clock-out",autoClockOutWarning:"Babala sa auto clock-out",autoClockOutWarningText:"Hindi nag-clock-out si {name} sa {branch} noong {date}; auto clock-out sa pagtatapos ng oras."},
+    uk:{workingHoursTitle:"Робочі години",workingHoursOrgDefault:"За замовчуванням для організації",workingHoursBranch:"Робочі години відділу",workingHoursNote:"Якщо людина не відмітить вихід до кінця робочого часу, вихід ставиться на цей час, запис червоніє і менеджер попереджається. З дозволом на понаднормові — очікування до 3 годин перед наступним початком.",workingHoursSave:"Зберегти робочі години",workingHoursSaved:"Робочі години збережено.",workingHoursClosed:"Зачинено",workingHoursStart:"Початок",workingHoursEnd:"Кінець",workingHoursNotSet:"Не задано",workingHoursSetup:"Потрібне оновлення supabase/branch-working-hours.sql.",workingHoursBranchSaveFailed:"Відділ оновлено, години не збережено: {error}",overtimeAllowed:"Дозвіл на понаднормові",overtimeNote:"З дозволом очікування до 3 годин перед наступним початком.",autoClockOut:"Автоматичний вихід",autoClockOutWarning:"Попередження про автоматичний вихід",autoClockOutWarningText:"{name} не відмітив вихід у {branch} {date}; автоматичний вихід поставлено на кінець робочого часу."}
+  };
+
   /* Davoud Dec 30: «همیشه باید این باشد» — every save/action
      button gives visible feedback under itself. */
   var FEEDBACK_STR={
@@ -592,7 +611,7 @@
     tl:{actionWorking:"Pinoproseso…",actionSaved:"Na-save.",actionTimeout:"Walang sagot ang server. Suriin ang connection at subukan ulit."},
     uk:{actionWorking:"Виконується…",actionSaved:"Збережено.",actionTimeout:"Сервер не відповів. Перевірте з’єднання і спробуйте ще раз."}
   };
-  function t(k) { return (LOCATION_STR[lang()] && LOCATION_STR[lang()][k]) || (FEEDBACK_STR[lang()] && FEEDBACK_STR[lang()][k]) || (PAY_PERIOD_STR[lang()] && PAY_PERIOD_STR[lang()][k]) || (REPORT_ALL_STR[lang()] && REPORT_ALL_STR[lang()][k]) || (SALE_DELIVERY_STR[lang()] && SALE_DELIVERY_STR[lang()][k]) || (PHOTO_SHARE_STR[lang()] && PHOTO_SHARE_STR[lang()][k]) || (MAP_PICKER_STR[lang()] && MAP_PICKER_STR[lang()][k]) || (PASSWORD_RESET_STR[lang()] && PASSWORD_RESET_STR[lang()][k]) || (SPECIAL_COMMISSION_STR[lang()] && SPECIAL_COMMISSION_STR[lang()][k]) || (DUPLICATE_INVITE_STR[lang()] && DUPLICATE_INVITE_STR[lang()][k]) || (UI14B_STR[lang()] && UI14B_STR[lang()][k]) || (UI14_STR[lang()] && UI14_STR[lang()][k]) || (MSG_BOX_STR[lang()] && MSG_BOX_STR[lang()][k]) || (PROMOTE_MANAGER_STR[lang()] && PROMOTE_MANAGER_STR[lang()][k]) || (INVITE_NOTICE_STR[lang()] && INVITE_NOTICE_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || MAP_PICKER_STR.en[k] || MSG_BOX_STR.en[k] || PROMOTE_MANAGER_STR.en[k] || INVITE_NOTICE_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || DUPLICATE_INVITE_STR.en[k] || PASSWORD_RESET_STR.en[k] || k; }
+  function t(k) { return (WORKING_HOURS_STR[lang()] && WORKING_HOURS_STR[lang()][k]) || (LOCATION_STR[lang()] && LOCATION_STR[lang()][k]) || (FEEDBACK_STR[lang()] && FEEDBACK_STR[lang()][k]) || (PAY_PERIOD_STR[lang()] && PAY_PERIOD_STR[lang()][k]) || (REPORT_ALL_STR[lang()] && REPORT_ALL_STR[lang()][k]) || (SALE_DELIVERY_STR[lang()] && SALE_DELIVERY_STR[lang()][k]) || (PHOTO_SHARE_STR[lang()] && PHOTO_SHARE_STR[lang()][k]) || (MAP_PICKER_STR[lang()] && MAP_PICKER_STR[lang()][k]) || (PASSWORD_RESET_STR[lang()] && PASSWORD_RESET_STR[lang()][k]) || (SPECIAL_COMMISSION_STR[lang()] && SPECIAL_COMMISSION_STR[lang()][k]) || (DUPLICATE_INVITE_STR[lang()] && DUPLICATE_INVITE_STR[lang()][k]) || (UI14B_STR[lang()] && UI14B_STR[lang()][k]) || (UI14_STR[lang()] && UI14_STR[lang()][k]) || (MSG_BOX_STR[lang()] && MSG_BOX_STR[lang()][k]) || (PROMOTE_MANAGER_STR[lang()] && PROMOTE_MANAGER_STR[lang()][k]) || (INVITE_NOTICE_STR[lang()] && INVITE_NOTICE_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || MAP_PICKER_STR.en[k] || MSG_BOX_STR.en[k] || PROMOTE_MANAGER_STR.en[k] || INVITE_NOTICE_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || DUPLICATE_INVITE_STR.en[k] || PASSWORD_RESET_STR.en[k] || k; }
   function isSamePasswordError(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -686,7 +705,7 @@
   function setPayPeriodStage(s){ payPeriodStage=s;
     if(window.console)console.error("pay-period stage",s);
     if(actionFeedback)insertActionFeedback(); }
-  var ACTION_BUTTONS = "#orgPayPeriodSave,#orgLocationSave,"+
+  var ACTION_BUTTONS = "#orgPayPeriodSave,#orgLocationSave,#orgWorkingHoursSave,"+
     "[data-save-pay-period],[data-save-financial],#branchSave,"+
     "[data-save-org],[data-save-member],[data-save-access-card],"+
     "[data-save-photo-location],#accessMatrixSave,#customRoleSave,"+
@@ -2500,6 +2519,10 @@
           t(inhP.source==="branch"?"payPeriodInheritBranch":
             "payPeriodInheritOrg"),
           payPeriodDraftKey("person",m.membership_id||m.id))+
+        '<label class="checkRow"><input type="checkbox" id="financialEditOvertime"'+
+        (overtimeAllowedOf(m)?" checked":"")+'><span>'+
+        esc(t("overtimeAllowed"))+"</span></label>"+
+        '<p class="small">'+esc(t("overtimeNote"))+"</p>"+
         '<button class="bigBtn teal" type="button" '+
         'data-save-pay-period="'+esc(id)+'">'+
         t("payPeriodSave")+'</button></div></div>';
@@ -2949,6 +2972,11 @@
         return payPeriodEqual(fresh&&fresh.pay_period,period);});};
     setPayPeriodStage("dispatch");
     savePayPeriodRpc(rpc,callFn,verifyFn).then(function(saved){
+      var otEl=kind==="person"?document.getElementById("financialEditOvertime"):null;
+      if(otEl)return WGSupa.setMemberOvertime(id,otEl.checked)
+        .then(function(){return saved;});
+      return saved;
+    }).then(function(saved){
       setPayPeriodStage("response");
       if(saved&&typeof saved==="object")
         period=normalizePayPeriod(saved)||period;
@@ -3377,6 +3405,212 @@
       msgSeq++;msg=locationSaveError(e);msgErr=true;render();
     });
   }
+
+  /* Davoud Dec 30: «ساعت کاری برای هر بخش» — org default in
+     payroll_rules.workingHours, branch override in
+     branches.working_hours (null = همان پیش‌فرض مجموعه).
+     No clock-out by branch end -> auto clock-out stamped at
+     that end, red record, manager warning. Overtime permission
+     waits until 3 hours before the NEXT working-hours start
+     («یک روز نه تا یک ۳ ساعت مانده به شروع ساعت کاری»). */
+  var overtimeRows=[], autoClockWarnings=[];
+  function normalizeWorkingHours(v){
+    if(!v||typeof v!=="object"||!v.days||typeof v.days!=="object")
+      return null;
+    var days={},any=false;
+    for(var d=0;d<7;d++){
+      var x=v.days[String(d)];
+      if(!x){days[String(d)]=null;continue;}
+      var s=String(x.start||""),e=String(x.end||"");
+      if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(s)||
+         !/^([01]\d|2[0-3]):[0-5]\d$/.test(e)||s===e)return null;
+      days[String(d)]={start:s,end:e};any=true;
+    }
+    return any?{days:days}:null;
+  }
+  function defaultWorkingHours(){
+    var days={};
+    for(var d=0;d<7;d++)
+      days[String(d)]=(d===0||d===6)?null:{start:"09:00",end:"17:00"};
+    return {days:days};
+  }
+  function orgWorkingHours(o){
+    return normalizeWorkingHours(o&&o.payroll_rules&&
+      o.payroll_rules.workingHours);
+  }
+  function branchWorkingHoursRaw(b){
+    return normalizeWorkingHours(b&&b.working_hours);
+  }
+  function effectiveBranchWorkingHours(o,b){
+    return branchWorkingHoursRaw(b)||orgWorkingHours(o);
+  }
+  function workingHoursSummary(hours){
+    hours=normalizeWorkingHours(hours);
+    if(!hours)return t("workingHoursNotSet");
+    var today=hours.days[String(new Date().getDay())];
+    return weekdayLabel(new Date().getDay())+": "+
+      (today?today.start+"–"+today.end:t("workingHoursClosed"));
+  }
+  function whAt(date,hhmm,addDays){
+    var p=hhmm.split(":");
+    return new Date(date.getFullYear(),date.getMonth(),
+      date.getDate()+(addDays||0),Number(p[0]),Number(p[1]),0,0);
+  }
+  /* Pure decision mirror of the server sweep (local time here;
+     server uses the organization timezone). */
+  function autoClockDecision(hours,clockIn,now,overtime){
+    hours=normalizeWorkingHours(hours);
+    if(!hours||!clockIn)return null;
+    clockIn=new Date(clockIn); now=now?new Date(now):new Date();
+    var end=null;
+    for(var off=0;off<8&&!end;off++){
+      var day=new Date(clockIn.getFullYear(),clockIn.getMonth(),
+        clockIn.getDate()+off);
+      var spec=hours.days[String(day.getDay())];
+      if(!spec){
+        if(off===0)end=whAt(day,"00:00",1);
+        continue;
+      }
+      var cand=whAt(day,spec.end,spec.end<=spec.start?1:0);
+      if(cand>clockIn)end=cand;
+    }
+    if(!end)return null;
+    var deadline=end;
+    if(overtime){
+      for(var k=0;k<15;k++){
+        var d2=new Date(end.getFullYear(),end.getMonth(),
+          end.getDate()+k);
+        var sp=hours.days[String(d2.getDay())];
+        if(!sp)continue;
+        var start=whAt(d2,sp.start,0);
+        if(start>end){
+          deadline=new Date(start.getTime()-3*3600000);
+          if(deadline<end)deadline=end;
+          break;
+        }
+      }
+    }
+    return {end:end,deadline:deadline,due:now>=deadline};
+  }
+  function workingHoursEditorHtml(prefix,raw,inheritHours,inheritLabel){
+    var cur=normalizeWorkingHours(raw);
+    var base=cur||normalizeWorkingHours(inheritHours)||
+      defaultWorkingHours();
+    var mode=inheritHours?(cur?"custom":"inherit"):"custom";
+    var attr=' data-working-hours-editor="'+prefix+'"';
+    var html="";
+    if(inheritHours||inheritLabel){
+      html+='<label class="f">'+esc(t("workingHoursTitle"))+'</label>'+
+        choiceHtml(prefix+"Mode",[
+          {value:"inherit",label:inheritLabel},
+          {value:"custom",label:t("payPeriodCustom")}],
+          mode,attr,t("workingHoursTitle"))+
+        '<p class="small">'+esc(t("payPeriodEffective"))+": "+
+        esc(workingHoursSummary(cur||inheritHours))+
+        (cur?"":" ("+esc(t("payPeriodInherited"))+")")+"</p>";
+    }
+    html+='<div id="'+prefix+'CustomWrap"'+
+      ((inheritHours||inheritLabel)&&mode==="inherit"?" hidden":"")+'>';
+    [1,2,3,4,5,6,0].forEach(function(d){
+      var spec=base.days[String(d)];
+      html+='<div class="workingHoursRow" data-wh-row="'+d+'">'+
+        '<span class="workingHoursDay">'+esc(weekdayLabel(d))+'</span>'+
+        '<label class="checkRow workingHoursClosed"><input type="checkbox" id="'+
+        prefix+"Closed"+d+'"'+attr+(spec?"":" checked")+'><span>'+
+        esc(t("workingHoursClosed"))+"</span></label>"+
+        '<input type="time" dir="ltr" id="'+prefix+"Start"+d+'"'+attr+
+        ' aria-label="'+esc(t("workingHoursStart"))+'" value="'+
+        esc(spec?spec.start:"09:00")+'"'+(spec?"":" disabled")+'>'+
+        '<input type="time" dir="ltr" id="'+prefix+"End"+d+'"'+attr+
+        ' aria-label="'+esc(t("workingHoursEnd"))+'" value="'+
+        esc(spec?spec.end:"17:00")+'"'+(spec?"":" disabled")+"></div>";
+    });
+    return html+"</div>";
+  }
+  function syncWorkingHoursEditor(prefix){
+    var modeEl=document.getElementById(prefix+"Mode");
+    var custom=document.getElementById(prefix+"CustomWrap");
+    if(custom)custom.hidden=!!(modeEl&&modeEl.value==="inherit");
+    for(var d=0;d<7;d++){
+      var closed=document.getElementById(prefix+"Closed"+d);
+      var s=document.getElementById(prefix+"Start"+d);
+      var e=document.getElementById(prefix+"End"+d);
+      if(closed&&s)s.disabled=closed.checked;
+      if(closed&&e)e.disabled=closed.checked;
+    }
+  }
+  function readWorkingHoursEditor(prefix,allowInherit){
+    var modeEl=document.getElementById(prefix+"Mode");
+    if(allowInherit&&modeEl&&modeEl.value==="inherit")return null;
+    var days={};
+    for(var d=0;d<7;d++){
+      var closed=document.getElementById(prefix+"Closed"+d);
+      if(closed&&closed.checked){days[String(d)]=null;continue;}
+      var s=(document.getElementById(prefix+"Start"+d)||{}).value||"";
+      var e=(document.getElementById(prefix+"End"+d)||{}).value||"";
+      if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(s)||
+         !/^([01]\d|2[0-3]):[0-5]\d$/.test(e)||s===e){
+        var err=new Error(t("workingHoursTitle"));
+        err.fieldId=prefix+(s===e?"End":"Start")+d; throw err;
+      }
+      days[String(d)]={start:s,end:e};
+    }
+    return {days:days};
+  }
+  function workingHoursSaveError(e){
+    return /working_hours|workingHours|set_org_working|set_branch_working|overtime|auto_clock|schema cache|function/i
+      .test((e&&e.message)||"")?t("workingHoursSetup"):friendly(e);
+  }
+  function workingHoursSettingsHtml(o){
+    if(!canSetPayPeriod(o))return "";
+    var body='<p class="small">'+esc(t("workingHoursNote"))+"</p>"+
+      "<h3>"+esc(t("workingHoursOrgDefault"))+"</h3>"+
+      workingHoursEditorHtml("orgWorkingHours",orgWorkingHours(o),
+        null,"")+
+      '<button class="bigBtn teal" type="button" id="orgWorkingHoursSave">'+
+      esc(t("workingHoursSave"))+"</button>";
+    return '<section class="card" id="workingHoursSettings" data-no-fold="1">'+
+      memberNestedFold("workingHoursFold",t("workingHoursTitle"),body,true)+
+      "</section>";
+  }
+  function saveOrgWorkingHours(){
+    var o=selectedOrg(); if(!o||!canSetPayPeriod(o))return;
+    var hours;
+    try{hours=readWorkingHoursEditor("orgWorkingHours",false);}
+    catch(e){fieldError(e.fieldId||"orgWorkingHoursStart1",e.message);return;}
+    WGSupa.setOrgWorkingHours(o.id,hours).then(function(saved){
+      var landed=normalizeWorkingHours(saved)||hours;
+      o.payroll_rules=Object.assign({},o.payroll_rules||{},
+        {workingHours:landed});
+      msgSeq++;msg=t("workingHoursSaved");msgErr=false;
+      lastActionAnchor="#orgWorkingHoursSave";
+      lastActionSection="workingHoursSettings";render();
+      return loadOrgData({preserveMsg:true}).catch(function(){});
+    }).then(render).catch(function(e){
+      msgSeq++;msg=workingHoursSaveError(e);msgErr=true;render();
+    });
+  }
+  function overtimeAllowedOf(m){
+    if(!m)return false;
+    if(typeof m.overtime_allowed==="boolean")return m.overtime_allowed;
+    var id=m.membership_id||m.id;
+    var row=(overtimeRows||[]).find(function(x){
+      return x.membership_id===id;});
+    return !!(row&&row.overtime_allowed);
+  }
+  function autoClockWarningsHtml(o){
+    if(!canSetPayPeriod(o)||!autoClockWarnings.length)return "";
+    return '<section class="card autoWarningCard" data-no-fold="1"><h2>'+
+      esc(t("autoClockOutWarning"))+"</h2>"+
+      autoClockWarnings.map(function(w){
+        return '<p class="msg err" role="alert">'+
+          esc(t("autoClockOutWarningText")
+            .replace("{name}",w.member_name||"")
+            .replace("{branch}",w.branch_name||"")
+            .replace("{date}",w.record_date||""))+"</p>";
+      }).join("")+"</section>";
+  }
+
   function payPeriodSettingsHtml(o){
     if(!canSetPayPeriod(o))return "";
     var orgRaw=normalizePayPeriod(o.payroll_rules&&o.payroll_rules.payPeriod);
@@ -3770,10 +4004,11 @@
         (person.can_delete?'<button class="smallBtn danger" type="button" data-delete-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("deleteBranch"))+'</button>':"")+'</div>':"";
       var recorder=recordedByName(r);
       var photos=clockPhotoPaths(r);
-      return '<article class="clockRecord"><div class="clockRecordHead"><strong dir="ltr">'+esc(r.record_date||"")+'</strong><strong dir="ltr">'+(h==null?"—":h.toFixed(2))+' '+esc(t("clockHours"))+'</strong></div>'+
+      return '<article class="clockRecord'+(r.auto_clock_out?' autoClockOut':'')+'"><div class="clockRecordHead"><strong dir="ltr">'+esc(r.record_date||"")+'</strong><strong dir="ltr">'+(h==null?"—":h.toFixed(2))+' '+esc(t("clockHours"))+'</strong></div>'+
         '<div class="clockRecordPunches">'+
         clockPunchHtml(t("clockIn"),clockTime(r.clock_in),t("photoIn"),photos.inPath,r.clock_in_lat!=null?r.clock_in_lat:(!r.clock_out?r.lat:null),r.clock_in_lng!=null?r.clock_in_lng:(!r.clock_out?r.lng:null),t("mapIn"),r.branch_id,{person:reportPersonName(o),date:r.record_date||"",time:clockTime(r.clock_in),kind:"in"})+
         clockPunchHtml(t("clockOut"),clockTime(r.clock_out),t("photoOut"),photos.outPath,r.clock_out_lat!=null?r.clock_out_lat:(r.clock_out?r.lat:null),r.clock_out_lng!=null?r.clock_out_lng:(r.clock_out?r.lng:null),t("mapOut"),r.branch_id,{person:reportPersonName(o),date:r.record_date||"",time:clockTime(r.clock_out),kind:"out"})+'</div>'+
+        (r.auto_clock_out?'<div class="clockRecordMeta"><span class="autoClockBadge">'+esc(t("autoClockOut"))+'</span></div>':"")+
         ((branchName[r.branch_id]||recorder)?'<div class="clockRecordMeta">'+(branchName[r.branch_id]?'<span>'+esc(t("branches"))+': <bdi>'+esc(branchName[r.branch_id])+'</bdi></span>':"")+
         (recorder?'<span>'+esc(t("manualRecordedBy"))+': <bdi>'+esc(recorder)+'</bdi></span>':"")+'</div>':"")+
         actions+'</article>';
@@ -4556,7 +4791,7 @@
         (clockPhotoPreview.error?'<div class="msg err" role="status">'+esc(friendly(clockPhotoPreview.error))+'</div>':'')+
         '<button class="bigBtn teal" id="clockPhotoKeepBtn" type="button">'+esc(t("clockPhotoKeep"))+'</button>'+
         '<button class="bigBtn light" id="clockPhotoRetakeBtn" type="button">'+esc(t("clockPhotoRetake"))+'</button></div>';
-    return '<section class="card" id="clockCard" data-no-fold="1"><h2>'+esc(t("clockTitle"))+'</h2>'+
+    return autoClockWarningsHtml(o)+'<section class="card" id="clockCard" data-no-fold="1"><h2>'+esc(t("clockTitle"))+'</h2>'+
       '<p class="small">'+esc(clockTodayKey())+'</p><div class="clockStatus">'+esc(status)+'</div>'+branchHtml+
       '<button class="bigBtn '+(open?"clockOutBtn":"clockInBtn")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+esc(t(open?"clockOut":"clockIn"))+'</button>'+previewHtml+'</section>'+saleFormHtml(o);
   }
@@ -4600,7 +4835,7 @@
     /* Davoud Dec 23: گزارشات مالی and فهرست اعضا both stand
        outside as separate uniform boxes; شخص is inside
        گزارشات مالی, at the top of its body. */
-    return memberNestedFold("reportFinancialReportsFold",
+    return autoClockWarningsHtml(o)+memberNestedFold("reportFinancialReportsFold",
         t("financialReportsTitle"),
         reportPersonHtml(o)+reportPeriodHtml(o)+
         memberNestedFold("reportClockFold",t("clockTitle"),
@@ -5402,7 +5637,12 @@
           t(inh.source==="branch"?"payPeriodInheritBranch":
             "payPeriodInheritOrg"),
           payPeriodDraftKey("person",m.membership_id||m.id));
-      })();
+      })()+
+      (canSetPayPeriodFor(m)?
+        '<label class="checkRow"><input type="checkbox" id="'+
+        prefix+'Overtime"'+(overtimeAllowedOf(m)?" checked":"")+
+        '><span>'+esc(t("overtimeAllowed"))+"</span></label>"+
+        '<p class="small">'+esc(t("overtimeNote"))+"</p>":"");
   }
   function readMemberPay(prefix){
     prefix=prefix||"memberEdit";
@@ -8002,7 +8242,7 @@
     /* Davoud Dec 23: افزودن بخش inside بخش‌ها fold only; its
        heading must not make a sibling fold visible while closed. */
     var branchPage=listPage("branches",branchRows,editingBranch&&editingBranch.id); var list=branchPage.rows.length?branchPage.rows.map(function(b){
-      return '<div class="branchRow" data-branch-row="'+esc(b.id)+'"><div class="branchInfo"><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small"><span dir="ltr" style="text-align:left">'+esc(b.address||"")+'</span>'+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||50)+' m · '+esc(WGInvite.languageLabel(lang(),branchLanguageFor(b,o)||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null))+'</div><div class="small">'+esc(t("payPeriodTitle"))+': '+esc(payPeriodSummary(branchPayPeriodRaw(b)||orgPayPeriod(o)))+' ('+esc(t(branchPayPeriodRaw(b)?"payPeriodCustom":"payPeriodInherited"))+')</div><div class="small">'+esc(t("locationTitle"))+': '+esc(locationSummary(effectiveBranchLocation(o,b)))+' ('+esc(t(branchLocationRaw(b)?"payPeriodCustom":"payPeriodInherited"))+')</div></div>'+
+      return '<div class="branchRow" data-branch-row="'+esc(b.id)+'"><div class="branchInfo"><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small"><span dir="ltr" style="text-align:left">'+esc(b.address||"")+'</span>'+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||50)+' m · '+esc(WGInvite.languageLabel(lang(),branchLanguageFor(b,o)||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null))+'</div><div class="small">'+esc(t("payPeriodTitle"))+': '+esc(payPeriodSummary(branchPayPeriodRaw(b)||orgPayPeriod(o)))+' ('+esc(t(branchPayPeriodRaw(b)?"payPeriodCustom":"payPeriodInherited"))+')</div><div class="small">'+esc(t("locationTitle"))+': '+esc(locationSummary(effectiveBranchLocation(o,b)))+' ('+esc(t(branchLocationRaw(b)?"payPeriodCustom":"payPeriodInherited"))+')</div><div class="small">'+esc(t("workingHoursTitle"))+': '+esc(workingHoursSummary(effectiveBranchWorkingHours(o,b)))+' ('+esc(t(branchWorkingHoursRaw(b)?"payPeriodCustom":"payPeriodInherited"))+')</div></div>'+
       '<span class="branchActions"><button class="smallBtn branchShowMap" type="button" data-show-branch-map="'+esc(b.id)+'">'+t("showOnMap")+'</button>'+
       (canWriteBranchRow(b)?'<button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button><button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button>':'')+
       '</span><p class="msg err branchMapNoCoords" data-branch-map-msg="'+esc(b.id)+'" role="status" hidden></p></div>';
@@ -8034,6 +8274,11 @@
         '<p class="small langHelp">'+esc(t("locationNote"))+"</p>"+
         locationEditorHtml("branchLocation",branchLocationRaw(editingBranch),
           orgLocation(o),t("payPeriodInheritOrg")):"")+
+      (editingBranch&&canSetPayPeriod(o)?"<h3>"+esc(t("workingHoursBranch"))+"</h3>"+
+        '<p class="small langHelp">'+esc(t("workingHoursNote"))+"</p>"+
+        workingHoursEditorHtml("branchWorkingHours",
+          branchWorkingHoursRaw(editingBranch),orgWorkingHours(o),
+          t("payPeriodInheritOrg")):"")+
       '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
     /* 5.64/DEV 3.72: never force the branch edit fold open on
@@ -8051,7 +8296,7 @@
     if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
     if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
     if(orgTab==="definitions"&&o&&canSeeDefinitionsTab())
-      return (canManageBranches()?branchesPanelHtml(o):"")+locationSettingsHtml(o)+payPeriodSettingsHtml(o)+specialCommissionHtml(o)+accessHtml(o);
+      return (canManageBranches()?branchesPanelHtml(o):"")+locationSettingsHtml(o)+payPeriodSettingsHtml(o)+workingHoursSettingsHtml(o)+specialCommissionHtml(o)+accessHtml(o);
     if(orgTab==="definitions"&&o){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
       /* Davoud Dec 23: تنظیمات تم ظاهری و دکمه حالت برنامه‌نویس است؛
@@ -8929,6 +9174,8 @@
     updatePwState();
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
     if ((b = document.getElementById("orgLocationSave"))) b.onclick = saveOrgLocation;
+    if ((b = document.getElementById("orgWorkingHoursSave"))) b.onclick = saveOrgWorkingHours;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-working-hours-editor]"),function(el){el.addEventListener("change",function(){syncWorkingHoursEditor(el.getAttribute("data-working-hours-editor"));});});
     Array.prototype.forEach.call(document.querySelectorAll("[data-location-editor]"),function(el){el.addEventListener("change",function(){syncLocationEditor(el.getAttribute("data-location-editor"));});});
     if ((b = document.getElementById("createOrgToggle"))) b.onclick = function(){ createOrgOpen=true; render(); };
     /* bottom nav clicks: delegated on host (see click capture) */
@@ -9264,7 +9511,7 @@
     };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-financial");editingFinancialId=editingFinancialId===id?null:id;render();if(editingFinancialId)scrollToEditSelector("#userFinancialSettings");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-financial]"),function(btn){btn.onclick=function(){editingFinancialId=null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay,period,hasPeriod=false;try{pay=readMemberPay("financialEdit");if(canSetPayPeriodFor(m)&&document.getElementById("financialEditPayPeriodType")){period=readPayPeriodEditor("financialEditPayPeriod",true);hasPeriod=true;}}catch(e){if(e.fieldId)fieldError(e.fieldId,e.message);else{msgSeq++;msg=e.message;msgErr=true;render();}return;}btn.disabled=true;financialSaveBusy=true;var ppDraftKey=payPeriodDraftKey("person",id);if(hasPeriod)capturePayPeriodDraft("financialEditPayPeriod",ppDraftKey);WGSupa.setMemberPaySettings(id,pay).then(function(){return hasPeriod?savePayPeriodRpc("set_member_pay_period",function(){return WGSupa.setMemberPayPeriod(id,period);},function(){var o2=activeOrg();return WGSupa.payPeriods(o2&&o2.id).then(function(rows){var fresh=(rows||[]).find(function(x){return x.membership_id===id;});return payPeriodEqual(fresh&&fresh.pay_period,period);});}):null;}).then(function(savedPeriod){if(hasPeriod){if(savedPeriod&&typeof savedPeriod==="object")period=normalizePayPeriod(savedPeriod);clearPayPeriodDraft(ppDraftKey);if(period)payPeriodRows[id]=period;else delete payPeriodRows[id];payPeriodPersonKey="";}m.pay_settings=Object.assign({},pay,hasPeriod&&period?{payPeriod:period}:{});if(hasPeriod&&!period)delete m.pay_settings.payPeriod;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;financialSaveBusy=false;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;render();return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){financialSaveBusy=false;msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay,period,hasPeriod=false;try{pay=readMemberPay("financialEdit");if(canSetPayPeriodFor(m)&&document.getElementById("financialEditPayPeriodType")){period=readPayPeriodEditor("financialEditPayPeriod",true);hasPeriod=true;}}catch(e){if(e.fieldId)fieldError(e.fieldId,e.message);else{msgSeq++;msg=e.message;msgErr=true;render();}return;}btn.disabled=true;financialSaveBusy=true;var ppDraftKey=payPeriodDraftKey("person",id);if(hasPeriod)capturePayPeriodDraft("financialEditPayPeriod",ppDraftKey);WGSupa.setMemberPaySettings(id,pay).then(function(){var ot=document.getElementById("financialEditOvertime");return ot&&canSetPayPeriodFor(m)?WGSupa.setMemberOvertime(id,ot.checked).then(function(){m.overtime_allowed=ot.checked;}):null;}).then(function(){return hasPeriod?savePayPeriodRpc("set_member_pay_period",function(){return WGSupa.setMemberPayPeriod(id,period);},function(){var o2=activeOrg();return WGSupa.payPeriods(o2&&o2.id).then(function(rows){var fresh=(rows||[]).find(function(x){return x.membership_id===id;});return payPeriodEqual(fresh&&fresh.pay_period,period);});}):null;}).then(function(savedPeriod){if(hasPeriod){if(savedPeriod&&typeof savedPeriod==="object")period=normalizePayPeriod(savedPeriod);clearPayPeriodDraft(ppDraftKey);if(period)payPeriodRows[id]=period;else delete payPeriodRows[id];payPeriodPersonKey="";}m.pay_settings=Object.assign({},pay,hasPeriod&&period?{payPeriod:period}:{});if(hasPeriod&&!period)delete m.pay_settings.payPeriod;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;financialSaveBusy=false;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;render();return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){financialSaveBusy=false;msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-pay-period-editor]"),function(el){
       var sync=function(){
         syncPayPeriodEditor(el.getAttribute("data-pay-period-editor"),
@@ -9533,7 +9780,7 @@
     claim=claim.catch(function(e){
       if(window.console)console.error("claim invitee links",e); });
     return claim.then(function(){
-      var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[]; orgMemberRows=[]; inviteMemberRows=[]; inviteMemberLoadFailed=false; payItemRows=[]; payItemTargets=[]; editingPayItemId=""; manualClockTargets=[]; manualClockRows=[]; editingManualClockId=""; photoPolicyRows=[]; locationPolicyRows=[]; geofencePolicyRows=[]; financialRows=[]; financialLoadFailed=false; specialCommissionRows=[];
+      var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[]; orgMemberRows=[]; inviteMemberRows=[]; inviteMemberLoadFailed=false; payItemRows=[]; payItemTargets=[]; editingPayItemId=""; manualClockTargets=[]; manualClockRows=[]; editingManualClockId=""; photoPolicyRows=[]; locationPolicyRows=[]; geofencePolicyRows=[]; financialRows=[]; financialLoadFailed=false; specialCommissionRows=[]; overtimeRows=[]; autoClockWarnings=[];
       var jobs=[];
       if(o && WGSupa.isUuid(o.id) && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
         var branchJob=canSeeBranches()?WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){branchRows=[];if(!preserveMsg){lastActionAnchor="#branchSave";lastActionSection="branchesCard";msgSeq++;msg=friendly(e);msgErr=true;}}):Promise.resolve();
@@ -9560,8 +9807,24 @@
         if(!isProgramManager()) jobs.push(WGSupa.financialMembers(o.id).then(function(r){financialRows=r||[];financialLoadFailed=false;var self=financialRows.find(function(m){return m.is_self;});if(self&&o.membership)o.membership.pay_settings=self.pay_settings;}).catch(function(){financialRows=[];financialLoadFailed=!(o.membership&&o.membership.pay_settings);}));
         var payPeriodJob=WGSupa.payPeriods(o.id).then(function(r){payPeriodRows={};(r||[]).forEach(function(x){if(x.pay_period)payPeriodRows[x.membership_id]=x.pay_period;});}).catch(function(e){payPeriodRows={};if(window.console)console.error("pay_periods load",e);});
         jobs.push(payPeriodJob);
+        var autoClockJob=Promise.resolve();
+        if(canClock()&&!isProgramManager()){
+          autoClockJob=WGSupa.autoClockOutSweep(o.id)
+            .catch(function(e){if(window.console)console.error("auto clock-out sweep",e);})
+            .then(function(){
+              return Promise.all([
+                WGSupa.overtimeMembers(o.id).then(function(r){
+                  overtimeRows=r||[];}).catch(function(){overtimeRows=[];}),
+                canSetPayPeriod(o)?WGSupa.autoClockOutWarnings(o.id)
+                  .then(function(r){autoClockWarnings=r||[];})
+                  .catch(function(){autoClockWarnings=[];})
+                  :Promise.resolve()
+              ]);
+            });
+          jobs.push(autoClockJob);
+        }
         if(!isProgramManager()) jobs.push(WGSupa.specialCommissions(o.id).then(function(r){specialCommissionRows=r||[];}).catch(function(){specialCommissionRows=[];}));
-        if(canClock()) jobs.push(Promise.all([branchJob,payPeriodJob]).then(function(){
+        if(canClock()) jobs.push(Promise.all([branchJob,payPeriodJob,autoClockJob]).then(function(){
           return canReportOthers(o)?
           loadReportPeople().then(function(){
             return Promise.all([loadClockRows(),loadPayItems()]);
@@ -9619,6 +9882,13 @@
       !!document.getElementById("branchLocationMode");
     var branchLoc=hasLocation?
       readLocationEditor("branchLocation",true):null;
+    var hasWorkingHours=wasEdit&&canSetPayPeriod(o)&&
+      !!document.getElementById("branchWorkingHoursMode");
+    var branchHours=null;
+    if(hasWorkingHours){
+      try{branchHours=readWorkingHoursEditor("branchWorkingHours",true);}
+      catch(e){fieldError(e.fieldId||"branchWorkingHoursStart1",e.message);return;}
+    }
     var branchError=function(e){
       return /default_language|branches_default_language/i.test(e.message||"")?t("reportPhotoLanguageSetup"):/branches_kind_check|check constraint/i.test(e.message||"")?t("deptSetup"):friendly(e);};
     branchSaveBusy=true;
@@ -9663,6 +9933,20 @@
           });
         });
       }
+      if(hasWorkingHours){
+        chain=chain.then(function(){
+          return WGSupa.setBranchWorkingHours(branchId,branchHours)
+          .then(function(saved){
+            var landed=normalizeWorkingHours(saved);
+            if(branchHours&&!landed)
+              throw new Error("working_hours_not_landed");
+            var br=(branchRows||[]).find(function(x){return x.id===branchId;});
+            if(br)br.working_hours=branchHours;
+          }).catch(function(e){
+            e.branchPart="workingHours"; throw e;
+          });
+        });
+      }
       return chain.then(function(){
         branchSaveBusy=false;clearBranchMapGoogleDraft();
         clearPayPeriodDraft(payPeriodDraftKey("branch",branchId));
@@ -9674,7 +9958,10 @@
         branchSaveBusy=false;
         /* Branch fields saved, one part did not: say so plainly,
            keep the edit form open for retry. */
-        msgSeq++;msg=e.branchPart==="location"?
+        msgSeq++;msg=e.branchPart==="workingHours"?
+          t("workingHoursBranchSaveFailed")
+            .replace("{error}",workingHoursSaveError(e)):
+          e.branchPart==="location"?
           t("branchLocationSaveFailed")
             .replace("{error}",locationSaveError(e)):
           t("branchPeriodSaveFailed")

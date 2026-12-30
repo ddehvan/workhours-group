@@ -1150,6 +1150,33 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/set_branch_location",
         { p_branch: branchId, p_location: location });
     },
+    setOrgWorkingHours: function (orgId, hours) {
+      return req("POST", "/rest/v1/rpc/set_org_working_hours",
+        { p_org: orgId, p_hours: hours });
+    },
+    setBranchWorkingHours: function (branchId, hours) {
+      return req("POST", "/rest/v1/rpc/set_branch_working_hours",
+        { p_branch: branchId, p_hours: hours });
+    },
+    overtimeMembers: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/overtime_members",
+        { p_org: orgId });
+    },
+    setMemberOvertime: function (membershipId, allowed) {
+      return req("POST", "/rest/v1/rpc/set_member_overtime",
+        { p_membership: membershipId, p_allowed: !!allowed });
+    },
+    autoClockOutSweep: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/auto_clock_out_sweep",
+        { p_org: orgId });
+    },
+    autoClockOutWarnings: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/auto_clock_out_warnings",
+        { p_org: orgId });
+    },
     setMemberPayPeriod: function (membershipId, period) {
       return req("POST", "/rest/v1/rpc/set_member_pay_period",
         { p_membership: membershipId, p_period: period });

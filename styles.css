@@ -805,3 +805,13 @@ details.sectionFold:not([open]):has(>summary .reportHeadingName),details.reportF
 summary:focus,button:focus,a:focus,[tabindex]:focus{outline:none}
 summary:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--th-accent2,#0e7c86);outline-offset:-3px;border-radius:14px}
 details>summary:focus-visible{border-radius:14px}
+
+/* 5.73: branch working hours + red auto clock-out */
+.workingHoursRow{display:grid;grid-template-columns:1fr auto 110px 110px;gap:8px;align-items:center;margin-top:10px}
+.workingHoursDay{font-weight:700}
+.workingHoursClosed{margin-top:0}
+.workingHoursRow input[type=time]{min-height:44px}
+@media(max-width:520px){.workingHoursRow{grid-template-columns:1fr auto}.workingHoursRow input[type=time]{width:100%}}
+.clockRecord.autoClockOut{border-color:#e5484d;background:#fff1f1}
+.autoClockBadge{color:#b42318;font-weight:800}
+.autoWarningCard{border:2px solid #e5484d;background:#fff1f1}
