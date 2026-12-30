@@ -432,7 +432,7 @@ details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOut
 
 /* Davoud Dec 23: compact professional report period controls —
    four periods in one segmented row, prev/range/next in one row. */
-.clockPeriodBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0 8px;padding:4px;border:2px solid var(--th-border);border-radius:15px;background:linear-gradient(135deg,var(--th-light),var(--th-soft))}
+.clockPeriodBar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 8px;padding:4px;border:2px solid var(--th-border);border-radius:15px;background:linear-gradient(135deg,var(--th-light),var(--th-soft))}
 .clockPeriodBar .smallBtn{margin:0;min-width:0;min-height:44px;padding:6px 3px;border:0;border-radius:11px;background:transparent;box-shadow:none;font-size:14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
 .clockPeriodBar .smallBtn.sel{background:linear-gradient(135deg,var(--th-accent),var(--th-accent2));color:#ffffff;box-shadow:0 3px 9px var(--th-shadow)}
 .clockPeriodNav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0 0 10px}
@@ -767,3 +767,5 @@ html[data-section-accent="1"] header{border-bottom-color:var(--th-accent)}
 details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOuterFold:not([open]),details.memberNestedFold:not([open]){min-height:54px;box-sizing:border-box}
 .sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary{min-height:0}
 .sectionFold>summary>h2,.sectionFold>summary>h3,.reportFold>summary>h2,.reportFold>summary>h3,.memberOuterFold>summary>h2,.memberNestedFold>summary>h3{min-height:0}
+
+.reportSearchWrap{margin:0 0 var(--panel-gap)}

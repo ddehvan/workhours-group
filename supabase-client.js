@@ -1299,11 +1299,21 @@ var WGSupa = (function () {
     reportRecords: function (orgId, from, to, branchId, userId) {
       if ((orgId && !isUuid(orgId)) || (branchId && !isUuid(branchId)) ||
           (userId && !isUuid(userId))) return Promise.resolve([]);
-      var q = "/rest/v1/records?select=*&record_date=gte." + encodeURIComponent(from) + "&record_date=lte." + encodeURIComponent(to) + "&order=record_date";
+      var q = "/rest/v1/records?select=*&record_date=gte." + encodeURIComponent(from) + "&record_date=lte." + encodeURIComponent(to) + "&order=record_date,id";
       q += orgId ? "&org_id=eq." + encodeURIComponent(orgId) : "&org_id=is.null";
       if (branchId) q += "&branch_id=eq." + encodeURIComponent(branchId);
       if (userId) q += "&user_id=eq." + encodeURIComponent(userId);
-      return req("GET", q);
+      /* Page past the PostgREST 1000-row cap (همه all-time report). */
+      var allRows = [], PAGE = 1000;
+      function nextPage(offset) {
+        return req("GET", q + "&limit=" + PAGE + "&offset=" + offset)
+          .then(function (rows) {
+            rows = rows || [];
+            allRows = allRows.concat(rows);
+            return rows.length === PAGE ? nextPage(offset + PAGE) : allRows;
+          });
+      }
+      return nextPage(0);
     },
     uploadClockPhoto: function (blob, path) {
       var u = api.user(); if (!u || !blob || !path)
@@ -1427,11 +1437,26 @@ var WGSupa = (function () {
     },
     reportPersonRecords: function (membershipId, from, to) {
       if (!isUuid(membershipId)) return Promise.resolve([]);
-      return req("POST",
-        "/rest/v1/rpc/report_person_records", {
-          p_membership: membershipId,
-          p_from: from, p_to: to
+      /* Page past the PostgREST 1000-row cap (همه all-time report). */
+      var allRows = [], PAGE = 1000;
+      function nextPage(offset) {
+        return req("POST",
+          "/rest/v1/rpc/report_person_records?limit=" + PAGE +
+            "&offset=" + offset, {
+            p_membership: membershipId,
+            p_from: from, p_to: to
+          }).then(function (rows) {
+            rows = rows || [];
+            allRows = allRows.concat(rows);
+            return rows.length === PAGE ? nextPage(offset + PAGE) : allRows;
+          });
+      }
+      return nextPage(0).catch(function (e) {
+        if (allRows.length) throw e;
+        return req("POST", "/rest/v1/rpc/report_person_records", {
+          p_membership: membershipId, p_from: from, p_to: to
         });
+      });
     },
     saveReportSale: function (id, membershipId, branchId,
                               date, invoice, amount, cash,
