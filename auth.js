@@ -2247,9 +2247,9 @@
       '<label class="f" for="editOrgName-'+id+'">'+t("orgName")+'</label><input id="editOrgName-'+id+'" name="organization" value="'+esc(o.name||"")+'" autocomplete="organization">'+
       '<label class="f">'+t("currency")+'</label>'+hybridChoiceHtml("editOrgCurrency-"+id,currencyOptions(o.currency||"CAD"),o.currency||"CAD",t("currency"))+
       '<label class="f">'+t("timezone")+'</label>'+hybridChoiceHtml("editOrgTz-"+id,timezoneOptions(o.timezone||"America/Toronto"),o.timezone||"America/Toronto",t("timezone"))+
-      '<label class="f">'+t("orgLanguage")+'</label><p class="small langHelp">'+t("orgLanguageNote")+'</p>'+hybridChoiceHtml("editOrgLanguage-"+id,inviteLangOptions(),orgLanguage(o)||defaultInviteLang(o),t("orgLanguage"))+
       "<h3>"+esc(t("locationTitle"))+"</h3>"+
       locationEditorHtml("editOrgLocation-"+id,normalizeLocation(o.payroll_rules&&o.payroll_rules.location),null,"")+
+      '<label class="f">'+t("orgLanguage")+'</label><p class="small langHelp">'+t("orgLanguageNote")+'</p>'+hybridChoiceHtml("editOrgLanguage-"+id,inviteLangOptions(),orgLanguage(o)||defaultInviteLang(o),t("orgLanguage"))+
       '<button class="bigBtn teal" type="button" data-save-org="'+id+'">'+t("saveOrg")+'</button></div>';
   }
   /* ورژن 2.58: one row per organization id in the list and the
@@ -2283,9 +2283,9 @@
       '<label class="f">' + t("orgName") + '</label><input id="newOrgName" name="organization" autocomplete="organization">' +
       '<label class="f">' + t("currency") + '</label>' + hybridChoiceHtml("newOrgCurrency", currencyOptions("CAD"), "CAD", t("currency")) +
       '<label class="f">' + t("timezone") + '</label>' + hybridChoiceHtml("newOrgTz", timezoneOptions("America/Toronto"), "America/Toronto", t("timezone")) +
-      '<label class="f">' + t("orgLanguage") + '</label><p class="small langHelp">' + t("orgLanguageNote") + '</p>' + hybridChoiceHtml("newOrgLanguage", inviteLangOptions(), WGInvite.LANGUAGES.indexOf(lang())>=0?lang():"en", t("orgLanguage")) +
       "<h3>" + esc(t("locationTitle")) + "</h3>" +
       locationEditorHtml("newOrgLocation", null, null, "") +
+      '<label class="f">' + t("orgLanguage") + '</label><p class="small langHelp">' + t("orgLanguageNote") + '</p>' + hybridChoiceHtml("newOrgLanguage", inviteLangOptions(), WGInvite.LANGUAGES.indexOf(lang())>=0?lang():"en", t("orgLanguage")) +
       '<label class="f">' + t("managerName") + '</label><input id="newOrgMgrName" name="manager-name" autocomplete="off">' +
       '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomplete="off">' +
       '<p class="small">' + t("managerDraftNote") + '</p>' +
