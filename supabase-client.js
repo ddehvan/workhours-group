@@ -1150,9 +1150,10 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/set_branch_location",
         { p_branch: branchId, p_location: location });
     },
-    setOrgWorkingHours: function (orgId, hours) {
+    setOrgWorkingHours: function (orgId, hours, rounding) {
       return req("POST", "/rest/v1/rpc/set_org_working_hours",
-        { p_org: orgId, p_hours: hours });
+        { p_org: orgId, p_hours: hours,
+          p_rounding: rounding || "free" });
     },
     setBranchWorkingHours: function (branchId, hours) {
       return req("POST", "/rest/v1/rpc/set_branch_working_hours",

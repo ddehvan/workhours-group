@@ -2,8 +2,8 @@
 const fs=require("fs");
 let n=0;
 function ok(c,m){n++;if(!c){console.error("FAIL",m);process.exit(1);}}
-for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.73"],
-  ["/home/hatch/workspace/workhours-group-dev","3.81"]]){
+for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.74"],
+  ["/home/hatch/workspace/workhours-group-dev","3.82"]]){
   const auth=fs.readFileSync(root+"/auth.js","utf8");
   const client=fs.readFileSync(root+"/supabase-client.js","utf8");
   const css=fs.readFileSync(root+"/styles.css","utf8");
@@ -43,10 +43,10 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.73"],
   // Pure decision logic extracted from real code.
   const helpers=auth.slice(auth.indexOf("var overtimeRows=[]"),
     auth.indexOf("function workingHoursEditorHtml"));
-  const fn=new Function("lang","t","esc","choiceHtml","weekdayLabel",
+  const fn=new Function("lang","t","esc","choiceHtml","weekdayLabel","clockParseKey","clockDateKey","activeOrg","branchRows",
     helpers+";return {normalizeWorkingHours,orgWorkingHours,"+
-    "branchWorkingHoursRaw,effectiveBranchWorkingHours,autoClockDecision};");
-  const h=fn(()=>"en",k=>k,s=>String(s),()=>"",d=>String(d));
+    "branchWorkingHoursRaw,effectiveBranchWorkingHours,autoClockDecision,roundedClockTime,orgClockRounding};");
+  const h=fn(()=>"en",k=>k,s=>String(s),()=>"",d=>String(d),k=>{const a=String(k).split("-");return new Date(+a[0],+a[1]-1,+a[2]);},d=>d.toISOString().slice(0,10),()=>null,[]);
   const hours={days:{"0":null,"1":{start:"09:00",end:"17:00"},
     "2":{start:"09:00",end:"17:00"},"3":{start:"09:00",end:"17:00"},
     "4":{start:"09:00",end:"17:00"},"5":{start:"09:00",end:"17:00"},
@@ -76,6 +76,17 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.73"],
   const custom={days:{"1":{start:"08:00",end:"16:00"}}};
   ok(h.effectiveBranchWorkingHours(org,{working_hours:custom})
     .days["1"].end==="16:00",root+" branch override");
+  // Davoud rounding examples: branch 09:00-18:00.
+  const rh={days:{"1":{start:"09:00",end:"18:00"}}};
+  const fmt=x=>x.getHours()+":"+String(x.getMinutes()).padStart(2,"0");
+  ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,8,55)))==="9:00",root+" 08:55 calc 09:00");
+  ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,9,5)))==="9:00",root+" 09:05 calc 09:00");
+  ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,9,12)))==="9:15",root+" 09:12 calc 09:15");
+  ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,18,7)))==="18:00",root+" 18:07 calc 18:00");
+  ok(h.orgClockRounding({payroll_rules:{}})==="free",root+" default free");
+  ok(h.orgClockRounding({payroll_rules:{clockRounding:"interval15"}})==="interval15",root+" interval mode");
+  ok(auth.includes("calcClockTime(r,r.clock_out)-calcClockTime(r,r.clock_in)"),root+" totals rounded");
+  ok(sql.includes("clockRounding"),root+" sql rounding stored");
   ok(h.normalizeWorkingHours({days:{"1":{start:"09:00",end:"09:00"}}})===null,
     root+" equal start/end rejected");
 }

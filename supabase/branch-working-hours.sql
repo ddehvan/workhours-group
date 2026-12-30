@@ -65,7 +65,9 @@ begin
 end $$;
 
 create or replace function
-public.set_org_working_hours(p_org uuid, p_hours jsonb)
+public.set_org_working_hours(
+  p_org uuid, p_hours jsonb,
+  p_rounding text default 'free')
 returns jsonb
 language plpgsql
 security definer
@@ -73,7 +75,9 @@ set search_path = public
 as $$
 begin
   if p_hours is null
-     or not public.valid_working_hours(p_hours) then
+     or not public.valid_working_hours(p_hours)
+     or coalesce(p_rounding, 'free')
+          not in ('free', 'interval15') then
     raise exception 'bad_working_hours';
   end if;
   if not public.can_set_pay_period(p_org) then
@@ -82,16 +86,18 @@ begin
   update public.organizations
   set payroll_rules =
     coalesce(payroll_rules, '{}'::jsonb)
-    || jsonb_build_object('workingHours', p_hours)
+    || jsonb_build_object(
+       'workingHours', p_hours,
+       'clockRounding', coalesce(p_rounding, 'free'))
   where id = p_org;
   if not found then raise exception 'not_allowed'; end if;
   return p_hours;
 end;
 $$;
 revoke all on function
-  public.set_org_working_hours(uuid, jsonb) from public;
+  public.set_org_working_hours(uuid, jsonb, text) from public;
 grant execute on function
-  public.set_org_working_hours(uuid, jsonb) to authenticated;
+  public.set_org_working_hours(uuid, jsonb, text) to authenticated;
 
 create or replace function
 public.set_branch_working_hours(p_branch uuid, p_hours jsonb)
