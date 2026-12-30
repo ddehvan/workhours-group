@@ -30,7 +30,7 @@ for(const dir of [...new Set([root,dev])]){ const isDev=dir.endsWith('workhours-
   const widest=Math.max(...labels.map(x=>[...x].length))*font*0.58;
   ok(widest<=cell,dir+' widest label fits '+w+'px ('+widest.toFixed(1)+'<='+cell.toFixed(1)+')');
  }
- ok(fs.readFileSync(path.join(dir,'index.html'),'utf8').includes(isDev?'DEV 3.65':'Version 5.57'),dir+' version label');
- ok(fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes(isDev?'workhours-group-dev-v259':'workhours-group-v391'),dir+' cache');
+ ok(fs.readFileSync(path.join(dir,'index.html'),'utf8').includes(isDev?'DEV 3.66':'Version 5.58'),dir+' version label');
+ ok(fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes(isDev?'workhours-group-dev-v260':'workhours-group-v392'),dir+' cache');
 }
 console.log('ui-labels-nav',n,'checks passed');

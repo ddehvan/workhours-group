@@ -14,7 +14,7 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
       dir+" clockDaily "+lang);
  }
  ok(a.includes('payPeriodTitle:"دوره پرداخت"'),dir+" fa title");
- ok(a.includes('payPeriodInheritBranch:"ارث‌بری از بخش"'),dir+" fa inherit branch");
+ ok(a.includes('payPeriodInheritBranch:"پیروی از بخش"'),dir+" fa inherit branch");
  // org default lives in تعاریف, not تنظیمات
  ok(a.includes("payPeriodSettingsHtml(o)+specialCommissionHtml(o)"),
     dir+" org fold in definitions");

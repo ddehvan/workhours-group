@@ -18,7 +18,7 @@ const labels = [...app.matchAll(/"version": "[^"]*?([0-9]+\.[0-9]+)"/g)].map(m =
 t("all 14 localized labels match canonical",
   labels.length === 14 && labels.every(v => v === expected));
 t("index version matches", index.includes(expected));
-t("cache bumped", sw.includes(dev ? "workhours-group-dev-v259" : "workhours-group-v391"));
+t("cache bumped", sw.includes(dev ? "workhours-group-dev-v260" : "workhours-group-v392"));
 t("version check uses canonical and newer-only",
   auth.includes("WG_APP_VERSION") && auth.includes("versionIsNewer(m[1], currentAppVersion())"));
 t("signed-in loading is wallet, failure is small inline retry only",

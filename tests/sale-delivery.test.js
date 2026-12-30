@@ -7,7 +7,7 @@ for(const dir of [root,dev]){
  const client=fs.readFileSync(path.join(dir,'supabase-client.js'),'utf8');
  const idx=fs.readFileSync(path.join(dir,'index.html'),'utf8');
  const isDev=dir===dev;
- ok(idx.includes(isDev?'DEV 3.65':'Version 5.57'),'version '+(isDev?'DEV':'main'));
+ ok(idx.includes(isDev?'DEV 3.66':'Version 5.58'),'version '+(isDev?'DEV':'main'));
  const m=a.match(/var SALE_DELIVERY_STR=(\{.*?\});\n/);
  ok(m,'delivery strings');
  const strings=JSON.parse(m[1]);
