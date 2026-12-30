@@ -122,7 +122,7 @@ const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
     "slow stage logged for DEV");
   ok(client.includes('"pay-period save stage failed:"'),
     "failed stage logged for DEV");
-  ok(["5.75","3.83"].includes(version),"version: "+version);
+  ok(["5.76","3.84"].includes(version),"version: "+version);
   /* 5.62 dispatch simulation: even if checkAccount/session
      would never resolve, the RPC fetch is dispatched at once
      (both pre-fetch legs bypassed in req()). */

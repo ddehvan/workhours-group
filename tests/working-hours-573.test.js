@@ -2,8 +2,8 @@
 const fs=require("fs");
 let n=0;
 function ok(c,m){n++;if(!c){console.error("FAIL",m);process.exit(1);}}
-for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.75"],
-  ["/home/hatch/workspace/workhours-group-dev","3.83"]]){
+for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.76"],
+  ["/home/hatch/workspace/workhours-group-dev","3.84"]]){
   const auth=fs.readFileSync(root+"/auth.js","utf8");
   const client=fs.readFileSync(root+"/supabase-client.js","utf8");
   const css=fs.readFileSync(root+"/styles.css","utf8");
@@ -15,8 +15,8 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.75"],
     ok(new RegExp("\\n    "+lang+":\\{workingHoursTitle").test(seg),root+" STR "+lang);
   ok(seg.includes('workingHoursTitle:"ساعت کاری"'),root+" fa title");
   ok(seg.includes("۳ ساعت مانده"),root+" fa 3h rule");
-  ok(auth.includes("payroll_rules.workingHours")||auth.includes("workingHours:landed"),root+" org hours");
-  ok(auth.includes("branchWorkingHoursRaw(b)||orgWorkingHours(o)"),root+" branch inherits");
+  ok(!auth.includes('workingHoursEditorHtml("orgWorkingHours"'),root+" no org hours editor");
+  ok(auth.includes("branchWorkingHoursRaw(b)||orgWorkingHours(o)"),root+" legacy prefill only");
   ok(auth.includes('workingHoursEditorHtml("branchWorkingHours"'),root+" branch editor");
   ok(auth.includes("workingHoursSettingsHtml(o)"),root+" org fold definitions");
   ok(auth.includes('id="orgWorkingHoursSave"'),root+" org save");
@@ -29,7 +29,7 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.75"],
   ok(auth.includes("autoClockWarningsHtml(o)"),root+" manager warning shown");
   ok(auth.includes("r.auto_clock_out?' autoClockOut'"),root+" red record row");
   ok(css.includes(".clockRecord.autoClockOut"),root+" red css");
-  for(const rpc of ["set_org_working_hours","set_branch_working_hours",
+  for(const rpc of ["set_org_clock_rounding","set_branch_clock_rounding","set_branch_working_hours",
     "overtime_members","set_member_overtime","auto_clock_out_sweep",
     "auto_clock_out_warnings"])
     ok(client.includes("/rest/v1/rpc/"+rpc),root+" client "+rpc);
@@ -86,7 +86,7 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.75"],
   ok(h.orgClockRounding({payroll_rules:{}})==="free",root+" default free");
   ok(h.orgClockRounding({payroll_rules:{clockRounding:"interval15"}})==="interval15",root+" interval mode");
   ok(auth.includes("calcClockTime(r,r.clock_out)-calcClockTime(r,r.clock_in)"),root+" totals rounded");
-  ok(sql.includes("clockRounding"),root+" sql rounding stored");
+  ok(fs.readFileSync(root+"/supabase/branch-independent-hours.sql","utf8").includes("clock_rounding"),root+" sql rounding stored");
   ok(h.normalizeWorkingHours({days:{"1":{start:"09:00",end:"09:00"}}})===null,
     root+" equal start/end rejected");
 }
