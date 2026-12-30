@@ -85,7 +85,7 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.76"],
   ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,18,7)))==="18:00",root+" 18:07 calc 18:00");
   ok(h.orgClockRounding({payroll_rules:{}})==="free",root+" default free");
   ok(h.orgClockRounding({payroll_rules:{clockRounding:"interval15"}})==="interval15",root+" interval mode");
-  ok(auth.includes("calcClockTime(r,r.clock_out)-calcClockTime(r,r.clock_in)"),root+" totals rounded");
+  ok(auth.includes("calcClockTime(r,r.clock_out,false)-calcClockTime(r,r.clock_in,true)"),root+" totals rounded");
   ok(fs.readFileSync(root+"/supabase/branch-independent-hours.sql","utf8").includes("clock_rounding"),root+" sql rounding stored");
   ok(h.normalizeWorkingHours({days:{"1":{start:"09:00",end:"09:00"}}})===null,
     root+" equal start/end rejected");

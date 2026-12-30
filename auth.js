@@ -3652,17 +3652,61 @@
     var marks=Math.round((d-anchor)/900000);
     return new Date(anchor.getTime()+marks*900000);
   }
-  function calcClockTime(r,value){
+  /* Davoud Dec 30: «اگر طرف مجوز اضافه کاری نداشته باشد و
+     زودتر از شروع ساعت کاری ورود بزند محاسبه همان شروع ساعت
+     کاری خواهد بود» — actual early punch stored, calculation
+     starts at branch start; with overtime permission the
+     early time counts (rounded in interval mode). */
+  function branchStartInstant(hours,dateKey,value,tz){
+    hours=normalizeWorkingHours(hours);
+    if(!hours)return null;
+    var base=clockParseKey(dateKey||clockDateKey(value))||
+      new Date(value.getFullYear(),value.getMonth(),value.getDate());
+    var spec=hours.days[String(base.getDay())];
+    if(!spec)return null;
+    return validTimezoneName(tz)?
+      tzWallToInstant(base.getFullYear(),base.getMonth()+1,
+        base.getDate(),Number(spec.start.split(":")[0]),
+        Number(spec.start.split(":")[1]),tz):
+      whAt(base,spec.start,0);
+  }
+  function earlyClockCalcStart(hours,dateKey,value,tz,overtime){
+    var d=value?new Date(value):null;
+    if(!d||isNaN(d)||overtime)return d;
+    var start=branchStartInstant(hours,dateKey,d,tz);
+    return start&&d<start?start:d;
+  }
+  function overtimeForRecord(r){
+    if(!r)return false;
+    var rows=[].concat(
+      typeof memberRows!=="undefined"?memberRows||[]:[],
+      typeof orgMemberRows!=="undefined"?orgMemberRows||[]:[]);
+    var m=rows.find(function(x){
+      return x&&(x.user_id===r.user_id||x.id===r.user_id);});
+    if(m&&overtimeAllowedOf(m))return true;
+    var mid=m&&(m.membership_id||m.id);
+    return (overtimeExceptionRows||[]).some(function(x){
+      return r.record_date>=x.starts_on&&
+        r.record_date<=x.ends_on&&
+        (x.scope==="all"||
+         (x.scope==="branch"&&x.branch_id===r.branch_id)||
+         (x.scope==="members"&&mid&&
+          (x.membership_ids||[]).indexOf(mid)>=0));
+    });
+  }
+  function calcClockTime(r,value,isIn){
     var d=value?new Date(value):null;
     if(!d||isNaN(d))return d;
     var o=typeof activeOrg==="function"?activeOrg():null;
     if(!o)return d;
     var branch=(branchRows||[]).find(function(b){
       return b.id===(r&&r.branch_id);})||null;
+    var hours=effectiveBranchWorkingHours(o,branch);
+    var tz=effectiveBranchTimezone(o,branch);
+    if(isIn)d=earlyClockCalcStart(hours,r&&r.record_date,d,tz,
+      overtimeForRecord(r));
     if(effectiveBranchClockRounding(o,branch)!=="interval15")return d;
-    return roundedClockTime(
-      effectiveBranchWorkingHours(o,branch),
-      r&&r.record_date,d,effectiveBranchTimezone(o,branch));
+    return roundedClockTime(hours,r&&r.record_date,d,tz);
   }
 
   function workingHoursEditorHtml(prefix,raw,legacyHours){
@@ -3983,7 +4027,7 @@
     });
   }
   function clockTime(v){ if(!v)return "—"; var d=new Date(v); return isNaN(d)?"—":String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
-  function clockDuration(r){ if(!r.clock_in||!r.clock_out)return null; var ms=calcClockTime(r,r.clock_out)-calcClockTime(r,r.clock_in); return ms>=0?ms/3600000:null; }
+  function clockDuration(r){ if(!r.clock_in||!r.clock_out)return null; var ms=calcClockTime(r,r.clock_out,false)-calcClockTime(r,r.clock_in,true); return ms>=0?ms/3600000:null; }
   function clockPhotoPaths(r){
     var inPath=r.clock_in_photo_path||(!r.clock_out_photo_path?r.photo_path:"")||"";
     var outPath=r.clock_out_photo_path&&r.clock_out_photo_path!==inPath?r.clock_out_photo_path:"";
@@ -4279,7 +4323,7 @@
         clockPunchHtml(t("clockIn"),clockTime(r.clock_in),t("photoIn"),photos.inPath,r.clock_in_lat!=null?r.clock_in_lat:(!r.clock_out?r.lat:null),r.clock_in_lng!=null?r.clock_in_lng:(!r.clock_out?r.lng:null),t("mapIn"),r.branch_id,{person:reportPersonName(o),date:r.record_date||"",time:clockTime(r.clock_in),kind:"in"})+
         clockPunchHtml(t("clockOut"),clockTime(r.clock_out),t("photoOut"),photos.outPath,r.clock_out_lat!=null?r.clock_out_lat:(r.clock_out?r.lat:null),r.clock_out_lng!=null?r.clock_out_lng:(r.clock_out?r.lng:null),t("mapOut"),r.branch_id,{person:reportPersonName(o),date:r.record_date||"",time:clockTime(r.clock_out),kind:"out"})+'</div>'+
         (r.auto_clock_out?'<div class="clockRecordMeta"><span class="autoClockBadge">'+esc(t("autoClockOut"))+'</span></div>':"")+
-        (orgClockRounding(o)==="interval15"?'<div class="clockRecordMeta"><span>'+esc(t("clockCalcTime"))+': <bdi dir="ltr">'+esc(clockTime(calcClockTime(r,r.clock_in)))+" – "+esc(clockTime(calcClockTime(r,r.clock_out)))+'</bdi></span></div>':"")+
+        ((orgClockRounding(o)==="interval15"||(r.clock_in&&calcClockTime(r,r.clock_in,true).getTime()!==new Date(r.clock_in).getTime()))?'<div class="clockRecordMeta"><span>'+esc(t("clockCalcTime"))+': <bdi dir="ltr">'+esc(clockTime(calcClockTime(r,r.clock_in,true)))+" – "+esc(clockTime(calcClockTime(r,r.clock_out,false)))+'</bdi></span></div>':"")+
         ((branchName[r.branch_id]||recorder)?'<div class="clockRecordMeta">'+(branchName[r.branch_id]?'<span>'+esc(t("branches"))+': <bdi>'+esc(branchName[r.branch_id])+'</bdi></span>':"")+
         (recorder?'<span>'+esc(t("manualRecordedBy"))+': <bdi>'+esc(recorder)+'</bdi></span>':"")+'</div>':"")+
         actions+'</article>';

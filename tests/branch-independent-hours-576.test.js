@@ -36,7 +36,7 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.76"],
   const helpers=auth.slice(auth.indexOf("var overtimeRows=[]"),
     auth.indexOf("function workingHoursEditorHtml"));
   const fn=new Function("lang","t","esc","choiceHtml","weekdayLabel","clockParseKey","clockDateKey","activeOrg","branchRows",
-    helpers+";return {normalizeWorkingHours,effectiveBranchWorkingHours,orgClockRounding,branchClockRoundingRaw,effectiveBranchClockRounding,autoClockDecision};");
+    helpers+";return {normalizeWorkingHours,effectiveBranchWorkingHours,orgClockRounding,branchClockRoundingRaw,effectiveBranchClockRounding,autoClockDecision,earlyClockCalcStart};");
   const h=fn(()=>"en",k=>k,s=>String(s),()=>"",d=>String(d),k=>{const a=String(k).split("-");return new Date(+a[0],+a[1]-1,+a[2]);},d=>d.toISOString().slice(0,10),()=>null,[]);
   const hours={days:{"1":{start:"09:00",end:"17:00"}}};
   ok(h.effectiveBranchWorkingHours({payroll_rules:{}},{working_hours:null})===null,root+" no hours not set");
@@ -48,5 +48,10 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.76"],
   ok(h.effectiveBranchClockRounding(orgF,{clock_rounding:"interval15"})==="interval15",root+" branch override interval");
   ok(h.effectiveBranchClockRounding(orgF,{clock_rounding:null})==="free",root+" inherit org free");
   ok(h.branchClockRoundingRaw({clock_rounding:"bogus"})===null,root+" bad rounding inherits");
+  const fmt=x=>x.getHours()+":"+String(x.getMinutes()).padStart(2,"0");
+  ok(fmt(h.earlyClockCalcStart(hours,"2026-12-28",new Date(2026,11,28,8,30),null,false))==="9:00",root+" early no overtime calc at start");
+  ok(fmt(h.earlyClockCalcStart(hours,"2026-12-28",new Date(2026,11,28,8,30),null,true))==="8:30",root+" early with overtime counts");
+  ok(fmt(h.earlyClockCalcStart(hours,"2026-12-28",new Date(2026,11,28,9,12),null,false))==="9:12",root+" after start unchanged");
+  ok(auth.includes("calcClockTime(r,r.clock_in,true)"),root+" duration uses early clamp");
 }
 console.log("branch-independent-hours-576: "+n+" checks passed");
