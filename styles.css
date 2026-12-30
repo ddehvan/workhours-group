@@ -783,3 +783,11 @@ details.sectionFold:not([open]):has(>summary .reportHeadingName),details.reportF
 
 /* Davoud Dec 30: report lists scroll inside their collapsible box; search, totals and نمایش بیشتر stay outside the scrolling area. */
 .reportListScroll{max-height:min(55vh,520px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;padding-inline-end:2px}
+
+/* 5.69: no black rectangular browser focus outline inside the
+   rounded folds/buttons. Keyboard focus keeps a visible ring
+   that follows the rounded shape in the theme colour; mouse/
+   touch focus shows no rectangle. */
+summary:focus,button:focus,a:focus,[tabindex]:focus{outline:none}
+summary:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--th-accent2,#0e7c86);outline-offset:-3px;border-radius:14px}
+details>summary:focus-visible{border-radius:14px}

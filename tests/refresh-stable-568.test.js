@@ -1,5 +1,5 @@
 const fs=require('fs'),assert=require('assert');
-for(const [root,ver] of [['/home/hatch/workspace/workhours-group','5.68'],['/home/hatch/workspace/workhours-group-dev','3.76']]){
+for(const [root,ver] of [['/home/hatch/workspace/workhours-group','5.69'],['/home/hatch/workspace/workhours-group-dev','3.77']]){
  const a=fs.readFileSync(root+'/auth.js','utf8'),s=fs.readFileSync(root+'/styles.css','utf8'),i=fs.readFileSync(root+'/index.html','utf8');
  // tab preserved each tab: saved pref read, entry only if none
  assert(a.includes('localStorage.getItem(prefKey("org-tab"))'),root+' tab pref read');

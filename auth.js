@@ -7968,17 +7968,55 @@
     var target=null;
     try{target=lastActionAnchor?document.querySelector(lastActionAnchor):null;}catch(e){}
     if(target&&target.closest&&target.closest(".choiceSheetBackdrop,.orgSheetBackdrop,#tabs"))target=null;
+    /* 5.69: feedback belongs under the tapped button, inside its
+       form/card — never in a detached box at the section end.
+       When a save clears/closes its edit form the button may be
+       gone or inside a now-closed fold: then the message goes
+       under that fold / under the section save button, visible
+       where the user is, without reopening the form. Errors
+       still open their fold so the field can be fixed. */
+    function closedFoldOf(node){
+      var n=node,out=null;
+      while(n&&n!==host){if(n.tagName==="DETAILS"&&!n.open)out=n;n=n.parentNode;}
+      return out;
+    }
+    function putAfter(node){
+      if(node&&node.parentNode)node.parentNode.insertBefore(el,node.nextSibling);
+      else host.appendChild(el);
+    }
     var row=target&&target.closest?target.closest(".branchRow,.spaceRow,.orgItem"):null;
-    if(row&&row.parentNode)row.parentNode.insertBefore(el,row.nextSibling);
-    else if(target&&target.parentNode){var anchor=(target.parentNode.classList&&target.parentNode.classList.contains("passWrap"))?target.parentNode:target;anchor.parentNode.insertBefore(el,anchor.nextSibling);}
-    else{
+    var closedFold=target?closedFoldOf(target):null;
+    if(target&&closedFold&&!msgErr)putAfter(closedFold);
+    else if(row&&row.parentNode)putAfter(row);
+    else if(target&&target.parentNode){
+      var anchor=(target.parentNode.classList&&
+        target.parentNode.classList.contains("passWrap"))?target.parentNode:target;
+      putAfter(anchor);
+    }else{
       var sec=(lastActionSection&&document.getElementById(lastActionSection))||msgFallbackSection();
-      if(sec)sec.appendChild(el); else host.appendChild(el);
+      var btn=null,btnClosed=null;
+      if(sec&&sec.querySelectorAll){
+        var cands=sec.querySelectorAll(ACTION_BUTTONS);
+        for(var ci=0;ci<cands.length;ci++){
+          if(cands[ci].closest&&cands[ci].closest(".choiceSheetBackdrop,.orgSheetBackdrop,#tabs"))continue;
+          var cf=closedFoldOf(cands[ci]);
+          if(!cf){btn=cands[ci];break;}
+          if(!btnClosed)btnClosed=cf;
+        }
+      }
+      if(btn)putAfter(btn);
+      else if(btnClosed&&!msgErr)putAfter(btnClosed);
+      else if(sec){
+        var head=sec.querySelector?sec.querySelector("h2,h3"):null;
+        if(head&&head.parentNode&&head.parentNode!==sec)putAfter(head.parentNode);
+        else if(head)putAfter(head);
+        else sec.insertBefore(el,sec.firstChild);
+      }else host.appendChild(el);
     }
     /* 5.65: only a fresh message opens its fold. Re-placing the
        same message on a refresh render must not reopen a fold the
        user has since closed. */
-    if(scroll&&!(updateRestore&&!updateRestoreRevealed))openFoldAncestors(el);
+    if(scroll&&msgErr&&!(updateRestore&&!updateRestoreRevealed))openFoldAncestors(el);
     if(scroll&&!(updateRestore&&!updateRestoreRevealed)&&el.getBoundingClientRect){
       var r=el.getBoundingClientRect(),vh=window.innerHeight||600;
       if((r.top<70||r.bottom>vh-90)&&el.scrollIntoView)
@@ -9267,7 +9305,7 @@
       var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[]; orgMemberRows=[]; inviteMemberRows=[]; inviteMemberLoadFailed=false; payItemRows=[]; payItemTargets=[]; editingPayItemId=""; manualClockTargets=[]; manualClockRows=[]; editingManualClockId=""; photoPolicyRows=[]; locationPolicyRows=[]; geofencePolicyRows=[]; financialRows=[]; financialLoadFailed=false; specialCommissionRows=[];
       var jobs=[];
       if(o && WGSupa.isUuid(o.id) && !(isOrgBlocked(o) && !(spaces&&spaces.owner))){
-        var branchJob=canSeeBranches()?WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){branchRows=[];if(!preserveMsg){lastActionAnchor="";lastActionSection="branchesCard";msgSeq++;msg=friendly(e);msgErr=true;}}):Promise.resolve();
+        var branchJob=canSeeBranches()?WGSupa.branches(o.id).then(function(r){branchRows=r||[];}).catch(function(e){branchRows=[];if(!preserveMsg){lastActionAnchor="#branchSave";lastActionSection="branchesCard";msgSeq++;msg=friendly(e);msgErr=true;}}):Promise.resolve();
         jobs.push(branchJob);
         if(canSeeOrgMembers()) jobs.push(WGSupa.orgMembersBelow(o.id).then(function(r){orgMemberRows=r||[];}).catch(function(){orgMemberRows=[];}));
         if(canSeeInviteMembers()) jobs.push(WGSupa.inviteOrgMembers(o.id).then(function(r){inviteMemberRows=r||[];inviteMemberLoadFailed=false;}).catch(function(){inviteMemberRows=[];inviteMemberLoadFailed=true;}));
@@ -9350,7 +9388,7 @@
       var notSaved=rows&&rows[0]&&rows[0]._addressNotSaved;
       if(!hasPeriod){
         branchSaveBusy=false;clearBranchMapGoogleDraft();clearPayPeriodDraft(payPeriodDraftKey("branch",branchId));
-        msgSeq++;msg=notSaved?t("addressNotSaved"):t(wasEdit?"branchUpdated":"branchSaved");msgErr=!!notSaved;editingBranch=null;memberFoldOpen.addBranchFold=false;lastActionAnchor="";lastActionSection="branchesCard";render();return loadOrgData({preserveMsg:true}).catch(function(){});
+        msgSeq++;msg=notSaved?t("addressNotSaved"):t(wasEdit?"branchUpdated":"branchSaved");msgErr=!!notSaved;editingBranch=null;memberFoldOpen.addBranchFold=false;lastActionAnchor="#branchSave";lastActionSection="branchesCard";render();return loadOrgData({preserveMsg:true}).catch(function(){});
       }
       setPayPeriodStage("dispatch");
       return savePayPeriodRpc("set_branch_pay_period",
@@ -9371,7 +9409,7 @@
         msgSeq++;msg=notSaved?t("addressNotSaved"):t("branchUpdated");
         msgErr=!!notSaved;editingBranch=null;
         memberFoldOpen.addBranchFold=false;
-        lastActionAnchor="";lastActionSection="branchesCard";render();
+        lastActionAnchor="#branchSave";lastActionSection="branchesCard";render();
         return loadOrgData({preserveMsg:true}).catch(function(){});
       }).catch(function(e){
         branchSaveBusy=false;
