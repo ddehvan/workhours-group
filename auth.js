@@ -3676,6 +3676,31 @@
     var start=branchStartInstant(hours,dateKey,d,tz);
     return start&&d<start?start:d;
   }
+  /* Davoud Dec 30: «دیرتر هم همان محاسبه تا پایان ساعت
+     کاری خواهد بود» — actual late punch stored, calculation
+     ends at branch end without overtime permission. */
+  function branchEndInstant(hours,dateKey,value,tz){
+    hours=normalizeWorkingHours(hours);
+    if(!hours)return null;
+    var base=clockParseKey(dateKey||clockDateKey(value))||
+      new Date(value.getFullYear(),value.getMonth(),value.getDate());
+    var spec=hours.days[String(base.getDay())];
+    if(!spec)return null;
+    var add=spec.end<=spec.start?1:0;
+    var day=new Date(base.getFullYear(),base.getMonth(),
+      base.getDate()+add);
+    return validTimezoneName(tz)?
+      tzWallToInstant(day.getFullYear(),day.getMonth()+1,
+        day.getDate(),Number(spec.end.split(":")[0]),
+        Number(spec.end.split(":")[1]),tz):
+      whAt(day,spec.end,0);
+  }
+  function lateClockCalcEnd(hours,dateKey,value,tz,overtime){
+    var d=value?new Date(value):null;
+    if(!d||isNaN(d)||overtime)return d;
+    var end=branchEndInstant(hours,dateKey,d,tz);
+    return end&&d>end?end:d;
+  }
   function overtimeForRecord(r){
     if(!r)return false;
     var rows=[].concat(
@@ -3704,6 +3729,8 @@
     var hours=effectiveBranchWorkingHours(o,branch);
     var tz=effectiveBranchTimezone(o,branch);
     if(isIn)d=earlyClockCalcStart(hours,r&&r.record_date,d,tz,
+      overtimeForRecord(r));
+    else d=lateClockCalcEnd(hours,r&&r.record_date,d,tz,
       overtimeForRecord(r));
     if(effectiveBranchClockRounding(o,branch)!=="interval15")return d;
     return roundedClockTime(hours,r&&r.record_date,d,tz);
@@ -4323,7 +4350,7 @@
         clockPunchHtml(t("clockIn"),clockTime(r.clock_in),t("photoIn"),photos.inPath,r.clock_in_lat!=null?r.clock_in_lat:(!r.clock_out?r.lat:null),r.clock_in_lng!=null?r.clock_in_lng:(!r.clock_out?r.lng:null),t("mapIn"),r.branch_id,{person:reportPersonName(o),date:r.record_date||"",time:clockTime(r.clock_in),kind:"in"})+
         clockPunchHtml(t("clockOut"),clockTime(r.clock_out),t("photoOut"),photos.outPath,r.clock_out_lat!=null?r.clock_out_lat:(r.clock_out?r.lat:null),r.clock_out_lng!=null?r.clock_out_lng:(r.clock_out?r.lng:null),t("mapOut"),r.branch_id,{person:reportPersonName(o),date:r.record_date||"",time:clockTime(r.clock_out),kind:"out"})+'</div>'+
         (r.auto_clock_out?'<div class="clockRecordMeta"><span class="autoClockBadge">'+esc(t("autoClockOut"))+'</span></div>':"")+
-        ((orgClockRounding(o)==="interval15"||(r.clock_in&&calcClockTime(r,r.clock_in,true).getTime()!==new Date(r.clock_in).getTime()))?'<div class="clockRecordMeta"><span>'+esc(t("clockCalcTime"))+': <bdi dir="ltr">'+esc(clockTime(calcClockTime(r,r.clock_in,true)))+" – "+esc(clockTime(calcClockTime(r,r.clock_out,false)))+'</bdi></span></div>':"")+
+        ((orgClockRounding(o)==="interval15"||((r.clock_in&&calcClockTime(r,r.clock_in,true).getTime()!==new Date(r.clock_in).getTime())||(r.clock_out&&calcClockTime(r,r.clock_out,false).getTime()!==new Date(r.clock_out).getTime())))?'<div class="clockRecordMeta"><span>'+esc(t("clockCalcTime"))+': <bdi dir="ltr">'+esc(clockTime(calcClockTime(r,r.clock_in,true)))+" – "+esc(clockTime(calcClockTime(r,r.clock_out,false)))+'</bdi></span></div>':"")+
         ((branchName[r.branch_id]||recorder)?'<div class="clockRecordMeta">'+(branchName[r.branch_id]?'<span>'+esc(t("branches"))+': <bdi>'+esc(branchName[r.branch_id])+'</bdi></span>':"")+
         (recorder?'<span>'+esc(t("manualRecordedBy"))+': <bdi>'+esc(recorder)+'</bdi></span>':"")+'</div>':"")+
         actions+'</article>';
