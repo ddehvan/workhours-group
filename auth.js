@@ -554,7 +554,26 @@
     tl:{payPeriodTitle:"Panahon ng bayad",payPeriodOrgDefault:"Default ng organisasyon",payPeriodBranch:"Panahon ng bayad ng departamento",payPeriodType:"Uri ng panahon ng bayad",payPeriodDaily:"Araw-araw",payPeriodWeekly:"Lingguhan",payPeriodBiweekly:"Tuwing dalawang linggo",payPeriodMonthly:"Buwanan",payPeriodWeekStart:"Nagsisimula ang linggo sa",payPeriodAnchor:"Petsa ng simula ng panahon",payPeriodInherited:"Minana",payPeriodCustom:"Sarili",payPeriodInheritOrg:"Manahin mula sa organisasyon",payPeriodInheritBranch:"Manahin mula sa departamento",payPeriodEffective:"Epektibo",payPeriodSave:"I-save ang panahon ng bayad",payPeriodSaved:"Na-save ang panahon ng bayad.",payPeriodAnchorRequired:"Ilagay ang petsa ng simula ng panahon.",payPeriodSetup:"Kailangan ng panahon ng bayad ang isang beses na update ng database sa supabase/pay-period.sql. Patakbuhin ang file nang isang beses sa Supabase SQL Editor, pagkatapos ay i-save muli.",payPeriodNote:"Ang default ng organisasyon ay para sa bawat departamento. Maaaring may sarili ang departamento at ang tao. Kung walang sarili, minamana ito mula sa itaas.",clockDaily:"Araw-araw"},
     uk:{payPeriodTitle:"Період оплати",payPeriodOrgDefault:"За замовчуванням для організації",payPeriodBranch:"Період оплати відділу",payPeriodType:"Тип періоду оплати",payPeriodDaily:"Щоденно",payPeriodWeekly:"Щотижня",payPeriodBiweekly:"Кожні два тижні",payPeriodMonthly:"Щомісяця",payPeriodWeekStart:"Тиждень починається з",payPeriodAnchor:"Дата початку періоду",payPeriodInherited:"Успадковується",payPeriodCustom:"Окремо",payPeriodInheritOrg:"Успадкувати від організації",payPeriodInheritBranch:"Успадкувати від відділу",payPeriodEffective:"Діючий",payPeriodSave:"Зберегти період оплати",payPeriodSaved:"Період оплати збережено.",payPeriodAnchorRequired:"Введіть дату початку періоду.",payPeriodSetup:"Періоду оплати потрібне одноразове оновлення бази з supabase/pay-period.sql. Виконайте файл один раз у Supabase SQL Editor і збережіть знову.",payPeriodNote:"Значення організації діє для кожного відділу. У відділу та в людини може бути своє. Без окремого налаштування успадковується згори.",clockDaily:"Щоденно"}
   };
-  function t(k) { return (PAY_PERIOD_STR[lang()] && PAY_PERIOD_STR[lang()][k]) || (REPORT_ALL_STR[lang()] && REPORT_ALL_STR[lang()][k]) || (SALE_DELIVERY_STR[lang()] && SALE_DELIVERY_STR[lang()][k]) || (PHOTO_SHARE_STR[lang()] && PHOTO_SHARE_STR[lang()][k]) || (MAP_PICKER_STR[lang()] && MAP_PICKER_STR[lang()][k]) || (PASSWORD_RESET_STR[lang()] && PASSWORD_RESET_STR[lang()][k]) || (SPECIAL_COMMISSION_STR[lang()] && SPECIAL_COMMISSION_STR[lang()][k]) || (DUPLICATE_INVITE_STR[lang()] && DUPLICATE_INVITE_STR[lang()][k]) || (UI14B_STR[lang()] && UI14B_STR[lang()][k]) || (UI14_STR[lang()] && UI14_STR[lang()][k]) || (MSG_BOX_STR[lang()] && MSG_BOX_STR[lang()][k]) || (PROMOTE_MANAGER_STR[lang()] && PROMOTE_MANAGER_STR[lang()][k]) || (INVITE_NOTICE_STR[lang()] && INVITE_NOTICE_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || MAP_PICKER_STR.en[k] || MSG_BOX_STR.en[k] || PROMOTE_MANAGER_STR.en[k] || INVITE_NOTICE_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || DUPLICATE_INVITE_STR.en[k] || PASSWORD_RESET_STR.en[k] || k; }
+
+  /* Davoud Dec 30: «همیشه باید این باشد» — every save/action
+     button gives visible feedback under itself. */
+  var FEEDBACK_STR={
+    en:{actionWorking:"Working…",actionSaved:"Saved."},
+    fa:{actionWorking:"در حال انجام…",actionSaved:"ذخیره شد."},
+    tr:{actionWorking:"İşleniyor…",actionSaved:"Kaydedildi."},
+    fr:{actionWorking:"En cours…",actionSaved:"Enregistré."},
+    az:{actionWorking:"İşlənir…",actionSaved:"Saxlanıldı."},
+    es:{actionWorking:"Procesando…",actionSaved:"Guardado."},
+    ru:{actionWorking:"Выполняется…",actionSaved:"Сохранено."},
+    ar:{actionWorking:"جارٍ التنفيذ…",actionSaved:"تم الحفظ."},
+    pa:{actionWorking:"ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ…",actionSaved:"ਸੰਭਾਲਿਆ ਗਿਆ।"},
+    hi:{actionWorking:"काम चल रहा है…",actionSaved:"सहेजा गया।"},
+    zh:{actionWorking:"处理中…",actionSaved:"已保存。"},
+    it:{actionWorking:"Elaborazione…",actionSaved:"Salvato."},
+    tl:{actionWorking:"Pinoproseso…",actionSaved:"Na-save."},
+    uk:{actionWorking:"Виконується…",actionSaved:"Збережено."}
+  };
+  function t(k) { return (FEEDBACK_STR[lang()] && FEEDBACK_STR[lang()][k]) || (PAY_PERIOD_STR[lang()] && PAY_PERIOD_STR[lang()][k]) || (REPORT_ALL_STR[lang()] && REPORT_ALL_STR[lang()][k]) || (SALE_DELIVERY_STR[lang()] && SALE_DELIVERY_STR[lang()][k]) || (PHOTO_SHARE_STR[lang()] && PHOTO_SHARE_STR[lang()][k]) || (MAP_PICKER_STR[lang()] && MAP_PICKER_STR[lang()][k]) || (PASSWORD_RESET_STR[lang()] && PASSWORD_RESET_STR[lang()][k]) || (SPECIAL_COMMISSION_STR[lang()] && SPECIAL_COMMISSION_STR[lang()][k]) || (DUPLICATE_INVITE_STR[lang()] && DUPLICATE_INVITE_STR[lang()][k]) || (UI14B_STR[lang()] && UI14B_STR[lang()][k]) || (UI14_STR[lang()] && UI14_STR[lang()][k]) || (MSG_BOX_STR[lang()] && MSG_BOX_STR[lang()][k]) || (PROMOTE_MANAGER_STR[lang()] && PROMOTE_MANAGER_STR[lang()][k]) || (INVITE_NOTICE_STR[lang()] && INVITE_NOTICE_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || MAP_PICKER_STR.en[k] || MSG_BOX_STR.en[k] || PROMOTE_MANAGER_STR.en[k] || INVITE_NOTICE_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || DUPLICATE_INVITE_STR.en[k] || PASSWORD_RESET_STR.en[k] || k; }
   function isSamePasswordError(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -635,9 +654,64 @@
      assignment so re-renders of the same message do not yank. */
   var msgSeq = 0, shownMsgSeq = 0;
   var lastActionAnchor = "", lastActionSection = "";
+  /* Busy feedback for the tapped action button: inserted under
+     the button/row at once, re-inserted after any re-render while
+     the action runs, replaced by the success/error message. */
+  var actionFeedback = null;
+  var ACTION_BUTTONS = "#orgPayPeriodSave,#branchPayPeriodSave,"+
+    "[data-save-pay-period],[data-save-financial],#branchSave,"+
+    "[data-save-org],[data-save-member],[data-save-access-card],"+
+    "[data-save-photo-location],#accessMatrixSave,#customRoleSave,"+
+    "#specialCommissionSave,#inviteSend,#inviteCopy,#inviteShare,"+
+    "#inviteTemplateSave,#inviteTemplateReset,#saleSaveBtn,"+
+    "#manualClockSaveBtn,[data-save-pay-item],#clockPunchBtn,"+
+    "#clockPhotoKeepBtn,#profileSave,#saveSettingsBtn,#pwChangeBtn,"+
+    "#createOrgBtn,#backupBtn,#emailBackupBtn,#importBtn,"+
+    "#restoreConfirmBtn,[data-accept-invite],[data-send-pending],"+
+    "#supaIn,#supaUp,#supaResetSend,#supaResetSave";
+  function insertActionFeedback(){
+    if(!actionFeedback)return;
+    var target=null;
+    try{target=actionFeedback.anchor?
+      document.querySelector(actionFeedback.anchor):null;}catch(e){}
+    if(target){
+      target.disabled=true;
+      target.setAttribute("aria-busy","true");
+      if(!target.getAttribute("data-action-label"))
+        target.setAttribute("data-action-label",target.textContent);
+      target.textContent=t("actionWorking");
+    }
+    var old=document.getElementById("actionFeedback");
+    if(old&&old.parentNode)old.parentNode.removeChild(old);
+    var el=document.createElement("div");
+    el.id="actionFeedback";
+    el.className="msg inlineMsg busy";
+    el.setAttribute("role","status");
+    el.textContent=t("actionWorking");
+    var row=target&&target.closest?
+      target.closest(".branchRow,.spaceRow,.orgItem"):null;
+    if(row&&row.parentNode)row.parentNode.insertBefore(el,row.nextSibling);
+    else if(target&&target.parentNode)
+      target.parentNode.insertBefore(el,target.nextSibling);
+    else{
+      var sec=(actionFeedback.section&&
+        document.getElementById(actionFeedback.section))||host;
+      if(sec)sec.appendChild(el);
+    }
+    openFoldAncestors(el);
+  }
+  function beginActionFeedback(el,seqAtClick){
+    if(msgSeq!==seqAtClick)return; /* already finished with a message */
+    actionFeedback={anchor:lastActionAnchor,section:lastActionSection};
+    insertActionFeedback();
+  }
   function cssEsc(v){ return window.CSS&&CSS.escape?CSS.escape(v):String(v).replace(/["\\]/g,"\\$&"); }
   host.addEventListener("input",function(ev){
     var el=ev.target;
+    if(msg&&!msgErr&&el&&el.type!=="search"){
+      msg="";var gm=document.getElementById("globalMsg");
+      if(gm&&gm.parentNode)gm.parentNode.removeChild(gm);
+    }
     if(el&&el.classList&&el.classList.contains("fieldInvalid")&&
        String(el.value||"").trim()){
       el.classList.remove("fieldInvalid");el.removeAttribute("aria-invalid");
@@ -675,6 +749,10 @@
       return; }
     var sec=el.closest?el.closest("section[id],.card[id],form[id]"):null;
     if(sec)lastActionSection=sec.id;
+    if(el.matches&&el.matches(ACTION_BUTTONS)&&!el.disabled){
+      var seqAtClick=msgSeq, btnEl=el;
+      setTimeout(function(){beginActionFeedback(btnEl,seqAtClick);},0);
+    }
     if(el.id){ lastActionAnchor="#"+cssEsc(el.id); return; }
     var attrs=el.attributes||[];
     for(var i=0;i<attrs.length;i++){
@@ -4103,11 +4181,15 @@
         t("financialReportsTitle"),
         reportPersonHtml(o)+reportPeriodHtml(o)+
         memberNestedFold("reportClockFold",t("clockTitle"),
+          (editingManualClockId&&selectedReportPerson(o).can_manage?
+            manualClockHtml(o,true):"")+
           clockTableHtml(o,true))+
         memberNestedFold("reportPayFold",
           t("reportPayOf"),
           ownPayReportHtml(o,"summary"))+
         memberNestedFold("reportSalesFold",t("reportSalesOf"),
+          (editingSaleId&&selectedReportPerson(o).can_manage?
+            saleFormHtml(o,true):"")+
           ownPayReportHtml(o,"sales"))+
         (payItems?memberNestedFold("reportPayItemsFold",
           t("payItemsTitle"),payItems):""));
@@ -5095,7 +5177,7 @@
     refreshInviteMessageSettings(orgById(d.orgChoiceId)||o,function(){
       if(d.draftId===inv.id){
         applyOrgInviteLang(d,orgById(d.orgChoiceId)||o,inv.language);
-        render();
+        render(); scrollToEditSelector("#inviteFormSection");
       }
     });
     d.emailMember=knownExistingEmail(d.email); d.emailTick=false; d.emailTickFor="";
@@ -5116,7 +5198,7 @@
     refreshInviteMessageSettings(orgById(d.orgChoiceId)||o,function(){
       if(d.pendingEditId===inv.id){
         applyOrgInviteLang(d,orgById(d.orgChoiceId)||o,inv.language);
-        render();
+        render(); scrollToEditSelector("#inviteFormSection");
       }
     });
     d.emailMember=knownExistingEmail(d.email);
@@ -7659,7 +7741,8 @@
       host.querySelector("section.card")||host;
   }
   function placeMessage(scroll){
-    if(!msg)return;
+    if(msg)actionFeedback=null;
+    if(!msg){insertActionFeedback();return;}
     var el=document.createElement("div");
     el.id="globalMsg";
     el.className="msg inlineMsg "+(msgErr?"err":"ok");
@@ -7875,6 +7958,7 @@
       if(el.focus)try{el.focus({preventScroll:true});}catch(e){}
     };
     if(window.requestAnimationFrame)requestAnimationFrame(go);else go();
+    setTimeout(go,140);
   }
   function scrollToEditSelector(sel){
     scrollToEditBox(document.querySelector(sel));
@@ -8164,12 +8248,12 @@
               msgErr=true;lastActionSection="specialCommissionCard";
               render();});};});
     if ((b = document.getElementById("saleSaveBtn"))) b.onclick = saveOwnSale;
-    if ((b = document.getElementById("saleCancelBtn"))) b.onclick = function(){editingSaleId="";render();};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-sale]"),function(btn){btn.onclick=function(){editingSaleId=btn.getAttribute("data-edit-sale");if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_self){orgTab="clock";savePref("org-tab",orgTab);}render();scrollToEditSelector("#saleCard");};});
+    if ((b = document.getElementById("saleCancelBtn"))) b.onclick = function(){editingSaleId="";render();if(orgTab==="report")scrollToEditSelector("#reportSalesFold");};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-sale]"),function(btn){btn.onclick=function(){editingSaleId=btn.getAttribute("data-edit-sale");if(orgTab==="report"){memberFoldOpen.reportFinancialReportsFold=true;memberFoldOpen.reportSalesFold=true;}else if(orgTab==="definitions"){memberFoldOpen.orgMembersFold=true;memberFoldOpen.memberSalesFold=true;}else if(selectedReportPerson(activeOrg()).is_self){orgTab="clock";savePref("org-tab",orgTab);}render();scrollToEditSelector("#saleCard");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-sale]"),function(btn){btn.onclick=function(){deleteOwnSale(btn.getAttribute("data-delete-sale"));};});
     if ((b = document.getElementById("manualClockSaveBtn"))) b.onclick = saveManualClock;
-    if ((b = document.getElementById("manualClockCancelBtn"))) b.onclick = function(){editingManualClockId="";render();};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");render();scrollToEditSelector("#manualClockCard");};});
+    if ((b = document.getElementById("manualClockCancelBtn"))) b.onclick = function(){editingManualClockId="";render();if(orgTab==="report")scrollToEditSelector("#reportClockFold");};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");if(orgTab==="report"){memberFoldOpen.reportFinancialReportsFold=true;memberFoldOpen.reportClockFold=true;}else if(orgTab==="definitions"){memberFoldOpen.orgMembersFold=true;memberFoldOpen.memberClockFold=true;memberFoldOpen.memberManualClockFold=true;}render();scrollToEditSelector("#manualClockCard");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-manual-clock]"),function(btn){btn.onclick=function(){deleteManualClock(btn.getAttribute("data-delete-manual-clock"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-pay-item]"),function(btn){btn.onclick=function(){savePayItem(btn.getAttribute("data-save-pay-item"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-pay-item]"),function(btn){btn.onclick=function(){editingPayItemId="";render();};});
@@ -8366,8 +8450,7 @@
       syncInviteDraftFromDom(); orgTab="settings";
       savePref("org-tab",orgTab);
       render();
-      var el=document.getElementById("inviteTemplateSettings");
-      if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"smooth"});
+      scrollToEditSelector("#inviteTemplateSettings");
     };
 
     bindOrgRows(); bindOrgSearch();
@@ -8788,20 +8871,24 @@
       btn.onclick=function(){ var v=sectionAccents();
         v[btn.getAttribute("data-section-preset")]=btn.getAttribute("data-color");
         saveSectionAccents(v); applySectionAccent();
-        memberFoldOpen.appearanceFold=true; render(); };});
+        memberFoldOpen.appearanceFold=true;
+        msgSeq++;msg=t("actionSaved");msgErr=false;render(); };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-section-custom]"),function(inp){
       inp.onchange=function(){ var v=sectionAccents();
         v[inp.getAttribute("data-section-custom")]=inp.value;
         saveSectionAccents(v); applySectionAccent();
-        memberFoldOpen.appearanceFold=true; render(); };});
+        memberFoldOpen.appearanceFold=true;
+        msgSeq++;msg=t("actionSaved");msgErr=false;render(); };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-section-reset]"),function(btn){
       btn.onclick=function(){ var v=sectionAccents();
         delete v[btn.getAttribute("data-section-reset")];
         saveSectionAccents(v); applySectionAccent();
-        memberFoldOpen.appearanceFold=true; render(); };});
+        memberFoldOpen.appearanceFold=true;
+        msgSeq++;msg=t("actionSaved");msgErr=false;render(); };});
     if((b=document.getElementById("sectionResetAll")))b.onclick=function(){
       saveSectionAccents({}); applySectionAccent();
-      memberFoldOpen.appearanceFold=true; render(); };
+      memberFoldOpen.appearanceFold=true;
+      msgSeq++;msg=t("actionSaved");msgErr=false;render(); };
 
 
 
@@ -9077,7 +9164,9 @@
     var o=selectedOrg(); if(!o)return;
     var text=invitePreviewText(o);
     if(navigator.share){
-      navigator.share({title:t("inviteMsg")+" · "+o.name,text:text}).catch(function(e){
+      navigator.share({title:t("inviteMsg")+" · "+o.name,text:text}).then(function(){
+        msgSeq++;msg=t("actionSaved");msgErr=false;render();
+      }).catch(function(e){
         if(e&&e.name==="AbortError")return;
         copyInviteMessage();
       });
