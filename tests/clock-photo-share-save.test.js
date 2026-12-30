@@ -53,8 +53,8 @@ for(const dir of [root,dev]){
   ';this.name=clockPhotoFileName({person:"Elina Abbasi Param",date:"2026-12-26",time:"14:44",kind:"in"},{type:"image/jpeg"},"x/y.jpg")',ctx);
  ok(ctx.name==='Elina-Abbasi-Param-2026-12-26-14-44-clock-in.jpg','meaningful filename '+ctx.name);
 }
-ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 5.59'),'normal version');
+ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('Version 5.60'),'normal version');
 ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('workhours-group-v393'),'normal cache');
-ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 3.67'),'DEV version');
+ok(fs.readFileSync(path.join(dev,'index.html'),'utf8').includes('DEV 3.68'),'DEV version');
 ok(fs.readFileSync(path.join(dev,'sw.js'),'utf8').includes('workhours-group-dev-v261'),'DEV cache');
 console.log('clock-photo-share-save',n,'checks passed');

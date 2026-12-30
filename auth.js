@@ -424,8 +424,8 @@
      «زبان را اینجا اضافه کنی میشود زبان مجموعه»). */
   var ORG_LANG_STR={
     en:{orgLanguage:"Shared organization language",orgLanguageNote:"One shared default for clock-photo/report and invitation language. Each department follows it; the organization manager can edit a department default.",branchLanguage:"Shared department language",branchLanguageNote:"One shared default for this department’s clock-photo/report and invitations. Leave it following to follow the organization language.",branchLanguageInherited:"Follow organization",inviteDefaultManagerNote:"Edit the invitation template text here. The default language comes from the organization, or from the selected department.",inviteLangDefaultNote:"The default follows the selected department; with all or several departments it follows the organization. You can change it for this invitation only."},
-    fa:{orgLanguage:"زبان مشترک مجموعه",orgLanguageNote:"یک پیش‌فرض مشترک برای زبان عکس و گزارش ورود و خروج و دعوت‌نامه. هر بخش از آن پیروی می‌کند و مدیر مجموعه می‌تواند پیش‌فرض هر بخش را ویرایش کند.",branchLanguage:"زبان مشترک بخش",branchLanguageNote:"یک پیش‌فرض مشترک برای زبان عکس و گزارش و دعوت‌نامه‌های همین بخش. اگر همان پیش‌فرض بماند، از زبان مجموعه پیروی می‌کند.",branchLanguageInherited:"همان پیش‌فرض مجموعه",inviteDefaultManagerNote:"متن قالب دعوت‌نامه را اینجا ویرایش کنید. زبان پیش‌فرض از مجموعه یا بخش انتخاب‌شده می‌آید.",inviteLangDefaultNote:"پیش‌فرض از بخش انتخاب‌شده می‌آید؛ برای همه یا چند بخش، از مجموعه می‌آید. می‌توانید فقط برای همین دعوت عوضش کنید."},
-    tr:{orgLanguage:"Ortak kuruluş dili",orgLanguageNote:"Giriş-çıkış fotoğrafı/raporu ve davet dili için tek ortak varsayılan. Her bölüm bunu takip eder; kuruluş yöneticisi bölüm varsayılanını düzenleyebilir.",branchLanguage:"Ortak bölüm dili",branchLanguageNote:"Bu bölümün giriş-çıkış fotoğrafı/raporu ve davetleri için tek ortak varsayılan. Takip olarak bırakılırsa kuruluş dilini izler.",branchLanguageInherited:"Kuruluşu takip et",inviteDefaultManagerNote:"Davet şablonu metnini burada düzenleyin. Varsayılan dil kuruluştan veya seçili bölümden gelir.",inviteLangDefaultNote:"Varsayılan seçili bölümü izler; tümü veya birkaç bölümde kuruluşu izler. Yalnızca bu davet için değiştirebilirsiniz."},
+    fa:{orgLanguage:"زبان مشترک مجموعه",orgLanguageNote:"یک پیش‌فرض مشترک برای زبان عکس و گزارش ورود و خروج و دعوت‌نامه. هر بخش همان پیش‌فرض را می‌گیرد و مدیر مجموعه می‌تواند پیش‌فرض هر بخش را ویرایش کند.",branchLanguage:"زبان مشترک بخش",branchLanguageNote:"یک پیش‌فرض مشترک برای زبان عکس و گزارش و دعوت‌نامه‌های همین بخش. اگر همان پیش‌فرض بماند، زبان مجموعه می‌شود.",branchLanguageInherited:"همان پیش‌فرض مجموعه",inviteDefaultManagerNote:"متن قالب دعوت‌نامه را اینجا ویرایش کنید. زبان پیش‌فرض از مجموعه یا بخش انتخاب‌شده می‌آید.",inviteLangDefaultNote:"پیش‌فرض از بخش انتخاب‌شده می‌آید؛ برای همه یا چند بخش، از مجموعه می‌آید. می‌توانید فقط برای همین دعوت عوضش کنید."},
+    tr:{orgLanguage:"Ortak kuruluş dili",orgLanguageNote:"Giriş-çıkış fotoğrafı/raporu ve davet dili için tek ortak varsayılan. Her bölüm bunu takip eder; kuruluş yöneticisi bölüm varsayılanını düzenleyebilir.",branchLanguage:"Ortak bölüm dili",branchLanguageNote:"Bu bölümün giriş-çıkış fotoğrafı/raporu ve davetleri için tek ortak varsayılan. Takip olarak bırakılırsa kuruluş dilini izler.",branchLanguageInherited:"Kuruluş varsayılanı",inviteDefaultManagerNote:"Davet şablonu metnini burada düzenleyin. Varsayılan dil kuruluştan veya seçili bölümden gelir.",inviteLangDefaultNote:"Varsayılan seçili bölümü izler; tümü veya birkaç bölümde kuruluşu izler. Yalnızca bu davet için değiştirebilirsiniz."},
     fr:{orgLanguage:"Langue commune de l’organisation",orgLanguageNote:"Un seul défaut commun pour la photo/rapport de pointage et l’invitation. Chaque département le suit; le responsable peut modifier le défaut d’un département.",branchLanguage:"Langue commune du département",branchLanguageNote:"Un seul défaut commun pour la photo/rapport de pointage et les invitations de ce département. Laissez le suivi pour suivre l’organisation.",branchLanguageInherited:"Suivre l’organisation",inviteDefaultManagerNote:"Modifiez ici le texte du modèle d’invitation. La langue par défaut vient de l’organisation ou du département choisi.",inviteLangDefaultNote:"Le défaut suit le département choisi; pour tous ou plusieurs, il suit l’organisation. Vous pouvez le changer pour cette invitation seulement."},
     az:{orgLanguage:"Təşkilatın ortaq dili",orgLanguageNote:"Giriş-çıxış fotosu/hesabatı və dəvət dili üçün bir ortaq standart. Hər bölmə onu izləyir; təşkilat rəhbəri bölmə standartını redaktə edə bilər.",branchLanguage:"Bölmənin ortaq dili",branchLanguageNote:"Bu bölmənin giriş-çıxış fotosu/hesabatı və dəvətləri üçün bir ortaq standart. İzləmə kimi qalarsa təşkilat dilini izləyir.",branchLanguageInherited:"Təşkilatı izlə",inviteDefaultManagerNote:"Dəvət şablonu mətnini burada redaktə edin. Standart dil təşkilatdan və ya seçilmiş bölmədən gəlir.",inviteLangDefaultNote:"Standart seçilmiş bölməni izləyir; hamısı və ya bir neçə bölmədə təşkilatı izləyir. Yalnız bu dəvət üçün dəyişə bilərsiniz."},
     es:{orgLanguage:"Idioma común de la organización",orgLanguageNote:"Un único valor común para la foto/informe de fichaje y la invitación. Cada departamento lo sigue; el gerente puede editar el valor de un departamento.",branchLanguage:"Idioma común del departamento",branchLanguageNote:"Un único valor común para la foto/informe de fichaje y las invitaciones de este departamento. Déjelo siguiendo para seguir a la organización.",branchLanguageInherited:"Seguir a la organización",inviteDefaultManagerNote:"Edite aquí el texto de la plantilla. El idioma predeterminado viene de la organización o del departamento elegido.",inviteLangDefaultNote:"El valor sigue al departamento elegido; con todos o varios sigue a la organización. Puede cambiarlo solo para esta invitación."},
@@ -433,10 +433,10 @@
     ar:{orgLanguage:"لغة المنظمة المشتركة",orgLanguageNote:"افتراضي واحد مشترك للغة صورة/تقرير الحضور والدعوة. يتبعه كل قسم، ويمكن لمدير المنظمة تعديل افتراضي القسم.",branchLanguage:"لغة القسم المشتركة",branchLanguageNote:"افتراضي واحد مشترك لصورة/تقرير الحضور ودعوات هذا القسم. اتركه متابَعًا ليتبع لغة المنظمة.",branchLanguageInherited:"اتباع المؤسسة",inviteDefaultManagerNote:"عدّل نص قالب الدعوة هنا. تأتي اللغة الافتراضية من المنظمة أو القسم المحدد.",inviteLangDefaultNote:"يتبع الافتراضي القسم المحدد؛ ومع الكل أو عدة أقسام يتبع المنظمة. يمكنك تغييره لهذه الدعوة فقط."},
     pa:{orgLanguage:"ਸੰਸਥਾ ਦੀ ਸਾਂਝੀ ਭਾਸ਼ਾ",orgLanguageNote:"ਕਲਾਕ ਫੋਟੋ/ਰਿਪੋਰਟ ਅਤੇ ਸੱਦੇ ਲਈ ਇੱਕ ਸਾਂਝਾ ਮੂਲ। ਹਰ ਵਿਭਾਗ ਇਸਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ; ਮੈਨੇਜਰ ਵਿਭਾਗ ਦਾ ਮੂਲ ਬਦਲ ਸਕਦਾ ਹੈ।",branchLanguage:"ਵਿਭਾਗ ਦੀ ਸਾਂਝੀ ਭਾਸ਼ਾ",branchLanguageNote:"ਇਸ ਵਿਭਾਗ ਦੀ ਕਲਾਕ ਫੋਟੋ/ਰਿਪੋਰਟ ਅਤੇ ਸੱਦਿਆਂ ਲਈ ਇੱਕ ਸਾਂਝਾ ਮੂਲ। ਪਾਲਣਾ ਵਿੱਚ ਰੱਖਣ ਤੇ ਸੰਸਥਾ ਦੀ ਭਾਸ਼ਾ ਚੱਲੇਗੀ।",branchLanguageInherited:"ਸੰਸਥਾ ਦੀ ਪਾਲਣਾ",inviteDefaultManagerNote:"ਸੱਦਾ ਟੈਂਪਲੇਟ ਦਾ ਪਾਠ ਇੱਥੇ ਬਦਲੋ। ਮੂਲ ਭਾਸ਼ਾ ਸੰਸਥਾ ਜਾਂ ਚੁਣੇ ਵਿਭਾਗ ਤੋਂ ਆਉਂਦੀ ਹੈ।",inviteLangDefaultNote:"ਮੂਲ ਚੁਣੇ ਵਿਭਾਗ ਅਨੁਸਾਰ ਹੈ; ਸਭ ਜਾਂ ਕਈ ਵਿਭਾਗਾਂ ਲਈ ਸੰਸਥਾ ਅਨੁਸਾਰ। ਸਿਰਫ਼ ਇਸ ਸੱਦੇ ਲਈ ਬਦਲ ਸਕਦੇ ਹੋ।"},
     hi:{orgLanguage:"संगठन की साझा भाषा",orgLanguageNote:"क्लॉक फोटो/रिपोर्ट और निमंत्रण के लिए एक साझा डिफ़ॉल्ट। हर विभाग इसका पालन करता है; प्रबंधक विभाग का डिफ़ॉल्ट बदल सकता है।",branchLanguage:"विभाग की साझा भाषा",branchLanguageNote:"इस विभाग की क्लॉक फोटो/रिपोर्ट और निमंत्रणों के लिए एक साझा डिफ़ॉल्ट। पालन में छोड़ने पर संगठन की भाषा चलेगी।",branchLanguageInherited:"संगठन का पालन",inviteDefaultManagerNote:"निमंत्रण टेम्पलेट का पाठ यहाँ बदलें। डिफ़ॉल्ट भाषा संगठन या चुने विभाग से आती है।",inviteLangDefaultNote:"डिफ़ॉल्ट चुने विभाग के अनुसार है; सभी या कई विभागों के लिए संगठन के अनुसार। केवल इस निमंत्रण के लिए बदल सकते हैं।"},
-    zh:{orgLanguage:"组织共同语言",orgLanguageNote:"打卡照片/报告和邀请共用一个默认语言。每个部门继承它；组织经理可编辑部门默认值。",branchLanguage:"部门共同语言",branchLanguageNote:"此部门的打卡照片/报告和邀请共用一个默认语言。保持继承则跟随组织语言。",branchLanguageInherited:"跟随组织",inviteDefaultManagerNote:"在此编辑邀请模板文本。默认语言来自组织或所选部门。",inviteLangDefaultNote:"默认值跟随所选部门；全部或多个部门时跟随组织。只能为本次邀请更改。"},
-    it:{orgLanguage:"Lingua comune dell’organizzazione",orgLanguageNote:"Un unico valore comune per foto/report di timbratura e invito. Ogni reparto lo eredita; il responsabile può modificare il valore del reparto.",branchLanguage:"Lingua comune del reparto",branchLanguageNote:"Un unico valore comune per foto/report di timbratura e inviti di questo reparto. Lascia l’eredità per seguire l’organizzazione.",branchLanguageInherited:"Segui l’organizzazione",inviteDefaultManagerNote:"Modifica qui il testo del modello di invito. La lingua predefinita viene dall’organizzazione o dal reparto scelto.",inviteLangDefaultNote:"Il valore segue il reparto scelto; con tutti o più reparti segue l’organizzazione. Puoi cambiarlo solo per questo invito."},
-    tl:{orgLanguage:"Pinagsamang wika ng organisasyon",orgLanguageNote:"Isang pinagsamang default para sa clock photo/report at imbitasyon. Minamana ito ng bawat departamento; maaaring baguhin ng manager ang default ng departamento.",branchLanguage:"Pinagsamang wika ng departamento",branchLanguageNote:"Isang pinagsamang default para sa clock photo/report at mga imbitasyon ng departamentong ito. Iwanang minana upang sumunod sa organisasyon.",branchLanguageInherited:"Sundin ang organisasyon",inviteDefaultManagerNote:"I-edit dito ang teksto ng template ng imbitasyon. Ang default na wika ay mula sa organisasyon o napiling departamento.",inviteLangDefaultNote:"Sumusunod ang default sa napiling departamento; sa lahat o ilan, sa organisasyon. Maaari itong baguhin para sa imbitasyong ito lang."},
-    uk:{orgLanguage:"Спільна мова організації",orgLanguageNote:"Одне спільне значення для фото/звіту відміток і запрошення. Кожен відділ успадковує його; керівник може змінити значення відділу.",branchLanguage:"Спільна мова відділу",branchLanguageNote:"Одне спільне значення для фото/звіту відміток і запрошень цього відділу. Залиште успадкування, щоб слідувати організації.",branchLanguageInherited:"Слідувати організації",inviteDefaultManagerNote:"Тут редагується текст шаблону запрошення. Мова за замовчуванням береться з організації або вибраного відділу.",inviteLangDefaultNote:"Значення слідує вибраному відділу; для всіх або кількох — організації. Його можна змінити лише для цього запрошення."}
+    zh:{orgLanguage:"组织共同语言",orgLanguageNote:"打卡照片/报告和邀请共用一个默认语言。每个部门跟随它；组织经理可编辑部门默认值。",branchLanguage:"部门共同语言",branchLanguageNote:"此部门的打卡照片/报告和邀请共用一个默认语言。保持跟随则跟随组织语言。",branchLanguageInherited:"跟随组织",inviteDefaultManagerNote:"在此编辑邀请模板文本。默认语言来自组织或所选部门。",inviteLangDefaultNote:"默认值跟随所选部门；全部或多个部门时跟随组织。只能为本次邀请更改。"},
+    it:{orgLanguage:"Lingua comune dell’organizzazione",orgLanguageNote:"Un unico valore comune per foto/report di timbratura e invito. Ogni reparto lo segue; il responsabile può modificare il valore del reparto.",branchLanguage:"Lingua comune del reparto",branchLanguageNote:"Un unico valore comune per foto/report di timbratura e inviti di questo reparto. Lascia Segui per seguire l’organizzazione.",branchLanguageInherited:"Segui l’organizzazione",inviteDefaultManagerNote:"Modifica qui il testo del modello di invito. La lingua predefinita viene dall’organizzazione o dal reparto scelto.",inviteLangDefaultNote:"Il valore segue il reparto scelto; con tutti o più reparti segue l’organizzazione. Puoi cambiarlo solo per questo invito."},
+    tl:{orgLanguage:"Pinagsamang wika ng organisasyon",orgLanguageNote:"Isang pinagsamang default para sa clock photo/report at imbitasyon. Sumusunod dito ang bawat departamento; maaaring baguhin ng manager ang default ng departamento.",branchLanguage:"Pinagsamang wika ng departamento",branchLanguageNote:"Isang pinagsamang default para sa clock photo/report at mga imbitasyon ng departamentong ito. Iwanang sumusunod upang sumunod sa organisasyon.",branchLanguageInherited:"Sundin ang organisasyon",inviteDefaultManagerNote:"I-edit dito ang teksto ng template ng imbitasyon. Ang default na wika ay mula sa organisasyon o napiling departamento.",inviteLangDefaultNote:"Sumusunod ang default sa napiling departamento; sa lahat o ilan, sa organisasyon. Maaari itong baguhin para sa imbitasyong ito lang."},
+    uk:{orgLanguage:"Спільна мова організації",orgLanguageNote:"Одне спільне значення для фото/звіту відміток і запрошення. Кожен відділ слідує йому; керівник може змінити значення відділу.",branchLanguage:"Спільна мова відділу",branchLanguageNote:"Одне спільне значення для фото/звіту відміток і запрошень цього відділу. Залиште слідування, щоб слідувати організації.",branchLanguageInherited:"Слідувати організації",inviteDefaultManagerNote:"Тут редагується текст шаблону запрошення. Мова за замовчуванням береться з організації або вибраного відділу.",inviteLangDefaultNote:"Значення слідує вибраному відділу; для всіх або кількох — організації. Його можна змінити лише для цього запрошення."}
   };
   var CHOICE_SEARCH_STR={
     en:{searchChoice:"Search...",noChoiceMatch:"No match found."},
@@ -540,8 +540,8 @@
   /* Davoud Dec 30: pay-period hierarchy org -> branch -> person. */
   var PAY_PERIOD_STR={
     en:{payPeriodTitle:"Pay period",payPeriodOrgDefault:"Organization default",payPeriodBranch:"Department pay period",payPeriodType:"Pay period type",payPeriodDaily:"Daily",payPeriodWeekly:"Weekly",payPeriodBiweekly:"Every two weeks",payPeriodMonthly:"Monthly",payPeriodWeekStart:"Week starts on",payPeriodAnchor:"Period start date",payPeriodInherited:"Following",payPeriodCustom:"Custom",payPeriodInheritOrg:"Follow organization",payPeriodInheritBranch:"Follow department",payPeriodEffective:"Effective",payPeriodSave:"Save pay period",payPeriodSaved:"Pay period saved.",payPeriodAnchorRequired:"Enter the period start date.",payPeriodSetup:"Pay period needs the one-time database update in supabase/pay-period.sql. Run that file once in Supabase SQL Editor, then save again.",payPeriodNote:"The organization default applies to every department. A department can have its own, and a person can have their own. No custom setting means it follows the level above.",clockDaily:"Daily"},
-    fa:{payPeriodTitle:"دوره پرداخت",payPeriodOrgDefault:"پیش‌فرض مجموعه",payPeriodBranch:"دوره پرداخت بخش",payPeriodType:"نوع دوره پرداخت",payPeriodDaily:"روزانه",payPeriodWeekly:"هفتگی",payPeriodBiweekly:"دو هفته‌ای",payPeriodMonthly:"ماهانه",payPeriodWeekStart:"روز شروع هفته",payPeriodAnchor:"تاریخ شروع دوره",payPeriodInherited:"همان پیش‌فرض",payPeriodCustom:"جداگانه",payPeriodInheritOrg:"همان پیش‌فرض مجموعه",payPeriodInheritBranch:"همان پیش‌فرض بخش",payPeriodEffective:"دوره مؤثر",payPeriodSave:"ذخیره دوره پرداخت",payPeriodSaved:"دوره پرداخت ذخیره شد.",payPeriodAnchorRequired:"تاریخ شروع دوره را وارد کنید.",payPeriodSetup:"دوره پرداخت به به‌روزرسانی یک‌باره دیتابیس در supabase/pay-period.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.",payPeriodNote:"پیش‌فرض مجموعه برای همه بخش‌ها اعمال می‌شود. هر بخش می‌تواند جداگانه داشته باشد و هر شخص هم جداگانه. اگر جداگانه نباشد از سطح بالاتر پیروی می‌کند.",clockDaily:"روزانه"},
-    tr:{payPeriodTitle:"Ödeme dönemi",payPeriodOrgDefault:"Kuruluş varsayılanı",payPeriodBranch:"Bölüm ödeme dönemi",payPeriodType:"Ödeme dönemi türü",payPeriodDaily:"Günlük",payPeriodWeekly:"Haftalık",payPeriodBiweekly:"İki haftalık",payPeriodMonthly:"Aylık",payPeriodWeekStart:"Hafta başlangıcı",payPeriodAnchor:"Dönem başlangıç tarihi",payPeriodInherited:"Takip ediliyor",payPeriodCustom:"Özel",payPeriodInheritOrg:"Kuruluşu takip et",payPeriodInheritBranch:"Bölümü takip et",payPeriodEffective:"Geçerli",payPeriodSave:"Ödeme dönemini kaydet",payPeriodSaved:"Ödeme dönemi kaydedildi.",payPeriodAnchorRequired:"Dönem başlangıç tarihini girin.",payPeriodSetup:"Ödeme dönemi, supabase/pay-period.sql içindeki tek seferlik veritabanı güncellemesini gerektirir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin.",payPeriodNote:"Kuruluş varsayılanı her bölüme uygulanır. Bir bölümün ve bir kişinin kendi ayarı olabilir. Özel ayar yoksa üst düzeyi takip eder.",clockDaily:"Günlük"},
+    fa:{payPeriodTitle:"دوره پرداخت",payPeriodOrgDefault:"پیش‌فرض مجموعه",payPeriodBranch:"دوره پرداخت بخش",payPeriodType:"نوع دوره پرداخت",payPeriodDaily:"روزانه",payPeriodWeekly:"هفتگی",payPeriodBiweekly:"دو هفته‌ای",payPeriodMonthly:"ماهانه",payPeriodWeekStart:"روز شروع هفته",payPeriodAnchor:"تاریخ شروع دوره",payPeriodInherited:"همان پیش‌فرض",payPeriodCustom:"جداگانه",payPeriodInheritOrg:"همان پیش‌فرض مجموعه",payPeriodInheritBranch:"همان پیش‌فرض بخش",payPeriodEffective:"دوره مؤثر",payPeriodSave:"ذخیره دوره پرداخت",payPeriodSaved:"دوره پرداخت ذخیره شد.",payPeriodAnchorRequired:"تاریخ شروع دوره را وارد کنید.",payPeriodSetup:"دوره پرداخت به به‌روزرسانی یک‌باره دیتابیس در supabase/pay-period.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.",payPeriodNote:"پیش‌فرض مجموعه برای همه بخش‌ها اعمال می‌شود. هر بخش می‌تواند جداگانه داشته باشد و هر شخص هم جداگانه. اگر جداگانه نباشد همان پیش‌فرض سطح بالاتر می‌شود.",clockDaily:"روزانه"},
+    tr:{payPeriodTitle:"Ödeme dönemi",payPeriodOrgDefault:"Kuruluş varsayılanı",payPeriodBranch:"Bölüm ödeme dönemi",payPeriodType:"Ödeme dönemi türü",payPeriodDaily:"Günlük",payPeriodWeekly:"Haftalık",payPeriodBiweekly:"İki haftalık",payPeriodMonthly:"Aylık",payPeriodWeekStart:"Hafta başlangıcı",payPeriodAnchor:"Dönem başlangıç tarihi",payPeriodInherited:"Varsayılan",payPeriodCustom:"Özel",payPeriodInheritOrg:"Kuruluş varsayılanı",payPeriodInheritBranch:"Departman varsayılanı",payPeriodEffective:"Geçerli",payPeriodSave:"Ödeme dönemini kaydet",payPeriodSaved:"Ödeme dönemi kaydedildi.",payPeriodAnchorRequired:"Dönem başlangıç tarihini girin.",payPeriodSetup:"Ödeme dönemi, supabase/pay-period.sql içindeki tek seferlik veritabanı güncellemesini gerektirir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin.",payPeriodNote:"Kuruluş varsayılanı her bölüme uygulanır. Bir bölümün ve bir kişinin kendi ayarı olabilir. Özel ayar yoksa üst düzeyi takip eder.",clockDaily:"Günlük"},
     fr:{payPeriodTitle:"Période de paie",payPeriodOrgDefault:"Valeur par défaut de l’organisation",payPeriodBranch:"Période de paie du service",payPeriodType:"Type de période de paie",payPeriodDaily:"Quotidienne",payPeriodWeekly:"Hebdomadaire",payPeriodBiweekly:"Toutes les deux semaines",payPeriodMonthly:"Mensuelle",payPeriodWeekStart:"La semaine commence le",payPeriodAnchor:"Date de début de période",payPeriodInherited:"Suivi",payPeriodCustom:"Personnalisé",payPeriodInheritOrg:"Suivre l’organisation",payPeriodInheritBranch:"Suivre le service",payPeriodEffective:"En vigueur",payPeriodSave:"Enregistrer la période de paie",payPeriodSaved:"Période de paie enregistrée.",payPeriodAnchorRequired:"Saisissez la date de début de période.",payPeriodSetup:"La période de paie nécessite la mise à jour unique de la base dans supabase/pay-period.sql. Exécutez ce fichier une fois dans Supabase SQL Editor, puis enregistrez à nouveau.",payPeriodNote:"La valeur de l’organisation s’applique à chaque service. Un service et une personne peuvent avoir la leur. Sans réglage personnalisé, elle suit le niveau supérieur.",clockDaily:"Quotidien"},
     az:{payPeriodTitle:"Ödəniş dövrü",payPeriodOrgDefault:"Təşkilatın standartı",payPeriodBranch:"Şöbənin ödəniş dövrü",payPeriodType:"Ödəniş dövrünün növü",payPeriodDaily:"Gündəlik",payPeriodWeekly:"Həftəlik",payPeriodBiweekly:"İki həftəlik",payPeriodMonthly:"Aylıq",payPeriodWeekStart:"Həftənin başlanğıcı",payPeriodAnchor:"Dövrün başlanğıc tarixi",payPeriodInherited:"İzlənir",payPeriodCustom:"Ayrıca",payPeriodInheritOrg:"Təşkilatı izlə",payPeriodInheritBranch:"Şöbəni izlə",payPeriodEffective:"Qüvvədə olan",payPeriodSave:"Ödəniş dövrünü saxla",payPeriodSaved:"Ödəniş dövrü saxlanıldı.",payPeriodAnchorRequired:"Dövrün başlanğıc tarixini daxil edin.",payPeriodSetup:"Ödəniş dövrü supabase/pay-period.sql faylındakı birdəfəlik verilənlər bazası yeniləməsini tələb edir. Faylı Supabase SQL Editor-da bir dəfə işlədib yenidən saxlayın.",payPeriodNote:"Təşkilatın standartı hər şöbəyə tətbiq olunur. Şöbənin və şəxsin ayrıca ayarı ola bilər. Ayrıca ayar yoxdursa yuxarı səviyyəni izləyir.",clockDaily:"Gündəlik"},
     es:{payPeriodTitle:"Período de pago",payPeriodOrgDefault:"Valor predeterminado de la organización",payPeriodBranch:"Período de pago del departamento",payPeriodType:"Tipo de período de pago",payPeriodDaily:"Diario",payPeriodWeekly:"Semanal",payPeriodBiweekly:"Cada dos semanas",payPeriodMonthly:"Mensual",payPeriodWeekStart:"La semana empieza el",payPeriodAnchor:"Fecha de inicio del período",payPeriodInherited:"Siguiendo",payPeriodCustom:"Personalizado",payPeriodInheritOrg:"Seguir a la organización",payPeriodInheritBranch:"Seguir al departamento",payPeriodEffective:"Vigente",payPeriodSave:"Guardar período de pago",payPeriodSaved:"Período de pago guardado.",payPeriodAnchorRequired:"Ingrese la fecha de inicio del período.",payPeriodSetup:"El período de pago necesita la actualización única de la base de datos en supabase/pay-period.sql. Ejecute ese archivo una vez en Supabase SQL Editor y guarde de nuevo.",payPeriodNote:"El valor de la organización se aplica a cada departamento. Un departamento y una persona pueden tener el suyo. Sin ajuste personalizado sigue al nivel superior.",clockDaily:"Diario"},
@@ -558,20 +558,20 @@
   /* Davoud Dec 30: «همیشه باید این باشد» — every save/action
      button gives visible feedback under itself. */
   var FEEDBACK_STR={
-    en:{actionWorking:"Working…",actionSaved:"Saved."},
-    fa:{actionWorking:"در حال انجام…",actionSaved:"ذخیره شد."},
-    tr:{actionWorking:"İşleniyor…",actionSaved:"Kaydedildi."},
-    fr:{actionWorking:"En cours…",actionSaved:"Enregistré."},
-    az:{actionWorking:"İşlənir…",actionSaved:"Saxlanıldı."},
-    es:{actionWorking:"Procesando…",actionSaved:"Guardado."},
-    ru:{actionWorking:"Выполняется…",actionSaved:"Сохранено."},
-    ar:{actionWorking:"جارٍ التنفيذ…",actionSaved:"تم الحفظ."},
-    pa:{actionWorking:"ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ…",actionSaved:"ਸੰਭਾਲਿਆ ਗਿਆ।"},
-    hi:{actionWorking:"काम चल रहा है…",actionSaved:"सहेजा गया।"},
-    zh:{actionWorking:"处理中…",actionSaved:"已保存。"},
-    it:{actionWorking:"Elaborazione…",actionSaved:"Salvato."},
-    tl:{actionWorking:"Pinoproseso…",actionSaved:"Na-save."},
-    uk:{actionWorking:"Виконується…",actionSaved:"Збережено."}
+    en:{actionWorking:"Working…",actionSaved:"Saved.",actionTimeout:"No answer from the server. Check your connection and try again."},
+    fa:{actionWorking:"در حال انجام…",actionSaved:"ذخیره شد.",actionTimeout:"از سرور پاسخی نیامد. اینترنت را بررسی کنید و دوباره تلاش کنید."},
+    tr:{actionWorking:"İşleniyor…",actionSaved:"Kaydedildi.",actionTimeout:"Sunucudan cevap gelmedi. Bağlantınızı kontrol edip tekrar deneyin."},
+    fr:{actionWorking:"En cours…",actionSaved:"Enregistré.",actionTimeout:"Pas de réponse du serveur. Vérifiez votre connexion et réessayez."},
+    az:{actionWorking:"İşlənir…",actionSaved:"Saxlanıldı.",actionTimeout:"Serverdən cavab gəlmədi. İnterneti yoxlayıb yenidən cəhd edin."},
+    es:{actionWorking:"Procesando…",actionSaved:"Guardado.",actionTimeout:"Sin respuesta del servidor. Revise su conexión e inténtelo de nuevo."},
+    ru:{actionWorking:"Выполняется…",actionSaved:"Сохранено.",actionTimeout:"Сервер не ответил. Проверьте соединение и попробуйте снова."},
+    ar:{actionWorking:"جارٍ التنفيذ…",actionSaved:"تم الحفظ.",actionTimeout:"لا رد من الخادم. تحقق من الاتصال وحاول مرة أخرى."},
+    pa:{actionWorking:"ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ…",actionSaved:"ਸੰਭਾਲਿਆ ਗਿਆ।",actionTimeout:"ਸਰਵਰ ਤੋਂ ਜਵਾਬ ਨਹੀਂ ਆਇਆ। ਇੰਟਰਨੈੱਟ ਜਾਂਚ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"},
+    hi:{actionWorking:"काम चल रहा है…",actionSaved:"सहेजा गया।",actionTimeout:"सर्वर से जवाब नहीं आया। इंटरनेट जांचकर फिर कोशिश करें।"},
+    zh:{actionWorking:"处理中…",actionSaved:"已保存。",actionTimeout:"服务器没有响应。请检查网络后重试。"},
+    it:{actionWorking:"Elaborazione…",actionSaved:"Salvato.",actionTimeout:"Nessuna risposta dal server. Controlla la connessione e riprova."},
+    tl:{actionWorking:"Pinoproseso…",actionSaved:"Na-save.",actionTimeout:"Walang sagot ang server. Suriin ang connection at subukan ulit."},
+    uk:{actionWorking:"Виконується…",actionSaved:"Збережено.",actionTimeout:"Сервер не відповів. Перевірте з’єднання і спробуйте ще раз."}
   };
   function t(k) { return (FEEDBACK_STR[lang()] && FEEDBACK_STR[lang()][k]) || (PAY_PERIOD_STR[lang()] && PAY_PERIOD_STR[lang()][k]) || (REPORT_ALL_STR[lang()] && REPORT_ALL_STR[lang()][k]) || (SALE_DELIVERY_STR[lang()] && SALE_DELIVERY_STR[lang()][k]) || (PHOTO_SHARE_STR[lang()] && PHOTO_SHARE_STR[lang()][k]) || (MAP_PICKER_STR[lang()] && MAP_PICKER_STR[lang()][k]) || (PASSWORD_RESET_STR[lang()] && PASSWORD_RESET_STR[lang()][k]) || (SPECIAL_COMMISSION_STR[lang()] && SPECIAL_COMMISSION_STR[lang()][k]) || (DUPLICATE_INVITE_STR[lang()] && DUPLICATE_INVITE_STR[lang()][k]) || (UI14B_STR[lang()] && UI14B_STR[lang()][k]) || (UI14_STR[lang()] && UI14_STR[lang()][k]) || (MSG_BOX_STR[lang()] && MSG_BOX_STR[lang()][k]) || (PROMOTE_MANAGER_STR[lang()] && PROMOTE_MANAGER_STR[lang()][k]) || (INVITE_NOTICE_STR[lang()] && INVITE_NOTICE_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || MAP_PICKER_STR.en[k] || MSG_BOX_STR.en[k] || PROMOTE_MANAGER_STR.en[k] || INVITE_NOTICE_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || DUPLICATE_INVITE_STR.en[k] || PASSWORD_RESET_STR.en[k] || k; }
   function isSamePasswordError(e) {
@@ -654,9 +654,10 @@
      assignment so re-renders of the same message do not yank. */
   var msgSeq = 0, shownMsgSeq = 0;
   var lastActionAnchor = "", lastActionSection = "";
-  /* Busy feedback for the tapped action button: inserted under
-     the button/row at once, re-inserted after any re-render while
-     the action runs, replaced by the success/error message. */
+  /* Busy feedback for the tapped action button: a busy
+     message under it at once, re-inserted after any re-render
+     while the action runs, replaced by success/error. The
+     button text itself never changes. */
   var actionFeedback = null;
   var ACTION_BUTTONS = "#orgPayPeriodSave,#branchPayPeriodSave,"+
     "[data-save-pay-period],[data-save-financial],#branchSave,"+
@@ -671,15 +672,16 @@
     "#supaIn,#supaUp,#supaResetSend,#supaResetSave";
   function insertActionFeedback(){
     if(!actionFeedback)return;
+    /* 5.60: «دکمه متنش تغییر نکند» — the button keeps its own
+       text (disabled while working); the single busy indication
+       is the message under the button, replaced by the
+       success/error message when the action finishes. */
     var target=null;
     try{target=actionFeedback.anchor?
       document.querySelector(actionFeedback.anchor):null;}catch(e){}
     if(target){
       target.disabled=true;
       target.setAttribute("aria-busy","true");
-      if(!target.getAttribute("data-action-label"))
-        target.setAttribute("data-action-label",target.textContent);
-      target.textContent=t("actionWorking");
     }
     var old=document.getElementById("actionFeedback");
     if(old&&old.parentNode)old.parentNode.removeChild(old);
@@ -704,6 +706,37 @@
     if(msgSeq!==seqAtClick)return; /* already finished with a message */
     actionFeedback={anchor:lastActionAnchor,section:lastActionSection};
     insertActionFeedback();
+    /* 5.60: a save must never sit on «در حال انجام…» forever
+       (Davoud: «ولی گیر کرده»). If no success/error message has
+       replaced the busy note within 30s, show a plain timeout
+       error under the button instead. Backup/restore may
+       legitimately run longer, so they are exempt. */
+    var mine=actionFeedback;
+    if(!/#(backupBtn|importBtn|restoreConfirmBtn|emailBackupBtn)$/
+        .test(mine.anchor||""))
+      setTimeout(function(){
+        if(actionFeedback===mine&&!msg){
+          actionFeedback=null;
+          msgSeq++;msg=t("actionTimeout");msgErr=true;render();
+        }
+      },30000);
+  }
+  /* Bounded wait for a save chain: resolves/rejects with the
+     chain, or rejects with ACTION_TIMEOUT after ms. */
+  function withTimeout(promise,ms){
+    return new Promise(function(resolve,reject){
+      var done=false;
+      var timer=setTimeout(function(){
+        if(done)return; done=true;
+        var err=new Error("ACTION_TIMEOUT");
+        err.code="ACTION_TIMEOUT"; err.timeout=true; reject(err);
+      },ms);
+      Promise.resolve(promise).then(function(v){
+        if(done)return; done=true; clearTimeout(timer); resolve(v);
+      },function(e){
+        if(done)return; done=true; clearTimeout(timer); reject(e);
+      });
+    });
   }
   function cssEsc(v){ return window.CSS&&CSS.escape?CSS.escape(v):String(v).replace(/["\\]/g,"\\$&"); }
   host.addEventListener("input",function(ev){
@@ -2985,6 +3018,8 @@
       "</section>";
   }
   function payPeriodSaveError(e){
+    if(e&&(e.code==="ACTION_TIMEOUT"||e.timeout))
+      return t("actionTimeout");
     return /pay_period|payPeriod|set_org_pay_period|set_branch_pay_period|set_member_pay_period|schema cache|function/i
       .test((e&&e.message)||"")?t("payPeriodSetup"):friendly(e);
   }
@@ -8783,7 +8818,7 @@
       var period; try{period=readPayPeriodEditor("orgPayPeriod",false);}
       catch(e){fieldError(e.fieldId||"orgPayPeriodAnchor",e.message);return;}
       b.disabled=true;
-      WGSupa.setOrgPayPeriod(o.id,period).then(function(){
+      withTimeout(WGSupa.setOrgPayPeriod(o.id,period).then(function(){
         return WGSupa.myOrganizations().then(function(orgs){
           var fresh=(orgs||[]).find(function(x){return x.id===o.id;});
           var saved=normalizePayPeriod(fresh&&fresh.payroll_rules&&
@@ -8792,13 +8827,16 @@
             throw new Error(t("payPeriodSetup"));
           o.payroll_rules=fresh.payroll_rules;
         });
-      }).then(function(){
+      }),20000).then(function(){
         o.payroll_rules=Object.assign({},o.payroll_rules||{},
           {payPeriod:period});
         if(period.type==="weekly")o.payroll_rules.weekStart=period.weekStart;
         memberFoldOpen.payPeriodFold=true;
         msgSeq++;msg=t("payPeriodSaved");msgErr=false;
         payPeriodPersonKey="";
+        /* Show «ذخیره شد» at once; the full reload runs after, so
+           a slow reload cannot leave the busy note hanging. */
+        render();
         return loadOrgData({preserveMsg:true}).catch(function(){});
       }).then(render).catch(function(e){
         msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});
@@ -8808,13 +8846,14 @@
       var period; try{period=readPayPeriodEditor("branchPayPeriod",true);}
       catch(e){fieldError(e.fieldId||"branchPayPeriodAnchor",e.message);return;}
       b.disabled=true;
-      WGSupa.setBranchPayPeriod(payPeriodBranchSel,period).then(function(){
+      withTimeout(WGSupa.setBranchPayPeriod(payPeriodBranchSel,period),20000).then(function(){
         var br=(branchRows||[]).find(function(x){
           return x.id===payPeriodBranchSel;});
         if(br)br.pay_period=period;
         memberFoldOpen.payPeriodFold=true;
         msgSeq++;msg=t("payPeriodSaved");msgErr=false;
         payPeriodPersonKey="";
+        render();
         return loadOrgData({preserveMsg:true}).catch(function(){});
       }).then(render).catch(function(e){
         msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});
@@ -8824,10 +8863,11 @@
       var period; try{period=readPayPeriodEditor("financialEditPayPeriod",true);}
       catch(e){fieldError(e.fieldId||"financialEditPayPeriodAnchor",e.message);return;}
       btn.disabled=true;
-      WGSupa.setMemberPayPeriod(id,period).then(function(){
+      withTimeout(WGSupa.setMemberPayPeriod(id,period),20000).then(function(){
         if(period)payPeriodRows[id]=period; else delete payPeriodRows[id];
         msgSeq++;msg=t("payPeriodSaved");msgErr=false;
         payPeriodPersonKey="";
+        render();
         return loadOrgData({preserveMsg:true}).catch(function(){});
       }).then(render).catch(function(e){
         msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});

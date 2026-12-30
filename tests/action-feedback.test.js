@@ -22,11 +22,16 @@ for(const sel of ["#orgPayPeriodSave","#branchPayPeriodSave",
   ok(auth.includes(sel),"busy feedback for "+sel);
 ok(auth.includes("function beginActionFeedback"),"begin busy");
 ok(auth.includes("function insertActionFeedback"),"insert busy");
-ok(auth.includes('el.id="actionFeedback"'),"feedback element");
-ok(auth.includes('el.className="msg inlineMsg busy"'),"busy box");
+/* 5.60: «دکمه متنش تغییر نکند» — busy message under the button
+   only; the button keeps its original text. */
+ok(auth.includes('el.id="actionFeedback"'),"busy feedback box under button");
+ok(auth.includes('el.className="msg inlineMsg busy"'),"busy box class");
+ok(!auth.includes('target.textContent=t("actionWorking")'),
+  "button text never changes to busy");
+ok(!auth.includes("data-action-label"),"no button label swapping");
 ok(auth.includes("target.disabled=true"),"button disabled while working");
-ok(auth.includes('target.textContent=t("actionWorking")'),
-  "button shows working state");
+ok(auth.includes('el.textContent=t("actionWorking")'),
+  "busy message shows working state");
 ok(auth.includes("if(msg)actionFeedback=null"),
   "success/error replaces busy");
 ok(auth.includes("if(!msg){insertActionFeedback();return;}"),
@@ -92,7 +97,7 @@ ok(!auth.includes('if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_se
   "sale edit no longer abandons report");
 ok(auth.includes('if(orgTab==="report")scrollToEditSelector("#reportSalesFold")'),
   "sale cancel returns to sales list");
-ok(["5.59","3.67"].includes(version),"version bumped: "+version);
+ok(["5.60","3.68"].includes(version),"version bumped: "+version);
 
 /* Follow wording, not inherit (Davoud Dec 30) */
 ok(auth.includes('payPeriodInheritOrg:"Follow organization"'),"follow org en");
@@ -102,6 +107,11 @@ ok(auth.includes('payPeriodInheritOrg:"همان پیش‌فرض مجموعه"'),
 ok(auth.includes('payPeriodInheritBranch:"همان پیش‌فرض بخش"'),"follow branch fa");
 ok(auth.includes('branchLanguageInherited:"Follow organization"'),"branch language follow");
 ok(!auth.includes("ارث"),"no inherit wording fa");
+ok(auth.includes("همان پیش‌فرض سطح بالاتر می‌شود"),"fa note plain wording");
+ok(!auth.includes("پیروی"),"no follow verb left in fa notes");
+ok(auth.includes('payPeriodInheritOrg:"Kuruluş varsayılanı"'),"tr org label");
+ok(auth.includes('payPeriodInheritBranch:"Departman varsayılanı"'),"tr branch label");
+ok(auth.includes('branchLanguageInherited:"Kuruluş varsayılanı"'),"tr language label");
 /* Org save verified by reload: monthly anchor persists and an
    inheriting branch summary reflects it, not Weekly Monday. */
 ok(auth.includes("return WGSupa.myOrganizations()"),"org save reload verify");
