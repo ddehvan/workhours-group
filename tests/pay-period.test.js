@@ -63,7 +63,7 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
    t:k=>k, lang:()=>"fa", esc:x=>String(x),
    choiceHtml:(id,opts,sel)=>'<input type="hidden" id="'+id+
      '" value="'+sel+'">',
-   memberBranchIds:m=>(m&&m.branch_ids)||[],
+   memberBranchIds:m=>(m&&Array.isArray(m.branch_ids)&&m.branch_ids.length)?m.branch_ids.slice():(m&&m.branch_id?[m.branch_id]:null),
    branchRows, orgMemberRows:[], reportPeople:[],
    activeOrg:()=>org, spaces:{owner:false},
    isOrgBlocked:()=>false,

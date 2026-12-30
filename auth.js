@@ -653,7 +653,26 @@
        old deleted/sent note never sits beside the new result. The
        handler for this click then sets only its own message. */
     msg=""; msgErr=false; inviteEmailState={};
-    if(el.hasAttribute&&el.hasAttribute("data-org-tab")){ lastActionAnchor=""; lastActionSection=""; return; }
+    if(el.hasAttribute&&el.hasAttribute("data-org-tab")){
+      /* 5.56: bottom nav is delegated here, once, so a render/bind
+         failure in one tab can never leave the nav dead. Switch and
+         mark selected immediately, then render. */
+      lastActionAnchor=""; lastActionSection="";
+      var tabId=el.getAttribute("data-org-tab");
+      if(tabId&&tabId!==orgTab){
+        try{ syncInviteDraftFromDom(); }catch(e){}
+        orgTab=tabId; savePref("org-tab",orgTab);
+        Array.prototype.forEach.call(
+          document.querySelectorAll("[data-org-tab]"),function(b){
+            var on=b.getAttribute("data-org-tab")===tabId;
+            b.classList.toggle("on",on); b.classList.toggle("sel",on);
+            b.setAttribute("aria-selected",on?"true":"false"); });
+        try{ render(); }catch(e){
+          if(window.console)console.error("tab render",tabId,e); }
+        if(orgTab==="user") scrollUserPanel();
+        else window.scrollTo({top:0,behavior:"smooth"});
+      }
+      return; }
     var sec=el.closest?el.closest("section[id],.card[id],form[id]"):null;
     if(sec)lastActionSection=sec.id;
     if(el.id){ lastActionAnchor="#"+cssEsc(el.id); return; }
@@ -2711,11 +2730,11 @@
     return normalizePayPeriod(id&&payPeriodRows[id]);
   }
   function memberBranchForPayPeriod(m){
-    var ids=memberBranchIds(m||{});
+    var ids=memberBranchIds(m||{})||[];
     if(ids.length!==1){
       var row=(orgMemberRows||[]).concat(reportPeople||[]).find(function(x){
         return (x.membership_id||x.id)===(m&&(m.membership_id||m.id));});
-      if(row)ids=memberBranchIds(row);
+      if(row)ids=memberBranchIds(row)||[];
     }
     if(ids.length!==1)return null;
     return (branchRows||[]).find(function(b){return b.id===ids[0];})||null;
@@ -7893,6 +7912,13 @@
       document.getElementById("headerUserEmail").textContent=u.email||""; }
   }
   function render() {
+    /* 5.56: one tab's render error must never kill the page/nav;
+       keep the previous DOM (delegated bottom nav still switches)
+       and log the real error for DEV. */
+    try { renderInner(); }
+    catch (e) { if (window.console) console.error("render", orgTab, e); }
+  }
+  function renderInner() {
     /* Show the one wallet before rebuilding the page, so a slow
        first load is never a blank body with no loading sign. */
     syncGlobalLoading();
@@ -8331,13 +8357,7 @@
     updatePwState();
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
     if ((b = document.getElementById("createOrgToggle"))) b.onclick = function(){ createOrgOpen=true; render(); };
-    Array.prototype.forEach.call(document.querySelectorAll("[data-org-tab]"),function(btn){btn.onclick=function(){
-      syncInviteDraftFromDom(); orgTab=btn.getAttribute("data-org-tab");
-      savePref("org-tab",orgTab);
-      render();
-      if(orgTab==="user") scrollUserPanel();
-      else window.scrollTo({top:0,behavior:"smooth"});
-    };});
+    /* bottom nav clicks: delegated on host (see click capture) */
     if((b=document.getElementById("headerUser")))b.onclick=function(){
       orgTab="user"; savePref("org-tab",orgTab);
       render(); scrollUserPanel();
@@ -8963,7 +8983,8 @@
     var claimKey = ((WGSupa.user()||{}).id||"") + ":" + selectedOrgId;
     var claim = claimedLinkKeys[claimKey] ? Promise.resolve()
       : WGSupa.claimMyInviteeLinks().then(function(){ claimedLinkKeys[claimKey]=1; });
-    if(preserveMsg) claim=claim.catch(function(){});
+    claim=claim.catch(function(e){
+      if(window.console)console.error("claim invitee links",e); });
     return claim.then(function(){
       var o=selectedOrg(); branchRows=[]; inviteRows=[]; memberRows=[]; orgMemberRows=[]; inviteMemberRows=[]; inviteMemberLoadFailed=false; payItemRows=[]; payItemTargets=[]; editingPayItemId=""; manualClockTargets=[]; manualClockRows=[]; editingManualClockId=""; photoPolicyRows=[]; locationPolicyRows=[]; geofencePolicyRows=[]; financialRows=[]; financialLoadFailed=false; specialCommissionRows=[];
       var jobs=[];
@@ -8990,7 +9011,7 @@
           }
         }).catch(function(){}));
         if(!isProgramManager()) jobs.push(WGSupa.financialMembers(o.id).then(function(r){financialRows=r||[];financialLoadFailed=false;var self=financialRows.find(function(m){return m.is_self;});if(self&&o.membership)o.membership.pay_settings=self.pay_settings;}).catch(function(){financialRows=[];financialLoadFailed=!(o.membership&&o.membership.pay_settings);}));
-        var payPeriodJob=WGSupa.payPeriods(o.id).then(function(r){payPeriodRows={};(r||[]).forEach(function(x){if(x.pay_period)payPeriodRows[x.membership_id]=x.pay_period;});}).catch(function(){payPeriodRows={};});
+        var payPeriodJob=WGSupa.payPeriods(o.id).then(function(r){payPeriodRows={};(r||[]).forEach(function(x){if(x.pay_period)payPeriodRows[x.membership_id]=x.pay_period;});}).catch(function(e){payPeriodRows={};if(window.console)console.error("pay_periods load",e);});
         jobs.push(payPeriodJob);
         if(!isProgramManager()) jobs.push(WGSupa.specialCommissions(o.id).then(function(r){specialCommissionRows=r||[];}).catch(function(){specialCommissionRows=[];}));
         if(canClock()) jobs.push(Promise.all([branchJob,payPeriodJob]).then(function(){
@@ -8998,6 +9019,10 @@
           loadReportPeople().then(function(){
             return Promise.all([loadClockRows(),loadPayItems()]);
           }):Promise.all([loadClockRows(),loadPayItems()]);
+        }).catch(function(e){
+          /* 5.56: report/clock load failure must not fail the whole
+             load (banner + dead tabs); degrade and log the real error. */
+          if(window.console)console.error("clock/report load",e);
         }));
         else if(canManagePayItems(o)) jobs.push(loadPayItems());
         if(canManualClock(o)) jobs.push(loadManualClockTargets());

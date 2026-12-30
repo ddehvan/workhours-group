@@ -11,8 +11,8 @@ for(const dir of [main,dev]){
  const idx=fs.readFileSync(path.join(dir,'index.html'),'utf8');
  const sw=fs.readFileSync(path.join(dir,'sw.js'),'utf8');
  const devDir=dir===dev;
- ok(idx.includes(devDir?'DEV 3.63':'Version 5.55'),dir+' version');
- ok(sw.includes(devDir?'workhours-group-dev-v257':'workhours-group-v389'),dir+' cache');
+ ok(idx.includes(devDir?'DEV 3.64':'Version 5.56'),dir+' version');
+ ok(sw.includes(devDir?'workhours-group-dev-v258':'workhours-group-v390'),dir+' cache');
  // RTL detection matches app dir setting (fa/ar are RTL)
  ok(auth.includes('var navRtl=(lang()==="fa"||lang()==="ar");'),dir+' navRtl');
  // Prev (-1): RTL points right (›), LTR points left (‹); dir=ltr stops bidi mirroring flipping it back
