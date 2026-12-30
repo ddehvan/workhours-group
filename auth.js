@@ -555,6 +555,25 @@
     uk:{payPeriodTitle:"Період оплати",payPeriodOrgDefault:"За замовчуванням для організації",payPeriodBranch:"Період оплати відділу",payPeriodType:"Тип періоду оплати",payPeriodDaily:"Щоденно",payPeriodWeekly:"Щотижня",payPeriodBiweekly:"Кожні два тижні",payPeriodMonthly:"Щомісяця",payPeriodWeekStart:"Тиждень починається з",payPeriodAnchor:"Дата початку періоду",payPeriodInherited:"Слідує",payPeriodCustom:"Окремо",payPeriodInheritOrg:"Слідувати організації",payPeriodInheritBranch:"Слідувати відділу",payPeriodEffective:"Діючий",payPeriodSave:"Зберегти період оплати",payPeriodSaved:"Період оплати збережено.",branchPeriodSaveFailed:"Відділ оновлено, але період оплати не збережено: {error}",branchSaveFailedPeriodNotSaved:"Відділ не оновлено, тому період оплати також не збережено: {error}",payPeriodAnchorRequired:"Введіть дату початку періоду.",payPeriodSetup:"Періоду оплати потрібне одноразове оновлення бази з supabase/pay-period.sql. Виконайте файл один раз у Supabase SQL Editor і збережіть знову.",payPeriodNote:"Значення організації діє для кожного відділу. У відділу та в людини може бути своє. Без окремого налаштування слідує за верхнім рівнем.",clockDaily:"Щоденно"}
   };
 
+
+  /* Davoud Dec 30: country + province/state, org -> branch. */
+  var LOCATION_STR={
+    en:{locationTitle:"Country and province/state",locationCountry:"Country",locationRegion:"Province / state",locationOrgDefault:"Organization default",locationBranch:"Department country and province/state",locationSave:"Save country and province/state",locationSaved:"Country and province/state saved.",locationNote:"The organization default applies to every department. A department can have its own country and province/state; no custom setting means it follows the organization.",locationSetup:"Country and province/state needs the one-time database update in supabase/org-branch-location.sql. Run that file once in Supabase SQL Editor, then save again.",branchLocationSaveFailed:"Department updated, but the country and province/state was not saved: {error}",branchSaveFailedLocationNotSaved:"Department was not updated, so the country and province/state was not saved either: {error}"},
+    fa:{locationTitle:"کشور و استان",locationCountry:"کشور",locationRegion:"استان / ایالت",locationOrgDefault:"پیش‌فرض مجموعه",locationBranch:"کشور و استان بخش",locationSave:"ذخیره کشور و استان",locationSaved:"کشور و استان ذخیره شد.",locationNote:"پیش‌فرض مجموعه برای همه بخش‌ها است. هر بخش می‌تواند کشور و استان خودش را داشته باشد؛ اگر جدا تنظیم نشده باشد، همان پیش‌فرض مجموعه است.",locationSetup:"کشور و استان به به‌روزرسانی یک‌باره دیتابیس در supabase/org-branch-location.sql نیاز دارد. آن فایل را یک بار در Supabase SQL Editor اجرا کنید و دوباره ذخیره کنید.",branchLocationSaveFailed:"بخش به‌روزرسانی شد، ولی کشور و استان ذخیره نشد: {error}",branchSaveFailedLocationNotSaved:"بخش به‌روزرسانی نشد، پس کشور و استان هم ذخیره نشد: {error}"},
+    tr:{locationTitle:"Ülke ve il/eyalet",locationCountry:"Ülke",locationRegion:"İl / eyalet",locationOrgDefault:"Kuruluş varsayılanı",locationBranch:"Departman ülkesi ve ili/eyaleti",locationSave:"Ülkeyi ve ili/eyaleti kaydet",locationSaved:"Ülke ve il/eyalet kaydedildi.",locationNote:"Kuruluş varsayılanı her departmana uygulanır. Bir departmanın kendi ülkesi ve ili/eyaleti olabilir; özel ayar yoksa kuruluşu takip eder.",locationSetup:"Ülke ve il/eyalet, supabase/org-branch-location.sql dosyasındaki tek seferlik veritabanı güncellemesini gerektirir. Dosyayı Supabase SQL Editor'da bir kez çalıştırıp tekrar kaydedin.",branchLocationSaveFailed:"Departman güncellendi, ancak ülke ve il/eyalet kaydedilmedi: {error}",branchSaveFailedLocationNotSaved:"Departman güncellenmedi, bu yüzden ülke ve il/eyalet de kaydedilmedi: {error}"},
+    fr:{locationTitle:"Pays et province/état",locationCountry:"Pays",locationRegion:"Province / état",locationOrgDefault:"Valeur par défaut de l'organisation",locationBranch:"Pays et province/état du service",locationSave:"Enregistrer le pays et la province/l'état",locationSaved:"Pays et province/état enregistrés.",locationNote:"La valeur de l'organisation s'applique à chaque service. Un service peut avoir son propre pays et sa propre province/état; sans réglage propre, il suit l'organisation.",locationSetup:"Le pays et la province/état exigent la mise à jour unique de la base dans supabase/org-branch-location.sql. Exécutez ce fichier une fois dans Supabase SQL Editor, puis enregistrez de nouveau.",branchLocationSaveFailed:"Service mis à jour, mais le pays et la province/état n'ont pas été enregistrés : {error}",branchSaveFailedLocationNotSaved:"Le service n'a pas été mis à jour, donc le pays et la province/état non plus : {error}"},
+    az:{locationTitle:"Ölkə və əyalət/ştat",locationCountry:"Ölkə",locationRegion:"Əyalət / ştat",locationOrgDefault:"Təşkilatın standartı",locationBranch:"Şöbənin ölkəsi və əyaləti/ştatı",locationSave:"Ölkəni və əyaləti/ştatı saxla",locationSaved:"Ölkə və əyalət/ştat saxlanıldı.",locationNote:"Təşkilatın standartı hər şöbəyə aiddir. Şöbənin öz ölkəsi və əyaləti/ştatı ola bilər; xüsusi ayar yoxdursa təşkilatı izləyir.",locationSetup:"Ölkə və əyalət/ştat supabase/org-branch-location.sql faylındakı birdəfəlik verilənlər bazası yeniləməsini tələb edir. Faylı Supabase SQL Editor-da bir dəfə işlədib yenidən saxlayın.",branchLocationSaveFailed:"Şöbə yeniləndi, lakin ölkə və əyalət/ştat saxlanılmadı: {error}",branchSaveFailedLocationNotSaved:"Şöbə yenilənmədi, ona görə ölkə və əyalət/ştat da saxlanılmadı: {error}"},
+    es:{locationTitle:"País y provincia/estado",locationCountry:"País",locationRegion:"Provincia / estado",locationOrgDefault:"Valor predeterminado de la organización",locationBranch:"País y provincia/estado del departamento",locationSave:"Guardar país y provincia/estado",locationSaved:"País y provincia/estado guardados.",locationNote:"El valor de la organización se aplica a cada departamento. Un departamento puede tener su propio país y provincia/estado; sin ajuste propio sigue a la organización.",locationSetup:"El país y la provincia/estado necesitan la actualización única de la base de datos en supabase/org-branch-location.sql. Ejecute ese archivo una vez en Supabase SQL Editor y guarde de nuevo.",branchLocationSaveFailed:"Departamento actualizado, pero el país y la provincia/estado no se guardaron: {error}",branchSaveFailedLocationNotSaved:"El departamento no se actualizó, así que el país y la provincia/estado tampoco se guardaron: {error}"},
+    ru:{locationTitle:"Страна и провинция/штат",locationCountry:"Страна",locationRegion:"Провинция / штат",locationOrgDefault:"По умолчанию для организации",locationBranch:"Страна и провинция/штат отдела",locationSave:"Сохранить страну и провинцию/штат",locationSaved:"Страна и провинция/штат сохранены.",locationNote:"Значение организации применяется к каждому отделу. У отдела могут быть свои страна и провинция/штат; без своей настройки он следует организации.",locationSetup:"Для страны и провинции/штата нужно одноразовое обновление базы из supabase/org-branch-location.sql. Выполните файл один раз в Supabase SQL Editor и сохраните снова.",branchLocationSaveFailed:"Отдел обновлён, но страна и провинция/штат не сохранены: {error}",branchSaveFailedLocationNotSaved:"Отдел не обновлён, поэтому страна и провинция/штат тоже не сохранены: {error}"},
+    ar:{locationTitle:"البلد والمقاطعة/الولاية",locationCountry:"البلد",locationRegion:"المقاطعة / الولاية",locationOrgDefault:"افتراضي المؤسسة",locationBranch:"بلد القسم ومقاطعته/ولايته",locationSave:"حفظ البلد والمقاطعة/الولاية",locationSaved:"تم حفظ البلد والمقاطعة/الولاية.",locationNote:"ينطبق افتراضي المؤسسة على كل قسم. يمكن أن يكون للقسم بلده ومقاطعته/ولايته؛ وبدون إعداد خاص يتبع المؤسسة.",locationSetup:"يحتاج البلد والمقاطعة/الولاية إلى تحديث قاعدة البيانات لمرة واحدة في supabase/org-branch-location.sql. شغّل الملف مرة واحدة في Supabase SQL Editor ثم احفظ من جديد.",branchLocationSaveFailed:"تم تحديث القسم، لكن لم يتم حفظ البلد والمقاطعة/الولاية: {error}",branchSaveFailedLocationNotSaved:"لم يتم تحديث القسم، لذلك لم يتم حفظ البلد والمقاطعة/الولاية أيضًا: {error}"},
+    pa:{locationTitle:"ਦੇਸ਼ ਅਤੇ ਸੂਬਾ/ਰਾਜ",locationCountry:"ਦੇਸ਼",locationRegion:"ਸੂਬਾ / ਰਾਜ",locationOrgDefault:"ਸੰਸਥਾ ਦਾ ਡਿਫ਼ਾਲਟ",locationBranch:"ਵਿਭਾਗ ਦਾ ਦੇਸ਼ ਅਤੇ ਸੂਬਾ/ਰਾਜ",locationSave:"ਦੇਸ਼ ਅਤੇ ਸੂਬਾ/ਰਾਜ ਸੰਭਾਲੋ",locationSaved:"ਦੇਸ਼ ਅਤੇ ਸੂਬਾ/ਰਾਜ ਸੰਭਾਲਿਆ ਗਿਆ।",locationNote:"ਸੰਸਥਾ ਦਾ ਡਿਫ਼ਾਲਟ ਹਰ ਵਿਭਾਗ ਉੱਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਵਿਭਾਗ ਦਾ ਆਪਣਾ ਦੇਸ਼ ਅਤੇ ਸੂਬਾ/ਰਾਜ ਹੋ ਸਕਦਾ ਹੈ; ਆਪਣੀ ਸੈਟਿੰਗ ਨਾ ਹੋਵੇ ਤਾਂ ਸੰਸਥਾ ਨੂੰ ਮੰਨਦਾ ਹੈ।",locationSetup:"ਦੇਸ਼ ਅਤੇ ਸੂਬਾ/ਰਾਜ ਲਈ supabase/org-branch-location.sql ਵਿੱਚ ਇੱਕ ਵਾਰ ਦਾ ਡੇਟਾਬੇਸ ਅੱਪਡੇਟ ਚਾਹੀਦਾ ਹੈ। ਫ਼ਾਈਲ Supabase SQL Editor ਵਿੱਚ ਇੱਕ ਵਾਰ ਚਲਾ ਕੇ ਫਿਰ ਸੰਭਾਲੋ।",branchLocationSaveFailed:"ਵਿਭਾਗ ਅੱਪਡੇਟ ਹੋਇਆ, ਪਰ ਦੇਸ਼ ਅਤੇ ਸੂਬਾ/ਰਾਜ ਨਹੀਂ ਸੰਭਾਲਿਆ ਗਿਆ: {error}",branchSaveFailedLocationNotSaved:"ਵਿਭਾਗ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋਇਆ, ਇਸ ਲਈ ਦੇਸ਼ ਅਤੇ ਸੂਬਾ/ਰਾਜ ਵੀ ਨਹੀਂ ਸੰਭਾਲਿਆ ਗਿਆ: {error}"},
+    hi:{locationTitle:"देश और प्रांत/राज्य",locationCountry:"देश",locationRegion:"प्रांत / राज्य",locationOrgDefault:"संगठन का डिफ़ॉल्ट",locationBranch:"विभाग का देश और प्रांत/राज्य",locationSave:"देश और प्रांत/राज्य सहेजें",locationSaved:"देश और प्रांत/राज्य सहेजा गया।",locationNote:"संगठन का डिफ़ॉल्ट हर विभाग पर लागू होता है। विभाग का अपना देश और प्रांत/राज्य हो सकता है; अपनी सेटिंग न हो तो वह संगठन का अनुसरण करता है।",locationSetup:"देश और प्रांत/राज्य के लिए supabase/org-branch-location.sql में एक बार का डेटाबेस अपडेट चाहिए। फ़ाइल Supabase SQL Editor में एक बार चलाकर फिर सहेजें।",branchLocationSaveFailed:"विभाग अपडेट हुआ, लेकिन देश और प्रांत/राज्य नहीं सहेजा गया: {error}",branchSaveFailedLocationNotSaved:"विभाग अपडेट नहीं हुआ, इसलिए देश और प्रांत/राज्य भी नहीं सहेजा गया: {error}"},
+    zh:{locationTitle:"国家和省/州",locationCountry:"国家",locationRegion:"省 / 州",locationOrgDefault:"组织默认值",locationBranch:"部门的国家和省/州",locationSave:"保存国家和省/州",locationSaved:"国家和省/州已保存。",locationNote:"组织默认值适用于每个部门。部门可以有自己的国家和省/州；没有单独设置时跟随组织。",locationSetup:"国家和省/州需要 supabase/org-branch-location.sql 中的一次性数据库更新。在 Supabase SQL Editor 中运行一次该文件，然后重新保存。",branchLocationSaveFailed:"部门已更新，但国家和省/州未保存：{error}",branchSaveFailedLocationNotSaved:"部门未更新，因此国家和省/州也未保存：{error}"},
+    it:{locationTitle:"Paese e provincia/stato",locationCountry:"Paese",locationRegion:"Provincia / stato",locationOrgDefault:"Predefinito dell'organizzazione",locationBranch:"Paese e provincia/stato del reparto",locationSave:"Salva paese e provincia/stato",locationSaved:"Paese e provincia/stato salvati.",locationNote:"Il valore dell'organizzazione vale per ogni reparto. Un reparto può avere il proprio paese e provincia/stato; senza impostazione propria segue l'organizzazione.",locationSetup:"Paese e provincia/stato richiedono l'aggiornamento unico del database in supabase/org-branch-location.sql. Esegui il file una volta in Supabase SQL Editor, poi salva di nuovo.",branchLocationSaveFailed:"Reparto aggiornato, ma paese e provincia/stato non salvati: {error}",branchSaveFailedLocationNotSaved:"Il reparto non è stato aggiornato, quindi anche paese e provincia/stato non sono stati salvati: {error}"},
+    tl:{locationTitle:"Bansa at lalawigan/estado",locationCountry:"Bansa",locationRegion:"Lalawigan / estado",locationOrgDefault:"Default ng organisasyon",locationBranch:"Bansa at lalawigan/estado ng departamento",locationSave:"I-save ang bansa at lalawigan/estado",locationSaved:"Na-save ang bansa at lalawigan/estado.",locationNote:"Ang default ng organisasyon ay para sa bawat departamento. Maaaring may sariling bansa at lalawigan/estado ang departamento; kung wala, sumusunod ito sa organisasyon.",locationSetup:"Kailangan ng bansa at lalawigan/estado ang isang beses na database update sa supabase/org-branch-location.sql. Patakbuhin ang file nang isang beses sa Supabase SQL Editor, pagkatapos ay i-save ulit.",branchLocationSaveFailed:"Na-update ang departamento, pero hindi na-save ang bansa at lalawigan/estado: {error}",branchSaveFailedLocationNotSaved:"Hindi na-update ang departamento, kaya hindi rin na-save ang bansa at lalawigan/estado: {error}"},
+    uk:{locationTitle:"Країна і провінція/штат",locationCountry:"Країна",locationRegion:"Провінція / штат",locationOrgDefault:"За замовчуванням для організації",locationBranch:"Країна і провінція/штат відділу",locationSave:"Зберегти країну і провінцію/штат",locationSaved:"Країну і провінцію/штат збережено.",locationNote:"Значення організації діє для кожного відділу. Відділ може мати власні країну і провінцію/штат; без власного налаштування він іде за організацією.",locationSetup:"Для країни і провінції/штату потрібне одноразове оновлення бази з supabase/org-branch-location.sql. Виконайте файл один раз у Supabase SQL Editor і збережіть знову.",branchLocationSaveFailed:"Відділ оновлено, але країну і провінцію/штат не збережено: {error}",branchSaveFailedLocationNotSaved:"Відділ не оновлено, тому країну і провінцію/штат теж не збережено: {error}"}
+  };
+
   /* Davoud Dec 30: «همیشه باید این باشد» — every save/action
      button gives visible feedback under itself. */
   var FEEDBACK_STR={
@@ -573,7 +592,7 @@
     tl:{actionWorking:"Pinoproseso…",actionSaved:"Na-save.",actionTimeout:"Walang sagot ang server. Suriin ang connection at subukan ulit."},
     uk:{actionWorking:"Виконується…",actionSaved:"Збережено.",actionTimeout:"Сервер не відповів. Перевірте з’єднання і спробуйте ще раз."}
   };
-  function t(k) { return (FEEDBACK_STR[lang()] && FEEDBACK_STR[lang()][k]) || (PAY_PERIOD_STR[lang()] && PAY_PERIOD_STR[lang()][k]) || (REPORT_ALL_STR[lang()] && REPORT_ALL_STR[lang()][k]) || (SALE_DELIVERY_STR[lang()] && SALE_DELIVERY_STR[lang()][k]) || (PHOTO_SHARE_STR[lang()] && PHOTO_SHARE_STR[lang()][k]) || (MAP_PICKER_STR[lang()] && MAP_PICKER_STR[lang()][k]) || (PASSWORD_RESET_STR[lang()] && PASSWORD_RESET_STR[lang()][k]) || (SPECIAL_COMMISSION_STR[lang()] && SPECIAL_COMMISSION_STR[lang()][k]) || (DUPLICATE_INVITE_STR[lang()] && DUPLICATE_INVITE_STR[lang()][k]) || (UI14B_STR[lang()] && UI14B_STR[lang()][k]) || (UI14_STR[lang()] && UI14_STR[lang()][k]) || (MSG_BOX_STR[lang()] && MSG_BOX_STR[lang()][k]) || (PROMOTE_MANAGER_STR[lang()] && PROMOTE_MANAGER_STR[lang()][k]) || (INVITE_NOTICE_STR[lang()] && INVITE_NOTICE_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || MAP_PICKER_STR.en[k] || MSG_BOX_STR.en[k] || PROMOTE_MANAGER_STR.en[k] || INVITE_NOTICE_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || DUPLICATE_INVITE_STR.en[k] || PASSWORD_RESET_STR.en[k] || k; }
+  function t(k) { return (LOCATION_STR[lang()] && LOCATION_STR[lang()][k]) || (FEEDBACK_STR[lang()] && FEEDBACK_STR[lang()][k]) || (PAY_PERIOD_STR[lang()] && PAY_PERIOD_STR[lang()][k]) || (REPORT_ALL_STR[lang()] && REPORT_ALL_STR[lang()][k]) || (SALE_DELIVERY_STR[lang()] && SALE_DELIVERY_STR[lang()][k]) || (PHOTO_SHARE_STR[lang()] && PHOTO_SHARE_STR[lang()][k]) || (MAP_PICKER_STR[lang()] && MAP_PICKER_STR[lang()][k]) || (PASSWORD_RESET_STR[lang()] && PASSWORD_RESET_STR[lang()][k]) || (SPECIAL_COMMISSION_STR[lang()] && SPECIAL_COMMISSION_STR[lang()][k]) || (DUPLICATE_INVITE_STR[lang()] && DUPLICATE_INVITE_STR[lang()][k]) || (UI14B_STR[lang()] && UI14B_STR[lang()][k]) || (UI14_STR[lang()] && UI14_STR[lang()][k]) || (MSG_BOX_STR[lang()] && MSG_BOX_STR[lang()][k]) || (PROMOTE_MANAGER_STR[lang()] && PROMOTE_MANAGER_STR[lang()][k]) || (INVITE_NOTICE_STR[lang()] && INVITE_NOTICE_STR[lang()][k]) || (CHOICE_SEARCH_STR[lang()] && CHOICE_SEARCH_STR[lang()][k]) || (ORG_LANG_STR[lang()] && ORG_LANG_STR[lang()][k]) || (COMMON_ROLE_STR[lang()] && COMMON_ROLE_STR[lang()][k]) || (typeof WGRestore!=="undefined" && WGRestore.STR[lang()] && WGRestore.STR[lang()][k]) || (AUTH_ERR_STR[lang()] && AUTH_ERR_STR[lang()][k]) || (LOGIN_LINK_STR[lang()] && LOGIN_LINK_STR[lang()][k]) || (SIGNUP_STR[lang()] && SIGNUP_STR[lang()][k]) || (PF_STR[lang()] && PF_STR[lang()][k]) || (DRAFT_STR[lang()] && DRAFT_STR[lang()][k]) || (CREATE_ORG_INVITE_STR[lang()] && CREATE_ORG_INVITE_STR[lang()][k]) || (MEMBER_SEARCH_STR[lang()] && MEMBER_SEARCH_STR[lang()][k]) || (ORG_MEMBERS_STR[lang()] && ORG_MEMBERS_STR[lang()][k]) || (PERM_STR[lang()] && PERM_STR[lang()][k]) || (INVITE_ROLES_STR[lang()] && INVITE_ROLES_STR[lang()][k]) || (SETTINGS_STR[lang()] && SETTINGS_STR[lang()][k]) || (ORG_LIST_STR[lang()] && ORG_LIST_STR[lang()][k]) || (BRANCH_SCOPE_STR[lang()] && BRANCH_SCOPE_STR[lang()][k]) || (FIRST_RUN_STR[lang()] && FIRST_RUN_STR[lang()][k]) || (DELETED_STR[lang()] && DELETED_STR[lang()][k]) || (EMAIL_TICK_STR[lang()] && EMAIL_TICK_STR[lang()][k]) || (INVITEE_ALL_STR[lang()] && INVITEE_ALL_STR[lang()][k]) || (SEND_INVITATION_STR[lang()] && SEND_INVITATION_STR[lang()][k]) || (MEMBER_EMAIL_STR[lang()] && MEMBER_EMAIL_STR[lang()][k]) || (PW_STR[lang()] && PW_STR[lang()][k]) || (STR[lang()] && STR[lang()][k]) || (DEPT_STR[lang()] && DEPT_STR[lang()][k]) || MAP_PICKER_STR.en[k] || MSG_BOX_STR.en[k] || PROMOTE_MANAGER_STR.en[k] || INVITE_NOTICE_STR.en[k] || COMMON_ROLE_STR.en[k] || (typeof WGRestore!=="undefined" && WGRestore.STR.en[k]) || AUTH_ERR_STR.en[k] || DRAFT_STR.en[k] || CREATE_ORG_INVITE_STR.en[k] || MEMBER_SEARCH_STR.en[k] || ORG_MEMBERS_STR.en[k] || PERM_STR.en[k] || INVITE_ROLES_STR.en[k] || SETTINGS_STR.en[k] || ORG_LIST_STR.en[k] || BRANCH_SCOPE_STR.en[k] || FIRST_RUN_STR.en[k] || DELETED_STR.en[k] || EMAIL_TICK_STR.en[k] || INVITEE_ALL_STR.en[k] || SIGNUP_STR.en[k] || PF_STR.en[k] || SEND_INVITATION_STR.en[k] || MEMBER_EMAIL_STR.en[k] || PW_STR.en[k] || STR.en[k] || DUPLICATE_INVITE_STR.en[k] || PASSWORD_RESET_STR.en[k] || k; }
   function isSamePasswordError(e) {
     var raw = String((e && e.message) || e || "");
     var code = String((e && (e.code || (e.data && (e.data.code || e.data.error_code)))) || "");
@@ -667,7 +686,7 @@
   function setPayPeriodStage(s){ payPeriodStage=s;
     if(window.console)console.error("pay-period stage",s);
     if(actionFeedback)insertActionFeedback(); }
-  var ACTION_BUTTONS = "#orgPayPeriodSave,"+
+  var ACTION_BUTTONS = "#orgPayPeriodSave,#orgLocationSave,"+
     "[data-save-pay-period],[data-save-financial],#branchSave,"+
     "[data-save-org],[data-save-member],[data-save-access-card],"+
     "[data-save-photo-location],#accessMatrixSave,#customRoleSave,"+
@@ -2229,6 +2248,8 @@
       '<label class="f">'+t("currency")+'</label>'+hybridChoiceHtml("editOrgCurrency-"+id,currencyOptions(o.currency||"CAD"),o.currency||"CAD",t("currency"))+
       '<label class="f">'+t("timezone")+'</label>'+hybridChoiceHtml("editOrgTz-"+id,timezoneOptions(o.timezone||"America/Toronto"),o.timezone||"America/Toronto",t("timezone"))+
       '<label class="f">'+t("orgLanguage")+'</label><p class="small langHelp">'+t("orgLanguageNote")+'</p>'+hybridChoiceHtml("editOrgLanguage-"+id,inviteLangOptions(),orgLanguage(o)||defaultInviteLang(o),t("orgLanguage"))+
+      "<h3>"+esc(t("locationTitle"))+"</h3>"+
+      locationEditorHtml("editOrgLocation-"+id,normalizeLocation(o.payroll_rules&&o.payroll_rules.location),null,"")+
       '<button class="bigBtn teal" type="button" data-save-org="'+id+'">'+t("saveOrg")+'</button></div>';
   }
   /* ورژن 2.58: one row per organization id in the list and the
@@ -2263,6 +2284,8 @@
       '<label class="f">' + t("currency") + '</label>' + hybridChoiceHtml("newOrgCurrency", currencyOptions("CAD"), "CAD", t("currency")) +
       '<label class="f">' + t("timezone") + '</label>' + hybridChoiceHtml("newOrgTz", timezoneOptions("America/Toronto"), "America/Toronto", t("timezone")) +
       '<label class="f">' + t("orgLanguage") + '</label><p class="small langHelp">' + t("orgLanguageNote") + '</p>' + hybridChoiceHtml("newOrgLanguage", inviteLangOptions(), WGInvite.LANGUAGES.indexOf(lang())>=0?lang():"en", t("orgLanguage")) +
+      "<h3>" + esc(t("locationTitle")) + "</h3>" +
+      locationEditorHtml("newOrgLocation", null, null, "") +
       '<label class="f">' + t("managerName") + '</label><input id="newOrgMgrName" name="manager-name" autocomplete="off">' +
       '<label class="f">' + t("managerEmail") + '</label><input id="newOrgMgr" name="manager-email" type="email" inputmode="email" autocomplete="off">' +
       '<p class="small">' + t("managerDraftNote") + '</p>' +
@@ -2279,7 +2302,7 @@
     var rows=pg.rows.length?pg.rows.map(function(o){
       return '<div class="branchRow"><div><strong>'+esc(o.name)+'</strong>'+
         (o.blocked?' <span class="chip">'+t("orgBlockedChip")+'</span>':'')+
-        '<div class="small">'+esc(o.currency||"CAD")+' · '+esc(o.timezone||"America/Toronto")+' · '+esc(WGInvite.languageLabel(lang(),defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null))+'</div></div>'+
+        '<div class="small">'+esc(locationSummary(orgLocation(o)))+' · '+esc(o.currency||"CAD")+' · '+esc(o.timezone||"America/Toronto")+' · '+esc(WGInvite.languageLabel(lang(),defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null))+'</div></div>'+
         '<span><button class="smallBtn" type="button" data-edit-org="'+esc(o.id)+'">'+t("editMember")+'</button> '+
         '<button class="smallBtn" type="button" data-block-org="'+esc(o.id)+'">'+t(o.blocked?"orgUnblock":"orgBlock")+'</button> '+
         '<button class="smallBtn danger" type="button" data-delete-org="'+esc(o.id)+'">'+t("orgDelete")+'</button></span></div>'+
@@ -3186,6 +3209,173 @@
       e.fieldId=prefix+"Anchor"; throw e;
     }
     return {type:type,anchor:anchor};
+  }
+
+  /* Davoud Dec 30: «استان ایالت رو هم به مجموعه و بخش اضافه کن
+     و مال بخش همان پیش‌فرض مجموعه باشد و مستقلا قابل تغییر
+     باشه» — org default in payroll_rules.location, branch
+     override in branches.location (null = همان پیش‌فرض مجموعه). */
+  var LOCATION_COUNTRIES=("CA US MX GB IE DE FR IT ES PT NL BE CH AT SE NO DK FI PL CZ GR TR IR IQ AE SA QA KW OM BH IL EG AU NZ JP CN IN PK BD PH VN TH ID MY SG KR RU UA BR AR CL CO PE ZA NG KE").split(" ");
+  var CA_REGIONS=[["AB","Alberta"],["BC","British Columbia"],["MB","Manitoba"],["NB","New Brunswick"],["NL","Newfoundland and Labrador"],["NS","Nova Scotia"],["NT","Northwest Territories"],["NU","Nunavut"],["ON","Ontario"],["PE","Prince Edward Island"],["QC","Quebec"],["SK","Saskatchewan"],["YT","Yukon"]];
+  var US_REGIONS=[["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
+  function normalizeLocation(v){
+    if(!v||typeof v!=="object")return null;
+    var c=String(v.country||"").trim().toUpperCase();
+    var r=String(v.region||"").trim().slice(0,80);
+    if(!/^[A-Z]{2}$/.test(c))return null;
+    return {country:c,region:r};
+  }
+  function orgLocation(o){
+    return normalizeLocation(o&&o.payroll_rules&&o.payroll_rules.location)||
+      {country:"CA",region:"ON"};
+  }
+  function branchLocationRaw(b){ return normalizeLocation(b&&b.location); }
+  function effectiveBranchLocation(o,b){
+    return branchLocationRaw(b)||orgLocation(o);
+  }
+  function countryLabel(code){
+    try{
+      var dn=new Intl.DisplayNames([lang()||"en"],{type:"region"});
+      return dn.of(code)||code;
+    }catch(e){return code;}
+  }
+  function regionLabel(loc){
+    if(!loc||!loc.region)return "";
+    var list=loc.country==="CA"?CA_REGIONS:
+      loc.country==="US"?US_REGIONS:null;
+    if(list){
+      var hit=list.find(function(x){return x[0]===loc.region;});
+      if(hit)return hit[1]+" ("+hit[0]+")";
+    }
+    return loc.region;
+  }
+  function locationSummary(loc){
+    loc=normalizeLocation(loc); if(!loc)return "";
+    return countryLabel(loc.country)+
+      (loc.region?" · "+regionLabel(loc):"");
+  }
+  function locationOptions(selected){
+    var codes=LOCATION_COUNTRIES.slice();
+    if(selected&&codes.indexOf(selected)<0)codes.unshift(selected);
+    return codes.map(function(c){
+      return {value:c,label:countryLabel(c)+" ("+c+")",
+        primary:countryLabel(c),meta:c};
+    });
+  }
+  function regionOptions(list,selected){
+    var opts=list.map(function(x){
+      return {value:x[0],label:x[1]+" ("+x[0]+")",
+        primary:x[1],meta:x[0]};
+    });
+    if(selected&&!list.some(function(x){return x[0]===selected;}))
+      opts.unshift({value:selected,label:selected,primary:selected});
+    return opts;
+  }
+  function locationEditorHtml(prefix,raw,inheritLoc,inheritLabel){
+    var cur=normalizeLocation(raw);
+    var base=cur||normalizeLocation(inheritLoc)||{country:"CA",region:"ON"};
+    var mode=inheritLoc?(cur?"custom":"inherit"):"custom";
+    var attr=' data-location-editor="'+prefix+'"';
+    var html="";
+    if(inheritLoc){
+      html+='<label class="f">'+esc(t("locationTitle"))+'</label>'+
+        choiceHtml(prefix+"Mode",[
+          {value:"inherit",label:inheritLabel},
+          {value:"custom",label:t("payPeriodCustom")}],
+          mode,attr,t("locationTitle"))+
+        '<p class="small">'+esc(t("payPeriodEffective"))+": "+
+        esc(locationSummary(cur||inheritLoc))+
+        (cur?"":" ("+esc(t("payPeriodInherited"))+")")+"</p>";
+    }
+    html+='<div id="'+prefix+'CustomWrap"'+
+      (inheritLoc&&mode==="inherit"?" hidden":"")+'>'+
+      '<label class="f">'+esc(t("locationCountry"))+'</label>'+
+      choiceHtml(prefix+"Country",locationOptions(base.country),
+        base.country,attr,t("locationCountry"))+
+      '<div id="'+prefix+'RegionCAWrap"'+
+        (base.country==="CA"?"":" hidden")+'>'+
+        '<label class="f">'+esc(t("locationRegion"))+'</label>'+
+        choiceHtml(prefix+"RegionCA",
+          regionOptions(CA_REGIONS,base.country==="CA"?base.region:"ON"),
+          base.country==="CA"?base.region:"ON",attr,
+          t("locationRegion"))+"</div>"+
+      '<div id="'+prefix+'RegionUSWrap"'+
+        (base.country==="US"?"":" hidden")+'>'+
+        '<label class="f">'+esc(t("locationRegion"))+'</label>'+
+        choiceHtml(prefix+"RegionUS",
+          regionOptions(US_REGIONS,base.country==="US"?base.region:"NY"),
+          base.country==="US"?base.region:"NY",attr,
+          t("locationRegion"))+"</div>"+
+      '<div id="'+prefix+'RegionFreeWrap"'+
+        (base.country==="CA"||base.country==="US"?" hidden":"")+'>'+
+        '<label class="f" for="'+prefix+'RegionFree">'+
+        esc(t("locationRegion"))+'</label>'+
+        '<input id="'+prefix+'RegionFree" autocomplete="off" '+
+        'maxlength="80"'+attr+' value="'+
+        esc(base.country==="CA"||base.country==="US"?"":base.region)+
+        '"></div></div>';
+    return html;
+  }
+  function syncLocationEditor(prefix){
+    var modeEl=document.getElementById(prefix+"Mode");
+    var countryEl=document.getElementById(prefix+"Country");
+    if(!countryEl)return;
+    var custom=document.getElementById(prefix+"CustomWrap");
+    if(custom)custom.hidden=!!(modeEl&&modeEl.value==="inherit");
+    var ca=document.getElementById(prefix+"RegionCAWrap");
+    if(ca)ca.hidden=countryEl.value!=="CA";
+    var us=document.getElementById(prefix+"RegionUSWrap");
+    if(us)us.hidden=countryEl.value!=="US";
+    var free=document.getElementById(prefix+"RegionFreeWrap");
+    if(free)free.hidden=
+      countryEl.value==="CA"||countryEl.value==="US";
+  }
+  function readLocationEditor(prefix,allowInherit){
+    var modeEl=document.getElementById(prefix+"Mode");
+    if(allowInherit&&modeEl&&modeEl.value==="inherit")return null;
+    var country=((document.getElementById(prefix+"Country")||{}).value||"CA")
+      .toUpperCase();
+    var region="";
+    if(country==="CA")
+      region=(document.getElementById(prefix+"RegionCA")||{}).value||"";
+    else if(country==="US")
+      region=(document.getElementById(prefix+"RegionUS")||{}).value||"";
+    else
+      region=((document.getElementById(prefix+"RegionFree")||{}).value||"")
+        .trim().slice(0,80);
+    return {country:country,region:region};
+  }
+  function locationSaveError(e){
+    return /set_org_location|set_branch_location|branches\.location|location.*column|schema cache|function/i
+      .test((e&&e.message)||"")?t("locationSetup"):friendly(e);
+  }
+  function locationSettingsHtml(o){
+    if(!canSetPayPeriod(o))return "";
+    var body='<p class="small">'+esc(t("locationNote"))+"</p>"+
+      "<h3>"+esc(t("locationOrgDefault"))+"</h3>"+
+      locationEditorHtml("orgLocation",
+        normalizeLocation(o.payroll_rules&&o.payroll_rules.location),
+        null,"")+
+      '<button class="bigBtn teal" type="button" id="orgLocationSave">'+
+      esc(t("locationSave"))+"</button>";
+    return '<section class="card" id="locationSettings" data-no-fold="1">'+
+      memberNestedFold("locationFold",t("locationTitle"),body,true)+
+      "</section>";
+  }
+  function saveOrgLocation(){
+    var o=selectedOrg(); if(!o||!canSetPayPeriod(o))return;
+    var loc=readLocationEditor("orgLocation",false);
+    WGSupa.setOrgLocation(o.id,loc).then(function(saved){
+      var landed=normalizeLocation(saved)||loc;
+      o.payroll_rules=Object.assign({},o.payroll_rules||{},
+        {location:landed});
+      msgSeq++;msg=t("locationSaved");msgErr=false;
+      lastActionAnchor="#orgLocationSave";
+      lastActionSection="locationSettings";render();
+      return loadOrgData({preserveMsg:true}).catch(function(){});
+    }).then(render).catch(function(e){
+      msgSeq++;msg=locationSaveError(e);msgErr=true;render();
+    });
   }
   function payPeriodSettingsHtml(o){
     if(!canSetPayPeriod(o))return "";
@@ -7812,7 +8002,7 @@
     /* Davoud Dec 23: افزودن بخش inside بخش‌ها fold only; its
        heading must not make a sibling fold visible while closed. */
     var branchPage=listPage("branches",branchRows,editingBranch&&editingBranch.id); var list=branchPage.rows.length?branchPage.rows.map(function(b){
-      return '<div class="branchRow" data-branch-row="'+esc(b.id)+'"><div class="branchInfo"><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small"><span dir="ltr" style="text-align:left">'+esc(b.address||"")+'</span>'+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||50)+' m · '+esc(WGInvite.languageLabel(lang(),branchLanguageFor(b,o)||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null))+'</div><div class="small">'+esc(t("payPeriodTitle"))+': '+esc(payPeriodSummary(branchPayPeriodRaw(b)||orgPayPeriod(o)))+' ('+esc(t(branchPayPeriodRaw(b)?"payPeriodCustom":"payPeriodInherited"))+')</div></div>'+
+      return '<div class="branchRow" data-branch-row="'+esc(b.id)+'"><div class="branchInfo"><strong>'+esc(b.name)+'</strong> <span class="chip">'+esc(branchKindLabel(b))+'</span><div class="small"><span dir="ltr" style="text-align:left">'+esc(b.address||"")+'</span>'+(b.lat!=null&&b.lng!=null?' '+esc(b.lat)+', '+esc(b.lng):'')+' · '+esc(b.radius_m||50)+' m · '+esc(WGInvite.languageLabel(lang(),branchLanguageFor(b,o)||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null))+'</div><div class="small">'+esc(t("payPeriodTitle"))+': '+esc(payPeriodSummary(branchPayPeriodRaw(b)||orgPayPeriod(o)))+' ('+esc(t(branchPayPeriodRaw(b)?"payPeriodCustom":"payPeriodInherited"))+')</div><div class="small">'+esc(t("locationTitle"))+': '+esc(locationSummary(effectiveBranchLocation(o,b)))+' ('+esc(t(branchLocationRaw(b)?"payPeriodCustom":"payPeriodInherited"))+')</div></div>'+
       '<span class="branchActions"><button class="smallBtn branchShowMap" type="button" data-show-branch-map="'+esc(b.id)+'">'+t("showOnMap")+'</button>'+
       (canWriteBranchRow(b)?'<button class="smallBtn" type="button" data-edit-branch="'+esc(b.id)+'">'+t("editBranch")+'</button><button class="smallBtn danger" type="button" data-delete-branch="'+esc(b.id)+'">'+t("deleteBranch")+'</button>':'')+
       '</span><p class="msg err branchMapNoCoords" data-branch-map-msg="'+esc(b.id)+'" role="status" hidden></p></div>';
@@ -7840,6 +8030,10 @@
         payPeriodEditorHtml("branchPayPeriod",branchPayPeriodRaw(editingBranch),
           orgPayPeriod(o),t("payPeriodInheritOrg"),
           payPeriodDraftKey("branch",editingBranch.id)):"")+
+      (editingBranch&&canSetPayPeriod(o)?"<h3>"+esc(t("locationBranch"))+"</h3>"+
+        '<p class="small langHelp">'+esc(t("locationNote"))+"</p>"+
+        locationEditorHtml("branchLocation",branchLocationRaw(editingBranch),
+          orgLocation(o),t("payPeriodInheritOrg")):"")+
       '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
     /* 5.64/DEV 3.72: never force the branch edit fold open on
@@ -7857,7 +8051,7 @@
     if(orgTab==="clock"&&o&&canClock()) return clockHtml(o);
     if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
     if(orgTab==="definitions"&&o&&canSeeDefinitionsTab())
-      return (canManageBranches()?branchesPanelHtml(o):"")+payPeriodSettingsHtml(o)+specialCommissionHtml(o)+accessHtml(o);
+      return (canManageBranches()?branchesPanelHtml(o):"")+locationSettingsHtml(o)+payPeriodSettingsHtml(o)+specialCommissionHtml(o)+accessHtml(o);
     if(orgTab==="definitions"&&o){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
       /* Davoud Dec 23: تنظیمات تم ظاهری و دکمه حالت برنامه‌نویس است؛
@@ -8734,6 +8928,8 @@
     });
     updatePwState();
     if ((b = document.getElementById("createOrgBtn"))) b.onclick = createOrg;
+    if ((b = document.getElementById("orgLocationSave"))) b.onclick = saveOrgLocation;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-location-editor]"),function(el){el.addEventListener("change",function(){syncLocationEditor(el.getAttribute("data-location-editor"));});});
     if ((b = document.getElementById("createOrgToggle"))) b.onclick = function(){ createOrgOpen=true; render(); };
     /* bottom nav clicks: delegated on host (see click capture) */
     if((b=document.getElementById("headerUser")))b.onclick=function(){
@@ -9416,47 +9612,81 @@
       capturePayPeriodDraft("branchPayPeriod",draftKey);
       setPayPeriodStage("handler");
     }
+    /* 5.72: same single به‌روزرسانی بخش button also saves the
+       branch country/province override (null = همان پیش‌فرض
+       مجموعه). Partial failure names which part did not save. */
+    var hasLocation=wasEdit&&canSetPayPeriod(o)&&
+      !!document.getElementById("branchLocationMode");
+    var branchLoc=hasLocation?
+      readLocationEditor("branchLocation",true):null;
     var branchError=function(e){
       return /default_language|branches_default_language/i.test(e.message||"")?t("reportPhotoLanguageSetup"):/branches_kind_check|check constraint/i.test(e.message||"")?t("deptSetup"):friendly(e);};
     branchSaveBusy=true;
     (wasEdit?WGSupa.updateBranch(branchId,row):WGSupa.createBranch(row)).then(function(rows){
       var notSaved=rows&&rows[0]&&rows[0]._addressNotSaved;
-      if(!hasPeriod){
-        branchSaveBusy=false;clearBranchMapGoogleDraft();clearPayPeriodDraft(payPeriodDraftKey("branch",branchId));
-        msgSeq++;msg=notSaved?t("addressNotSaved"):t(wasEdit?"branchUpdated":"branchSaved");msgErr=!!notSaved;editingBranch=null;memberFoldOpen.addBranchFold=false;lastActionAnchor="#branchSave";lastActionSection="branchesCard";render();return loadOrgData({preserveMsg:true}).catch(function(){});
+      var chain=Promise.resolve();
+      if(hasPeriod){
+        setPayPeriodStage("dispatch");
+        chain=chain.then(function(){
+          return savePayPeriodRpc("set_branch_pay_period",
+            function(){return WGSupa.setBranchPayPeriod(branchId,period);},
+            function(){return WGSupa.branches(o.id).then(function(freshRows){
+              var fresh=(freshRows||[]).find(function(x){return x.id===branchId;});
+              return !!fresh&&payPeriodEqual(fresh.pay_period,period);});}
+          ).then(function(saved){
+            setPayPeriodStage("response");
+            var landed=saved&&typeof saved==="object"?
+              normalizePayPeriod(saved):period;
+            if(!payPeriodEqual(landed,period))
+              throw new Error("pay_period_not_landed");
+            clearPayPeriodDraft(draftKey);
+            var br=(branchRows||[]).find(function(x){return x.id===branchId;});
+            if(br)br.pay_period=period;
+          }).catch(function(e){
+            e.branchPart="period"; throw e;
+          });
+        });
       }
-      setPayPeriodStage("dispatch");
-      return savePayPeriodRpc("set_branch_pay_period",
-        function(){return WGSupa.setBranchPayPeriod(branchId,period);},
-        function(){return WGSupa.branches(o.id).then(function(freshRows){
-          var fresh=(freshRows||[]).find(function(x){return x.id===branchId;});
-          return !!fresh&&payPeriodEqual(fresh.pay_period,period);});}
-      ).then(function(saved){
-        setPayPeriodStage("response");
-        var landed=saved&&typeof saved==="object"?
-          normalizePayPeriod(saved):period;
-        if(!payPeriodEqual(landed,period))
-          throw new Error("pay_period_not_landed");
-        clearPayPeriodDraft(draftKey);
-        var br=(branchRows||[]).find(function(x){return x.id===branchId;});
-        if(br)br.pay_period=period;
+      if(hasLocation){
+        chain=chain.then(function(){
+          return WGSupa.setBranchLocation(branchId,branchLoc)
+          .then(function(saved){
+            var landed=normalizeLocation(saved);
+            if(branchLoc&&(!landed||
+                landed.country!==branchLoc.country||
+                landed.region!==branchLoc.region))
+              throw new Error("location_not_landed");
+            var br=(branchRows||[]).find(function(x){return x.id===branchId;});
+            if(br)br.location=branchLoc;
+          }).catch(function(e){
+            e.branchPart="location"; throw e;
+          });
+        });
+      }
+      return chain.then(function(){
         branchSaveBusy=false;clearBranchMapGoogleDraft();
-        msgSeq++;msg=notSaved?t("addressNotSaved"):t("branchUpdated");
-        msgErr=!!notSaved;editingBranch=null;
-        memberFoldOpen.addBranchFold=false;
-        lastActionAnchor="#branchSave";lastActionSection="branchesCard";render();
+        clearPayPeriodDraft(payPeriodDraftKey("branch",branchId));
+        msgSeq++;msg=notSaved?t("addressNotSaved"):
+          t(wasEdit?"branchUpdated":"branchSaved");
+        msgErr=!!notSaved;editingBranch=null;memberFoldOpen.addBranchFold=false;lastActionAnchor="#branchSave";lastActionSection="branchesCard";render();
         return loadOrgData({preserveMsg:true}).catch(function(){});
       }).catch(function(e){
         branchSaveBusy=false;
-        /* Branch fields saved, pay period did not: say so plainly,
-           keep the edit form open and the draft for retry. */
-        msgSeq++;msg=t("branchPeriodSaveFailed")
-          .replace("{error}",payPeriodSaveError(e));msgErr=true;
+        /* Branch fields saved, one part did not: say so plainly,
+           keep the edit form open for retry. */
+        msgSeq++;msg=e.branchPart==="location"?
+          t("branchLocationSaveFailed")
+            .replace("{error}",locationSaveError(e)):
+          t("branchPeriodSaveFailed")
+            .replace("{error}",payPeriodSaveError(e));
+        msgErr=true;
         memberFoldOpen.addBranchFold=true;render();
       });
     }).then(render).catch(function(e){
       branchSaveBusy=false;
       msgSeq++;msg=hasPeriod?t("branchSaveFailedPeriodNotSaved")
+        .replace("{error}",branchError(e)):
+        hasLocation?t("branchSaveFailedLocationNotSaved")
         .replace("{error}",branchError(e)):branchError(e);
       msgErr=true;render();});
   }
@@ -9647,7 +9877,7 @@
       currency:document.getElementById("editOrgCurrency-"+id).value,
       timezone:document.getElementById("editOrgTz-"+id).value,
       payroll_rules:Object.assign({},o.payroll_rules||{},
-        {sharedLanguage:orgLang,organizationLanguage:orgLang,inviteTemplateLang:orgLang})})
+        {sharedLanguage:orgLang,organizationLanguage:orgLang,inviteTemplateLang:orgLang,location:readLocationEditor("editOrgLocation-"+id,false)})})
       .then(function(rows){
         var row=Array.isArray(rows)?rows[0]:rows;
         if(!row) throw new Error(t("orgNameRequired"));
@@ -10721,7 +10951,7 @@
     var createdOrg = null, managerInvite = null;
     var newOrgLang=(document.getElementById("newOrgLanguage")||{}).value;
     if(WGInvite.LANGUAGES.indexOf(newOrgLang)<0) newOrgLang=WGInvite.LANGUAGES.indexOf(lang())>=0?lang():"en";
-    WGSupa.createOrganization(name, null, {sharedLanguage:newOrgLang,organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang})
+    WGSupa.createOrganization(name, null, {sharedLanguage:newOrgLang,organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang,location:readLocationEditor("newOrgLocation",false)})
       .then(function (rows) {
         var org = Array.isArray(rows) ? rows[0] : null;
         if (!org || !org.id) throw new Error((rows && (rows.message || rows.msg)) || "Create failed");
@@ -10736,7 +10966,7 @@
         .then(function () {
           if (!mgr) return null;
           var orgRow = Object.assign({}, org, { currency: currency, timezone: tz,
-            payroll_rules:{sharedLanguage:newOrgLang,organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang} });
+            payroll_rules:{sharedLanguage:newOrgLang,organizationLanguage:newOrgLang,inviteTemplateLang:newOrgLang,location:readLocationEditor("newOrgLocation",false)} });
           var draftLang = defaultInviteLang(orgRow);
           return WGSupa.invite(org.id, mgr, "manager", null, null,
             { status: "draft", name: mgrName, language: draftLang })

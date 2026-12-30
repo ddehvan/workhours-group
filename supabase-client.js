@@ -344,7 +344,7 @@ var WGSupa = (function () {
      through the capped refresh-retry below. Errors carry
      payPeriodStage so DEV names the exact timed-out stage. */
   function isPayPeriodRpc(path) {
-    return /\/rest\/v1\/rpc\/set_(org|branch|member)_pay_period$/
+    return /\/rest\/v1\/rpc\/set_((org|branch|member)_pay_period|(org|branch)_location)$/
       .test(String(path || ""));
   }
   function raceStage(promise, ms, stage, path) {
@@ -1141,6 +1141,14 @@ var WGSupa = (function () {
     setBranchPayPeriod: function (branchId, period) {
       return req("POST", "/rest/v1/rpc/set_branch_pay_period",
         { p_branch: branchId, p_period: period });
+    },
+    setOrgLocation: function (orgId, location) {
+      return req("POST", "/rest/v1/rpc/set_org_location",
+        { p_org: orgId, p_location: location });
+    },
+    setBranchLocation: function (branchId, location) {
+      return req("POST", "/rest/v1/rpc/set_branch_location",
+        { p_branch: branchId, p_location: location });
     },
     setMemberPayPeriod: function (membershipId, period) {
       return req("POST", "/rest/v1/rpc/set_member_pay_period",

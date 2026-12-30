@@ -4,8 +4,8 @@ const root=path.join(__dirname,".."),dev=root.includes("workhours-group-dev");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const auth=read("auth.js"),index=read("index.html"),css=read("styles.css"),sw=read("sw.js");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(index.includes(dev?"DEV 3.79":"Version 5.71"),"version label bumped");
-ok(sw.includes(dev?"workhours-group-dev-v273":"workhours-group-v405"),"cache bumped");
+ok(index.includes(dev?"DEV 3.80":"Version 5.72"),"version label bumped");
+ok(sw.includes(dev?"workhours-group-dev-v274":"workhours-group-v406"),"cache bumped");
 for(const key of ["orgTab","selectedOrgId","selectedSpace","language","theme",
 "sectionFoldOpen","memberFoldOpen","detailsOpen","reportDeductionsOpen",
 "reportAdditionsOpen","reportDeductionsShown","reportAdditionsShown",
