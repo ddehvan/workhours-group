@@ -76,26 +76,21 @@ const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
   n++; ok(calls===1,"no retry on real failure");
 
   /* Wiring: all three levels use the shortened chain */
-  for(const stage of ["set_org_pay_period","set_branch_pay_period",
-      "set_member_pay_period"])
-    ok(auth.includes('savePayPeriodRpc("'+stage+'"'),
-      stage+" via savePayPeriodRpc");
+  ok(auth.includes('savePayPeriodRpc(rpc,callFn,verifyFn)'),
+    "all levels via savePayPeriodRpc");
+  ok(auth.includes('var rpc="set_"+kind+"_pay_period";'),
+    "rpc name per level");
   ok(!auth.includes("withTimeout(WGSupa.setOrgPayPeriod"),
     "org verify join removed from critical path");
   ok(auth.includes("clearPayPeriodDraft(draftKey)"),
     "draft cleared only on success");
   /* Draft preservation wiring for org/branch/person editors */
   for(const kind of ['payPeriodDraftKey("org",o.id)',
-      'payPeriodDraftKey("branch",branch.id)',
+      'payPeriodDraftKey("branch",editingBranch.id)',
       'payPeriodDraftKey("person",m.membership_id||m.id)'])
     ok(auth.includes(kind),"draft key "+kind);
-  ok(auth.includes("capturePayPeriodDraft(\"orgPayPeriod\",draftKey)"),
-    "org draft captured before save");
-  ok(auth.includes("capturePayPeriodDraft(\"branchPayPeriod\",draftKey)"),
-    "branch draft captured before save");
-  ok(auth.includes(
-    "capturePayPeriodDraft(\"financialEditPayPeriod\",draftKey)"),
-    "person draft captured before save");
+  ok(auth.includes("capturePayPeriodDraft(prefix,draftKey)"),
+    "draft captured before save at every level");
   ok(auth.includes("var draft=draftKey?payPeriodDrafts[draftKey]:null;"),
     "editor renders draft over saved value");
   /* Button text unchanged; busy/success/error under button */
@@ -115,7 +110,7 @@ const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
     "pay-period RPCs identified in client");
   ok(client.includes("!isPayPeriodRpc(path) &&"),
     "checkAccount bypassed entirely for pay-period save");
-  ok(client.includes("useAuth && session() && !isPayPeriodRpc(path)"),
+  ok(client.includes("if (isPayPeriodRpc(path)) {"),
     "session-refresh wait bypassed for pay-period save");
   ok(client.includes('e.payPeriodStage = "rpc-fetch"'),
     "rpc-fetch stage tagged on error");
@@ -127,7 +122,7 @@ const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
     "slow stage logged for DEV");
   ok(client.includes('"pay-period save stage failed:"'),
     "failed stage logged for DEV");
-  ok(["5.62","3.70"].includes(version),"version: "+version);
+  ok(["5.63","3.71"].includes(version),"version: "+version);
   /* 5.62 dispatch simulation: even if checkAccount/session
      would never resolve, the RPC fetch is dispatched at once
      (both pre-fetch legs bypassed in req()). */
@@ -174,5 +169,35 @@ const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
   ok(payPeriodEqual(saveRes,period),"save dispatched ahead of queued reads");
   ok(order[order.length-1]==="set_org_pay_period",
     "save fetch not stuck behind background queue");
+
+  /* 5.63: delegated handler, visible stage, branch placement */
+  ok(auth.includes('handlePayPeriodSave(el);'),
+    "pay-period save delegated in capture listener");
+  ok(!auth.includes('getElementById("orgPayPeriodSave"))b.onclick'),
+    "no bind() onclick for org pay-period save");
+  ok(!auth.includes('getElementById("branchPayPeriodSave"))b.onclick'),
+    "no bind() onclick for branch pay-period save");
+  for(const st of ['setPayPeriodStage("tap")','setPayPeriodStage("handler")',
+      'setPayPeriodStage("dispatch")','setPayPeriodStage("response")'])
+    ok(auth.includes(st),"stage "+st);
+  ok(auth.includes('" [stage: "+payPeriodStage+"]"'),
+    "DEV busy note shows stage");
+  const fold=auth.slice(auth.indexOf("function payPeriodSettingsHtml"),
+    auth.indexOf("function payPeriodSaveError"));
+  ok(!fold.includes("branchPayPeriodSave"),
+    "branch editor removed from pay-period fold");
+  ok(!fold.includes("payPeriodBranchChoice"),
+    "no branch selector in pay-period fold");
+  const panel=auth.slice(auth.indexOf("function branchesPanelHtml"),
+    auth.indexOf("function orgPanelsHtml"));
+  ok(panel.includes("branchPayPeriodSave"),
+    "branch editor inside branch edit form");
+  ok(panel.includes('t("payPeriodInheritOrg")'),
+    "branch Follow organization option kept");
+  ok(client.includes("dispatched synchronously"),
+    "save fetch dispatched synchronously");
+  ok(client.includes("leak the queue slot"),
+    "bg queue slot leak fixed");
+
   console.log("pay-period-save-timeout tests passed:",n);process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1);});

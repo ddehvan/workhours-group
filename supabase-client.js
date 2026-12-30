@@ -134,13 +134,21 @@ var WGSupa = (function () {
     return new Promise(function (resolve, reject) {
       var run = function () {
         bgActive++;
-        rawReqNow(method, path, body, auth, extraHeaders)
-          .then(resolve, reject)
-          .then(function () {
-            bgActive--;
-            var next = bgQueue.shift();
-            if (next) next();
-          });
+        var settled = false;
+        var release = function () {
+          if (settled) return; settled = true;
+          bgActive--;
+          var next = bgQueue.shift();
+          if (next) next();
+        };
+        /* 5.63: a synchronous throw from rawReqNow/fetch used to
+           leak the queue slot forever (bgActive never decremented),
+           wedging every later background read. Always release. */
+        try {
+          rawReqNow(method, path, body, auth, extraHeaders)
+            .then(resolve, reject)
+            .then(release, release);
+        } catch (e) { release(); reject(e); }
       };
       if (bgActive < 4) run(); else bgQueue.push(run);
     });
@@ -385,7 +393,24 @@ var WGSupa = (function () {
         return req(method, path, body, auth, extraHeaders, "account-checked");
       });
     }
-    var before = useAuth && session() && !isPayPeriodRpc(path) ?
+    /* 5.63: pay-period save fetch is dispatched synchronously in
+       the tap handler — no promise leg, account check, session
+       lock or background queue sits before fetch(). */
+    if (isPayPeriodRpc(path)) {
+      return rawReq(method, path, body, auth, extraHeaders)
+        .catch(function (e) {
+          if (e && !e.payPeriodStage) e.payPeriodStage = "rpc-fetch";
+          if (e && e.sessionExpired) throw e;
+          if (useAuth && !retried && session() && isAuthExpired(e)) {
+            return raceStage(ensureFreshSession(true), 6000,
+              "session-refresh", path).then(function () {
+              return req(method, path, body, auth, extraHeaders, true);
+            });
+          }
+          throw e;
+        });
+    }
+    var before = useAuth && session() ?
       ensureFreshSession(false) : Promise.resolve(null);
     return before.then(function () {
       return rawReq(method, path, body, auth, extraHeaders);

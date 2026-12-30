@@ -53,7 +53,7 @@ ok(auth.includes('actionSaved:"ذخیره شد."'),"Persian saved text");
 ok((auth.match(/msg=t\("actionSaved"\)/g)||[]).length>=3,
   "section colours + share give feedback");
 /* pay-period saves keep their success/error messages */
-ok((auth.match(/msg=t\("payPeriodSaved"\)/g)||[]).length>=3,
+ok(auth.includes('msg=t("payPeriodSaved");msgErr=false;'),
   "org/branch/person pay-period saved message");
 ok(auth.includes("msg=payPeriodSaveError(e)"),
   "pay-period error message");
@@ -97,7 +97,7 @@ ok(!auth.includes('if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_se
   "sale edit no longer abandons report");
 ok(auth.includes('if(orgTab==="report")scrollToEditSelector("#reportSalesFold")'),
   "sale cancel returns to sales list");
-ok(["5.62","3.70"].includes(version),"version bumped: "+version);
+ok(["5.63","3.71"].includes(version),"version bumped: "+version);
 
 /* Follow wording, not inherit (Davoud Dec 30) */
 ok(auth.includes('payPeriodInheritOrg:"Follow organization"'),"follow org en");
@@ -115,7 +115,7 @@ ok(auth.includes('branchLanguageInherited:"Kuruluş varsayılanı"'),"tr languag
 /* 5.61: org save trusts the RPC's returned period (no verify
    join in the critical path); myOrganizations is only the
    landed-check after a double timeout. */
-ok(auth.includes('savePayPeriodRpc("set_org_pay_period"'),
+ok(auth.includes('savePayPeriodRpc(rpc,callFn,verifyFn)'),
   "org save via shortened chain");
 ok(auth.includes("return payPeriodEqual(fresh&&fresh.payroll_rules&&"),
   "landed re-read compares saved period");

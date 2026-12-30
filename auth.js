@@ -659,6 +659,14 @@
      while the action runs, replaced by success/error. The
      button text itself never changes. */
   var actionFeedback = null;
+  /* 5.63: exact pay-period save stage, shown in DEV busy note:
+     tap -> handler -> dispatch -> response. */
+  var payPeriodStage = "";
+  function isDevBuild(){ return typeof location!=="undefined"&&
+    /workhours-group-dev/.test(location.pathname||""); }
+  function setPayPeriodStage(s){ payPeriodStage=s;
+    if(window.console)console.error("pay-period stage",s);
+    if(actionFeedback)insertActionFeedback(); }
   var ACTION_BUTTONS = "#orgPayPeriodSave,#branchPayPeriodSave,"+
     "[data-save-pay-period],[data-save-financial],#branchSave,"+
     "[data-save-org],[data-save-member],[data-save-access-card],"+
@@ -689,7 +697,8 @@
     el.id="actionFeedback";
     el.className="msg inlineMsg busy";
     el.setAttribute("role","status");
-    el.textContent=t("actionWorking");
+    el.textContent=t("actionWorking")+
+      (isDevBuild()&&payPeriodStage?" [stage: "+payPeriodStage+"]":"");
     var row=target&&target.closest?
       target.closest(".branchRow,.spaceRow,.orgItem"):null;
     if(row&&row.parentNode)row.parentNode.insertBefore(el,row.nextSibling);
@@ -786,6 +795,19 @@
     if(el.matches&&el.matches(ACTION_BUTTONS)&&!el.disabled){
       var seqAtClick=msgSeq, btnEl=el;
       setTimeout(function(){beginActionFeedback(btnEl,seqAtClick);},0);
+    }
+    /* 5.63: pay-period saves run from this delegated capture
+       listener, not from bind() onclick assignments. A bind()
+       failure or a silent early return can no longer leave the
+       tap showing busy with no request ever dispatched. */
+    if(el.id==="orgPayPeriodSave"||el.id==="branchPayPeriodSave"||
+        (el.hasAttribute&&el.hasAttribute("data-save-pay-period"))){
+      lastActionAnchor=el.id?"#"+cssEsc(el.id):
+        "[data-save-pay-period=\""+
+        cssEsc(el.getAttribute("data-save-pay-period"))+"\"]";
+      setPayPeriodStage("tap");
+      handlePayPeriodSave(el);
+      return;
     }
     if(el.id){ lastActionAnchor="#"+cssEsc(el.id); return; }
     var attrs=el.attributes||[];
@@ -2846,6 +2868,72 @@
      idempotent RPC is retried once; if that also times out the
      value is re-read once — if the chosen period landed, it is
      success, not an error. Stage is logged for DEV diagnosis. */
+  function handlePayPeriodSave(btn){
+    setPayPeriodStage("handler");
+    var kind=btn.id==="orgPayPeriodSave"?"org":
+      btn.id==="branchPayPeriodSave"?"branch":"person";
+    var o=activeOrg();
+    var id=kind==="person"?btn.getAttribute("data-save-pay-period"):
+      kind==="branch"?(editingBranch&&editingBranch.id):(o&&o.id);
+    var prefix=kind==="org"?"orgPayPeriod":
+      kind==="branch"?"branchPayPeriod":"financialEditPayPeriod";
+    if(!o||!id||!canSetPayPeriod(o)){
+      msgSeq++;msg=payPeriodSaveError(new Error("pay_period_not_allowed"));
+      msgErr=true;render();return;
+    }
+    var period;
+    try{period=readPayPeriodEditor(prefix,kind!=="org");}
+    catch(e){fieldError(e.fieldId||prefix+"Anchor",e.message);return;}
+    var draftKey=payPeriodDraftKey(kind,id);
+    capturePayPeriodDraft(prefix,draftKey);
+    btn.disabled=true;
+    var rpc="set_"+kind+"_pay_period";
+    if(kind==="person")rpc="set_member_pay_period";
+    var callFn=kind==="org"?function(){return WGSupa.setOrgPayPeriod(id,period);}:
+      kind==="branch"?function(){return WGSupa.setBranchPayPeriod(id,period);}:
+      function(){return WGSupa.setMemberPayPeriod(id,period);};
+    var verifyFn=kind==="org"?function(){return WGSupa.myOrganizations()
+        .then(function(orgs){var fresh=(orgs||[]).find(function(x){
+          return x.id===id;});
+          return payPeriodEqual(fresh&&fresh.payroll_rules&&
+            fresh.payroll_rules.payPeriod,period);});}:
+      kind==="branch"?function(){return WGSupa.branches(o.id)
+        .then(function(rows){var fresh=(rows||[]).find(function(x){
+          return x.id===id;});
+          return !!fresh&&payPeriodEqual(fresh.pay_period,period);});}:
+      function(){return WGSupa.payPeriods(o.id).then(function(rows){
+        var fresh=(rows||[]).find(function(x){
+          return x.membership_id===id;});
+        return payPeriodEqual(fresh&&fresh.pay_period,period);});};
+    setPayPeriodStage("dispatch");
+    savePayPeriodRpc(rpc,callFn,verifyFn).then(function(saved){
+      setPayPeriodStage("response");
+      if(saved&&typeof saved==="object")
+        period=normalizePayPeriod(saved)||period;
+      clearPayPeriodDraft(draftKey);
+      if(kind==="org"){
+        o.payroll_rules=Object.assign({},o.payroll_rules||{},
+          {payPeriod:period});
+        if(period&&period.type==="weekly")
+          o.payroll_rules.weekStart=period.weekStart;
+        memberFoldOpen.payPeriodFold=true;
+      }else if(kind==="branch"){
+        var br=(branchRows||[]).find(function(x){return x.id===id;});
+        if(br)br.pay_period=period;
+        if(editingBranch&&editingBranch.id===id)
+          editingBranch.pay_period=period;
+        memberFoldOpen.addBranchFold=true;
+      }else{
+        if(period)payPeriodRows[id]=period;
+        else delete payPeriodRows[id];
+      }
+      msgSeq++;msg=t("payPeriodSaved");msgErr=false;
+      payPeriodPersonKey="";
+      render();
+      return loadOrgData({preserveMsg:true}).catch(function(){});
+    }).then(render).catch(function(e){
+      msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});
+  }
   function savePayPeriodRpc(stage,call,verifyLanded){
     var attempt=function(n){
       return withTimeout(call(),20000).catch(function(e){
@@ -3066,18 +3154,8 @@
         payPeriodDraftKey("org",o.id))+
       '<button class="bigBtn teal" type="button" id="orgPayPeriodSave">'+
       esc(t("payPeriodSave"))+"</button>";
-    if(branch){
-      body+="<h3>"+esc(t("payPeriodBranch"))+"</h3>"+
-        '<label class="f">'+esc(t("branches"))+"</label>"+
-        choiceHtml("payPeriodBranchChoice",branches.map(function(b){
-          return {value:b.id,label:branchLabel(b),primary:b.name,
-            meta:branchKindLabel(b)};}),branch.id,null,t("branches"))+
-        payPeriodEditorHtml("branchPayPeriod",branchPayPeriodRaw(branch),
-          orgPayPeriod(o),t("payPeriodInheritOrg"),
-          payPeriodDraftKey("branch",branch.id))+
-        '<button class="bigBtn teal" type="button" id="branchPayPeriodSave">'+
-        esc(t("payPeriodSave"))+"</button>";
-    }
+    /* 5.63 (Davoud): branch pay period lives in تعریف بخش‌ها
+       (branch edit form), not in this fold. Org default only. */
     return '<section class="card" id="payPeriodSettings" data-no-fold="1">'+
       memberNestedFold("payPeriodFold",t("payPeriodTitle"),body,true)+
       "</section>";
@@ -7699,6 +7777,13 @@
       '<button class="bigBtn light" id="branchMapPick" type="button">'+t("chooseOnMap")+'</button>'+
       '<label class="f">'+t("branchLanguage")+'</label><p class="small langHelp">'+t("branchLanguageNote")+'</p>'+hybridChoiceHtml("branchDefaultLanguage",[{value:"",label:t("branchLanguageInherited")+" ("+WGInvite.languageLabel(lang(),orgLanguage(o)||defaultInviteLang(o),typeof WGLangNames!=="undefined"?WGLangNames:null)+")",primary:t("branchLanguageInherited"),meta:(orgLanguage(o)||defaultInviteLang(o)).toUpperCase()}].concat(inviteLangOptions()),e.default_language||"",t("branchLanguage"))+
       '<label class="f">'+t("radius")+'</label><input id="branchRadius" name="radius" autocomplete="off" type="number" min="1" step="1" value="'+esc(e.radius_m||50)+'" dir="ltr">'+
+      (editingBranch&&canSetPayPeriod(o)?"<h3>"+esc(t("payPeriodBranch"))+"</h3>"+
+        '<p class="small langHelp">'+esc(t("payPeriodNote"))+"</p>"+
+        payPeriodEditorHtml("branchPayPeriod",branchPayPeriodRaw(editingBranch),
+          orgPayPeriod(o),t("payPeriodInheritOrg"),
+          payPeriodDraftKey("branch",editingBranch.id))+
+        '<button class="bigBtn teal" type="button" id="branchPayPeriodSave">'+
+        esc(t("payPeriodSave"))+"</button>":"")+
       '<button class="bigBtn teal" id="branchSave" type="button">'+(editingBranch?t("updateBranch"):t("saveBranch"))+'</button>'+
       (editingBranch?'<button class="bigBtn light" id="branchCancelEdit" type="button">'+t("cancelEdit")+'</button>':''):'';
     if(editingBranch)memberFoldOpen.addBranchFold=true;
@@ -8889,93 +8974,6 @@
           el.getAttribute("data-pay-period-draft"));};
       el.addEventListener("change",sync);
       if(el.type==="date")el.addEventListener("input",sync);});
-    if((b=document.getElementById("orgPayPeriodSave")))b.onclick=function(){
-      var o=activeOrg(); if(!o||!canSetPayPeriod(o))return;
-      var period; try{period=readPayPeriodEditor("orgPayPeriod",false);}
-      catch(e){fieldError(e.fieldId||"orgPayPeriodAnchor",e.message);return;}
-      var draftKey=payPeriodDraftKey("org",o.id);
-      capturePayPeriodDraft("orgPayPeriod",draftKey);
-      b.disabled=true;
-      /* RPC returns the saved period: trust it, update local
-         state and show «ذخیره شد» at once; loadOrgData below
-         verifies in the background. */
-      savePayPeriodRpc("set_org_pay_period",
-        function(){return WGSupa.setOrgPayPeriod(o.id,period);},
-        function(){return WGSupa.myOrganizations().then(function(orgs){
-          var fresh=(orgs||[]).find(function(x){return x.id===o.id;});
-          return payPeriodEqual(fresh&&fresh.payroll_rules&&
-            fresh.payroll_rules.payPeriod,period);});}
-      ).then(function(saved){
-        if(saved&&typeof saved==="object")period=
-          normalizePayPeriod(saved)||period;
-        clearPayPeriodDraft(draftKey);
-        o.payroll_rules=Object.assign({},o.payroll_rules||{},
-          {payPeriod:period});
-        if(period.type==="weekly")o.payroll_rules.weekStart=period.weekStart;
-        memberFoldOpen.payPeriodFold=true;
-        msgSeq++;msg=t("payPeriodSaved");msgErr=false;
-        payPeriodPersonKey="";
-        /* Show «ذخیره شد» at once; the full reload runs after, so
-           a slow reload cannot leave the busy note hanging. */
-        render();
-        return loadOrgData({preserveMsg:true}).catch(function(){});
-      }).then(render).catch(function(e){
-        msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});
-    };
-    if((b=document.getElementById("branchPayPeriodSave")))b.onclick=function(){
-      var o=activeOrg(); if(!o||!canSetPayPeriod(o)||!payPeriodBranchSel)return;
-      var period; try{period=readPayPeriodEditor("branchPayPeriod",true);}
-      catch(e){fieldError(e.fieldId||"branchPayPeriodAnchor",e.message);return;}
-      var branchId=payPeriodBranchSel;
-      var draftKey=payPeriodDraftKey("branch",branchId);
-      capturePayPeriodDraft("branchPayPeriod",draftKey);
-      b.disabled=true;
-      savePayPeriodRpc("set_branch_pay_period",
-        function(){return WGSupa.setBranchPayPeriod(branchId,period);},
-        function(){return WGSupa.branches(o.id).then(function(rows){
-          var fresh=(rows||[]).find(function(x){return x.id===branchId;});
-          return !!fresh&&payPeriodEqual(fresh.pay_period,period);});}
-      ).then(function(saved){
-        if(saved&&typeof saved==="object")period=
-          normalizePayPeriod(saved);
-        clearPayPeriodDraft(draftKey);
-        var br=(branchRows||[]).find(function(x){
-          return x.id===branchId;});
-        if(br)br.pay_period=period;
-        memberFoldOpen.payPeriodFold=true;
-        msgSeq++;msg=t("payPeriodSaved");msgErr=false;
-        payPeriodPersonKey="";
-        render();
-        return loadOrgData({preserveMsg:true}).catch(function(){});
-      }).then(render).catch(function(e){
-        msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});
-    };
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-pay-period]"),function(btn){btn.onclick=function(){
-      var id=btn.getAttribute("data-save-pay-period");
-      var period; try{period=readPayPeriodEditor("financialEditPayPeriod",true);}
-      catch(e){fieldError(e.fieldId||"financialEditPayPeriodAnchor",e.message);return;}
-      var draftKey=payPeriodDraftKey("person",id);
-      capturePayPeriodDraft("financialEditPayPeriod",draftKey);
-      btn.disabled=true;
-      savePayPeriodRpc("set_member_pay_period",
-        function(){return WGSupa.setMemberPayPeriod(id,period);},
-        function(){var o=activeOrg();
-          return WGSupa.payPeriods(o&&o.id).then(function(rows){
-            var fresh=(rows||[]).find(function(x){
-              return x.membership_id===id;});
-            return payPeriodEqual(fresh&&fresh.pay_period,period);});}
-      ).then(function(saved){
-        if(saved&&typeof saved==="object")period=
-          normalizePayPeriod(saved);
-        clearPayPeriodDraft(draftKey);
-        if(period)payPeriodRows[id]=period; else delete payPeriodRows[id];
-        msgSeq++;msg=t("payPeriodSaved");msgErr=false;
-        payPeriodPersonKey="";
-        render();
-        return loadOrgData({preserveMsg:true}).catch(function(){});
-      }).then(render).catch(function(e){
-        msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});
-    };});
     [["accessAccessTick","accessViewTick"],
      ["accessPersonAccessTick","accessPersonViewTick"]]
     .forEach(function(pair){
