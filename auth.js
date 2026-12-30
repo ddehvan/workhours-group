@@ -2952,11 +2952,12 @@
     }).join("");
     if(!body) body='<p class="small">'+esc(t("clockNone"))+'</p>';
     var periods=[["range","clockRange"],["week","clockWeekly"],["biweekly","clockBiweekly"],["month","clockMonthly"]];
+    var navRtl=(lang()==="fa"||lang()==="ar");
     var periodNav=clockPeriod==="range"?
       '<div class="clockRangeFields"><div><label class="f" for="clockRangeFrom">'+esc(t("clockFrom"))+'</label><input id="clockRangeFrom" type="date" value="'+esc(range.from)+'"></div>'+
       '<div><label class="f" for="clockRangeTo">'+esc(t("clockTo"))+'</label><input id="clockRangeTo" type="date" value="'+esc(range.to)+'"></div>'+
       '<button type="button" class="smallBtn sel" id="clockRangeApply">'+esc(t("clockRangeApply"))+'</button></div>':
-      '<div class="clockPeriodNav"><button type="button" class="smallBtn clockNavBtn" data-clock-nav="-1" aria-label="'+esc(t("clockPrev"))+'" title="'+esc(t("clockPrev"))+'"><span aria-hidden="true">‹</span></button><span class="clockPeriodRange" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn clockNavBtn" data-clock-nav="1" aria-label="'+esc(t("clockNext"))+'" title="'+esc(t("clockNext"))+'"><span aria-hidden="true">›</span></button></div>';
+      '<div class="clockPeriodNav"><button type="button" class="smallBtn clockNavBtn" data-clock-nav="-1" aria-label="'+esc(t("clockPrev"))+'" title="'+esc(t("clockPrev"))+'"><span aria-hidden="true" dir="ltr">'+(navRtl?"›":"‹")+'</span></button><span class="clockPeriodRange" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn clockNavBtn" data-clock-nav="1" aria-label="'+esc(t("clockNext"))+'" title="'+esc(t("clockNext"))+'"><span aria-hidden="true" dir="ltr">'+(navRtl?"‹":"›")+'</span></button></div>';
     return '<section class="card" id="clockTableCard"><details class="reportFold" id="reportClockDetails"'+(reportClockOpen?" open":"")+'><summary>'+reportHeading("h2",person.is_self?t("clockTable"):t("reportClockOf"),person.is_self?"":reportPersonName(o))+'<span class="reportFoldTotal" dir="ltr">'+total.toFixed(2)+' '+esc(t("clockHours"))+'</span></summary>'+
       '<div class="clockPeriodBar" role="group">'+periods.map(function(p){return '<button type="button" class="smallBtn'+(clockPeriod===p[0]?" sel":"")+'" data-clock-period="'+p[0]+'" aria-pressed="'+(clockPeriod===p[0])+'">'+esc(periodShortLabel(p[0],p[1]))+'</button>';}).join("")+'</div>'+periodNav+
       '<div class="clockRecords">'+body+reportMoreHtml("clock",clockShown,clockRowsAll.length)+'<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+'</span><strong dir="ltr">'+total.toFixed(2)+'</strong></div></div></details></section>';

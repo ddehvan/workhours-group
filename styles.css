@@ -438,7 +438,7 @@ details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOut
 .clockPeriodNav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0 0 10px}
 .clockPeriodNav .clockNavBtn{margin:0;width:44px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:27px;line-height:1}
 .clockPeriodNav .clockNavBtn span{display:block;transform:translateY(-1px)}
-[dir="rtl"] .clockPeriodNav .clockNavBtn span{transform:translateY(-1px) scaleX(-1)}
+/* period arrows: glyph chosen per direction in auth.js with dir=ltr; no scaleX (bidi mirroring would double-flip) */
 .clockPeriodRange{text-align:center;font-size:14px;font-weight:800;color:var(--th-dark);white-space:nowrap;letter-spacing:-.2px}
 .clockRangeFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 10px}
 .clockRangeFields label.f{margin:0 0 4px;font-size:13px}
