@@ -92,14 +92,14 @@ ok(!auth.includes('if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_se
   "sale edit no longer abandons report");
 ok(auth.includes('if(orgTab==="report")scrollToEditSelector("#reportSalesFold")'),
   "sale cancel returns to sales list");
-ok(["5.58","3.66"].includes(version),"version bumped: "+version);
+ok(["5.59","3.67"].includes(version),"version bumped: "+version);
 
 /* Follow wording, not inherit (Davoud Dec 30) */
 ok(auth.includes('payPeriodInheritOrg:"Follow organization"'),"follow org en");
 ok(auth.includes('payPeriodInheritBranch:"Follow department"'),"follow branch en");
 ok(auth.includes('payPeriodInherited:"Following"'),"following en");
-ok(auth.includes('payPeriodInheritOrg:"پیروی از مجموعه"'),"follow org fa");
-ok(auth.includes('payPeriodInheritBranch:"پیروی از بخش"'),"follow branch fa");
+ok(auth.includes('payPeriodInheritOrg:"همان پیش‌فرض مجموعه"'),"follow org fa");
+ok(auth.includes('payPeriodInheritBranch:"همان پیش‌فرض بخش"'),"follow branch fa");
 ok(auth.includes('branchLanguageInherited:"Follow organization"'),"branch language follow");
 ok(!auth.includes("ارث"),"no inherit wording fa");
 /* Org save verified by reload: monthly anchor persists and an
