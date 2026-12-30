@@ -2417,7 +2417,7 @@
     var langOpts=inviteLangOptions();
     var vars=WGInvite.VARIABLES.map(function(v){
       return '<button class="chip varChip" type="button" data-insert-var="'+v+'">{{'+v+'}}</button>';}).join("");
-    return '<h2 style="margin-top:18px">'+t("inviteMsg")+'</h2><p class="small">'+t("sendNote")+'</p>'+
+    return '<h2>'+t("inviteMsg")+'</h2><p class="small">'+t("sendNote")+'</p>'+
       '<label class="f">'+t("templateLang")+'</label><p class="small langHelp">'+t("inviteDefaultManagerNote")+'</p>'+hybridChoiceHtml("inviteTemplateLang",langOpts,d.settingsLang,t("templateLang"))+
       '<label class="f" for="inviteTemplate">'+t("templateText")+'</label>'+
       '<textarea id="inviteTemplate" name="invite-template" autocomplete="off" rows="9" dir="auto">'+esc(d.settingsTexts[d.settingsLang])+'</textarea>'+
@@ -3006,15 +3006,8 @@
         actions+'</article>';
     }).join("");
     if(!body) body='<p class="small">'+esc(reportSearchClock?t("reportNoMatch"):t("clockNone"))+'</p>';
-    var periods=[["range","clockRange"],["week","clockWeekly"],["biweekly","clockBiweekly"],["month","clockMonthly"],["all","clockAll"]];
-    var navRtl=(lang()==="fa"||lang()==="ar");
-    var periodNav=clockPeriod==="all"?"":clockPeriod==="range"?
-      '<div class="clockRangeFields"><div><label class="f" for="clockRangeFrom">'+esc(t("clockFrom"))+'</label><input id="clockRangeFrom" type="date" value="'+esc(range.from)+'"></div>'+
-      '<div><label class="f" for="clockRangeTo">'+esc(t("clockTo"))+'</label><input id="clockRangeTo" type="date" value="'+esc(range.to)+'"></div>'+
-      '<button type="button" class="smallBtn sel" id="clockRangeApply">'+esc(t("clockRangeApply"))+'</button></div>':
-      '<div class="clockPeriodNav"><button type="button" class="smallBtn clockNavBtn" data-clock-nav="-1" aria-label="'+esc(t("clockPrev"))+'" title="'+esc(t("clockPrev"))+'"><span aria-hidden="true" dir="ltr">'+(navRtl?"›":"‹")+'</span></button><span class="clockPeriodRange" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn clockNavBtn" data-clock-nav="1" aria-label="'+esc(t("clockNext"))+'" title="'+esc(t("clockNext"))+'"><span aria-hidden="true" dir="ltr">'+(navRtl?"‹":"›")+'</span></button></div>';
     return '<section class="card" id="clockTableCard"><details class="reportFold" id="reportClockDetails"'+(reportClockOpen?" open":"")+'><summary>'+reportHeading("h2",person.is_self?t("clockTable"):t("reportClockOf"),person.is_self?"":reportPersonName(o))+'<span class="reportFoldTotal" dir="ltr">'+total.toFixed(2)+' '+esc(t("clockHours"))+'</span></summary>'+
-      '<div class="clockPeriodBar" role="group">'+periods.map(function(p){return '<button type="button" class="smallBtn'+(clockPeriod===p[0]?" sel":"")+'" data-clock-period="'+p[0]+'" aria-pressed="'+(clockPeriod===p[0])+'">'+esc(periodShortLabel(p[0],p[1]))+'</button>';}).join("")+'</div>'+periodNav+reportSearchHtml("reportSearchClock",reportSearchClock,"reportSearchClock")+
+      (viewOnly?"":reportPeriodHtml(o))+reportSearchHtml("reportSearchClock",reportSearchClock,"reportSearchClock")+
       (reportSearchClock?'<p class="small">'+esc(t("reportMatchCount").replace("{count}",clockFiltered.length))+' · '+esc(t("reportFilteredHours"))+': <span dir="ltr">'+clockFilteredHours.toFixed(2)+'</span></p>':
         (clockPeriod==="all"?'<p class="small">'+esc(t("reportRecordCount").replace("{count}",clockRowsAll.length))+'</p>':""))+
       '<div class="clockRecords">'+body+reportMoreHtml("clock",clockShown,clockFiltered.length)+'<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+'</span><strong dir="ltr">'+total.toFixed(2)+'</strong></div></div></details></section>';
@@ -3793,6 +3786,21 @@
       '<p class="small">'+esc(clockTodayKey())+'</p><div class="clockStatus">'+esc(status)+'</div>'+branchHtml+
       '<button class="bigBtn '+(open?"clockOutBtn":"clockInBtn")+'" id="clockPunchBtn" type="button"'+(clockBusy?" disabled":"")+'>'+esc(t(open?"clockOut":"clockIn"))+'</button>'+previewHtml+'</section>'+saleFormHtml(o);
   }
+  /* Davoud Dec 30: period selector sits at the top of
+     گزارشات مالی under the person selector, always visible
+     whichever financial fold is open; not inside ورود و خروج. */
+  function reportPeriodHtml(o){
+    var range=clockRange(o);
+    var periods=[["range","clockRange"],["week","clockWeekly"],["biweekly","clockBiweekly"],["month","clockMonthly"],["all","clockAll"]];
+    var navRtl=(lang()==="fa"||lang()==="ar");
+    var periodNav=clockPeriod==="all"?"":clockPeriod==="range"?
+      '<div class="clockRangeFields"><div><label class="f" for="clockRangeFrom">'+esc(t("clockFrom"))+'</label><input id="clockRangeFrom" type="date" value="'+esc(range.from)+'"></div>'+
+      '<div><label class="f" for="clockRangeTo">'+esc(t("clockTo"))+'</label><input id="clockRangeTo" type="date" value="'+esc(range.to)+'"></div>'+
+      '<button type="button" class="smallBtn sel" id="clockRangeApply">'+esc(t("clockRangeApply"))+'</button></div>':
+      '<div class="clockPeriodNav"><button type="button" class="smallBtn clockNavBtn" data-clock-nav="-1" aria-label="'+esc(t("clockPrev"))+'" title="'+esc(t("clockPrev"))+'"><span aria-hidden="true" dir="ltr">'+(navRtl?"›":"‹")+'</span></button><span class="clockPeriodRange" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn clockNavBtn" data-clock-nav="1" aria-label="'+esc(t("clockNext"))+'" title="'+esc(t("clockNext"))+'"><span aria-hidden="true" dir="ltr">'+(navRtl?"‹":"›")+'</span></button></div>';
+    return '<div id="reportPeriodCard" data-no-fold="1">'+
+      '<div class="clockPeriodBar" role="group">'+periods.map(function(p){return '<button type="button" class="smallBtn'+(clockPeriod===p[0]?" sel":"")+'" data-clock-period="'+p[0]+'" aria-pressed="'+(clockPeriod===p[0])+'">'+esc(periodShortLabel(p[0],p[1]))+'</button>';}).join("")+'</div>'+periodNav+'</div>';
+  }
   function reportPersonHtml(o){
     if(!canReportOthers(o)||reportPeople.length<2)return "";
     var person=selectedReportPerson(o);
@@ -3819,7 +3827,7 @@
        گزارشات مالی, at the top of its body. */
     return memberNestedFold("reportFinancialReportsFold",
         t("financialReportsTitle"),
-        reportPersonHtml(o)+
+        reportPersonHtml(o)+reportPeriodHtml(o)+
         memberNestedFold("reportClockFold",t("clockTitle"),
           clockTableHtml(o,true))+
         memberNestedFold("reportPayFold",

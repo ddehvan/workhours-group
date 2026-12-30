@@ -761,11 +761,22 @@ html[data-section-accent="1"] header{border-bottom-color:var(--th-accent)}
 .sectionReset{padding:6px 10px}
 @media (max-width:430px){.sectionAccentRow{flex-direction:column;align-items:flex-start}.sectionSwatches{justify-content:flex-start}}
 
-/* Davoud Dec 29: closed drawers are one single line, all the same
-   height (settings: appearance, invitation text, developer mode
-   were tall empty boxes). 54px total incl. 12px panel padding. */
-details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOuterFold:not([open]),details.memberNestedFold:not([open]){min-height:54px;box-sizing:border-box}
-.sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary{min-height:0}
-.sectionFold>summary>h2,.sectionFold>summary>h3,.reportFold>summary>h2,.reportFold>summary>h3,.memberOuterFold>summary>h2,.memberNestedFold>summary>h3{min-height:0}
+/* Davoud Dec 30: closed drawers are one single line, all exactly
+   the same height. Root cause of متن دعوت being taller: its h2
+   carried an inline margin-top:18px into the summary (inline style
+   beat the margin:0 rule); removed in auth.js, and the heading
+   margin is !important here so no inline style can return.
+   Exact height: 12px padding top+bottom + 2.5px border top+bottom
+   + 20px title at line-height 1.35 = 56px, border-box. */
+details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOuterFold:not([open]),details.memberNestedFold:not([open]){height:56px;min-height:56px;max-height:56px;box-sizing:border-box;display:flex;align-items:center}
+details.sectionFold:not([open]):has(>summary .reportHeadingName),details.reportFold:not([open]):has(>summary .reportHeadingName),details.memberOuterFold:not([open]):has(>summary .reportHeadingName),details.memberNestedFold:not([open]):has(>summary .reportHeadingName){height:auto;max-height:none}
+.sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary{min-height:0;align-items:center}
+.sectionFold>summary>h2,.sectionFold>summary>h3,.reportFold>summary>h2,.reportFold>summary>h3,.memberOuterFold>summary>h2,.memberNestedFold>summary>h3{min-height:0;margin:0!important}
+.sectionFold>summary::after,.reportFold>summary::after,.memberOuterFold>summary::after,.memberNestedFold>summary::after{align-self:center}
 
 .reportSearchWrap{margin:0 0 var(--panel-gap)}
+
+/* Davoud Dec 30: period selector at top of financial reports */
+#reportPeriodCard{margin:0 0 12px}
+#reportPeriodCard .clockPeriodBar{margin-top:0}
+#reportPeriodCard .clockPeriodNav,#reportPeriodCard .clockRangeFields{margin-bottom:0}

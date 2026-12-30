@@ -11,17 +11,17 @@ for(const dir of [root,dev]){
  ok(fn.includes('orgTab==="definitions"||orgTab==="report"'),
    'member form tab recognised');
  // Closed drawers: one line, identical height, override wins.
- ok(css.includes('details.memberNestedFold:not([open]){min-height:54px;box-sizing:border-box}'),
+ ok(/details\.memberNestedFold:not\(\[open\]\)\{[^}]*height:56px;min-height:56px;max-height:56px;box-sizing:border-box/.test(css),
    'closed drawer single-line height');
- ok(css.lastIndexOf('min-height:54px;box-sizing:border-box')>
+ ok(css.lastIndexOf('height:56px;min-height:56px;max-height:56px;box-sizing:border-box')>
     css.indexOf('min-height:88px'),'height override after old tall rule');
- ok(css.includes('.memberNestedFold>summary{min-height:0}'),
+ ok(css.includes('.memberNestedFold>summary{min-height:0;align-items:center}'),
    'summary no tall minimum');
 
  function run(opts){
   const calls={report:[],insert:[],update:[],errors:[]};
   const fields={
-   saleDate:{value:'2026-12-19'},saleAmount:{value:'1945.52'},
+   saleDate:{value:'2026-12-19'},saleAmount:{value:'1945.53'},
    saleBranch:{value:'branch1'},saleHasDelivery:{checked:true},
    saleDelivery:{value:'70'},saleCommission:{value:String(opts.pct)},
    saleKind:{value:'card'},saleInvoice:{value:'S00791'}};
