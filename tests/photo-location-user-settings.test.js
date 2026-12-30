@@ -14,6 +14,6 @@ for(const dir of [root,dev]){
  ok(auth.includes('data-save-photo-location'),'self save handler present');
  ok(auth.includes('setMemberPhotoPolicy')&&auth.includes('setMemberLocationPolicy'),'save functions kept');
 }
-ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.87'),'normal version');
-ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 2.00'),'DEV version');
+ok(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('ورژن 3.89'),'normal version');
+ok(fs.readFileSync(path.join(dev,'app.js'),'utf8').includes('DEV 2.01'),'DEV version');
 console.log('photo-location-user-settings: '+n+' checks passed');

@@ -4104,9 +4104,9 @@
       if(clockPhotoUrls[path]||clockPhotoBusy[path]||clockPhotoFailed[path])return;
       clockPhotoBusy[path]=true;
       WGSupa.clockPhotoUrl(path).then(function(url){
-        clockPhotoUrls[path]=url;clockPhotoBusy[path]=false;render();
+        clockPhotoUrls[path]=url;clockPhotoBusy[path]=false;if(!updateClockTableInPlace())render();
       }).catch(function(){
-        clockPhotoBusy[path]=false;clockPhotoFailed[path]=true;render();
+        clockPhotoBusy[path]=false;clockPhotoFailed[path]=true;if(!updateClockTableInPlace())render();
       });
     });
   }
@@ -9136,6 +9136,12 @@
       lastRenderOrg===(typeof selectedOrgId!=="undefined"?selectedOrgId:"")&&
       host.innerHTML)?keepPeriodView():null;
     if(viewKeep)periodViewKeep=viewKeep;
+    /* 5.81: a same-tab render must not exit the current state:
+       inner scroll boxes and focus survive it too. */
+    var stableBoxes=viewKeep?captureScrollBoxes():[];
+    var stableFocusSel="";
+    if(viewKeep&&document.activeElement&&document.activeElement!==document.body)
+      stableFocusSel=updateStableSelector(document.activeElement)||"";
     loadUserPrefs();
     applySectionAccent();
     saveKeep();
@@ -9199,7 +9205,15 @@
     var freshMsg=msgSeq!==shownMsgSeq;
     shownMsgSeq=msgSeq;
     placeMessage(freshMsg);
-    if(viewKeep){restorePeriodView(viewKeep,freshMsg&&msgErr);periodViewKeep=null;}
+    if(viewKeep){restorePeriodView(viewKeep,freshMsg&&msgErr);periodViewKeep=null;
+      stableBoxes.forEach(function(box){try{var bx=document.querySelector(box.selector);
+        if(bx){bx.scrollLeft=box.left||0;bx.scrollTop=box.top||0;}}catch(e){}});
+      if(stableFocusSel&&(!document.activeElement||
+          document.activeElement===document.body)){
+        var fe=null;try{fe=document.querySelector(stableFocusSel);}catch(e){}
+        if(fe&&fe.focus&&!insideClosedFold(fe))
+          try{fe.focus({preventScroll:true});}catch(e){}
+      }}
     lastRenderTab=orgTab;
     lastRenderOrg=(typeof selectedOrgId!=="undefined"?selectedOrgId:"");
   }
@@ -9259,6 +9273,112 @@
     try{render();}finally{periodViewKeep=null;}
     restorePeriodView(k);
   }
+
+  /* 5.81/DEV 3.89 Davoud: «با فشار دادن دکمه ها مطمعنا رفرش
+     میشه و از حالت فعلی خارج میشه» — every button inside
+     ورود و خروج rebuilt the whole page (host.innerHTML), so
+     folds/scroll/drafts/focus reset like a refresh. Period,
+     arrows, range, search, show-more and photo preload now
+     replace ONLY the clock table (and, in گزارش, the period
+     bar above it); the rest of تعاریف — بخش‌ها/افزودن بخش,
+     اعضای مجموعه, scroll, drafts — is never touched. */
+  function updateClockTableInPlace(){
+    var o=activeOrg(),card=document.getElementById("clockTableCard");
+    if(!o||!card||(orgTab!=="definitions"&&orgTab!=="report"))
+      return false;
+    var det=document.getElementById("reportClockDetails");
+    if(det)reportClockOpen=!!det.open;
+    var box=document.getElementById("reportClockScroll");
+    var boxTop=box?box.scrollTop:0,boxLeft=box?box.scrollLeft:0;
+    var ae=document.activeElement;
+    var searchFocus=ae&&ae.id==="reportSearchClock";
+    var caret=searchFocus?ae.selectionStart:null;
+    if(orgTab==="report"){
+      var pc=document.getElementById("reportPeriodCard");
+      if(pc)pc.outerHTML=reportPeriodHtml(o);
+    }
+    card.outerHTML=clockTableHtml(o,orgTab==="report");
+    bindClockControls(document);
+    var nb=document.getElementById("reportClockScroll");
+    if(nb){nb.scrollTop=boxTop;nb.scrollLeft=boxLeft;}
+    if(searchFocus){
+      var ns=document.getElementById("reportSearchClock");
+      if(ns){try{ns.focus({preventScroll:true});}catch(e){ns.focus();}
+        try{ns.setSelectionRange(caret,caret);}catch(e){}}
+    }
+    return true;
+  }
+  function bindClockControls(root){
+    var b;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-clock-photo]"),function(btn){
+      btn.onclick=function(){
+        if(btn._clockPhotoLongPressAt&&Date.now()-btn._clockPhotoLongPressAt<1500){btn._clockPhotoLongPressAt=0;return;}
+        openClockPhotoViewer(clockPhotoUrls[btn.getAttribute("data-clock-photo")],btn.getAttribute("data-clock-photo-label"),btn.getAttribute("data-clock-photo"),{person:btn.getAttribute("data-clock-photo-person")||"",date:btn.getAttribute("data-clock-photo-date")||"",time:btn.getAttribute("data-clock-photo-time")||"",kind:btn.getAttribute("data-clock-photo-kind")||"in"});
+      };
+      btn.oncontextmenu=function(){btn._clockPhotoLongPressAt=Date.now();};
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-clock-photo-action]"),function(btn){
+      btn.onclick=function(){doClockPhotoAction(btn);};
+    });
+    Array.prototype.forEach.call(root.querySelectorAll(".clockPhotoNoCallout"),function(img){
+      img.oncontextmenu=function(e){e.preventDefault();return false;};
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-clock-period]"),function(btn){btn.onclick=function(){clockPeriod=btn.getAttribute("data-clock-period");clockOffset=0;resetReportShown();loadClockRows().then(function(){if(!updateClockTableInPlace())render();});};});
+    ["reportSearchClock","reportSearchSales"].forEach(function(id){
+      var el=root.querySelector?root.querySelector("#"+id):null;
+      if(!el||el._wgSearchBound)return; el._wgSearchBound=true;
+      el.addEventListener("input",function(){
+        if(id==="reportSearchClock"){reportSearchClock=el.value;reportClockShown=REPORT_PAGE;
+          if(updateClockTableInPlace())return;}
+        else{reportSearchSales=el.value;reportSalesShown=REPORT_PAGE;}
+        var caret=el.selectionStart; render();
+        var next=document.getElementById(id);
+        if(next){try{next.focus({preventScroll:true});}catch(e){next.focus();}try{next.setSelectionRange(caret,caret);}catch(e){}}
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-report-search-clear]"),function(btn){
+      btn.onclick=function(){
+        var id=btn.getAttribute("data-report-search-clear");
+        if(id==="reportSearchClock"){reportSearchClock="";reportClockShown=REPORT_PAGE;
+          if(updateClockTableInPlace()){
+            var n0=document.getElementById(id);
+            if(n0){try{n0.focus({preventScroll:true});}catch(e){n0.focus();}}
+            return;}}
+        else{reportSearchSales="";reportSalesShown=REPORT_PAGE;}
+        render();
+        var next=document.getElementById(id); if(next){try{next.focus({preventScroll:true});}catch(e){next.focus();}}
+      };
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-clock-nav]"),function(btn){btn.onclick=function(){clockOffset+=Number(btn.getAttribute("data-clock-nav"))||0;resetReportShown();loadClockRows().then(function(){if(!updateClockTableInPlace())render();});};});
+    if ((b = root.querySelector("#clockRangeApply"))) b.onclick = function(){
+      var fromEl=document.getElementById("clockRangeFrom"),toEl=document.getElementById("clockRangeTo");
+      var from=fromEl?fromEl.value:"",to=toEl?toEl.value:"";
+      if(!clockValidKey(from)){fieldError("clockRangeFrom",t("clockRangeInvalid"));return;}
+      if(!clockValidKey(to)||from>to){fieldError("clockRangeTo",t("clockRangeInvalid"));return;}
+      clockRangeFrom=from;clockRangeTo=to;clockPeriod="range";clockOffset=0;resetReportShown();
+      loadClockRows().then(function(){if(!updateClockTableInPlace())render();});
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-report-more]"),function(btn){btn.onclick=function(){
+      var kind=btn.getAttribute("data-report-more");
+      if(kind==="clock"){reportClockShown+=REPORT_PAGE;
+        if(updateClockTableInPlace())return;}
+      else if(kind==="deductions")reportDeductionsShown+=REPORT_PAGE;
+      else if(kind==="additions")reportAdditionsShown+=REPORT_PAGE;
+      else reportSalesShown+=REPORT_PAGE;
+      render();};});
+    Array.prototype.forEach.call(root.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");if(orgTab==="report"){memberFoldOpen.reportFinancialReportsFold=true;memberFoldOpen.reportClockFold=true;}else if(orgTab==="definitions"){memberFoldOpen.orgMembersFold=true;memberFoldOpen.memberClockFold=true;memberFoldOpen.memberManualClockFold=true;}render();scrollToEditSelector("#manualClockCard");};});
+    Array.prototype.forEach.call(root.querySelectorAll("[data-delete-manual-clock]"),function(btn){btn.onclick=function(){deleteManualClock(btn.getAttribute("data-delete-manual-clock"));};});
+    Array.prototype.forEach.call(root.querySelectorAll("[data-clock-map]"),function(btn){btn.onclick=function(){
+      openSharedMapView({
+        title:btn.getAttribute("data-clock-map-title")||t("viewOnMap"),
+        address:btn.getAttribute("data-clock-map-address")||"",
+        lat:Number(btn.getAttribute("data-clock-map-lat")),
+        lng:Number(btn.getAttribute("data-clock-map-lng")),
+        radius_m:Number(btn.getAttribute("data-clock-map-radius"))||0
+      },btn);
+    };});
+    if((b=root.querySelector("#reportClockDetails")))(function(el){el.ontoggle=function(){reportClockOpen=el.open;};})(b);
+  }
   function bind() {
     bindAllKeyboardDirectionFields(document);
     var b;
@@ -9271,60 +9391,11 @@
       clearServerRetry(); serverCheckFailed = false; spaces = null;
       WGSupa.signOut().catch(function () {}).then(render);
     };
-    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-photo]"),function(btn){
-      btn.onclick=function(){
-        if(btn._clockPhotoLongPressAt&&Date.now()-btn._clockPhotoLongPressAt<1500){btn._clockPhotoLongPressAt=0;return;}
-        openClockPhotoViewer(clockPhotoUrls[btn.getAttribute("data-clock-photo")],btn.getAttribute("data-clock-photo-label"),btn.getAttribute("data-clock-photo"),{person:btn.getAttribute("data-clock-photo-person")||"",date:btn.getAttribute("data-clock-photo-date")||"",time:btn.getAttribute("data-clock-photo-time")||"",kind:btn.getAttribute("data-clock-photo-kind")||"in"});
-      };
-      btn.oncontextmenu=function(){btn._clockPhotoLongPressAt=Date.now();};
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-photo-action]"),function(btn){
-      btn.onclick=function(){doClockPhotoAction(btn);};
-    });
-    Array.prototype.forEach.call(document.querySelectorAll(".clockPhotoNoCallout"),function(img){
-      img.oncontextmenu=function(e){e.preventDefault();return false;};
-    });
+    bindClockControls(document);
     if ((b = document.getElementById("clockPunchBtn"))) b.onclick = doClockPunch;
     if ((b = document.getElementById("clockPhotoKeepBtn"))) b.onclick = keepClockPhoto;
     if ((b = document.getElementById("clockPhotoRetakeBtn"))) b.onclick = retakeClockPhoto;
     if ((b = document.getElementById("clockBranch"))) (function(el){el.onchange = function(){clockBranchId=el.value;clockBranchManual=true;};})(b);
-    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-period]"),function(btn){btn.onclick=function(){var keep=keepPeriodView();clockPeriod=btn.getAttribute("data-clock-period");clockOffset=0;resetReportShown();loadClockRows().then(function(){renderKeepingPeriodView(keep);});};});
-
-    ["reportSearchClock","reportSearchSales"].forEach(function(id){
-      var el=document.getElementById(id); if(!el)return;
-      el.addEventListener("input",function(){
-        if(id==="reportSearchClock"){reportSearchClock=el.value;reportClockShown=REPORT_PAGE;}
-        else{reportSearchSales=el.value;reportSalesShown=REPORT_PAGE;}
-        var caret=el.selectionStart; render();
-        var next=document.getElementById(id);
-        if(next){try{next.focus({preventScroll:true});}catch(e){next.focus();}try{next.setSelectionRange(caret,caret);}catch(e){}}
-      });
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-report-search-clear]"),function(btn){
-      btn.onclick=function(){
-        var id=btn.getAttribute("data-report-search-clear");
-        if(id==="reportSearchClock"){reportSearchClock="";reportClockShown=REPORT_PAGE;}
-        else{reportSearchSales="";reportSalesShown=REPORT_PAGE;}
-        render();
-        var next=document.getElementById(id); if(next){try{next.focus({preventScroll:true});}catch(e){next.focus();}}
-      };
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-nav]"),function(btn){btn.onclick=function(){var keep=keepPeriodView();clockOffset+=Number(btn.getAttribute("data-clock-nav"))||0;resetReportShown();loadClockRows().then(function(){renderKeepingPeriodView(keep);});};});
-    if ((b = document.getElementById("clockRangeApply"))) b.onclick = function(){
-      var fromEl=document.getElementById("clockRangeFrom"),toEl=document.getElementById("clockRangeTo");
-      var from=fromEl?fromEl.value:"",to=toEl?toEl.value:"";
-      if(!clockValidKey(from)){fieldError("clockRangeFrom",t("clockRangeInvalid"));return;}
-      if(!clockValidKey(to)||from>to){fieldError("clockRangeTo",t("clockRangeInvalid"));return;}
-      var keep=keepPeriodView();
-      clockRangeFrom=from;clockRangeTo=to;clockPeriod="range";clockOffset=0;resetReportShown();
-      loadClockRows().then(function(){renderKeepingPeriodView(keep);});
-    };
-    Array.prototype.forEach.call(document.querySelectorAll("[data-report-more]"),function(btn){btn.onclick=function(){
-      if(btn.getAttribute("data-report-more")==="clock")reportClockShown+=REPORT_PAGE;
-      else if(btn.getAttribute("data-report-more")==="deductions")reportDeductionsShown+=REPORT_PAGE;
-      else if(btn.getAttribute("data-report-more")==="additions")reportAdditionsShown+=REPORT_PAGE;
-      else reportSalesShown+=REPORT_PAGE;
-      render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-list-more]"),function(btn){btn.onclick=function(){
       var key=btn.getAttribute("data-list-more")+":"+(selectedOrgId||"");
       listShown[key]=(listShown[key]||REPORT_PAGE)+REPORT_PAGE;render();};});
@@ -9475,8 +9546,6 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-sale]"),function(btn){btn.onclick=function(){deleteOwnSale(btn.getAttribute("data-delete-sale"));};});
     if ((b = document.getElementById("manualClockSaveBtn"))) b.onclick = saveManualClock;
     if ((b = document.getElementById("manualClockCancelBtn"))) b.onclick = function(){editingManualClockId="";render();};
-    Array.prototype.forEach.call(document.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");if(orgTab==="report"){memberFoldOpen.reportFinancialReportsFold=true;memberFoldOpen.reportClockFold=true;}else if(orgTab==="definitions"){memberFoldOpen.orgMembersFold=true;memberFoldOpen.memberClockFold=true;memberFoldOpen.memberManualClockFold=true;}render();scrollToEditSelector("#manualClockCard");};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-manual-clock]"),function(btn){btn.onclick=function(){deleteManualClock(btn.getAttribute("data-delete-manual-clock"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-pay-item]"),function(btn){btn.onclick=function(){savePayItem(btn.getAttribute("data-save-pay-item"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-pay-item]"),function(btn){btn.onclick=function(){editingPayItemId="";render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-pay-item]"),function(btn){btn.onclick=function(){editingPayItemId=btn.getAttribute("data-edit-pay-item");var row=(payItemRows||[]).find(function(r){return r.id===editingPayItemId;});if(row&&row.type==="addition")reportAdditionsOpen=true;else reportDeductionsOpen=true;render();scrollToEditSelector(row&&row.type==="addition"?"#additionCard":"#deductionCard");};});
@@ -9737,39 +9806,6 @@
       if(note)note.hidden=true;
       openBranchMapView(row,btn);
     };});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-clock-map]"),function(btn){btn.onclick=function(){
-      openSharedMapView({
-        title:btn.getAttribute("data-clock-map-title")||t("viewOnMap"),
-        address:btn.getAttribute("data-clock-map-address")||"",
-        lat:Number(btn.getAttribute("data-clock-map-lat")),
-        lng:Number(btn.getAttribute("data-clock-map-lng")),
-        radius_m:Number(btn.getAttribute("data-clock-map-radius"))||0
-      },btn);
-    };});
-    var branchNameInput=document.getElementById("branchName");
-    if(branchNameInput)bindKeyboardDirectionInput(branchNameInput,
-      branchNameKeyboardDirection||mapTextDirection(branchNameInput.value,lang()),
-      function(dir){branchNameKeyboardDirection=dir;});
-    function closeChoiceSheet(id){
-      var list=document.querySelector('[data-choice-list="'+id+'"]');
-      var btn=document.querySelector('[data-choice-btn="'+id+'"]');
-      if(list)list.hidden=true;
-      if(btn)btn.setAttribute("aria-expanded","false");
-      try{document.body.style.overflow=orgPickerOpen?"hidden":"";}catch(e){}
-    }
-    Array.prototype.forEach.call(document.querySelectorAll("[data-choice-btn]"),function(btn){btn.onclick=function(){
-      var id=btn.getAttribute("data-choice-btn"), list=document.querySelector('[data-choice-list="'+id+'"]');
-      Array.prototype.forEach.call(document.querySelectorAll("[data-choice-list]"),function(x){if(x!==list){x.hidden=true;var xb=document.querySelector('[data-choice-btn="'+x.getAttribute("data-choice-list")+'"]');if(xb)xb.setAttribute("aria-expanded","false");}});
-      if(list){list.hidden=!list.hidden;btn.setAttribute("aria-expanded",list.hidden?"false":"true");
-        if(list.getAttribute("data-hybrid-sheet")){try{document.body.style.overflow=list.hidden?(orgPickerOpen?"hidden":""):"hidden";}catch(e){}}
-        if(!list.hidden){var search=list.querySelector("[data-choice-search]");if(search){search.value="";search.dispatchEvent(new Event("input"));setTimeout(function(){search.focus();},30);}
-          var sel=list.querySelector(".choiceItem.sel");if(sel&&sel.scrollIntoView)sel.scrollIntoView({block:"center"});}}
-    };});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-choice-close]"),function(btn){btn.onclick=function(){closeChoiceSheet(btn.getAttribute("data-choice-close"));};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-hybrid-sheet]"),function(sheet){
-      sheet.onclick=function(ev){if(ev.target===sheet)closeChoiceSheet(sheet.getAttribute("data-choice-list"));};
-      sheet.onkeydown=function(ev){if(ev.key==="Escape")closeChoiceSheet(sheet.getAttribute("data-choice-list"));};
-    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-choice-clear]"),function(btn){btn.onclick=function(){
       var id=btn.getAttribute("data-choice-clear");
       var search=document.querySelector('[data-choice-search="'+id+'"]');

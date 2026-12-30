@@ -14,7 +14,7 @@ ok(s.includes("section:Object.assign({},sectionFoldOpen)"),"capture section fold
 ok(s.includes("if(el.id&&el.id in k.member)el.open=!!k.member[el.id]"),"restore member folds incl addBranchFold");
 ok(s.includes("if(key in k.section)el.open=!!k.section[key]"),"restore section folds");
 ok(s.includes("if(branchMapPicker||periodViewKeep||branchDraftRestoreDone)return;"),"branch draft cannot reopen fold in period render");
-ok((s.match(/renderKeepingPeriodView\(keep\)/g)||[]).length===3,"period+nav+range all keep view");
+ok((s.match(/updateClockTableInPlace\(\)/g)||[]).length>=3,"period+nav+range partial, view kept");
 ok(!/data-clock-period[\s\S]{0,220}loadClockRows\(\)\.then\(render\)/.test(s),"period handler no bare render");
 ok(!/data-clock-nav[\s\S]{0,220}loadClockRows\(\)\.then\(render\)/.test(s),"nav handler no bare render");
 ok(s.includes('scrollToEditSelector("#addBranchFold")'),"explicit branch edit still scrolls to form");
