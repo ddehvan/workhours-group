@@ -36,11 +36,11 @@ ok(auth.includes('memberFoldOpen.addBranchFold=!!editingBranch;render();' +
   "branch edit opens only on ویرایش tap");
 
 /* Cancel / save / delete close it for good. */
-ok(auth.includes('editingBranch=null;memberFoldOpen.addBranchFold=false;render();};\n    if((b=document.getElementById("branchMapPick"))'),
+ok(auth.includes('editingBranch=null;memberFoldOpen.addBranchFold=false;clearBranchMapGoogleDraft();render();};\n    if((b=document.getElementById("branchMapPick"))'),
   "cancel edit closes fold");
-ok(auth.includes("editingBranch=null;memberFoldOpen.addBranchFold=false;return loadOrgData({preserveMsg:true})"),
+ok(auth.includes("editingBranch=null;memberFoldOpen.addBranchFold=false;lastActionAnchor=") && auth.includes("clearBranchMapGoogleDraft();"),
   "branch save closes fold");
-ok(auth.includes("editingBranch=null;memberFoldOpen.addBranchFold=false;render();WGSupa.deleteBranch(bid)"),
+ok(auth.includes("editingBranch=null;memberFoldOpen.addBranchFold=false;clearBranchMapGoogleDraft();render();WGSupa.deleteBranch(bid)"),
   "branch delete closes fold");
 
 /* Seamless refresh: restore only a genuinely open unsaved edit. */

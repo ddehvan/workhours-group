@@ -4,8 +4,8 @@ const root=path.join(__dirname,".."),dev=root.includes("workhours-group-dev");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const auth=read("auth.js"),index=read("index.html"),css=read("styles.css"),sw=read("sw.js");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(index.includes(dev?"DEV 3.72":"Version 5.64"),"version label bumped");
-ok(sw.includes(dev?"workhours-group-dev-v266":"workhours-group-v398"),"cache bumped");
+ok(index.includes(dev?"DEV 3.75":"Version 5.67"),"version label bumped");
+ok(sw.includes(dev?"workhours-group-dev-v269":"workhours-group-v401"),"cache bumped");
 for(const key of ["orgTab","selectedOrgId","selectedSpace","language","theme",
 "sectionFoldOpen","memberFoldOpen","detailsOpen","reportDeductionsOpen",
 "reportAdditionsOpen","reportDeductionsShown","reportAdditionsShown",
@@ -50,7 +50,7 @@ ok(auth.includes("shownMsgSeq = msgSeq"),"restored message does not scroll page"
 ok(auth.includes("if (updateReloading || serverCheckFailed"),"no repeated reload");
 // Simulate anchor restoration at common phone widths. The same section
 // must land at the same viewport offset even if content above it grew.
-const fn=(auth.match(/function applyUpdateScrollAndFocus\(\) \{[\s\S]*?\n  \}\n  function restoreUpdateState/)||[])[0]
+const fn=(auth.match(/function insideClosedFold\(el\) \{[\s\S]*?\n  \}\n  function restoreUpdateState/)||[])[0]
   .replace(/\n  function restoreUpdateState$/,"");
 ok(!!fn,"anchor restore function found");
 for(const width of [320,360,390,430]){
@@ -64,7 +64,7 @@ for(const width of [320,360,390,430]){
     updateRestoreUserMoved:false,
     window:{innerWidth:width,innerHeight:700,scrollY:1000,
       scrollTo:(x,y)=>{scrolled=[x,y]}},
-    document:{activeElement:null,
+    document:{body:{tagName:"BODY",parentNode:null},activeElement:null,
       querySelector:s=>s==="#target"?anchorEl:null,
       getElementById:id=>id==="name"?field:null}
   };

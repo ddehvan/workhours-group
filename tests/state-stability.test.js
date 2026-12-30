@@ -25,7 +25,7 @@ ok(auth.includes("details.open=(item.key in sectionFoldOpen"),
   "section folds: saved state wins, default only when unknown");
 
 /* --- message re-placement must not reopen a closed fold --- */
-ok(auth.includes("if(scroll)openFoldAncestors(el);"),
+ok(auth.includes("if(scroll&&!(updateRestore&&!updateRestoreRevealed))openFoldAncestors(el);"),
   "only a fresh message opens its fold");
 ok(!/\n    openFoldAncestors\(el\);\n    if\(scroll/.test(auth),
   "refresh re-placement does not reopen closed fold");

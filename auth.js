@@ -709,7 +709,8 @@
         document.getElementById(actionFeedback.section))||host;
       if(sec)sec.appendChild(el);
     }
-    openFoldAncestors(el);
+    if(!(typeof updateRestore!=="undefined"&&updateRestore&&
+        !updateRestoreRevealed))openFoldAncestors(el);
   }
   function beginActionFeedback(el,seqAtClick){
     if(msgSeq!==seqAtClick)return; /* already finished with a message */
@@ -821,6 +822,7 @@
   },true);
   var branchRows = [], inviteRows = [], myInviteRows = [], memberRows = [], orgMemberRows = [], inviteMemberRows = [], inviteMemberLoadFailed = false, photoPolicyRows = [], locationPolicyRows = [], geofencePolicyRows = [], financialRows = [], financialLoadFailed = false, specialCommissionRows = [], editingSpecialCommissionId = "", specialCommissionBusy = false, editingFinancialId = null, editingBranch = null, editingMemberId = null, editingCustomRoleId = null, accessTypeSel = "invite", accessRoleSel = "employee", accessPersonSel = "", accessPersonTypeSel = "invite", memberAccessPermRows = [], inviteSetupNeeded = false, inviteeOrgRows = {}, inviteeLoadFailed = false;
   var inviteEmailState = {};
+  var branchSaveBusy=false, memberSaveBusy=false, financialSaveBusy=false, orgSaveBusy=false;
   var inviteNoticeOpen=false, inviteNoticeShownFor="", inviteNoticeId="";
   /* ورژن 2.35: پشتیبان‌گیری / برگرداندن پشتیبان (restore-backup.js) */
   var backupState = {dest:"",branch:"",branches:{},parsed:null,fileName:"",
@@ -846,8 +848,14 @@
   var updateRestore = null;
   try {
     updateRestore = JSON.parse(sessionStorage.getItem(updateRestoreKey) || "null");
-    if (!updateRestore || Date.now() - (updateRestore.at || 0) > 10 * 60 * 1000)
+    /* 5.67: a snapshot is only for the reload it was taken for.
+       An older one (e.g. left by a controllerchange that did not
+       reload) must never restore an old place/edit over the
+       user's current closed folds. */
+    if (!updateRestore || Date.now() - (updateRestore.at || 0) > 120000) {
       updateRestore = null;
+      try { sessionStorage.removeItem(updateRestoreKey); } catch (e) {}
+    }
   } catch (e) { updateRestore = null; }
   var updateRestoreFieldsDone = {}, updateRestoreStateDone = false, updateRestoreScrollDone = false;
   var updateRestoreRevealed = false;
@@ -3915,7 +3923,7 @@
     job.then(function(){
       editingSaleId="";saleBusy=false;msgSeq++;
       msg=t("saleSaved");msgErr=false;lastActionSection="saleCard";
-      return loadClockRows();
+      render();return loadClockRows();
     }).then(render).catch(function(e){
       saleBusy=false;msgSeq++;msg=friendly(e);msgErr=true;
       lastActionSection="saleCard";render();});
@@ -4084,7 +4092,7 @@
     .then(function(){
       editingPayItemId="";payItemBusy=false;msgSeq++;
       msg=t("payItemSaved");msgErr=false;lastActionSection=p+"Card";
-      return Promise.all([loadPayItems(),loadClockRows()]);
+      render();return Promise.all([loadPayItems(),loadClockRows()]);
     }).then(render).catch(function(e){
       payItemBusy=false;msgSeq++;msg=friendly(e);msgErr=true;
       lastActionSection=p+"Card";render();});
@@ -4224,6 +4232,7 @@
       msg=t("manualClockSaved");msgErr=false;
       lastActionSection="manualClockCard";
       if(reportMode)reportPersonId=person;
+      render();
       return Promise.all([
         loadManualClockTargets(),
         reportMode?loadReportPeople().then(loadClockRows):loadClockRows()]);
@@ -5497,7 +5506,7 @@
       branchId,from,to,percent).then(function(){
         editingSpecialCommissionId="";specialCommissionBusy=false;
         msgSeq++;msg=t("specialCommissionSaved");msgErr=false;
-        lastActionSection="specialCommissionCard";
+        lastActionSection="specialCommissionCard";render();
         return loadOrgData({preserveMsg:true}).catch(function(){});
       }).then(render).catch(function(e){
         specialCommissionBusy=false;msgSeq++;
@@ -6486,6 +6495,9 @@
       }));
     }catch(e){}
   }
+  function clearBranchMapGoogleDraft(){
+    try{sessionStorage.removeItem(branchMapGoogleDraftKey());}catch(e){}
+  }
   function maybeRestoreBranchMapGoogleDraft(){
     if(branchMapPicker)return;
     var draft=null;
@@ -6500,7 +6512,11 @@
       (!editingBranch||editingBranch.id!==draft.editingBranchId)){
       var row=branchRows.find(function(x){
         return x.id===draft.editingBranchId;});
-      if(!row)return;
+      if(!row){clearBranchMapGoogleDraft();return;}
+      /* 5.67: consume the draft once. Leaving it in sessionStorage
+         made bind() resurrect the branch edit form on every render
+         after save/cancel (Davoud: «فرم ویرایش خالی و پاک نمیشود»). */
+      clearBranchMapGoogleDraft();
       editingBranch=row;memberFoldOpen.addBranchFold=true;render();return;
     }
     if(!document.getElementById("branchMapPick"))return;
@@ -7956,8 +7972,8 @@
     /* 5.65: only a fresh message opens its fold. Re-placing the
        same message on a refresh render must not reopen a fold the
        user has since closed. */
-    if(scroll)openFoldAncestors(el);
-    if(scroll&&el.getBoundingClientRect){
+    if(scroll&&!(updateRestore&&!updateRestoreRevealed))openFoldAncestors(el);
+    if(scroll&&!(updateRestore&&!updateRestoreRevealed)&&el.getBoundingClientRect){
       var r=el.getBoundingClientRect(),vh=window.innerHeight||600;
       if((r.top<70||r.bottom>vh-90)&&el.scrollIntoView)
         el.scrollIntoView({block:"center",behavior:"smooth"});
@@ -8652,7 +8668,7 @@
 
     bindOrgRows(); bindOrgSearch();
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-branch]"),function(btn){btn.onclick=function(){editingBranch=branchRows.find(function(x){return x.id===btn.getAttribute("data-edit-branch");})||null;memberFoldOpen.addBranchFold=!!editingBranch;render();if(editingBranch)scrollToEditSelector("#addBranchFold");};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=async function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msgSeq++;msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!await askConfirm(t("confirmDeleteBranch")))return;var bid=btn.getAttribute("data-delete-branch");branchRows=branchRows.filter(function(x){return x.id!==bid;});editingBranch=null;memberFoldOpen.addBranchFold=false;render();WGSupa.deleteBranch(bid).then(function(){msgSeq++;msg=t("branchDeleted");msgErr=false;render();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;return loadOrgData().then(render);});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-delete-branch]"),function(btn){btn.onclick=async function(){var row=branchRows.find(function(x){return x.id===btn.getAttribute("data-delete-branch");});if(!canWriteBranchRow(row)){msgSeq++;msg=t("branchOwnerOnly");msgErr=true;render();return;}if(!await askConfirm(t("confirmDeleteBranch")))return;var bid=btn.getAttribute("data-delete-branch");branchRows=branchRows.filter(function(x){return x.id!==bid;});editingBranch=null;memberFoldOpen.addBranchFold=false;clearBranchMapGoogleDraft();render();WGSupa.deleteBranch(bid).then(function(){msgSeq++;msg=t("branchDeleted");msgErr=false;render();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;return loadOrgData().then(render);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-invite]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-cancel-invite");});if(!inv||(inv.invited_by!==(WGSupa.user()||{}).id&&String(inv.invited_by_email||"").toLowerCase()!==String((WGSupa.user()||{}).email||"").toLowerCase()))return;var iid=btn.getAttribute("data-cancel-invite");inviteRows=inviteRows.filter(function(x){return x.id!==iid;});render();WGSupa.cancelInvitation(iid).then(function(){msgSeq++;msg=t("inviteCancelled");msgErr=false;render();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;return loadOrgData().then(render);});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-draft]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-edit-draft");});loadDraftIntoForm(inv);};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-pending]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-edit-pending");});loadPendingIntoForm(inv);};});
@@ -8685,12 +8701,12 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-retry-invitees]"),function(btn){btn.onclick=function(){btn.disabled=true;loadOrgData().then(render).catch(function(){render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-member]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-member");var m=findMemberRow(id);if(m&&m._synthetic){ensureMemberLink(m).then(function(){editingMemberId=m.id;render();scrollToEditSelector(".memberEditForm");loadInviteeOrgs(m);}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});return;}editingMemberId=editingMemberId===id?null:id;render();if(editingMemberId){scrollToEditSelector(".memberEditForm");if(m)loadInviteeOrgs(m);}};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=async function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var photoEl=document.getElementById("memberEditPhotoPolicy");var locationEl=document.getElementById("memberEditLocationPolicy");var geofenceEl=document.getElementById("memberEditGeofencePolicy");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}var newRole=roleEl?roleEl.value:m.role;var otherMgrs=[];if(newRole==="manager"){var mgrOrgId=m.membership_org_id||(selectedOrg()&&selectedOrg().id)||"";var seenMgr={};memberRows.concat(orgMemberRows).forEach(function(x){if(x.role!=="manager"||!x.user_id||x.user_id===m.user_id)return;if(mgrOrgId&&x.membership_org_id&&x.membership_org_id!==mgrOrgId)return;if(seenMgr[x.user_id]){if(!seenMgr[x.user_id].membership_id&&x.membership_id)seenMgr[x.user_id]=x;return;}seenMgr[x.user_id]=x;});otherMgrs=Object.keys(seenMgr).map(function(k){return seenMgr[k];});if(otherMgrs.length&&!await askConfirm(t("confirmPromoteManager").replace("{name}",memberName(otherMgrs[0])||memberEmail(otherMgrs[0]))))return;}ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,newRole,branchIds,!!branchList,undefined):WGSupa.updateMyInviteeLink(m.id,f,newRole,branchIds,!!branchList,undefined);}).then(function(){return otherMgrs.reduce(function(chain,x){return chain.then(function(){var p=x.profiles||{};var parts=String(memberName(x)||x.name||"").trim().split(/\s+/);var pf={first_name:x.first_name||p.first_name||parts[0]||"",last_name:x.last_name||p.last_name||parts.slice(1).join(" "),email:memberEmail(x)};if(x.membership_id)return WGSupa.updateDescendantMember(x.membership_id,pf,"assistant_manager",undefined,false,undefined);return ensureMemberLink(x).then(function(){return WGSupa.updateMyInviteeLink(x.id,pf,"assistant_manager",undefined,false,undefined);});});},Promise.resolve());}).then(function(){if(photoEl&&m.membership_id)return WGSupa.setMemberPhotoPolicy(m.membership_id,photoEl.checked?"required":"off");}).then(function(){if(locationEl&&m.membership_id)return WGSupa.setMemberLocationPolicy(m.membership_id,locationEl.checked?"required":"off");}).then(function(){if(geofenceEl&&m.membership_id)return WGSupa.setMemberGeofencePolicy(m.membership_id,geofenceEl.checked);}).then(function(){editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=async function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var photoEl=document.getElementById("memberEditPhotoPolicy");var locationEl=document.getElementById("memberEditLocationPolicy");var geofenceEl=document.getElementById("memberEditGeofencePolicy");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}var newRole=roleEl?roleEl.value:m.role;var otherMgrs=[];if(newRole==="manager"){var mgrOrgId=m.membership_org_id||(selectedOrg()&&selectedOrg().id)||"";var seenMgr={};memberRows.concat(orgMemberRows).forEach(function(x){if(x.role!=="manager"||!x.user_id||x.user_id===m.user_id)return;if(mgrOrgId&&x.membership_org_id&&x.membership_org_id!==mgrOrgId)return;if(seenMgr[x.user_id]){if(!seenMgr[x.user_id].membership_id&&x.membership_id)seenMgr[x.user_id]=x;return;}seenMgr[x.user_id]=x;});otherMgrs=Object.keys(seenMgr).map(function(k){return seenMgr[k];});if(otherMgrs.length&&!await askConfirm(t("confirmPromoteManager").replace("{name}",memberName(otherMgrs[0])||memberEmail(otherMgrs[0]))))return;}memberSaveBusy=true;ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,newRole,branchIds,!!branchList,undefined):WGSupa.updateMyInviteeLink(m.id,f,newRole,branchIds,!!branchList,undefined);}).then(function(){return otherMgrs.reduce(function(chain,x){return chain.then(function(){var p=x.profiles||{};var parts=String(memberName(x)||x.name||"").trim().split(/\s+/);var pf={first_name:x.first_name||p.first_name||parts[0]||"",last_name:x.last_name||p.last_name||parts.slice(1).join(" "),email:memberEmail(x)};if(x.membership_id)return WGSupa.updateDescendantMember(x.membership_id,pf,"assistant_manager",undefined,false,undefined);return ensureMemberLink(x).then(function(){return WGSupa.updateMyInviteeLink(x.id,pf,"assistant_manager",undefined,false,undefined);});});},Promise.resolve());}).then(function(){if(photoEl&&m.membership_id)return WGSupa.setMemberPhotoPolicy(m.membership_id,photoEl.checked?"required":"off");}).then(function(){if(locationEl&&m.membership_id)return WGSupa.setMemberLocationPolicy(m.membership_id,locationEl.checked?"required":"off");}).then(function(){if(geofenceEl&&m.membership_id)return WGSupa.setMemberGeofencePolicy(m.membership_id,geofenceEl.checked);}).then(function(){memberSaveBusy=false;editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;render();return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){memberSaveBusy=false;msgSeq++;msg=/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-send-pending]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-send-pending")&&x.status==="pending";});if(!inv||!canInvite())return;loadPendingIntoForm(inv,true);};});
     var inc=document.getElementById("inviteNoticeClose");if(inc)inc.onclick=function(){inviteNoticeOpen=false;render();var el=document.getElementById("myInvite-"+inviteNoticeId)||document.getElementById("myInvitesCard");if(el){el.classList.add("inviteRowHighlight");if(el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});var btn=el.querySelector("[data-accept-invite]");if(btn&&btn.focus)btn.focus({preventScroll:true});}};
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"clock";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
-    if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;memberFoldOpen.addBranchFold=false;render();};
+    if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;memberFoldOpen.addBranchFold=false;clearBranchMapGoogleDraft();render();};
     if((b=document.getElementById("branchMapPick"))){
       b.onclick=function(){openBranchMapPicker();};
       maybeRestoreBranchMapGoogleDraft();
@@ -8971,7 +8987,7 @@
     };});
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-edit-financial");editingFinancialId=editingFinancialId===id?null:id;render();if(editingFinancialId)scrollToEditSelector("#userFinancialSettings");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-financial]"),function(btn){btn.onclick=function(){editingFinancialId=null;render();};});
-    Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay,period,hasPeriod=false;try{pay=readMemberPay("financialEdit");if(canSetPayPeriodFor(m)&&document.getElementById("financialEditPayPeriodType")){period=readPayPeriodEditor("financialEditPayPeriod",true);hasPeriod=true;}}catch(e){if(e.fieldId)fieldError(e.fieldId,e.message);else{msgSeq++;msg=e.message;msgErr=true;render();}return;}btn.disabled=true;var ppDraftKey=payPeriodDraftKey("person",id);if(hasPeriod)capturePayPeriodDraft("financialEditPayPeriod",ppDraftKey);WGSupa.setMemberPaySettings(id,pay).then(function(){return hasPeriod?savePayPeriodRpc("set_member_pay_period",function(){return WGSupa.setMemberPayPeriod(id,period);},function(){var o2=activeOrg();return WGSupa.payPeriods(o2&&o2.id).then(function(rows){var fresh=(rows||[]).find(function(x){return x.membership_id===id;});return payPeriodEqual(fresh&&fresh.pay_period,period);});}):null;}).then(function(savedPeriod){if(hasPeriod){if(savedPeriod&&typeof savedPeriod==="object")period=normalizePayPeriod(savedPeriod);clearPayPeriodDraft(ppDraftKey);if(period)payPeriodRows[id]=period;else delete payPeriodRows[id];payPeriodPersonKey="";}m.pay_settings=Object.assign({},pay,hasPeriod&&period?{payPeriod:period}:{});if(hasPeriod&&!period)delete m.pay_settings.payPeriod;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});};});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save-financial]"),function(btn){btn.onclick=function(){var id=btn.getAttribute("data-save-financial");var m=(financialRows||[]).find(function(x){return (x.membership_id||x.id)===id;})||(orgMemberRows||[]).find(function(x){return (x.membership_id||x.id)===id;});if(!m)return;var pay,period,hasPeriod=false;try{pay=readMemberPay("financialEdit");if(canSetPayPeriodFor(m)&&document.getElementById("financialEditPayPeriodType")){period=readPayPeriodEditor("financialEditPayPeriod",true);hasPeriod=true;}}catch(e){if(e.fieldId)fieldError(e.fieldId,e.message);else{msgSeq++;msg=e.message;msgErr=true;render();}return;}btn.disabled=true;financialSaveBusy=true;var ppDraftKey=payPeriodDraftKey("person",id);if(hasPeriod)capturePayPeriodDraft("financialEditPayPeriod",ppDraftKey);WGSupa.setMemberPaySettings(id,pay).then(function(){return hasPeriod?savePayPeriodRpc("set_member_pay_period",function(){return WGSupa.setMemberPayPeriod(id,period);},function(){var o2=activeOrg();return WGSupa.payPeriods(o2&&o2.id).then(function(rows){var fresh=(rows||[]).find(function(x){return x.membership_id===id;});return payPeriodEqual(fresh&&fresh.pay_period,period);});}):null;}).then(function(savedPeriod){if(hasPeriod){if(savedPeriod&&typeof savedPeriod==="object")period=normalizePayPeriod(savedPeriod);clearPayPeriodDraft(ppDraftKey);if(period)payPeriodRows[id]=period;else delete payPeriodRows[id];payPeriodPersonKey="";}m.pay_settings=Object.assign({},pay,hasPeriod&&period?{payPeriod:period}:{});if(hasPeriod&&!period)delete m.pay_settings.payPeriod;var o=activeOrg();if(o&&o.membership&&o.membership.id===id)o.membership.pay_settings=pay;financialSaveBusy=false;editingFinancialId=null;msgSeq++;msg=t("financialSaved");msgErr=false;render();return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){financialSaveBusy=false;msgSeq++;msg=payPeriodSaveError(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-pay-period-editor]"),function(el){
       var sync=function(){
         syncPayPeriodEditor(el.getAttribute("data-pay-period-editor"),
@@ -9321,10 +9337,12 @@
     }
     var branchError=function(e){
       return /default_language|branches_default_language/i.test(e.message||"")?t("reportPhotoLanguageSetup"):/branches_kind_check|check constraint/i.test(e.message||"")?t("deptSetup"):friendly(e);};
+    branchSaveBusy=true;
     (wasEdit?WGSupa.updateBranch(branchId,row):WGSupa.createBranch(row)).then(function(rows){
       var notSaved=rows&&rows[0]&&rows[0]._addressNotSaved;
       if(!hasPeriod){
-        msgSeq++;msg=notSaved?t("addressNotSaved"):t(wasEdit?"branchUpdated":"branchSaved");msgErr=!!notSaved;editingBranch=null;memberFoldOpen.addBranchFold=false;return loadOrgData({preserveMsg:true}).catch(function(){});
+        branchSaveBusy=false;clearBranchMapGoogleDraft();
+        msgSeq++;msg=notSaved?t("addressNotSaved"):t(wasEdit?"branchUpdated":"branchSaved");msgErr=!!notSaved;editingBranch=null;memberFoldOpen.addBranchFold=false;lastActionAnchor="";lastActionSection="branchesCard";render();return loadOrgData({preserveMsg:true}).catch(function(){});
       }
       setPayPeriodStage("dispatch");
       return savePayPeriodRpc("set_branch_pay_period",
@@ -9341,11 +9359,14 @@
         clearPayPeriodDraft(draftKey);
         var br=(branchRows||[]).find(function(x){return x.id===branchId;});
         if(br)br.pay_period=period;
+        branchSaveBusy=false;clearBranchMapGoogleDraft();
         msgSeq++;msg=notSaved?t("addressNotSaved"):t("branchUpdated");
         msgErr=!!notSaved;editingBranch=null;
         memberFoldOpen.addBranchFold=false;
+        lastActionAnchor="";lastActionSection="branchesCard";render();
         return loadOrgData({preserveMsg:true}).catch(function(){});
       }).catch(function(e){
+        branchSaveBusy=false;
         /* Branch fields saved, pay period did not: say so plainly,
            keep the edit form open and the draft for retry. */
         msgSeq++;msg=t("branchPeriodSaveFailed")
@@ -9353,6 +9374,7 @@
         memberFoldOpen.addBranchFold=true;render();
       });
     }).then(render).catch(function(e){
+      branchSaveBusy=false;
       msgSeq++;msg=hasPeriod?t("branchSaveFailedPeriodNotSaved")
         .replace("{error}",branchError(e)):branchError(e);
       msgErr=true;render();});
@@ -9539,6 +9561,7 @@
     if(!name){fieldError("editOrgName-"+id,t("orgNameRequired"));return;}
     var orgLang=document.getElementById("editOrgLanguage-"+id).value;
     if(WGInvite.LANGUAGES.indexOf(orgLang)<0) orgLang=defaultInviteLang(o);
+    orgSaveBusy=true;
     WGSupa.updateOrganization(o.id,{name:name,
       currency:document.getElementById("editOrgCurrency-"+id).value,
       timezone:document.getElementById("editOrgTz-"+id).value,
@@ -9547,8 +9570,8 @@
       .then(function(rows){
         var row=Array.isArray(rows)?rows[0]:rows;
         if(!row) throw new Error(t("orgNameRequired"));
-        Object.assign(o,row); if(inviteDraft.orgId===o.id) inviteDraft={}; editingOrgId=""; msgSeq++;msg=t("orgSaved");msgErr=false;render();
-      }).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});
+        Object.assign(o,row); if(inviteDraft.orgId===o.id) inviteDraft={}; orgSaveBusy=false; editingOrgId=""; msgSeq++;msg=t("orgSaved");msgErr=false;render();
+      }).catch(function(e){orgSaveBusy=false;msgSeq++;msg=friendly(e);msgErr=true;render();});
   }
   function inviteSubject(o,code){
     var useLang=code||ensureInviteDraft(o).lang;
@@ -9766,6 +9789,7 @@
         the refresh. Never refresh mid clock-photo preview or while
         a save is in flight; the next check retries. */
   var updateReloading = false;
+  var updateRestoreRevealTimer = null;
   var updateRestoreUserMoved = false, updateRestoreRevealAt = 0;
   ["pointerdown","touchstart","wheel","keydown"].forEach(function (ev) {
     window.addEventListener(ev, function () {
@@ -9967,6 +9991,8 @@
     if (passwordRecovery || clockPhotoPreview || clockPhotoCapturing ||
         clockBusy || saleBusy || payItemBusy || manualClockBusy ||
         specialCommissionBusy || mapPickerBusy || resetBusy ||
+        branchSaveBusy || memberSaveBusy || financialSaveBusy ||
+        orgSaveBusy ||
         branchMapPicker || orgPickerOpen || inviteNoticeOpen)
       return true;
     if (backupState && backupState.busy) return true;
@@ -9991,7 +10017,7 @@
       var fields = captureFieldValues();
       var ae = document.activeElement;
       var u = WGSupa.user();
-      sessionStorage.setItem(updateRestoreKey, JSON.stringify({
+      var payload = {
         at: Date.now(), uid: (u && u.id) || "",
         orgTab: orgTab, selectedOrgId: selectedOrgId,
         selectedSpace: selectedSpace, language: lang(),
@@ -10036,8 +10062,13 @@
         focusSelector: ae ? updateStableSelector(ae) : "",
         selStart: ae && typeof ae.selectionStart === "number" ? ae.selectionStart : null,
         selEnd: ae && typeof ae.selectionEnd === "number" ? ae.selectionEnd : null
-      }));
-    } catch (e) {}
+      };
+      sessionStorage.setItem(updateRestoreKey, JSON.stringify(payload));
+    } catch (e) {
+      /* 5.67: never leave a previous snapshot behind on failure;
+         restoring it would reopen an old edit/fold state. */
+      try { sessionStorage.removeItem(updateRestoreKey); } catch (_) {}
+    }
   }
   function revealUpdateRestore() {
     document.documentElement.classList.remove("wg-update-restore");
@@ -10048,6 +10079,18 @@
       if (typeof syncGlobalLoading === "function") syncGlobalLoading();
     }
   }
+  function insideClosedFold(el) {
+    var n = el, inSummary = false;
+    while (n && n !== document.body) {
+      if (n.tagName === "SUMMARY") inSummary = true;
+      else if (n.tagName === "DETAILS") {
+        if (!n.open && !inSummary) return true;
+        inSummary = false;
+      }
+      n = n.parentNode;
+    }
+    return false;
+  }
   function applyUpdateScrollAndFocus() {
     if (!updateRestore || updateRestoreUserMoved) return;
     var anchor = updateRestore.anchor || {};
@@ -10055,7 +10098,9 @@
     if (anchor.selector) {
       try { el = document.querySelector(anchor.selector); } catch (e) {}
     }
+    if (el && insideClosedFold(el)) el = null;
     if (!el && anchor.section) el = document.getElementById(anchor.section);
+    if (el && insideClosedFold(el)) el = null;
     if (el) {
       var y = Math.max(80, Math.min(window.innerHeight * 0.38,
         window.innerHeight - 80));
@@ -10077,6 +10122,7 @@
       try { fe = document.querySelector(updateRestore.focusSelector); }
       catch (e) {}
     }
+    if (fe && insideClosedFold(fe)) fe = null;
     if (fe && fe.focus && document.activeElement !== fe) {
       try { fe.focus({ preventScroll: true }); } catch (e) { fe.focus(); }
       if (updateRestore.selStart != null && fe.setSelectionRange)
@@ -10148,22 +10194,37 @@
     applyDetailsState(updateRestore.detailsOpen);
     var pending = applyFieldValues(updateRestore.fields || {},
       updateRestoreFieldsDone);
-    if (!u || spaces) {
-      applyUpdateScrollAndFocus();
+    /* 5.67: reveal only once restore has settled (spaces loaded,
+       fields applied, branch edit resolved). Revealing first and
+       then re-applying folds/scroll on timers (50-1100ms) and on
+       the late editingBranch render made the visible page jump
+       and reopen folds after the wallet left. Now the final
+       fold/scroll apply happens under the wallet, then reveal,
+       and nothing mutates folds or scroll after reveal. */
+    var branchPending = !!(updateRestore.editingBranchId &&
+      !editingBranch && !(branchRows && branchRows.length) &&
+      updateRestore.memberFoldOpen &&
+      updateRestore.memberFoldOpen.addBranchFold);
+    var settled = (!u || spaces) && !pending && !branchPending;
+    if (settled && !updateRestoreRevealed) {
       requestAnimationFrame(function () {
-        applyDetailsState(updateRestore && updateRestore.detailsOpen);
+        if (!updateRestore) { revealUpdateRestore(); return; }
+        applyDetailsState(updateRestore.detailsOpen);
         applyUpdateScrollAndFocus();
         revealUpdateRestore();
-        [50, 180, 500, 1100].forEach(function (ms) {
-          setTimeout(function () {
-            if (!updateRestore || updateRestoreUserMoved) return;
-            applyDetailsState(updateRestore.detailsOpen);
-            applyUpdateScrollAndFocus();
-          }, ms);
-        });
       });
+    } else if (!updateRestoreRevealed && !updateRestoreRevealTimer) {
+      /* Fallback so a slow/failed load never strands the wallet;
+         after this reveal no fold/scroll re-apply runs. */
+      updateRestoreRevealTimer = setTimeout(function () {
+        updateRestoreRevealTimer = null;
+        if (!updateRestore || updateRestoreRevealed) return;
+        applyDetailsState(updateRestore.detailsOpen);
+        applyUpdateScrollAndFocus();
+        revealUpdateRestore();
+      }, 4000);
     }
-    if (!pending && (!u || spaces)) {
+    if (settled) {
       var keep = updateRestore;
       setTimeout(function () {
         if (updateRestore === keep) {
@@ -10304,7 +10365,20 @@
     startVersionCheckTimer();
   }
   if (navigator.serviceWorker)
-    navigator.serviceWorker.addEventListener("controllerchange", snapshotUpdateState);
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      /* 5.67: snapshot only when the index.html handler will
+         actually reload (same gates). Snapshotting on a
+         controllerchange that does not reload left a stale
+         snapshot that a later reload restored over the user's
+         then-current closed folds/edit. */
+      var last = 0;
+      try { last = Number(sessionStorage.getItem("wg-sw-reload") || 0); }
+      catch (e) {}
+      if (document.hidden || Date.now() - last < 60000) return;
+      if (window.__wgCanReloadForUpdate &&
+          !window.__wgCanReloadForUpdate()) return;
+      snapshotUpdateState();
+    });
   function resumeServerRetry() {
     if (!serverCheckFailed || serverCheckBusy || passwordRecovery) return;
     if (serverRetryTimer) { clearTimeout(serverRetryTimer); serverRetryTimer = null; }
