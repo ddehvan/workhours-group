@@ -802,6 +802,38 @@
         tip.parentNode.removeChild(tip);
     }
   },true);
+  /* 5.80/DEV 3.88 Davoud: «کادر بازشوی افزودن بخش داخل بخش
+     وقتی باز است و بخش را میبندیم بدون اینکه افزودن بخش را
+     ببندیم، وقتی از داخل ورود خروج میپرد بیرون، کادر بخش ها
+     باز میشود» — closing an outer fold while its inner fold
+     stays open must stay closed on every render/button. Every
+     fold toggle (nested included, audit everywhere) syncs the
+     state maps AND any pending refresh snapshot at once, so no
+     later render or snapshot restore can reopen a fold the user
+     closed; inner open state is kept but never forces outer. */
+  host.addEventListener("toggle",function(ev){
+    var el=ev.target;
+    if(!el||el.tagName!=="DETAILS")return;
+    if(el.id&&(el.classList.contains("memberOuterFold")||
+       el.classList.contains("memberNestedFold")))
+      memberFoldOpen[el.id]=!!el.open;
+    var sf=el.getAttribute&&el.getAttribute("data-section-fold");
+    if(sf)sectionFoldOpen[sf]=!!el.open;
+    if(el.id==="reportClockDetails")reportClockOpen=!!el.open;
+    if(el.id==="reportSalesDetails")reportSalesOpen=!!el.open;
+    if(el.id==="deductionDetails")reportDeductionsOpen=!!el.open;
+    if(el.id==="additionDetails")reportAdditionsOpen=!!el.open;
+    if(typeof updateRestore!=="undefined"&&updateRestore){
+      if(updateRestore.memberFoldOpen&&el.id)
+        updateRestore.memberFoldOpen[el.id]=!!el.open;
+      if(updateRestore.sectionFoldOpen&&sf)
+        updateRestore.sectionFoldOpen[sf]=!!el.open;
+      if(updateRestore.detailsOpen){
+        if(el.id)updateRestore.detailsOpen["#"+el.id]=!!el.open;
+        if(sf)updateRestore.detailsOpen["section:"+sf]=!!el.open;
+      }
+    }
+  },true);
   host.addEventListener("click",function(ev){
     var el=ev.target&&ev.target.closest?ev.target.closest("button,a,input,select,textarea,[data-org-tab]"):null;
     if(!el)return;
@@ -9015,7 +9047,12 @@
   function openFoldAncestors(el){
     var node=el;
     while(node&&node!==host){
-      if(node.tagName==="DETAILS")node.open=true;
+      if(node.tagName==="DETAILS"){
+        node.open=true;
+        if(node.id)memberFoldOpen[node.id]=true;
+        var sf=node.getAttribute&&node.getAttribute("data-section-fold");
+        if(sf)sectionFoldOpen[sf]=true;
+      }
       node=node.parentNode;
     }
   }
@@ -9189,11 +9226,8 @@
   }
   function restorePeriodView(k,scrollOnly){
     if(!k)return;
-    if(scrollOnly){var a0=document.getElementById("reportPeriodCard");
-      if(a0&&k.top!=null){var dy0=a0.getBoundingClientRect().top-k.top;
-        if(dy0)window.scrollTo(window.scrollX||0,Math.max(0,(window.scrollY||0)+dy0));}
-      else window.scrollTo(window.scrollX||0,k.y);
-      return;}
+    /* 5.80: even with a fresh error, folds restore exactly;
+       only the error message fold itself reopens below. */
     memberFoldOpen=Object.assign({},k.member);
     sectionFoldOpen=Object.assign({},k.section);
     reportClockOpen=k.clock;reportSalesOpen=k.sales;
@@ -9209,6 +9243,8 @@
      ["deductionDetails",k.ded],["additionDetails",k.add]
     ].forEach(function(p){var el=document.getElementById(p[0]);
       if(el)el.open=!!p[1];});
+    if(scrollOnly){var gm=document.getElementById("globalMsg");
+      if(gm)openFoldAncestors(gm);}
     var a=document.getElementById("reportPeriodCard");
     if(a&&k.top!=null){
       var dy=a.getBoundingClientRect().top-k.top;
@@ -11286,7 +11322,8 @@
       })[0] || null;
       if (editingBranch) setTimeout(render, 0);
     }
-    applyDetailsState(updateRestore.detailsOpen);
+    if(!updateRestoreRevealed)
+      applyDetailsState(updateRestore.detailsOpen);
     var pending = applyFieldValues(updateRestore.fields || {},
       updateRestoreFieldsDone);
     /* 5.67: reveal only once restore has settled (spaces loaded,

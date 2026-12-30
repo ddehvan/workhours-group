@@ -278,14 +278,14 @@ ok(plan.queries.some(q=>q.includes('metanoia-clinic')&&q.includes('22 Richmond S
 parsed=mapParseGooglePaste('metanoia-clinic\n22 Richmond St Unit 204, Richmond Hill, ON L4C 3Y1\nhttps://maps.app.goo.gl/abc123',ref);
 ok(parsed.type==='short'&&mapLooksLikeImportedAddress(parsed.query),'share text address preferred before short-link resolver');
 ok(picker.includes('runImportedAddressSearch(parsed.query).then')&&picker.includes('return tryResolver()'),'short link does not block share address');
-const exactRow={lat:'43.876302',lon:'-79.4397524',class:'building',display_name:'22 Richmond Street, Richmond Hill, Ontario, L4C 3Y1, Canada',address:{house_number:'22',road:'Richmond Street',city:'Richmond Hill',state:'Ontario',postcode:'L4C 3Y1',country:'Canada'}};
+const exactRow={lat:'43.886302',lon:'-79.4397524',class:'building',display_name:'22 Richmond Street, Richmond Hill, Ontario, L4C 3Y1, Canada',address:{house_number:'22',road:'Richmond Street',city:'Richmond Hill',state:'Ontario',postcode:'L4C 3Y1',country:'Canada'}};
 const wrongRow={lat:'43.65',lon:'-79.38',class:'building',display_name:'22 Richmond Street, Toronto, Ontario, Canada',address:{house_number:'22',road:'Richmond Street',city:'Toronto',state:'Ontario',postcode:'M5H 2C9',country:'Canada'}};
 let best=mapBestImportedResult([wrongRow,exactRow],plan.parts,false);
-ok(best&&best.point.lat===43.876302&&best.score>=100,'exact Richmond Hill building beats wrong city');
-const distM=Math.hypot((best.point.lat-43.876333)*111320,(best.point.lng+79.439708)*111320*Math.cos(43.876333*Math.PI/180));
+ok(best&&best.point.lat===43.886302&&best.score>=100,'exact Richmond Hill building beats wrong city');
+const distM=Math.hypot((best.point.lat-43.886333)*111320,(best.point.lng+79.439708)*111320*Math.cos(43.886333*Math.PI/180));
 ok(distM<10,'exact address point within 10m of Google point: '+distM.toFixed(1));
 ok(mapBestImportedResult([wrongRow],plan.parts,false)===null,'wrong city/postal result rejected');
-ok(mapBestImportedResult([{lat:'43.876',lon:'-79.44',address:{postcode:'L4C 3Y1'}}],plan.parts,true),'postal-only fallback requires exact postal');
+ok(mapBestImportedResult([{lat:'43.886',lon:'-79.44',address:{postcode:'L4C 3Y1'}}],plan.parts,true),'postal-only fallback requires exact postal');
 ok(picker.includes('mapPastePostalApprox'),'postal precision message shown');
 ok(picker.includes('mapLooksLikeImportedAddress(text)'),'single-line address paste auto-imports');
 ok(!picker.includes('window.open(')&&!picker.includes('location.href=url'),'Google button has no external navigation');
