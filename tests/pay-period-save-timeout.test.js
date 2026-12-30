@@ -122,7 +122,7 @@ const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
     "slow stage logged for DEV");
   ok(client.includes('"pay-period save stage failed:"'),
     "failed stage logged for DEV");
-  ok(["5.63","3.71"].includes(version),"version: "+version);
+  ok(["5.64","3.72"].includes(version),"version: "+version);
   /* 5.62 dispatch simulation: even if checkAccount/session
      would never resolve, the RPC fetch is dispatched at once
      (both pre-fetch legs bypassed in req()). */
@@ -190,8 +190,10 @@ const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
     "no branch selector in pay-period fold");
   const panel=auth.slice(auth.indexOf("function branchesPanelHtml"),
     auth.indexOf("function orgPanelsHtml"));
-  ok(panel.includes("branchPayPeriodSave"),
-    "branch editor inside branch edit form");
+  ok(!panel.includes("branchPayPeriodSave"),
+    "no separate branch pay-period save button (merged)");
+  ok(panel.includes('id="branchSave"'),
+    "one branch update button saves fields and pay period");
   ok(panel.includes('t("payPeriodInheritOrg")'),
     "branch Follow organization option kept");
   ok(client.includes("dispatched synchronously"),

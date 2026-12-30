@@ -13,7 +13,7 @@ let n=0;function ok(c,m){assert.ok(c,m);n++;}
 
 /* Busy feedback infrastructure */
 ok(auth.includes("var ACTION_BUTTONS"),"action button list");
-for(const sel of ["#orgPayPeriodSave","#branchPayPeriodSave",
+for(const sel of ["#orgPayPeriodSave",
   "[data-save-pay-period]","[data-save-financial]","#branchSave",
   "#inviteSend","#inviteTemplateSave","#specialCommissionSave",
   "#saleSaveBtn","#manualClockSaveBtn","#clockPunchBtn",
@@ -97,7 +97,7 @@ ok(!auth.includes('if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_se
   "sale edit no longer abandons report");
 ok(auth.includes('if(orgTab==="report")scrollToEditSelector("#reportSalesFold")'),
   "sale cancel returns to sales list");
-ok(["5.63","3.71"].includes(version),"version bumped: "+version);
+ok(["5.64","3.72"].includes(version),"version bumped: "+version);
 
 /* Follow wording, not inherit (Davoud Dec 30) */
 ok(auth.includes('payPeriodInheritOrg:"Follow organization"'),"follow org en");

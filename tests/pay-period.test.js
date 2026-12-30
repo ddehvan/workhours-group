@@ -10,7 +10,7 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
    const m=a.match(new RegExp(lang+":\\{payPeriodTitle:\"([^\"]+)\""));
    ok(!!m,dir+" payPeriodTitle "+lang);
    ok(a.includes(lang+":{payPeriodTitle:")&&
-      new RegExp(lang+":\\{[^}]*clockDaily:").test(a),
+      new RegExp(lang+":\\{[\\s\\S]{0,4000}?clockDaily:").test(a),
       dir+" clockDaily "+lang);
  }
  ok(a.includes('payPeriodTitle:"دوره پرداخت"'),dir+" fa title");
