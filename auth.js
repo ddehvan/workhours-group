@@ -2541,7 +2541,6 @@
         return m.membership_id===accessPersonSel;});
     var clockBody="",salesBody="",financialBody="";
     if(canClock()&&personKnown){
-      if(editingManualClockId)memberFoldOpen.memberManualClockFold=true;
       /* Davoud Dec 23: ثبت دستی inside ورود و خروج, first;
          ساعت‌های ورود و خروج below it. */
       clockBody=(person.can_manage?memberNestedFold(
@@ -5463,7 +5462,6 @@
       esc(t("specialCommissionSave"))+'</button>'+
       (editing?'<button class="bigBtn light" id="specialCommissionCancel" '+
         'type="button">'+esc(t("cancelEdit"))+'</button>':"");
-    if(editing)memberFoldOpen.specialCommissionFold=true;
     return '<section class="card" id="specialCommissionCard" data-no-fold="1">'+
       memberNestedFold("specialCommissionFold",t("specialCommission"),body)+
       '</section>';
@@ -7953,7 +7951,10 @@
       var sec=(lastActionSection&&document.getElementById(lastActionSection))||msgFallbackSection();
       if(sec)sec.appendChild(el); else host.appendChild(el);
     }
-    openFoldAncestors(el);
+    /* 5.65: only a fresh message opens its fold. Re-placing the
+       same message on a refresh render must not reopen a fold the
+       user has since closed. */
+    if(scroll)openFoldAncestors(el);
     if(scroll&&el.getBoundingClientRect){
       var r=el.getBoundingClientRect(),vh=window.innerHeight||600;
       if((r.top<70||r.bottom>vh-90)&&el.scrollIntoView)
@@ -8024,12 +8025,11 @@
       var details=document.createElement("details");
       details.className="sectionFold";
       details.setAttribute("data-section-fold",item.key);
-      var forced=foldDefaultOpen(item.card,item.ordinal,h)&&
-        (item.card&&["saleCard","manualClockCard","deductionCard","additionCard"].indexOf(item.card.id)>=0||
-         h.closest&&h.closest("#clockPhotoPreview")||
-         item.card&&item.card.id==="organizationsCard"&&item.ordinal>0||
-         item.card&&item.card.id==="branchesCard"&&item.ordinal>0);
-      details.open=forced||(item.key in sectionFoldOpen
+      /* 5.65: saved open/closed state always wins. An editing id
+         remaining set must never be read as "fold open" — the user
+         may have closed the fold while the edit is still loaded.
+         foldDefaultOpen is only the first-render default. */
+      details.open=(item.key in sectionFoldOpen
         ?!!sectionFoldOpen[item.key]
         :foldDefaultOpen(item.card,item.ordinal,h));
       var summary=document.createElement("summary");
@@ -9836,7 +9836,19 @@
         el = document.querySelector('[data-section-fold="' +
           cssEsc(key.slice(8)) + '"]');
       else { try { el = document.querySelector(key); } catch (e) {} }
-      if (el && el.tagName === "DETAILS") el.open = !!map[key];
+      if (el && el.tagName === "DETAILS") {
+        el.open = !!map[key];
+        /* 5.65: keep the state maps in sync with the restored DOM,
+           otherwise the next render rebuilds the fold from a stale
+           map value and a closed fold reopens (or an open one shuts). */
+        if (el.id) memberFoldOpen[el.id] = !!map[key];
+        var sf = el.getAttribute && el.getAttribute("data-section-fold");
+        if (sf) sectionFoldOpen[sf] = !!map[key];
+        if (el.id === "reportClockDetails") reportClockOpen = !!map[key];
+        if (el.id === "reportSalesDetails") reportSalesOpen = !!map[key];
+        if (el.id === "deductionDetails") reportDeductionsOpen = !!map[key];
+        if (el.id === "additionDetails") reportAdditionsOpen = !!map[key];
+      }
     });
   }
   function captureScrollBoxes() {
