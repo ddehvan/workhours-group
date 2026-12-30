@@ -7314,7 +7314,8 @@
     try{sessionStorage.removeItem(branchMapGoogleDraftKey());}catch(e){}
   }
   function maybeRestoreBranchMapGoogleDraft(){
-    if(branchMapPicker||periodViewKeep)return;
+    if(branchMapPicker||periodViewKeep||branchDraftRestoreDone)return;
+    branchDraftRestoreDone=true;
     var draft=null;
     try{
       draft=JSON.parse(sessionStorage.getItem(
@@ -9088,6 +9089,16 @@
        first load is never a blank body with no loading sign. */
     syncGlobalLoading();
     captureFoldState();
+    /* 5.79: every button inside member ورود و خروج (period,
+       arrows, range, search, show more, delete...) renders the
+       whole page; keep scroll + folds exactly on same tab/org.
+       Davoud: «هر دکمه ای حتی فلش ها رو داخل ورود خروج کاربر
+       فشار میدم، میپره بیرون». Explicit edit scrolls run after
+       render and still move to the form. */
+    var viewKeep=(lastRenderTab===orgTab&&
+      lastRenderOrg===(typeof selectedOrgId!=="undefined"?selectedOrgId:"")&&
+      host.innerHTML)?keepPeriodView():null;
+    if(viewKeep)periodViewKeep=viewKeep;
     loadUserPrefs();
     applySectionAccent();
     saveKeep();
@@ -9151,6 +9162,9 @@
     var freshMsg=msgSeq!==shownMsgSeq;
     shownMsgSeq=msgSeq;
     placeMessage(freshMsg);
+    if(viewKeep){restorePeriodView(viewKeep,freshMsg&&msgErr);periodViewKeep=null;}
+    lastRenderTab=orgTab;
+    lastRenderOrg=(typeof selectedOrgId!=="undefined"?selectedOrgId:"");
   }
 
   /* 5.78: changing the member clock period/range must keep the
@@ -9162,7 +9176,7 @@
      خروج عضو تغییر داده میشود میپرد روی بخش ها و بخش باز
      میشود»). Capture view before, restore it after; explicit
      edit taps still scroll to their form. */
-  var periodViewKeep=null;
+  var periodViewKeep=null,lastRenderTab=null,lastRenderOrg=null,branchDraftRestoreDone=false;
   function keepPeriodView(){
     captureFoldState();
     var a=document.getElementById("reportPeriodCard");
@@ -9173,8 +9187,13 @@
       clock:reportClockOpen,sales:reportSalesOpen,
       ded:reportDeductionsOpen,add:reportAdditionsOpen};
   }
-  function restorePeriodView(k){
+  function restorePeriodView(k,scrollOnly){
     if(!k)return;
+    if(scrollOnly){var a0=document.getElementById("reportPeriodCard");
+      if(a0&&k.top!=null){var dy0=a0.getBoundingClientRect().top-k.top;
+        if(dy0)window.scrollTo(window.scrollX||0,Math.max(0,(window.scrollY||0)+dy0));}
+      else window.scrollTo(window.scrollX||0,k.y);
+      return;}
     memberFoldOpen=Object.assign({},k.member);
     sectionFoldOpen=Object.assign({},k.section);
     reportClockOpen=k.clock;reportSalesOpen=k.sales;
@@ -9242,7 +9261,7 @@
         else{reportSearchSales=el.value;reportSalesShown=REPORT_PAGE;}
         var caret=el.selectionStart; render();
         var next=document.getElementById(id);
-        if(next){next.focus();try{next.setSelectionRange(caret,caret);}catch(e){}}
+        if(next){try{next.focus({preventScroll:true});}catch(e){next.focus();}try{next.setSelectionRange(caret,caret);}catch(e){}}
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-report-search-clear]"),function(btn){
@@ -9251,7 +9270,7 @@
         if(id==="reportSearchClock"){reportSearchClock="";reportClockShown=REPORT_PAGE;}
         else{reportSearchSales="";reportSalesShown=REPORT_PAGE;}
         render();
-        var next=document.getElementById(id); if(next)next.focus();
+        var next=document.getElementById(id); if(next){try{next.focus({preventScroll:true});}catch(e){next.focus();}}
       };
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-clock-nav]"),function(btn){btn.onclick=function(){var keep=keepPeriodView();clockOffset+=Number(btn.getAttribute("data-clock-nav"))||0;resetReportShown();loadClockRows().then(function(){renderKeepingPeriodView(keep);});};});
@@ -9419,7 +9438,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-sale]"),function(btn){btn.onclick=function(){editingSaleId=btn.getAttribute("data-edit-sale");if(orgTab==="report"){memberFoldOpen.reportFinancialReportsFold=true;memberFoldOpen.reportSalesFold=true;}else if(orgTab==="definitions"){memberFoldOpen.orgMembersFold=true;memberFoldOpen.memberSalesFold=true;}else if(selectedReportPerson(activeOrg()).is_self){orgTab="clock";savePref("org-tab",orgTab);}render();scrollToEditSelector("#saleCard");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-sale]"),function(btn){btn.onclick=function(){deleteOwnSale(btn.getAttribute("data-delete-sale"));};});
     if ((b = document.getElementById("manualClockSaveBtn"))) b.onclick = saveManualClock;
-    if ((b = document.getElementById("manualClockCancelBtn"))) b.onclick = function(){editingManualClockId="";render();if(orgTab==="report")scrollToEditSelector("#reportClockFold");};
+    if ((b = document.getElementById("manualClockCancelBtn"))) b.onclick = function(){editingManualClockId="";render();};
     Array.prototype.forEach.call(document.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");if(orgTab==="report"){memberFoldOpen.reportFinancialReportsFold=true;memberFoldOpen.reportClockFold=true;}else if(orgTab==="definitions"){memberFoldOpen.orgMembersFold=true;memberFoldOpen.memberClockFold=true;memberFoldOpen.memberManualClockFold=true;}render();scrollToEditSelector("#manualClockCard");};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-delete-manual-clock]"),function(btn){btn.onclick=function(){deleteManualClock(btn.getAttribute("data-delete-manual-clock"));};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-pay-item]"),function(btn){btn.onclick=function(){savePayItem(btn.getAttribute("data-save-pay-item"));};});
