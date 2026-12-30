@@ -602,10 +602,10 @@ details>summary>h2,details>summary>h3,.plainFoldTitle>h2,.plainFoldTitle>h3{marg
 .walletCoinGif.coinPhase4{animation-delay:-2.81s}
 .walletCoinGif.coinPhase5{animation-delay:-4.683s}
 .walletCoinGif.coinPhase6{animation-delay:-0.937s}
-.globalWalletLoading{position:fixed;inset:0;height:100dvh;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:linear-gradient(160deg,var(--th-bg1) 0%,var(--th-bg2) 34%,var(--th-bg3) 72%,var(--th-bg4) 130%);background-attachment:fixed}
-body.walletLoadingExclusive{overflow:hidden}
-body.walletLoadingExclusive>*:not(#globalWalletLoading){visibility:hidden!important}
-.globalWalletLoading .walletLoading{transform:translateY(-10%)}
+.globalWalletLoading{position:fixed;inset:0;height:100dvh;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:none;background:transparent}
+/* 5.68: wallet is a small transparent overlay only; page stays visible, never blank full screen. */
+body.walletLoadingExclusive{overflow:visible}
+.globalWalletLoading .walletLoading{width:min(132px,32vw,18vh);transform:translateY(-10%)}
 .globalWalletLoading[hidden]{display:none}
 /* Small load: elements stay visible under a small transparent wallet overlay. */
 .globalWalletLoading.walletOverlay{background:transparent;pointer-events:none}

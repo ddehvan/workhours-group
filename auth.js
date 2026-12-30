@@ -788,7 +788,7 @@
         try{ render(); }catch(e){
           if(window.console)console.error("tab render",tabId,e); }
         if(orgTab==="user") scrollUserPanel();
-        else window.scrollTo({top:0,behavior:"smooth"});
+        else window.scrollTo({top:0,behavior:"auto"});
       }
       return; }
     var sec=el.closest?el.closest("section[id],.card[id],form[id]"):null;
@@ -1037,7 +1037,13 @@
       try { selectedOrgId=localStorage.getItem(prefKey("selected-org"))||"";
         selectedSpace=localStorage.getItem(prefKey("selected-space"))||"";
         if(!PERSONAL_SPACE_ENABLED&&selectedSpace==="personal") selectedSpace="";
-        orgTab="clock";
+        /* 5.68: tab was saved on every switch but never read back,
+           so every manual refresh reset to اصلی (clock). Restore
+           the saved tab; entry-to-clock only for a first entry
+           with no saved tab. */
+        var savedTab=localStorage.getItem(prefKey("org-tab"))||"";
+        if(savedTab){ orgTab=savedTab; entryTabPending=false; }
+        else orgTab="clock";
         if(updateRestore && updateRestore.uid===uid){
           if(updateRestore.orgTab) orgTab=updateRestore.orgTab;
           if(updateRestore.selectedOrgId) selectedOrgId=updateRestore.selectedOrgId;
@@ -1355,14 +1361,11 @@
       !!(networkLoading || localLoadingBusy());
     var loadingActive = fullLoading || smallLoading;
     el.setAttribute("aria-busy", loadingActive ? "true" : "false");
-    el.classList.toggle("walletOverlay", !fullLoading && smallLoading);
+    el.classList.toggle("walletOverlay", loadingActive); /* 5.68: overlay only, page visible behind */
     if (loadingActive) {
       if (document.body) {
-        if (fullLoading) {
-          /* Elements leave before the wallet appears. */
-          document.body.classList.add("walletLoadingExclusive");
-          Array.prototype.forEach.call(document.body.children,
-            function (child) { if (child !== el) child.inert = true; });
+        if (false) {
+          /* 5.68: never blank full screen / hide page. */
         } else {
           /* Small load: elements stay visible and usable. */
           document.body.classList.remove("walletLoadingExclusive");
@@ -2072,11 +2075,11 @@
   /* Davoud Dec 22: User tab opens at top while profile is incomplete;
      with a complete profile it lands at the bottom, on Sign out. */
   function scrollUserPanel(){
-    if(profileMissing().length){ window.scrollTo({top:0,behavior:"smooth"}); return; }
+    if(profileMissing().length){ window.scrollTo({top:0,behavior:"auto"}); return; }
     var out=document.getElementById("supaOut");
-    if(!out){ window.scrollTo({top:0,behavior:"smooth"}); return; }
+    if(!out){ window.scrollTo({top:0,behavior:"auto"}); return; }
     var y=out.getBoundingClientRect().bottom+window.scrollY-window.innerHeight+120;
-    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+    window.scrollTo({top:Math.max(0,y),behavior:"auto"});
   }
   function genderChoice(id, selected){
     return choiceHtml(id, [{value:"",label:t("selectGender")},
@@ -4617,7 +4620,7 @@
   }
   function scrollClockPhotoPreview(){
     var el=document.getElementById("clockPhotoPreview");
-    if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});
+    if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"auto"});
   }
   function clockPhotoPendingCurrent(pending){
     var o=activeOrg(),u=WGSupa.user()||{};
@@ -4845,7 +4848,10 @@
       orgTab=tabs.some(function(tab){return tab[0]==="definitions";})?
         "definitions":tabs[0][0];
     if(orgTab==="backup") orgTab=tabs[0][0];
-    if(!tabs.some(function(tab){return tab[0]===orgTab;}))
+    /* 5.68: while spaces/org data are still loading the tab list
+       is incomplete; mutating orgTab then reset تعاریف to the
+       first tab. Only fall back once spaces are loaded. */
+    if(spaces&&!tabs.some(function(tab){return tab[0]===orgTab;}))
       orgTab=tabs[0][0];
     return tabs;
   }
@@ -4948,7 +4954,7 @@
   function backupStatus(text,err){ backupState.status=cleanMsgText(text); backupState.statusErr=!!err; render();
     var el=document.getElementById("backupStatus");
     if(el&&el.getBoundingClientRect){var r=el.getBoundingClientRect(),vh=window.innerHeight||600;
-      if((r.top<70||r.bottom>vh-90)&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});} }
+      if((r.top<70||r.bottom>vh-90)&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"auto"});} }
   function fetchMyRecords(orgId){
     var u=WGSupa.user()||{};
     return WGSupa.reportRecords(orgId,"2000-01-01","2100-12-31",null,u.id);
@@ -7817,7 +7823,7 @@
     if(orgTab==="report"&&o&&canClock()) return reportHtml(o);
     if(orgTab==="definitions"&&o&&canSeeDefinitionsTab())
       return (canManageBranches()?branchesPanelHtml(o):"")+payPeriodSettingsHtml(o)+specialCommissionHtml(o)+accessHtml(o);
-    if(orgTab==="definitions"){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
+    if(orgTab==="definitions"&&o){orgTab=bottomTabs()[0][0];return orgPanelsHtml();}
     if(orgTab==="settings"){
       /* Davoud Dec 23: تنظیمات تم ظاهری و دکمه حالت برنامه‌نویس است؛
          برگشت به تنظیمات اولیه موقتا برداشته شد. دکمه حالت برنامه‌نویس
@@ -7976,7 +7982,7 @@
     if(scroll&&!(updateRestore&&!updateRestoreRevealed)&&el.getBoundingClientRect){
       var r=el.getBoundingClientRect(),vh=window.innerHeight||600;
       if((r.top<70||r.bottom>vh-90)&&el.scrollIntoView)
-        el.scrollIntoView({block:"center",behavior:"smooth"});
+        el.scrollIntoView({block:"center",behavior:"auto"});
     }
   }
 
@@ -8166,12 +8172,14 @@
       var head=document.querySelector("header");
       var off=(head?head.getBoundingClientRect().height:0)+8;
       var y=el.getBoundingClientRect().top+(window.pageYOffset||0)-off;
-      try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"});}
-      catch(e){window.scrollTo(0,Math.max(0,y));}
+      /* 5.68: one instant scroll after layout settles. Smooth
+         scroll restarted at 140ms tore frames (overlap/garble). */
+      window.scrollTo(0,Math.max(0,y));
       if(el.focus)try{el.focus({preventScroll:true});}catch(e){}
     };
-    if(window.requestAnimationFrame)requestAnimationFrame(go);else go();
-    setTimeout(go,140);
+    if(window.requestAnimationFrame)
+      requestAnimationFrame(function(){requestAnimationFrame(go);});
+    else go();
   }
   function scrollToEditSelector(sel){
     scrollToEditBox(document.querySelector(sel));
@@ -8199,7 +8207,7 @@
       f.setAttribute("aria-invalid","true");
       if(f.classList)f.classList.add("fieldInvalid");
       if(f.focus)try{f.focus({preventScroll:true});}catch(e){f.focus();}
-      if(el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});
+      if(el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"auto"});
     }
   }
   function syncHeaderUser(u){
@@ -8703,7 +8711,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-cancel-member-edit]"),function(btn){btn.onclick=function(){editingMemberId=null;render();};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-save-member]"),function(btn){btn.onclick=async function(){var m=findMemberRow(btn.getAttribute("data-save-member"));if(!m||!isMyInviteeMember(m))return;var f={first_name:(document.getElementById("memberEditFirst")||{}).value||"",last_name:(document.getElementById("memberEditLast")||{}).value||"",email:((document.getElementById("memberEditEmail")||{}).value||"").trim().toLowerCase()};f.first_name=f.first_name.trim();f.last_name=f.last_name.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){fieldError("memberEditEmail",t("errInvalidEmail"));return;}var roleEl=document.getElementById("memberEditRole");var branchList=document.getElementById("memberEditBranchList");var photoEl=document.getElementById("memberEditPhotoPolicy");var locationEl=document.getElementById("memberEditLocationPolicy");var geofenceEl=document.getElementById("memberEditGeofencePolicy");var branchIds=branchList?readBranchChecklist("memberEditBranch"):undefined;if(branchIds&&!branchIds.length){fieldError("memberEditBranchList",t("branchPickOne"));return;}var newRole=roleEl?roleEl.value:m.role;var otherMgrs=[];if(newRole==="manager"){var mgrOrgId=m.membership_org_id||(selectedOrg()&&selectedOrg().id)||"";var seenMgr={};memberRows.concat(orgMemberRows).forEach(function(x){if(x.role!=="manager"||!x.user_id||x.user_id===m.user_id)return;if(mgrOrgId&&x.membership_org_id&&x.membership_org_id!==mgrOrgId)return;if(seenMgr[x.user_id]){if(!seenMgr[x.user_id].membership_id&&x.membership_id)seenMgr[x.user_id]=x;return;}seenMgr[x.user_id]=x;});otherMgrs=Object.keys(seenMgr).map(function(k){return seenMgr[k];});if(otherMgrs.length&&!await askConfirm(t("confirmPromoteManager").replace("{name}",memberName(otherMgrs[0])||memberEmail(otherMgrs[0]))))return;}memberSaveBusy=true;ensureMemberLink(m).then(function(){return m.fromOrgMembers?WGSupa.updateDescendantMember(m.membership_id,f,newRole,branchIds,!!branchList,undefined):WGSupa.updateMyInviteeLink(m.id,f,newRole,branchIds,!!branchList,undefined);}).then(function(){return otherMgrs.reduce(function(chain,x){return chain.then(function(){var p=x.profiles||{};var parts=String(memberName(x)||x.name||"").trim().split(/\s+/);var pf={first_name:x.first_name||p.first_name||parts[0]||"",last_name:x.last_name||p.last_name||parts.slice(1).join(" "),email:memberEmail(x)};if(x.membership_id)return WGSupa.updateDescendantMember(x.membership_id,pf,"assistant_manager",undefined,false,undefined);return ensureMemberLink(x).then(function(){return WGSupa.updateMyInviteeLink(x.id,pf,"assistant_manager",undefined,false,undefined);});});},Promise.resolve());}).then(function(){if(photoEl&&m.membership_id)return WGSupa.setMemberPhotoPolicy(m.membership_id,photoEl.checked?"required":"off");}).then(function(){if(locationEl&&m.membership_id)return WGSupa.setMemberLocationPolicy(m.membership_id,locationEl.checked?"required":"off");}).then(function(){if(geofenceEl&&m.membership_id)return WGSupa.setMemberGeofencePolicy(m.membership_id,geofenceEl.checked);}).then(function(){memberSaveBusy=false;editingMemberId=null;msgSeq++;msg=t("memberSaved").replace("{name}",WGProfile.composeName(f.first_name,f.last_name)||memberEmail(m));msgErr=false;render();return loadOrgData({preserveMsg:true}).catch(function(){});}).then(render).catch(function(e){memberSaveBusy=false;msgSeq++;msg=/set_member_branches|branch_ids/i.test(e.message||"")?t("branchScopeSetup"):/update_my_invitee_link|update_descendant_member|function|schema cache|not found/i.test(e.message||"")?t("inviteeLoadRetry"):friendly(e);msgErr=true;render();});};});
     Array.prototype.forEach.call(document.querySelectorAll("[data-send-pending]"),function(btn){btn.onclick=function(){var inv=inviteRows.find(function(x){return x.id===btn.getAttribute("data-send-pending")&&x.status==="pending";});if(!inv||!canInvite())return;loadPendingIntoForm(inv,true);};});
-    var inc=document.getElementById("inviteNoticeClose");if(inc)inc.onclick=function(){inviteNoticeOpen=false;render();var el=document.getElementById("myInvite-"+inviteNoticeId)||document.getElementById("myInvitesCard");if(el){el.classList.add("inviteRowHighlight");if(el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});var btn=el.querySelector("[data-accept-invite]");if(btn&&btn.focus)btn.focus({preventScroll:true});}};
+    var inc=document.getElementById("inviteNoticeClose");if(inc)inc.onclick=function(){inviteNoticeOpen=false;render();var el=document.getElementById("myInvite-"+inviteNoticeId)||document.getElementById("myInvitesCard");if(el){el.classList.add("inviteRowHighlight");if(el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"auto"});var btn=el.querySelector("[data-accept-invite]");if(btn&&btn.focus)btn.focus({preventScroll:true});}};
     Array.prototype.forEach.call(document.querySelectorAll("[data-accept-invite]"),function(btn){btn.onclick=function(){var invId=btn.getAttribute("data-accept-invite");var inv=myInviteRows.find(function(x){return x.id===invId;})||{};btn.disabled=true;WGSupa.acceptInvitation(invId).then(function(){clearInviteParam();msgSeq++;msg=t("inviteAccepted");msgErr=false;/* ورژن 2.29: after accepting, switch into the accepted organization and reload state so the new role menus (دعوت‌ها/بخش‌ها/تنظیمات) appear at once, no manual reopen (Davoud Dec 20). Staying on the personal space hid them. */if(inv.org_id){selectedOrgId=inv.org_id;selectedSpace=inv.org_id;orgTab=(inv.role&&inv.role!=="employee")?"invites":"clock";savePref("selected-org",inv.org_id);savePref("selected-space",inv.org_id);savePref("org-tab",orgTab);}return loadSpaces();}).then(function(){renderInPlaceMessage();}).catch(function(e){msgSeq++;msg=friendly(e);msgErr=true;render();});};});
     if((b=document.getElementById("branchSave")))b.onclick=saveBranch;
     if((b=document.getElementById("branchCancelEdit")))b.onclick=function(){editingBranch=null;memberFoldOpen.addBranchFold=false;clearBranchMapGoogleDraft();render();};
@@ -9094,7 +9102,7 @@
   function scrollInviteEmailStatus(id){
     var el=document.getElementById("inviteEmailStatus-"+id);
     if(el&&el.getBoundingClientRect){var r=el.getBoundingClientRect(),vh=window.innerHeight||600;
-      if((r.top<70||r.bottom>vh-90)&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});}
+      if((r.top<70||r.bottom>vh-90)&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"auto"});}
   }
   /* ورژن 2.39: کمبو کامل دیده شود — panel height fits the space
      left below the button (above bottom nav), scrolls inside. */
@@ -10411,6 +10419,10 @@
   startVersionCheckTimer();
   window.addEventListener("pagehide", function () {
     versionCheckHiddenAt = Date.now(); stopVersionCheckTimer();
+    /* 5.68: manual refresh restores exactly like version refresh:
+       same tab/folds/scroll/drafts («انگار رفرش نشده»). */
+    if (WGSupa.user() && spaces && !updateReloading)
+      snapshotUpdateState();
   });
   document.addEventListener("freeze", function () {
     versionCheckHiddenAt = Date.now(); stopVersionCheckTimer();

@@ -81,7 +81,7 @@ ok(auth.includes('scrollToEditSelector("#inviteFormSection")'),
   "invitation edit scrolls to form top");
 ok(auth.includes('scrollToEditSelector("#inviteTemplateSettings")'),
   "template edit scrolls to top");
-ok(auth.includes("setTimeout(go,140)"),
+ok(!auth.includes("setTimeout(go,140)")&&auth.includes("requestAnimationFrame(function(){requestAnimationFrame(go);})"),
   "edit scroll repeats after layout settles");
 ok(auth.includes("openFoldAncestors(el)"),"edit opens folds");
 /* Sale/manual-clock edit form opens in the report itself */
@@ -97,7 +97,7 @@ ok(!auth.includes('if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_se
   "sale edit no longer abandons report");
 ok(auth.includes('if(orgTab==="report")scrollToEditSelector("#reportSalesFold")'),
   "sale cancel returns to sales list");
-ok(["5.67","3.75"].includes(version),"version bumped: "+version);
+ok(["5.68","3.76"].includes(version),"version bumped: "+version);
 
 /* Follow wording, not inherit (Davoud Dec 30) */
 ok(auth.includes('payPeriodInheritOrg:"Follow organization"'),"follow org en");

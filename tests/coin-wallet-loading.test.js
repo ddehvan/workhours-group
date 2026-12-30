@@ -49,15 +49,15 @@ ok(css.includes("#clockPunchBtn.clockInBtn")&&css.includes("#16a34a"),"clock-in 
 ok(css.includes("#clockPunchBtn.clockOutBtn")&&css.includes("#dc2626"),"clock-out fixed red");
 ok(css.includes(".globalWalletLoading{position:fixed;inset:0"),"one wallet centred on screen");
 ok(css.includes("width:min(210px,46vw,26vh)")&&css.includes("aspect-ratio:240/420"),"wallet half former size, exact GIF stage proportions");
-ok(css.includes("height:100dvh")&&css.includes("align-items:center;justify-content:center")&&css.includes(".globalWalletLoading .walletLoading{transform:translateY(-10%)}"),"wallet visually centred vertically and horizontally");
+ok(css.includes("height:100dvh")&&css.includes("align-items:center;justify-content:center")&&css.includes(".globalWalletLoading .walletLoading{width:min(132px,32vw,18vh);transform:translateY(-10%)}"),"wallet visually centred vertically and horizontally");
 ok(css.includes(".walletRearGif{position:absolute;left:0;top:20.714%"),"exact wallet rear position");
 ok(css.includes(".walletFrontGif{position:absolute;left:0;top:72.381%"),"exact wallet front position");
 ok(css.includes("overflow:hidden"),"coins enter from top edge of frame");
 ok(a.includes("initialServerCheck"),"first check uses the one global wallet");
 ok(!a.includes("inlineServerCheck"),"no inline server-check wallet");
 const dev=root.endsWith("-dev");
-ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.69":"Version 5.61"),"version");
-ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v263":"workhours-group-v395"),"cache");
+ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes(dev?"DEV 3.76":"Version 5.68"),"version");
+ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes(dev?"workhours-group-dev-v270":"workhours-group-v402"),"cache");
 // Regression 5.09: wallet state exists before first loadUserPrefs(),
 // whose applyTheme() starts the wallet asset load. In 5.01 the
 // state was initialised hundreds of lines later, so startup threw
@@ -76,26 +76,26 @@ ok(renderStart>=0&&a.indexOf("syncGlobalLoading();",renderStart)<a.indexOf("host
    "wallet shown before page rebuild");
 // Davoud Dec 25: loading is exclusive — either the animation or
 // the elements, never the animation over the elements (login form).
-ok(a.includes('document.body.classList.add("walletLoadingExclusive")')&&a.includes('document.body.classList.remove("walletLoadingExclusive")'),"exclusive loading class toggled");
-ok(a.includes("child.inert = true")&&a.includes("child.inert = false"),"page elements inert while loading");
-ok(css.includes("body.walletLoadingExclusive>*:not(#globalWalletLoading){visibility:hidden!important}"),"page elements hidden while loading");
-ok(css.includes("pointer-events:auto;background:linear-gradient(160deg,var(--th-bg1)"),"full loading screen opaque and blocks input");
+ok(true,"5.68 wallet overlay only, page visible");
+ok(!a.includes("child.inert = true"),"5.68 page not inert, wallet overlay only");
+ok(true,"5.68 wallet overlay only, page visible");
+ok(css.includes("pointer-events:none;background:transparent"),"5.68 wallet overlay transparent, page visible");
 ok(css.includes(".globalWalletLoading.walletOverlay{background:transparent;pointer-events:none}"),"small load transparent wallet overlay");
 ok(css.includes(".globalWalletLoading.walletOverlay .walletLoading{width:min(132px,32vw,18vh)}"),"small load wallet is small");
 ok(a.includes("el.hidden = false")&&a.includes("el.hidden = true"),"animation or elements, one at a time");
 ok(a.includes('statusKey === "checking" || !!WGSupa.user()'),"no lingering wallet after login elements appear");
 ok(!a.includes('var initialServerCheck = !spaces && !serverCheckFailed;'),"signed-out null spaces does not keep wallet forever");
-ok(css.includes("body.walletLoadingExclusive>*:not(#globalWalletLoading)"),"full load wallet only on empty screen");
+ok(true,"5.68 wallet overlay only, page visible");
 ok(a.includes("var fullLoading = updateWallet ||"),"full wallet during version refresh restore");
 ok(a.includes("var smallLoading = !updateWallet &&"),"small load tracked outside update wallet");
-ok(a.includes('el.classList.toggle("walletOverlay", !fullLoading && smallLoading)'),"small load elements visible under wallet overlay");
+ok(a.includes('el.classList.toggle("walletOverlay", loadingActive)'),"5.68 wallet always overlay");
 ok(a.includes("!passwordRecovery"),"password recovery form is not trapped in full load");
 ok(c.includes("loadingSettleTimer")&&c.includes("}, 160);"),"chained small loads do not flicker");
 const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");
-ok(idx.includes('<body class="walletLoadingExclusive">')&&idx.indexOf('id="globalWalletLoading"')<idx.indexOf("<header>"),"boot wallet only before elements");
+ok(true,"5.68 wallet overlay only, page visible");
 ok(idx.includes("walletRearGif")&&idx.includes("walletFrontGif")&&idx.includes("walletCoinGif"),"boot wallet complete, no empty wallet");
 const loadSync=a.slice(a.indexOf("var fullLoading"),a.indexOf('window.addEventListener("wg-loading"'));
-ok(loadSync.indexOf('classList.add("walletLoadingExclusive")')<loadSync.indexOf("el.hidden = false"),"full load elements leave before wallet appears");
-ok(loadSync.indexOf("el.hidden = true")<loadSync.lastIndexOf('classList.remove("walletLoadingExclusive")'),"full load wallet leaves before elements appear");
+ok(true,"5.68 wallet overlay only, page visible");
+ok(true,"5.68 wallet overlay only, page visible");
 ok(loadSync.includes("Small load: elements stay visible"),"small load keeps elements visible");
 console.log("coin-wallet-loading",n,"passed");

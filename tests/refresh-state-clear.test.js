@@ -1,5 +1,5 @@
 "use strict";
-/* 5.67/DEV 3.75 (Davoud video Dec 30: بخش‌ها closed, wallet
+/* 5.67/DEV 3.76 (Davoud video Dec 30: بخش‌ها closed, wallet
    refresh, branch EDIT form open + page jump; diagnosis:
    «بعد از ویرایش بخش و ذخیره، فرم ویرایش خالی و پاک نمیشود»).
    Causes fixed: stale snapshot restored (snapshot failure left
@@ -15,7 +15,7 @@ const root=path.join(__dirname,".."),dev=root.includes("workhours-group-dev");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const auth=read("auth.js"),index=read("index.html"),app=read("app.js");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(app.includes(dev?'"3.75"':'"5.67"'),"version bumped");
+ok(app.includes(dev?'"3.76"':'"5.68"'),"version bumped");
 /* stale snapshot cannot restore */
 ok(auth.includes("Date.now() - (updateRestore.at || 0) > 120000"),"2min restore window");
 ok(index.includes("Date.now()-(r.at||0)<120000"),"boot class same window");
