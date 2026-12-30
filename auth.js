@@ -3006,7 +3006,7 @@
         actions+'</article>';
     }).join("");
     if(!body) body='<p class="small">'+esc(reportSearchClock?t("reportNoMatch"):t("clockNone"))+'</p>';
-    return '<section class="card" id="clockTableCard"><details class="reportFold" id="reportClockDetails"'+(reportClockOpen?" open":"")+'><summary>'+reportHeading("h2",person.is_self?t("clockTable"):t("reportClockOf"),person.is_self?"":reportPersonName(o))+'<span class="reportFoldTotal" dir="ltr">'+total.toFixed(2)+' '+esc(t("clockHours"))+'</span></summary>'+
+    return '<section class="card" id="clockTableCard"><details class="reportFold" id="reportClockDetails"'+(reportClockOpen?" open":"")+'><summary>'+reportHeading("h2",person.is_self?t("clockTable"):t("reportClockOf"),viewOnly||person.is_self?"":reportPersonName(o))+'<span class="reportFoldTotal" dir="ltr">'+total.toFixed(2)+' '+esc(t("clockHours"))+'</span></summary>'+
       (viewOnly?"":reportPeriodHtml(o))+reportSearchHtml("reportSearchClock",reportSearchClock,"reportSearchClock")+
       (reportSearchClock?'<p class="small">'+esc(t("reportMatchCount").replace("{count}",clockFiltered.length))+' · '+esc(t("reportFilteredHours"))+': <span dir="ltr">'+clockFilteredHours.toFixed(2)+'</span></p>':
         (clockPeriod==="all"?'<p class="small">'+esc(t("reportRecordCount").replace("{count}",clockRowsAll.length))+'</p>':""))+
@@ -3440,8 +3440,7 @@
     if(viewOnly)return '<section class="card" id="'+p+'Card">'+
       '<details class="reportFold" id="'+p+'Details"'+
       ((isDed?reportDeductionsOpen:reportAdditionsOpen)?" open":"")+'>'+
-      '<summary>'+reportHeading("h3",title,
-        person.is_self?"":reportPersonName(o))+
+      '<summary>'+reportHeading("h3",title,"")+
       '<span class="reportFoldTotal" dir="ltr">'+
       esc(payMoney(o,periodTotal))+'</span></summary>'+list+
       '</details></section>';
@@ -3831,7 +3830,7 @@
         memberNestedFold("reportClockFold",t("clockTitle"),
           clockTableHtml(o,true))+
         memberNestedFold("reportPayFold",
-          t("reportPayOf")+(selectedReportPerson(o).is_self?"":" · "+reportPersonName(o)),
+          t("reportPayOf"),
           ownPayReportHtml(o,"summary"))+
         memberNestedFold("reportSalesFold",t("reportSalesOf"),
           ownPayReportHtml(o,"sales"))+

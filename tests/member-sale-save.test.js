@@ -21,7 +21,7 @@ for(const dir of [root,dev]){
  function run(opts){
   const calls={report:[],insert:[],update:[],errors:[]};
   const fields={
-   saleDate:{value:'2026-12-19'},saleAmount:{value:'1945.53'},
+   saleDate:{value:'2026-12-19'},saleAmount:{value:'1945.54'},
    saleBranch:{value:'branch1'},saleHasDelivery:{checked:true},
    saleDelivery:{value:'70'},saleCommission:{value:String(opts.pct)},
    saleKind:{value:'card'},saleInvoice:{value:'S00791'}};

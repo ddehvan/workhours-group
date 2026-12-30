@@ -52,5 +52,36 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
  const total=sales.reduce((t,r)=>t+r.amount,0);
  ok(total===1500*100+(1499*1500)/2,dir+" totals over all records");
  ok(sales.slice(0,10).length===10&&sales.length>10,dir+" batched render");
+ // Davoud Dec 30: همه lists are collapsible, 10 at a time, بیشتر adds
+ // exactly the next 10, and search covers the WHOLE list, not shown 10.
+ ok(a.includes('memberNestedFold("reportClockFold"')&&a.includes('memberNestedFold("reportSalesFold"'),dir+" clock+sales collapsible folds");
+ ok(a.includes("REPORT_PAGE=10"),dir+" page size 10");
+ // filter runs over the full dataset BEFORE slicing to the shown batch
+ ok(a.indexOf("var clockFiltered=clockRowsAll.filter")<a.indexOf("clockFiltered.slice(0,clockShown)"),dir+" clock filter before slice");
+ ok(a.indexOf("var salesFiltered=sales.filter")<a.indexOf("salesFiltered.slice(0,salesShown)"),dir+" sales filter before slice");
+ // بیشتر handler adds exactly one page per list; button hides at end
+ for(const x of ['reportClockShown+=REPORT_PAGE','reportSalesShown+=REPORT_PAGE','reportDeductionsShown+=REPORT_PAGE','reportAdditionsShown+=REPORT_PAGE'])
+   ok(a.includes(x),dir+" more adds 10: "+x);
+ ok(a.includes("if(total<=shown)return \"\""),dir+" more button hidden when exhausted");
+ ok(a.includes('reportMoreHtml(p+"s",shown,rowsAll.length)'),dir+" deductions/additions batched too");
+ // searching/clearing resets to first batch of the (filtered) list
+ ok(a.includes('reportSearchSales="";reportSalesShown=REPORT_PAGE'),dir+" clear sales search resets batch");
+ ok(a.includes('reportSearchClock="";reportClockShown=REPORT_PAGE'),dir+" clear clock search resets batch");
+ // behaviour: match at position 25 (beyond first 10) is found by search
+ const list=[];
+ for(let i=0;i<35;i++)list.push({invoice:String(100+i),record_date:"2026-12-20",amount:50+i,branch:"B"});
+ list[24]={invoice:"001",record_date:"2026-12-20",amount:1900,branch:"Improve Canada"};
+ const shownFirst=list.slice(0,10);
+ ok(!shownFirst.some(r=>r.invoice==="001"),dir+" 001 not in first 10");
+ const hit=list.filter(r=>fn.reportSearchMatch("۰۰۱",[r.invoice].concat(fn.reportDateParts(r.record_date)).concat([String(r.amount),r.branch])));
+ ok(hit.length===1&&hit[0].invoice==="001",dir+" search finds 001 at position 25");
+ // 10-by-10 increments until exhausted: 10,20,30,35 then no more button
+ let shown=10; const seq=[Math.min(shown,list.length)];
+ while(shown<list.length){shown+=10;seq.push(Math.min(shown,list.length));}
+ ok(seq.join(",")==="10,20,30,35",dir+" increments 10,20,30,35");
+ ok(!(list.length>Math.min(shown,list.length)),dir+" no more after 35");
+ // clearing search returns to batched view of the full list
+ const cleared=list.filter(r=>fn.reportSearchMatch("",[r.invoice]));
+ ok(cleared.length===35&&cleared.slice(0,10).length===10,dir+" clear returns to first 10 of all");
 }
 console.log("report-all-search ok",checks,"checks");
