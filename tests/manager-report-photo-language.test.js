@@ -52,6 +52,6 @@ ok(sql.includes('branches_guard_default_language'),"branch trigger");
 ok(sql.includes("settings - 'inviteTemplateLang'"),"template RPC removes default copy");
 ok(sql.includes('drop column if exists report_photo_language'),"obsolete employee column removed");
 ok(!sql.includes('add column if not exists report_photo_language'),"no obsolete employee column added");
-ok(read("index.html").includes(dev?"DEV 3.57":"Version 5.49"),"version");
-ok(read("sw.js").includes(dev?"workhours-group-dev-v251":"workhours-group-v383"),"cache");
+ok(read("index.html").includes(dev?"DEV 3.58":"Version 5.50"),"version");
+ok(read("sw.js").includes(dev?"workhours-group-dev-v252":"workhours-group-v384"),"cache");
 console.log("shared-language-hierarchy tests passed:",n);

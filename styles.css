@@ -760,3 +760,10 @@ html[data-section-accent="1"] header{border-bottom-color:var(--th-accent)}
 .sectionCustom input[type="color"]{width:34px;height:34px;padding:0;border:2px solid var(--th-border);border-radius:999px;background:none;cursor:pointer}
 .sectionReset{padding:6px 10px}
 @media (max-width:430px){.sectionAccentRow{flex-direction:column;align-items:flex-start}.sectionSwatches{justify-content:flex-start}}
+
+/* Davoud Dec 29: closed drawers are one single line, all the same
+   height (settings: appearance, invitation text, developer mode
+   were tall empty boxes). 54px total incl. 12px panel padding. */
+details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOuterFold:not([open]),details.memberNestedFold:not([open]){min-height:54px;box-sizing:border-box}
+.sectionFold>summary,.reportFold>summary,.memberOuterFold>summary,.memberNestedFold>summary{min-height:0}
+.sectionFold>summary>h2,.sectionFold>summary>h3,.reportFold>summary>h2,.reportFold>summary>h3,.memberOuterFold>summary>h2,.memberNestedFold>summary>h3{min-height:0}

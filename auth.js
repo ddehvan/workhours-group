@@ -3277,7 +3277,10 @@
       ((document.getElementById("saleDelivery")||{}).value||"").trim():"";
     var delivery=deliveryRaw===""?0:Number(deliveryRaw);
     var person=selectedReportPerson(o);
-    var reportMode=orgTab==="report"&&!person.is_self;
+    /* Member sale form is in definitions for the selected
+       member (report is view-only); own form is in clock. */
+    var reportMode=!person.is_self&&person.can_manage&&
+      (orgTab==="definitions"||orgTab==="report");
     if(!reportMode)person={is_self:true,
       user_id:(WGSupa.user()||{}).id};
     var commissionCap=effectiveSaleCommissionCap(o,person,date,branchId);
