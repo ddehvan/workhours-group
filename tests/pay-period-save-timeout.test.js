@@ -1,74 +1,114 @@
 "use strict";
-/* Davoud Dec 30, 2026: «ولی گیر کرده» — org pay-period save stuck
-   on «در حال انجام…». The success message waited for the full
-   loadOrgData reload, and no chain had a bounded wait. Now:
-   «ذخیره شد» renders as soon as the RPC+verify finish, the save
-   chain times out plainly at 20s, and a 30s watchdog replaces a
-   hung busy note with a plain error under the button. */
+/* Davoud Dec 30, 2026: org pay-period save (ماهانه 01/12/2026)
+   timed out with «از سرور پاسخی نیامد…» and the form reverted to
+   weekly. Cause: the 20s cap wrapped a 4-request chain
+   (checkAccount + RPC + reload-verify join). 5.61: RPC returns
+   the saved period and is trusted at once (no verify join in the
+   critical path), timeout retries the idempotent RPC once, then
+   re-reads once — landed means success — and the editor draft
+   (type/weekday/anchor) survives any failure. */
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js");
 const version=JSON.parse(read("version.json")).version;
 let n=0;function ok(c,m){assert.ok(c,m);n++;}
 
-/* Extract the real withTimeout and run the exact save chain shape
-   with mocked RPC success, failure, and hang. */
-const m=auth.match(/function withTimeout\(promise,ms\)\{[\s\S]*?\n  \}/);
-ok(m,"withTimeout exists");
-const withTimeout=eval("("+m[0]+")");
-const period={type:"monthly",anchor:"2026-12-01"};
-function orgSaveChain(rpc,verify){
-  return withTimeout(rpc().then(()=>verify()),200);
+/* Extract the real helpers and run them with mocked RPCs. */
+function extract(name){
+  const m=auth.match(new RegExp(
+    "function "+name+"\\([\\s\\S]*?\\n  \\}"));
+  ok(m,name+" exists"); return m[0];
 }
-(async()=>{
-  /* success: resolves with the verified period */
-  const saved=await orgSaveChain(
-    ()=>Promise.resolve(null),
-    ()=>Promise.resolve([{id:"org1",payroll_rules:{payPeriod:period}}]));
-  ok(saved[0].payroll_rules.payPeriod.anchor==="2026-12-01",
-    "mocked success resolves");
-  /* failure: RPC rejection passes through at once */
-  await assert.rejects(
-    orgSaveChain(()=>Promise.reject(new Error("boom")),
-      ()=>Promise.resolve([])),/boom/);
-  n++;
-  /* hang: never-resolving RPC rejects with ACTION_TIMEOUT */
-  const t0=Date.now();
-  await assert.rejects(
-    orgSaveChain(()=>new Promise(()=>{}),()=>Promise.resolve([])),
-    e=>e.code==="ACTION_TIMEOUT"&&e.timeout===true);
-  n++; ok(Date.now()-t0<2000,"hang bounded, not forever");
-  /* hang in verify step also bounded */
-  await assert.rejects(
-    orgSaveChain(()=>Promise.resolve(null),()=>new Promise(()=>{})),
-    e=>e.code==="ACTION_TIMEOUT");
-  n++;
+const clockValidKey=k=>/^\d{4}-\d{2}-\d{2}$/.test(k||"");
+const normalizePayPeriod=eval("("+extract("normalizePayPeriod")+")");
+const withTimeout=eval("("+extract("withTimeout")+")");
+const payPeriodEqual=eval("("+extract("payPeriodEqual")+")");
+const isPayPeriodTimeout=eval("("+extract("isPayPeriodTimeout")+")");
+/* savePayPeriodRpc with a short cap for the test */
+const saveSrc=extract("savePayPeriodRpc")
+  .replace("withTimeout(call(),20000)","withTimeout(call(),120)");
+const savePayPeriodRpc=eval("("+saveSrc+")");
+global.window={console:{error(){}}};
+const period={type:"monthly",anchor:"2026-12-01"};
+const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
+  e.code="REQUEST_TIMEOUT";e.timeout=true;return e;};
 
-  /* Wiring: org/branch/person saves use the bounded chain */
-  ok(auth.includes("withTimeout(WGSupa.setOrgPayPeriod(o.id,period)"),
-    "org save bounded");
-  ok(auth.includes("withTimeout(WGSupa.setBranchPayPeriod(payPeriodBranchSel,period),20000)"),
-    "branch save bounded");
-  ok(auth.includes("withTimeout(WGSupa.setMemberPayPeriod(id,period),20000)"),
-    "person save bounded");
-  /* Success renders before the full reload (all three levels) */
-  ok((auth.match(/msg=t\("payPeriodSaved"\);msgErr=false;\n        payPeriodPersonKey="";\n        (?:\/\* Show|render\(\);)/g)||[]).length>=2,
-    "saved message renders before reload");
-  ok(auth.includes("render();\n        return loadOrgData({preserveMsg:true})"),
-    "reload after immediate render");
-  /* Timeout error is plain, in all 14 languages */
+(async()=>{
+  /* success without any verify join: RPC return is trusted */
+  let verifyCalls=0;
+  const saved=await savePayPeriodRpc("set_org_pay_period",
+    ()=>Promise.resolve(period),
+    ()=>{verifyCalls++;return Promise.resolve(false);});
+  ok(payPeriodEqual(saved,period),"saved period returned by RPC");
+  ok(verifyCalls===0,"no reload-verify join on success path");
+
+  /* timeout once, retry succeeds */
+  let calls=0;
+  const retried=await savePayPeriodRpc("set_org_pay_period",
+    ()=>{calls++;return calls===1?
+      Promise.reject(timeoutErr()):Promise.resolve(period);},
+    ()=>Promise.resolve(false));
+  ok(calls===2,"RPC retried exactly once on timeout");
+  ok(payPeriodEqual(retried,period),"retry success resolves");
+
+  /* timeout twice but the value landed: success, not error */
+  calls=0;verifyCalls=0;
+  const landed=await savePayPeriodRpc("set_org_pay_period",
+    ()=>{calls++;return Promise.reject(timeoutErr());},
+    ()=>{verifyCalls++;return Promise.resolve(true);});
+  ok(calls===2&&verifyCalls===1,"re-read once after second timeout");
+  ok(landed===null,"landed-after-timeout resolves as success");
+
+  /* hang twice, not landed: plain timeout error, bounded */
+  const t0=Date.now();
+  await assert.rejects(savePayPeriodRpc("set_org_pay_period",
+    ()=>new Promise(()=>{}),
+    ()=>Promise.resolve(false)),
+    e=>isPayPeriodTimeout(e));
+  n++; ok(Date.now()-t0<3000,"hang bounded, not forever");
+
+  /* non-timeout failure: no retry, passes through */
+  calls=0;
+  await assert.rejects(savePayPeriodRpc("set_org_pay_period",
+    ()=>{calls++;return Promise.reject(new Error("not_allowed"));},
+    ()=>Promise.resolve(true)),/not_allowed/);
+  n++; ok(calls===1,"no retry on real failure");
+
+  /* Wiring: all three levels use the shortened chain */
+  for(const stage of ["set_org_pay_period","set_branch_pay_period",
+      "set_member_pay_period"])
+    ok(auth.includes('savePayPeriodRpc("'+stage+'"'),
+      stage+" via savePayPeriodRpc");
+  ok(!auth.includes("withTimeout(WGSupa.setOrgPayPeriod"),
+    "org verify join removed from critical path");
+  ok(auth.includes("clearPayPeriodDraft(draftKey)"),
+    "draft cleared only on success");
+  /* Draft preservation wiring for org/branch/person editors */
+  for(const kind of ['payPeriodDraftKey("org",o.id)',
+      'payPeriodDraftKey("branch",branch.id)',
+      'payPeriodDraftKey("person",m.membership_id||m.id)'])
+    ok(auth.includes(kind),"draft key "+kind);
+  ok(auth.includes("capturePayPeriodDraft(\"orgPayPeriod\",draftKey)"),
+    "org draft captured before save");
+  ok(auth.includes("capturePayPeriodDraft(\"branchPayPeriod\",draftKey)"),
+    "branch draft captured before save");
+  ok(auth.includes(
+    "capturePayPeriodDraft(\"financialEditPayPeriod\",draftKey)"),
+    "person draft captured before save");
+  ok(auth.includes("var draft=draftKey?payPeriodDrafts[draftKey]:null;"),
+    "editor renders draft over saved value");
+  /* Button text unchanged; busy/success/error under button */
+  ok(auth.includes('msg=t("payPeriodSaved");msgErr=false;'),
+    "saved message under button");
+  ok(auth.includes("90000:30000"),
+    "watchdog allows retry chain before erroring");
+  /* Timeout error plain, all 14 languages */
   ok(auth.includes('if(e&&(e.code==="ACTION_TIMEOUT"||e.timeout))\n      return t("actionTimeout");'),
     "timeout maps to plain message");
   for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa",
     "hi","zh","it","tl","uk"])
     ok(new RegExp(lang+':\\{actionWorking:"[^"]*",actionSaved:"[^"]*",actionTimeout:"').test(auth),
       "actionTimeout "+lang);
-  ok(auth.includes("از سرور پاسخی نیامد"),"fa timeout text");
-  /* Generic watchdog: hung busy note becomes plain error */
-  ok(auth.includes("if(actionFeedback===mine&&!msg)"),"watchdog guard");
-  ok(auth.includes('msg=t("actionTimeout");msgErr=true;render();'),
-    "watchdog plain error under button");
-  ok(auth.includes("},30000);"),"watchdog bounded at 30s");
-  ok(["5.60","3.68"].includes(version),"version: "+version);
+  ok(["5.61","3.69"].includes(version),"version: "+version);
   console.log("pay-period-save-timeout tests passed:",n);
 })().catch(e=>{console.error(e);process.exit(1);});

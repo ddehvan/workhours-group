@@ -97,7 +97,7 @@ ok(!auth.includes('if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_se
   "sale edit no longer abandons report");
 ok(auth.includes('if(orgTab==="report")scrollToEditSelector("#reportSalesFold")'),
   "sale cancel returns to sales list");
-ok(["5.60","3.68"].includes(version),"version bumped: "+version);
+ok(["5.61","3.69"].includes(version),"version bumped: "+version);
 
 /* Follow wording, not inherit (Davoud Dec 30) */
 ok(auth.includes('payPeriodInheritOrg:"Follow organization"'),"follow org en");
@@ -112,11 +112,13 @@ ok(!auth.includes("پیروی"),"no follow verb left in fa notes");
 ok(auth.includes('payPeriodInheritOrg:"Kuruluş varsayılanı"'),"tr org label");
 ok(auth.includes('payPeriodInheritBranch:"Departman varsayılanı"'),"tr branch label");
 ok(auth.includes('branchLanguageInherited:"Kuruluş varsayılanı"'),"tr language label");
-/* Org save verified by reload: monthly anchor persists and an
-   inheriting branch summary reflects it, not Weekly Monday. */
-ok(auth.includes("return WGSupa.myOrganizations()"),"org save reload verify");
-ok(auth.includes("JSON.stringify(saved)!==JSON.stringify(period)"),
-  "org save mismatch is an error, not silent");
+/* 5.61: org save trusts the RPC's returned period (no verify
+   join in the critical path); myOrganizations is only the
+   landed-check after a double timeout. */
+ok(auth.includes('savePayPeriodRpc("set_org_pay_period"'),
+  "org save via shortened chain");
+ok(auth.includes("return payPeriodEqual(fresh&&fresh.payroll_rules&&"),
+  "landed re-read compares saved period");
 ok(auth.includes("var saved=normalizePayPeriod(o&&o.payroll_rules&&o.payroll_rules.payPeriod);"),
   "effective reads saved org payPeriod before weekStart fallback");
 console.log("action-feedback tests passed:",n);
