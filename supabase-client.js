@@ -297,6 +297,40 @@ var WGSupa = (function () {
     err.code = "EMPTY_UUID_QUERY"; err.emptyUuid = true;
     return err;
   }
+  /* 5.61: pay-period saves timed out before the RPC even landed
+     (live DB: no payPeriod key; RPC + grants fine). The hang was
+     in the pre-write checkAccount (GET user + my_blocked) or the
+     session-refresh lock wait eating the save budget. For these
+     three RPCs those legs are raced with a short cap and logged
+     by stage; on a slow leg the RPC proceeds (the security-
+     definer RPC enforces active role server-side, and a 401
+     still goes through the refresh-retry below). A definitive
+     blocked/deleted answer inside the cap still refuses. */
+  function isPayPeriodRpc(path) {
+    return /\/rest\/v1\/rpc\/set_(org|branch|member)_pay_period$/
+      .test(String(path || ""));
+  }
+  function raceStage(promise, ms, stage, path) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return; done = true;
+        if (window.console) console.error(
+          "pay-period save stage slow:", stage, path);
+        resolve(null);
+      }, ms);
+      Promise.resolve(promise).then(function (v) {
+        if (done) return; done = true;
+        clearTimeout(timer); resolve(v);
+      }, function (e) {
+        if (done) return; done = true;
+        clearTimeout(timer);
+        if (window.console) console.error(
+          "pay-period save stage failed:", stage, path, e);
+        resolve(null);
+      });
+    });
+  }
   function req(method, path, body, auth, extraHeaders, retried) {
     if (hasEmptyUuidPath(path) || hasEmptyUuidBody(body)) {
       return method === "GET" ? Promise.resolve([]) :
@@ -309,7 +343,10 @@ var WGSupa = (function () {
        hide organizations for blocked, sign out deleted, refuse write. */
     if (method !== "GET" && useAuth && session() && retried !== "account-checked" &&
         path.indexOf("/auth/") !== 0 && path.indexOf("my_blocked") === -1) {
-      return api.checkAccount().then(function (r) {
+      var accountCheck = isPayPeriodRpc(path) ?
+        raceStage(api.checkAccount(), 4000, "checkAccount", path) :
+        api.checkAccount();
+      return accountCheck.then(function (r) {
         if (r && (r.blocked || r.deleted)) {
           try { window.dispatchEvent(new CustomEvent(
             r.deleted ? "wg-account-deleted" : "wg-account-blocked")); } catch (e) {}
@@ -320,7 +357,12 @@ var WGSupa = (function () {
         return req(method, path, body, auth, extraHeaders, "account-checked");
       });
     }
-    var before = useAuth && session() ? ensureFreshSession(false) : Promise.resolve(null);
+    var before = useAuth && session() ?
+      (isPayPeriodRpc(path) ?
+        raceStage(ensureFreshSession(false), 6000,
+          "session-refresh", path) :
+        ensureFreshSession(false)) :
+      Promise.resolve(null);
     return before.then(function () {
       return rawReq(method, path, body, auth, extraHeaders);
     }).catch(function (e) {

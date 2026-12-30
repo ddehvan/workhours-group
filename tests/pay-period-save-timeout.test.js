@@ -10,6 +10,7 @@
 const assert=require("assert"),fs=require("fs"),path=require("path");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const auth=read("auth.js");
+const client=read("supabase-client.js");
 const version=JSON.parse(read("version.json")).version;
 let n=0;function ok(c,m){assert.ok(c,m);n++;}
 
@@ -109,6 +110,17 @@ const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
     "hi","zh","it","tl","uk"])
     ok(new RegExp(lang+':\\{actionWorking:"[^"]*",actionSaved:"[^"]*",actionTimeout:"').test(auth),
       "actionTimeout "+lang);
+  /* checkAccount/session legs cannot eat the save budget */
+  ok(client.includes("function isPayPeriodRpc(path)"),
+    "pay-period RPCs identified in client");
+  ok(client.includes('raceStage(api.checkAccount(), 4000, "checkAccount", path)'),
+    "checkAccount raced at 4s for pay-period save");
+  ok(client.includes('"session-refresh", path)'),
+    "session-refresh raced for pay-period save");
+  ok(client.includes('"pay-period save stage slow:"'),
+    "slow stage logged for DEV");
+  ok(client.includes('"pay-period save stage failed:"'),
+    "failed stage logged for DEV");
   ok(["5.61","3.69"].includes(version),"version: "+version);
   console.log("pay-period-save-timeout tests passed:",n);
 })().catch(e=>{console.error(e);process.exit(1);});
