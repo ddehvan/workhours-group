@@ -2849,16 +2849,19 @@
   function savePayPeriodRpc(stage,call,verifyLanded){
     var attempt=function(n){
       return withTimeout(call(),20000).catch(function(e){
+        if(e&&!e.stage)e.stage=(e&&e.payPeriodStage)||"rpc-fetch";
         if(window.console)console.error(
-          "pay-period save",stage,"attempt",n,e);
+          "pay-period save",stage,"attempt",n,"stage",e&&e.stage,e);
         if(!isPayPeriodTimeout(e))throw e;
         if(n<2)return attempt(n+1);
-        return Promise.resolve()
-          .then(function(){return verifyLanded();})
+        return withTimeout(Promise.resolve()
+          .then(function(){return verifyLanded();}),10000)
           .then(function(landed){
             if(landed)return null;
             throw e;
-          },function(){ throw e; });
+          },function(ve){
+            if(isPayPeriodTimeout(ve))e.stage="re-read";
+            throw e; });
       });
     };
     return attempt(1);
@@ -3080,8 +3083,15 @@
       "</section>";
   }
   function payPeriodSaveError(e){
-    if(e&&(e.code==="ACTION_TIMEOUT"||e.timeout))
-      return t("actionTimeout");
+    if(e&&(e.code==="ACTION_TIMEOUT"||e.timeout)){
+      var plain=t("actionTimeout");
+      /* DEV diagnostic must name the exact timed-out stage;
+         the normal message stays plain. */
+      if(typeof location!=="undefined"&&
+         /workhours-group-dev/.test(location.pathname||""))
+        plain+=" [stage: "+((e&&e.stage)||"rpc-fetch")+"]";
+      return plain;
+    }
     return /pay_period|payPeriod|set_org_pay_period|set_branch_pay_period|set_member_pay_period|schema cache|function/i
       .test((e&&e.message)||"")?t("payPeriodSetup"):friendly(e);
   }
@@ -9204,7 +9214,19 @@
   }
 
   var claimedLinkKeys = {};
+  var loadOrgDataInFlight=null;
   function loadOrgData(opts){
+    /* 5.62: coalesce overlapping full reloads (focus load,
+       seamless refresh, post-save reload) into one; repeated
+       reloads flooded the request queue (pay_periods 87/hour). */
+    if(loadOrgDataInFlight)return loadOrgDataInFlight;
+    var p=loadOrgDataOnce(opts);
+    loadOrgDataInFlight=p;
+    var clear=function(){if(loadOrgDataInFlight===p)loadOrgDataInFlight=null;};
+    p.then(clear,clear);
+    return p;
+  }
+  function loadOrgDataOnce(opts){
     var preserveMsg=!!(opts&&opts.preserveMsg);
     /* ورژن 2.37: re-link my children (parent email + organization
        + child email) before reading invitees/pending invitations.

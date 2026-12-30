@@ -115,7 +115,37 @@ var WGSupa = (function () {
       done(); return value;
     }, function (error) { done(); throw error; });
   }
+  /* 5.62 queue fix (Davoud: «در صف دیتابیس گیر می‌کند»):
+     loadOrgData fires ~17 parallel requests; repeated full
+     reloads (focus load, seamless version refresh, main+DEV)
+     saturate the browser per-host connection queue, so a user
+     save fetch waits behind background reads and never reaches
+     the server. Background reads are capped at 4 concurrent;
+     user writes (incl. pay-period saves) bypass the queue. */
+  var bgActive = 0, bgQueue = [];
+  var BG_READ_RPCS = /\/rest\/v1\/rpc\/(pay_periods|pay_item_targets|org_members_below|invite_org_members|member_access_perms|member_photo_policies|member_location_policies|member_geofence_policies|financial_members|list_special_commissions|my_all_invitees|my_invitees|manual_clock_targets|report_people|effective_invite_message_settings)$/;
+  function isBackgroundRead(method, path) {
+    if (method === "GET" && path.indexOf("/rest/v1/") === 0) return true;
+    return method === "POST" && BG_READ_RPCS.test(String(path || ""));
+  }
   function rawReq(method, path, body, auth, extraHeaders) {
+    if (!isBackgroundRead(method, path))
+      return rawReqNow(method, path, body, auth, extraHeaders);
+    return new Promise(function (resolve, reject) {
+      var run = function () {
+        bgActive++;
+        rawReqNow(method, path, body, auth, extraHeaders)
+          .then(resolve, reject)
+          .then(function () {
+            bgActive--;
+            var next = bgQueue.shift();
+            if (next) next();
+          });
+      };
+      if (bgActive < 4) run(); else bgQueue.push(run);
+    });
+  }
+  function rawReqNow(method, path, body, auth, extraHeaders) {
     /* 4.50: a stalled request used to leave delete buttons disabled
        forever (manualClockBusy never reset). Abort after 15s so the
        promise always settles and the UI can show an error. */
@@ -297,15 +327,14 @@ var WGSupa = (function () {
     err.code = "EMPTY_UUID_QUERY"; err.emptyUuid = true;
     return err;
   }
-  /* 5.61: pay-period saves timed out before the RPC even landed
-     (live DB: no payPeriod key; RPC + grants fine). The hang was
-     in the pre-write checkAccount (GET user + my_blocked) or the
-     session-refresh lock wait eating the save budget. For these
-     three RPCs those legs are raced with a short cap and logged
-     by stage; on a slow leg the RPC proceeds (the security-
-     definer RPC enforces active role server-side, and a 401
-     still goes through the refresh-retry below). A definitive
-     blocked/deleted answer inside the cap still refuses. */
+  /* 5.62: Supabase logs showed NO set_org_pay_period POST at
+     all — the save hung client-side before dispatch, in the
+     pre-write checkAccount / session-refresh lock wait. For
+     these three RPCs both pre-fetch legs are bypassed entirely
+     so the fetch is dispatched promptly; the security-definer
+     RPC enforces active role server-side, and a 401 still goes
+     through the capped refresh-retry below. Errors carry
+     payPeriodStage so DEV names the exact timed-out stage. */
   function isPayPeriodRpc(path) {
     return /\/rest\/v1\/rpc\/set_(org|branch|member)_pay_period$/
       .test(String(path || ""));
@@ -342,10 +371,9 @@ var WGSupa = (function () {
        logout. Blocked/deleted: notify the portal (wg-account-*),
        hide organizations for blocked, sign out deleted, refuse write. */
     if (method !== "GET" && useAuth && session() && retried !== "account-checked" &&
+        !isPayPeriodRpc(path) &&
         path.indexOf("/auth/") !== 0 && path.indexOf("my_blocked") === -1) {
-      var accountCheck = isPayPeriodRpc(path) ?
-        raceStage(api.checkAccount(), 4000, "checkAccount", path) :
-        api.checkAccount();
+      var accountCheck = api.checkAccount();
       return accountCheck.then(function (r) {
         if (r && (r.blocked || r.deleted)) {
           try { window.dispatchEvent(new CustomEvent(
@@ -357,18 +385,20 @@ var WGSupa = (function () {
         return req(method, path, body, auth, extraHeaders, "account-checked");
       });
     }
-    var before = useAuth && session() ?
-      (isPayPeriodRpc(path) ?
-        raceStage(ensureFreshSession(false), 6000,
-          "session-refresh", path) :
-        ensureFreshSession(false)) :
-      Promise.resolve(null);
+    var before = useAuth && session() && !isPayPeriodRpc(path) ?
+      ensureFreshSession(false) : Promise.resolve(null);
     return before.then(function () {
       return rawReq(method, path, body, auth, extraHeaders);
     }).catch(function (e) {
+      if (isPayPeriodRpc(path) && e && !e.payPeriodStage)
+        e.payPeriodStage = "rpc-fetch";
       if (e && e.sessionExpired) throw e;
       if (useAuth && !retried && session() && isAuthExpired(e)) {
-        return ensureFreshSession(true).then(function () {
+        var refresh = isPayPeriodRpc(path) ?
+          raceStage(ensureFreshSession(true), 6000,
+            "session-refresh", path) :
+          ensureFreshSession(true);
+        return refresh.then(function () {
           return req(method, path, body, auth, extraHeaders, true);
         });
       }

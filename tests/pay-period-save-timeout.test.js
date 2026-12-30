@@ -104,7 +104,7 @@ const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
   ok(auth.includes("90000:30000"),
     "watchdog allows retry chain before erroring");
   /* Timeout error plain, all 14 languages */
-  ok(auth.includes('if(e&&(e.code==="ACTION_TIMEOUT"||e.timeout))\n      return t("actionTimeout");'),
+  ok(auth.includes('var plain=t("actionTimeout");'),
     "timeout maps to plain message");
   for(const lang of ["en","fa","tr","fr","az","es","ru","ar","pa",
     "hi","zh","it","tl","uk"])
@@ -113,14 +113,66 @@ const timeoutErr=()=>{const e=new Error("REQUEST_TIMEOUT");
   /* checkAccount/session legs cannot eat the save budget */
   ok(client.includes("function isPayPeriodRpc(path)"),
     "pay-period RPCs identified in client");
-  ok(client.includes('raceStage(api.checkAccount(), 4000, "checkAccount", path)'),
-    "checkAccount raced at 4s for pay-period save");
-  ok(client.includes('"session-refresh", path)'),
-    "session-refresh raced for pay-period save");
+  ok(client.includes("!isPayPeriodRpc(path) &&"),
+    "checkAccount bypassed entirely for pay-period save");
+  ok(client.includes("useAuth && session() && !isPayPeriodRpc(path)"),
+    "session-refresh wait bypassed for pay-period save");
+  ok(client.includes('e.payPeriodStage = "rpc-fetch"'),
+    "rpc-fetch stage tagged on error");
+  ok(auth.includes('e.stage="re-read"'),
+    "re-read stage named on verify timeout");
+  ok(auth.includes('" [stage: "'),
+    "DEV diagnostic names timed-out stage");
   ok(client.includes('"pay-period save stage slow:"'),
     "slow stage logged for DEV");
   ok(client.includes('"pay-period save stage failed:"'),
     "failed stage logged for DEV");
-  ok(["5.61","3.69"].includes(version),"version: "+version);
-  console.log("pay-period-save-timeout tests passed:",n);
+  ok(["5.62","3.70"].includes(version),"version: "+version);
+  /* 5.62 dispatch simulation: even if checkAccount/session
+     would never resolve, the RPC fetch is dispatched at once
+     (both pre-fetch legs bypassed in req()). */
+  const calls2=[];
+  global.WGSupabaseConfig={url:"https://example.supabase.co",
+    publishableKey:"anon"};
+  global.localStorage={getItem:()=>JSON.stringify({
+    access_token:"tok",refresh_token:"ref",
+    expires_at:Date.now()-1000,user:{id:"u1"}}),
+    setItem(){},removeItem(){}};
+  global.window={console:{error(){}},dispatchEvent(){}};
+  global.CustomEvent=class{constructor(n,o){this.type=n;this.detail=o&&o.detail;}};
+  global.fetch=(url,opts)=>{calls2.push(url);
+    return Promise.resolve({ok:true,
+      text:()=>Promise.resolve(JSON.stringify(period))});};
+  delete require.cache[require.resolve("../supabase-client.js")];
+  const WGSupa=require("../supabase-client.js");
+  const orgId="725df8d9-6d5e-42e3-b6ff-4968dc572468";
+  const dispatched=await Promise.race([
+    WGSupa.setOrgPayPeriod(orgId,period),
+    new Promise((_,rej)=>setTimeout(()=>rej(new Error("stalled")),2000))]);
+  ok(payPeriodEqual(dispatched,period),"RPC dispatched despite expired session");
+  ok(calls2.length===1&&calls2[0].endsWith("/rest/v1/rpc/set_org_pay_period"),
+    "only the RPC fetch was dispatched, no checkAccount/refresh first: "+calls2);
+  /* Queue: background reads capped, save bypasses the queue */
+  ok(client.includes("bgActive < 4"),"background reads capped at 4 concurrent");
+  ok(client.includes("isBackgroundRead"),"background read classifier exists");
+  const order=[];let releaseBg;
+  global.fetch=(url)=>{order.push(url.split("/").pop());
+    if(url.includes("/auth/v1/user"))return Promise.resolve({ok:true,
+      text:()=>Promise.resolve(JSON.stringify({id:"u1"}))});
+    if(url.includes("my_blocked"))return Promise.resolve({ok:true,
+      text:()=>Promise.resolve("false")});
+    if(url.includes("pay_periods"))
+      return new Promise(res=>{releaseBg=()=>res({ok:true,
+        text:()=>Promise.resolve("[]")});});
+    return Promise.resolve({ok:true,
+      text:()=>Promise.resolve(JSON.stringify(period))});};
+  const bg=[];for(let i=0;i<8;i++)bg.push(WGSupa.payPeriods(orgId));
+  await new Promise(r=>setTimeout(r,30));
+  ok(order.filter(x=>x==="pay_periods").length===4,
+    "only 4 background reads dispatched, rest queued: "+order);
+  const saveRes=await WGSupa.setOrgPayPeriod(orgId,period);
+  ok(payPeriodEqual(saveRes,period),"save dispatched ahead of queued reads");
+  ok(order[order.length-1]==="set_org_pay_period",
+    "save fetch not stuck behind background queue");
+  console.log("pay-period-save-timeout tests passed:",n);process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1);});
