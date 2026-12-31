@@ -2905,6 +2905,44 @@
       ownerClockFiles[key]=copy;
     }).catch(function(){});
   }
+  /* One photo formula for clock punch registration AND the
+     owner manual clock (Davoud Dec 31): max dimension 640,
+     selfie inset 28% wide above a band of max(64,17% height),
+     rgba(0,0,0,.72) band, same fonts/insets, JPEG 0.62. */
+  function stampClockPhotoBlob(main,mw,mh,selfie,sw,sh,line1,line2,rtl){
+    var scale=Math.min(1,640/Math.max(mw,mh));
+    var w=Math.max(1,Math.round(mw*scale));
+    var h=Math.max(1,Math.round(mh*scale));
+    var band=Math.max(64,Math.round(h*0.17));
+    var canvas=document.createElement("canvas");
+    canvas.width=w;canvas.height=h;
+    var ctx=canvas.getContext("2d");
+    ctx.drawImage(main,0,0,w,h);
+    if(selfie){
+      var iw=Math.round(w*0.28);
+      var ih=Math.round(iw*sh/sw);
+      var ix=w-iw-16,iy=h-ih-band-12;
+      ctx.fillStyle="#ffffff";ctx.fillRect(ix-4,iy-4,iw+8,ih+8);
+      ctx.drawImage(selfie,ix,iy,iw,ih);
+    }
+    ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h-band,w,band);
+    ctx.fillStyle="#ffffff";ctx.textAlign=rtl?"right":"left";
+    ctx.textBaseline="middle";
+    ctx.font="bold "+Math.max(22,Math.round(band*0.30))+"px sans-serif";
+    var stampX=rtl?w-18:18;
+    if(line2){
+      ctx.fillText(line1,stampX,h-band*0.72,w-36);
+      ctx.font="bold "+Math.max(18,Math.round(band*0.24))+"px sans-serif";
+      ctx.fillText(line2,stampX,h-band*0.28,w-36);
+    }else ctx.fillText(line1,stampX,h-band/2,w-36);
+    return new Promise(function(resolve,reject){
+      if(canvas.toBlob)canvas.toBlob(function(blob){
+        if(blob)resolve(blob);
+        else reject(new Error("jpeg encode failed"));},
+        "image/jpeg",0.62);
+      else reject(new Error("canvas.toBlob unavailable"));
+    });
+  }
   function ownerClockStampBlob(side,isOut){
     var s=isOut?ownerClock.outSide:ownerClock.inSide;
     var front=isOut?ownerClockFiles.outFront:ownerClockFiles.inFront;
@@ -2920,27 +2958,10 @@
          selfie is simply left out of the stamp. */
       if(!res[0])return front;
       var main=res[0].img,selfie=res[1]&&res[1].img;
-      /* Same compression as app clock photos: max dimension 640. */
       var mw=res[0].width||main.naturalWidth||main.width;
       var mh=res[0].height||main.naturalHeight||main.height;
-      var scale=Math.min(1,640/Math.max(mw,mh));
-      var w=Math.max(1,Math.round(mw*scale));
-      var h=Math.max(1,Math.round(mh*scale));
-      var band=Math.max(64,Math.round(h*0.17));
-      var canvas=document.createElement("canvas");
-      canvas.width=w;canvas.height=h;
-      var ctx=canvas.getContext("2d");
-      ctx.drawImage(main,0,0,w,h);
-      if(selfie){
-        var iw=Math.round(w*0.28);
-        var sw=res[1].width||selfie.naturalWidth||selfie.width;
-        var sh=res[1].height||selfie.naturalHeight||selfie.height;
-        var ih=Math.round(iw*sh/sw);
-        var ix=w-iw-16,iy=h-ih-band-12;
-        ctx.fillStyle="#ffffff";ctx.fillRect(ix-4,iy-4,iw+8,ih+8);
-        ctx.drawImage(selfie,ix,iy,iw,ih);
-      }
-      ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h-band,w,band);
+      var sw=selfie?(res[1].width||selfie.naturalWidth||selfie.width):0;
+      var sh=selfie?(res[1].height||selfie.naturalHeight||selfie.height):0;
       var photoLang=(branch&&branch.default_language)||
         (rec&&(rec.branch_language||rec.org_language))||"en";
       var words=CLOCK_STAMP_STR[photoLang]||CLOCK_STAMP_STR.en;
@@ -2952,24 +2973,12 @@
       var line1=s.date+"  "+s.time+"  "+words[isOut?1:0]+"  "+place;
       var line2=loc?words[2]+": "+loc:"";
       var rtl=photoLang==="fa"||photoLang==="ar";
-      ctx.fillStyle="#ffffff";ctx.textAlign=rtl?"right":"left";
-      ctx.textBaseline="middle";
-      ctx.font="bold "+Math.max(22,Math.round(band*0.30))+"px sans-serif";
-      var x=rtl?w-18:18;
-      if(line2){
-        ctx.fillText(line1,x,h-band*0.72,w-36);
-        ctx.font="bold "+Math.max(18,Math.round(band*0.24))+"px sans-serif";
-        ctx.fillText(line2,x,h-band*0.28,w-36);
-      }else ctx.fillText(line1,x,h-band/2,w-36);
-      res.forEach(function(r){if(r&&r.url)
-        URL.revokeObjectURL(r.url);
-        if(r&&r.img&&r.img.close)r.img.close();});
-      return new Promise(function(resolve,reject){
-        canvas.toBlob(function(blob){
-          if(blob)resolve(blob);
-          else reject(new Error("jpeg encode failed"));},
-          "image/jpeg",0.62);
-      });
+      return stampClockPhotoBlob(main,mw,mh,selfie,sw,sh,
+        line1,line2,rtl).then(function(blob){
+        res.forEach(function(r){if(r&&r.url)
+          URL.revokeObjectURL(r.url);
+          if(r&&r.img&&r.img.close)r.img.close();});
+        return blob;});
     });
   }
   function ownerClockReadSide(side){
@@ -6279,32 +6288,14 @@
       var pair=res[0],gps=res[1];if(clockTimeUnverified&&gps&&gps.ts)when=new Date(gps.ts);
       var rear=pair[0],front=pair[1],main=rear||front;
       if(!main)throw clockPhotoError("clock_photo_capture",new Error("no camera frame"));
-      var w=main.width,h=main.height,band=Math.max(64,Math.round(h*0.17));
-      var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
-      var ctx=canvas.getContext("2d");ctx.drawImage(main,0,0,w,h);
-      if(rear&&front){
-        var iw=Math.round(w*0.28),ih=Math.round(iw*front.height/front.width);
-        var ix=w-iw-16,iy=h-ih-band-12;
-        ctx.fillStyle="#ffffff";ctx.fillRect(ix-4,iy-4,iw+8,ih+8);
-        ctx.drawImage(front,ix,iy,iw,ih);
-      }
-      ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h-band,w,band);
       var stamp=clockStampText(o,branchId,isOut,when,gps);
       var rtl=stamp.photoLang==="fa"||stamp.photoLang==="ar";
-      ctx.fillStyle="#ffffff";ctx.textAlign=rtl?"right":"left";ctx.textBaseline="middle";
-      ctx.font="bold "+Math.max(22,Math.round(band*0.30))+"px sans-serif";
-      var stampX=rtl?w-18:18;
-      if(stamp.line2){
-        ctx.fillText(stamp.line1,stampX,h-band*0.72,w-36);
-        ctx.font="bold "+Math.max(18,Math.round(band*0.24))+"px sans-serif";
-        ctx.fillText(stamp.line2,stampX,h-band*0.28,w-36);
-      }else ctx.fillText(stamp.line1,stampX,h-band/2,w-36);
-      return new Promise(function(resolve,reject){
-        if(canvas.toBlob)canvas.toBlob(function(blob){
-          if(blob)resolve(blob);
-          else reject(clockPhotoError("clock_photo_encode",new Error("jpeg encode failed")));},"image/jpeg",0.62);
-        else reject(clockPhotoError("clock_photo_encode",new Error("canvas.toBlob unavailable")));
-      });
+      return stampClockPhotoBlob(main,main.width,main.height,
+        (rear&&front)?front:null,
+        front?front.width:0,front?front.height:0,
+        stamp.line1,stamp.line2,rtl)
+      .catch(function(e){
+        throw clockPhotoError("clock_photo_encode",e);});
     });
   }
   function uploadDualCameraPhoto(o,blob,isOut){
