@@ -2436,14 +2436,22 @@
      re-stamped and compressed exactly like app clock photos
      (max dimension 640, JPEG 0.62, same band/font/inset). */
   var OWNER_CLOCK_STR={
-    en:{title:"Record and edit clock in/out",org:"Organization",branch:"Department",allBranches:"All departments",member:"Person",filter:"Filter records (date or department)",records:"Clock records",edit:"Edit",newRecord:"New record",inTitle:"Clock in",outTitle:"Clock out",date:"Date",time:"Time",lat:"Latitude",lng:"Longitude",front:"Front camera photo",selfie:"Selfie photo",save:"Save",saved:"Saved.",needMember:"Choose the person first.",needBranch:"Choose the department.",needIn:"Enter clock-in date and time.",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record."},
-    fa:{title:"ثبت و اصلاح ورود و خروج",org:"مجموعه",branch:"بخش",allBranches:"همه بخش‌ها",member:"شخص",filter:"فیلتر رکوردها (تاریخ یا بخش)",records:"رکوردهای ورود و خروج",edit:"ویرایش",newRecord:"رکورد جدید",inTitle:"ورود",outTitle:"خروج",date:"تاریخ",time:"ساعت",lat:"عرض جغرافیایی",lng:"طول جغرافیایی",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره",saved:"ذخیره شد.",needMember:"اول شخص را انتخاب کنید.",needBranch:"بخش را انتخاب کنید.",needIn:"تاریخ و ساعت ورود را وارد کنید.",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"رکوردی نیست."},
-    tr:{title:"Giriş çıkış kaydet ve düzelt",org:"Kuruluş",branch:"Departman",allBranches:"Tüm departmanlar",member:"Kişi",filter:"Kayıtları filtrele (tarih veya departman)",records:"Giriş çıkış kayıtları",edit:"Düzenle",newRecord:"Yeni kayıt",inTitle:"Giriş",outTitle:"Çıkış",date:"Tarih",time:"Saat",lat:"Enlem",lng:"Boylam",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Kaydet",saved:"Kaydedildi.",needMember:"Önce kişiyi seçin.",needBranch:"Departmanı seçin.",needIn:"Giriş tarih ve saatini girin.",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Kayıt yok."}};
+    en:{title:"Record and edit clock in/out",org:"Organization",branch:"Department",allBranches:"All departments",member:"Person",filter:"Filter records (date or department)",records:"Clock records",edit:"Edit",newRecord:"New record",inTitle:"Clock in",outTitle:"Clock out",date:"Date",time:"Time",lat:"Latitude",lng:"Longitude",front:"Front camera photo",selfie:"Selfie photo",save:"Save",saved:"Saved.",needMember:"Choose the person first.",needBranch:"Choose the department.",needIn:"Enter clock-in date and time.",emptyOut:"Clock-out is empty. Save without clock-out?",deleteIn:"Delete clock in",deleteOut:"Delete clock out",deleteInConfirm:"Delete this clock in?",deleteOutConfirm:"Delete this clock out?",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record."},
+    fa:{title:"ثبت و اصلاح ورود و خروج",org:"مجموعه",branch:"بخش",allBranches:"همه بخش‌ها",member:"شخص",filter:"فیلتر رکوردها (تاریخ یا بخش)",records:"رکوردهای ورود و خروج",edit:"ویرایش",newRecord:"رکورد جدید",inTitle:"ورود",outTitle:"خروج",date:"تاریخ",time:"ساعت",lat:"عرض جغرافیایی",lng:"طول جغرافیایی",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره",saved:"ذخیره شد.",needMember:"اول شخص را انتخاب کنید.",needBranch:"بخش را انتخاب کنید.",needIn:"تاریخ و ساعت ورود را وارد کنید.",emptyOut:"ساعت خروج خالی است. بدون خروج ذخیره شود؟",deleteIn:"حذف ورود",deleteOut:"حذف خروج",deleteInConfirm:"این ورود حذف شود؟",deleteOutConfirm:"این خروج حذف شود؟",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"رکوردی نیست."},
+    tr:{title:"Giriş çıkış kaydet ve düzelt",org:"Kuruluş",branch:"Departman",allBranches:"Tüm departmanlar",member:"Kişi",filter:"Kayıtları filtrele (tarih veya departman)",records:"Giriş çıkış kayıtları",edit:"Düzenle",newRecord:"Yeni kayıt",inTitle:"Giriş",outTitle:"Çıkış",date:"Tarih",time:"Saat",lat:"Enlem",lng:"Boylam",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Kaydet",saved:"Kaydedildi.",needMember:"Önce kişiyi seçin.",needBranch:"Departmanı seçin.",needIn:"Giriş tarih ve saatini girin.",emptyOut:"Çıkış saati boş. Çıkışsız kaydedilsin mi?",deleteIn:"Girişi sil",deleteOut:"Çıkışı sil",deleteInConfirm:"Bu giriş silinsin mi?",deleteOutConfirm:"Bu çıkış silinsin mi?",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Kayıt yok."}};
   function oc(k){var l=lang();return (OWNER_CLOCK_STR[l]&&OWNER_CLOCK_STR[l][k])||OWNER_CLOCK_STR.en[k]||k;}
   function ocSide(){return {date:"",time:"",lat:"",lng:"",frontName:"",selfieName:""};}
   var ownerClock={orgId:"",branches:[],branchId:"",members:[],memberId:"",
     records:[],filter:"",recordId:"",busy:false,loadedOrg:"",
-    loadedMember:"",msg:"",err:false,shown:10,inSide:ocSide(),outSide:ocSide()};
+    loadedMember:"",msg:"",err:false,shown:10,orgTouched:false,
+    period:"",offset:0,rangeFrom:"",rangeTo:"",
+    inSide:ocSide(),outSide:ocSide()};
+  /* 5.97: newest first everywhere for clock records and sales. */
+  function recordNewestFirst(a,b){
+    var ka=String(a.clock_in||a.record_date||"")+"|"+String(a.created_at||"")+"|"+String(a.id||"");
+    var kb=String(b.clock_in||b.record_date||"")+"|"+String(b.created_at||"")+"|"+String(b.id||"");
+    return kb.localeCompare(ka);
+  }
   var ownerClockFiles={inFront:null,inSelfie:null,outFront:null,outSelfie:null};
   function ownerClockRecord(){
     return (ownerClock.records||[]).find(function(r){
@@ -2562,12 +2570,92 @@
         esc(t("cancelEdit"))+'</button>':"")+
       '</section>';
   }
+  function ownerClockOrg(){
+    return dedupeOrgs((spaces&&spaces.orgs)||[]).find(function(o){
+      return o.id===ownerClock.orgId;})||null;
+  }
+  function ownerClockSetting(member){
+    var raw=normalizePayPeriod(member&&member.pay_period);
+    if(raw)return raw;
+    var ids=(member&&member.branch_ids)||[];
+    if(ids.length===1){
+      var b=(ownerClock.branches||[]).find(function(x){
+        return x.id===ids[0];});
+      raw=normalizePayPeriod(b&&b.pay_period);
+      if(raw)return raw;
+    }
+    return orgPayPeriod(ownerClockOrg());
+  }
+  function ownerClockTabs(member){
+    var own=reportPeriodTabForType(ownerClockSetting(member).type);
+    var ownKey={week:"clockWeekly",biweekly:"clockBiweekly",
+      month:"clockMonthly"}[own];
+    var tabs=[["range","clockRange"],["day","clockDaily"]];
+    if(ownKey)tabs.push([own,ownKey]);
+    tabs.push(["all","clockAll"]);
+    return tabs;
+  }
+  function ownerClockRange(member){
+    var today=new Date();
+    today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    if(ownerClock.period==="all")
+      return {from:"2000-01-01",to:"9999-12-31"};
+    if(ownerClock.period==="range"){
+      if(!clockValidKey(ownerClock.rangeFrom)||
+         !clockValidKey(ownerClock.rangeTo)){
+        ownerClock.rangeFrom=clockDateKey(
+          new Date(today.getFullYear(),today.getMonth(),1));
+        ownerClock.rangeTo=clockDateKey(
+          new Date(today.getFullYear(),today.getMonth()+1,0));
+      }
+      return ownerClock.rangeFrom<=ownerClock.rangeTo?
+        {from:ownerClock.rangeFrom,to:ownerClock.rangeTo}:
+        {from:ownerClock.rangeTo,to:ownerClock.rangeFrom};
+    }
+    var eff=ownerClockSetting(member);
+    var want={day:"daily",week:"weekly",biweekly:"biweekly",
+      month:"monthly"}[ownerClock.period]||eff.type;
+    var setting=eff.type===want?eff:
+      want==="daily"?{type:"daily"}:
+      want==="weekly"?{type:"weekly",weekStart:1}:
+      {type:want,anchor:eff.anchor||
+        clockDateKey(new Date(today.getFullYear(),today.getMonth(),1))};
+    return payPeriodRange(setting,ownerClock.offset,today);
+  }
+  function ownerClockPeriodHtml(member){
+    var tabs=ownerClockTabs(member);
+    if(tabs.map(function(x){return x[0];})
+        .indexOf(ownerClock.period)<0){
+      ownerClock.period=reportPeriodTabForType(
+        ownerClockSetting(member).type);
+      ownerClock.offset=0;
+    }
+    var range=ownerClockRange(member);
+    var navRtl=(lang()==="fa"||lang()==="ar");
+    var nav=ownerClock.period==="all"?"":ownerClock.period==="range"?
+      '<div class="clockRangeFields"><div><label class="f" for="ownerClockRangeFrom">'+esc(t("clockFrom"))+'</label><input id="ownerClockRangeFrom" type="date" value="'+esc(range.from)+'"></div>'+
+      '<div><label class="f" for="ownerClockRangeTo">'+esc(t("clockTo"))+'</label><input id="ownerClockRangeTo" type="date" value="'+esc(range.to)+'"></div>'+
+      '<button type="button" class="smallBtn sel" id="ownerClockRangeApply">'+esc(t("clockRangeApply"))+'</button></div>':
+      '<div class="clockPeriodNav"><button type="button" class="smallBtn clockNavBtn" data-owner-clock-nav="-1" aria-label="'+esc(t("clockPrev"))+'" title="'+esc(t("clockPrev"))+'"><span aria-hidden="true" dir="ltr">'+(navRtl?"›":"‹")+'</span></button><span class="clockPeriodRange" dir="ltr">'+range.from+' — '+range.to+'</span><button type="button" class="smallBtn clockNavBtn" data-owner-clock-nav="1" aria-label="'+esc(t("clockNext"))+'" title="'+esc(t("clockNext"))+'"><span aria-hidden="true" dir="ltr">'+(navRtl?"‹":"›")+'</span></button></div>';
+    return '<div data-no-fold="1"><div class="clockPeriodBar" role="group">'+
+      tabs.map(function(x){
+        return '<button type="button" class="smallBtn'+
+          (ownerClock.period===x[0]?" sel":"")+
+          '" data-owner-clock-period="'+x[0]+'" aria-pressed="'+
+          (ownerClock.period===x[0])+'">'+
+          esc(periodShortLabel(x[0],x[1]))+'</button>';}).join("")+
+      '</div>'+nav+'</div>';
+  }
   function ownerClockTableHtml(member){
     var total=0;
+    var range=ownerClockRange(member);
     var records=ownerClock.records.filter(function(r){
-      return reportSearchMatch(ownerClock.filter,
+      return String(r.record_date||"")>=range.from&&
+        String(r.record_date||"")<=range.to&&
+        reportSearchMatch(ownerClock.filter,
         reportDateParts(r.record_date).concat([r.branch_name||"",
-          member?(member.name||member.email||""):""]));});
+          member?(member.name||member.email||""):""]));})
+      .sort(recordNewestFirst);
     records.forEach(function(r){
       if(r.clock_in&&r.clock_out)
         total+=Math.max(0,(new Date(r.clock_out)-
@@ -2613,18 +2701,27 @@
         '<div class="saleActions"><button class="smallBtn" '+
         'type="button" data-owner-clock-edit="'+esc(r.id)+'"'+
         (ownerClock.busy?" disabled":"")+'>'+esc(t("editBranch"))+
-        '</button></div></article>';
+        '</button>'+
+        (r.clock_in?'<button class="smallBtn danger" type="button" '+
+          'data-owner-clock-delete-in="'+esc(r.id)+'"'+
+          (ownerClock.busy?" disabled":"")+'>'+esc(oc("deleteIn"))+
+          '</button>':"")+
+        (r.clock_out?'<button class="smallBtn danger" type="button" '+
+          'data-owner-clock-delete-out="'+esc(r.id)+'"'+
+          (ownerClock.busy?" disabled":"")+'>'+esc(oc("deleteOut"))+
+          '</button>':"")+
+        '</div></article>';
     }).join("");
     if(!body)body='<p class="small">'+
       esc(ownerClock.filter?t("reportNoMatch"):t("clockNone"))+'</p>';
     var head='<h3>'+esc(t("reportClockOf"))+
-      (member?' · '+esc(member.name||member.email||""):"")+
       '</h3><span class="reportFoldTotal" dir="ltr">'+
       total.toFixed(2)+' '+esc(t("clockHours"))+'</span>';
     return '<section class="card" id="ownerClockTableCard">'+
       '<details class="reportFold" id="ownerClockTableDetails"'+
       (memberFoldOpen.ownerClockTableFold?" open":"")+
       '><summary>'+head+'</summary>'+
+      ownerClockPeriodHtml(member)+
       reportSearchHtml("ownerClockFilter",ownerClock.filter,
         "reportSearchClock")+
       '<div class="reportListScroll clockRecords">'+body+'</div>'+
@@ -2634,15 +2731,23 @@
           .replace("{total}",records.length))+'</p>'+
         '<button class="bigBtn light" id="ownerClockMoreBtn" '+
         'type="button">'+esc(t("showMore"))+'</button>':"")+
-      '<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+
-      '</span><strong dir="ltr">'+total.toFixed(2)+
-      '</strong></div></details></section>';
+      '</details></section>';
   }
   function ownerClockHtml(){
     if(!(spaces&&spaces.owner))return "";
     var orgs=dedupeOrgs(spaces.orgs||[]);
     if(!orgs.length)return "";
-    if(!ownerClock.orgId||!orgs.some(function(o){
+    if(!ownerClock.orgTouched&&selectedOrgId&&orgs.some(function(o){
+      return o.id===selectedOrgId;})){
+      if(ownerClock.orgId!==selectedOrgId){
+        ownerClock.orgId=selectedOrgId;ownerClock.branches=[];
+        ownerClock.branchId="";ownerClock.members=[];
+        ownerClock.memberId="";ownerClock.records=[];
+        ownerClock.recordId="";ownerClock.loadedOrg="";
+        ownerClock.loadedMember="";ownerClock.period="";
+        ownerClock.offset=0;ownerClockFillFromRecord(null);
+      }
+    }else if(!ownerClock.orgId||!orgs.some(function(o){
       return o.id===ownerClock.orgId;}))ownerClock.orgId=orgs[0].id;
     var member=ownerClock.members.find(function(m){
       return m.user_id===ownerClock.memberId;})||null;
@@ -2658,18 +2763,21 @@
       html+='<label class="f">'+esc(t("manualClockPerson"))+'</label>'+
         hybridChoiceHtml("ownerClockMember",
           ownerClock.members.map(function(m){
+            var role=roleLabelFor(ownerClockOrg(),m.role);
             return {value:m.user_id,
-              label:(m.name||m.email||"")+" · "+(m.role||""),
-              primary:m.name||m.email||"",meta:m.role||""};}),
+              label:(m.name||m.email||"")+" · "+role,
+              primary:m.name||m.email||"",meta:role};}),
           member?ownerClock.memberId:ownerClock.members[0].user_id,
           t("manualClockPerson"),null,true);
     }
+    if(ownerClock.msg&&!memberFoldOpen.ownerManualClockFold)
+      html+='<div class="msg inlineMsg'+(ownerClock.err?" err":"")+
+        '" role="status">'+esc(ownerClock.msg)+'</div>';
     if(member){
-      html+=memberNestedFold("ownerManualClockFold",
-        t(ownerClock.recordId?"manualClockEdit":"manualClock")+
-        " · "+(member.name||member.email||""),
-        ownerClockManualHtml(member));
       html+=ownerClockTableHtml(member);
+      html+=memberNestedFold("ownerManualClockFold",
+        t(ownerClock.recordId?"manualClockEdit":"manualClock"),
+        ownerClockManualHtml(member));
     }
     html+='</details>';
     return html;
@@ -2710,7 +2818,7 @@
     WGSupa.ownerClockRecords(ownerClock.orgId,ownerClock.memberId)
     .then(function(rows){
       if(ownerClock.orgId+":"+ownerClock.memberId!==key)return;
-      ownerClock.records=rows||[];ownerClock.loadedMember=key;
+      ownerClock.records=(rows||[]).slice().sort(recordNewestFirst);ownerClock.loadedMember=key;
       if(ownerClock.recordId&&!ownerClockRecord()){
         ownerClock.recordId="";ownerClockFillFromRecord(null);}
       render();
@@ -2803,7 +2911,7 @@
     s.lng=(document.getElementById(p+"Lng")||{}).value||"";
     return s;
   }
-  function saveOwnerClock(){
+  async function saveOwnerClock(){
     if(!(spaces&&spaces.owner)||ownerClock.busy)return;
     var inS=ownerClockReadSide("in"),outS=ownerClockReadSide("out");
     var rec=ownerClockRecord();
@@ -2813,6 +2921,8 @@
       ownerClock.err=true;render();return;}
     if(!clockValidKey(inS.date)||!/^\d{2}:\d{2}$/.test(inS.time)){
       ownerClock.msg=oc("needIn");ownerClock.err=true;render();return;}
+    if(!/^\d{2}:\d{2}$/.test(outS.time)&&
+       !await askConfirm(oc("emptyOut")))return;
     ownerClock.busy=true;ownerClock.msg="";render();
     var tz=ownerClockTz();
     var inWhen=ownerClockWallToUtc(inS.date,inS.time,tz);
@@ -2847,7 +2957,20 @@
       var saved=Array.isArray(rows)?rows[0]:rows;
       ownerClock.busy=false;ownerClock.msg=oc("saved");
       ownerClock.err=false;ownerClock.loadedMember="";
-      if(saved&&saved.id)ownerClock.recordId=saved.id;
+      ownerClock.recordId="";ownerClockFillFromRecord(null);
+      memberFoldOpen.ownerManualClockFold=false;
+      render();loadOwnerClockRecords();
+    }).catch(ownerClockFail);
+  }
+  async function deleteOwnerClockPunch(id,kind){
+    if(ownerClock.busy)return;
+    if(!await askConfirm(oc(kind==="in"?"deleteInConfirm":"deleteOutConfirm")))return;
+    ownerClock.busy=true;ownerClock.msg="";render();
+    WGSupa.deleteClockPunch(id,kind).then(function(){
+      if(ownerClock.recordId===id){ownerClock.recordId="";
+        ownerClockFillFromRecord(null);}
+      ownerClock.busy=false;ownerClock.loadedMember="";
+      ownerClock.msg=oc("saved");ownerClock.err=false;
       render();loadOwnerClockRecords();
     }).catch(ownerClockFail);
   }
@@ -2855,6 +2978,30 @@
     var card=document.getElementById("ownerClockCard");
     if(!card)return;
     loadOwnerClockOrg();
+    card.ontoggle=function(){if(card.open)loadOwnerClockOrg();};
+    Array.prototype.forEach.call(
+      card.querySelectorAll("[data-owner-clock-period]"),function(btn){
+        btn.onclick=function(){
+          ownerClock.period=btn.getAttribute("data-owner-clock-period");
+          ownerClock.offset=0;ownerClock.shown=10;render();};});
+    Array.prototype.forEach.call(
+      card.querySelectorAll("[data-owner-clock-nav]"),function(btn){
+        btn.onclick=function(){
+          ownerClock.offset+=Number(btn.getAttribute("data-owner-clock-nav"))||0;
+          ownerClock.shown=10;render();};});
+    var rangeApply=document.getElementById("ownerClockRangeApply");
+    if(rangeApply)rangeApply.onclick=function(){
+      ownerClock.rangeFrom=(document.getElementById("ownerClockRangeFrom")||{}).value||"";
+      ownerClock.rangeTo=(document.getElementById("ownerClockRangeTo")||{}).value||"";
+      ownerClock.shown=10;render();};
+    Array.prototype.forEach.call(
+      card.querySelectorAll("[data-owner-clock-delete-in]"),function(btn){
+        btn.onclick=function(){deleteOwnerClockPunch(
+          btn.getAttribute("data-owner-clock-delete-in"),"in");};});
+    Array.prototype.forEach.call(
+      card.querySelectorAll("[data-owner-clock-delete-out]"),function(btn){
+        btn.onclick=function(){deleteOwnerClockPunch(
+          btn.getAttribute("data-owner-clock-delete-out"),"out");};});
     var b=document.getElementById("ownerClockSaveBtn");
     if(b)b.onclick=saveOwnerClock;
     var nb=document.getElementById("ownerClockCancelBtn");
@@ -3496,7 +3643,7 @@
         .catch(function(){return [];})
     ]).then(function(all){
       manualClockTargets=all[0]||[];
-      manualClockRows=all[1]||[];
+      manualClockRows=(all[1]||[]).slice().sort(recordNewestFirst);
       if(editingManualClockId&&!manualClockRows.some(
         function(r){return r.id===editingManualClockId;}))
         editingManualClockId="";
@@ -4665,15 +4812,14 @@
       reportJob.then(function(x){return x[1];})
     ]).then(function(all){
       clockRows=all[0]?[all[0]]:[];
-      payReportRows=(all[1]||[]).slice()
-        .sort(function(a,b){return String(a.record_date||"").localeCompare(String(b.record_date||""));});
+      payReportRows=(all[1]||[]).slice().sort(recordNewestFirst);
       (all[2]||[]).forEach(function(x){
         if(x.recurring&&(x.type==="deduction"||x.type==="addition")&&
            !payReportRows.some(function(y){return y.id===x.id;}))
           payReportRows.push(x);
       });
       clockTableRows=payReportRows.filter(function(x){return x.type==="shift";})
-        .sort(function(a,b){return String(a.clock_in||a.record_date).localeCompare(String(b.clock_in||b.record_date));});
+        .sort(recordNewestFirst);
       preloadClockPhotos(clockTableRows);
     }).catch(function(e){
       if(selectedReportPerson(o).is_self){
@@ -4962,7 +5108,7 @@
     clockRowsAll.forEach(function(r){var h=clockDuration(r);if(h!=null)total+=h;});
     /* Totals above are over the whole period; search only filters
        which rows are listed, with its own labelled match count/hours. */
-    var clockFiltered=clockRowsAll.filter(function(r){
+    var clockFiltered=clockRowsAll.slice().sort(recordNewestFirst).filter(function(r){
       return reportSearchMatch(reportSearchClock,
         reportDateParts(r.record_date).concat([branchName[r.branch_id]||"",reportPersonName(o)]));});
     var clockFilteredHours=0;
@@ -4973,7 +5119,8 @@
       var canEditPunch=!viewOnly&&(person.is_self?canManualClock(o):person.can_manage);
       var actions=canEditPunch?
         '<div class="saleActions"><button class="smallBtn" type="button" data-edit-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("editBranch"))+'</button>'+
-        (person.can_delete?'<button class="smallBtn danger" type="button" data-delete-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("deleteBranch"))+'</button>':"")+'</div>':"";
+        (person.can_delete&&r.clock_in?'<button class="smallBtn danger" type="button" data-delete-clock-punch="'+esc(r.id)+':in"'+(manualClockBusy?" disabled":"")+'>'+esc(oc("deleteIn"))+'</button>':"")+
+        (person.can_delete&&r.clock_out?'<button class="smallBtn danger" type="button" data-delete-clock-punch="'+esc(r.id)+':out"'+(manualClockBusy?" disabled":"")+'>'+esc(oc("deleteOut"))+'</button>':"")+'</div>':"";
       var recorder=recordedByName(r);
       var photos=clockPhotoPaths(r);
       return '<article class="clockRecord'+((r.auto_clock_out||r.punch_delayed)?' autoClockOut':'')+'"><div class="clockRecordHead"><strong dir="ltr">'+esc(r.record_date||"")+'</strong><strong dir="ltr">'+(h==null?"—":h.toFixed(2))+' '+esc(t("clockHours"))+'</strong></div>'+
@@ -5164,7 +5311,7 @@
     var net=base+commission-deductions+additions;
     var range=clockRange(o);
     var branchName={}; (branchRows||[]).forEach(function(b){branchName[b.id]=b.name;});
-    var salesFiltered=sales.filter(function(r){
+    var salesFiltered=sales.slice().sort(recordNewestFirst).filter(function(r){
       return reportSearchMatch(reportSearchSales,
         [r.invoice||""].concat(reportDateParts(r.record_date))
         .concat([String(payNum(r.amount)),branchName[r.branch_id]||"",reportPersonName(o)]));});
@@ -5636,7 +5783,7 @@
         esc(t("cancelEdit"))+'</button>':"")+
       '</section>';
   }
-  function saveManualClock(){
+  async function saveManualClock(){
     var o=activeOrg();
     if(!o||!canManualClock(o)||manualClockBusy)return;
     var reportMode=orgTab==="report";
@@ -5652,8 +5799,9 @@
       fieldError("manualClockDate",t("manualClockDateRequired"));return;}
     if(!/^\d{2}:\d{2}$/.test(tin)){
       fieldError("manualClockIn",t("manualClockTimeRequired"));return;}
-    if(!/^\d{2}:\d{2}$/.test(tout)){
+    if(tout&&!/^\d{2}:\d{2}$/.test(tout)){
       fieldError("manualClockOut",t("manualClockTimeRequired"));return;}
+    if(!tout&&!await askConfirm(oc("emptyOut")))return;
     if(branchScopeRows().length&&!branchId){
       fieldError("manualClockBranch",t("branchPickOne"));return;}
     if(reportMode){reportPersonId=person;rememberReportPerson(o,person);}
@@ -5667,7 +5815,8 @@
         person,branchId,date,tin,tout):
       WGSupa.saveManualClock(person,branchId,date,tin,tout);
     job.then(function(){
-      editingManualClockId="";manualClockBusy=false;msgSeq++;
+      editingManualClockId="";manualClockBusy=false;
+      memberFoldOpen.memberManualClockFold=false;msgSeq++;
       msg=t("manualClockSaved");msgErr=false;
       lastActionSection="manualClockCard";
       if(reportMode)reportPersonId=person;
@@ -5678,6 +5827,21 @@
     }).then(function(){if(reportMode)reportPersonId=person;render();})
     .catch(function(e){
       if(reportMode)reportPersonId=person;
+      manualClockBusy=false;msgSeq++;msg=friendly(e);msgErr=true;
+      lastActionSection="manualClockCard";render();});
+  }
+  async function deleteClockPunch(id,kind){
+    var o=activeOrg();
+    if(!o||!canManualClock(o)||manualClockBusy||
+       !await askConfirm(oc(kind==="in"?"deleteInConfirm":"deleteOutConfirm")))return;
+    manualClockBusy=true;render();
+    WGSupa.deleteClockPunch(id,kind).then(function(){
+      if(editingManualClockId===id)editingManualClockId="";
+      manualClockBusy=false;msgSeq++;
+      msg=t("manualClockDeleted");msgErr=false;
+      lastActionSection="manualClockCard";
+      return Promise.all([loadManualClockTargets(),loadClockRows()]);
+    }).then(render).catch(function(e){
       manualClockBusy=false;msgSeq++;msg=friendly(e);msgErr=true;
       lastActionSection="manualClockCard";render();});
   }
@@ -9975,6 +10139,7 @@
       render();};});
     Array.prototype.forEach.call(root.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");if(orgTab==="report"){memberFoldOpen.reportFinancialReportsFold=true;reportClockOpen=true;}else if(orgTab==="definitions"){memberFoldOpen.orgMembersFold=true;memberFoldOpen.memberClockFold=true;memberFoldOpen.memberManualClockFold=true;}render();scrollToEditSelector("#manualClockCard");};});
     Array.prototype.forEach.call(root.querySelectorAll("[data-delete-manual-clock]"),function(btn){btn.onclick=function(){deleteManualClock(btn.getAttribute("data-delete-manual-clock"));};});
+    Array.prototype.forEach.call(root.querySelectorAll("[data-delete-clock-punch]"),function(btn){btn.onclick=function(){var v=btn.getAttribute("data-delete-clock-punch").split(":");deleteClockPunch(v[0],v[1]);};});
     Array.prototype.forEach.call(root.querySelectorAll("[data-clock-map]"),function(btn){btn.onclick=function(){
       openSharedMapView({
         title:btn.getAttribute("data-clock-map-title")||t("viewOnMap"),
@@ -10507,9 +10672,9 @@
         });
         render(); return;
       }
-      if(id==="ownerClockOrg"){ownerClock.orgId=item.getAttribute("data-choice-value");ownerClock.branches=[];ownerClock.branchId="";ownerClock.members=[];ownerClock.memberId="";ownerClock.records=[];ownerClock.recordId="";ownerClock.loadedOrg="";ownerClock.loadedMember="";ownerClockFillFromRecord(null);ownerClock.msg="";ownerClock.shown=10;render();loadOwnerClockOrg();return;}
+      if(id==="ownerClockOrg"){ownerClock.orgTouched=true;ownerClock.period="";ownerClock.offset=0;ownerClock.orgId=item.getAttribute("data-choice-value");ownerClock.branches=[];ownerClock.branchId="";ownerClock.members=[];ownerClock.memberId="";ownerClock.records=[];ownerClock.recordId="";ownerClock.loadedOrg="";ownerClock.loadedMember="";ownerClockFillFromRecord(null);ownerClock.msg="";ownerClock.shown=10;render();loadOwnerClockOrg();return;}
       if(id==="ownerClockBranch"){ownerClock.branchId=item.getAttribute("data-choice-value");ownerClock.msg="";render();return;}
-      if(id==="ownerClockMember"){ownerClock.memberId=item.getAttribute("data-choice-value");ownerClock.records=[];ownerClock.recordId="";ownerClock.loadedMember="";ownerClockFillFromRecord(null);ownerClock.msg="";ownerClock.shown=10;render();loadOwnerClockRecords();return;}
+      if(id==="ownerClockMember"){ownerClock.period="";ownerClock.offset=0;ownerClock.memberId=item.getAttribute("data-choice-value");ownerClock.records=[];ownerClock.recordId="";ownerClock.loadedMember="";ownerClockFillFromRecord(null);ownerClock.msg="";ownerClock.shown=10;render();loadOwnerClockRecords();return;}
       if(id==="payPeriodBranchChoice"){payPeriodBranchSel=item.getAttribute("data-choice-value");memberFoldOpen.payPeriodFold=true;render();return;}
       if(id==="branchKind"){ var w=document.getElementById("branchCustomWrap"); if(w) w.hidden=item.getAttribute("data-choice-value")!=="custom"; }
       if(id==="inviteRole") updateInvitePreview();

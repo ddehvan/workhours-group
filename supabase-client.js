@@ -1749,14 +1749,14 @@ var WGSupa = (function () {
                                date, clockIn, clockOut) {
       return req("POST", "/rest/v1/rpc/save_manual_clock", {
         p_membership: membershipId, p_branch: branchId || null,
-        p_date: date, p_in: clockIn, p_out: clockOut
+        p_date: date, p_in: clockIn, p_out: clockOut || null
       });
     },
     saveReportManualClock: function (membershipId, branchId,
                                      date, clockIn, clockOut) {
       return req("POST", "/rest/v1/rpc/save_report_manual_clock", {
         p_membership: membershipId, p_branch: branchId || null,
-        p_date: date, p_in: clockIn, p_out: clockOut
+        p_date: date, p_in: clockIn, p_out: clockOut || null
       });
     },
     updateReportManualClock: function (id, membershipId, branchId,
@@ -1764,7 +1764,7 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/update_report_manual_clock", {
         p_id: id, p_membership: membershipId,
         p_branch: branchId || null, p_date: date,
-        p_in: clockIn, p_out: clockOut
+        p_in: clockIn, p_out: clockOut || null
       });
     },
     listManualClock: function (orgId) {
@@ -1777,12 +1777,16 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/update_manual_clock", {
         p_id: id, p_membership: membershipId,
         p_branch: branchId || null, p_date: date,
-        p_in: clockIn, p_out: clockOut
+        p_in: clockIn, p_out: clockOut || null
       });
     },
     deleteManualClock: function (id) {
       return req("POST", "/rest/v1/rpc/delete_manual_clock",
         { p_id: id });
+    },
+    deleteClockPunch: function (id, kind) {
+      return req("POST", "/rest/v1/rpc/delete_clock_punch",
+        { p_id: id, p_kind: kind });
     },
     deletePayItem: function (id) {
       return req("POST", "/rest/v1/rpc/delete_pay_item",
