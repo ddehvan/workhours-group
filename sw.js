@@ -1,5 +1,5 @@
 "use strict";
-var CACHE = "workhours-group-v416";
+var CACHE = "workhours-group-v417";
 var SHELL = ["./", "index.html", "styles.css", "langnames.js", "app.js", "supabase-config.js", "supabase-client.js",
   "auth.js", "restore-backup.js", "password-policy.js", "profile-fields.js", "invite-template.js", "org-search.js", "member-search.js", "personal-settings.js", "manifest.webmanifest", "wallet-loading-mint.json", "wallet-loading-sky.json", "wallet-loading-sunny.json", "wallet-loading-lavender.json", "wallet-loading-rose.json", "wallet-loading-turquoise.json", "wallet-loading-purple.json", "wallet-loading-sunset.json", "wallet-loading-pink.json", "wallet-loading-gold.json", "wallet-loading-forest.json", "wallet-loading-ocean.json", "wallet-loading-gray.json", "wallet-loading-night.json", "icon.svg", "icon-maskable.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 function fetchWithTimeout(request, ms) {
@@ -16,9 +16,9 @@ self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     /* One failed asset must not block the whole update forever. */
     return Promise.all(SHELL.map(function (path) {
-      /* 5.82: c.add() may precache the stale GitHub Pages HTTP
+      /* 5.83: c.add() may precache the stale GitHub Pages HTTP
          copy; always fetch the shell no-store. */
-      return fetch(path, { cache: "no-store" }).then(function (r) {
+      return fetch(path + (path.indexOf("?")<0?"?wg-v=5.83":"&wg-v=5.83"), { cache: "no-store" }).then(function (r) {
         if (r && r.ok) return c.put(path, r);
       }).catch(function () {});
     }));
@@ -28,7 +28,18 @@ self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return k.indexOf("workhours-group-v") === 0 && k !== CACHE; })
       .map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+  }).then(function () { return self.clients.claim(); }).then(function () {
+    /* 5.83: old page JS could drop controllerchange reload
+       (60s guard/busy) and strand phone on old version.
+       New worker navigates clients itself, once per version. */
+    return self.clients.matchAll({ type: "window" }).then(function (cs) {
+      return Promise.all(cs.map(function (c) {
+        if (c.url.indexOf("wg-updated=5.83") >= 0) return null;
+        var u = new URL(c.url); u.searchParams.set("wg-updated", "5.83");
+        return c.navigate(u.href).catch(function () {});
+      }));
+    });
+  }));
 });
 self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
@@ -43,7 +54,7 @@ self.addEventListener("fetch", function (e) {
     return;
   }
   if (e.request.mode === "navigate") {
-    e.respondWith(fetchWithTimeout(e.request, 4000).then(function (r) {
+    e.respondWith(fetchWithTimeout(e.request, 15000).then(function (r) {
       var copy = r.clone();
       caches.open(CACHE).then(function (c) { c.put("index.html", copy); });
       return r;
@@ -54,7 +65,7 @@ self.addEventListener("fetch", function (e) {
      Stale-while-revalidate mixed versions on the phone (new version label
      with old auth.js), which hid fixes like the pending-invite scoping. */
   if (/\.(js|css|html|webmanifest)$/.test(url.pathname)) {
-    e.respondWith(fetchWithTimeout(e.request, 4000).then(function (r) {
+    e.respondWith(fetchWithTimeout(e.request, 15000).then(function (r) {
       if (r && r.ok) {
         var copy = r.clone();
         caches.open(CACHE).then(function (c) { c.put(e.request, copy); });

@@ -1365,7 +1365,7 @@
     var finish=function(){ if(done)return; done=true;
       fullLoadingCount=Math.max(0,fullLoadingCount-1);
       syncGlobalLoading(); };
-    /* 5.82 hard cap: a lost completion can never strand the wallet. */
+    /* 5.83 hard cap: a lost completion can never strand the wallet. */
     setTimeout(finish, 15000);
     return finish;
   }
@@ -1434,7 +1434,7 @@
     var smallLoading = !updateWallet &&
       !!(networkLoading || localLoadingBusy());
     var loadingActive = fullLoading || smallLoading;
-    /* 5.82 wallet watchdog: whatever flag leaked (network count,
+    /* 5.83 wallet watchdog: whatever flag leaked (network count,
        busy flag, unrevealed restore), the overlay auto-dismisses
        after 15s continuous display instead of sitting over the
        page (Davoud screenshot, wallet stuck over تعاریف). */
@@ -11468,7 +11468,7 @@
        Davoud Dec 27: on return to the app the refresh must land
        within about 2 seconds once the new version is served. */
     var unsafe = updateUnsafeToReload();
-    /* 5.82: a leaked busy/loading flag must not block the update
+    /* 5.83: a leaked busy/loading flag must not block the update
        forever; after 15s pending, only a real modal/camera blocks. */
     if (unsafe && pendingUpdateSince &&
         Date.now() - pendingUpdateSince > 15000 &&
@@ -11497,7 +11497,7 @@
     updateRestoreRevealed = false;
     if (typeof syncGlobalLoading === "function") syncGlobalLoading();
     requestAnimationFrame(function () {
-      setTimeout(function () { location.reload(); }, 30);
+      setTimeout(function () { location.replace(location.pathname + "?wg-updated=" + encodeURIComponent(nextVersion)); }, 30);
     });
   }
   function fetchVersionText(path, ctrl) {
