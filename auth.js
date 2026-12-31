@@ -2436,9 +2436,9 @@
      re-stamped and compressed exactly like app clock photos
      (max dimension 640, JPEG 0.62, same band/font/inset). */
   var OWNER_CLOCK_STR={
-    en:{title:"Record and edit clock in/out",org:"Organization",branch:"Department",allBranches:"All departments",member:"Person",filter:"Filter records (date or department)",records:"Clock records",edit:"Edit",newRecord:"New record",inTitle:"Clock in",outTitle:"Clock out",date:"Date",time:"Time",lat:"Latitude",lng:"Longitude",front:"Front camera photo",selfie:"Selfie photo",save:"Save",saved:"Saved.",needMember:"Choose the person first.",needBranch:"Choose the department.",needIn:"Enter clock-in date and time.",emptyOut:"Clock-out is empty. Save without clock-out?",delete:"Delete",deleteIn:"Delete clock in",deleteOut:"Delete clock out",deleteInConfirm:"Delete this clock in?",deleteOutConfirm:"Delete this clock out?",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record."},
-    fa:{title:"ثبت و اصلاح ورود و خروج",org:"مجموعه",branch:"بخش",allBranches:"همه بخش‌ها",member:"شخص",filter:"فیلتر رکوردها (تاریخ یا بخش)",records:"رکوردهای ورود و خروج",edit:"ویرایش",newRecord:"رکورد جدید",inTitle:"ورود",outTitle:"خروج",date:"تاریخ",time:"ساعت",lat:"عرض جغرافیایی",lng:"طول جغرافیایی",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره",saved:"ذخیره شد.",needMember:"اول شخص را انتخاب کنید.",needBranch:"بخش را انتخاب کنید.",needIn:"تاریخ و ساعت ورود را وارد کنید.",emptyOut:"ساعت خروج خالی است. بدون خروج ذخیره شود؟",delete:"حذف",deleteIn:"حذف ورود",deleteOut:"حذف خروج",deleteInConfirm:"این ورود حذف شود؟",deleteOutConfirm:"این خروج حذف شود؟",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"رکوردی نیست."},
-    tr:{title:"Giriş çıkış kaydet ve düzelt",org:"Kuruluş",branch:"Departman",allBranches:"Tüm departmanlar",member:"Kişi",filter:"Kayıtları filtrele (tarih veya departman)",records:"Giriş çıkış kayıtları",edit:"Düzenle",newRecord:"Yeni kayıt",inTitle:"Giriş",outTitle:"Çıkış",date:"Tarih",time:"Saat",lat:"Enlem",lng:"Boylam",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Kaydet",saved:"Kaydedildi.",needMember:"Önce kişiyi seçin.",needBranch:"Departmanı seçin.",needIn:"Giriş tarih ve saatini girin.",emptyOut:"Çıkış saati boş. Çıkışsız kaydedilsin mi?",delete:"Sil",deleteIn:"Girişi sil",deleteOut:"Çıkışı sil",deleteInConfirm:"Bu giriş silinsin mi?",deleteOutConfirm:"Bu çıkış silinsin mi?",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Kayıt yok."}};
+    en:{title:"Record and edit clock in/out",org:"Organization",branch:"Department",allBranches:"All departments",member:"Person",filter:"Filter records (date or department)",records:"Clock records",edit:"Edit",newRecord:"New record",inTitle:"Clock in",outTitle:"Clock out",date:"Date",time:"Time",lat:"Latitude",lng:"Longitude",front:"Front camera photo",selfie:"Selfie photo",save:"Save",saved:"Saved.",needMember:"Choose the person first.",needBranch:"Choose the department.",needIn:"Enter clock-in date and time.",emptyOut:"Clock-out is empty. Save without clock-out?",keepPhoto:"An existing photo is saved. Leave the photo empty to keep it unchanged.",delete:"Delete",deleteIn:"Delete clock in",deleteOut:"Delete clock out",deleteInConfirm:"Delete this clock in?",deleteOutConfirm:"Delete this clock out?",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record."},
+    fa:{title:"ثبت و اصلاح ورود و خروج",org:"مجموعه",branch:"بخش",allBranches:"همه بخش‌ها",member:"شخص",filter:"فیلتر رکوردها (تاریخ یا بخش)",records:"رکوردهای ورود و خروج",edit:"ویرایش",newRecord:"رکورد جدید",inTitle:"ورود",outTitle:"خروج",date:"تاریخ",time:"ساعت",lat:"عرض جغرافیایی",lng:"طول جغرافیایی",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره",saved:"ذخیره شد.",needMember:"اول شخص را انتخاب کنید.",needBranch:"بخش را انتخاب کنید.",needIn:"تاریخ و ساعت ورود را وارد کنید.",emptyOut:"ساعت خروج خالی است. بدون خروج ذخیره شود؟",keepPhoto:"عکس قبلی هست؛ اگر عکس جدید ندهی همان عکس می‌ماند.",delete:"حذف",deleteIn:"حذف ورود",deleteOut:"حذف خروج",deleteInConfirm:"این ورود حذف شود؟",deleteOutConfirm:"این خروج حذف شود؟",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"رکوردی نیست."},
+    tr:{title:"Giriş çıkış kaydet ve düzelt",org:"Kuruluş",branch:"Departman",allBranches:"Tüm departmanlar",member:"Kişi",filter:"Kayıtları filtrele (tarih veya departman)",records:"Giriş çıkış kayıtları",edit:"Düzenle",newRecord:"Yeni kayıt",inTitle:"Giriş",outTitle:"Çıkış",date:"Tarih",time:"Saat",lat:"Enlem",lng:"Boylam",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Kaydet",saved:"Kaydedildi.",needMember:"Önce kişiyi seçin.",needBranch:"Departmanı seçin.",needIn:"Giriş tarih ve saatini girin.",emptyOut:"Çıkış saati boş. Çıkışsız kaydedilsin mi?",keepPhoto:"Kayıtlı fotoğraf var. Değiştirmemek için fotoğrafı boş bırakın.",delete:"Sil",deleteIn:"Girişi sil",deleteOut:"Çıkışı sil",deleteInConfirm:"Bu giriş silinsin mi?",deleteOutConfirm:"Bu çıkış silinsin mi?",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Kayıt yok."}};
   function oc(k){var l=lang();return (OWNER_CLOCK_STR[l]&&OWNER_CLOCK_STR[l][k])||OWNER_CLOCK_STR.en[k]||k;}
   function ocSide(){return {date:"",time:"",lat:"",lng:"",frontName:"",selfieName:""};}
   var ownerClock={orgId:"",branches:[],branchId:"",members:[],memberId:"",
@@ -2514,17 +2514,35 @@
      (date, clock-in, clock-out, department, save, cancel) and
      the manager's ساعت‌های ورود و خروج table copied as-is;
      only location and front+selfie photos are added. */
+  /* 5.99 (Davoud Dec 31): map for BOTH sides, built from the
+     lat/lng typed beside it; an existing photo with an empty
+     file input stays exactly as it was. */
+  function ownerClockMapHtml(side){
+    var s=side==="in"?ownerClock.inSide:ownerClock.outSide;
+    var p="ownerClock"+(side==="in"?"In":"Out");
+    var lat=Number(s.lat),lng=Number(s.lng);
+    var valid=s.lat!==""&&s.lng!==""&&isFinite(lat)&&isFinite(lng)&&
+      lat>=-90&&lat<=90&&lng>=-180&&lng<=180;
+    return '<div id="'+p+'MapWrap"'+(valid?"":" hidden")+'>'+
+      clockMapHtml(valid?lat:0,valid?lng:0,
+        t(side==="in"?"mapIn":"mapOut"),ownerClock.branchId)+'</div>';
+  }
   function ownerClockExtraHtml(side,title){
     var s=side==="in"?ownerClock.inSide:ownerClock.outSide;
     var p="ownerClock"+(side==="in"?"In":"Out");
+    var rec=ownerClockRecord();
+    var existingPhoto=rec?(side==="in"?
+      rec.clock_in_photo_path:rec.clock_out_photo_path):null;
     return '<h3>'+esc(title)+'</h3>'+
       '<label class="f" for="'+p+'Lat">'+esc(oc("lat"))+'</label>'+
       '<input id="'+p+'Lat" type="text" inputmode="decimal" dir="ltr" value="'+esc(s.lat)+'">'+
       '<label class="f" for="'+p+'Lng">'+esc(oc("lng"))+'</label>'+
       '<input id="'+p+'Lng" type="text" inputmode="decimal" dir="ltr" value="'+esc(s.lng)+'">'+
+      ownerClockMapHtml(side)+
       '<label class="f" for="'+p+'Front">'+esc(oc("front"))+'</label>'+
       '<input id="'+p+'Front" type="file" accept="image/*">'+
-      (s.frontName?'<p class="small">'+esc(s.frontName)+'</p>':"")+
+      (s.frontName?'<p class="small">'+esc(s.frontName)+'</p>':
+        (existingPhoto?'<p class="small">'+esc(oc("keepPhoto"))+'</p>':""))+
       '<label class="f" for="'+p+'Selfie">'+esc(oc("selfie"))+'</label>'+
       '<input id="'+p+'Selfie" type="file" accept="image/*">'+
       (s.selfieName?'<p class="small">'+esc(s.selfieName)+'</p>':"");
@@ -2553,10 +2571,6 @@
       '<input id="ownerClockOut" type="time" value="'+
       esc(ownerClock.outSide.time)+'">'+
       branchHtml+
-      (editing?'<div class="clockEditMaps">'+
-        clockMapHtml(editing.clock_in_lat!=null?editing.clock_in_lat:(!editing.clock_out?editing.lat:null),editing.clock_in_lng!=null?editing.clock_in_lng:(!editing.clock_out?editing.lng:null),t("mapIn"),editing.branch_id)+
-        clockMapHtml(editing.clock_out_lat!=null?editing.clock_out_lat:(editing.clock_out?editing.lat:null),editing.clock_out_lng!=null?editing.clock_out_lng:(editing.clock_out?editing.lng:null),t("mapOut"),editing.branch_id)+
-        '</div>':"")+
       ownerClockExtraHtml("in",oc("inTitle"))+
       ownerClockExtraHtml("out",oc("outTitle"))+
       '<button class="bigBtn teal" id="ownerClockSaveBtn" type="button"'+
@@ -2935,6 +2949,12 @@
       ownerClock.orgId+"/"+ownerClock.memberId+"/"+Date.now()+"-in.jpg";
     var outPath=rec&&rec.clock_out_photo_path?rec.clock_out_photo_path:
       ownerClock.orgId+"/"+ownerClock.memberId+"/"+Date.now()+"-out.jpg";
+    /* Empty file input in edit: keep the existing photo path
+       untouched; only a newly chosen front photo replaces it. */
+    var keepInPhoto=!ownerClockFiles.inFront&&rec?
+      rec.clock_in_photo_path||null:null;
+    var keepOutPhoto=!ownerClockFiles.outFront&&rec?
+      rec.clock_out_photo_path||null:null;
     var jobs=[];
     if(ownerClockFiles.inFront)jobs.push(
       ownerClockStampBlob("in",false).then(function(blob){
@@ -2950,10 +2970,9 @@
         inS.lng===""?null:Number(inS.lng),
         outS.lat===""?null:Number(outS.lat),
         outS.lng===""?null:Number(outS.lng),
-        ownerClockFiles.inFront?inPath:
-          (rec?rec.clock_in_photo_path||null:null),
+        ownerClockFiles.inFront?inPath:keepInPhoto,
         outWhen?(ownerClockFiles.outFront?outPath:
-          (rec?rec.clock_out_photo_path||null:null)):null);
+          keepOutPhoto):null);
     }).then(function(rows){
       var saved=Array.isArray(rows)?rows[0]:rows;
       ownerClock.busy=false;ownerClock.msg=oc("saved");
@@ -3044,7 +3063,18 @@
       if(timeEl)timeEl.onchange=function(){s.time=timeEl.value;};
       ["Lat","Lng"].forEach(function(k){
         var el=document.getElementById(p+k);
-        if(el)el.onchange=function(){s[k.toLowerCase()]=el.value;};});
+        if(el)el.oninput=function(){
+          s[k.toLowerCase()]=el.value;
+          var wrap=document.getElementById(p+"MapWrap");
+          if(!wrap)return;
+          var lat=Number(s.lat),lng=Number(s.lng);
+          var valid=s.lat!==""&&s.lng!==""&&isFinite(lat)&&
+            isFinite(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180;
+          wrap.hidden=!valid;
+          var btn=wrap.querySelector("[data-clock-map]");
+          if(btn&&valid){
+            btn.setAttribute("data-clock-map-lat",lat);
+            btn.setAttribute("data-clock-map-lng",lng);}};});
       var front=document.getElementById(p+"Front");
       if(front)front.onchange=function(){
         ownerClockFiles[side+"Front"]=front.files&&front.files[0]||null;

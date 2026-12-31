@@ -1,0 +1,14 @@
+"use strict";const assert=require("assert"),fs=require("fs"),path=require("path");const auth=fs.readFileSync(path.join(__dirname,"..","auth.js"),"utf8");let n=0;const ok=(c,m)=>{assert.ok(c,m);n++};
+ok(auth.includes("function ownerClockMapHtml(side)"),"owner map per side");
+ok(auth.includes('t(side==="in"?"mapIn":"mapOut")'),"in and out map labels");
+ok(auth.includes("ownerClockMapHtml(side)+"),"map rendered in extra section");
+ok(auth.includes('wrap.hidden=!valid'),"map appears when coords valid");
+ok(auth.includes('btn.setAttribute("data-clock-map-lat",lat)'),"map follows typed lat");
+ok(auth.includes('btn.setAttribute("data-clock-map-lng",lng)'),"map follows typed lng");
+ok(auth.includes("var keepInPhoto=!ownerClockFiles.inFront&&rec?"),"empty in file keeps photo");
+ok(auth.includes("var keepOutPhoto=!ownerClockFiles.outFront&&rec?"),"empty out file keeps photo");
+ok(auth.includes("ownerClockFiles.inFront?inPath:keepInPhoto"),"in save keeps existing path");
+ok(auth.includes("keepOutPhoto):null"),"out save keeps existing path");
+ok(auth.includes('oc("keepPhoto")'),"keep-photo note shown");
+ok((auth.match(/clockEditMaps/g)||[]).length===1,"old owner edit maps removed, manager kept");
+console.log("owner-map-keep-photo-599",n,"passed");
