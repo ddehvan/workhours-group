@@ -4,8 +4,8 @@ const root=path.join(__dirname,".."),dev=root.includes("workhours-group-dev");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const auth=read("auth.js"),index=read("index.html"),sw=read("sw.js");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(index.includes(dev?"DEV 3.93":"Version 5.85"),"version label");
-ok(sw.includes(dev?"workhours-group-dev-v287":"workhours-group-v419"),"cache bumped");
+ok(index.includes(dev?"DEV 3.94":"Version 5.86"),"version label");
+ok(sw.includes(dev?"workhours-group-dev-v288":"workhours-group-v420"),"cache bumped");
 ok(index.includes("retrySwReload"),"controllerchange reload retried, never dropped");
 ok(!index.includes("if (document.hidden || Date.now() - last < 60000) return;"),"60s guard no longer drops reload");
 ok(index.includes("}, 2000);"),"SW update check every 2s while active");

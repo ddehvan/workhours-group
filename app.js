@@ -1,12 +1,12 @@
 "use strict";
 /* Header title/version + app language selector. Data lives in auth.js
    (Supabase). */
-var WG_APP_VERSION = "5.85";
+var WG_APP_VERSION = "5.86";
 var WG_LANG_ORDER = ["en","fr","tr","fa","az","es","ru","ar","pa","hi","zh","it","tl","uk"];
 var WG_HEADER = {
   "en": {
     "title": "Work Hours Group",
-    "version": "Version 5.77",
+    "version": "Version {version}",
     "search": "Search",
     "close": "Close",
     "clear": "Clear",
@@ -14,7 +14,7 @@ var WG_HEADER = {
   },
   "fr": {
     "title": "Heures de travail de groupe",
-    "version": "Version 5.77",
+    "version": "Version {version}",
     "search": "Rechercher",
     "close": "Fermer",
     "clear": "Effacer",
@@ -22,7 +22,7 @@ var WG_HEADER = {
   },
   "tr": {
     "title": "Grup Çalışma Saatleri",
-    "version": "Versiyon 5.77",
+    "version": "Versiyon {version}",
     "search": "Ara",
     "close": "Kapat",
     "clear": "Temizle",
@@ -30,7 +30,7 @@ var WG_HEADER = {
   },
   "fa": {
     "title": "ساعت کاری گروهی",
-    "version": "ورژن 5.77",
+    "version": "ورژن {version}",
     "search": "جستجو",
     "close": "بستن",
     "clear": "پاک کردن",
@@ -38,7 +38,7 @@ var WG_HEADER = {
   },
   "az": {
     "title": "Qrup iş saatları",
-    "version": "Versiya 5.77",
+    "version": "Versiya {version}",
     "search": "Axtar",
     "close": "Bağla",
     "clear": "Təmizlə",
@@ -46,7 +46,7 @@ var WG_HEADER = {
   },
   "es": {
     "title": "Horas de trabajo en grupo",
-    "version": "Versión 5.77",
+    "version": "Versión {version}",
     "search": "Buscar",
     "close": "Cerrar",
     "clear": "Borrar",
@@ -54,7 +54,7 @@ var WG_HEADER = {
   },
   "ru": {
     "title": "Групповые рабочие часы",
-    "version": "Версия 5.77",
+    "version": "Версия {version}",
     "search": "Поиск",
     "close": "Закрыть",
     "clear": "Очистить",
@@ -62,7 +62,7 @@ var WG_HEADER = {
   },
   "ar": {
     "title": "ساعات العمل الجماعية",
-    "version": "الإصدار 5.77",
+    "version": "الإصدار {version}",
     "search": "بحث",
     "close": "إغلاق",
     "clear": "مسح",
@@ -70,7 +70,7 @@ var WG_HEADER = {
   },
   "pa": {
     "title": "ਸਮੂਹ ਕੰਮ ਦੇ ਘੰਟੇ",
-    "version": "ਸੰਸਕਰਣ 5.77",
+    "version": "ਸੰਸਕਰਣ {version}",
     "search": "ਖੋਜੋ",
     "close": "ਬੰਦ ਕਰੋ",
     "clear": "ਸਾਫ਼ ਕਰੋ",
@@ -78,7 +78,7 @@ var WG_HEADER = {
   },
   "hi": {
     "title": "समूह कार्य घंटे",
-    "version": "संस्करण 5.77",
+    "version": "संस्करण {version}",
     "search": "खोजें",
     "close": "बंद करें",
     "clear": "साफ़ करें",
@@ -86,7 +86,7 @@ var WG_HEADER = {
   },
   "zh": {
     "title": "团队工作时间",
-    "version": "版本 5.77",
+    "version": "版本 {version}",
     "search": "搜索",
     "close": "关闭",
     "clear": "清除",
@@ -94,7 +94,7 @@ var WG_HEADER = {
   },
   "it": {
     "title": "Ore di lavoro di gruppo",
-    "version": "Versione 5.77",
+    "version": "Versione {version}",
     "search": "Cerca",
     "close": "Chiudi",
     "clear": "Cancella",
@@ -102,7 +102,7 @@ var WG_HEADER = {
   },
   "tl": {
     "title": "Oras ng trabaho ng grupo",
-    "version": "Bersyon 5.77",
+    "version": "Bersyon {version}",
     "search": "Maghanap",
     "close": "Isara",
     "clear": "I-clear",
@@ -110,7 +110,7 @@ var WG_HEADER = {
   },
   "uk": {
     "title": "Групові робочі години",
-    "version": "Версія 5.77",
+    "version": "Версія {version}",
     "search": "Пошук",
     "close": "Закрити",
     "clear": "Очистити",
@@ -139,7 +139,7 @@ function wgRenderHeader(){
   document.documentElement.lang = wgLang;
   document.documentElement.dir = (wgLang==="fa"||wgLang==="ar") ? "rtl" : "ltr";
   document.getElementById("appTitle").textContent = h.title;
-  document.getElementById("versionLabel").textContent = h.version;
+  document.getElementById("versionLabel").textContent = h.version.replace("{version}", WG_APP_VERSION);
   document.getElementById("installBtn").textContent = h.install;
   document.getElementById("langSheetClose").setAttribute("aria-label",h.close);
   document.getElementById("langSearchClear").setAttribute("aria-label",h.clear);
