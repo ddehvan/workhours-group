@@ -2527,6 +2527,9 @@
       clockMapHtml(valid?lat:0,valid?lng:0,
         t(side==="in"?"mapIn":"mapOut"),ownerClock.branchId)+'</div>';
   }
+  /* 6.02 (Davoud Dec 31): lat/lng use inputmode text, not
+     decimal -- the Android decimal pad has no minus key, so
+     a negative longitude could not be typed. */
   function ownerClockExtraHtml(side,title){
     var s=side==="in"?ownerClock.inSide:ownerClock.outSide;
     var p="ownerClock"+(side==="in"?"In":"Out");
@@ -2535,9 +2538,9 @@
       rec.clock_in_photo_path:rec.clock_out_photo_path):null;
     return '<h3>'+esc(title)+'</h3>'+
       '<label class="f" for="'+p+'Lat">'+esc(oc("lat"))+'</label>'+
-      '<input id="'+p+'Lat" type="text" inputmode="decimal" dir="ltr" value="'+esc(s.lat)+'">'+
+      '<input id="'+p+'Lat" type="text" inputmode="text" autocomplete="off" pattern="-?[0-9]*[.]?[0-9]*" dir="ltr" value="'+esc(s.lat)+'">'+
       '<label class="f" for="'+p+'Lng">'+esc(oc("lng"))+'</label>'+
-      '<input id="'+p+'Lng" type="text" inputmode="decimal" dir="ltr" value="'+esc(s.lng)+'">'+
+      '<input id="'+p+'Lng" type="text" inputmode="text" autocomplete="off" pattern="-?[0-9]*[.]?[0-9]*" dir="ltr" value="'+esc(s.lng)+'">'+
       ownerClockMapHtml(side)+
       '<label class="f" for="'+p+'Front">'+esc(oc("front"))+'</label>'+
       '<input id="'+p+'Front" type="file" accept="image/*">'+
