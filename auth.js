@@ -2909,7 +2909,7 @@
      owner manual clock (Davoud Dec 31): max dimension 640,
      selfie inset 28% wide above a band of max(64,17% height),
      rgba(0,0,0,.72) band, same fonts/insets, JPEG 0.62. */
-  function stampClockPhotoBlob(main,mw,mh,selfie,sw,sh,line1,line2,rtl){
+  function stampClockPhotoBlob(main,mw,mh,selfie,sw,sh,line1,line2,rtl,mirrorSelfie){
     var scale=Math.min(1,640/Math.max(mw,mh));
     var w=Math.max(1,Math.round(mw*scale));
     var h=Math.max(1,Math.round(mh*scale));
@@ -2923,7 +2923,10 @@
       var ih=Math.round(iw*sh/sw);
       var ix=w-iw-16,iy=h-ih-band-12;
       ctx.fillStyle="#ffffff";ctx.fillRect(ix-4,iy-4,iw+8,ih+8);
-      ctx.drawImage(selfie,ix,iy,iw,ih);
+      if(mirrorSelfie){ctx.save();ctx.translate(ix+iw,iy);
+        ctx.scale(-1,1);ctx.drawImage(selfie,0,0,iw,ih);
+        ctx.restore();}
+      else ctx.drawImage(selfie,ix,iy,iw,ih);
     }
     ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h-band,w,band);
     ctx.fillStyle="#ffffff";ctx.textAlign=rtl?"right":"left";
@@ -2962,8 +2965,11 @@
       var mh=res[0].height||main.naturalHeight||main.height;
       var sw=selfie?(res[1].width||selfie.naturalWidth||selfie.width):0;
       var sh=selfie?(res[1].height||selfie.naturalHeight||selfie.height):0;
-      var photoLang=(branch&&branch.default_language)||
-        (rec&&(rec.branch_language||rec.org_language))||"en";
+      var ownerOrg=(spaces&&spaces.orgs||[]).find(function(o){
+        return o.id===ownerClock.orgId;})||null;
+      var photoLang=branchLanguageFor(branch,ownerOrg)||
+        (rec&&(rec.branch_language||rec.org_language))||
+        personalSettings().photoLang||"en";
       var words=CLOCK_STAMP_STR[photoLang]||CLOCK_STAMP_STR.en;
       var loc=(s.lat!==""&&s.lng!=="")?
         Number(s.lat).toFixed(6)+", "+Number(s.lng).toFixed(6):
@@ -2973,8 +2979,10 @@
       var line1=s.date+"  "+s.time+"  "+words[isOut?1:0]+"  "+place;
       var line2=loc?words[2]+": "+loc:"";
       var rtl=photoLang==="fa"||photoLang==="ar";
+      /* Punch selfie is the mirrored front camera; mirror
+         the owner selfie inset the same way. */
       return stampClockPhotoBlob(main,mw,mh,selfie,sw,sh,
-        line1,line2,rtl).then(function(blob){
+        line1,line2,rtl,true).then(function(blob){
         res.forEach(function(r){if(r&&r.url)
           URL.revokeObjectURL(r.url);
           if(r&&r.img&&r.img.close)r.img.close();});
