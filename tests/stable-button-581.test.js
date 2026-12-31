@@ -1,5 +1,5 @@
 "use strict";
-/* 5.83/DEV 3.89 Davoud: «با فشار دادن دکمه ها مطمعنا رفرش
+/* 5.84/DEV 3.89 Davoud: «با فشار دادن دکمه ها مطمعنا رفرش
    میشه و از حالت فعلی خارج میشه». Exact sequence: افزودن بخش
    open inside بخش‌ها, بخش‌ها closed, اعضای مجموعه > ورود و
    خروج open, press period/arrow/range/search/more. Those
@@ -10,7 +10,7 @@ const fs=require("fs"),path=require("path");
 const s=fs.readFileSync(path.join(__dirname,"..","auth.js"),"utf8");
 let n=0;function ok(c,m){n++;if(!c){console.error("FAIL",m);process.exit(1);}}
 ok(s.includes("function updateClockTableInPlace()"),"partial clock update exists");
-ok(s.includes('card.outerHTML=clockTableHtml(o,orgTab==="report")'),
+ok(s.includes('card.outerHTML=clockTableHtml(o,orgTab==="report",'),
   "only clock table replaced");
 ok(!s.includes("renderKeepingPeriodView(keep)"),
   "period buttons no longer full-render");

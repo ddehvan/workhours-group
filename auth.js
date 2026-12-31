@@ -2661,8 +2661,8 @@
           "memberManualClockFold",
           t(editingManualClockId?"manualClockEdit":"manualClock")+
           (!person.is_self?" · "+reportPersonName(o):""),
-          manualClockHtml(o,true,true),true):"")+
-        clockTableHtml(o);
+          manualClockHtml(o,true,true)):"")+
+        clockTableHtml(o,false,!!person.can_manage);
       /* Davoud Dec 23: گزارش حقوق و فروش is a report; it lives
          in گزارش, inside گزارش اعضای مجموعه, not in تعاریف. */
       salesBody=person.can_manage?saleFormHtml(o,true):"";
@@ -2683,9 +2683,10 @@
           accessBody):"")+
       ((financialEditBody||financialBody)?memberNestedFold(
         "memberFinancialEditFold",t("editFinancial"),
-        (financialEditBody?memberNestedFold(
+        (financialEditBody?(financialBody?memberNestedFold(
           "memberPaySettingsFold",ps("paySettings"),
-          financialEditBody,true):"")+financialBody):"")+
+          financialEditBody):'<h3>'+esc(ps("paySettings"))+'</h3>'+
+          financialEditBody):"")+financialBody):"")+
       (clockBody?memberNestedFold("memberClockFold",
         t("clockTitle"),clockBody):"")+
       (salesBody?memberNestedFold("memberSalesFold",
@@ -4378,7 +4379,7 @@
     var short={en:{range:"Range",day:"Daily",week:"Weekly",biweekly:"2 weeks",month:"Monthly",all:"All"},fa:{range:"بازه",day:"روزانه",week:"هفتگی",biweekly:"دو هفته",month:"ماهانه",all:"همه"},tr:{range:"Aralık",day:"Günlük",week:"Haftalık",biweekly:"2 hafta",month:"Aylık",all:"Tümü"}};
     return (short[lang()]&&short[lang()][period])||t(key);
   }
-  function clockTableHtml(o,viewOnly){
+  function clockTableHtml(o,viewOnly,foldInner){
     var range=clockRange(o), total=0;
     var branchName={}; (branchRows||[]).forEach(function(b){branchName[b.id]=b.name;});
     var person=selectedReportPerson(o);
@@ -4411,11 +4412,16 @@
         actions+'</article>';
     }).join("");
     if(!body) body='<p class="small">'+esc(reportSearchClock?t("reportNoMatch"):t("clockNone"))+'</p>';
-    return '<section class="card" id="clockTableCard"><details class="reportFold" id="reportClockDetails"'+(reportClockOpen?" open":"")+'><summary>'+reportHeading("h2",person.is_self?t("clockTable"):t("reportClockOf"),viewOnly||person.is_self?"":reportPersonName(o))+'<span class="reportFoldTotal" dir="ltr">'+total.toFixed(2)+' '+esc(t("clockHours"))+'</span></summary>'+
+    /* Davoud: «اگر داخل هر کادر لانه‌ای فقط یک کادر وجود داشته
+       باشد، کادر داخلی حذف شود» — report exception: inner fold replaces outer;
+       definitions has
+       ثبت دستی + ساعت‌ها (two), so this fold stays there. */
+    var clockHead=reportHeading("h3",person.is_self?t("clockTable"):t("reportClockOf"),viewOnly||person.is_self?"":reportPersonName(o))+'<span class="reportFoldTotal" dir="ltr">'+total.toFixed(2)+' '+esc(t("clockHours"))+'</span>';
+    return '<section class="card" id="clockTableCard">'+(foldInner?'<details class="reportFold" id="reportClockDetails"'+(reportClockOpen?" open":"")+'><summary>'+clockHead+'</summary>':'<div class="innerFoldHead">'+clockHead+'</div>')+
       (viewOnly?"":reportPeriodHtml(o))+reportSearchHtml("reportSearchClock",reportSearchClock,"reportSearchClock")+
       (reportSearchClock?'<p class="small">'+esc(t("reportMatchCount").replace("{count}",clockFiltered.length))+' · '+esc(t("reportFilteredHours"))+': <span dir="ltr">'+clockFilteredHours.toFixed(2)+'</span></p>':
         (clockPeriod==="all"?'<p class="small">'+esc(t("reportRecordCount").replace("{count}",clockRowsAll.length))+'</p>':""))+
-      '<div class="reportListScroll clockRecords" id="reportClockScroll">'+body+'</div>'+reportMoreHtml("clock",clockShown,clockFiltered.length)+'<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+'</span><strong dir="ltr">'+total.toFixed(2)+'</strong></div></div></details></section>';
+      '<div class="reportListScroll clockRecords" id="reportClockScroll">'+body+'</div>'+reportMoreHtml("clock",clockShown,clockFiltered.length)+'<div class="clockRecordTotal"><span>'+esc(t("clockTotal"))+'</span><strong dir="ltr">'+total.toFixed(2)+'</strong></div>'+(foldInner?'</details>':"")+'</section>';
   }
 
   function payNum(v){ var n=Number(v); return isFinite(n)?n:0; }
@@ -4845,8 +4851,8 @@
       reportMoreHtml(p+"s",shown,rowsAll.length);
     if(viewOnly)return '<section class="card" id="'+p+'Card">'+
       '<details class="reportFold" id="'+p+'Details"'+
-      ((isDed?reportDeductionsOpen:reportAdditionsOpen)?" open":"")+'>'+
-      '<summary>'+reportHeading("h3",title,"")+
+      ((isDed?reportDeductionsOpen:reportAdditionsOpen)?" open":"")+
+      '><summary>'+reportHeading("h3",title,"")+
       '<span class="reportFoldTotal" dir="ltr">'+
       esc(payMoney(o,periodTotal))+'</span></summary>'+list+
       '</details></section>';
@@ -4897,9 +4903,8 @@
         '</button>':"");
     return '<section class="card" id="'+p+'Card">'+
       '<details class="reportFold" id="'+p+'Details"'+
-      (((isDed?reportDeductionsOpen:reportAdditionsOpen)||editing)?
-        " open":"")+'>'+
-      '<summary>'+reportHeading("h3",title,
+      ((isDed?reportDeductionsOpen:reportAdditionsOpen)?" open":"")+
+      '><summary>'+reportHeading("h3",title,
         person.is_self?"":reportPersonName(o))+
       '<span class="reportFoldTotal" dir="ltr">'+
       esc(payMoney(o,periodTotal))+'</span></summary>'+
@@ -5235,10 +5240,12 @@
     return autoClockWarningsHtml(o)+memberNestedFold("reportFinancialReportsFold",
         t("financialReportsTitle"),
         reportPersonHtml(o)+reportPeriodHtml(o)+
-        memberNestedFold("reportClockFold",t("clockTitle"),
-          (editingManualClockId&&selectedReportPerson(o).can_manage?
-            manualClockHtml(o,true):"")+
-          clockTableHtml(o,true))+
+        /* Davoud exception here: «کادر داخلی را مستقیم جایگزین
+           کادر خارجی کن. کادر خارجی را حذف کن» — inner
+           ساعت‌های ورود و خروج fold replaces outer ورود و خروج. */
+        (editingManualClockId&&selectedReportPerson(o).can_manage?
+          manualClockHtml(o,true):"")+
+        clockTableHtml(o,true,true)+
         memberNestedFold("reportPayFold",
           t("reportPayOf"),
           ownPayReportHtml(o,"summary"))+
@@ -9320,7 +9327,7 @@
       var pc=document.getElementById("reportPeriodCard");
       if(pc)pc.outerHTML=reportPeriodHtml(o);
     }
-    card.outerHTML=clockTableHtml(o,orgTab==="report");
+    card.outerHTML=clockTableHtml(o,orgTab==="report",orgTab==="report"||(orgTab==="definitions"&&!!document.getElementById("memberManualClockFold")));
     bindClockControls(document);
     var nb=document.getElementById("reportClockScroll");
     if(nb){nb.scrollTop=boxTop;nb.scrollLeft=boxLeft;}
@@ -9389,7 +9396,7 @@
       else if(kind==="additions")reportAdditionsShown+=REPORT_PAGE;
       else reportSalesShown+=REPORT_PAGE;
       render();};});
-    Array.prototype.forEach.call(root.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");if(orgTab==="report"){memberFoldOpen.reportFinancialReportsFold=true;memberFoldOpen.reportClockFold=true;}else if(orgTab==="definitions"){memberFoldOpen.orgMembersFold=true;memberFoldOpen.memberClockFold=true;memberFoldOpen.memberManualClockFold=true;}render();scrollToEditSelector("#manualClockCard");};});
+    Array.prototype.forEach.call(root.querySelectorAll("[data-edit-manual-clock]"),function(btn){btn.onclick=function(){editingManualClockId=btn.getAttribute("data-edit-manual-clock");if(orgTab==="report"){memberFoldOpen.reportFinancialReportsFold=true;reportClockOpen=true;}else if(orgTab==="definitions"){memberFoldOpen.orgMembersFold=true;memberFoldOpen.memberClockFold=true;memberFoldOpen.memberManualClockFold=true;}render();scrollToEditSelector("#manualClockCard");};});
     Array.prototype.forEach.call(root.querySelectorAll("[data-delete-manual-clock]"),function(btn){btn.onclick=function(){deleteManualClock(btn.getAttribute("data-delete-manual-clock"));};});
     Array.prototype.forEach.call(root.querySelectorAll("[data-clock-map]"),function(btn){btn.onclick=function(){
       openSharedMapView({

@@ -87,17 +87,17 @@ ok(auth.includes("openFoldAncestors(el)"),"edit opens folds");
 /* Sale/manual-clock edit form opens in the report itself */
 ok(auth.includes("editingSaleId&&selectedReportPerson(o).can_manage?\n            saleFormHtml(o,true)"),
   "sale edit form inside report");
-ok(auth.includes("editingManualClockId&&selectedReportPerson(o).can_manage?\n            manualClockHtml(o,true)"),
+ok(auth.includes("editingManualClockId&&selectedReportPerson(o).can_manage?\n          manualClockHtml(o,true)"),
   "manual clock edit form inside report");
 ok(auth.includes("memberFoldOpen.reportSalesFold=true"),
   "sale edit opens sales fold");
-ok(auth.includes("memberFoldOpen.reportClockFold=true"),
+ok(auth.includes("reportClockOpen=true"),
   "manual clock edit opens clock fold");
 ok(!auth.includes('if(orgTab!=="report"&&selectedReportPerson(activeOrg()).is_self){orgTab="clock"'),
   "sale edit no longer abandons report");
 ok(auth.includes('if(orgTab==="report")scrollToEditSelector("#reportSalesFold")'),
   "sale cancel returns to sales list");
-ok(["5.83","3.89"].includes(version),"version bumped: "+version);
+ok(["5.84","3.89"].includes(version),"version bumped: "+version);
 
 /* Follow wording, not inherit (Davoud Dec 30) */
 ok(auth.includes('payPeriodInheritOrg:"Follow organization"'),"follow org en");

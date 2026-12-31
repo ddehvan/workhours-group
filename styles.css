@@ -815,3 +815,6 @@ details>summary:focus-visible{border-radius:14px}
 .clockRecord.autoClockOut{border-color:#e5484d;background:#fff1f1}
 .autoClockBadge{color:#b42318;font-weight:800}
 .autoWarningCard{border:2px solid #e5484d;background:#fff1f1}
+
+.innerFoldHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.innerFoldHead h3{margin:0}
