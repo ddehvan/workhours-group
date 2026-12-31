@@ -2543,11 +2543,11 @@
       '<input id="'+p+'Lng" type="text" inputmode="text" autocomplete="off" pattern="-?[0-9]*[.]?[0-9]*" dir="ltr" value="'+esc(s.lng)+'">'+
       ownerClockMapHtml(side)+
       '<label class="f" for="'+p+'Front">'+esc(oc("front"))+'</label>'+
-      '<input id="'+p+'Front" type="file" accept="image/*">'+
+      '<input id="'+p+'Front" type="file" accept="image/*,.heic,.heif">'+
       (s.frontName?'<p class="small">'+esc(s.frontName)+'</p>':
         (existingPhoto?'<p class="small">'+esc(oc("keepPhoto"))+'</p>':""))+
       '<label class="f" for="'+p+'Selfie">'+esc(oc("selfie"))+'</label>'+
-      '<input id="'+p+'Selfie" type="file" accept="image/*">'+
+      '<input id="'+p+'Selfie" type="file" accept="image/*,.heic,.heif">'+
       (s.selfieName?'<p class="small">'+esc(s.selfieName)+'</p>':"");
   }
   function ownerClockManualHtml(member){
@@ -2860,29 +2860,72 @@
       return new Date(guess.getTime()+(guess.getTime()-asUtc));
     }catch(e){return new Date(date+"T"+time+":00");}
   }
+  /* 6.04: Android picker photos (HEIF/large JPEG) can fail
+     plain Image decode and picker File handles can go stale
+     across re-renders, which blocked the whole owner save
+     with "image load failed". Decode via createImageBitmap
+     first, fall back to Image, and never let one photo
+     block saving the clock record. */
   function ownerClockLoadImage(file){
-    return new Promise(function(resolve,reject){
-      var url=URL.createObjectURL(file),img=new Image();
-      img.onload=function(){resolve({img:img,url:url});};
-      img.onerror=function(){URL.revokeObjectURL(url);
-        reject(new Error("image load failed"));};
-      img.src=url;
-    });
+    function viaImage(blob){
+      return new Promise(function(resolve,reject){
+        var url=URL.createObjectURL(blob),img=new Image();
+        img.onload=function(){resolve({img:img,url:url,
+          width:img.naturalWidth,height:img.naturalHeight});};
+        img.onerror=function(){URL.revokeObjectURL(url);
+          reject(new Error("image load failed: "+
+            (file&&file.name||"")+" "+(file&&file.type||"")));};
+        img.src=url;
+      });
+    }
+    if(window.createImageBitmap){
+      var attempt;
+      try{attempt=createImageBitmap(file,
+        {imageOrientation:"from-image"});}
+      catch(e){attempt=Promise.reject(e);}
+      return attempt.catch(function(){
+        return createImageBitmap(file);})
+      .then(function(bmp){return {img:bmp,url:null,
+        width:bmp.width,height:bmp.height};})
+      .catch(function(){return viaImage(file);});
+    }
+    return viaImage(file);
+  }
+  function ownerClockKeepFile(key,file){
+    ownerClockFiles[key]=file||null;
+    if(!file||!file.arrayBuffer)return;
+    /* Copy bytes into memory at selection time so the save
+       does not depend on the picker handle staying alive. */
+    file.arrayBuffer().then(function(buf){
+      if(ownerClockFiles[key]!==file)return;
+      var copy=new Blob([buf],
+        {type:file.type||"image/jpeg"});
+      try{Object.defineProperty(copy,"name",
+        {value:file.name||""});}catch(e){}
+      ownerClockFiles[key]=copy;
+    }).catch(function(){});
   }
   function ownerClockStampBlob(side,isOut){
     var s=isOut?ownerClock.outSide:ownerClock.inSide;
     var front=isOut?ownerClockFiles.outFront:ownerClockFiles.inFront;
     var selfieFile=isOut?ownerClockFiles.outSelfie:ownerClockFiles.inSelfie;
     var rec=ownerClockRecord(),branch=ownerClockBranch();
-    return Promise.all([ownerClockLoadImage(front),
-      selfieFile?ownerClockLoadImage(selfieFile):Promise.resolve(null)])
+    return Promise.all([
+      ownerClockLoadImage(front).catch(function(){return null;}),
+      selfieFile?ownerClockLoadImage(selfieFile)
+        .catch(function(){return null;}):Promise.resolve(null)])
     .then(function(res){
+      /* Undecodable front photo: upload the original file
+         as-is instead of failing the whole save. A failed
+         selfie is simply left out of the stamp. */
+      if(!res[0])return front;
       var main=res[0].img,selfie=res[1]&&res[1].img;
       /* Same compression as app clock photos: max dimension 640. */
-      var scale=Math.min(1,640/Math.max(main.naturalWidth,
-        main.naturalHeight));
-      var w=Math.max(1,Math.round(main.naturalWidth*scale));
-      var h=Math.max(1,Math.round(main.naturalHeight*scale));
+      var mw=res[0].width||main.naturalWidth||main.width;
+      var mh=res[0].height||main.naturalHeight||main.height;
+      var scale=Math.min(1,640/Math.max(mw,mh));
+      var w=Math.max(1,Math.round(mw*scale));
+      var h=Math.max(1,Math.round(mh*scale));
       var band=Math.max(64,Math.round(h*0.17));
       var canvas=document.createElement("canvas");
       canvas.width=w;canvas.height=h;
@@ -2890,7 +2933,9 @@
       ctx.drawImage(main,0,0,w,h);
       if(selfie){
         var iw=Math.round(w*0.28);
-        var ih=Math.round(iw*selfie.naturalHeight/selfie.naturalWidth);
+        var sw=res[1].width||selfie.naturalWidth||selfie.width;
+        var sh=res[1].height||selfie.naturalHeight||selfie.height;
+        var ih=Math.round(iw*sh/sw);
         var ix=w-iw-16,iy=h-ih-band-12;
         ctx.fillStyle="#ffffff";ctx.fillRect(ix-4,iy-4,iw+8,ih+8);
         ctx.drawImage(selfie,ix,iy,iw,ih);
@@ -2916,7 +2961,9 @@
         ctx.font="bold "+Math.max(18,Math.round(band*0.24))+"px sans-serif";
         ctx.fillText(line2,x,h-band*0.28,w-36);
       }else ctx.fillText(line1,x,h-band/2,w-36);
-      res.forEach(function(r){if(r)URL.revokeObjectURL(r.url);});
+      res.forEach(function(r){if(r&&r.url)
+        URL.revokeObjectURL(r.url);
+        if(r&&r.img&&r.img.close)r.img.close();});
       return new Promise(function(resolve,reject){
         canvas.toBlob(function(blob){
           if(blob)resolve(blob);
@@ -3087,12 +3134,14 @@
             btn.setAttribute("data-clock-map-lng",lng);}};});
       var front=document.getElementById(p+"Front");
       if(front)front.onchange=function(){
-        ownerClockFiles[side+"Front"]=front.files&&front.files[0]||null;
+        ownerClockKeepFile(side+"Front",
+          front.files&&front.files[0]||null);
         s.frontName=ownerClockFiles[side+"Front"]?
           ownerClockFiles[side+"Front"].name:"";};
       var selfie=document.getElementById(p+"Selfie");
       if(selfie)selfie.onchange=function(){
-        ownerClockFiles[side+"Selfie"]=selfie.files&&selfie.files[0]||null;
+        ownerClockKeepFile(side+"Selfie",
+          selfie.files&&selfie.files[0]||null);
         s.selfieName=ownerClockFiles[side+"Selfie"]?
           ownerClockFiles[side+"Selfie"].name:"";};
     });
