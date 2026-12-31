@@ -10,7 +10,7 @@ ok(auth.indexOf("html+=ownerClockTableHtml(member);")<auth.indexOf('memberNested
 // role translated in owner member selector
 ok(auth.includes("var role=roleLabelFor(ownerClockOrg(),m.role);"),"role translated");
 // current org members immediately
-ok(auth.includes("!ownerClock.orgTouched&&selectedOrgId"),"follow current org");
+ok(auth.includes("if(selectedOrgId"),"follow top org");
 ok(auth.includes("card.ontoggle=function(){if(card.open)loadOwnerClockOrg();};"),"load on open");
 // newest first clocks+sales everywhere
 ok((auth.match(/sort\(recordNewestFirst\)/g)||[]).length>=5,"newest first sorts");

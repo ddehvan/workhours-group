@@ -12,7 +12,7 @@ ok(auth.includes("ownerClockBranch")&&auth.includes("ownerClockFilter"),"branch+
 ok(auth.includes("ownerClockManualHtml")&&auth.includes('t("manualClockDate")')&&auth.includes('t("manualClockSave")'),"manager manual form copied");
 ok(auth.includes("ownerClockTableHtml")&&auth.includes("clockRecordPunches")&&auth.includes("ownerClockMoreBtn"),"manager clock table copied");
 ok(!auth.includes("ownerClockNewBtn")&&auth.includes("ownerClockCancelBtn"),"register via form, cancel edit");
-ok(auth.indexOf('hybridChoiceHtml("ownerClockOrg"')<auth.indexOf('hybridChoiceHtml("ownerClockMember"'),"org then member below");
+ok(!auth.includes('hybridChoiceHtml("ownerClockOrg"'),"no inner org combo");
 ok(auth.includes("data-owner-clock-edit")&&auth.includes("ownerClockFillFromRecord"),"edit prefill");
 ok(auth.includes("ownerClockManualCard"),"create new in form");
 ok(auth.includes("outFront")&&auth.includes("words[isOut?1:0]"),"clock-out stamp");
