@@ -54,6 +54,6 @@ for(const dir of ["workhours-group","workhours-group-dev"]){
     dir+" placeholder padding");
  // Version bumped.
  const ver=JSON.parse(fs.readFileSync(path.join(root,"version.json"),"utf8")).version;
- ok(ver===(dir.endsWith("dev")?"3.97":"5.89"),dir+" version "+ver);
+ ok(ver===(dir.endsWith("dev")?"3.97":"5.90"),dir+" version "+ver);
 }
 console.log("report-period-tabs-571 tests passed:",n);

@@ -161,6 +161,7 @@ var WGSupa = (function () {
       new AbortController() : null;
     var timeoutMs = path === "/auth/v1/settings" ||
         path.indexOf("/rest/v1/profiles?select=id") === 0 ? 30000 :
+        path.indexOf("grant_type=password") >= 0 ? 30000 :
         path.indexOf("grant_type=refresh_token") >= 0 ? 20000 : 15000;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs) : null;
     function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
@@ -412,7 +413,15 @@ var WGSupa = (function () {
     }
     var before = useAuth && session() ?
       ensureFreshSession(false) : Promise.resolve(null);
-    return before.then(function () {
+    /* 5.90: a deferred refresh (transient network/lock wait,
+       SESSION_REFRESH_DEFERRED) must never block sign-in/load
+       or surface as "could not reach the server": proceed with
+       the existing session and let the periodic/focus check
+       retry the refresh. Only a definitive expiry rejects. */
+    return before.catch(function (e) {
+      if (e && e.sessionRefreshDeferred) return null;
+      throw e;
+    }).then(function () {
       return rawReq(method, path, body, auth, extraHeaders);
     }).catch(function (e) {
       if (isPayPeriodRpc(path) && e && !e.payPeriodStage)
@@ -423,7 +432,10 @@ var WGSupa = (function () {
           raceStage(ensureFreshSession(true), 6000,
             "session-refresh", path) :
           ensureFreshSession(true);
-        return refresh.then(function () {
+        return refresh.catch(function (e) {
+          if (e && e.sessionRefreshDeferred) return null;
+          throw e;
+        }).then(function () {
           return req(method, path, body, auth, extraHeaders, true);
         });
       }
@@ -444,6 +456,30 @@ var WGSupa = (function () {
           return rows;
         });
       }
+      throw e;
+    });
+  }
+  /* 5.90 urgent: sign-in must dispatch fetch immediately in the
+     tap handler — no background queue, account check, session
+     refresh/lock or promise leg before it — with a generous
+     30s timeout and one retry on timeout/network/5xx only
+     (never on invalid credentials). Errors carry signInStage
+     so DEV shows the exact failure. */
+  function authPassword(email, password, attempt) {
+    var p;
+    try {
+      p = rawReqNow("POST", "/auth/v1/token?grant_type=password",
+        { email: email, password: password }, false);
+    } catch (e) { p = Promise.reject(e); }
+    return p.catch(function (e) {
+      if (e && !e.signInStage) {
+        e.signInStage = "password-fetch";
+        e.signInAttempt = (attempt || 0) + 1;
+      }
+      var transient = e && (e.timeout || !e.status || e.status >= 500);
+      if (!attempt && transient)
+        return new Promise(function (r) { setTimeout(r, 800); })
+          .then(function () { return authPassword(email, password, 1); });
       throw e;
     });
   }
@@ -518,15 +554,13 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/email_has_account", { p_email: email });
     },
     signIn: function (email, password) {
-      return req("POST", "/auth/v1/token?grant_type=password",
-        { email: email, password: password }, false).then(storeAuth);
+      return authPassword(email, password, 0).then(storeAuth);
     },
     /* Verify the current password without replacing the recovery
        session. Used when a previous password no longer passes the
        current strength checklist but must remain reusable. */
     verifyPassword: function (email, password) {
-      return req("POST", "/auth/v1/token?grant_type=password",
-        { email: email, password: password }, false).then(function (data) {
+      return authPassword(email, password, 0).then(function (data) {
           if (!data || !data.access_token) {
             var err = new Error("invalid_credentials");
             err.code = "invalid_credentials"; throw err;

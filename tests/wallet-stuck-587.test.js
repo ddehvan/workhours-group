@@ -4,8 +4,8 @@ const root=path.join(__dirname,".."),dev=root.includes("workhours-group-dev");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const auth=read("auth.js"),index=read("index.html"),sw=read("sw.js");
 let n=0;function ok(c,m){assert.ok(c,m);n++}
-ok(index.includes(dev?"DEV 3.97":"Version 5.89"),"version label");
-ok(sw.includes(dev?"workhours-group-dev-v291":"workhours-group-v423"),"cache bumped");
+ok(index.includes(dev?"DEV 3.98":"Version 5.90"),"version label");
+ok(sw.includes(dev?"workhours-group-dev-v292":"workhours-group-v424"),"cache bumped");
 ok(auth.includes("walletDismissed = true"),"dismissal latched");
 ok(auth.includes("if (loadingActive && walletDismissed) loadingActive = false;"),"no re-show same episode");
 ok(auth.includes("if (!loadingActive) { walletShownSince = 0; walletDismissed = false; }"),"latch resets only when loading truly ends");

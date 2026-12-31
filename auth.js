@@ -634,8 +634,12 @@
     if (/email_address_invalid|invalid email|unable to validate email|invalid format/.test(hay)) return t("errInvalidEmail");
     if (/rate_limit|too many requests|over_email_send_rate_limit|over_request_rate_limit/.test(hay) || (e && e.status === 429)) return t("errRateLimit");
     if (/signup_disabled|signups not allowed|signup.*disabled/.test(hay)) return t("errSignupsDisabled");
-    if ((e && e.status >= 500) || (e && e.sessionRefreshDeferred) || /session_refresh_deferred|failed to fetch|networkerror|load failed|network request failed|request_timeout|aborterror|55p03|lock timeout|statement timeout|canceling statement/.test(hay)) return t("errNetwork");
+    if ((e && e.status >= 500) || /failed to fetch|networkerror|load failed|network request failed|request_timeout|aborterror|55p03|lock timeout|statement timeout|canceling statement/.test(hay)) return t("errNetwork");
     if (/^clock_photo/.test(String(e&&e.step||""))) return t("clockPhotoFailed");
+    if (typeof isDevBuild==="function" && isDevBuild() && e && e.signInStage)
+      return t("errNetwork")+" [sign-in: "+e.signInStage+
+        " attempt "+(e.signInAttempt||1)+" code "+(code||"-")+
+        " status "+(e.status||"-")+" "+raw+"]";
     return t("errAuthGeneric");
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
