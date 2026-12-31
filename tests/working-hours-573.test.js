@@ -80,9 +80,9 @@ for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.77"],
   const rh={days:{"1":{start:"09:00",end:"18:00"}}};
   const fmt=x=>x.getHours()+":"+String(x.getMinutes()).padStart(2,"0");
   ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,8,55)))==="9:00",root+" 08:55 calc 09:00");
-  ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,9,5)))==="9:00",root+" 09:05 calc 09:00");
+  ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,9,5)))==="9:15",root+" 09:05 ceil 09:15");
   ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,9,12)))==="9:15",root+" 09:12 calc 09:15");
-  ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,18,7)))==="18:00",root+" 18:07 calc 18:00");
+  ok(fmt(h.roundedClockTime(rh,"2026-12-28",new Date(2026,11,28,18,7)))==="18:15",root+" 18:07 ceil 18:15");
   ok(h.orgClockRounding({payroll_rules:{}})==="free",root+" default free");
   ok(h.orgClockRounding({payroll_rules:{clockRounding:"interval15"}})==="interval15",root+" interval mode");
   ok(auth.includes("calcClockTime(r,r.clock_out,false)-calcClockTime(r,r.clock_in,true)"),root+" totals rounded");
