@@ -413,7 +413,7 @@ details.sectionFold:not([open]),details.reportFold:not([open]),details.memberOut
 
 /* Davoud Dec 23: message boxes pretty, matching selected theme;
    overlay is light theme-tinted, never black/dark page. */
-.msgBoxBackdrop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:color-mix(in srgb,var(--th-bg1) 62%,transparent);backdrop-filter:blur(3px) saturate(1.15);-webkit-backdrop-filter:blur(3px) saturate(1.15);animation:msgBoxFade .18s ease-out}
+.msgBoxBackdrop{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:20px;background:color-mix(in srgb,var(--th-bg1) 62%,transparent);backdrop-filter:blur(3px) saturate(1.15);-webkit-backdrop-filter:blur(3px) saturate(1.15);animation:msgBoxFade .18s ease-out}
 @keyframes msgBoxFade{from{opacity:0}to{opacity:1}}
 @keyframes msgBoxPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 .msgBox{width:100%;max-width:430px;background:linear-gradient(155deg,#ffffff,var(--th-card2) 62%,var(--th-soft));border:2.5px solid var(--th-border);border-radius:26px;padding:26px 22px 20px;text-align:center;box-shadow:0 18px 44px var(--th-shadow),0 4px 14px var(--th-shadow);color:var(--th-dark);animation:msgBoxPop .22s ease-out}

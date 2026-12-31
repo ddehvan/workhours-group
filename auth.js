@@ -2700,8 +2700,8 @@
             time:ownerClockTimeOf(r.clock_in),kind:"in"})+
         clockPunchHtml(t("clockOut"),ownerClockTimeOf(r.clock_out)||"—",
           t("photoOut"),photos.outPath,
-          r.clock_out_lat!=null?r.clock_out_lat:(r.clock_out?r.lat:null),
-          r.clock_out_lng!=null?r.clock_out_lng:(r.clock_out?r.lng:null),
+          r.clock_out_lat,
+          r.clock_out_lng,
           t("mapOut"),r.branch_id,{person:name,
             date:r.record_date||"",
             time:ownerClockTimeOf(r.clock_out),kind:"out"})+
@@ -2930,6 +2930,7 @@
     }
     ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h-band,w,band);
     ctx.fillStyle="#ffffff";ctx.textAlign=rtl?"right":"left";
+    try{ctx.direction=rtl?"rtl":"ltr";}catch(e){}
     ctx.textBaseline="middle";
     ctx.font="bold "+Math.max(22,Math.round(band*0.30))+"px sans-serif";
     var stampX=rtl?w-18:18;
@@ -2972,7 +2973,8 @@
         personalSettings().photoLang||"en";
       var words=CLOCK_STAMP_STR[photoLang]||CLOCK_STAMP_STR.en;
       var loc=(s.lat!==""&&s.lng!=="")?
-        Number(s.lat).toFixed(6)+", "+Number(s.lng).toFixed(6):
+        coordSignFix(s.lat,branch&&branch.lat).toFixed(6)+", "+
+        coordSignFix(s.lng,branch&&branch.lng).toFixed(6):
         ((branch&&branch.address)||(rec&&rec.branch_address)||"");
       var place=(branch&&branch.name)||(rec&&rec.branch_name)||
         (rec&&rec.org_name)||"";
@@ -3008,7 +3010,12 @@
       render();return;}
     if(!clockValidKey(inS.date)||!/^\d{2}:\d{2}$/.test(inS.time)){
       ownerClockSetMsg(oc("needIn"),true);render();return;}
-    if(!/^\d{2}:\d{2}$/.test(outS.time)&&
+    var saveBranch=ownerClockBranch();
+    if(saveBranch){inS.lat=inS.lat===""?"":String(coordSignFix(inS.lat,saveBranch.lat));
+      inS.lng=inS.lng===""?"":String(coordSignFix(inS.lng,saveBranch.lng));
+      outS.lat=outS.lat===""?"":String(coordSignFix(outS.lat,saveBranch.lat));
+      outS.lng=outS.lng===""?"":String(coordSignFix(outS.lng,saveBranch.lng));}
+    if(!/^\d{2}:\d{2}$/.test(String(outS.time||"").trim())&&
        !await askConfirm(oc("emptyOut"))){
       actionFeedback=null;render();return;}
     ownerClock.busy=true;ownerClock.msg="";render();
@@ -3041,8 +3048,8 @@
         inWhen.toISOString(),outWhen?outWhen.toISOString():null,
         inS.lat===""?null:Number(inS.lat),
         inS.lng===""?null:Number(inS.lng),
-        outS.lat===""?null:Number(outS.lat),
-        outS.lng===""?null:Number(outS.lng),
+        outWhen&&outS.lat!==""?Number(outS.lat):null,
+        outWhen&&outS.lng!==""?Number(outS.lng):null,
         ownerClockFiles.inFront?inPath:keepInPhoto,
         outWhen?(ownerClockFiles.outFront?outPath:
           keepOutPhoto):null);
@@ -4962,6 +4969,17 @@
       });
     });
   }
+  /* 6.08 (Davoud Dec 31): a longitude typed without its minus
+     (79.821343 for Burlington) put the stamp and map in Asia.
+     When the sign disagrees with the branch and the magnitude
+     is near the branch, restore the branch sign. */
+  function coordSignFix(v,branchV){
+    v=Number(v);branchV=Number(branchV);
+    if(!isFinite(v)||!isFinite(branchV)||!v||!branchV)return v;
+    if((v<0)!==(branchV<0)&&Math.abs(Math.abs(v)-Math.abs(branchV))<5)
+      return -v;
+    return v;
+  }
   function clockMapHtml(lat,lng,label,branchId){
     if(lat==null||lng==null)return "";
     lat=Number(lat);lng=Number(lng);
@@ -4971,6 +4989,8 @@
     var branch=(branchRows||[]).concat(
       (typeof ownerClock!=="undefined"&&ownerClock.branches)||[])
       .find(function(b){return branchId&&b.id===branchId;})||null;
+    if(branch){lat=coordSignFix(lat,branch.lat);
+      lng=coordSignFix(lng,branch.lng);}
     return '<button type="button" class="clockMapLink" data-clock-map '+
       'data-clock-map-lat="'+esc(lat)+'" data-clock-map-lng="'+esc(lng)+
       '" data-clock-map-title="'+esc(label||t("viewOnMap"))+
@@ -5244,7 +5264,7 @@
       return '<article class="clockRecord'+((r.auto_clock_out||r.punch_delayed)?' autoClockOut':'')+'"><div class="clockRecordHead"><strong dir="ltr">'+esc(r.record_date||"")+'</strong><strong dir="ltr">'+(h==null?"—":h.toFixed(2))+' '+esc(t("clockHours"))+'</strong></div>'+
         '<div class="clockRecordPunches">'+
         clockPunchHtml(t("clockIn"),clockTime(r.clock_in),t("photoIn"),photos.inPath,r.clock_in_lat!=null?r.clock_in_lat:(!r.clock_out?r.lat:null),r.clock_in_lng!=null?r.clock_in_lng:(!r.clock_out?r.lng:null),t("mapIn"),r.branch_id,{person:reportPersonName(o),date:r.record_date||"",time:clockTime(r.clock_in),kind:"in"})+
-        clockPunchHtml(t("clockOut"),clockTime(r.clock_out),t("photoOut"),photos.outPath,r.clock_out_lat!=null?r.clock_out_lat:(r.clock_out?r.lat:null),r.clock_out_lng!=null?r.clock_out_lng:(r.clock_out?r.lng:null),t("mapOut"),r.branch_id,{person:reportPersonName(o),date:r.record_date||"",time:clockTime(r.clock_out),kind:"out"})+'</div>'+
+        clockPunchHtml(t("clockOut"),clockTime(r.clock_out),t("photoOut"),photos.outPath,r.clock_out_lat,r.clock_out_lng,t("mapOut"),r.branch_id,{person:reportPersonName(o),date:r.record_date||"",time:clockTime(r.clock_out),kind:"out"})+'</div>'+
         ((r.auto_clock_out||r.punch_delayed)?'<div class="clockRecordMeta">'+(r.auto_clock_out?'<span class="autoClockBadge">'+esc(t("autoClockOut"))+'</span>':"")+(r.punch_delayed?'<span class="autoClockBadge">'+esc(t("punchDelayed"))+'</span>':"")+'</div>':"")+
         ((orgClockRounding(o)==="interval15"||((r.clock_in&&calcClockTime(r,r.clock_in,true).getTime()!==new Date(r.clock_in).getTime())||(r.clock_out&&calcClockTime(r,r.clock_out,false).getTime()!==new Date(r.clock_out).getTime())))?'<div class="clockRecordMeta"><span>'+esc(t("clockCalcTime"))+': <bdi dir="ltr">'+esc(clockTime(calcClockTime(r,r.clock_in,true)))+" – "+esc(clockTime(calcClockTime(r,r.clock_out,false)))+'</bdi></span></div>':"")+
         ((branchName[r.branch_id]||recorder)?'<div class="clockRecordMeta">'+(branchName[r.branch_id]?'<span>'+esc(t("branches"))+': <bdi>'+esc(branchName[r.branch_id])+'</bdi></span>':"")+
@@ -5891,7 +5911,7 @@
       branchHtml+
       (editing?'<div class="clockEditMaps">'+
         clockMapHtml(editing.clock_in_lat!=null?editing.clock_in_lat:(!editing.clock_out?editing.lat:null),editing.clock_in_lng!=null?editing.clock_in_lng:(!editing.clock_out?editing.lng:null),t("mapIn"),editing.branch_id)+
-        clockMapHtml(editing.clock_out_lat!=null?editing.clock_out_lat:(editing.clock_out?editing.lat:null),editing.clock_out_lng!=null?editing.clock_out_lng:(editing.clock_out?editing.lng:null),t("mapOut"),editing.branch_id)+
+        clockMapHtml(editing.clock_out_lat,editing.clock_out_lng,t("mapOut"),editing.branch_id)+
         '</div>':"")+
       '<button class="bigBtn teal" id="manualClockSaveBtn" type="button"'+
       (manualClockBusy?" disabled":"")+'>'+
@@ -6273,7 +6293,8 @@
     var loc="";
     if(!(o&&o.membership&&o.membership.location_policy==="off")){
       if(gps&&isFinite(gps.lat)&&isFinite(gps.lng))
-        loc=Number(gps.lat).toFixed(6)+", "+Number(gps.lng).toFixed(6);
+        loc=coordSignFix(gps.lat,branch&&branch.lat).toFixed(6)+", "+
+          coordSignFix(gps.lng,branch&&branch.lng).toFixed(6);
       else if(branch&&branch.address) loc=branch.address;
       else if(branch&&branch.lat!=null&&branch.lng!=null)
         loc=Number(branch.lat).toFixed(6)+", "+Number(branch.lng).toFixed(6);
