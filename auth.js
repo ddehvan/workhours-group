@@ -2537,6 +2537,12 @@
     var existingPhoto=rec?(side==="in"?
       rec.clock_in_photo_path:rec.clock_out_photo_path):null;
     return '<h3>'+esc(title)+'</h3>'+
+      /* 6.09 (Davoud Dec 31): layout branch top, date, then
+         entry section, then exit section; each time lives
+         inside its own section. */
+      '<label class="f" for="'+p+'">'+
+      esc(t(side==="in"?"manualClockIn":"manualClockOut"))+'</label>'+
+      '<input id="'+p+'" type="time" value="'+esc(s.time)+'">'+
       '<label class="f" for="'+p+'Lat">'+esc(oc("lat"))+'</label>'+
       '<input id="'+p+'Lat" type="text" inputmode="text" autocomplete="off" pattern="-?[0-9]*[.]?[0-9]*" dir="ltr" value="'+esc(s.lat)+'">'+
       '<label class="f" for="'+p+'Lng">'+esc(oc("lng"))+'</label>'+
@@ -2561,19 +2567,11 @@
         ownerClock.branchId,t("saleBranch")):
       '<input type="hidden" id="ownerClockBranch" value="">';
     return '<section class="card" id="ownerClockManualCard">'+
+      branchHtml+
       '<label class="f" for="ownerClockDate">'+
       esc(t("manualClockDate"))+'</label>'+
       '<input id="ownerClockDate" type="date" value="'+
       esc(ownerClock.inSide.date||clockTodayKey())+'">'+
-      '<label class="f" for="ownerClockIn">'+
-      esc(t("manualClockIn"))+'</label>'+
-      '<input id="ownerClockIn" type="time" value="'+
-      esc(ownerClock.inSide.time)+'">'+
-      '<label class="f" for="ownerClockOut">'+
-      esc(t("manualClockOut"))+'</label>'+
-      '<input id="ownerClockOut" type="time" value="'+
-      esc(ownerClock.outSide.time)+'">'+
-      branchHtml+
       ownerClockExtraHtml("in",oc("inTitle"))+
       ownerClockExtraHtml("out",oc("outTitle"))+
       '<button class="bigBtn teal" id="ownerClockSaveBtn" type="button"'+
@@ -3015,9 +3013,13 @@
       inS.lng=inS.lng===""?"":String(coordSignFix(inS.lng,saveBranch.lng));
       outS.lat=outS.lat===""?"":String(coordSignFix(outS.lat,saveBranch.lat));
       outS.lng=outS.lng===""?"":String(coordSignFix(outS.lng,saveBranch.lng));}
-    if(!/^\d{2}:\d{2}$/.test(String(outS.time||"").trim())&&
-       !await askConfirm(oc("emptyOut"))){
-      actionFeedback=null;render();return;}
+    /* 6.09: empty clock-out must always warn before saving
+       (Davoud Dec 31: no warning appeared). Explicit check
+       on the field as read from the exit section; clear the
+       busy note first so nothing covers the dialog. */
+    if(!/^\d{2}:\d{2}$/.test(String(outS.time||"").trim())){
+      actionFeedback=null;
+      if(!await askConfirm(oc("emptyOut"))){render();return;}}
     ownerClock.busy=true;ownerClock.msg="";render();
     var tz=ownerClockTz();
     var inWhen=ownerClockWallToUtc(inS.date,inS.time,tz);
@@ -5939,7 +5941,8 @@
       fieldError("manualClockIn",t("manualClockTimeRequired"));return;}
     if(tout&&!/^\d{2}:\d{2}$/.test(tout)){
       fieldError("manualClockOut",t("manualClockTimeRequired"));return;}
-    if(!tout&&!await askConfirm(oc("emptyOut")))return;
+    if(!tout){actionFeedback=null;
+      if(!await askConfirm(oc("emptyOut"))){render();return;}}
     if(branchScopeRows().length&&!branchId){
       fieldError("manualClockBranch",t("branchPickOne"));return;}
     if(reportMode){reportPersonId=person;rememberReportPerson(o,person);}
