@@ -1358,7 +1358,7 @@
      until loading is complete; small load keeps the elements
      visible under a small wallet overlay. */
   var networkLoading = false, fullLoadingCount = 0;
-  var walletShownSince = 0, walletWatchdog = null;
+  var walletShownSince = 0, walletWatchdog = null, walletDismissed = false;
   function beginFullLoading(){
     fullLoadingCount++;
     var done=false;
@@ -1366,7 +1366,7 @@
       fullLoadingCount=Math.max(0,fullLoadingCount-1);
       syncGlobalLoading(); };
     /* 5.83 hard cap: a lost completion can never strand the wallet. */
-    setTimeout(finish, 15000);
+    setTimeout(finish, 5000);
     return finish;
   }
   function localLoadingBusy(){
@@ -1438,17 +1438,22 @@
        busy flag, unrevealed restore), the overlay auto-dismisses
        after 15s continuous display instead of sitting over the
        page (Davoud screenshot, wallet stuck over تعاریف). */
+    /* 5.87: wallet shows at most 5s per loading episode. Once
+       dismissed it stays dismissed (latched) until loading truly
+       ends; the old code reset walletShownSince while
+       initialServerCheck stayed true, so the next sync re-armed
+       the watchdog and the wallet returned forever. */
+    if (!loadingActive) { walletShownSince = 0; walletDismissed = false; }
+    if (loadingActive && walletDismissed) loadingActive = false;
     if (loadingActive && !walletShownSince) walletShownSince = Date.now();
-    if (!loadingActive) walletShownSince = 0;
-    if (loadingActive && Date.now() - walletShownSince > 15000) {
-      networkLoading = false; fullLoadingCount = 0;
+    if (loadingActive && Date.now() - walletShownSince > 5000) {
       if (updateRestore && !updateRestoreRevealed) revealUpdateRestore();
-      walletShownSince = 0; loadingActive = false;
+      walletShownSince = 0; walletDismissed = true; loadingActive = false;
       fullLoading = false; smallLoading = false;
     }
     if (loadingActive && !walletWatchdog) {
       walletWatchdog = setInterval(function () {
-        if (!walletShownSince) { clearInterval(walletWatchdog);
+        if (!walletShownSince && !walletDismissed) { clearInterval(walletWatchdog);
           walletWatchdog = null; return; }
         syncGlobalLoading();
       }, 1000);
@@ -10953,7 +10958,7 @@
   function checkAccountGuard() {
     if (accountGuardBusy || !WGSupa.user()) return Promise.resolve();
     accountGuardBusy = true;
-    return WGSupa.checkAccount().then(function (r) {
+    var spacesChain = WGSupa.checkAccount().then(function (r) {
       accountGuardBusy = false;
       if (r && r.signedIn && !r.blocked) {
         var wasBlocked = accountBlocked;
@@ -11824,6 +11829,20 @@
         scheduleServerRetry(); return;
       }).then(function (v) { if (doneFullLoading) doneFullLoading(); return v; },
         function (e) { if (doneFullLoading) doneFullLoading(); throw e; });
+    if (hadSpaces) return spacesChain;
+    /* 5.87: cap the initial spaces load. A hung request must not
+       strand the wallet/page: after 10s show the visible retry
+       shell and keep retrying in the background; the underlying
+       load may still land and render normally. */
+    return Promise.race([spacesChain, new Promise(function (_, reject) {
+      setTimeout(function () { reject(new Error("spaces load timeout")); }, 10000);
+    })]).catch(function (e) {
+      if (e && /spaces load timeout/.test(e.message || "") && !spaces) {
+        serverCheckFailed = true; statusKey = ""; status = friendly(e);
+        render(); scheduleServerRetry(); return null;
+      }
+      throw e;
+    });
   }
   function createOrg() {
     if(!(spaces&&spaces.owner)){ msgSeq++;msg=t("ownerOnlyOrg"); msgErr=true; render(); return; }
