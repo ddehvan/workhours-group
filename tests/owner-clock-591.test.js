@@ -9,8 +9,12 @@ ok(auth.includes("r.branch_name")&&auth.includes("r.clock_in_lat"),"specs from r
 ok(auth.includes("CLOCK_STAMP_STR[photoLang]"),"app stamp words");
 ok(auth.includes("640/Math.max(main.naturalWidth"),"same compression max 640");
 ok(auth.includes("ownerClockBranch")&&auth.includes("ownerClockFilter"),"branch+filter");
+ok(auth.includes("ownerClockManualHtml")&&auth.includes('t("manualClockDate")')&&auth.includes('t("manualClockSave")'),"manager manual form copied");
+ok(auth.includes("ownerClockTableHtml")&&auth.includes("clockRecordPunches")&&auth.includes("ownerClockMoreBtn"),"manager clock table copied");
+ok(!auth.includes("ownerClockNewBtn")&&auth.includes("ownerClockCancelBtn"),"register via form, cancel edit");
+ok(auth.indexOf('hybridChoiceHtml("ownerClockOrg"')<auth.indexOf('hybridChoiceHtml("ownerClockMember"'),"org then member below");
 ok(auth.includes("data-owner-clock-edit")&&auth.includes("ownerClockFillFromRecord"),"edit prefill");
-ok(auth.includes("ownerClockNewBtn"),"create new");
+ok(auth.includes("ownerClockManualCard"),"create new in form");
 ok(auth.includes("outFront")&&auth.includes("words[isOut?1:0]"),"clock-out stamp");
 ok(auth.includes("uploadClockPhotoReplace(blob,inPath)"),"replace same photo path");
 ok(auth.includes("#ownerClockSaveBtn"),"feedback under button");
