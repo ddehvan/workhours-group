@@ -4900,8 +4900,11 @@
     if(lat==null||lng==null)return "";
     lat=Number(lat);lng=Number(lng);
     if(!isFinite(lat)||!isFinite(lng)||lat<-90||lat>90||lng<-180||lng>180)return "";
-    var branch=(branchRows||[]).find(function(b){
-      return branchId&&b.id===branchId;})||null;
+    /* 6.03: owner branches live in ownerClock.branches, not
+       branchRows, so radius/address were missing on his map. */
+    var branch=(branchRows||[]).concat(
+      (typeof ownerClock!=="undefined"&&ownerClock.branches)||[])
+      .find(function(b){return branchId&&b.id===branchId;})||null;
     return '<button type="button" class="clockMapLink" data-clock-map '+
       'data-clock-map-lat="'+esc(lat)+'" data-clock-map-lng="'+esc(lng)+
       '" data-clock-map-title="'+esc(label||t("viewOnMap"))+
