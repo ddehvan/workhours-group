@@ -14,7 +14,7 @@ ok(auth.includes('fetchVersionText("version.json", ctrl)'),"tiny version file fe
 ok(auth.includes('path + "?wg-check=" + Date.now()'),"cache-busting timestamp");
 ok(auth.includes('{ cache: "no-store"'),"no-store fetch");
 ok(auth.includes('versionCheckTimer = setInterval(function ()'),"2 second timer");
-ok(auth.includes('}, 2000);'),"2 second interval");
+ok(auth.includes('}, 5000);'),"5 second interval");
 ok(auth.includes('if (document.hidden) { stopVersionCheckTimer(); return; }'),"hidden/background stops timer");
 ok(auth.includes('clearInterval(versionCheckTimer)'),"timer actually cleared");
 ok(auth.includes('checkAccountGuard(); resumeVersionCheck(); resumeServerRetry();'),"return checks immediately and resumes");

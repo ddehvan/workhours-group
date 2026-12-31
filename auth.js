@@ -1453,7 +1453,7 @@
     }
     if (loadingActive && !walletWatchdog) {
       walletWatchdog = setInterval(function () {
-        if (!walletShownSince && !walletDismissed) { clearInterval(walletWatchdog);
+        if (!walletShownSince || walletDismissed) { clearInterval(walletWatchdog);
           walletWatchdog = null; return; }
         syncGlobalLoading();
       }, 1000);
@@ -11628,7 +11628,7 @@
     versionCheckTimer = setInterval(function () {
       if (document.hidden) { stopVersionCheckTimer(); return; }
       checkAppVersion(false);
-    }, 2000);
+    }, 5000); /* 5.89 perf: was 2000; tiny fetch but near-continuous on slow networks */
   }
   function stopVersionCheckTimer() {
     if (!versionCheckTimer) return;

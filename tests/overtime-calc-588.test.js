@@ -3,8 +3,8 @@ process.env.TZ="America/Toronto";
 const fs=require("fs");
 let n=0;
 function ok(c,m){n++;if(!c){console.error("FAIL",m);process.exit(1);}}
-for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.88"],
-  ["/home/hatch/workspace/workhours-group-dev","3.96"]]){
+for(const [root,ver] of [["/home/hatch/workspace/workhours-group","5.89"],
+  ["/home/hatch/workspace/workhours-group-dev","3.97"]]){
   const auth=fs.readFileSync(root+"/auth.js","utf8");
   ok(JSON.parse(fs.readFileSync(root+"/version.json","utf8")).version===ver,root+" version "+ver);
   ok(auth.includes("reportPeople"),root+" report people searched");
