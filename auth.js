@@ -2543,11 +2543,11 @@
       '<input id="'+p+'Lng" type="text" inputmode="text" autocomplete="off" pattern="-?[0-9]*[.]?[0-9]*" dir="ltr" value="'+esc(s.lng)+'">'+
       ownerClockMapHtml(side)+
       '<label class="f" for="'+p+'Front">'+esc(oc("front"))+'</label>'+
-      '<input id="'+p+'Front" type="file" accept="image/*,.heic,.heif">'+
+      '<input id="'+p+'Front" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif">'+
       (s.frontName?'<p class="small">'+esc(s.frontName)+'</p>':
         (existingPhoto?'<p class="small">'+esc(oc("keepPhoto"))+'</p>':""))+
       '<label class="f" for="'+p+'Selfie">'+esc(oc("selfie"))+'</label>'+
-      '<input id="'+p+'Selfie" type="file" accept="image/*,.heic,.heif">'+
+      '<input id="'+p+'Selfie" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif">'+
       (s.selfieName?'<p class="small">'+esc(s.selfieName)+'</p>':"");
   }
   function ownerClockManualHtml(member){
