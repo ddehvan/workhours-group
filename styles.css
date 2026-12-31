@@ -818,3 +818,12 @@ details>summary:focus-visible{border-radius:14px}
 
 .innerFoldHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .innerFoldHead h3{margin:0}
+
+/* Davoud Dec 30 ورژن 5.85: folds stuck together in گزارشات مالی
+   (ساعت‌های من / گزارش حقوق / فروش‌ها) — restore the standard
+   12px gap between every fold, everywhere. The clock fold sits
+   in a flattened section.card (margin 0) and was last-child, so
+   no gap reached the next fold; cardWithFolds folds had margin 0. */
+details.sectionFold,details.reportFold,details.memberOuterFold,details.memberNestedFold,details.memberNestedFold.boxedFold,.card.cardWithFolds>details.sectionFold,.card.cardWithFolds>details.reportFold,.card.cardWithFolds>details.memberOuterFold,.card.cardWithFolds>details.memberNestedFold,.card>.memberNestedFold{margin-bottom:var(--panel-gap)}
+details>section.card,details>div.card,details>section.hero{margin-bottom:var(--panel-gap)}
+main>details:last-child,.card>details:last-child,details>details:last-child,details>section.card:last-child,details>div.card:last-child,details>section.hero:last-child,.card.cardWithFolds>details:last-child{margin-bottom:0}
