@@ -2542,12 +2542,19 @@
     return "";
   }
   function ownerClockFillFromRecord(r){
-    ownerClock.inSide={date:r?ownerClockDateOf(r.clock_in):"",
+    /* 6.12 (Davoud Dec 31): an exit-only record (no clock-in)
+       still edits on its own record_date, not today; and with
+       no entry there are no entry coordinates -- the shared
+       lat/lng belong to the exit, never copied into entry. */
+    var inLat=r&&r.clock_in?(r.clock_in_lat!=null?r.clock_in_lat:
+      (!r.clock_out?r.lat:null)):null;
+    var inLng=r&&r.clock_in?(r.clock_in_lng!=null?r.clock_in_lng:
+      (!r.clock_out?r.lng:null)):null;
+    ownerClock.inSide={date:r?(ownerClockDateOf(r.clock_in)||
+        r.record_date||ownerClockDateOf(r.clock_out)):"",
       time:r?ownerClockTimeOf(r.clock_in):"",
-      lat:r&&(r.clock_in_lat!=null?r.clock_in_lat:r.lat)!=null?
-        (r.clock_in_lat!=null?r.clock_in_lat:r.lat):"",
-      lng:r&&(r.clock_in_lng!=null?r.clock_in_lng:r.lng)!=null?
-        (r.clock_in_lng!=null?r.clock_in_lng:r.lng):"",
+      lat:inLat!=null?inLat:"",
+      lng:inLng!=null?inLng:"",
       frontName:"",selfieName:""};
     ownerClock.outSide={date:r?ownerClockDateOf(r.clock_out):"",
       time:r?ownerClockTimeOf(r.clock_out):"",
@@ -3059,13 +3066,16 @@
        empty in edit keeps its previous value instead of
        being cleared. */
     if(rec){
-      if(!clockValidKey(inS.date))inS.date=ownerClockDateOf(rec.clock_in);
+      if(!clockValidKey(inS.date))inS.date=ownerClockDateOf(rec.clock_in)||
+        rec.record_date||ownerClockDateOf(rec.clock_out);
       if(!/^\d{2}:\d{2}$/.test(inS.time))
         inS.time=ownerClockTimeOf(rec.clock_in);
-      if(inS.lat==="")inS.lat=rec.clock_in_lat!=null?String(rec.clock_in_lat):
-        (rec.lat!=null?String(rec.lat):"");
-      if(inS.lng==="")inS.lng=rec.clock_in_lng!=null?String(rec.clock_in_lng):
-        (rec.lng!=null?String(rec.lng):"");
+      if(inS.lat===""&&rec.clock_in)inS.lat=rec.clock_in_lat!=null?
+        String(rec.clock_in_lat):(!rec.clock_out&&rec.lat!=null?
+        String(rec.lat):"");
+      if(inS.lng===""&&rec.clock_in)inS.lng=rec.clock_in_lng!=null?
+        String(rec.clock_in_lng):(!rec.clock_out&&rec.lng!=null?
+        String(rec.lng):"");
       if(rec.clock_out){
         if(!/^\d{2}:\d{2}$/.test(String(outS.time||"").trim()))
           outS.time=ownerClockTimeOf(rec.clock_out);
