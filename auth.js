@@ -679,6 +679,39 @@
       wrap.querySelector(".msgBoxCancel").focus();
     });
   }
+  /* 6.11 (Davoud Dec 31): red message box, like the
+     empty clock-out box but red with one button, for
+     actions that are not possible at all. */
+  function askAlertRed(text,okLabel){
+    return new Promise(function(resolve){
+      var old=document.querySelector(".msgBoxBackdrop");
+      if(old)old.remove();
+      var wrap=document.createElement("div");
+      wrap.className="msgBoxBackdrop";
+      wrap.setAttribute("role","alertdialog");
+      wrap.setAttribute("aria-modal","true");
+      wrap.innerHTML='<div class="msgBox msgBoxRed"><div class="msgBoxIcon" aria-hidden="true">!</div>'+
+        '<p class="msgBoxText"></p><div class="msgBoxBtns">'+
+        '<button type="button" class="msgBoxYes"></button></div></div>';
+      wrap.querySelector(".msgBoxText").textContent=String(text||"");
+      wrap.querySelector(".msgBoxYes").textContent=okLabel||"OK";
+      document.body.appendChild(wrap);
+      var prev=document.activeElement;
+      function done(){
+        document.removeEventListener("keydown",onKey,true);
+        wrap.remove();
+        if(prev&&prev.focus)try{prev.focus({preventScroll:true});}catch(e){}
+        resolve(true);
+      }
+      function onKey(e){
+        if(e.key==="Escape"||e.key==="Enter"){e.preventDefault();done();}
+      }
+      document.addEventListener("keydown",onKey,true);
+      wrap.querySelector(".msgBoxYes").onclick=done;
+      wrap.addEventListener("click",function(e){if(e.target===wrap)done();});
+      wrap.querySelector(".msgBoxYes").focus();
+    });
+  }
   var status = "", statusKey = "", serverCheckFailed = false, serverCheckBusy = false, serverRetryTimer = null, serverRetryAttempt = 0, msg = "", msgErr = false, spaces = null, accountBlocked = false, mode = "in", keep = {first:"",last:"",phone:"",gender:"",email:""};
   /* Wallet asset state must exist before the first loadUserPrefs()
      call below: loadUserPrefs -> applyTheme starts loading the
@@ -2452,9 +2485,9 @@
      re-stamped and compressed exactly like app clock photos
      (max dimension 640, JPEG 0.62, same band/font/inset). */
   var OWNER_CLOCK_STR={
-    en:{title:"Record and edit clock in/out",org:"Organization",branch:"Department",allBranches:"All departments",member:"Person",filter:"Filter records (date or department)",records:"Clock records",edit:"Edit",newRecord:"New record",inTitle:"Clock in",outTitle:"Clock out",date:"Date",time:"Time",lat:"Latitude",lng:"Longitude",front:"Front camera photo",selfie:"Selfie photo",save:"Save",saved:"Saved.",needMember:"Choose the person first.",needBranch:"Choose the department.",needIn:"Enter clock-in date and time.",emptyOut:"Clock-out is empty. Save without clock-out?",keepPhoto:"An existing photo is saved. Leave the photo empty to keep it unchanged.",delete:"Delete",deleteIn:"Delete clock in",deleteOut:"Delete clock out",deleteInConfirm:"Delete this clock in?",deleteOutConfirm:"Delete this clock out?",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record."},
-    fa:{title:"ثبت و اصلاح ورود و خروج",org:"مجموعه",branch:"بخش",allBranches:"همه بخش‌ها",member:"شخص",filter:"فیلتر رکوردها (تاریخ یا بخش)",records:"رکوردهای ورود و خروج",edit:"ویرایش",newRecord:"رکورد جدید",inTitle:"ورود",outTitle:"خروج",date:"تاریخ",time:"ساعت",lat:"عرض جغرافیایی",lng:"طول جغرافیایی",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره",saved:"ذخیره شد.",needMember:"اول شخص را انتخاب کنید.",needBranch:"بخش را انتخاب کنید.",needIn:"تاریخ و ساعت ورود را وارد کنید.",emptyOut:"ساعت خروج خالی است. بدون خروج ذخیره شود؟",keepPhoto:"عکس قبلی هست؛ اگر عکس جدید ندهی همان عکس می‌ماند.",delete:"حذف",deleteIn:"حذف ورود",deleteOut:"حذف خروج",deleteInConfirm:"این ورود حذف شود؟",deleteOutConfirm:"این خروج حذف شود؟",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"رکوردی نیست."},
-    tr:{title:"Giriş çıkış kaydet ve düzelt",org:"Kuruluş",branch:"Departman",allBranches:"Tüm departmanlar",member:"Kişi",filter:"Kayıtları filtrele (tarih veya departman)",records:"Giriş çıkış kayıtları",edit:"Düzenle",newRecord:"Yeni kayıt",inTitle:"Giriş",outTitle:"Çıkış",date:"Tarih",time:"Saat",lat:"Enlem",lng:"Boylam",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Kaydet",saved:"Kaydedildi.",needMember:"Önce kişiyi seçin.",needBranch:"Departmanı seçin.",needIn:"Giriş tarih ve saatini girin.",emptyOut:"Çıkış saati boş. Çıkışsız kaydedilsin mi?",keepPhoto:"Kayıtlı fotoğraf var. Değiştirmemek için fotoğrafı boş bırakın.",delete:"Sil",deleteIn:"Girişi sil",deleteOut:"Çıkışı sil",deleteInConfirm:"Bu giriş silinsin mi?",deleteOutConfirm:"Bu çıkış silinsin mi?",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Kayıt yok."}};
+    en:{title:"Record and edit clock in/out",org:"Organization",branch:"Department",allBranches:"All departments",member:"Person",filter:"Filter records (date or department)",records:"Clock records",edit:"Edit",newRecord:"New record",inTitle:"Clock in",outTitle:"Clock out",date:"Date",time:"Time",lat:"Latitude",lng:"Longitude",front:"Front camera photo",selfie:"Selfie photo",save:"Save",saved:"Saved.",needMember:"Choose the person first.",needBranch:"Choose the department.",needIn:"Clock-out cannot be saved without a clock-in.",deleteInBlocked:"Clock-in cannot be deleted while a clock-out exists. Delete the clock-out first.",ok:"OK",emptyOut:"Clock-out is empty. Save without clock-out?",keepPhoto:"An existing photo is saved. Leave the photo empty to keep it unchanged.",delete:"Delete",deleteIn:"Delete clock in",deleteOut:"Delete clock out",deleteInConfirm:"Delete this clock in?",deleteOutConfirm:"Delete this clock out?",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record."},
+    fa:{title:"ثبت و اصلاح ورود و خروج",org:"مجموعه",branch:"بخش",allBranches:"همه بخش‌ها",member:"شخص",filter:"فیلتر رکوردها (تاریخ یا بخش)",records:"رکوردهای ورود و خروج",edit:"ویرایش",newRecord:"رکورد جدید",inTitle:"ورود",outTitle:"خروج",date:"تاریخ",time:"ساعت",lat:"عرض جغرافیایی",lng:"طول جغرافیایی",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره",saved:"ذخیره شد.",needMember:"اول شخص را انتخاب کنید.",needBranch:"بخش را انتخاب کنید.",needIn:"بدون ورود، ثبت خروج امکان‌پذیر نیست.",deleteInBlocked:"وقتی خروج هست، حذف ورود امکان‌پذیر نیست. اول خروج را حذف کنید.",ok:"باشه",emptyOut:"ساعت خروج خالی است. بدون خروج ذخیره شود؟",keepPhoto:"عکس قبلی هست؛ اگر عکس جدید ندهی همان عکس می‌ماند.",delete:"حذف",deleteIn:"حذف ورود",deleteOut:"حذف خروج",deleteInConfirm:"این ورود حذف شود؟",deleteOutConfirm:"این خروج حذف شود؟",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"رکوردی نیست."},
+    tr:{title:"Giriş çıkış kaydet ve düzelt",org:"Kuruluş",branch:"Departman",allBranches:"Tüm departmanlar",member:"Kişi",filter:"Kayıtları filtrele (tarih veya departman)",records:"Giriş çıkış kayıtları",edit:"Düzenle",newRecord:"Yeni kayıt",inTitle:"Giriş",outTitle:"Çıkış",date:"Tarih",time:"Saat",lat:"Enlem",lng:"Boylam",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Kaydet",saved:"Kaydedildi.",needMember:"Önce kişiyi seçin.",needBranch:"Departmanı seçin.",needIn:"Giriş olmadan çıkış kaydedilemez.",deleteInBlocked:"Çıkış varken giriş silinemez. Önce çıkışı silin.",ok:"Tamam",emptyOut:"Çıkış saati boş. Çıkışsız kaydedilsin mi?",keepPhoto:"Kayıtlı fotoğraf var. Değiştirmemek için fotoğrafı boş bırakın.",delete:"Sil",deleteIn:"Girişi sil",deleteOut:"Çıkışı sil",deleteInConfirm:"Bu giriş silinsin mi?",deleteOutConfirm:"Bu çıkış silinsin mi?",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Kayıt yok."}};
   function oc(k){var l=lang();return (OWNER_CLOCK_STR[l]&&OWNER_CLOCK_STR[l][k])||OWNER_CLOCK_STR.en[k]||k;}
   function ocSide(){return {date:"",time:"",lat:"",lng:"",frontName:"",selfieName:""};}
   var ownerClock={orgId:"",branches:[],branchId:"",members:[],memberId:"",
@@ -2567,7 +2600,7 @@
       '<label class="f" for="'+p+'Front">'+esc(oc("front"))+'</label>'+
       '<input id="'+p+'Front" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif">'+
       (s.frontName?'<p class="small">'+esc(s.frontName)+'</p>':
-        (existingPhoto?'<p class="small">'+esc(oc("keepPhoto"))+'</p>':""))+
+        (existingPhoto?'<p class="keepPhotoNote">'+esc(oc("keepPhoto"))+'</p>':""))+
       '<label class="f" for="'+p+'Selfie">'+esc(oc("selfie"))+'</label>'+
       '<input id="'+p+'Selfie" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif">'+
       (s.selfieName?'<p class="small">'+esc(s.selfieName)+'</p>':"");
@@ -3022,8 +3055,30 @@
       render();return;}
     if(!ownerClock.branchId){ownerClockSetMsg(oc("needBranch"),true);
       render();return;}
+    /* 6.11 (Davoud Dec 31): like the photo, any field left
+       empty in edit keeps its previous value instead of
+       being cleared. */
+    if(rec){
+      if(!clockValidKey(inS.date))inS.date=ownerClockDateOf(rec.clock_in);
+      if(!/^\d{2}:\d{2}$/.test(inS.time))
+        inS.time=ownerClockTimeOf(rec.clock_in);
+      if(inS.lat==="")inS.lat=rec.clock_in_lat!=null?String(rec.clock_in_lat):
+        (rec.lat!=null?String(rec.lat):"");
+      if(inS.lng==="")inS.lng=rec.clock_in_lng!=null?String(rec.clock_in_lng):
+        (rec.lng!=null?String(rec.lng):"");
+      if(rec.clock_out){
+        if(!/^\d{2}:\d{2}$/.test(String(outS.time||"").trim()))
+          outS.time=ownerClockTimeOf(rec.clock_out);
+        if(outS.lat===""&&rec.clock_out_lat!=null)
+          outS.lat=String(rec.clock_out_lat);
+        if(outS.lng===""&&rec.clock_out_lng!=null)
+          outS.lng=String(rec.clock_out_lng);
+      }
+    }
     if(!clockValidKey(inS.date)||!/^\d{2}:\d{2}$/.test(inS.time)){
-      ownerClockSetMsg(oc("needIn"),true);render();return;}
+      clearActionFeedback();
+      await askAlertRed(oc("needIn"),oc("ok"));
+      clearActionFeedback();render();return;}
     var saveBranch=ownerClockBranch();
     if(saveBranch){inS.lat=inS.lat===""?"":String(coordSignFix(inS.lat,saveBranch.lat));
       inS.lng=inS.lng===""?"":String(coordSignFix(inS.lng,saveBranch.lng));
@@ -3083,6 +3138,14 @@
   }
   async function deleteOwnerClockPunch(id,kind){
     if(ownerClock.busy)return;
+    /* 6.11: deleting clock-in while clock-out exists is
+       not possible, like saving clock-out alone. */
+    var delRec=(ownerClock.records||[]).find(function(r){
+      return r.id===id;});
+    if(kind==="in"&&delRec&&delRec.clock_out){
+      clearActionFeedback();
+      await askAlertRed(oc("deleteInBlocked"),oc("ok"));
+      clearActionFeedback();render();return;}
     if(!await askConfirm(oc(kind==="in"?"deleteInConfirm":"deleteOutConfirm"))){
       clearActionFeedback();render();return;}
     ownerClock.busy=true;ownerClock.msg="";render();
@@ -5952,10 +6015,24 @@
     var tout=(document.getElementById("manualClockOut")||{}).value||"";
     var branchId=(document.getElementById("manualClockBranch")||{}).value||null;
     if(!person){fieldError("manualClockPerson",t("manualClockPersonRequired"));return;}
+    /* 6.11: empty fields in edit keep previous values. */
+    var editRec=editingManualClockId?
+      ((manualClockRows||[]).concat(clockTableRows||[]).find(
+        function(r){return r.id===editingManualClockId;})):null;
+    if(editRec){
+      if(!clockValidKey(date))date=editRec.record_date||date;
+      if(!/^\d{2}:\d{2}$/.test(tin))
+        tin=manualClockTime(editRec.clock_in,o);
+      if(editRec.clock_out&&!/^\d{2}:\d{2}$/.test(tout))
+        tout=manualClockTime(editRec.clock_out,o);
+      if(!branchId)branchId=editRec.branch_id||null;
+    }
     if(!clockValidKey(date)){
       fieldError("manualClockDate",t("manualClockDateRequired"));return;}
     if(!/^\d{2}:\d{2}$/.test(tin)){
-      fieldError("manualClockIn",t("manualClockTimeRequired"));return;}
+      clearActionFeedback();
+      await askAlertRed(oc("needIn"),oc("ok"));
+      clearActionFeedback();render();return;}
     if(tout&&!/^\d{2}:\d{2}$/.test(tout)){
       fieldError("manualClockOut",t("manualClockTimeRequired"));return;}
     if(!tout){clearActionFeedback();
@@ -5991,8 +6068,15 @@
   }
   async function deleteClockPunch(id,kind){
     var o=activeOrg();
-    if(!o||!canManualClock(o)||manualClockBusy||
-       !await askConfirm(oc(kind==="in"?"deleteInConfirm":"deleteOutConfirm")))return;
+    if(!o||!canManualClock(o)||manualClockBusy)return;
+    var delRec=((manualClockRows||[]).concat(clockTableRows||[])
+      .find(function(r){return r.id===id;}));
+    if(kind==="in"&&delRec&&delRec.clock_out){
+      clearActionFeedback();
+      await askAlertRed(oc("deleteInBlocked"),oc("ok"));
+      clearActionFeedback();render();return;}
+    if(!await askConfirm(oc(kind==="in"?"deleteInConfirm":"deleteOutConfirm"))){
+      clearActionFeedback();render();return;}
     manualClockBusy=true;render();
     WGSupa.deleteClockPunch(id,kind).then(function(){
       if(editingManualClockId===id)editingManualClockId="";

@@ -27,7 +27,7 @@ ok(auth.includes("data-owner-clock-edit")&&auth.includes("data-owner-clock-delet
 ok(auth.includes("data-edit-manual-clock")&&auth.includes("data-delete-clock-punch"),"manager edit+delete each");
 ok(client.includes("delete_clock_punch"),"delete punch RPC");
 // empty in never, empty out confirm/reject, clear+close after save
-ok(auth.includes('ownerClockSetMsg(oc("needIn"),true)'),"owner empty in blocked");
+ok(auth.includes('askAlertRed(oc("needIn")'),"owner empty in blocked");
 ok(auth.includes('if(!/^\\d{2}:\\d{2}$/.test(tin))'),"manager empty in blocked");
 ok((auth.match(/askConfirm\(oc\("emptyOut"\)\)/g)||[]).length===2,"empty out warning both forms");
 ok(auth.includes("memberFoldOpen.ownerManualClockFold=false;"),"owner fold closes after save");

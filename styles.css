@@ -832,3 +832,10 @@ main>details:last-child,.card>details:last-child,details>details:last-child,deta
 .clockRecordActions .smallBtn{box-sizing:border-box;width:100%;min-height:46px;height:46px;margin:0;padding:8px 10px;font-size:14px;line-height:1.3}
 .clockRecordActions .clockRecordEdit{grid-column:1/-1}
 .clockRecordActionEmpty{display:block;min-height:0}
+
+/* 6.11: red message box + big bold red keep-photo note */
+.msgBoxRed{border-color:#c62828}
+.msgBoxRed .msgBoxIcon{background:linear-gradient(135deg,#e53935,#b71c1c)}
+.msgBoxRed .msgBoxText{color:#b71c1c}
+.msgBoxRed .msgBoxYes{background:linear-gradient(135deg,#e53935,#b71c1c);border-color:#b71c1c}
+.keepPhotoNote{font-size:19px;font-weight:900;color:#c62828;line-height:1.7;margin:8px 0}
