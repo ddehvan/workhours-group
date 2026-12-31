@@ -3002,7 +3002,7 @@
   function accessPeople(o){
     var byId={}, order=[];
     function add(m){
-      if(!m||m.membership_org_id!==o.id) return;
+      if(!m||(m.membership_org_id||m.org_id)!==o.id) return;
       var id=m.membership_id||m.id; if(!id) return;
       if(!byId[id]){ byId[id]={}; order.push(id); }
       var old=byId[id];
@@ -3015,9 +3015,27 @@
       if(old.perms&&!m.perms)byId[id].perms=old.perms;
       if(old.is_self)byId[id].is_self=true;
     }
-    if(canManageAccess())
+    /* 5.96 (Davoud Dec 31): manager did not see other members
+       in the combo. Merge every already-authorized org-scoped
+       source, not only org_members_below + financial_members:
+       invite_org_members rows and report_people rows (the
+       latter carry no membership_org_id, so tag them). */
+    if(canManageAccess()||canEditUsers()||canSeeInviteMembers())
       (orgMemberRows||[]).forEach(add);
+    (inviteMemberRows||[]).forEach(add);
+    if(reportPersonOrgId===o.id)
+      (reportPeople||[]).forEach(function(m){
+        add(Object.assign({},m,{membership_org_id:o.id}));});
     (financialRows||[]).forEach(add);
+    if(o.membership&&(o.myRole==="manager"||
+        o.myRole==="assistant_manager")){
+      var me2=WGSupa.user()||{};
+      add({membership_id:o.membership.id,user_id:me2.id,
+        name:inviterName(),email:me2.email||"",role:o.myRole,
+        membership_org_id:o.id,is_self:true,
+        pay_settings:o.membership.pay_settings||null,
+        can_edit_financial:canEditOwnFinancial()});
+    }
     if(!order.length&&o.membership&&hasFinancialView(o)){
       var me=WGSupa.user()||{};
       add({membership_id:o.membership.id,user_id:me.id,
