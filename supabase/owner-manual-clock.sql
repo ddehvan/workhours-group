@@ -51,8 +51,12 @@ from public;
 grant execute on function public.owner_clock_records(uuid, uuid)
 to authenticated;
 
+drop function if exists
+public.owner_update_clock_in(uuid, timestamptz, text);
 create or replace function public.owner_update_clock_in(
-p_record uuid, p_clock_in timestamptz, p_photo_path text)
+p_record uuid, p_clock_in timestamptz, p_photo_path text,
+p_lat double precision default null,
+p_lng double precision default null)
 returns public.records
 language plpgsql security definer set search_path = public as $$
 declare r public.records; row_out public.records;
@@ -76,6 +80,9 @@ where o.id = r.org_id), 'America/Toronto'))::date,
 hours = case when clock_out is not null and clock_out > p_clock_in
 then round((extract(epoch from (clock_out - p_clock_in))
 / 3600)::numeric, 4) else hours end,
+clock_in_lat = coalesce(p_lat, clock_in_lat),
+clock_in_lng = coalesce(p_lng, clock_in_lng),
+lat = coalesce(p_lat, lat), lng = coalesce(p_lng, lng),
 clock_in_photo_path = coalesce(p_photo_path, clock_in_photo_path),
 photo_path = coalesce(photo_path, p_photo_path),
 manual = true
@@ -84,9 +91,9 @@ return row_out;
 end;
 $$;
 revoke all on function
-public.owner_update_clock_in(uuid, timestamptz, text) from public;
+public.owner_update_clock_in(uuid, timestamptz, text, double precision, double precision) from public;
 grant execute on function
-public.owner_update_clock_in(uuid, timestamptz, text)
+public.owner_update_clock_in(uuid, timestamptz, text, double precision, double precision)
 to authenticated;
 
 drop policy if exists clock_photos_owner_write on storage.objects;

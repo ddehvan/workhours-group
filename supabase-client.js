@@ -1694,10 +1694,11 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/owner_clock_records",
         { p_org: orgId, p_user: userId });
     },
-    ownerUpdateClockIn: function (recordId, clockInIso, photoPath) {
+    ownerUpdateClockIn: function (recordId, clockInIso, photoPath, lat, lng) {
       return req("POST", "/rest/v1/rpc/owner_update_clock_in", {
         p_record: recordId, p_clock_in: clockInIso,
-        p_photo_path: photoPath || null
+        p_photo_path: photoPath || null,
+        p_lat: lat == null ? null : lat, p_lng: lng == null ? null : lng
       });
     },
     uploadClockPhotoReplace: function (blob, path) {

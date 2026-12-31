@@ -2383,13 +2383,13 @@
      existing record; only front photo + selfie + time are given.
      The app re-stamps exactly like a normal clock-in photo. */
   var OWNER_CLOCK_STR={
-    en:{title:"Manual clock edit (temporary)",org:"Organization",member:"Person",record:"Existing record",date:"Date",time:"Clock-in time",front:"Front camera photo",selfie:"Selfie photo",save:"Save clock-in",saved:"Clock-in and photo saved.",needRecord:"Choose the existing record first.",needFront:"Choose the front camera photo.",needTime:"Enter date and clock-in time.",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record yet.",specs:"Branch and location come from the record."},
-    fa:{title:"ویرایش دستی ساعت ورود (موقت)",org:"مجموعه",member:"شخص",record:"رکورد موجود",date:"تاریخ",time:"ساعت ورود",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره ورود",saved:"ساعت ورود و عکس ذخیره شد.",needRecord:"اول رکورد موجود را انتخاب کنید.",needFront:"عکس دوربین جلو را انتخاب کنید.",needTime:"تاریخ و ساعت ورود را وارد کنید.",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"هنوز رکوردی نیست.",specs:"بخش و لوکیشن از خود رکورد می‌آید."},
-    tr:{title:"Elle giriş düzenleme (geçici)",org:"Kuruluş",member:"Kişi",record:"Mevcut kayıt",date:"Tarih",time:"Giriş saati",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Girişi kaydet",saved:"Giriş saati ve fotoğraf kaydedildi.",needRecord:"Önce mevcut kaydı seçin.",needFront:"Ön kamera fotoğrafını seçin.",needTime:"Tarih ve giriş saatini girin.",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Henüz kayıt yok.",specs:"Departman ve konum kayıttan gelir."}};
+    en:{title:"Manual clock edit (temporary)",org:"Organization",member:"Person",record:"Existing record",date:"Date",time:"Clock-in time",front:"Front camera photo",selfie:"Selfie photo",save:"Save clock-in",saved:"Clock-in and photo saved.",needRecord:"Choose the existing record first.",needFront:"Choose the front camera photo.",needTime:"Enter date and clock-in time.",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record yet.",specs:"Branch and location come from the record.",lat:"Latitude",lng:"Longitude"},
+    fa:{title:"ویرایش دستی ساعت ورود (موقت)",org:"مجموعه",member:"شخص",record:"رکورد موجود",date:"تاریخ",time:"ساعت ورود",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره ورود",saved:"ساعت ورود و عکس ذخیره شد.",needRecord:"اول رکورد موجود را انتخاب کنید.",needFront:"عکس دوربین جلو را انتخاب کنید.",needTime:"تاریخ و ساعت ورود را وارد کنید.",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"هنوز رکوردی نیست.",specs:"بخش و لوکیشن از خود رکورد می‌آید.",lat:"عرض جغرافیایی",lng:"طول جغرافیایی"},
+    tr:{title:"Elle giriş düzenleme (geçici)",org:"Kuruluş",member:"Kişi",record:"Mevcut kayıt",date:"Tarih",time:"Giriş saati",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Girişi kaydet",saved:"Giriş saati ve fotoğraf kaydedildi.",needRecord:"Önce mevcut kaydı seçin.",needFront:"Ön kamera fotoğrafını seçin.",needTime:"Tarih ve giriş saatini girin.",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Henüz kayıt yok.",specs:"Departman ve konum kayıttan gelir.",lat:"Enlem",lng:"Boylam"}};
   function oc(k){var l=lang();return (OWNER_CLOCK_STR[l]&&OWNER_CLOCK_STR[l][k])||OWNER_CLOCK_STR.en[k]||k;}
   var ownerClock={orgId:"",members:[],memberId:"",records:[],recordId:"",
     date:"",time:"",busy:false,loadedOrg:"",loadedMember:"",
-    msg:"",err:false,frontName:"",selfieName:""};
+    msg:"",err:false,frontName:"",selfieName:"",lat:"",lng:""};
   var ownerClockFront=null,ownerClockSelfie=null;
   function ownerClockRecord(){
     return (ownerClock.records||[]).find(function(r){
@@ -2457,6 +2457,12 @@
       '<label class="f" for="ownerClockTime">'+esc(oc("time"))+
       '</label><input id="ownerClockTime" type="time" value="'+
       esc(ownerClock.time||"")+'">'+
+      '<label class="f" for="ownerClockLat">'+esc(oc("lat"))+
+      '</label><input id="ownerClockLat" type="text" inputmode="decimal" dir="ltr" value="'+
+      esc(ownerClock.lat===""?"":ownerClock.lat)+'">'+
+      '<label class="f" for="ownerClockLng">'+esc(oc("lng"))+
+      '</label><input id="ownerClockLng" type="text" inputmode="decimal" dir="ltr" value="'+
+      esc(ownerClock.lng===""?"":ownerClock.lng)+'">'+
       '<label class="f" for="ownerClockFront">'+esc(oc("front"))+
       '</label><input id="ownerClockFront" type="file" accept="image/*">'+
       (ownerClock.frontName?'<p class="small">'+
@@ -2513,7 +2519,9 @@
         ownerClock.recordId=(ownerClock.records[0]||{}).id||"";
         var rec=ownerClockRecord();
         if(rec){ownerClock.date=rec.record_date||ownerClock.date;
-          ownerClock.time=ownerClockTimeOf(rec);}
+          ownerClock.time=ownerClockTimeOf(rec);
+          ownerClock.lat=rec.clock_in_lat!=null?rec.clock_in_lat:(rec.lat!=null?rec.lat:'');
+          ownerClock.lng=rec.clock_in_lng!=null?rec.clock_in_lng:(rec.lng!=null?rec.lng:'');}
       }
       render();
     }).catch(ownerClockFail);
@@ -2563,8 +2571,10 @@
       ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h-band,w,band);
       var photoLang=rec.branch_language||rec.org_language||"en";
       var words=CLOCK_STAMP_STR[photoLang]||CLOCK_STAMP_STR.en;
-      var lat=rec.clock_in_lat!=null?rec.clock_in_lat:rec.lat;
-      var lng=rec.clock_in_lng!=null?rec.clock_in_lng:rec.lng;
+      var lat=ownerClock.lat!==""&&ownerClock.lat!=null?Number(ownerClock.lat):
+        (rec.clock_in_lat!=null?rec.clock_in_lat:rec.lat);
+      var lng=ownerClock.lng!==""&&ownerClock.lng!=null?Number(ownerClock.lng):
+        (rec.clock_in_lng!=null?rec.clock_in_lng:rec.lng);
       var loc=(lat!=null&&lng!=null)?
         Number(lat).toFixed(6)+", "+Number(lng).toFixed(6):
         (rec.branch_address||"");
@@ -2596,6 +2606,8 @@
     var date=(document.getElementById("ownerClockDate")||{}).value||"";
     var time=(document.getElementById("ownerClockTime")||{}).value||"";
     ownerClock.date=date;ownerClock.time=time;
+    ownerClock.lat=(document.getElementById("ownerClockLat")||{}).value||"";
+    ownerClock.lng=(document.getElementById("ownerClockLng")||{}).value||"";
     if(!rec){ownerClock.msg=oc("needRecord");ownerClock.err=true;
       render();return;}
     if(!clockValidKey(date)||!/^\d{2}:\d{2}$/.test(time)){
@@ -2609,7 +2621,9 @@
     ownerClockStampBlob(rec,date,time).then(function(blob){
       return WGSupa.uploadClockPhotoReplace(blob,path);
     }).then(function(){
-      return WGSupa.ownerUpdateClockIn(rec.id,when.toISOString(),path);
+      return WGSupa.ownerUpdateClockIn(rec.id,when.toISOString(),path,
+        ownerClock.lat===""?null:Number(ownerClock.lat),
+        ownerClock.lng===""?null:Number(ownerClock.lng));
     }).then(function(){
       ownerClock.busy=false;ownerClock.msg=oc("saved");
       ownerClock.err=false;ownerClock.loadedMember="";
@@ -2630,11 +2644,13 @@
     if(selfie)selfie.onchange=function(){
       ownerClockSelfie=selfie.files&&selfie.files[0]||null;
       ownerClock.selfieName=ownerClockSelfie?ownerClockSelfie.name:"";};
-    ["ownerClockDate","ownerClockTime"].forEach(function(id){
+    ["ownerClockDate","ownerClockTime","ownerClockLat","ownerClockLng"].forEach(function(id){
       var el=document.getElementById(id);
       if(el)el.onchange=function(){
         if(id==="ownerClockDate")ownerClock.date=el.value;
-        else ownerClock.time=el.value;};
+        else if(id==="ownerClockTime")ownerClock.time=el.value;
+        else if(id==="ownerClockLat")ownerClock.lat=el.value;
+        else ownerClock.lng=el.value;};
     });
   }
 
@@ -10217,7 +10233,7 @@
       }
       if(id==="ownerClockOrg"){ownerClock.orgId=item.getAttribute("data-choice-value");ownerClock.members=[];ownerClock.memberId="";ownerClock.records=[];ownerClock.recordId="";ownerClock.loadedOrg="";ownerClock.msg="";render();loadOwnerClockMembers();return;}
       if(id==="ownerClockMember"){ownerClock.memberId=item.getAttribute("data-choice-value");ownerClock.records=[];ownerClock.recordId="";ownerClock.loadedMember="";ownerClock.msg="";render();loadOwnerClockRecords();return;}
-      if(id==="ownerClockRecord"){ownerClock.recordId=item.getAttribute("data-choice-value");ownerClock.msg="";var ocr=ownerClockRecord();if(ocr){ownerClock.date=ocr.record_date||ownerClock.date;ownerClock.time=ownerClockTimeOf(ocr);}render();scrollToEditSelector("#ownerClockCard");return;}
+      if(id==="ownerClockRecord"){ownerClock.recordId=item.getAttribute("data-choice-value");ownerClock.msg="";var ocr=ownerClockRecord();if(ocr){ownerClock.date=ocr.record_date||ownerClock.date;ownerClock.time=ownerClockTimeOf(ocr);ownerClock.lat=ocr.clock_in_lat!=null?ocr.clock_in_lat:(ocr.lat!=null?ocr.lat:'');ownerClock.lng=ocr.clock_in_lng!=null?ocr.clock_in_lng:(ocr.lng!=null?ocr.lng:'');}render();scrollToEditSelector("#ownerClockCard");return;}
       if(id==="payPeriodBranchChoice"){payPeriodBranchSel=item.getAttribute("data-choice-value");memberFoldOpen.payPeriodFold=true;render();return;}
       if(id==="branchKind"){ var w=document.getElementById("branchCustomWrap"); if(w) w.hidden=item.getAttribute("data-choice-value")!=="custom"; }
       if(id==="inviteRole") updateInvitePreview();
