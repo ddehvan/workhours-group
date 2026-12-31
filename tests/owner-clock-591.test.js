@@ -19,4 +19,5 @@ ok(client.includes('"x-upsert": "true"'),"storage upsert");
 ok((sql.match(/is_owner\(\)/g)||[]).length>=5,"SQL owner checks");
 ok(sql.includes("clock_photos_owner_update"),"owner storage update policy");
 ok(sql.includes("owner_save_clock")&&sql.includes("insert into public.records"),"create+edit RPC");
+ok(auth.includes('title:"ثبت و اصلاح ورود و خروج"')&&auth.includes('<details class="sectionFold" id="ownerClockCard"')&&auth.includes('data-section-fold="ownerClockCard"'),"one fold named ثبت و اصلاح ورود و خروج");
 console.log("owner-clock-591",n,"passed");

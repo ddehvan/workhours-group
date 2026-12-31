@@ -2385,9 +2385,9 @@
      re-stamped and compressed exactly like app clock photos
      (max dimension 640, JPEG 0.62, same band/font/inset). */
   var OWNER_CLOCK_STR={
-    en:{title:"Manual clock in/out (temporary)",org:"Organization",branch:"Department",allBranches:"All departments",member:"Person",filter:"Filter records (date or department)",records:"Clock records",edit:"Edit",newRecord:"New record",inTitle:"Clock in",outTitle:"Clock out",date:"Date",time:"Time",lat:"Latitude",lng:"Longitude",front:"Front camera photo",selfie:"Selfie photo",save:"Save",saved:"Saved.",needMember:"Choose the person first.",needBranch:"Choose the department.",needIn:"Enter clock-in date and time.",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record."},
-    fa:{title:"فرم دستی ورود و خروج (موقت)",org:"مجموعه",branch:"بخش",allBranches:"همه بخش‌ها",member:"شخص",filter:"فیلتر رکوردها (تاریخ یا بخش)",records:"رکوردهای ورود و خروج",edit:"ویرایش",newRecord:"رکورد جدید",inTitle:"ورود",outTitle:"خروج",date:"تاریخ",time:"ساعت",lat:"عرض جغرافیایی",lng:"طول جغرافیایی",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره",saved:"ذخیره شد.",needMember:"اول شخص را انتخاب کنید.",needBranch:"بخش را انتخاب کنید.",needIn:"تاریخ و ساعت ورود را وارد کنید.",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"رکوردی نیست."},
-    tr:{title:"Elle giriş çıkış formu (geçici)",org:"Kuruluş",branch:"Departman",allBranches:"Tüm departmanlar",member:"Kişi",filter:"Kayıtları filtrele (tarih veya departman)",records:"Giriş çıkış kayıtları",edit:"Düzenle",newRecord:"Yeni kayıt",inTitle:"Giriş",outTitle:"Çıkış",date:"Tarih",time:"Saat",lat:"Enlem",lng:"Boylam",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Kaydet",saved:"Kaydedildi.",needMember:"Önce kişiyi seçin.",needBranch:"Departmanı seçin.",needIn:"Giriş tarih ve saatini girin.",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Kayıt yok."}};
+    en:{title:"Record and edit clock in/out",org:"Organization",branch:"Department",allBranches:"All departments",member:"Person",filter:"Filter records (date or department)",records:"Clock records",edit:"Edit",newRecord:"New record",inTitle:"Clock in",outTitle:"Clock out",date:"Date",time:"Time",lat:"Latitude",lng:"Longitude",front:"Front camera photo",selfie:"Selfie photo",save:"Save",saved:"Saved.",needMember:"Choose the person first.",needBranch:"Choose the department.",needIn:"Enter clock-in date and time.",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record."},
+    fa:{title:"ثبت و اصلاح ورود و خروج",org:"مجموعه",branch:"بخش",allBranches:"همه بخش‌ها",member:"شخص",filter:"فیلتر رکوردها (تاریخ یا بخش)",records:"رکوردهای ورود و خروج",edit:"ویرایش",newRecord:"رکورد جدید",inTitle:"ورود",outTitle:"خروج",date:"تاریخ",time:"ساعت",lat:"عرض جغرافیایی",lng:"طول جغرافیایی",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره",saved:"ذخیره شد.",needMember:"اول شخص را انتخاب کنید.",needBranch:"بخش را انتخاب کنید.",needIn:"تاریخ و ساعت ورود را وارد کنید.",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"رکوردی نیست."},
+    tr:{title:"Giriş çıkış kaydet ve düzelt",org:"Kuruluş",branch:"Departman",allBranches:"Tüm departmanlar",member:"Kişi",filter:"Kayıtları filtrele (tarih veya departman)",records:"Giriş çıkış kayıtları",edit:"Düzenle",newRecord:"Yeni kayıt",inTitle:"Giriş",outTitle:"Çıkış",date:"Tarih",time:"Saat",lat:"Enlem",lng:"Boylam",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Kaydet",saved:"Kaydedildi.",needMember:"Önce kişiyi seçin.",needBranch:"Departmanı seçin.",needIn:"Giriş tarih ve saatini girin.",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Kayıt yok."}};
   function oc(k){var l=lang();return (OWNER_CLOCK_STR[l]&&OWNER_CLOCK_STR[l][k])||OWNER_CLOCK_STR.en[k]||k;}
   function ocSide(){return {date:"",time:"",lat:"",lng:"",frontName:"",selfieName:""};}
   var ownerClock={orgId:"",branches:[],branchId:"",members:[],memberId:"",
@@ -2486,8 +2486,10 @@
       return ((r.record_date||"")+" "+(r.branch_name||"")+" "+
         ownerClockTimeOf(r.clock_in)+" "+
         ownerClockTimeOf(r.clock_out)).toLowerCase().indexOf(f)>=0;});
-    var html='<section class="card" id="ownerClockCard"><h2>'+
-      esc(oc("title"))+'</h2>';
+    var html='<details class="sectionFold" id="ownerClockCard"'+
+      ' data-section-fold="ownerClockCard"'+
+      (sectionFoldOpen["ownerClockCard"]?" open":"")+
+      '><summary><h2>'+esc(oc("title"))+'</h2></summary>';
     html+='<label class="f">'+esc(oc("org"))+'</label>'+
       hybridChoiceHtml("ownerClockOrg",orgs.map(function(o){
         return {value:o.id,label:o.name,primary:o.name};}),
@@ -2530,7 +2532,7 @@
       (ownerClock.busy?" disabled":"")+'>'+esc(oc("save"))+'</button>'+
       (ownerClock.msg?'<div class="msg inlineMsg'+
         (ownerClock.err?" err":"")+'" role="status">'+
-        esc(ownerClock.msg)+'</div>':"")+'</section>';
+        esc(ownerClock.msg)+'</div>':"")+'</details>';
     return html;
   }
   function ownerClockFail(e){
