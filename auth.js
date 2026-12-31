@@ -774,6 +774,22 @@
       },/#orgPayPeriodSave$/.test(mine.anchor||"")||
         /data-save-pay-period/.test(mine.anchor||"")?90000:30000);
   }
+  /* 6.10: cancelling a confirm (empty clock-out) must fully
+     release the save button. The busy note is armed on a
+     setTimeout(0) after the tap, i.e. AFTER the save handler
+     already cleared actionFeedback and opened the dialog, so
+     clearing the variable alone left «در حال انجام…» stuck
+     and the button disabled. Bumping msgSeq invalidates the
+     pending begin; also remove the note and re-enable. */
+  function clearActionFeedback(){
+    msgSeq++;actionFeedback=null;
+    var el=document.getElementById("actionFeedback");
+    if(el&&el.parentNode)el.parentNode.removeChild(el);
+    var btn=null;
+    try{btn=lastActionAnchor?
+      document.querySelector(lastActionAnchor):null;}catch(e){}
+    if(btn){btn.disabled=false;btn.removeAttribute("aria-busy");}
+  }
   /* Bounded wait for a save chain: resolves/rejects with the
      chain, or rejects with ACTION_TIMEOUT after ms. */
   function withTimeout(promise,ms){
@@ -3018,8 +3034,9 @@
        on the field as read from the exit section; clear the
        busy note first so nothing covers the dialog. */
     if(!/^\d{2}:\d{2}$/.test(String(outS.time||"").trim())){
-      actionFeedback=null;
-      if(!await askConfirm(oc("emptyOut"))){render();return;}}
+      clearActionFeedback();
+      if(!await askConfirm(oc("emptyOut"))){
+        clearActionFeedback();render();return;}}
     ownerClock.busy=true;ownerClock.msg="";render();
     var tz=ownerClockTz();
     var inWhen=ownerClockWallToUtc(inS.date,inS.time,tz);
@@ -3067,7 +3084,7 @@
   async function deleteOwnerClockPunch(id,kind){
     if(ownerClock.busy)return;
     if(!await askConfirm(oc(kind==="in"?"deleteInConfirm":"deleteOutConfirm"))){
-      actionFeedback=null;render();return;}
+      clearActionFeedback();render();return;}
     ownerClock.busy=true;ownerClock.msg="";render();
     WGSupa.deleteClockPunch(id,kind).then(function(){
       if(ownerClock.recordId===id){ownerClock.recordId="";
@@ -5941,8 +5958,9 @@
       fieldError("manualClockIn",t("manualClockTimeRequired"));return;}
     if(tout&&!/^\d{2}:\d{2}$/.test(tout)){
       fieldError("manualClockOut",t("manualClockTimeRequired"));return;}
-    if(!tout){actionFeedback=null;
-      if(!await askConfirm(oc("emptyOut"))){render();return;}}
+    if(!tout){clearActionFeedback();
+      if(!await askConfirm(oc("emptyOut"))){
+        clearActionFeedback();render();return;}}
     if(branchScopeRows().length&&!branchId){
       fieldError("manualClockBranch",t("branchPickOne"));return;}
     if(reportMode){reportPersonId=person;rememberReportPerson(o,person);}
