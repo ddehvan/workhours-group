@@ -1684,6 +1684,22 @@ var WGSupa = (function () {
         { p_id: id });
     },
     /* 5.91 temporary: platform-owner manual clock edit. */
+    ownerClockBranches: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/owner_clock_branches",
+        { p_org: orgId });
+    },
+    ownerSaveClock: function (recordId, orgId, userId, branchId,
+        clockIn, clockOut, inLat, inLng, outLat, outLng,
+        inPhoto, outPhoto) {
+      return req("POST", "/rest/v1/rpc/owner_save_clock", {
+        p_record: recordId || null, p_org: orgId, p_user: userId,
+        p_branch: branchId || null, p_in: clockIn,
+        p_out: clockOut || null, p_in_lat: inLat, p_in_lng: inLng,
+        p_out_lat: outLat, p_out_lng: outLng,
+        p_in_photo: inPhoto || null, p_out_photo: outPhoto || null
+      });
+    },
     ownerClockMembers: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
       return req("POST", "/rest/v1/rpc/owner_clock_members",
