@@ -2027,6 +2027,57 @@
       '<p class="small choiceNoMatch" data-choice-nomatch="'+id+'" hidden>'+esc(t("noChoiceMatch"))+'</p>'+
       '</div></div></div></div>';
   }
+  /* 5.95 (Davoud Dec 31): «در تعاریف اعضا را باز میکنم کمبوی
+     عضو باز نمیشود» — the hybrid sheet open/close handler was
+     missing (closeChoiceSheet was called but never defined), so
+     tapping the member combo did nothing. Open/close every
+     hybrid choice sheet here. */
+  function closeChoiceSheet(id){
+    var list=document.querySelector('[data-choice-list="'+id+'"]');
+    if(list)list.hidden=true;
+    var btn=document.querySelector('[data-choice-btn="'+id+'"]');
+    if(btn)btn.setAttribute("aria-expanded","false");
+    if(!document.querySelector(
+      ".choiceSheetBackdrop:not([hidden])"))
+      document.body.style.overflow="";
+  }
+  function openChoiceSheet(id){
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".choiceSheetBackdrop"),
+      function(x){
+        if(x.getAttribute("data-choice-list")!==id)x.hidden=true;});
+    var list=document.querySelector('[data-choice-list="'+id+'"]');
+    if(!list)return;
+    list.hidden=false;
+    var btn=document.querySelector('[data-choice-btn="'+id+'"]');
+    if(btn)btn.setAttribute("aria-expanded","true");
+    document.body.style.overflow="hidden";
+    var search=list.querySelector("[data-choice-search]");
+    if(search)setTimeout(function(){
+      try{search.focus({preventScroll:true});}catch(e){}},30);
+  }
+  function bindChoiceSheets(){
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-choice-btn]"),
+      function(btn){btn.onclick=function(ev){
+        ev.preventDefault();ev.stopPropagation();
+        var id=btn.getAttribute("data-choice-btn");
+        var list=document.querySelector(
+          '[data-choice-list="'+id+'"]');
+        if(list&&!list.hidden)closeChoiceSheet(id);
+        else openChoiceSheet(id);
+      };});
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-choice-close]"),
+      function(btn){btn.onclick=function(ev){
+        ev.preventDefault();ev.stopPropagation();
+        closeChoiceSheet(btn.getAttribute("data-choice-close"));};});
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".choiceSheetBackdrop"),
+      function(list){list.onclick=function(ev){
+        if(ev.target===list)
+          closeChoiceSheet(list.getAttribute("data-choice-list"));};});
+  }
   function roleChoice(sel,org){ var o=org||activeOrg();
     var roles=inviteTargetRoles(o);
     var cur=roles.indexOf(sel)>=0?sel:"employee";
@@ -10344,6 +10395,7 @@
       if(note)note.hidden=true;
       openBranchMapView(row,btn);
     };});
+    bindChoiceSheets();
     Array.prototype.forEach.call(document.querySelectorAll("[data-choice-clear]"),function(btn){btn.onclick=function(){
       var id=btn.getAttribute("data-choice-clear");
       var search=document.querySelector('[data-choice-search="'+id+'"]');

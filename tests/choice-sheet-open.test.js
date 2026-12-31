@@ -1,0 +1,10 @@
+"use strict";const assert=require("assert"),fs=require("fs"),path=require("path");
+const root=path.join(__dirname,"..");let n=0;const ok=(c,m)=>{assert.ok(c,m);n++};
+const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
+ok(auth.includes("function closeChoiceSheet(id)"),"close defined");
+ok(auth.includes("function openChoiceSheet(id)"),"open defined");
+ok(auth.includes("bindChoiceSheets();"),"bound in bind");
+ok(auth.includes('querySelectorAll("[data-choice-btn]")'),"combo button handler");
+ok(auth.includes('hybridChoiceHtml("accessPersonChoice"'),"member combo exists");
+ok(auth.includes("list.hidden=false"),"sheet opens");
+console.log("choice-sheet-open",n,"passed");
