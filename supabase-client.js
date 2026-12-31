@@ -1683,6 +1683,46 @@ var WGSupa = (function () {
       return req("POST", "/rest/v1/rpc/delete_report_sale",
         { p_id: id });
     },
+    /* 5.91 temporary: platform-owner manual clock edit. */
+    ownerClockMembers: function (orgId) {
+      if (!isUuid(orgId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/owner_clock_members",
+        { p_org: orgId });
+    },
+    ownerClockRecords: function (orgId, userId) {
+      if (!isUuid(orgId) || !isUuid(userId)) return Promise.resolve([]);
+      return req("POST", "/rest/v1/rpc/owner_clock_records",
+        { p_org: orgId, p_user: userId });
+    },
+    ownerUpdateClockIn: function (recordId, clockInIso, photoPath) {
+      return req("POST", "/rest/v1/rpc/owner_update_clock_in", {
+        p_record: recordId, p_clock_in: clockInIso,
+        p_photo_path: photoPath || null
+      });
+    },
+    uploadClockPhotoReplace: function (blob, path) {
+      var u = api.user(); if (!u || !blob || !path)
+        return Promise.reject(new Error("photo upload unavailable"));
+      return ensureFreshSession(false).then(function () {
+        return trackLoading(fetch(cfg.url + "/storage/v1/object/clock-photos/" +
+          path.split("/").map(encodeURIComponent).join("/"), {
+          method: "POST",
+          headers: headers(true, { "Content-Type": "image/jpeg",
+            "x-upsert": "true" }),
+          body: blob
+        }), "/storage/v1/object/clock-photos");
+      }).then(function (r) {
+        return r.text().then(function (txt) {
+          if (!r.ok) {
+            var data = null; try { data = txt ? JSON.parse(txt) : null; }
+            catch (e) { data = txt; }
+            var err = new Error(errorText(data, r.status));
+            err.status = r.status; err.data = data; throw err;
+          }
+          return path;
+        });
+      });
+    },
     manualClockEmployees: function (orgId) {
       if (!isUuid(orgId)) return Promise.resolve([]);
       return req("POST", "/rest/v1/rpc/manual_clock_employees",

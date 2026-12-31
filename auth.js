@@ -715,7 +715,7 @@
     "[data-save-photo-location],#accessMatrixSave,#customRoleSave,"+
     "#specialCommissionSave,#inviteSend,#inviteCopy,#inviteShare,"+
     "#inviteTemplateSave,#inviteTemplateReset,#saleSaveBtn,"+
-    "#manualClockSaveBtn,[data-save-pay-item],#clockPunchBtn,"+
+    "#manualClockSaveBtn,#ownerClockSaveBtn,[data-save-pay-item],#clockPunchBtn,"+
     "#clockPhotoKeepBtn,#profileSave,#saveSettingsBtn,#pwChangeBtn,"+
     "#createOrgBtn,#backupBtn,#emailBackupBtn,#importBtn,"+
     "#restoreConfirmBtn,[data-accept-invite],[data-send-pending],"+
@@ -2377,6 +2377,267 @@
   /* ورژن 2.64: جستجوی تب مجموعه‌ها هنگام تایپ فیلتر می‌کند
      (Davoud Dec 21: «جستجو کار نمیکند», wobd showed both).
      Same matcher as the space selector. */
+
+  /* 5.91 temporary (Davoud Dec 31): platform-owner manual clock
+     edit. Specs (branch, location, language) come from the
+     existing record; only front photo + selfie + time are given.
+     The app re-stamps exactly like a normal clock-in photo. */
+  var OWNER_CLOCK_STR={
+    en:{title:"Manual clock edit (temporary)",org:"Organization",member:"Person",record:"Existing record",date:"Date",time:"Clock-in time",front:"Front camera photo",selfie:"Selfie photo",save:"Save clock-in",saved:"Clock-in and photo saved.",needRecord:"Choose the existing record first.",needFront:"Choose the front camera photo.",needTime:"Enter date and clock-in time.",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record yet.",specs:"Branch and location come from the record."},
+    fa:{title:"ویرایش دستی ساعت ورود (موقت)",org:"مجموعه",member:"شخص",record:"رکورد موجود",date:"تاریخ",time:"ساعت ورود",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره ورود",saved:"ساعت ورود و عکس ذخیره شد.",needRecord:"اول رکورد موجود را انتخاب کنید.",needFront:"عکس دوربین جلو را انتخاب کنید.",needTime:"تاریخ و ساعت ورود را وارد کنید.",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"هنوز رکوردی نیست.",specs:"بخش و لوکیشن از خود رکورد می‌آید."},
+    tr:{title:"Elle giriş düzenleme (geçici)",org:"Kuruluş",member:"Kişi",record:"Mevcut kayıt",date:"Tarih",time:"Giriş saati",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Girişi kaydet",saved:"Giriş saati ve fotoğraf kaydedildi.",needRecord:"Önce mevcut kaydı seçin.",needFront:"Ön kamera fotoğrafını seçin.",needTime:"Tarih ve giriş saatini girin.",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Henüz kayıt yok.",specs:"Departman ve konum kayıttan gelir."}};
+  function oc(k){var l=lang();return (OWNER_CLOCK_STR[l]&&OWNER_CLOCK_STR[l][k])||OWNER_CLOCK_STR.en[k]||k;}
+  var ownerClock={orgId:"",members:[],memberId:"",records:[],recordId:"",
+    date:"",time:"",busy:false,loadedOrg:"",loadedMember:"",
+    msg:"",err:false,frontName:"",selfieName:""};
+  var ownerClockFront=null,ownerClockSelfie=null;
+  function ownerClockRecord(){
+    return (ownerClock.records||[]).find(function(r){
+      return r.id===ownerClock.recordId;})||null;
+  }
+  function ownerClockTz(r){
+    return (r&&(r.branch_timezone||r.org_timezone))||"America/Toronto";
+  }
+  function ownerClockTimeOf(r){
+    if(!r||!r.clock_in)return "";
+    try{
+      var parts=new Intl.DateTimeFormat("en-GB",{timeZone:ownerClockTz(r),
+        hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
+        .formatToParts(new Date(r.clock_in));
+      var h="",m="";
+      parts.forEach(function(x){if(x.type==="hour")h=x.value;
+        if(x.type==="minute")m=x.value;});
+      if(h&&m)return h.padStart(2,"0")+":"+m;
+    }catch(e){}
+    return "";
+  }
+  function ownerClockHtml(){
+    if(!(spaces&&spaces.owner))return "";
+    var orgs=dedupeOrgs(spaces.orgs||[]);
+    if(!orgs.length)return "";
+    if(!ownerClock.orgId||!orgs.some(function(o){
+      return o.id===ownerClock.orgId;}))ownerClock.orgId=orgs[0].id;
+    var rec=ownerClockRecord();
+    var html='<section class="card" id="ownerClockCard"><h2>'+
+      esc(oc("title"))+'</h2><p class="small">'+esc(oc("specs"))+'</p>';
+    html+='<label class="f">'+esc(oc("org"))+'</label>'+
+      hybridChoiceHtml("ownerClockOrg",orgs.map(function(o){
+        return {value:o.id,label:o.name,primary:o.name};}),
+        ownerClock.orgId,oc("org"));
+    if(ownerClock.members.length){
+      html+='<label class="f">'+esc(oc("member"))+'</label>'+
+        hybridChoiceHtml("ownerClockMember",
+          ownerClock.members.map(function(m){
+            return {value:m.user_id,
+              label:(m.name||m.email||"")+" · "+(m.role||""),
+              primary:m.name||m.email||"",meta:m.role||""};}),
+          ownerClock.memberId||ownerClock.members[0].user_id,
+          oc("member"),null,true);
+    }
+    if(ownerClock.records.length){
+      html+='<label class="f">'+esc(oc("record"))+'</label>'+
+        hybridChoiceHtml("ownerClockRecord",
+          ownerClock.records.map(function(r){
+            var lbl=(r.record_date||"")+" "+
+              ownerClockTimeOf(r)+" · "+(r.branch_name||"");
+            return {value:r.id,label:lbl,primary:lbl};}),
+          ownerClock.recordId||ownerClock.records[0].id,oc("record"));
+    }else if(ownerClock.memberId){
+      html+='<p class="small">'+esc(oc("none"))+'</p>';
+    }
+    if(rec){
+      html+='<p class="small">'+esc((rec.branch_name||"")+
+        (rec.clock_in_lat!=null&&rec.clock_in_lng!=null?
+          " · "+Number(rec.clock_in_lat).toFixed(6)+", "+
+          Number(rec.clock_in_lng).toFixed(6):""))+'</p>';
+    }
+    html+='<label class="f" for="ownerClockDate">'+esc(oc("date"))+
+      '</label><input id="ownerClockDate" type="date" value="'+
+      esc(ownerClock.date||clockTodayKey())+'">'+
+      '<label class="f" for="ownerClockTime">'+esc(oc("time"))+
+      '</label><input id="ownerClockTime" type="time" value="'+
+      esc(ownerClock.time||"")+'">'+
+      '<label class="f" for="ownerClockFront">'+esc(oc("front"))+
+      '</label><input id="ownerClockFront" type="file" accept="image/*">'+
+      (ownerClock.frontName?'<p class="small">'+
+        esc(ownerClock.frontName)+'</p>':"")+
+      '<label class="f" for="ownerClockSelfie">'+esc(oc("selfie"))+
+      '</label><input id="ownerClockSelfie" type="file" accept="image/*">'+
+      (ownerClock.selfieName?'<p class="small">'+
+        esc(ownerClock.selfieName)+'</p>':"")+
+      '<button class="bigBtn teal" id="ownerClockSaveBtn" type="button"'+
+      (ownerClock.busy?" disabled":"")+'>'+esc(oc("save"))+'</button>'+
+      (ownerClock.msg?'<div class="msg inlineMsg'+
+        (ownerClock.err?" err":"")+'" role="status">'+
+        esc(ownerClock.msg)+'</div>':"")+
+      '</section>';
+    return html;
+  }
+  function ownerClockFail(e){
+    var raw=String((e&&e.message)||e||"");
+    ownerClock.msg=/owner_clock|owner_update|PGRST202|function.*does not exist/i
+      .test(raw)?oc("setup"):friendly(e);
+    ownerClock.err=true;ownerClock.busy=false;render();
+  }
+  function loadOwnerClockMembers(){
+    if(!(spaces&&spaces.owner)||!ownerClock.orgId)return;
+    if(ownerClock.loadedOrg===ownerClock.orgId&&
+       ownerClock.members.length)return;
+    var orgId=ownerClock.orgId;
+    WGSupa.ownerClockMembers(orgId).then(function(rows){
+      if(ownerClock.orgId!==orgId)return;
+      ownerClock.members=rows||[];ownerClock.loadedOrg=orgId;
+      if(!ownerClock.members.some(function(m){
+        return m.user_id===ownerClock.memberId;})){
+        var elina=ownerClock.members.find(function(m){
+          return /elina/i.test((m.name||"")+" "+(m.email||""));});
+        ownerClock.memberId=elina?elina.user_id:
+          (ownerClock.members[0]||{}).user_id||"";
+        ownerClock.records=[];ownerClock.recordId="";
+        ownerClock.loadedMember="";
+      }
+      render();loadOwnerClockRecords();
+    }).catch(ownerClockFail);
+  }
+  function loadOwnerClockRecords(){
+    if(!(spaces&&spaces.owner)||!ownerClock.orgId||
+       !ownerClock.memberId)return;
+    var key=ownerClock.orgId+":"+ownerClock.memberId;
+    if(ownerClock.loadedMember===key&&ownerClock.records.length)return;
+    WGSupa.ownerClockRecords(ownerClock.orgId,ownerClock.memberId)
+    .then(function(rows){
+      if(ownerClock.orgId+":"+ownerClock.memberId!==key)return;
+      ownerClock.records=rows||[];ownerClock.loadedMember=key;
+      if(!ownerClock.records.some(function(r){
+        return r.id===ownerClock.recordId;})){
+        ownerClock.recordId=(ownerClock.records[0]||{}).id||"";
+        var rec=ownerClockRecord();
+        if(rec){ownerClock.date=rec.record_date||ownerClock.date;
+          ownerClock.time=ownerClockTimeOf(rec);}
+      }
+      render();
+    }).catch(ownerClockFail);
+  }
+  function ownerClockWallToUtc(date,time,tz){
+    var guess=new Date(date+"T"+time+":00Z");
+    try{
+      var parts=new Intl.DateTimeFormat("en-US",{timeZone:tz,
+        year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",
+        minute:"2-digit",second:"2-digit",hourCycle:"h23"})
+        .formatToParts(guess);
+      var v={};parts.forEach(function(x){v[x.type]=x.value;});
+      var asUtc=Date.UTC(+v.year,+v.month-1,+v.day,+v.hour%24,
+        +v.minute,+v.second);
+      return new Date(guess.getTime()+(guess.getTime()-asUtc));
+    }catch(e){return new Date(date+"T"+time+":00");}
+  }
+  function ownerClockLoadImage(file){
+    return new Promise(function(resolve,reject){
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){resolve({img:img,url:url});};
+      img.onerror=function(){URL.revokeObjectURL(url);
+        reject(new Error("image load failed"));};
+      img.src=url;
+    });
+  }
+  function ownerClockStampBlob(rec,date,time){
+    return Promise.all([ownerClockLoadImage(ownerClockFront),
+      ownerClockSelfie?ownerClockLoadImage(ownerClockSelfie):
+        Promise.resolve(null)]).then(function(res){
+      var main=res[0].img,selfie=res[1]&&res[1].img;
+      var scale=Math.min(1,640/main.naturalWidth);
+      var w=Math.max(1,Math.round(main.naturalWidth*scale));
+      var h=Math.max(1,Math.round(main.naturalHeight*scale));
+      var band=Math.max(64,Math.round(h*0.17));
+      var canvas=document.createElement("canvas");
+      canvas.width=w;canvas.height=h;
+      var ctx=canvas.getContext("2d");
+      ctx.drawImage(main,0,0,w,h);
+      if(selfie){
+        var iw=Math.round(w*0.28);
+        var ih=Math.round(iw*selfie.naturalHeight/selfie.naturalWidth);
+        var ix=w-iw-16,iy=h-ih-band-12;
+        ctx.fillStyle="#ffffff";ctx.fillRect(ix-4,iy-4,iw+8,ih+8);
+        ctx.drawImage(selfie,ix,iy,iw,ih);
+      }
+      ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h-band,w,band);
+      var photoLang=rec.branch_language||rec.org_language||"en";
+      var words=CLOCK_STAMP_STR[photoLang]||CLOCK_STAMP_STR.en;
+      var lat=rec.clock_in_lat!=null?rec.clock_in_lat:rec.lat;
+      var lng=rec.clock_in_lng!=null?rec.clock_in_lng:rec.lng;
+      var loc=(lat!=null&&lng!=null)?
+        Number(lat).toFixed(6)+", "+Number(lng).toFixed(6):
+        (rec.branch_address||"");
+      var line1=date+"  "+time+"  "+words[0]+"  "+
+        (rec.branch_name||rec.org_name||"");
+      var line2=loc?words[2]+": "+loc:"";
+      var rtl=photoLang==="fa"||photoLang==="ar";
+      ctx.fillStyle="#ffffff";ctx.textAlign=rtl?"right":"left";
+      ctx.textBaseline="middle";
+      ctx.font="bold "+Math.max(22,Math.round(band*0.30))+"px sans-serif";
+      var x=rtl?w-18:18;
+      if(line2){
+        ctx.fillText(line1,x,h-band*0.72,w-36);
+        ctx.font="bold "+Math.max(18,Math.round(band*0.24))+"px sans-serif";
+        ctx.fillText(line2,x,h-band*0.28,w-36);
+      }else ctx.fillText(line1,x,h-band/2,w-36);
+      res.forEach(function(r){if(r)URL.revokeObjectURL(r.url);});
+      return new Promise(function(resolve,reject){
+        canvas.toBlob(function(blob){
+          if(blob)resolve(blob);
+          else reject(new Error("jpeg encode failed"));},
+          "image/jpeg",0.62);
+      });
+    });
+  }
+  function saveOwnerClock(){
+    if(!(spaces&&spaces.owner)||ownerClock.busy)return;
+    var rec=ownerClockRecord();
+    var date=(document.getElementById("ownerClockDate")||{}).value||"";
+    var time=(document.getElementById("ownerClockTime")||{}).value||"";
+    ownerClock.date=date;ownerClock.time=time;
+    if(!rec){ownerClock.msg=oc("needRecord");ownerClock.err=true;
+      render();return;}
+    if(!clockValidKey(date)||!/^\d{2}:\d{2}$/.test(time)){
+      ownerClock.msg=oc("needTime");ownerClock.err=true;render();return;}
+    if(!ownerClockFront){ownerClock.msg=oc("needFront");
+      ownerClock.err=true;render();return;}
+    ownerClock.busy=true;ownerClock.msg="";render();
+    var path=rec.clock_in_photo_path||
+      (rec.org_id+"/"+rec.user_id+"/"+Date.now()+"-in.jpg");
+    var when=ownerClockWallToUtc(date,time,ownerClockTz(rec));
+    ownerClockStampBlob(rec,date,time).then(function(blob){
+      return WGSupa.uploadClockPhotoReplace(blob,path);
+    }).then(function(){
+      return WGSupa.ownerUpdateClockIn(rec.id,when.toISOString(),path);
+    }).then(function(){
+      ownerClock.busy=false;ownerClock.msg=oc("saved");
+      ownerClock.err=false;ownerClock.loadedMember="";
+      render();loadOwnerClockRecords();
+    }).catch(ownerClockFail);
+  }
+  function bindOwnerClock(){
+    var card=document.getElementById("ownerClockCard");
+    if(!card)return;
+    loadOwnerClockMembers();
+    var b=document.getElementById("ownerClockSaveBtn");
+    if(b)b.onclick=saveOwnerClock;
+    var front=document.getElementById("ownerClockFront");
+    if(front)front.onchange=function(){
+      ownerClockFront=front.files&&front.files[0]||null;
+      ownerClock.frontName=ownerClockFront?ownerClockFront.name:"";};
+    var selfie=document.getElementById("ownerClockSelfie");
+    if(selfie)selfie.onchange=function(){
+      ownerClockSelfie=selfie.files&&selfie.files[0]||null;
+      ownerClock.selfieName=ownerClockSelfie?ownerClockSelfie.name:"";};
+    ["ownerClockDate","ownerClockTime"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el)el.onchange=function(){
+        if(id==="ownerClockDate")ownerClock.date=el.value;
+        else ownerClock.time=el.value;};
+    });
+  }
+
   function organizationsHtml(){
     if(!(spaces&&spaces.owner)) return "";
     var orgs=dedupeOrgs(spaces.orgs||[]);
@@ -2399,7 +2660,7 @@
       rows+
       '<p class="small">'+t("memberCount").replace("{shown}",filtered.length).replace("{total}",orgs.length)+'</p>'+
       (pg.hasMore?'<button class="bigBtn light" type="button" id="orgListMore">'+t("showMore")+'</button>':'')+
-      '</section>';
+      '</section>'+ownerClockHtml();
   }
   /* ورژن 2.97/DEV 1.11: timezone, currency and organization language
      live only in organization create/edit (Davoud Dec 21). */
@@ -9353,6 +9614,7 @@
     }
     card.outerHTML=clockTableHtml(o,orgTab==="report",orgTab==="report"||(orgTab==="definitions"&&!!document.getElementById("memberManualClockFold")));
     bindClockControls(document);
+    bindOwnerClock();
     var nb=document.getElementById("reportClockScroll");
     if(nb){nb.scrollTop=boxTop;nb.scrollLeft=boxLeft;}
     if(searchFocus){
@@ -9953,6 +10215,9 @@
         });
         render(); return;
       }
+      if(id==="ownerClockOrg"){ownerClock.orgId=item.getAttribute("data-choice-value");ownerClock.members=[];ownerClock.memberId="";ownerClock.records=[];ownerClock.recordId="";ownerClock.loadedOrg="";ownerClock.msg="";render();loadOwnerClockMembers();return;}
+      if(id==="ownerClockMember"){ownerClock.memberId=item.getAttribute("data-choice-value");ownerClock.records=[];ownerClock.recordId="";ownerClock.loadedMember="";ownerClock.msg="";render();loadOwnerClockRecords();return;}
+      if(id==="ownerClockRecord"){ownerClock.recordId=item.getAttribute("data-choice-value");ownerClock.msg="";var ocr=ownerClockRecord();if(ocr){ownerClock.date=ocr.record_date||ownerClock.date;ownerClock.time=ownerClockTimeOf(ocr);}render();scrollToEditSelector("#ownerClockCard");return;}
       if(id==="payPeriodBranchChoice"){payPeriodBranchSel=item.getAttribute("data-choice-value");memberFoldOpen.payPeriodFold=true;render();return;}
       if(id==="branchKind"){ var w=document.getElementById("branchCustomWrap"); if(w) w.hidden=item.getAttribute("data-choice-value")!=="custom"; }
       if(id==="inviteRole") updateInvitePreview();

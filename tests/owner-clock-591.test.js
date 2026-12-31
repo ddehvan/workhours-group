@@ -1,0 +1,17 @@
+"use strict";const assert=require("assert"),fs=require("fs"),path=require("path");
+const root=path.join(__dirname,"..");let n=0;const ok=(c,m)=>{assert.ok(c,m);n++};
+const auth=fs.readFileSync(path.join(root,"auth.js"),"utf8");
+const client=fs.readFileSync(path.join(root,"supabase-client.js"),"utf8");
+const sql=fs.readFileSync(path.join(root,"supabase/owner-manual-clock.sql"),"utf8");
+ok(auth.includes('if(!(spaces&&spaces.owner))return "";')&&auth.includes("ownerClockHtml"),"owner-only card");
+ok(auth.includes('ownerClockFront')&&auth.includes('ownerClockSelfie'),"front+selfie upload");
+ok(auth.includes("rec.branch_name")&&auth.includes("rec.clock_in_lat"),"specs from record");
+ok(auth.includes("CLOCK_STAMP_STR[photoLang]"),"app stamp words");
+ok(auth.includes("Math.max(64,Math.round(h*0.17))"),"same stamp band");
+ok(auth.includes("uploadClockPhotoReplace(blob,path)"),"replace same photo path");
+ok(auth.includes("#ownerClockSaveBtn"),"feedback under button");
+ok(client.includes("owner_clock_members")&&client.includes("owner_update_clock_in"),"client RPCs");
+ok(client.includes('"x-upsert": "true"'),"storage upsert");
+ok((sql.match(/is_owner\(\)/g)||[]).length>=5,"SQL owner checks");
+ok(sql.includes("clock_photos_owner_update"),"owner storage update policy");
+console.log("owner-clock-591",n,"passed");
