@@ -827,3 +827,8 @@ details>summary:focus-visible{border-radius:14px}
 details.sectionFold,details.reportFold,details.memberOuterFold,details.memberNestedFold,details.memberNestedFold.boxedFold,.card.cardWithFolds>details.sectionFold,.card.cardWithFolds>details.reportFold,.card.cardWithFolds>details.memberOuterFold,.card.cardWithFolds>details.memberNestedFold,.card>.memberNestedFold{margin-bottom:var(--panel-gap)}
 details>section.card,details>div.card,details>section.hero{margin-bottom:var(--panel-gap)}
 main>details:last-child,.card>details:last-child,details>details:last-child,details>section.card:last-child,details>div.card:last-child,details>section.hero:last-child,.card.cardWithFolds>details:last-child{margin-bottom:0}
+
+.clockRecordActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,2vw,12px);margin-top:10px}
+.clockRecordActions .smallBtn{box-sizing:border-box;width:100%;min-height:46px;height:46px;margin:0;padding:8px 10px;font-size:14px;line-height:1.3}
+.clockRecordActions .clockRecordEdit{grid-column:1/-1}
+.clockRecordActionEmpty{display:block;min-height:0}

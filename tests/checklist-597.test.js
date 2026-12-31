@@ -5,7 +5,7 @@ const client=fs.readFileSync(path.join(root,"supabase-client.js"),"utf8");
 const sql=fs.readFileSync(path.join(root,"supabase/manual-clock-empty-out-delete-punch.sql"),"utf8");
 // owner inner titles without member name; clocks above manual
 ok(auth.includes('t(ownerClock.recordId?"manualClockEdit":"manualClock"),\n        ownerClockManualHtml(member)'),"manual title no name");
-ok(auth.includes('var head=\'<h3>\'+esc(t("reportClockOf"))+\n      \'</h3>'),"clock title no name");
+ok(auth.includes('var head=\'<h3>\'+esc(t("reportClockOf"))+\'</h3>\';'),"clock title no name no total");
 ok(auth.indexOf("html+=ownerClockTableHtml(member);")<auth.indexOf('memberNestedFold("ownerManualClockFold"'),"clocks above manual");
 // role translated in owner member selector
 ok(auth.includes("var role=roleLabelFor(ownerClockOrg(),m.role);"),"role translated");

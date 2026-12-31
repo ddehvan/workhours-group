@@ -2436,14 +2436,14 @@
      re-stamped and compressed exactly like app clock photos
      (max dimension 640, JPEG 0.62, same band/font/inset). */
   var OWNER_CLOCK_STR={
-    en:{title:"Record and edit clock in/out",org:"Organization",branch:"Department",allBranches:"All departments",member:"Person",filter:"Filter records (date or department)",records:"Clock records",edit:"Edit",newRecord:"New record",inTitle:"Clock in",outTitle:"Clock out",date:"Date",time:"Time",lat:"Latitude",lng:"Longitude",front:"Front camera photo",selfie:"Selfie photo",save:"Save",saved:"Saved.",needMember:"Choose the person first.",needBranch:"Choose the department.",needIn:"Enter clock-in date and time.",emptyOut:"Clock-out is empty. Save without clock-out?",deleteIn:"Delete clock in",deleteOut:"Delete clock out",deleteInConfirm:"Delete this clock in?",deleteOutConfirm:"Delete this clock out?",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record."},
-    fa:{title:"ثبت و اصلاح ورود و خروج",org:"مجموعه",branch:"بخش",allBranches:"همه بخش‌ها",member:"شخص",filter:"فیلتر رکوردها (تاریخ یا بخش)",records:"رکوردهای ورود و خروج",edit:"ویرایش",newRecord:"رکورد جدید",inTitle:"ورود",outTitle:"خروج",date:"تاریخ",time:"ساعت",lat:"عرض جغرافیایی",lng:"طول جغرافیایی",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره",saved:"ذخیره شد.",needMember:"اول شخص را انتخاب کنید.",needBranch:"بخش را انتخاب کنید.",needIn:"تاریخ و ساعت ورود را وارد کنید.",emptyOut:"ساعت خروج خالی است. بدون خروج ذخیره شود؟",deleteIn:"حذف ورود",deleteOut:"حذف خروج",deleteInConfirm:"این ورود حذف شود؟",deleteOutConfirm:"این خروج حذف شود؟",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"رکوردی نیست."},
-    tr:{title:"Giriş çıkış kaydet ve düzelt",org:"Kuruluş",branch:"Departman",allBranches:"Tüm departmanlar",member:"Kişi",filter:"Kayıtları filtrele (tarih veya departman)",records:"Giriş çıkış kayıtları",edit:"Düzenle",newRecord:"Yeni kayıt",inTitle:"Giriş",outTitle:"Çıkış",date:"Tarih",time:"Saat",lat:"Enlem",lng:"Boylam",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Kaydet",saved:"Kaydedildi.",needMember:"Önce kişiyi seçin.",needBranch:"Departmanı seçin.",needIn:"Giriş tarih ve saatini girin.",emptyOut:"Çıkış saati boş. Çıkışsız kaydedilsin mi?",deleteIn:"Girişi sil",deleteOut:"Çıkışı sil",deleteInConfirm:"Bu giriş silinsin mi?",deleteOutConfirm:"Bu çıkış silinsin mi?",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Kayıt yok."}};
+    en:{title:"Record and edit clock in/out",org:"Organization",branch:"Department",allBranches:"All departments",member:"Person",filter:"Filter records (date or department)",records:"Clock records",edit:"Edit",newRecord:"New record",inTitle:"Clock in",outTitle:"Clock out",date:"Date",time:"Time",lat:"Latitude",lng:"Longitude",front:"Front camera photo",selfie:"Selfie photo",save:"Save",saved:"Saved.",needMember:"Choose the person first.",needBranch:"Choose the department.",needIn:"Enter clock-in date and time.",emptyOut:"Clock-out is empty. Save without clock-out?",delete:"Delete",deleteIn:"Delete clock in",deleteOut:"Delete clock out",deleteInConfirm:"Delete this clock in?",deleteOutConfirm:"Delete this clock out?",setup:"Needs the one-time database update in supabase/owner-manual-clock.sql.",none:"No record."},
+    fa:{title:"ثبت و اصلاح ورود و خروج",org:"مجموعه",branch:"بخش",allBranches:"همه بخش‌ها",member:"شخص",filter:"فیلتر رکوردها (تاریخ یا بخش)",records:"رکوردهای ورود و خروج",edit:"ویرایش",newRecord:"رکورد جدید",inTitle:"ورود",outTitle:"خروج",date:"تاریخ",time:"ساعت",lat:"عرض جغرافیایی",lng:"طول جغرافیایی",front:"عکس دوربین جلو",selfie:"عکس سلفی",save:"ذخیره",saved:"ذخیره شد.",needMember:"اول شخص را انتخاب کنید.",needBranch:"بخش را انتخاب کنید.",needIn:"تاریخ و ساعت ورود را وارد کنید.",emptyOut:"ساعت خروج خالی است. بدون خروج ذخیره شود؟",delete:"حذف",deleteIn:"حذف ورود",deleteOut:"حذف خروج",deleteInConfirm:"این ورود حذف شود؟",deleteOutConfirm:"این خروج حذف شود؟",setup:"به به‌روزرسانی یک‌باره دیتابیس در supabase/owner-manual-clock.sql نیاز دارد.",none:"رکوردی نیست."},
+    tr:{title:"Giriş çıkış kaydet ve düzelt",org:"Kuruluş",branch:"Departman",allBranches:"Tüm departmanlar",member:"Kişi",filter:"Kayıtları filtrele (tarih veya departman)",records:"Giriş çıkış kayıtları",edit:"Düzenle",newRecord:"Yeni kayıt",inTitle:"Giriş",outTitle:"Çıkış",date:"Tarih",time:"Saat",lat:"Enlem",lng:"Boylam",front:"Ön kamera fotoğrafı",selfie:"Selfie fotoğrafı",save:"Kaydet",saved:"Kaydedildi.",needMember:"Önce kişiyi seçin.",needBranch:"Departmanı seçin.",needIn:"Giriş tarih ve saatini girin.",emptyOut:"Çıkış saati boş. Çıkışsız kaydedilsin mi?",delete:"Sil",deleteIn:"Girişi sil",deleteOut:"Çıkışı sil",deleteInConfirm:"Bu giriş silinsin mi?",deleteOutConfirm:"Bu çıkış silinsin mi?",setup:"supabase/owner-manual-clock.sql tek seferlik veritabanı güncellemesi gerekir.",none:"Kayıt yok."}};
   function oc(k){var l=lang();return (OWNER_CLOCK_STR[l]&&OWNER_CLOCK_STR[l][k])||OWNER_CLOCK_STR.en[k]||k;}
   function ocSide(){return {date:"",time:"",lat:"",lng:"",frontName:"",selfieName:""};}
   var ownerClock={orgId:"",branches:[],branchId:"",members:[],memberId:"",
     records:[],filter:"",recordId:"",busy:false,loadedOrg:"",
-    loadedMember:"",msg:"",err:false,shown:10,orgTouched:false,
+    loadedMember:"",loadingOrg:"",msg:"",err:false,shown:10,orgTouched:false,
     period:"",offset:0,rangeFrom:"",rangeTo:"",
     inSide:ocSide(),outSide:ocSide()};
   /* 5.97: newest first everywhere for clock records and sales. */
@@ -2698,25 +2698,24 @@
         (r.branch_name?'<div class="clockRecordMeta"><span>'+
           esc(t("branches"))+': <bdi>'+esc(r.branch_name)+
           '</bdi></span></div>':"")+
-        '<div class="saleActions"><button class="smallBtn" '+
-        'type="button" data-owner-clock-edit="'+esc(r.id)+'"'+
-        (ownerClock.busy?" disabled":"")+'>'+esc(t("editBranch"))+
-        '</button>'+
-        (r.clock_in?'<button class="smallBtn danger" type="button" '+
-          'data-owner-clock-delete-in="'+esc(r.id)+'"'+
-          (ownerClock.busy?" disabled":"")+'>'+esc(oc("deleteIn"))+
+        clockRecordActionsHtml(
+          '<button class="smallBtn clockRecordEdit" type="button" '+
+          'data-owner-clock-edit="'+esc(r.id)+'"'+
+          (ownerClock.busy?" disabled":"")+'>'+esc(t("editBranch"))+
+          '</button>',
+          r.clock_in?'<button class="smallBtn danger clockRecordDelete" '+
+          'type="button" data-owner-clock-delete-in="'+esc(r.id)+'"'+
+          (ownerClock.busy?" disabled":"")+'>'+esc(oc("delete"))+
+          '</button>':"",
+          r.clock_out?'<button class="smallBtn danger clockRecordDelete" '+
+          'type="button" data-owner-clock-delete-out="'+esc(r.id)+'"'+
+          (ownerClock.busy?" disabled":"")+'>'+esc(oc("delete"))+
           '</button>':"")+
-        (r.clock_out?'<button class="smallBtn danger" type="button" '+
-          'data-owner-clock-delete-out="'+esc(r.id)+'"'+
-          (ownerClock.busy?" disabled":"")+'>'+esc(oc("deleteOut"))+
-          '</button>':"")+
-        '</div></article>';
+        '</article>';
     }).join("");
     if(!body)body='<p class="small">'+
       esc(ownerClock.filter?t("reportNoMatch"):t("clockNone"))+'</p>';
-    var head='<h3>'+esc(t("reportClockOf"))+
-      '</h3><span class="reportFoldTotal" dir="ltr">'+
-      total.toFixed(2)+' '+esc(t("clockHours"))+'</span>';
+    var head='<h3>'+esc(t("reportClockOf"))+'</h3>';
     return '<section class="card" id="ownerClockTableCard">'+
       '<details class="reportFold" id="ownerClockTableDetails"'+
       (memberFoldOpen.ownerClockTableFold?" open":"")+
@@ -2759,15 +2758,16 @@
       hybridChoiceHtml("ownerClockOrg",orgs.map(function(o){
         return {value:o.id,label:o.name,primary:o.name};}),
         ownerClock.orgId,oc("org"));
-    if(ownerClock.members.length){
+    {
       html+='<label class="f">'+esc(t("manualClockPerson"))+'</label>'+
         hybridChoiceHtml("ownerClockMember",
-          ownerClock.members.map(function(m){
+          (ownerClock.members.length?ownerClock.members:
+            [{user_id:"",name:oc("member"),role:""}]).map(function(m){
             var role=roleLabelFor(ownerClockOrg(),m.role);
             return {value:m.user_id,
               label:(m.name||m.email||"")+" · "+role,
               primary:m.name||m.email||"",meta:role};}),
-          member?ownerClock.memberId:ownerClock.members[0].user_id,
+          member?ownerClock.memberId:(ownerClock.members[0]||{}).user_id||"",
           t("manualClockPerson"),null,true);
     }
     if(ownerClock.msg&&!memberFoldOpen.ownerManualClockFold)
@@ -2790,11 +2790,12 @@
   }
   function loadOwnerClockOrg(){
     if(!(spaces&&spaces.owner)||!ownerClock.orgId)return;
-    if(ownerClock.loadedOrg===ownerClock.orgId&&
-       ownerClock.members.length)return;
-    var orgId=ownerClock.orgId;
+    if(ownerClock.loadedOrg===ownerClock.orgId||
+       ownerClock.loadingOrg===ownerClock.orgId)return;
+    var orgId=ownerClock.orgId;ownerClock.loadingOrg=orgId;
     Promise.all([WGSupa.ownerClockBranches(orgId),
       WGSupa.ownerClockMembers(orgId)]).then(function(all){
+      ownerClock.loadingOrg="";
       if(ownerClock.orgId!==orgId)return;
       ownerClock.branches=all[0]||[];ownerClock.members=all[1]||[];
       ownerClock.loadedOrg=orgId;
@@ -2808,7 +2809,7 @@
         ownerClock.loadedMember="";
       }
       render();loadOwnerClockRecords();
-    }).catch(ownerClockFail);
+    }).catch(function(e){ownerClock.loadingOrg="";ownerClockFail(e);});
   }
   function loadOwnerClockRecords(){
     if(!(spaces&&spaces.owner)||!ownerClock.orgId||
@@ -5063,6 +5064,14 @@
     document.body.appendChild(wrap);
     wrap.querySelector(".clockPhotoViewerClose").focus();
   }
+  function clockRecordActionsHtml(editBtn,deleteInBtn,deleteOutBtn){
+    if(!editBtn&&!deleteInBtn&&!deleteOutBtn)return "";
+    return '<div class="clockRecordActions">'+
+      ((deleteInBtn||deleteOutBtn)?
+        (deleteInBtn||'<span class="clockRecordActionEmpty"></span>')+
+        (deleteOutBtn||'<span class="clockRecordActionEmpty"></span>'):"")+
+      (editBtn||"")+'</div>';
+  }
   function clockPunchHtml(label,time,photoLabel,path,lat,lng,mapLabel,branchId,meta){
     var url=path?clockPhotoUrls[path]:"";
     var photo=url?
@@ -5117,10 +5126,10 @@
     var body=clockFiltered.slice(0,clockShown).map(function(r){
       var h=clockDuration(r);
       var canEditPunch=!viewOnly&&(person.is_self?canManualClock(o):person.can_manage);
-      var actions=canEditPunch?
-        '<div class="saleActions"><button class="smallBtn" type="button" data-edit-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("editBranch"))+'</button>'+
-        (person.can_delete&&r.clock_in?'<button class="smallBtn danger" type="button" data-delete-clock-punch="'+esc(r.id)+':in"'+(manualClockBusy?" disabled":"")+'>'+esc(oc("deleteIn"))+'</button>':"")+
-        (person.can_delete&&r.clock_out?'<button class="smallBtn danger" type="button" data-delete-clock-punch="'+esc(r.id)+':out"'+(manualClockBusy?" disabled":"")+'>'+esc(oc("deleteOut"))+'</button>':"")+'</div>':"";
+      var actions=canEditPunch?clockRecordActionsHtml(
+        '<button class="smallBtn clockRecordEdit" type="button" data-edit-manual-clock="'+esc(r.id)+'"'+(manualClockBusy?" disabled":"")+'>'+esc(t("editBranch"))+'</button>',
+        person.can_delete&&r.clock_in?'<button class="smallBtn danger clockRecordDelete" type="button" data-delete-clock-punch="'+esc(r.id)+':in"'+(manualClockBusy?" disabled":"")+'>'+esc(oc("delete"))+'</button>':"",
+        person.can_delete&&r.clock_out?'<button class="smallBtn danger clockRecordDelete" type="button" data-delete-clock-punch="'+esc(r.id)+':out"'+(manualClockBusy?" disabled":"")+'>'+esc(oc("delete"))+'</button>':""):"";
       var recorder=recordedByName(r);
       var photos=clockPhotoPaths(r);
       return '<article class="clockRecord'+((r.auto_clock_out||r.punch_delayed)?' autoClockOut':'')+'"><div class="clockRecordHead"><strong dir="ltr">'+esc(r.record_date||"")+'</strong><strong dir="ltr">'+(h==null?"—":h.toFixed(2))+' '+esc(t("clockHours"))+'</strong></div>'+
@@ -10164,6 +10173,7 @@
       WGSupa.signOut().catch(function () {}).then(render);
     };
     bindClockControls(document);
+    bindOwnerClock();
     if ((b = document.getElementById("clockPunchBtn"))) b.onclick = doClockPunch;
     if ((b = document.getElementById("clockPhotoKeepBtn"))) b.onclick = keepClockPhoto;
     if ((b = document.getElementById("clockPhotoRetakeBtn"))) b.onclick = retakeClockPhoto;
